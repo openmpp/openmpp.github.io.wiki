@@ -3,7 +3,7 @@
 * Download:
 ** desktop version: [https://github.com/openmpp/main/releases/latest binary files and source code openmpp_win_YYYYMMDD.zip]
 ** cluster version: [https://github.com/openmpp/main/releases/latest binary files and source code openmpp_win_mpi_YYYYMMDD.zip]
-** Docker image to run openM++ models: [https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:windows-1903]
+** Docker image to run openM++ models: [https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run]
 * Documentation: this wiki
 
 It is recommended to start from desktop version of openM++. 
