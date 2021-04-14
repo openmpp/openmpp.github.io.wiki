@@ -8,21 +8,15 @@
 
 **More**
 
-* [Main Page wiki](wiki/Home)
-* [Second wiki](wiki/Second)
-* [Home-copy-2 wiki](wiki/Home-copy-2)
+* [Main Page wiki](wiki/Home.md)
+* [Second wiki](wiki/Second.md)
+* [Home-copy-2 wiki](wiki/Home-copy-2.md)
 
 **More**
 
 * **[Main Page https](https://github.com/openmpp/openmpp.github.io/wiki/Home)**
 * [Second https](https://github.com/openmpp/openmpp.github.io/wiki/Second)
 * [Home-copy-2 https](https://github.com/openmpp/openmpp.github.io/wiki/Home-copy-2)
-
-**More**
-
- [Main Page https](https://github.com/openmpp/openmpp.github.io/wiki/Home)
- [Second](https://github.com/openmpp/openmpp.github.io/wiki/Second)
- [Home-copy-2](https://github.com/openmpp/openmpp.github.io/wiki/Home-copy-2)
 
 **More**
 
