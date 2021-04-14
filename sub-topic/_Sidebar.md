@@ -10,13 +10,13 @@
 
 [[Second MediaWiki|Second]]
 
-[[Main Page by-name|Home.md]]
+[[Main Page by-name|Home]]
 
-[[Second by-name|Second.md]]
+[[Second by-name|Second]]
 
-[[Main Page by-name dot|../Home.md]]
+[[Main Page by-name dot|../Home]]
 
-[[Second by-name dot|../Second.md]]
+[[Second by-name dot|../Second]]
 
 [[Home-copy-2 by-name|Home-copy-2]]
 
