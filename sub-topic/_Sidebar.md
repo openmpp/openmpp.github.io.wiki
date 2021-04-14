@@ -8,8 +8,10 @@
 
 **More**
 
-* [[Main Page by-name|Home.md]]
-* [[Second by-name|Second.md]]
+[[Second MediaWiki|Second]]
+
+* [[Main Page by-name|../Home.md]]
+* [[Second by-name|../Second.md]]
 * [[Home-copy-2 by-name|Home-copy-2]]
 
 **More**
