@@ -8,9 +8,9 @@
 
 **More**
 
-* [Main Page wiki](wiki/Home.md)
-* [Second wiki](wiki/Second.md)
-* [Home-copy-2 wiki](wiki/Home-copy-2.md)
+* [Main Page rel](../Home.md)
+* [Second rel](../Second.md)
+* [Home-copy-2 rel](./Home-copy-2.md)
 
 **More**
 
