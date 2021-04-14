@@ -8,17 +8,13 @@
 
 **More by name**
 
-[[Second MediaWiki|Second]]
+* [[Second MediaWiki|Second]]
+* [[Main Page by-name|Home]]
+* [[Home-copy-2 by-name|Home-copy-2]]
 
-[[Main Page by-name|Home]]
-
-[[Second by-name|Second]]
-
-[[Main Page by-name dot|../Home]]
-
-[[Second by-name dot|../Second]]
-
-[[Home-copy-2 by-name|Home-copy-2]]
+ [[Second MediaWiki|Second]]
+ [[Main Page by-name|Home]]
+ [[Home-copy-2 by-name|Home-copy-2]]
 
 **More**
 
