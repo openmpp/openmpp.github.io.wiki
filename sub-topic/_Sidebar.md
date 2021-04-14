@@ -6,13 +6,19 @@
 * [[Home]]
 * [[Second]]
 
-**More**
+**More by name**
 
 [[Second MediaWiki|Second]]
 
-* [[Main Page by-name|../Home.md]]
-* [[Second by-name|../Second.md]]
-* [[Home-copy-2 by-name|Home-copy-2]]
+[[Main Page by-name|Home.md]]
+
+[[Second by-name|Second.md]]
+
+[[Main Page by-name dot|../Home.md]]
+
+[[Second by-name dot|../Second.md]]
+
+[[Home-copy-2 by-name|Home-copy-2]]
 
 **More**
 
