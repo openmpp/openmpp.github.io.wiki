@@ -8,8 +8,8 @@
 
 **More**
 
-* [Main Page rel](../Home.md)
-* [Second rel](../Second.md)
+* [Main Page rel](./Home.md)
+* [Second rel](./Second.md)
 * [Home-copy-2 rel](./Home-copy-2.md)
 
 **More**
