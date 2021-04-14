@@ -1,4 +1,4 @@
-**[Main Page](/Home.md)**
+**[Main Page](../Home.md)**
 
 **Other Links**
 
