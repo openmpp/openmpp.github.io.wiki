@@ -1,6 +1,10 @@
-**[Main Page wiki/](wiki/Home.md)**
+**[Main Page wiki](wiki)**
 
-**[Main Page https](https://github.com/openmpp/openmpp.github.io/wiki/Home.md)**
+**[Main Page wiki/](wiki/)**
+
+**[Main Page wiki / Home](wiki/Home.)**
+
+**[Main Page wiki / Home.md](wiki/Home.md)**
 
 https://github.com/openmpp/openmpp.github.io/wiki
 https://github.com/openmpp/openmpp.github.io/wiki/Home.md
