@@ -1,7 +1,7 @@
 **[Main Page https](https://github.com/openmpp/openmpp.github.io/wiki/Home)** | [Second](https://github.com/openmpp/openmpp.github.io/wiki/Second) | [Home-copy-2](https://github.com/openmpp/openmpp.github.io/wiki/Home-copy-2)
 
 * https://github.com/openmpp/openmpp.github.io/wiki
-* https://github.com/openmpp/openmpp.github.io/wiki/Home.md
+* https://github.com/openmpp/openmpp.github.io/wiki/Home
 
 **Other Links**
 
