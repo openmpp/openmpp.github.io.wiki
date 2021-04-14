@@ -8,9 +8,9 @@
 
 **More**
 
-* [Main Page rel](./Home.md)
-* [Second rel](./Second.md)
-* [Home-copy-2 rel](./Home-copy-2.md)
+* [[Main Page by-name|Home.md]]
+* [[Second by-name|Second.md]]
+* [[Home-copy-2 by-name|Home-copy-2]]
 
 **More**
 
