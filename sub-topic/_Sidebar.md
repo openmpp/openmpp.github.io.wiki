@@ -21,7 +21,7 @@
 **More**
 
 * https://github.com/openmpp/openmpp.github.io/wiki
-* https://github.com/openmpp/openmpp.github.io/wiki/Home.md
+* https://github.com/openmpp/openmpp.github.io/wiki/Home
 
 **Other Links**
 
