@@ -59,7 +59,7 @@ At bottom Output window of Visual Studio you will see something like:
 1>2017-06-06 18:21:08.0697 Writing Output Tables Expressions
 1>2017-06-06 18:21:08.0727 Done.
 1>Done building project "Model.vcxproj".
-========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+\========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped \==========
 </pre>
 
 [[File:visual_studio_model_props_2020_08_25.png|frame|left|alt=Visual Studio Model Project Properties|Visual Studio Model Project Properties]]
