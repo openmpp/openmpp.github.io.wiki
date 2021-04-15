@@ -82,8 +82,8 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 ### OpenM++ Source Code
 
 * [GitHub: Run-time and compiler c++ Source code](https://github.com/openmpp/main)
-* [Source code documentation: Runtime library](https://openmpp.org/libopenm-doxygen/html/index.html)
-* [Source code documentation: Compiler](https://openmpp.org/omc-doxygen/html/index.html)
+* [Source code documentation: Runtime library](https://openmpp.org/libopenm_doxygen/html/index.html)
+* [Source code documentation: Compiler](https://openmpp.org/omc_doxygen/html/index.html)
 * [GitHub: Go library, web-service and db tools Source Code](https://github.com/openmpp/go)
 * [Source code documentation: Go library and tools](https://godoc.org/github.com/openmpp/go)
 * [GitHub: openMpp R package](https://github.com/openmpp/R)
