@@ -15,7 +15,7 @@ By default openM++ model runs with one sub-value and in single thread, which is 
 * "cluster" run: multiple sub-values, threads and model process instances runs on LAN or cloud ('''required MPI''')
 * "cluster task" run: same as "cluster" plus multiple input sets of data ('''required MPI''')
 
-Please also check [[Model_Run_Cycle|Model Run Cycle: How model finds input parameters]] for more details.
+Please also check [[Model-Run-Cycle|Model Run Cycle: How model finds input parameters]] for more details.
 
 === Sub-values: sub-samples, members, replicas ===
 
@@ -24,7 +24,7 @@ To avoid terminology discussion openM++ uses "sub-value" as equivalent of all ab
 
 === Default run: simplest ===
 
-[[File:Model_run_default_20170605_1.png|frame|left|alt=OpenM++ Model run: Default|Model run by default: Single thread and one sub-value]]
+[[/images/model_run_default_20170605_1.png|alt=OpenM++ Model run: Default]]
 <div style="clear: both"></div>
 
 If no any options specified to run the model then
@@ -38,7 +38,7 @@ It is most simple way to debug your model.
 
 === Desktop run: model run on single computer ===
 
-[[File:Model_run_desktop_20200810.png|frame|left|alt=OpenM++ Model run: Desktop|Model run on desktop: Multiple threads and multiple sub-values]]
+[[/images/model_run_desktop_20200810.png|alt=OpenM++ Model run: Desktop]]
 <div style="clear: both"></div>
 
 If only single computer available then
@@ -54,11 +54,11 @@ After model run completed user can repeat it with modified parameter(s) values:
 model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunId 7 -OpenM.SubValues 16 -OpenM.Threads 4
 </pre>
 
-[[File:model_run_desktop_base_run_20200810.png|frame|left|alt=Run the model with modified parameter(s)|Run the model with modified parameter(s)]]
+[[/images/model_run_desktop_base_run_20200810.png|alt=Run the model with modified parameter(s)]]
 <div style="clear: both"></div>
 
 Command above will run the model with new value for parameter <code>Ratio = 0.7</code> and use the rest of parameters from previous model run (a.k.a. "base" run).
-Base run can be identified by run id, which is 7 in example above, by run digest or run name. Please see [[Model_Run_Cycle|Model Run Cycle: How model finds input parameters]] for more details.
+Base run can be identified by run id, which is 7 in example above, by run digest or run name. Please see [[Model-Run-Cycle|Model Run Cycle: How model finds input parameters]] for more details.
 
 === Restart run: finish model run after previous failure ===
 
@@ -69,10 +69,10 @@ modelOne.exe -OpenM.RestartRunId 11
 
 === Task run: multiple sets of input data ===
 
-[[File:Model_run_task_20170605_1.png|frame|left|alt=OpenM++ Model run: Task|Modeling task run: Multiple sets of input data]]
+[[/images/model_run_task_20170605_1.png|alt=OpenM++ Model run: Task]]
 <div style="clear: both"></div>
 
-Modeling task consists of multiple sets of input data and can be run in batch mode. For example, it is make sense to create modeling task to [[Run_RiskPaths_Model_from_R|Run RiskPaths model from R]] with 800 sets of input data to study Childlessness by varying
+Modeling task consists of multiple sets of input data and can be run in batch mode. For example, it is make sense to create modeling task to [[Run-RiskPaths-Model-from-R|Run RiskPaths model from R]] with 800 sets of input data to study Childlessness by varying
 * Age baseline for first union formation
 * Relative risks of union status on first pregnancy
 <pre>
@@ -106,7 +106,7 @@ RiskPaths.exe -OpenM.TaskName Childlessness -OpenM.TaskWait true
 
 === Cluster run: model run on multiple computers ===
 
-[[File:Model_run_cluster_20170605_1.png|frame|left|alt=OpenM++ Model run: Cluster|Model run on cluster: Multiple modeling processes]]
+[[/images/model_run_cluster_20170605_1.png|alt=OpenM++ Model run: Cluster]]
 <div style="clear: both"></div>
 
 You use [http://www.open-mpi.org/ MPI] to run the model on multiple computers over network or in cloud or on HPC cluster. For example, to run 4 instances of modelOne.exe with 2 threads each and compute 16 sub-values: 
