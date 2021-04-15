@@ -11,7 +11,7 @@
 * (optional) set the OM_ROOT environment variable to enable model development from any directory
 ** Open a Command Prompt window
 ** type the command <code>setx OM_ROOT C:\SomeDir</code>
-* How to: [[Windows_Create_and_Debug_Model|create and debug models on Windows]]
+* How to: [[Windows-Create-and-Debug-Model|create and debug models on Windows]]
 
 ==== OpenM++ Models: desktop? clusters? MPI? ====
 
@@ -19,7 +19,7 @@ It is recommended to start from desktop version of openM++.
 
 You need to use cluster version of openM++ to run the model on multiple computers in your network, in cloud or HPC cluster environment. 
 OpenM++ is using [http://www.open-mpi.org/ MPI] to run the models on multiple computers. 
-Please check [[Model_Run_HowTo|Model Run: How to Run the Model]] page for more details.
+Please check [[Model-Run-HowTo|Model Run: How to Run the Model]] page for more details.
 
 === Build on Windows ===
 
