@@ -11,11 +11,11 @@ OpenM++ does not update any system shared resources and you can remove it any ti
 
 It is possible to run openM++ models:
 * from terminal command line as described below
-* using openM++ UI on your local computer: [[Ompp-ui_User_Interface|Ompp-UI: openM++ user interface]]
-* from Xcode model debug session: [[MacOS_Quick_Start_Developer|'''MacOS''': Quick Start for Model Developers]]
+* using openM++ UI on your local computer: [[Ompp-UI-User-Interface|Ompp-UI: openM++ user interface]]
+* from Xcode model debug session: [[MacOS-Quick-Start-Developer|'''MacOS''': Quick Start for Model Developers]]
 
 On Linux and/or Windows you also can run model in cloud or on high perfomance cluster (HPC).
-Please also check [[Model_Run_HowTo|Model Run: How to Run the Model]] page for more details.
+Please also check [[Model-Run-HowTo|Model Run: How to Run the Model]] page for more details.
 
 === Run openM++ models from terminal command line ===
 
