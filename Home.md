@@ -9,11 +9,11 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 ### Getting Started
 
 * [Download OpenM++ for Windows, Linux or MacOS](https://github.com/openmpp/main/releases/latest)
-* **Windows**: [[Quick Start for Model Users|Windows-User-Quick-Start]]
+* **Windows**: [[Quick Start for Model Users|Windows-Quick-Start-User]]
 * **Windows**: [[Quick Start for Model Developers|Windows-Quick-Start-Developer]]
-* **Linux**: [[Quick Start for Model Users|Linux-User-Quick-Start]]
+* **Linux**: [[Quick Start for Model Users|Linux-Quick-Start-User]]
 * **Linux**: [[Quick Start for Model Developers|Linux-Quick-Start-Developer]]
-* **MacOS**: [[Quick Start for Model Users|MacOS-User-Quick-Start]]
+* **MacOS**: [[Quick Start for Model Users|MacOS-Quick-Start-User]]
 * **MacOS**: [[Quick Start for Model Developers|MacOS-Quick-Start-Developer]]
 * [[Model Run: How to Run the Model|Model-Run-HowTo]]
 

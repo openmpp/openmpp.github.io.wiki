@@ -1,0 +1,95 @@
+=== Step by Step ===
+
+* Download desktop version zip archive: [https://github.com/openmpp/main/releases/latest openmpp_win_YYYYMMDD.zip binary files and source code]
+* Extract zip archive to C:\SomeDir\
+* Build the example RiskPaths model and run the Default scenario
+** Open C:\SomeDir\models\RiskPaths\RiskPaths-ompp.sln using Visual Studio 2019
+** 'Rebuild' in Visual Studio 2019 to build the model and run the Default scenario
+** (optional) Enable in project Properties -> OpenM++ -> "Run scenario after build" to examine model run results
+** (optional) Enable "Export model run results into csv files" to create CSV files containing values of model parameters and output tables
+** (optional) Enable "Open model web UI" to modify parameters, run the model and view model results
+* (optional) set the OM_ROOT environment variable to enable model development from any directory
+** Open a Command Prompt window
+** type the command <code>setx OM_ROOT C:\SomeDir</code>
+* How to: [[Windows_Create_and_Debug_Model|create and debug models on Windows]]
+
+==== OpenM++ Models: desktop? clusters? MPI? ====
+
+It is recommended to start from desktop version of openM++. 
+
+You need to use cluster version of openM++ to run the model on multiple computers in your network, in cloud or HPC cluster environment. 
+OpenM++ is using [http://www.open-mpi.org/ MPI] to run the models on multiple computers. 
+Please check [[Model_Run_HowTo|Model Run: How to Run the Model]] page for more details.
+
+=== Build on Windows ===
+
+Tested platforms:
+* Windows 7 (64 and 32 bits),  Windows 10, 2016 (64 bit)
+* Visual Studio 2019, including Community Edition
+* (optional) Microsoft MPI SDK Redistributable Package
+
+''Note: It does work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, we just simply not testing it regualry on every possible Windows version.''
+
+=== Build debug version of the model ===
+
+You can use any of test models solution, except of modelOne, as starting point to develop your own model. Below we are using NewCaseBased model as example.
+
+To build and run '''debug version''' of the model use desktop (non-MPI) version of openM++:
+
+* download and unzip [https://github.com/openmpp/main/releases/latest openmpp_win_YYYYMMDD.zip Windows desktop binaries] into C:\SomeDir\
+* build Debug version of the model using solution: <code>C:\SomeDir\models\NewCaseBased\NewCaseBased-ompp.sln</code>
+* (optional) Rebuild the model and run it:
+** go to menu: Project -> Properties -> Configuration Properties -> OpenM++
+** change: Run Options -> Run the scenario after build -> Yes
+** Rebuild project
+
+At bottom Output window of Visual Studio you will see something like:
+<pre>
+1>Model.vcxproj -> C:\SomeDir\models\NewCaseBased\ompp\bin//NewCaseBasedD.exe
+1>2017-06-06 18:21:08.0092 NewCaseBased
+1>2017-06-06 18:21:08.0160 Run: 102
+1>2017-06-06 18:21:08.0163 Get fixed and missing parameters
+1>2017-06-06 18:21:08.0166 Get scenario parameters
+1>2017-06-06 18:21:08.0172 Sub-value 0
+1>2017-06-06 18:21:08.0175 compute derived parameters
+1>2017-06-06 18:21:08.0177 Initialize invariant entity data
+1>2017-06-06 18:21:08.0180 Member=0 simulation progress=0%
+........
+1>2017-06-06 18:21:08.0688 member=0 write output tables - finish
+1>2017-06-06 18:21:08.0697 Writing Output Tables Expressions
+1>2017-06-06 18:21:08.0727 Done.
+1>Done building project "Model.vcxproj".
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+</pre>
+
+[[File:visual_studio_model_props_2020_08_25.png|frame|left|alt=Visual Studio Model Project Properties|Visual Studio Model Project Properties]]
+<div style="clear: both"></div>
+
+'''If you getting build error MSB8036:'''
+<pre>
+C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\VC\VCTargets\Platforms\Win32\PlatformToolsets\v141\Toolset.targets(34,5): 
+error MSB8036: The Windows SDK version 10.0.14393.0 was not found. 
+Install the required version of Windows SDK or change the SDK version in the project property pages or by right-clicking the solution and selecting "Retarget solution".
+</pre>
+then do either "Retarget solution" or use Visual Studio 2019 or or install Windows 8.1 SDK and UCRT SDK:
+
+[[File:vc2017_win_sdk81_20170503.png|frame|left|alt=Install Windows 8.1 SDK|Install Windows 8.1 SDK and UCRT SDK]]
+<div style="clear: both"></div>
+
+=== Build cluster version of the model to run on multiple computers over network ===
+
+Make sure you have latest version of [https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi Microsoft MPI SDK and MPI Redistributable] installed. 
+
+* download and unzip [https://github.com/openmpp/main/releases/latest openmpp_win_mpi_YYYYMMDD.zip Windows cluster binaries] into C:\AnyDir\. 
+Please notice name of cluster version archive has '''_mpi_''' in it, i.e. <code>openmpp_win_mpi_20180205.zip</code>.
+* use Notepad to open <code>C:\AnyDir\models\NewCaseBased\Model.props</code> and make sure you have:
+<pre>
+........
+  <GRID_COMPUTING>MPI</GRID_COMPUTING>
+........
+</pre>
+* open model solution: <code>C:\AnyDir\models\NewCaseBased\NewCaseBased-ompp.sln</code>
+* make sure you Release Configuration selected to build
+* build model solution
+
+''Note: you can build Debug version of the model and run it on cluster, but actual debuging on cluster is far from being trivial.''

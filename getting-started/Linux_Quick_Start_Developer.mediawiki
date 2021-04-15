@@ -1,0 +1,135 @@
+=== Where is OpenM++ ===
+
+* Download:
+** desktop version: [https://github.com/openmpp/main/releases/latest binary files and source code openmpp_debian_YYYYMMDD.tar.gz]
+** cluster version: [https://github.com/openmpp/main/releases/latest binary files and source code openmpp_debian_mpi_YYYYMMDD.tar.gz]
+* How to: [[Linux_Create_and_Debug_Model|create and debug models on Linux]]
+
+It is recommended to start from desktop version of openM++. 
+
+You need to use cluster version of openM++ to run the model on multiple computers in your network, in cloud or HPC cluster environment. 
+OpenM++ is using [http://www.open-mpi.org/ MPI] to run the models on multiple computers. 
+Please check [[Model_Run_HowTo|Model Run: How to Run the Model]] page for more details.
+
+=== Build on Linux ===
+
+Tested platforms:
+* Ubuntu 20.04, Debian 10, MX Linux 19, RedHat (CentOS) 8
+* g++ >= 8.3
+* (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
+* (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)
+
+It is also ocasionally tested on openSUSE, Mint, Manjaro, Solus and others.
+
+It is not supported, but may also work on older versions, for example Ubuntu 18.04 and RedHat 7 with with devtolset-7 module enabled.
+
+=== Build debug version of the model ===
+
+You can use any of test models makefile, except of modelOne, as starting point to develop your own model. 
+Below we are using NewCaseBased model as example.
+
+To build and run '''debug version''' of the model use desktop (non-MPI) version of openM++:
+
+* check your g++ --version:
+<pre>
+g++ (Debian 8.3.0-6) 8.3.0
+g++ (Ubuntu 9.3.0-10ubuntu2) 9.3.0
+g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
+</pre>
+
+* download and unpack openM++
+<pre>
+wget https://github.com/openmpp/main/releases/download/v1.8.3/openmpp_debian_20210304.tar.gz
+tar xzf openmpp_debian_20210304.tar.gz
+</pre>
+
+* build debug version of NewCaseBased model and "publish" it ("publish" do create NewCaseBased.sqlite database with default input data set)
+<pre>
+cd openmpp_debian_20210304/models/NewCaseBased/
+make all publish
+</pre>
+
+* run the model
+<pre>
+cd ompp-linux/bin
+./NewCaseBasedD
+</pre>
+<pre>
+2017-06-06 19:59:12.0429 NewCaseBased
+2017-06-06 19:59:12.0449 Run: 103
+2017-06-06 19:59:12.0449 Get fixed and missing parameters
+2017-06-06 19:59:12.0449 Get scenario parameters
+2017-06-06 19:59:12.0450 Sub-value 0
+2017-06-06 19:59:12.0450 compute derived parameters
+2017-06-06 19:59:12.0450 Initialize invariant entity data
+2017-06-06 19:59:12.0450 Member=0 simulation progress=0%
+..........
+2017-06-06 19:59:12.0505 member=0 write output tables - finish
+2017-06-06 19:59:12.0508 Writing Output Tables Expressions
+2017-06-06 19:59:12.0520 Done.
+</pre>
+
+=== Build release version of the model ===
+
+Make executable, "publish" and run NewCaseBased test model:
+<pre>
+cd openmpp_debian_20210304/models/NewCaseBased/
+make RELEASE=1 cleanall
+make RELEASE=1 all publish
+cd ompp-linux/bin
+./NewCaseBased
+</pre>
+
+=== Rebuild all test models ===
+
+Make executables, "publish" (create model.sqlite database file) and run all test models:
+<pre>
+cd openmpp_debian_20210304/models/
+make RELEASE=1 cleanall
+make RELEASE=1 all publish run
+</pre>
+results are in <code>openmpp_debian_20210304/models/bin</code> directory
+
+=== Build cluster version of the model to run on multiple computers over network ===
+
+Make sure you have MPI installed and configured. 
+For example, on RedHat (CentOS) you may need to load MPI module:<code>module load mpi/openmpi-x86_64</code>
+
+* download and unpack cluster version of openM++, i.e.:
+<pre>
+wget https://github.com/openmpp/main/releases/download/v1.8.3/openmpp_debian_mpi_20210304.tar.gz
+tar xzf openmpp_debian_mpi_20210304.tar.gz
+</pre>
+please notice name of cluster version archive has '''_mpi_''' in it, i.e. <code>openmpp_debian_mpi_20210304.tar.gz</code>
+
+* make executable and "publish" (create model.sqlite database file) of NewCaseBased test model:
+<pre>
+cd openmpp_debian_mpi_20210304/models/NewCaseBased/
+make RELEASE=1 OM_MSG_USE=MPI all publish
+</pre>
+
+* run 3 instances of NewCaseBased on 3 hosts to compute 16 subsamples using 4 threads
+<pre>
+cd ompp-linux/bin
+mpirun -n 3 -H omm,om1,om2 NewCaseBased_mpi -OpenM.Subvalues 16 -OpenM.Threads 4
+</pre>
+<pre>
+2017-06-06 20:15:12.0050 NewCaseBased
+2017-06-06 20:15:12.0173 NewCaseBased
+2017-06-06 20:15:12.0200 NewCaseBased
+2017-06-06 20:15:13.0148 Parallel run of 3 modeling processes, 4 thread(s) each
+2017-06-06 20:15:13.0162 Run: 102
+2017-06-06 20:15:13.0163 Get fixed and missing parameters
+2017-06-06 20:15:13.0163 Get scenario parameters
+2017-06-06 20:15:13.0164 compute derived parameters
+2017-06-06 20:15:13.0164 Initialize invariant entity data
+2017-06-06 20:15:13.0161 Run: 102
+..........
+2017-06-06 20:15:13.0224 member=0 write output tables - finish
+2017-06-06 20:15:13.0354 Done.
+2017-06-06 20:15:13.0352 Done.
+2017-06-06 20:15:13.0353 Done.
+</pre>
+
+You can use any of test models makefile, except of modelOne, as starting point to develop your own model.
+
