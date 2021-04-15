@@ -3,13 +3,13 @@
 * Download:
 ** desktop version: [https://github.com/openmpp/main/releases/latest binary files and source code openmpp_debian_YYYYMMDD.tar.gz]
 ** cluster version: [https://github.com/openmpp/main/releases/latest binary files and source code openmpp_debian_mpi_YYYYMMDD.tar.gz]
-* How to: [[Linux_Create_and_Debug_Model|create and debug models on Linux]]
+* How to: [[Linux-Create-and-Debug-Model|create and debug models on Linux]]
 
 It is recommended to start from desktop version of openM++. 
 
 You need to use cluster version of openM++ to run the model on multiple computers in your network, in cloud or HPC cluster environment. 
 OpenM++ is using [http://www.open-mpi.org/ MPI] to run the models on multiple computers. 
-Please check [[Model_Run_HowTo|Model Run: How to Run the Model]] page for more details.
+Please check [[Model-Run-HowTo|Model Run: How to Run the Model]] page for more details.
 
 === Build on Linux ===
 
