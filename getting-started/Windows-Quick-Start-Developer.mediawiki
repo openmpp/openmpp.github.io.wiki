@@ -62,7 +62,7 @@ At bottom Output window of Visual Studio you will see something like:
  ========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
 </pre>
 
-[[/images/Visual_studio_model_props_2020_08_25.png|frame|left|alt=Visual Studio Model Project Properties|Visual Studio Model Project Properties]]
+[[/images/Visual_studio_model_props_2020_08_25.png|alt=Visual Studio Model Project Properties]]
 <div style="clear: both"></div>
 
 '''If you getting build error MSB8036:'''
@@ -73,7 +73,7 @@ Install the required version of Windows SDK or change the SDK version in the pro
 </pre>
 then do either "Retarget solution" or use Visual Studio 2019 or or install Windows 8.1 SDK and UCRT SDK:
 
-[[/images/Vc2017_win_sdk81_20170503.png|frame|left|alt=Install Windows 8.1 SDK|Install Windows 8.1 SDK and UCRT SDK]]
+[[/images/Vc2017_win_sdk81_20170503.png|alt=Install Windows 8.1 SDK]]
 <div style="clear: both"></div>
 
 === Build cluster version of the model to run on multiple computers over network ===
