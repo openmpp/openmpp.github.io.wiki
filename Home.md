@@ -27,7 +27,7 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 * **Modgen**: [[Convert time-based model to openM++|Convert-time-based-Model-from-Modgen]]
 * [[Model Run Cycle: How model finds input parameters|Model-Run-Cycle]]
 * [Model Data Import-Export: How to Use dbcopy](https://godoc.org/github.com/openmpp/go/dbcopy)
-* [[Model Run Options and ini-file|Model-Run-Options]]
+* [[Model Run Options and ini-file|Model-Run-Options-and-ini-file]]
 * [[OpenM++ Compiler (omc) Run Options|Omc-Run-Options]]
 * [[Model Localization: Translation of model messages|Model-Localization]]
 * [[Model Output Expressions|Model-Output-Expressions]]

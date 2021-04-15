@@ -603,5 +603,3 @@ run_id      model_id    run_name                           sub_count   sub_start
 ----------  ----------  ---------------------------------  ----------  -----------  -------------  ------------------------
 11           1           ModelOne 2013-05-30 22:50:29.0447  4           4            4              2013-05-30 22:50:29.0447
 </pre>
-
-<keywords content="OpenM++, Open Source, Software, Statistics, Simulations, C++, MIT License" />

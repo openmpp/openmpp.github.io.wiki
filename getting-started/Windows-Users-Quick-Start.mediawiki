@@ -192,5 +192,3 @@ docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-r
 <pre>
 docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 mpiexec -n 8 NewCaseBased_mpi.exe -OpenM.Subvalues 64 -OpenM.Threads 4
 </pre>
-
-<keywords content="OpenM++, Open Source, Software, Statistics, Simulations, C++, MIT License" />
