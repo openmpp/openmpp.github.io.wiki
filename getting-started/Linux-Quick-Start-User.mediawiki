@@ -10,7 +10,7 @@ It is recommended to start from desktop version of openM++.
 
 You need to use cluster version of openM++ to run the model on multiple computers in your network, in cloud or HPC cluster environment. 
 OpenM++ is using [http://www.open-mpi.org/ MPI] to run the models on multiple computers. 
-Please check [[Model_Run_HowTo|Model Run: How to Run the Model]] page for more details.
+Please check [[Model-Run-HowTo|Model Run: How to Run the Model]] page for more details.
 
 You can use Docker containers to avoid installation of multiple additional components in your host computer.
 Because all necessary software will be installed in container your host system will be clean.
@@ -183,7 +183,7 @@ For explanation of:
   -v $HOME/models/bin:/home/models \
   -e OMPP_USER=models -e OMPP_GROUP=models -e OMPP_UID=$UID -e OMPP_GID=`id -g` \
 </pre>
-please take a look at [[Linux_use_Docker_to_get_latest_version#User_name.2C_user_ID.2C_group_ID.2C_home_directory|User, group, home_directory]] topic.
+please take a look at [[Linux-use-Docker-to-get-latest-version#User_name.2C_user_ID.2C_group_ID.2C_home_directory|User, group, home_directory]] topic.
 
 * run two instances of modelOne to compute 16 subsamples and 4 threads: 
 <pre>
