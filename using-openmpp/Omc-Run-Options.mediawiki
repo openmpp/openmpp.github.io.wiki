@@ -45,13 +45,11 @@ omc.exe -m RiskPaths -Omc.InputDir ../code -ini my-omc.ini
 </pre>
 would compile model <code>RiskPaths</code> source files: <code>../code/*.ompp</code> and <code>../../code/*.mpp</code> with some other options specified through my-omc.ini file.
 
-
 Omc do compile model source *.ompp and *.mpp files and create model.sqlite database with parameter values from *.odat, *.dat, *.csv and *.tsv files:
 <pre>
 omc.exe -m RiskPaths -i ../code -s Default -p ../parameters/Default
 </pre>
 Command above will read *.odat, *.dat, *.csv and *.tsv files from <code>../parameters/Default</code> directory and create <code>RiskPaths.sqlite</code> database with <code>Default</code> input set of parameters (<code>Default</code> scenario).
-
 
 It is possible to create multiple input sets of parameters (multiple scenarios) when you are building the model: 
 <pre>
@@ -97,8 +95,14 @@ Following rules applied to parameter CSV or TSV files:
 
 Following formats of CSV or TSV files supported:
 
+* CSV (or TSV) file with dimension(s) and parameter value(s)
+* CSV (or TSV) file with dimension(s) and multiple parameter sub-values
+* CSV or TSV files with IDs as dimension(s) items
+* CSV or TSV file with parameter values only, without dimensions
 
-'''CSV (or TSV) file with dimension(s) and parameter value(s)'''. Dimension items must be supplied as item "names", similar to <code>partition DISSOLUTION_DURATION</code> above. Or take a look into another example of two-dimensional parameter:
+==== CSV (or TSV) file with dimension(s) and parameter value(s) ====
+
+Dimension items must be supplied as item "names", similar to <code>partition DISSOLUTION_DURATION</code> above. Or take a look into another example of two-dimensional parameter:
 <pre>
 classification SEX //EN Sex
 {
@@ -129,7 +133,9 @@ MALE,   2021, 0.7
 * Line order in the file is not important and openM++ will sort it automatically.
 * If there some line(s) are missing then parameter value will be a default for that parameter type, for example: double NaN.
 
-'''CSV (or TSV) file with dimension(s) and multiple parameter sub-values''' (it can be used for uncertainty probabilistic analysis):
+==== CSV (or TSV) file with dimension(s) and multiple parameter sub-values ====
+
+It can be used for uncertainty probabilistic analysis, file example:
 <pre>
 sub_id, dim0,   dim1, param_value
  0,     FEMALE, 2019, 0.1
@@ -150,7 +156,9 @@ sub_id, dim0,   dim1, param_value
 * Sub value id's can be any integer values, for example: -1, 0, 4, 8, 12, 42. It must be integer but does not need to be positive or sequential. 
 * Fist sub value id in CSV file considered as "default" sub value for that parameter.
 
-'''CSV or TSV files with IDs''' instead of item names, for example SeparationDurationBaseline.id.csv:
+==== CSV or TSV files with IDs as dimension(s) items ====
+
+You can use dimension item ID instead of item names, for example SeparationDurationBaseline.id.csv:
 <pre>
 dim0, param_value
 0,    0.1995702
@@ -172,8 +180,9 @@ dim0, dim1, param_value
 </pre>
 Please notice file naming convention: <code>ParameterName.id.csv</code> or <code>ParameterName.id.tsv</code>
 
+==== CSV or TSV file with parameter values only ====
 
-'''CSV or TSV file with parameter values only''', without dimensions, for example SeparationDurationBaseline.value.csv:
+File conatin only paramete value(s) without dimensions, for example SeparationDurationBaseline.value.csv:
 <pre>
   0.1995702, 0.1353028, 0.1099149, 0.0261186, 0.0456905 
 </pre>
