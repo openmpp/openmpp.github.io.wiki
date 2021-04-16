@@ -54,7 +54,7 @@ DO NOT USE this in production, please use modeling task instead.
 
 === Python script ===
 
-<pre>
+```python
 #
 # Python integration example using NewCaseBased model:
 #   loop over MortalityHazard parameter 
@@ -184,5 +184,5 @@ plt.plot(mortalityData, lifeDurationData, 'ro', ls='-')
 plt.xlabel('Mortality Hazard')
 plt.ylabel('Duration of Life')
 plt.show()
-</pre>
+```
 
