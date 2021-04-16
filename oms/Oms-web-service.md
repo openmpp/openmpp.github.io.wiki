@@ -10,7 +10,7 @@ That makes integration with openM++ very easy.
 OpenM++ web-service does not required any installation. It can be run with default settings from command-line prompt.
 
 To start openM++ web-service on Windows:
-* download and unzip openM++ (https://github.com/openmpp/main/releases/latest binaries) into C:\SomeDir\
+* download and unzip openM++ https://github.com/openmpp/main/releases/latest binaries into C:\SomeDir\
 * run oms from command-line: 
 ```
 C:
@@ -81,7 +81,7 @@ Following options supported by oms:
 ```
 
 There are many common options, e.g.: `-OpenM.LogToFile` which can be used with any openM++ executable: models, complier, dbcopy.
-Please check [[Model-Run-Options|openM++ ini-files and command-line arguments]] page.
+Please check [[openM++ ini-files and command-line arguments|Model-Run-Options]] page.
 
 *Note:*
 *We recommend to use normal Windows command line cmd.exe. If you are using Windows PowerShell then it may be necessary to put "quotes" around command line options, e.g:*
@@ -89,7 +89,7 @@ Please check [[Model-Run-Options|openM++ ini-files and command-line arguments]] 
 oms.exe "-oms.ApiOnly"
 ```
 
-Clients of oms web-service can retrieve configuration by calling [[Oms-API-GET-service-config|GET web-service configuration]].
+Clients of oms web-service can retrieve configuration by calling [[GET web-service configuration|Oms-API-GET-service-config]].
 Response to that call also contain environment variables which names started from `OM_CFG_` prefix.
 For example openM++ UI uses following server variables:
 ```
