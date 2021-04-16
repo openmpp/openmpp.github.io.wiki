@@ -20,12 +20,12 @@ For most recent RedHat 8 / CentOS 8 please follow [[CentOS-8-use-Docker|CentOS 8
 You can download openM++ images from Docker Hub:
 
 * to run openM++ models pull: <code>docker pull openmpp/openmpp-run:debian</code>
-** Docker Hub description: [[https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:debian]]
-** GitHub: [[https://github.com/openmpp/docker source code and Dockerfile]]
+** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:debian]
+** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
 
 * to build latest version of openM++ and re-build your models: <code>docker pull openmpp/openmpp-build:debian</code>
-** Docker Hub description: [[https://hub.docker.com/r/openmpp/openmpp-build openmpp/openmpp-build:debian]]
-** GitHub: [[https://github.com/openmpp/docker source code and Dockerfile]]
+** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-build openmpp/openmpp-build:debian]
+** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
 
 === User name, user ID, group ID, home directory ===
 
