@@ -108,7 +108,7 @@ using namespace std;
 
 === OpenM++ ini-file run options ===
 
-To specify name of ini-file you can use <code>-s</code> or <code>-ini</code> or <code>-OpenM.IniFile</code> command line option. Please see [[Ini_File_Format|OpenM++ ini-file format]] to find out more about ini-file structure supported by openM++.
+To specify name of ini-file you can use <code>-s</code> or <code>-ini</code> or <code>-OpenM.IniFile</code> command line option. Please see [[Ini-File-Format|OpenM++ ini-file format]] to find out more about ini-file structure supported by openM++.
 
 Example of model ini-file:
 <pre>
