@@ -345,7 +345,7 @@ Set breakpoint(s):
 
 To inspect model parameters add Watch variable:
 
-[[/images/vscode/vs_code_mac2_debug_parameter_value.png|alt=View RiskPaths model parameters in VSCode]]
+[[/images/vscode/vs_code_mac2_debug_parameter_value_2020_08_12.png|alt=View RiskPaths model parameters in VSCode]]
 
 === Start model UI on MacOS from VSCode ===
 
