@@ -184,7 +184,7 @@ Expected output:
 
 === Build Go utilities ===
 
-* setup Go envirnment as described at: [[OpenMpp-Setup_Development-Environment|Setup Development Environment]].
+* setup Go envirnment as described at: [[OpenMpp-Setup-Development-Environment|Setup Development Environment]].
 * initial checkout and compile Go utilities:
 <pre>
 cd go_workspace
