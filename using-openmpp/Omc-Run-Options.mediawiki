@@ -45,11 +45,13 @@ omc.exe -m RiskPaths -Omc.InputDir ../code -ini my-omc.ini
 </pre>
 would compile model <code>RiskPaths</code> source files: <code>../code/*.ompp</code> and <code>../../code/*.mpp</code> with some other options specified through my-omc.ini file.
 
+
 Omc do compile model source *.ompp and *.mpp files and create model.sqlite database with parameter values from *.odat, *.dat, *.csv and *.tsv files:
 <pre>
 omc.exe -m RiskPaths -i ../code -s Default -p ../parameters/Default
 </pre>
 Command above will read *.odat, *.dat, *.csv and *.tsv files from <code>../parameters/Default</code> directory and create <code>RiskPaths.sqlite</code> database with <code>Default</code> input set of parameters (<code>Default</code> scenario).
+
 
 It is possible to create multiple input sets of parameters (multiple scenarios) when you are building the model: 
 <pre>
@@ -94,6 +96,7 @@ Following rules applied to parameter CSV or TSV files:
 * if scenario directory contains some .dat file with parameter values and also ParameterName.csv then CSV values do override .dat values. That allow you to quickly adjust parameters values by simply dropping CSV files into scenario directory without changing any .dat files.
 
 Following formats of CSV or TSV files supported:
+
 
 '''CSV (or TSV) file with dimension(s) and parameter value(s)'''. Dimension items must be supplied as item "names", similar to <code>partition DISSOLUTION_DURATION</code> above. Or take a look into another example of two-dimensional parameter:
 <pre>
@@ -168,6 +171,7 @@ dim0, dim1, param_value
 1,    2,    0.7
 </pre>
 Please notice file naming convention: <code>ParameterName.id.csv</code> or <code>ParameterName.id.tsv</code>
+
 
 '''CSV or TSV file with parameter values only''', without dimensions, for example SeparationDurationBaseline.value.csv:
 <pre>
