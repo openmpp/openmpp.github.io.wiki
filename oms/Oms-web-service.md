@@ -1,11 +1,11 @@
-*** What is openM++ web-service
+### What is openM++ web-service
 
 OpenM++ web-service (oms) is a JSON web-service written in Go and used from openM++ UI JavaScript.
 Today most of popular development platforms (.NET, Java, Python, Perl, R, JavaScript, etc.) 
 with only few lines of code allow to create HTTP client and send-receive JSON data. 
 That makes integration with openM++ very easy. 
 
-*** How to start openM++ web-service
+### How to start openM++ web-service
 
 OpenM++ web-service does not required any installation. It can be run with default settings from command-line prompt.
 
@@ -107,7 +107,7 @@ If you want only "pure" web-service mode without UI then use:
 oms -oms.ApiOnly
 ```
 
-**** Oms directory structure and log options
+#### Oms directory structure and log options
 
 Following directory structure expected by default:
 ```
@@ -144,11 +144,11 @@ oms -OpenM.LogUseDailyStamp -OpenM.LogToFile
 oms -OpenM.LogUseDailyStamp -OpenM.LogFilePath log/oms.log
 ```
 
-*** Arguments of web-service methods
+### Arguments of web-service methods
 
 Following arguments most often used in web-service methods:
 
-**** :model - model digest or model name
+#### :model - model digest or model name
 
 Example of method:
 ```
@@ -163,7 +163,7 @@ http://localhost:4040/api/model/modelOne
 
 Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model. It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
 
-**** :run - model run or model task run
+#### :run - model run or model task run
 
 Example of method:
 ```
@@ -186,7 +186,7 @@ Model run can be identified by run digest or run stamp or run name. It is recomm
 If run stamp not specified then it is automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123. 
 It is also possible to use run name, which is more human readable than digest, but if there are multiple runs with same name in database than result is undefined.
 
-**** :lang - language code
+#### :lang - language code
 
 Example of method:
 ```
@@ -204,7 +204,7 @@ Language code can be a model language (ex.: EN, FR) or any MIME language (see [h
 Result returned in best matched language supported by model. For example for en_US result is model language EN, if model supported EN language. 
 If no such language then result is in default model language or can be empty.
 
-**** :set - set of input data (a.k.a. workset)
+#### :set - set of input data (a.k.a. workset)
 
 Method examples:
 ```
@@ -221,7 +221,7 @@ curl -v -X POST http://localhost:4040/api/model/modelOne/workset/modelOne_set/re
 Workset is a set of model input parameters (a.k.a. "scenario" input) and it used to run the model
 Each model workset uniquely identified by name.
 
-**** :task - modeling task
+#### :task - modeling task
 
 Method examples:
 ```
@@ -237,7 +237,7 @@ curl -v http://localhost:4040/api/model/modelOne/task/taskOne/text/lang=fr_CA
 Modeling task consists of multiple input data sets (a.k.a. worksets or scenarios in Modgen).
 Task can be used to run the model in batch mode.
 
-**** :profile - set of key-value options
+#### :profile - set of key-value options
 
 Method examples:
 ```
@@ -255,9 +255,9 @@ Profile is a set of key-value options and it used to run the model.
 Each profile uniquely identified by profile name.
 Each profile can include multiple key-value options.
 
-*** Results of web-service methods
+### Results of web-service methods
 
-**** Run status
+#### Run status
 
 Model run status and task run status may contain one of the following values:
 ```
