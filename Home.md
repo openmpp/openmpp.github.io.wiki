@@ -31,6 +31,7 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 * [[OpenM++ Compiler (omc) Run Options|Omc-Run-Options]]
 * [[Model Localization: Translation of model messages|Model-Localization]]
 * [[Model Output Expressions|Model-Output-Expressions]]
+* [[OpenM++ ini-file format|Ini-File-Format]]
 * [[Ompp-UI: openM++ user interface|Ompp-UI-User-Interface]]
 * [[Ompp-UI Localization: Translation of openM++ UI|Ompp-UI-Localization]]
 
@@ -59,11 +60,10 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 
 ### OpenM++ Development
 
-* [[Quick Start for OpenM++ Developers|Quick-Start-OpenM-Developer]]
-* [[Setup Development Environment|Setup-Development-Environment]]
-* [[OpenM++ ini-file format|Ini-File-Format]]
-* [[OpenM++ HPC cluster: Test Lab|HPC-Test-Lab]]
-* [[Development Notes: Defines, UTF-8, Databases, etc.|Development-Notes]]
+* [[Quick Start for OpenM++ Developers|OpenMpp-Quick-Start-OpenM-Developer]]
+* [[Setup Development Environment|OpenMpp-Setup-Development-Environment]]
+* [[OpenM++ HPC cluster: Test Lab|OpenMpp-HPC-Test-Lab]]
+* [[Development Notes: Defines, UTF-8, Databases, etc.|OpenMpp-Development-Notes]]
 
 ### OpenM++ Design, Roadmap and Status
 
