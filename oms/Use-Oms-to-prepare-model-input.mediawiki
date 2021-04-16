@@ -5,12 +5,11 @@ OpenM++ provides multiple different ways to supply input parameters and run the 
 * [[Model-Run-HowTo|Model Run: How to Run the Model]].
 
 You don't have to do any programming or database operations in order to provide model input parameters, you can:
-* [[Model-Run-and-Parameters#How-model-finds-input-parameters:-Value-as-command-line-argument|provide parameter value as command line argument]]
-* [[Model-Run-and-Parameters#How_model-finds-input-parameters:-Default|run model with default workset (default "scenario")]]
-* [[Model-Run-and-Parameters#How_model-finds-input-parameters:-Input-set-name-or-Id|use workset name ("scenario" name) to run the model]]
-* [[Model-Run-and-Parameters#How-model-finds-input-parameters:-Sub-values_.5B0.2C-N-1.5D-as-command-line-argument|use sub-values (sub-sample number) as input parameter value]]
-* [[Model-Run-and-Parameters#How-model-finds-input-parameters:-Value-inside-of-ini.file|use ini-file to provide model parameters]]
-* [[Model-Run-and-Parameters#How-model-finds-input-parameters:-Csv-file|supply parameter values as csv-file(s)]]
+* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Value_as_command_line_argument|provide parameter value as command line argument]]
+* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Default|run model with default workset (default "scenario")]]
+* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Input_set_name_or_Id|use workset name ("scenario" name) to run the model]]
+* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Value_inside_of_inifile|use ini-file to provide model parameters]]
+* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Csv_file|supply parameter values as csv-file(s)]]
 
 Also following API available for advanced parameter manipulation and output results processing:
 
