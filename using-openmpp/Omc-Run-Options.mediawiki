@@ -1,0 +1,309 @@
+There are a number of options which control model compilation and publishing.  The most frequently used are:
+* model name
+* input directory containing model .ompp or .mpp source files
+* input directory with model parameters (a.k.a. "scenario" .dat files or parameters .csv files)
+* input scenario name
+
+OpenM++ compiler (omc) gets run options in following order:
+* as command line arguments
+* from options ini-file
+* use default values
+
+Following options supported by omc command line:
+* <code>-Omc.ModelName</code>     name/of/model/executable, e.g. RiskPaths
+* <code>-Omc.ScenarioName</code>  name/of/base/scenario, e.g. Base, it can be list of names
+* <code>-Omc.InputDir</code>      input/dir/to/find/source/files
+* <code>-Omc.OutputDir</code>     output/dir/to/place/compiled/cpp_and_h_and_sql/files
+* <code>-Omc.UseDir</code>        use/dir/with/ompp/files
+* <code>-Omc.ParamDir</code>      input/dir/to/find/parameter/files/for/scenario, it can be list of directories
+* <code>-Omc.FixedDir</code>      input/dir/to/find/fixed/parameter/files/
+* <code>-Omc.CodePage</code>      code page for converting source files, e.g. windows-1252
+* <code>-Omc.SqlDir</code>        sql/script/dir to create SQLite database
+* <code>-Omc.SqlPublishTo</code>  create sql scripts to publish in SQLite,MySQL,PostgreSQL,MSSQL,Oracle,DB2, default: SQLite
+* <code>-OpenM.IniFile</code>     some/optional/omc.ini
+* <code>-Omc.TraceScanning</code> detailed tracing from scanner
+* <code>-Omc.TraceParsing</code>  detailed tracing from parser
+* <code>-Omc.MessageLanguage</code>    language to display output messages, default: user environment settings
+* <code>-Omc.MessageFnc</code>     localized message functions, default: LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit
+* <code>-Omc.SqlDir</code>         sql/script/dir to create SQLite database
+* <code>-Omc.SqlPublishTo</code>   create sql scripts to publish in SQLite,MySQL,PostgreSQL,MSSQL,Oracle,DB2, default: SQLite
+
+Or you can use short form of command line arguments:
+* <code>-m</code> short form of <code>-Omc.ModelName</code>
+* <code>-s</code> short form of <code>-Omc.ScenarioName</code>
+* <code>-i</code> short form of <code>-Omc.InputDir</code>
+* <code>-o</code> short form of <code>-Omc.OutputDir</code>
+* <code>-u</code> short form of <code>-Omc.UseDir</code>
+* <code>-p</code> short form of <code>-Omc.ParamDir</code>
+* <code>-f</code> short form of <code>-Omc.FixedDir</code>
+* <code>-ini</code> short form of <code>-OpenM.IniFile</code>
+
+Each option has unique key string associated with it, i.e.: <code>Omc.InputDir</code>.
+You can use this key to specify command line argument or as ini-file Section.Key entry. For example:
+<pre>
+omc.exe -m RiskPaths -Omc.InputDir ../code -ini my-omc.ini
+</pre>
+would compile model <code>RiskPaths</code> source files: <code>../code/*.ompp</code> and <code>../../code/*.mpp</code> with some other options specified through my-omc.ini file.
+
+Omc do compile model source *.ompp and *.mpp files and create model.sqlite database with parameter values from *.odat, *.dat, *.csv and *.tsv files:
+<pre>
+omc.exe -m RiskPaths -i ../code -s Default -p ../parameters/Default
+</pre>
+Command above will read *.odat, *.dat, *.csv and *.tsv files from <code>../parameters/Default</code> directory and create <code>RiskPaths.sqlite</code> database with <code>Default</code> input set of parameters (<code>Default</code> scenario).
+
+It is possible to create multiple input sets of parameters (multiple scenarios) when you are building the model: 
+<pre>
+omc.exe -m RiskPaths -i ../code -s Default,Other -p ../parameters/Default,../parameters/other/dir
+</pre>
+Above command will create two input sets of parameters:
+* scenario <code>Default</code> from *.dat, *.odat, *.csv and *.tsv files in <code>../parameters/Default</code> directory
+* scenario <code>Other</code> from *.csv and *.tsv files in <code>../parameters/other/dir</code>
+
+Please notice: additional scenario directory can contain only CSV or TSV files and not .dat or .odat files. 
+
+=== How to use CSV or TSV files for input parameters values ===
+
+You can use CSV or TSV files to supply input parameters for you model. For example, if RiskPaths model has <code>SeparationDurationBaseline</code>parameter:
+<pre>
+partition DISSOLUTION_DURATION	//EN Duration since union dissolution
+{
+  2, 6, 10, 15
+};
+..........
+// Separation Duration Baseline of 2nd Formation
+double	SeparationDurationBaseline[DISSOLUTION_DURATION] = {
+  0.1995702, 0.1353028, 0.1099149, 0.0261186, 0.0456905 
+};
+</pre>
+then you can supply parameter values from <code>RiskPaths/parameters/RiskPths.dat</code> or from <code>RiskPaths/parameters/SeparationDurationBaseline.csv</code>:
+<pre>
+dim0,      param_value
+"(-∞,2)",  0.1995702
+"[2,6)",   0.1353028
+"[6,10)",  0.1099149
+"[10,15)", 0.0261186
+"[15,∞)",  0.0456905
+</pre>
+
+Following rules applied to parameter CSV or TSV files:
+* file name must same as parameter name, which is <code>SeparationDurationBaseline</code> in example above
+* it can be parameter.csv with comma-separated values or parameter.tsv with tab-separated values
+* if dimension item name or parameter value contains comma then it must be "quoted"
+* header line of the file must contain dimension names and "param_value", for example: <code>dim0,otherDim,dim3,param_value</code>
+* (optional) if parameter has multiple sub-values then header line must start with "sub_id" (see example below)
+* if scenario directory contains some .dat file with parameter values and also ParameterName.csv then CSV values do override .dat values. That allow you to quickly adjust parameters values by simply dropping CSV files into scenario directory without changing any .dat files.
+
+Following formats of CSV or TSV files supported:
+
+'''CSV (or TSV) file with dimension(s) and parameter value(s)'''. Dimension items must be supplied as item "names", similar to <code>partition DISSOLUTION_DURATION</code> above. Or take a look into another example of two-dimensional parameter:
+<pre>
+classification SEX //EN Sex
+{
+  FEMALE,
+  MALE
+};
+range YEAR //EN Year
+{
+  2019,
+  2021
+};
+............
+double GenderByYearRatio[SEX][YEAR] = {
+  0.1, (2)0.2, 0.5, 0.6, 0.7
+};
+</pre>
+
+GenderByYearRatio.csv file:
+<pre>
+dim0,   dim1, param_value
+FEMALE, 2019, 0.1
+FEMALE, 2020, 0.2
+FEMALE, 2021, 0.2
+MALE,   2019, 0.5
+MALE,   2020, 0.6
+MALE,   2021, 0.7
+</pre>
+* Line order in the file is not important and openM++ will sort it automatically.
+* If there some line(s) are missing then parameter value will be a default for that parameter type, for example: double NaN.
+
+'''CSV (or TSV) file with dimension(s) and multiple parameter sub-values''' (it can be used for uncertainty probabilistic analysis):
+<pre>
+sub_id, dim0,   dim1, param_value
+ 0,     FEMALE, 2019, 0.1
+ 0,     FEMALE, 2020, 0.2
+ 0,     FEMALE, 2021, 0.2
+ 0,     MALE,   2019, 0.5
+ 0,     MALE,   2020, 0.6
+ 0,     MALE,   2021, 0.7
+ 1,     FEMALE, 2019, 1.1
+ 1,     FEMALE, 2020, 1.2
+ 1,     FEMALE, 2021, 1.2
+ 1,     MALE,   2019, 1.5
+ 1,     MALE,   2020, 1.6
+ 1,     MALE,   2021, 1.7
+...........
+</pre>
+* Header line must start with "sub_id" in order to indicate presnse of sub values in parameter.csv file.
+* Sub value id's can be any integer values, for example: -1, 0, 4, 8, 12, 42. It must be integer but does not need to be positive or sequential. 
+* Fist sub value id in CSV file considered as "default" sub value for that parameter.
+
+'''CSV or TSV files with IDs''' instead of item names, for example SeparationDurationBaseline.id.csv:
+<pre>
+dim0, param_value
+0,    0.1995702
+1,    0.1353028
+2,    0.1099149
+3,    0.0261186
+4,    0.0456905
+</pre>
+
+GenderByYearRatio.id.csv:
+<pre>
+dim0, dim1, param_value
+0,    0,    0.1
+0,    1,    0.2
+0,    2,    0.2
+1,    0,    0.5
+1,    1,    0.6
+1,    2,    0.7
+</pre>
+Please notice file naming convention: <code>ParameterName.id.csv</code> or <code>ParameterName.id.tsv</code>
+
+'''CSV or TSV file with parameter values only''', without dimensions, for example SeparationDurationBaseline.value.csv:
+<pre>
+  0.1995702, 0.1353028, 0.1099149, 0.0261186, 0.0456905 
+</pre>
+
+GenderByYearRatio.value.csv:
+<pre>
+  0.1, 0.2, 0.2,
+  0.5,
+  0.6, 0.7
+</pre>
+* Please notice file naming convention: <code>ParameterName.value.csv</code> or <code>ParameterName.value.tsv</code>
+* Parameter values order in the file is must be exactly the same as it is in .dat file.
+* Also, similar to c++ initialization and parameter.dat file, it is not important how may values are or each line.
+
+=== Omc ini-file options ===
+
+To specify name of ini-file you can use <code>-ini</code> or <code>-OpenM.IniFile</code> command line option. Please see [[Ini-File-Format|OpenM++ ini-file format]] to find out more.
+
+Example of omc ini-file:
+
+<pre>
+;
+; This is an example of omc.ini options file
+;
+
+;
+; Omc-specific options
+;
+[Omc]
+
+;
+; model name, it must be specified either on command line or here
+; no default value
+;
+; ModelName = NewCaseBased
+
+;
+; input directory to get source .ompp or .mpp files to compile
+; default = current directory
+;
+; InputDir = ./code
+
+;
+; output directory to place generated .cpp and .h files for the model
+; default = current directory
+;
+; OutputDir = ../build/NewCaseBased
+
+;
+; use directory to resolve 'use' statements
+; default = directory/of/omc.exe/../use/
+;
+; UseDir = ../../use
+
+;
+; name of default set of input parameters (a.k.a. base scenario data)
+; it can be multiple names separated by comma or semicolon
+;
+; default = Default
+;
+; ScenarioName = Default
+; ScenarioName = Default,Other,Test
+
+;
+; parameter directory to get source .dat or .csv files to publish a scenario
+; it can be multiple directories separated by comma or semicolon
+; 
+; default = Default
+;
+; ParamDir = parameters/Default
+; ParamDir = parameters/Default,parameters/Other/dir,parameters/some/Test
+
+;
+; fixed directory to get source .dat files with fixed parameter values
+; default = Fixed
+;
+; FixedDir = parameters/Fixed
+
+;
+; directory where common sql scripts located (used to create SQLite database)
+; default = directory/of/omc.exe/../sql/
+;
+; SqlDir = ../../sql         sql/script/dir to create SQLite database
+
+;
+; database providers comma-separated list
+; supported providers: SQLite,MySQL,PostgreSQL,MSSQL,Oracle,DB2
+; default: SQLite
+;
+; SqlPublishTo = SQLite
+
+;
+; code page for converting source files into utf-8
+; default on Linux: utf-8 (no conversion)
+; default on Windows: current user code page, e.g.: windows-1252
+;
+; CodePage = windows-1252
+
+; language to display output messages
+; default: Windows Control Panel or Linux LANG 
+;
+; messageLang = en-CA
+
+;
+; localized message functions
+; first argument of the Function("const char * message",...) translated into other language
+; by lookup in omc.message.ini where "message" = "translated message"
+; default: LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit
+;
+; MessageFnc = LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit
+
+;
+; Common openM++ run options supported by omc
+;
+[OpenM]
+
+;
+; log settings:
+; log can be enabled/disabled for 3 independent streams:
+;   console         - cout stream
+;   "last run" file - log file with specified name, truncated on every compiler run
+;   "stamped" file  - log file with unique name, created for every compiler run
+;
+; "stamped" name produced from "last run" name by adding time-stamp and pid-stamp, i.e.:
+;   omc.log => omc.2012_08_17_16_04_59_148.1234.log
+;
+
+LogToConsole     = true       ; log to console
+LogNoMsgTime     = true       ; if true then do not prefix log messages with date-time
+; LogToFile        = true     ; log to file
+; LogToStampedFile = true     ; log to "stamped" file
+; LogUseTimeStamp  = true     ; use time-stamp in log "stamped" file name
+; LogUsePidStamp   = true     ; use pid-stamp in log "stamped" file name
+; LogFilePath      = omc.log  ; log file path, default = current/dir/omc.log 
+; LogSql           = true       ; debug only: log sql statements (reserved, but not used by omc)
+
+</pre>

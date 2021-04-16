@@ -25,7 +25,7 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 * **MacOS**: [[Create and Debug Models|MacOS-Create-and-Debug-Model|]]
 * **Modgen**: [[Convert case-based model to openM++|Convert-case-based-Model-from-Modgen]]
 * **Modgen**: [[Convert time-based model to openM++|Convert-time-based-Model-from-Modgen]]
-* [[Model Run Cycle: How model finds input parameters|Model-Run-Cycle]]
+* [[Model Run: How model finds input parameters|Model-Run-and-Parameters]]
 * [Model Data Import-Export: How to Use dbcopy](https://godoc.org/github.com/openmpp/go/dbcopy)
 * [[Model Run Options and ini-file|Model-Run-Options-and-ini-file]]
 * [[OpenM++ Compiler (omc) Run Options|Omc-Run-Options]]

@@ -1,0 +1,135 @@
+=== Where is OpenM++ ===
+
+* Download desktop version: [https://github.com/openmpp/main/releases/latest openmpp_win_YYYYMMDD.zip binary files and source code]
+* Documentation: [[Windows-Quick-Start-Developer|Windows: Quick Start for Developers]]
+
+=== Before you begin ===
+
+Download and unzip openM++ [https://github.com/openmpp/main/releases/latest Windows desktop binaries] into any directory, for example: C:\openmpp_win_20210112\
+
+=== Create New Model ===
+
+* create new directory for your model under models subfolder i.e.: <code>C:\openmpp_win_20210112\models\MyModel</code>. It is not required, but recommended to have folder name same as your model name.
+* copy one of the test model VC++ project files into your model subfolder, i.e.: from <code>C:\openmpp_win_20210112\models\NewCaseBased\ompp\*</code> into <code>C:\openmpp_win_20210112\models\MyModel\ompp</code>
+* copy your model files <code>*.ompp *.mpp</code> and <code>custom.h</code> files into <code>C:\openmpp_win_20210112\models\MyModel\code\</code> subfolder
+* copy your data files <code>*.odat *.dat</code> files into <code>C:\openmpp_win_20210112\models\MyModel\parameters\Default\</code> subfolder
+* start Visual Studio and open <code>C:\openmpp_win_20210112\models\MyModel\ompp\Model.vcxproj</code> project
+* save your new <code>Model.sln</code> solution
+* build your model
+
+You can set model name of your new model using Visual Studio menu: Project -> Properties -> Configuration Properties -> OpenM++ -> Name -> Model Name: MyModel or by editing <code>C:\openmpp_win_20210112\models\MyModel\ompp\Model.props</code> in Notepad:
+<pre>
+<MODEL_NAME>MyModel</MODEL_NAME>
+</pre>
+[[/images/visual_studio/vs_set_model_name_2021_03_29.png|alt=Set model name in Visual Studio Project Properties]]
+<div style="clear: both"></div>
+
+=== Create multiple input sets of parameters (multiple scenarios) ===
+
+In example above we were creating only one "Default" scenario for our model from *.dat files in <code>parameters/Default</code> directory. It is also possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
+* go to menu: Project -> Properties -> Configuration Properties -> OpenM++
+* change: Names -> Scenario Names -> Default;Other
+* change: Folders -> Scenario Parameter Folders -> ..\parameters\Default;..\parameters\Other
+* Rebuild the project
+
+As result you will create two input sets of parameters in the model.sqlite database:
+* scenario "Default" from *.dat, *.odat, *.csv and *.tsv files in <code>..\parameters\Default</code> directory
+* scenario "Other" from *.csv and *.tsv files in <code>..\parameters\Other</code> directory
+
+'''Please notice:''' additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
+
+To find out more about CSV and TSV parameter files please read: [[Omc-Run-Options#How-to-use-CSV-or-TSV-files-for-input-parameters-values|How to use CSV or TSV files for input parameters values]]
+
+[[/images/visual_studio/visual_studio_multiple_scenarios_2020_07_30.png|alt=Visual Studio Multiple Scenarios Project Properties]]
+<div style="clear: both"></div>
+
+=== Debug your Model === 
+
+* build your model as described above
+* open any model.ompp or *.mpp file and put breakpoint in it
+* start debugger
+* to inspect model parameters go to Watch tab and do "Add item to watch"
+
+[[/images/visual_studio/visual_studio_win_debug_parameter_value_2020_08_12.png|alt=View RiskPaths model parameters in Visual Studio]]
+
+=== Debug Model with microdata files === 
+
+If your model using microdata file(s) and in the model code you do open microdata file using environment variable path:
+<pre>
+  input_csv in_csv;
+  in_csv.open("$OM_ROOT/models/microdata/StartingPopulation_SI_2018.csv");
+  ............
+</pre>
+then you need to export environment variable <code>OM_ROOT</code> into your debugging environment.
+For example, if your openM++ location is: <code>C:\openmpp-mix</code> then: <code>OM_ROOT=C:\openmpp-mix</code>.
+Or, to make it independent from hard coded openM++ installation path, you can set it relative to your project directory: <code>OM_ROOT=$(ProjectDir)..\..\..\</code>:
+
+[[/images/visual_studio/vs_set_OM_ROOT-1-2021-01-31.png|alt=Set OM_ROOT environment variable in Visual Studio project]]
+[[/images/visual_studio/VisualStudio_set_OM_ROOT_2-2021-01-25.png|alt=Define OM_ROOT environment variable in Visual Studio project]]
+
+=== Debug model c++ code === 
+
+By default model compiled to debug only *.ompp and *.mpp source files, not a model c++ code.
+Assuming you have openM++ installed in <code>C:\openmpp_win_20210112</code> directory then model <code>Chapter5</code> *.cpp and *.h source files are located in <code>C:\openmpp_win_20210112\models\Chapter5\ompp\src</code> folder:
+
+[[/images/visual_studio/vs_debug_cpp_Chapter5_src_2021-01-26.png|alt=Model c++ source files on Windows]]
+
+In order to debug model c++ code do following:
+
+* go to menu: Project -> Properties -> Configuration Properties -> OpenM++ -> Disable generation of #line directives = Yes
+
+[[/images/visual_studio/vs_debug_cpp_Chapter5_props_2021-01-26.png|alt=Visual Studio: disable #line directives]]
+
+* Rebuild the model project by going to menu Build -> Rebuild Solution
+* put debug breakpoints at the <code>om_developer.cpp RunSimulation()</code> or other entry points of your choice, e.g.: <code>om_definitions.cpp RunModel()</code>
+* start debugger
+
+[[/images/visual_studio/model_debug_vstudio_20170605.png|alt=Debug model in Visual Studio]]
+
+=== Use AddressSanitizer to catch memory violation bugs === 
+
+Starting from version 16.9 Visual Studio include [https://docs.microsoft.com/en-us/cpp/sanitizers/asan?view=msvc-160 AddressSanitizer] tool which allow to catch most of memory violation bugs.
+For example:
+<pre>
+int x[10];
+int main (int argc, char ** argv)
+{
+    x[20] = 20;  // error: global buffer overflow
+    ........
+}
+</pre>
+
+If you want to add AddressSanitizer to your existing pre-version 16.9 Visual Studio installation start Visual Studio Installer, choose '''Modify''' and select "C++ AddressSanitizer":
+
+[[/images/visual_studio/vs_setup_asan_2021_03_26.png|alt=Add AddressSanitizer to existing Visual Studio installation]]
+
+To build your model with AddressSanitizer do following:
+* exit from Visual Studio
+* copy your existing model project to some backup location:
+<pre>
+copy C:\openmpp_win_20210112\models\MyModel\ompp\Model.vcxproj* C:\my\safe\place\
+</pre>
+* copy AddressSanitizer version of model project. For example if openM++ installed into <code>C:\openmpp_win_20210112</code> directory and your model directory is <code>MyModel</code> then do:
+<pre>
+copy C:\openmpp_win_20210112\props\ompp-asan\Model.vcxproj C:\openmpp_win_20210112\models\MyModel\ompp\
+copy C:\openmpp_win_20210112\props\ompp-asan\Model.vcxproj.filters C:\openmpp_win_20210112\models\MyModel\ompp\
+</pre>
+* start Visual Studio, open your model openM++ solution <code>C:\openmpp_win_20210112\models\MyModel\MyModel-ompp.sln</code>
+* '''Important: clean existing model build.''' You can do it by Menu -> Build -> Clean Solution
+* build your model
+
+Now you can run your model from Visual Studio as usually, with or without debugger.
+
+To run model.exe with AddressSanitizer from command line (outside of Visual Studio) use VS 2019 Native Tools command prompt:
+* open command line prompt
+* set 64 or 32 bit environment:
+** "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat"
+** "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat"
+* run your model.exe:
+<pre>
+cd \openmpp_win_20210112\models\MyModel\ompp\bin
+MyModel64D.exe
+</pre>
+
+Restore your original Model project from <code>C:\my\safe\place\Model.vcxproj*</code> after you done with AddressSanitizer.
+

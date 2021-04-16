@@ -125,14 +125,14 @@ tar xzf om.tar.gz
 
 Start Xcode and open any example model workspace, for example: <code>~/openmpp_mac_20200621/models/NewCaseBased/Model.xcworkspace</code>
 
-[[/images/xcode_1_open_model_workspace_2020_05_20.png|alt=Open NewCaseBased example model using Xcode]]
+[[/images/xcode/xcode_1_open_model_workspace_2020_05_20.png|alt=Open NewCaseBased example model using Xcode]]
 
 Use menu to select Product -> Scheme -> NewCaseBased:
 
 ''Known issue:''
 ''Xcode UI may not update check mark on selected scheme. To fix it go to Product -> Scheme -> Manage Schemes and use mouse to drag any scheme to move it up or down.''
 
-[[/images/xcode_4_product_scheme_model_2020_05_20.png|alt=Select NewCaseBased example model Scheme]]
+[[/images/xcode/xcode_4_product_scheme_model_2020_05_20.png|alt=Select NewCaseBased example model Scheme]]
 
 Build, debug and run openM++ example model(s) using Xcode.
 
@@ -140,7 +140,7 @@ Open model UI (beta) to update parameters, run the model and view results.
 To start model UI after build completed please change Model.xcconfig variable START_OMPP_UI to "1" or "true" or "yes" (case-sensitive). 
 Please see details at: [[Ompp-UI-User-Interface#Start_model_UI_on_MacOS_from_Xcode|Start model UI on MacOS from Xcode]]
 
-[[/images/xcode_9_model_ui_2020_06_19.png|frame|none|alt=Run RiskPaths model UI from Xcode]]
+[[/images/xcode/xcode_9_model_ui_2020_06_19.png|frame|none|alt=Run RiskPaths model UI from Xcode]]
 
 === Install VSCode ===
 
@@ -160,7 +160,7 @@ It is convenient to use the same Visual Studio Code IDE if you need to develop o
 }
 </pre>
 
-[[/images/vscode_2_ompp_ext_1_2020_06_23.png|alt=Add openM++ file extensions to VSCode]]
+[[/images/vscode/vscode_2_ompp_ext_1_2020_06_23.png|alt=Add openM++ file extensions to VSCode]]
 
-[[/images/vscode_2_ompp_ext_2_2020_06_23.png|alt=Add openM++ file extensions to VSCode]]
+[[/images/vscode/vscode_2_ompp_ext_2_2020_06_23.png|alt=Add openM++ file extensions to VSCode]]
 

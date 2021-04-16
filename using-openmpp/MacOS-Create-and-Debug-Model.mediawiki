@@ -1,0 +1,359 @@
+=== What do you need ===
+
+* Download: [https://github.com/openmpp/main/releases/latest latest binary files and source code]
+* Documentation: [[MacOS-Quick-Start-Developer|MacOS Quick Start for Developers]]
+
+=== Prerequisites ===
+
+* Tested on: MacOS 10.15 Catalina And Big Sur >= 11.1.
+* Install Xcode and command line developer tools, if not installed already by Xcode: <code>xcode-select --install</code>.
+* (optional) Install Visual Studio Code for cross-platform development: [[MacOS-Quick-Start-Developer#Install-VSCode|MacOS: Install VSCode]]
+* Check if clang, make and sqlite3 are installed on your computer:
+<pre>
+g++ --version
+....
+Apple clang version 11.0.0 (clang-1100.0.33.12)
+
+make --version
+....
+GNU Make 3.81
+
+sqlite3 --version
+....
+3.28.0 2019-04-15 14:49:49
+</pre>
+
+* Download and unpack latest openM++ release using Safari or curl:
+<pre>
+curl -L -o om.tar.gz https://github.com/openmpp/main/releases/download/v1.6.0/openmpp_mac_20200621.tar.gz
+tar xzf om.tar.gz
+</pre>
+
+==== MacOS security issue ====
+
+'''Make sure you are using tight security settings on your Mac and antivirus software, if necessary. We are trying our best to keep development machines clean, but cannot provide any guarantee.'''
+
+On Big Sur it is very likely to get an security error when you are trying to run any downloaded executable:
+
+[[/images/macos_security_1_alert_2021_03_12.png|alt=OpenM++ executable is blocked by MacOS]]
+
+* please reply "Cancel" to that question (click "Cancel" button). 
+* remove quarantine attribute from openM++ installation directory, for example:
+<pre>
+xattr -r -d com.apple.quarantine ~/openmpp_mac_20200621
+</pre>
+
+=== Create new Model ===
+
+* create new directory for your model under models sub-folder: <code>models/MyModel</code>
+'''Please note:''' It is recommended (not required) to have directory name exactly the same as model name.
+* copy other test model makefile into your model folder, copy your model files and data files:
+<pre>
+cd openmpp_mac_20200621/models/
+mkdir MyModel
+cd MyModel
+cp ../NewCaseBased/makefile .
+mkdir code
+cp ~/my_model_sources/*mpp code
+cp ~/my_model_sources/*.cpp code
+cp ~/my_model_sources/*.h code
+mkdir -p parameters/Default
+cp ~/my_model_data/*dat parameters/Default
+</pre>
+
+* build your model:
+<pre>
+make all publish
+</pre>
+
+* run the model:
+<pre>
+cd ompp-mac/bin
+./MyModelD
+cd ..
+</pre>
+
+* you can also build and run the model using make:
+<pre>
+make all publish run
+</pre>
+
+=== Create multiple input sets of parameters (multiple scenarios) ===
+
+In example above we were creating only one "Default" scenario for our model from *.dat files in <code>parameters/Default</code> directory. It is also possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
+<pre>
+make SCENARIO_NAME=Default,Other OMC_SCENARIO_PARAM_DIR=parameters/Default,parameters/SomeOther all publish
+</pre>
+Above command will create two input sets of parameters:
+* scenario "Default" from *.dat, *.odat, *.csv and *.tsv files in parameters/Default directory
+* scenario "Other" from *.csv and *.tsv files in parameters/SomeOther directory
+
+'''Please notice:''' additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
+
+To find out more about CSV and TSV parameter files please read: [[Omc-Run-Options#How-to-use-CSV-or-TSV-files-for-input-parameters-values|How to use CSV or TSV files for input parameters values]]
+
+=== Use AddressSanitizer to catch memory violation bugs ===
+
+There is an excellent [https://clang.llvm.org/docs/AddressSanitizer.html AddressSanitizer] tool which allow to catch most of memory violation bugs.
+For example:
+<pre>
+int x[10];
+int main (int argc, char ** argv)
+{
+    x[20] = 20;  // error: global buffer overflow
+    ........
+}
+</pre>
+
+It is not recommended to use AddressSanitizer in production, it slows down model code execution approximately by 70% and double memory usage.
+For that reason openM++ binary release does not enable AddressSanitizer by default
+and you will need to re-build openM++ run-time libraries to use it for your models testing.
+
+To enable AddressSanitizer for your developement do:
+* unpack openM++ release in separate folder, for example: <code>~/openmpp-asan</code>. It is not recommended to use it in your main development folder
+* re-build openM++ run-time library:
+<pre>
+cd ~/openmpp-asan
+rm -rf lib
+rm -rf build
+
+cd openm
+make USE_ASAN=1 libopenm
+make USE_ASAN=1 RELEASE=1 libopenm
+</pre>
+* rebuild your model with AddressSanitizer, for example if your model name is <code>RiskPaths</code> you can build Debug and Release model versions by:
+<pre>
+cd ~/ompp-main/models/RiskPaths
+make cleanall
+make USE_ASAN=1 all publish
+make USE_ASAN=1 RELEASE=1 all publish
+</pre>
+* and now you can run Debug or Release version of your model:
+<pre>
+cd ompp-mac/bin
+./RiskPathsD
+./RiskPaths
+</pre>
+Please notice, Debug version of the model executable is always significantly slower than Release. 
+It is recommended to prepare smaller version of your test scenario to run it with Debug model.
+Or, maybe adjust some parameters from default scenario, for example:
+<pre>
+cd ompp-mac/bin
+./RiskPathsD -Parameter.SimulationCases 1234
+</pre>
+
+
+== How to use Xcode ==
+
+=== Create Xcode project for new Model ===
+
+Copy model Xcode project files into your new "MyModel" directory, for example:
+<pre>
+cd ~/openmpp_mac_20200621
+cp -pr Xcode/Model.* models/MyModel/
+</pre>
+
+Start Xcode and open <code>~/openmpp_mac_20200621/models/MyModel/Model.xcworkspace</code>:
+
+[[/images/xcode/xcode_1_open_model_workspace_2020_05_20.png|alt=Open model workspace]]
+
+Rename model Project -> Targets -> click twice on target name -> and rename to MyModel
+
+[[/images/xcode/xcode_2_set_model_name_1_target_2020_05_20.png|alt=Rename model target to actual model name]]
+
+Rename model scheme using menu: Product -> Scheme -> Manage Schemes... -> click twice on "Model" scheme -> and rename to MyModel
+
+[[/images/xcode/xcode_2_set_model_name_2_scheme_2020_05_20.png|alt=Rename model product scheme to actual model name]]
+
+Add your model source code from <code>MyModel/code</code> folder:
+
+[[/images/xcode/xcode_3_add_model_code_1_2020_05_20.png|alt=Add model source code to Xcode project]]
+
+[[/images/xcode/xcode_3_add_model_code_2_2020_05_20.png|alt=Add model source code to Xcode project]]
+
+Make sure your model scheme selected by using menu: Product -> Scheme -> MyModel:
+
+[[/images/xcode/xcode_4_product_scheme_model_2020_05_20.png|alt=Select model scheme]]
+
+Build your model:
+
+[[/images/xcode/xcode_5_build_model_2020_05_20.png|alt=Build model by Xcode]]
+
+(Optional) Build the model with multiple scenarios:
+* edit <code>Xcode-src/Model.xcconfig</code> and to specify additional scenario names and input directories, separated by comma. For example:
+** <code>SCENARIO_NAME = Default,Other</code>
+** <code>OMC_SCENARIO_PARAM_DIR = $(SRCROOT)/parameters/Default,$(SRCROOT)/parameters/SomeOther</code>
+
+[[/images/xcode/xcode_multiple_scenarios_2020_07_30.png|alt=Build model with multiple scenarios]]
+
+=== Debug openM++ Model using Xcode === 
+
+Start Xcode and open your model workspace, for example: <code>~/openmpp_mac_20200621/models/MyModel/Model.xcworkspace</code>
+
+[[/images/xcode/xcode_1_open_model_workspace_2020_05_20.png|alt=Open model workspace using Xcode]]
+
+Use menu to select your model scheme: Product -> Scheme -> MyModel:
+
+''Known issue:''
+''Xcode UI may not update check mark on selected scheme. To fix it go to Product -> Scheme -> Manage Schemes... and use mouse to drag any scheme to move it up or down.''
+
+[[/images/xcode/xcode_4_product_scheme_model_2020_05_20.png|alt=Select model scheme]]
+
+(Optional) If you want to set breakpoints in any*.mpp or *.ompp files then tell to Xcode it is "C++ Source" file(s):
+
+[[/images/xcode/xcode_7_debug_breakpoint_2020_05_20.png|alt=Set model source files type as c++]]
+
+Run and debug your openM++ model:
+
+[[/images/xcode/xcode_6_debug_riskpaths_2020_05_20.png|alt=Debug model using Xcode]]
+
+To inspect model parameters go to Debug Area and Add Expression:
+
+[[/images/xcode/xcode_mac_debug_parameter_value_2020_08_12.png|alt=alt=View RiskPaths model parameters in Xcode]]
+
+=== Start model UI on MacOS from Xcode ===
+
+To start model UI after build completed please change <code>Model.xcconfig</code> variable <code>START_OMPP_UI</code> to "1" or "true" or "yes" (case-sensitive)
+
+[[/images/xcode/xcode_8_config_ui_open_2020_06_12.png|alt=Change model config to start UI from XCode]]
+
+[[/images/xcode/xcode_9_model_ui_2020_06_19.png|alt=Run RiskPaths model UI from Xcode]]
+
+== How to use Visual Studio Code ==
+
+=== Build openM++ models using VSCode ===
+
+'''Prerequisites:'''
+* install Visual Studio Code and configure it for openM++ model development: [[MacOS-Quick-Start-Developer#Install-VSCode|MacOS: Install VSCode]]
+* follow steps described above to [[#Create-new-Model|create your own new model]]
+
+''Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name.''
+
+Start VSCode and use menu to File -> Open... -> ~/openmpp_mac_20200621/models/RiskPaths:
+
+[[/images/vscode/vscode_4_open_model_folder_2020_06_23.png|alt=Open model folder using VSCode]]
+
+Configure build tasks by using menu: Terminal -> Configure Tasks... 
+
+[[/images/vscode/vscode_5_configure_task_1_2020_06_23.png|alt=Configure model build tasks]]
+
+[[/images/vscode/vscode_5_configure_task_2_2020_06_23.png|alt=Configure model build tasks]]
+
+<pre>
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build-RiskPaths",
+            "type": "shell",
+            "command": "make all publish run",
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "build-libopenm",
+                "stop-ui-RiskPaths"
+            ]
+        },
+        {
+            "label": "start-ui-RiskPaths",
+            "type": "shell",
+            "command": "../start-ompp-ui-mac.sh",
+            "problemMatcher": []
+        },
+        {
+            "label": "stop-ui-RiskPaths",
+            "type": "shell",
+            "command": "../stop-ompp-ui-mac.sh",
+            "problemMatcher": []
+        },
+        {
+            "label": "clean-RiskPaths",
+            "type": "shell",
+            "command": "make cleanall",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "build-libopenm",
+            "type": "shell",
+            "command": "make libopenm",
+            "options": {
+                "cwd": "../../openm"
+            },
+            "problemMatcher": "$gcc",
+            "group": "build"
+        }
+    ]
+}
+</pre>
+
+'''Note''' Model build task <code>make all publish run</code> does:
+* create model executable
+* copy model SQLite database file into <code>ompp-mac/bin</code> "publish" folder
+* run the model
+If you don't want to run model during the build then use: <code>make all publish</code>.
+
+To build and run your model please use menu: Terminal -> Run Build Task...
+
+[[/images/vscode/vscode_6_run_build_task_2020_06_23.png|alt=Run model build task]]
+
+=== Debug openM++ model using VSCode ===
+
+Create your model debug configuration by using menu Run -> Add Configuration...
+
+[[/images/vscode/vscode_7_create_debug_launch_json_2020_06_23.png|alt=Add model debug configuration]]
+
+<pre>
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "debug RiskPaths",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/ompp-mac/bin/RiskPathsD",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/ompp-mac/bin",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb"
+        }
+    ]
+}
+</pre>
+
+Start model debugging by using menu Run -> Start Debugging or as shown below:
+
+[[/images/vscode/vscode_8_start_model_debug_2020_06_23.png|alt=Start model debug under VSCode]]
+
+Set breakpoint(s):
+* open any model.ompp or *.mpp file and put breakpoint in it
+* (optional) RunSimulation entry point using File -> Open File... -> use/case_based/case_based_common.ompp -> RunSimulation() 
+* (optional) <code>main()</code> entry point: File -> Open File... -> openm/libopenm/main.cpp 
+
+[[/images/vscode/vscode_9_set_model_breakpoint_2020_06_23.png|alt=Set model breakpoints in VSCode]]
+
+To inspect model parameters add Watch variable:
+
+[[/images/vscode/vs_code_mac2_debug_parameter_value.png|alt=alt=View RiskPaths model parameters in VSCode]]
+
+=== Start model UI on MacOS from VSCode ===
+
+To start model UI from VSCode use menu: Terminal -> Run Tasks... -> start-ui-RiskPaths
+
+To stop backgound <code>oms</code> web-service after you done with model UI use: Terminal -> Run Tasks... -> stop-ui-RiskPaths
+
+[[/images/vscode/vscode_10_model_ui_1_2020_06_23.png|alt=Start model UI from VSCode]]
+
+[[/images/vscode/vscode_10_model_ui_2_2020_06_23.png|alt=Start model UI from VSCode]]
+

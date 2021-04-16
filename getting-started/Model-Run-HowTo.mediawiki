@@ -15,7 +15,7 @@ By default openM++ model runs with one sub-value and in single thread, which is 
 * "cluster" run: multiple sub-values, threads and model process instances runs on LAN or cloud ('''required MPI''')
 * "cluster task" run: same as "cluster" plus multiple input sets of data ('''required MPI''')
 
-Please also check [[Model-Run-Cycle|Model Run Cycle: How model finds input parameters]] for more details.
+Please also check [[Model-Run-and-Parameters|Model Run: How model finds input parameters]] for more details.
 
 === Sub-values: sub-samples, members, replicas ===
 
@@ -58,7 +58,7 @@ model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunId 7 -OpenM.SubValues 16 -OpenM.Thr
 <div style="clear: both"></div>
 
 Command above will run the model with new value for parameter <code>Ratio = 0.7</code> and use the rest of parameters from previous model run (a.k.a. "base" run).
-Base run can be identified by run id, which is 7 in example above, by run digest or run name. Please see [[Model-Run-Cycle|Model Run Cycle: How model finds input parameters]] for more details.
+Base run can be identified by run id, which is 7 in example above, by run digest or run name. Please see [[Model-Run-and-Parameters|Model Run: How model finds input parameters]] for more details.
 
 === Restart run: finish model run after previous failure ===
 
