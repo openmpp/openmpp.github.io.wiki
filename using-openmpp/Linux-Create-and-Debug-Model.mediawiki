@@ -122,8 +122,8 @@ cd ompp-linux/bin
 === Debug your Model using Visual Studio Code === 
 
 '''Prerequisites:'''
-* install [https://code.visualstudio.com/download| Visual Studio Code]
-* follow steps described above to [[#Create-new-Model|create your own new model]]
+* install [https://code.visualstudio.com/download Visual Studio Code]
+* follow steps described above to [[#Create-new-Model]]
 
 ''Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name.'' 
 
