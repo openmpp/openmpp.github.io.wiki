@@ -50,7 +50,7 @@ It is highly recommended to use <code>try ... except</code> in production code.
 
 === Python script ===
 
-<pre>
+```python
 #
 # Python integration example using RiskPaths model
 #   to analyze contribution of delayed union formations 
@@ -306,5 +306,5 @@ ax.set_ylabel('Decreased fertility')
 ax.set_zlabel('Childlessness')
 ax.view_init(elev=45)
 plt.show()
-</pre>
+```
 
