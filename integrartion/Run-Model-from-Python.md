@@ -1,47 +1,48 @@
-=== OpenM++ integration with Python ===
+### OpenM++ integration with Python
 
 This example shows how Python can be used to automate modeling, using very general openM++ interfaces. These same interfaces can be used by platforms and applications other than Python with equivalent functionality.
 
 Following Python script is running openM++ "NewCaseBased" test model with 16 subsamples using mortality hazard data:
 
-<pre>
+```python
 mortalityData = [0.014 + i * 0.005 for i in range(20)]
-</pre>
+```
 
 As result Mortality Hazard increases about eight times in the range of [0.014, 0.109] and we can see eight time decrease of Duration of Life from initial 72 years down to 9 years.
 
-=== How to run the script ===
+### How to run the script
 
 Python example script is using openM++ web-service in order to run the model, modify parameters and read output values.
-OpenM++ web-service does not require any installation, just [https://github.com/openmpp/main/releases/latest download latest release of openM++], unpack it into any directory, start <code>oms.exe</code> and run the script:
+OpenM++ web-service does not require any installation, just [download latest release of openM++](https://github.com/openmpp/main/releases/latest),
+unpack it into any directory, start `oms.exe` and run the script:
 
 Windows:
-<pre>
+```
 cd C:\my-openmpp-release
 bin\ompp_ui.bat
 py ompp-python\life_vs_mortality.py
-</pre>
+```
 
 Linux / MacOS:
-<pre>
+```
 cd ~/my-openmpp-release
 bin/oms
 python3 ompp-python/life_vs_mortality.py
-</pre>
+```
 
-As result <code>oms</code> web-service will start to listen incoming requests on <code>http://localhost:4040</code> and
+As result `oms` web-service will start to listen incoming requests on `http://localhost:4040` and
 Python script will do all actions using [[Oms-web-service-API|oms web-service API]].
 
-You may also need to install <code>mathplotlib</code> to display the chart and <code>requests</code> to communicate with web-service:
-<pre>
+You may also need to install `mathplotlib` to display the chart and `requests` to communicate with web-service:
+```
 pip install -U matplotlib
 pip install requests
-</pre>
+```
 
 '''Important:'''
 
 This is an example script and error handling intentionally omitted.
-It is highly recommended to use <code>try ... except</code> in production code.
+It is highly recommended to use `try ... except` in production code.
 
 '''Important:'''
 
@@ -52,7 +53,7 @@ DO NOT USE this in production, please use modeling task instead.
 
 [[/images/openmpp_Python_life_vs_mortality_20200505.png|alt=OpenM++ Model Run from Python]]
 
-=== Python script ===
+### Python script
 
 ```python
 #
