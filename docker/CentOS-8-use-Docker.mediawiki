@@ -19,12 +19,12 @@ To install Docker on CentOS / RedHat do: <code>dnf install podman</code>
 You can download openM++ images from Docker Hub:
 
 * to run openM++ models pull: <code>podman pull openmpp/openmpp-run:centos-8</code>
-** Docker Hub description: [[https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:centos-8]]
-** GitHub: [[https://github.com/openmpp/docker source code and Dockerfile]]
+** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:centos-8]
+** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
 
 * to build latest version of openM++ and re-build your models: <code>podman pull openmpp/openmpp-build:centos-8</code>
-** Docker Hub description: [[https://hub.docker.com/r/openmpp/openmpp-build openmpp/openmpp-build:centos-8]]
-** GitHub: [[https://github.com/openmpp/docker source code and Dockerfile]]
+** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-build openmpp/openmpp-build:centos-8]
+** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
 
 === User name and home directory ===
 
