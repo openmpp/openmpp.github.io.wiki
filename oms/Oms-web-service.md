@@ -81,7 +81,7 @@ Following options supported by oms:
 ```
 
 There are many common options, e.g.: `-OpenM.LogToFile` which can be used with any openM++ executable: models, complier, dbcopy.
-Please check [[openM++ ini-files and command-line arguments|Model-Run-Options]] page.
+Please check [[openM++ ini-files and command-line arguments|Model-Run-Options-and-ini-file]] page.
 
 *Note:*
 *We recommend to use normal Windows command line cmd.exe. If you are using Windows PowerShell then it may be necessary to put "quotes" around command line options, e.g:*
