@@ -16,7 +16,7 @@ If you want to get results faster scale values by 0.08 instead of 0.02.
 
 === R script ===
 
-<pre>
+```r
 # use openMpp library for openM++ database access
 library("openMpp")
 library("RSQLite")
@@ -192,5 +192,5 @@ persp(
   col = "lightgreen",
   cex.axis = 0.7
 )
-</pre>
+```
 

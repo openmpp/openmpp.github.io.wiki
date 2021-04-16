@@ -16,7 +16,7 @@ As result Mortality Hazard increases about eight times in the range of [0.014, 0
 
 === R script ===
 
-<pre>
+```r
 # use openMpp library for openM++ database access
 library("openMpp")
 library("RSQLite")
@@ -165,5 +165,5 @@ plot(
   ylab = "Duration of Life", 
   col = "red"
 )
-</pre>
+```
 
