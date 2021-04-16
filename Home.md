@@ -51,10 +51,9 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 
 ### OpenM++ Docker images
 
-* [[Windows: Use Docker to get latest version of OpenM++|Windows-use-Docker-to-get-latest-version]]
-* [[Linux: Use Docker to get latest version of OpenM++|Linux-use-Docker-to-get-latest-version]]
-* [[CentOS 8: Use Docker to get latest version of OpenM++|CentOS-8-use-Docker-to-get-latest-version]]
-* [[CentOS 7: Use Docker to get latest version of OpenM++|CentOS-7-use-Docker-to-get-latest-version]]
+* [[Windows: Use Docker to get latest version of OpenM++|Windows-use-Docker]]
+* [[Linux: Use Docker to get latest version of OpenM++|Linux-use-Docker]]
+* [[CentOS 8: Use Docker to get latest version of OpenM++|CentOS-8-use-Docker]]
 * [DockerHub: image to run openM++ models](https://hub.docker.com/r/openmpp/openmpp-run)
 * [DockerHub: image to build latest openM++ version](https://hub.docker.com/r/openmpp/openmpp-build)
 
