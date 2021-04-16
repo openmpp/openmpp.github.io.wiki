@@ -20,12 +20,12 @@ There are short notes about Docker installation at the bottom of that page.
 You can download openM++ images from Docker Hub:
 
 * to run openM++ models pull: <code>docker pull openmpp/openmpp-run:windows-20H2</code>
-** Docker Hub description: [[https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:windows-20H2]]
-** GitHub: [[https://github.com/openmpp/docker source code and Dockerfile]]
+** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:windows-20H2]
+** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
 
 * to build latest version of openM++ and re-build your models: <code>docker pull openmpp/openmpp-build:windows-20H2</code>
-** Docker Hub description: [[https://hub.docker.com/r/openmpp/openmpp-build openmpp/openmpp-build:windows-20H2]]
-** GitHub: [[https://github.com/openmpp/docker source code and Dockerfile]]
+** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-build openmpp/openmpp-build:windows-20H2]
+** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
 
 === How to use <code>openmpp/openmpp-run:windows-20H2</code> to run your models ===
 
@@ -123,16 +123,21 @@ docker run -v C:\my\build:C:\build -it openmpp/openmpp-build:windows-20H2 C:\per
 
 Please follow official [https://docs.microsoft.com/en-us/virtualization/windowscontainers/manage-docker/configure-docker-daemon Microsoft documentation] and [https://docs.docker.com/docker-for-windows/install/ Docker documentation] to download and install Docker for Windows. There are few notes below, which you may find useful.
 
-Final result should be "Docker is running": [[/images/docker/docker_is_running_20190216.png|alt=Docker is running]]
-<div style="clear: both"></div>
+Final result should be "Docker is running": 
 
-You should do "Switch to Windows containers": [[/images/docker/docker_switch_to_win_20190216.png|alt=Switch to Windows containers done]]
-<div style="clear: both"></div>
+[[/images/docker/docker_is_running_20190216.png|alt=Docker is running]]
 
-Docker installation require Hyper-V Windows feature "On": [[/images/docker/docker_windows_features_2019_06_11.png|alt=Windows features to run Docker]]
-<div style="clear: both"></div>
+You should do "Switch to Windows containers":
+
+[[/images/docker/docker_switch_to_win_20190216.png|alt=Switch to Windows containers done]]
+
+Docker installation require Hyper-V Windows feature "On": 
+
+[[/images/docker/docker_windows_features_2019_06_11.png|alt=Windows features to run Docker]]
 
 If you installing Docker inside of VMware virtual machine then it may be necessary to turn on "Virtualize Intel VT-x/EPT or AMD-V/RVI" settings.
-You can turn it off after setup completed:  [[/images/docker/docker_vmware_settings_20190216.png|alt=VMware settings to install Docker]]
-<div style="clear: both"></div>
+You can turn it off after setup completed:  
+
+[[/images/docker/docker_vmware_settings_20190216.png|alt=VMware settings to install Docker]]
+
 
