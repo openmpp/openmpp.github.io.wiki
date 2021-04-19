@@ -27,7 +27,7 @@ It is important to understand, OpenM++ is targeted to provide “software-as-a-s
 
 == OpenM++ Architecture ==
 
-[[/images/roadmap/frame|right|alt=OpenM++ Architecture]]
+[[/images/roadmap/frame|alt=OpenM++ Architecture]]
 
 OpenM++ consists of 3 software layers: 
 * layer 1: presentation
