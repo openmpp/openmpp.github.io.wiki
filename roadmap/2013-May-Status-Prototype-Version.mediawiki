@@ -16,7 +16,7 @@ Below screenshots captured from openM++ WizardCaseBased model running on:
 * Linux 32bit non-clustered and without MPI, 1 subsample
 * Linux 64bit HPC cluster at ComuputeCanada, 512 subsamples
 
-[[/images/roadmap/openm_wcb_run_win_64_20130510.png|alt=OpenM++ Model Run on Windows 64bit|title=OpenM++ Model Run on Windows 64bit]]
+[[/images/roadmap/openm_wcb_run_win_64_20130510.png|alt=OpenM++ Model Run on Windows 64bit]]
 [[/images/roadmap/openm_wcb_run_win_32_20130510.png|alt=OpenM++ Model Run on Windows 32bit]]
 [[/images/roadmap/openm_wcb_run_linux_cluster_64_20130510.png|alt=OpenM++ Model Run on Linux 64bit cluster]]
 [[/images/roadmap/openm_wcb_run_linux_32_20130510.png|alt=OpenM++ Model Run on Linux 32bit]]
