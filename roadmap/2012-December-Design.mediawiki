@@ -27,7 +27,7 @@ It is important to understand, OpenM++ is targeted to provide “software-as-a-s
 
 == OpenM++ Architecture ==
 
-[[/images/roadmap/frame|alt=OpenM++ Architecture]]
+[[/images/roadmap/openm_roadmap_20120512.png|alt=OpenM++ Architecture]]
 
 OpenM++ consists of 3 software layers: 
 * layer 1: presentation
@@ -59,7 +59,7 @@ OpenM++ IDE is desktop GUI application to:
 '''Note1:''' As an alternative OpenM++ GUI can be split into multiple independent applications with desktop or web UI. In any case it must provide and parameter editing capabilities.
 
 '''Note2:''' Model comparison initially implemented as simple tool to compare parameters of two models. It can be later extended to support output results comparison with sophisticated analysis, however, most likely it going to be done as part of described below OpenM++ model analysis tools and OpenM++ web solutions.
- 
+
 ==== Component 1.2: OpenM++ output result viewers and model analysis tools ====
 
 OpenM++ presentation layer should be extendable and must support development of 3rd-party tools to view and analyze model output results. Following viewers to be implemented first:
