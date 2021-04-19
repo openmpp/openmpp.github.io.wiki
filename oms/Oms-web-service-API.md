@@ -147,31 +147,31 @@ See more details: [Oms-web-service#Arguments-of-web-service-methods].
 
 ### GET Parameters or Output Tables values
 
-#### [[GET parameter values from workset|Oms-API-Get-Workset-Parameter-value]]
+#### [[GET parameter values from workset|Oms-API-GET-Workset-Parameter-value]]
     GET /api/model/:model/workset/:set/parameter/:name/value
     GET /api/model/:model/workset/:set/parameter/:name/value/start/:start
     GET /api/model/:model/workset/:set/parameter/:name/value/start/:start/count/:count
     GET /api/workset-parameter-value?model=modelNameOrDigest&set=setName&name=parameterName&start=0&count=100
 
-#### [[GET parameter values from model run|Oms-API-Get-Run-Parameter-value]]
+#### [[GET parameter values from model run|Oms-API-GET-Run-Parameter-value]]
     GET /api/model/:model/run/:run/parameter/:name/value
     GET /api/model/:model/run/:run/parameter/:name/value/start/:start
     GET /api/model/:model/run/:run/parameter/:name/value/start/:start/count/:count
     GET /api/run-parameter-value?model=modelNameOrDigest&run=runDigestOrStampOrName&name=parameterName&start=0&count=100
 
-#### [[GET output table expression(s) from model run|Oms-API-Get-Run-Output-Table-expressions]]
+#### [[GET output table expression(s) from model run|Oms-API-GET-Run-Output-Table-expressions]]
     GET /api/model/:model/run/:run/table/:name/expr
     GET /api/model/:model/run/:run/table/:name/expr/start/:start
     GET /api/model/:model/run/:run/table/:name/expr/start/:start/count/:count
     GET /api/run-table-expr?model=modelNameOrDigest&run=runDigestOrStampOrName&name=salarySex&start=0&count=100
 
-#### [[GET output table accumulator(s) from model run|Oms-API-Get-Run-Output-Table-accumulators]]
+#### [[GET output table accumulator(s) from model run|Oms-API-GET-Run-Output-Table-accumulators]]
     GET /api/model/:model/run/:run/table/:name/acc
     GET /api/model/:model/run/:run/table/:name/acc/start/:start
     GET /api/model/:model/run/:run/table/:name/acc/start/:start/count/:count
     GET /api/run-table-acc?model=modelNameOrDigest&run=runDigestOrStampOrName&name=salarySex&start=0&count=100
 
-#### [[GET output table all accumulators from model run|Oms-API-Get-Run-Output-Table-all-accumulators]]
+#### [[GET output table all accumulators from model run|Oms-API-GET-Run-Output-Table-all-accumulators]]
     GET /api/model/:model/run/:run/table/:name/all-acc
     GET /api/model/:model/run/:run/table/:name/all-acc/start/:start
     GET /api/model/:model/run/:run/table/:name/all-acc/start/:start/count/:count
@@ -179,52 +179,52 @@ See more details: [Oms-web-service#Arguments-of-web-service-methods].
 
 ### GET Parameters or Output Tables values as CSV
 
-#### [[GET csv parameter values from workset|Oms-API-Get-Workset-Parameter-csv-value]]
+#### [[GET csv parameter values from workset|Oms-API-GET-Workset-Parameter-csv-value]]
     GET /api/model/:model/workset/:set/parameter/:name/csv
     GET /api/model/:model/workset/:set/parameter/:name/csv-bom
     GET /api/workset-parameter-csv?model=modelNameOrDigest&set=setName&name=parameterName&bom=true
 
-#### [[GET csv parameter values from workset (enum id's)|Oms-API-Get-Workset-Parameter-csv-value-Ids]]
+#### [[GET csv parameter values from workset (enum id's)|Oms-API-GET-Workset-Parameter-csv-value-Ids]]
     GET /api/model/:model/workset/:set/parameter/:name/csv-id
     GET /api/model/:model/workset/:set/parameter/:name/csv-id-bom
     GET /api/workset-parameter-csv-id?model=modelNameOrDigest&set=setName&name=parameterName&bom=true
 
-#### [[GET csv parameter values from model run|Oms-API-Get-Run-Parameter-csv-value]]
+#### [[GET csv parameter values from model run|Oms-API-GET-Run-Parameter-csv-value]]
     GET /api/model/:model/run/:run/parameter/:name/csv
     GET /api/model/:model/run/:run/parameter/:name/csv-bom
     GET /api/run-parameter-csv?model=modelNameOrDigest&run=runDigestOrStampOrName&name=parameterName&bom=true
 
-#### [[GET csv parameter values from model run (enum id's)|Oms-API-Get-Run-Parameter-csv-value-Ids]]
+#### [[GET csv parameter values from model run (enum id's)|Oms-API-GET-Run-Parameter-csv-value-Ids]]
     GET /api/model/:model/run/:run/parameter/:name/csv-id
     GET /api/model/:model/run/:run/parameter/:name/csv-id-bom
     GET /api/run-parameter-csv-id?model=modelNameOrDigest&run=runDigestOrStampOrName&name=parameterName&bom=true
 
-#### [[GET csv output table expressions from model run|Oms-API-Get-Run-Output-Table-csv-expressions]]
+#### [[GET csv output table expressions from model run|Oms-API-GET-Run-Output-Table-csv-expressions]]
     GET /api/model/:model/run/:run/table/:name/expr/csv
     GET /api/model/:model/run/:run/table/:name/expr/csv-bom
     GET /api/run-table-expr-csv?model=modelNameOrDigest&run=runDigestOrStampOrName&name=tableName&bom=true
 
-#### [[GET csv output table expressions from model run (enum id's)|Oms-API-Get-Run-Output-Table-csv-expressions-Ids]]
+#### [[GET csv output table expressions from model run (enum id's)|Oms-API-GET-Run-Output-Table-csv-expressions-Ids]]
     GET /api/model/:model/run/:run/table/:name/expr/csv-id
     GET /api/model/:model/run/:run/table/:name/expr/csv-id-bom
     GET /api/run-table-expr-csv-id?model=modelNameOrDigest&run=runDigestOrStampOrName&name=tableName&bom=true
 
-#### [[GET csv output table accumulators from model run|Oms-API-Get-Run-Output-Table-csv-accumulators]]
+#### [[GET csv output table accumulators from model run|Oms-API-GET-Run-Output-Table-csv-accumulators]]
     GET /api/run-table-acc-csv?model=modelNameOrDigest&run=runDigestOrStampOrName&name=tableName&bom=true
     GET /api/model/:model/run/:run/table/:name/acc/csv
     GET /api/model/:model/run/:run/table/:name/acc/csv-bom
 
-#### [[GET csv output table accumulators from model run (enum id's)|Oms-API-Get-Run-Output-Table-csv-accumulators-Ids]]
+#### [[GET csv output table accumulators from model run (enum id's)|Oms-API-GET-Run-Output-Table-csv-accumulators-Ids]]
     GET /api/run-table-acc-csv-id?model=modelNameOrDigest&run=runDigestOrStampOrName&name=tableName&bom=true
     GET /api/model/:model/run/:run/table/:name/acc/csv-id
     GET /api/model/:model/run/:run/table/:name/acc/csv-id-bom
 
-#### [[GET csv output table all accumulators from model run|Oms-API-Get-Run-Output-Table-csv-all-accumulators]]
+#### [[GET csv output table all accumulators from model run|Oms-API-GET-Run-Output-Table-csv-all-accumulators]]
     GET /api/run-table-all-acc-csv?model=modelNameOrDigest&run=runDigestOrStampOrName&name=tableName&bom=true
     GET /api/model/:model/run/:run/table/:name/all-acc/csv
     GET /api/model/:model/run/:run/table/:name/all-acc/csv-bom
 
-#### [[GET csv output table all accumulators from model run (enum id's)|Oms-API-Get-Run-Output-Table-csv-all-accumulators-Ids]]
+#### [[GET csv output table all accumulators from model run (enum id's)|Oms-API-GET-Run-Output-Table-csv-all-accumulators-Ids]]
     GET /api/run-table-all-acc-csv-id?model=modelNameOrDigest&run=runDigestOrStampOrName&name=tableName&bom=true
     GET /api/model/:model/run/:run/table/:name/all-acc/csv-id
     GET /api/model/:model/run/:run/table/:name/all-acc/csv-id-bom
