@@ -19,20 +19,20 @@ Tested platforms:
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
 * (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)
 
-It is also ocasionally tested on openSUSE, Mint, Manjaro, Solus and others.
+It is also occasionally tested on openSUSE, Mint, Manjaro, Solus and others.
 
 It is not supported, but may also work on older versions, for example Ubuntu 18.04 and RedHat 7 with with devtolset-7 module enabled.
 
 ==== Build on Ubuntu 20.04 ====
 
-There is a minor incomptibilty of shared libaries between Ubuntu 20.04 and Debian 10.
-As result you need to rebuild our model run-time libaries before building you own model:
+There is a minor incompatibility of shared libraries between Ubuntu 20.04 and Debian 10.
+As result you need to rebuild our model run-time libraries before building you own model:
 * download and unpack openM++ into any folder:
 <pre>
 wget https://github.com/openmpp/main/releases/download/v1.8.6/openmpp_debian_20210415.tar.gz
 tar xzf openmpp_debian_20210415.tar.gz
 </pre>
-* rebuild model run-time libaries:
+* rebuild model run-time libraries:
 <pre>
 cd openmpp_debian_20210415/openm
 wget https://github.com/openmpp/main/releases/download/v1.8.6/openmpp_debian_20210415.tar.gz
