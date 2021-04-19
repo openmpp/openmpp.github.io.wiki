@@ -76,7 +76,7 @@ If model runs in cluster environment then openM++ can transparently create multi
 * ''do results aggregation if required'' 
 * write results into database output tables 
 * finally report execution statistics and exit
- 
+
 '''Note:''' It is important to understand the diagram on that page represent schematic picture and real openM++ code may be significantly more complex. For example, report modeling progress call exchangeProgress() may not actually do anything but place a data in the buffer and separate thread would do actual master-slave communication and progress report. 
 
 == OpenM++ modeling library ==
@@ -103,7 +103,7 @@ Evaluating those options from point of view openM++ use cases described above:
 * computational nodes most likely don’t have locale file system
 * global shared file system may have very high or prohibitive cost for small write operations.
 For example, if 100 model executables from 100 computational nodes want write to 100 bytes it may be, in worst case, 100 times slower than if master node writes 100*100 bytes. Of course, MPI-IO can solve that problem.
- 
+
 '''Option a:''' flat files + buffering (or MPI-IO)
 * pros:
 ** most human readable format
