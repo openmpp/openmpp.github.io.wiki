@@ -379,7 +379,7 @@ Example of model ini-file:
 ;# For example, this model run would fail:
 ;#   model.exe -Suppress.A -Retain.B
 
-[Output]
+[Tables]
 ;#
 ;# Suppress output table "ageSexIncome"
 ;# and suppress group of output tables "AdditionalTables"
