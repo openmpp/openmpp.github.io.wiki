@@ -69,14 +69,14 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 
 **Project Status: production stable since February 2016**
 
-* [[OpenM++ Design|Design]]
-* [[OpenM++ Model Architecture|Model-Architecture]]
-* [[Roadmap: Phase 1, December 2012|Roadmap-2012-December]]
-* [[Prototype version: May 2013|Prototype-Version-2013-May]]
-* [[Alpha version: September 2013|Alpha-Version-2013-September]]
-* [[Project Status: Phase 1 completed, March 2014|Status-2014-March]]
-* [[Task List: December 2016|Task-List-2016-December]]
-* [[Design Notes, January 2017: Subsample As Parameter problem. Completed|Design-Notes-on-Subsample-As-Parameter-problem]]
+* [[2012, December: OpenM++ Design|2012-December-Design]]
+* [[2012, December: OpenM++ Model Architecture, December 2012|2012-December-Design-Model-Architecture]]
+* [[2012, December: Roadmap, Phase 1|2012-December-Roadmap]]
+* [[2013, May: Prototype version|2013-May-Status-Prototype-Version]]
+* [[2013 September: Alpha version|2013-September-Status-Alpha-Version]]
+* [[2014 March: Project Status, Phase 1 completed|2014-March-Status-Phase-1]]
+* [[2016 December: Task List|2016-December-Roadmap-Task-List]]
+* [[2017 January: Design Notes. Subsample As Parameter problem. Completed|2017-January-Design-Notes-Subsample-As-Parameter]]
 
 ### OpenM++ Source Code
 
