@@ -8,7 +8,7 @@ If dimension type or parameter type is simple (integer or boolean) then string v
 
 Method verb must be POST and Content-Type header "application/json". 
 JSON body POSTed to specify parameter name, page size, row count, filters and row order.
-It is expected to be JSON representation of [http://openmpp.org/pkg/go.openmpp.org/ompp/db/#ReadLayout| db.ReadLayout structure from Go library].
+It is expected to be JSON representation of [https://pkg.go.dev/github.com/openmpp/go/ompp/db#ReadLayout db.ReadLayout structure from Go library].
 
 '''Method:'''
 <pre>
