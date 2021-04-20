@@ -39,12 +39,12 @@ pip install -U matplotlib
 pip install requests
 ```
 
-'''Important:'''
+**Important:**
 
 This is an example script and error handling intentionally omitted.
 It is highly recommended to use `try ... except` in production code.
 
-'''Important:'''
+**Important:**
 
 This is an example script and for simplicity it starts 20 instances of the model simultaneously.
 Obviously this can work only if model relatively simple.
