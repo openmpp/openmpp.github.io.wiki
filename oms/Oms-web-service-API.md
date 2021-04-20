@@ -364,6 +364,17 @@ See more details at: [[Arguments of web-service methods|Oms-web-service#argument
     GET /api/run/log/model/:model/stamp/:stamp/start/:start/count/:count
     GET /api/run-log?model=modelNameOrDigest&stamp=runStamp&start=0&count=0
 
+### User: manage user settings and data
+
+#### [[GET user views for the model|Oms-API-GET-user-view]]
+    GET /api/user/view/model/:model
+
+#### [[PUT user views for the model|Oms-API-PUT-user-view]]
+    PUT /api/user/view/model/:model
+
+#### [[DELETE user views for the model|Oms-API-DELETE-user-view]]
+    DELETE /api/user/view/model/:model
+
 ### Administrative: manage web-service state
 	
 #### [[GET web-service configuration|Oms-API-GET-service-config]]
