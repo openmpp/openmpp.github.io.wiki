@@ -3,7 +3,7 @@
 To provide translated messages for openM++ UI you should:
 * create translated messages file for your language, for example Deutsch: <code>ompp-ui/src/i18n/de/index.js</code>
 * modify openM++ UI main page <code>ompp-ui/src/layouts/MainLayout.vue</code> to support new language
-* rebuild openM++ by running <code>npm run dev</code> as described at [[Quick-Start-OpenM-Developer#Build-ompp-ui]]
+* rebuild openM++ by running <code>npm run dev</code> as described at [[OpenMpp-Quick-Start-OpenM-Developer#Build_omppui|Quick Start for OpenM++ Developers: Build ompp-ui]]
 
 Please contact us at [https://github.com/openmpp/UI GitHub openM++ UI project] or by email: <code>openmpp dot org at gmail dot com</code> for assistance.
 We certainly can do all necessary steps to include your translation into openM++ UI.
