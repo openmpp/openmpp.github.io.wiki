@@ -30,7 +30,7 @@ Each model run started from creating full copy of model input parameters in data
 
 === Start Oms: OpenM++ JSON web-service ===
 
-Below we are using [[Oms-web-service|oms web-service]] to prepare model input. Most examples are created with browser output and '''[https://curl.haxx.se curl]''' to avoid any unnecessary programing languages details.
+Below we are using [[Oms-web-service|oms web-service]] to prepare model input. Most examples are created with browser output and <code>curl</code> to avoid any unnecessary programing languages details.
 
 You can start oms web-service on Windows:
 <pre>
