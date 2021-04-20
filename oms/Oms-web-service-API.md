@@ -1,13 +1,13 @@
 ### Arguments of web-service methods
 
- :model   - model digest or model name 
- :lang    - language code 
- :run     - model run digest or run stamp or run name, modeling task run stamp or task run name 
- :set     - name of workset (input set of model parameters)
- :profile - profile name
- :task    - modeling task
+    :model   - model digest or model name 
+    :lang    - language code 
+    :run     - model run digest or run stamp or run name, modeling task run stamp or task run name 
+    :set     - name of workset (input set of model parameters)
+    :profile - profile name
+    :task    - modeling task
 
-See more details: [Oms-web-service#Arguments-of-web-service-methods].
+See more details: [[Arguments of web-service methods|Oms-web-service#arguments-of-web-service-methods]].
 
 ### GET Model Metadata
 
