@@ -7,7 +7,7 @@
     :profile - profile name
     :task    - modeling task
 
-See more details: [[Arguments of web-service methods|Oms-web-service#arguments-of-web-service-methods]].
+See more details at: [[Arguments of web-service methods|Oms-web-service#arguments-of-web-service-methods]].
 
 ### GET Model Metadata
 
