@@ -8,7 +8,7 @@ Your development and runtime environment must meet following:
 ''Note: It does work on most of latest Linux'es, any Windows 7+ or 2008R2+, 32 and 64 bits. We just not testing it regularly on every possible Windows / Linux version.''
 * Support of c++17:
 ** g++ 8.3+
-** Visual Studio 2019 or 2017 (VS 2017 not supported but may work), including Communty Edition
+** Visual Studio 2019 or 2017 (VS 2017 not supported but may work), including Community Edition
 ** Xcode 11.2+
 * (optional) if want to compile omc (openM++ compiler):
 ** bison 2.6+ and flex 2.5+
@@ -17,7 +17,7 @@ Your development and runtime environment must meet following:
 ** Windows (tested): Microsoft MPI v8+, expected to work starting from HPC Pack 2012 R2 MS-MPI Redistributable Package
 ** expected to work: MPICH (MS-MPI is in fact MPICH redistributed by Microsoft)
 
-Optional developemnt tools:
+Optional development tools:
 * R 3.5+ (version 4 not tested)
 * Go 1.10+, on Windows required MinGw for g++ compiler
 * node.js LTS version
@@ -35,6 +35,7 @@ g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
 <pre>
 Apple clang version 11.0.0 (clang-1100.0.33.12)
 </pre>
+'''MacOS:''' install command line developer tools, if not installed already by Xcode: <code>xcode-select --install</code>
 
 '''Windows:''' Make sure you have Visual Studio 2019 or 2017 installed with latest update (VS 2017 is not supported but may work).
 
@@ -96,11 +97,11 @@ flex 2.5.37
 </pre>
 
 '''Windows:'''
+
 * download [http://sourceforge.net/projects/winflexbison/files/latest/download?source=files Windows version of bison and flex] 
 * if your OpenM++ checkout folder is: <code>C:\SomeDir\</code> then unzip <code>win_flex_bison-latest.zip</code> into <code>C:\SomeDir\bin\</code>
 
 '''MacOS on Intel CPU:'''
-* install command line developer tools, if not installed already by Xcode: <code>xcode-select --install</code>
 
 * install bison version >= 2.6 and <= 3.5, it can be done by HomeBrew:
 * install HomeBrew from GUI terminal:
@@ -124,7 +125,6 @@ bison (GNU Bison) 2.7.12-4996
 </pre>
 
 '''MacOS om Apple M1 CPU:'''
-* install command line developer tools, if not installed already by Xcode: <code>xcode-select --install</code>
 
 * make and install bison version 2.7:
 * download and unpack bison sources:
@@ -232,7 +232,7 @@ Process: 3 of 4 name: omm.beyond2020.com
 ** Linker -> Input -> Additional Dependencies -> msmpi.lib
 * build it and run under Visual Studio debugger
 
-Please use <code>amd64</code> version of MS MPI libaries if you want to build 64bit version.
+Please use <code>amd64</code> version of MS MPI libraries if you want to build 64bit version.
 
 To run MPI test on Windows type following in your command-line prompt:
 <pre>
