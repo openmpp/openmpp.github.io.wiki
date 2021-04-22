@@ -103,20 +103,20 @@ flex 2.5.37
 * install command line developer tools, if not installed already by Xcode: <code>xcode-select --install</code>
 
 * install bison version >= 2.6 and <= 3.5, it can be done by HomeBrew:
-** install HomeBrew from GUI terminal:
+* install HomeBrew from GUI terminal:
 <pre>
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 </pre>
-** install bison 2.7 using HomeBrew:
+* install bison 2.7 using HomeBrew:
 <pre>
 brew install bison@2.7
 </pre>
-** export bison 2.7, you may also want to add it into your .zprofile:
+* export bison 2.7, you may also want to add it into your .zprofile:
 <pre>
 export PATH="/usr/local/opt/bison@2.7/bin:${PATH}"
 export LDFLAGS="-L/usr/local/opt/bison@2.7/lib ${LDFLAGS}"
 </pre>
-** verify bison version
+* verify bison version
 <pre>
 bison --version
 ....
@@ -127,30 +127,30 @@ bison (GNU Bison) 2.7.12-4996
 * install command line developer tools, if not installed already by Xcode: <code>xcode-select --install</code>
 
 * make and install bison version 2.7:
-** download and unpack bison sources:
+* download and unpack bison sources:
 <pre>
 curl -L -o bison-2.7.1.tar.gz https://ftp.gnu.org/gnu/bison/bison-2.7.1.tar.gz
 tar xzf bison-2.7.1.tar.gz 
 cd bison-2.7.1
 </pre>
-** patch lib/vasnprintf.c for MacOS:
+* patch lib/vasnprintf.c for MacOS:
 <pre>
 curl -L -o secure_snprintf.patch https://raw.githubusercontent.com/macports/macports-ports/b76d1e48dac/editors/nano/files/secure_snprintf.patch
 patch -p0 < ./secure_snprintf.patch
 </pre>
-** make and install bison into $HOME/bison:
+* make and install bison into $HOME/bison:
 <pre>
 mkdir ~/bison
 ./configure --prefix=${HOME}/bison
 make
 make install
 </pre>
-** export bison 2.7, you may also want to add it into your .zprofile:
+* export bison 2.7, you may also want to add it into your .zprofile:
 <pre>
 export PATH="${HOME}/bison/bin:${PATH}"
 export LDFLAGS="-L${HOME}/bison/lib ${LDFLAGS}"
 </pre>
-** verify bison version
+* verify bison version
 <pre>
 bison --version
 ....
