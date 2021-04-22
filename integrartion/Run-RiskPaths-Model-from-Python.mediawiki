@@ -21,7 +21,7 @@ OpenM++ web-service does not require any installation, just [https://github.com/
 Windows:
 <pre>
 cd C:\my-openmpp-release
-bin\ompp_ui.bat
+bin\oms
 py ompp-python\riskpaths_childlessness.py
 </pre>
 
