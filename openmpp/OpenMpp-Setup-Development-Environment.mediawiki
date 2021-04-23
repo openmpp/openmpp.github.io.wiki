@@ -101,32 +101,20 @@ flex 2.5.37
 * download [http://sourceforge.net/projects/winflexbison/files/latest/download?source=files Windows version of bison and flex] 
 * if your OpenM++ checkout folder is: <code>C:\SomeDir\</code> then unzip <code>win_flex_bison-latest.zip</code> into <code>C:\SomeDir\bin\</code>
 
-'''MacOS on Intel CPU:'''
+'''MacOS Bison:'''
 
-* install bison version >= 2.6 and <= 3.5, it can be done by HomeBrew:
-* install HomeBrew from GUI terminal:
+Bison version included in MacOS <code>bison (GNU Bison) 2.7</code> released in 2006 and too old for openM++.
+You can install bison 2.7 from:
+* from source code with Macports patch
+* from HomeBrew
+In both cases after installation it is recommended to add bison into your .zprofile, for example:
 <pre>
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-</pre>
-* install bison 2.7 using HomeBrew:
-<pre>
-brew install bison@2.7
-</pre>
-* export bison 2.7, you may also want to add it into your .zprofile:
-<pre>
-export PATH="/usr/local/opt/bison@2.7/bin:${PATH}"
-export LDFLAGS="-L/usr/local/opt/bison@2.7/lib ${LDFLAGS}"
-</pre>
-* verify bison version
-<pre>
-bison --version
-....
-bison (GNU Bison) 2.7.12-4996
+export PATH="${HOME}/my-own-bison-2.7/bin:${PATH}"
+export LDFLAGS="-L${HOME}/my-own-bison-2.7/lib ${LDFLAGS}"
 </pre>
 
-'''MacOS om Apple M1 CPU:'''
+'''MacOS Bison from source code:'''
 
-* make and install bison version 2.7:
 * download and unpack bison sources:
 <pre>
 curl -L -o bison-2.7.1.tar.gz https://ftp.gnu.org/gnu/bison/bison-2.7.1.tar.gz
@@ -155,6 +143,35 @@ export LDFLAGS="-L${HOME}/bison/lib ${LDFLAGS}"
 bison --version
 ....
 bison (GNU Bison) 2.7. ...
+</pre>
+
+'''MacOS from HomeBrew:'''
+
+* install bison version >= 2.6 and <= 3.5, it can be done by HomeBrew:
+* install HomeBrew from GUI terminal:
+<pre>
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+</pre>
+* install bison 2.7 using HomeBrew:
+<pre>
+brew install bison@2.7
+</pre>
+* export bison 2.7, you may also want to add it into your .zprofile:
+if MacOS on Intel CPU:
+<pre>
+export PATH="/usr/local/opt/bison@2.7/bin:${PATH}"
+export LDFLAGS="-L/usr/local/opt/bison@2.7/lib ${LDFLAGS}"
+</pre>
+if MacOS on Apple Arm64 CPU (a.k.a. M1):
+<pre>
+export PATH="/opt/homebrew/opt/bison@2.7/bin:${PATH}"
+export LDFLAGS="-L/opt/homebrew/opt/bison@2.7/lib ${LDFLAGS}"
+</pre>
+* verify bison version
+<pre>
+bison --version
+....
+bison (GNU Bison) 2.7.12-4996
 </pre>
 
 === Install MPI ===
