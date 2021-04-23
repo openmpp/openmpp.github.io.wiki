@@ -2,7 +2,7 @@
 
 Your development and runtime environment must meet following:
 * OS: 64 or 32 bits version of:
-** Linux (tested): Debian 10, MX Linux 19+, Ubuntu 20+, RedHat / CentOS 8
+** Linux (tested): Debian 10, MX Linux 19+, Ubuntu 20.04, RedHat / CentOS 8
 ** Windows (tested): 10, 7, 2016
 ** MacOS 10.15 Catalina and 11.1+ Big Sur
 ''Note: It does work on most of latest Linux'es, any Windows 7+ or 2008R2+, 32 and 64 bits. We just not testing it regularly on every possible Windows / Linux version.''
