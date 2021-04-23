@@ -89,6 +89,7 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 * [Source code documentation: openMpp R package](https://openmpp.org/r/html/00Index.html)
 * [GitHub: Source code to build Docker images](https://github.com/openmpp/docker)
 * [GitHub: OpenM++ UI frontend](https://github.com/openmpp/UI)
+* Clone this wiki: `git clone https://github.com/openmpp/openmpp.github.io.wiki.git ompp-wiki`
 
 ### Contact Us
 
