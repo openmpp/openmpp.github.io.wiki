@@ -107,9 +107,8 @@ Bison version included in MacOS <code>bison (GNU Bison) 2.7</code> released in 2
 You can install bison 2.7 from:
 * from HomeBrew
 * from source code with Macports patch
-In both cases after installation it is recommended to add bison PATH and LDFLAGS into your .zprofile.
 
-'''MacOS from HomeBrew:'''
+'''MacOS Bison from HomeBrew:'''
 
 * install bison version >= 2.6 and <= 3.5, it can be done by HomeBrew:
 * install HomeBrew from GUI terminal:
@@ -264,8 +263,8 @@ Process: 1 of 4 name: anatolyw7-om.beyond2020.local
 
 Download and install R version 3.5+ (v4+ not tested):
 * Windows: from https://cran.r-project.org/bin/macosx/R-3.6.3.nn.pkg
-* MacOS: from https://cran.r-project.org/bin/macosx/R-3.6.3.nn.pkg
 * Linux: use your package manager, e.g.: <code>sudo yum install R</code>
+* MacOS on Intel CPU: from https://cran.r-project.org/bin/macosx/R-3.6.3.nn.pkg
 
 It is recommended to use [https://www.rstudio.com/products/rstudio/download/ RStudio]
 or [https://www.rstudio.com/products/rstudio/download-server/ RStudio Server]
