@@ -105,12 +105,37 @@ flex 2.5.37
 
 Bison version included in MacOS <code>bison (GNU Bison) 2.7</code> released in 2006 and too old for openM++.
 You can install bison 2.7 from:
-* from source code with Macports patch
 * from HomeBrew
-In both cases after installation it is recommended to add bison into your .zprofile, for example:
+* from source code with Macports patch
+In both cases after installation it is recommended to add bison PATH and LDFLAGS into your .zprofile.
+
+'''MacOS from HomeBrew:'''
+
+* install bison version >= 2.6 and <= 3.5, it can be done by HomeBrew:
+* install HomeBrew from GUI terminal:
 <pre>
-export PATH="${HOME}/my-own-bison-2.7/bin:${PATH}"
-export LDFLAGS="-L${HOME}/my-own-bison-2.7/lib ${LDFLAGS}"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+</pre>
+* install bison 2.7 using HomeBrew:
+<pre>
+brew install bison@2.7
+</pre>
+* export bison 2.7, you may also want to add it into your .zprofile:
+if MacOS on Intel CPU:
+<pre>
+export PATH="/usr/local/opt/bison@2.7/bin:${PATH}"
+export LDFLAGS="-L/usr/local/opt/bison@2.7/lib ${LDFLAGS}"
+</pre>
+if MacOS on Apple Arm64 CPU (a.k.a. M1):
+<pre>
+export PATH="/opt/homebrew/opt/bison@2.7/bin:${PATH}"
+export LDFLAGS="-L/opt/homebrew/opt/bison@2.7/lib ${LDFLAGS}"
+</pre>
+* verify bison version
+<pre>
+bison --version
+....
+bison (GNU Bison) 2.7.12-4996
 </pre>
 
 '''MacOS Bison from source code:'''
@@ -145,35 +170,6 @@ bison --version
 bison (GNU Bison) 2.7. ...
 </pre>
 
-'''MacOS from HomeBrew:'''
-
-* install bison version >= 2.6 and <= 3.5, it can be done by HomeBrew:
-* install HomeBrew from GUI terminal:
-<pre>
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-</pre>
-* install bison 2.7 using HomeBrew:
-<pre>
-brew install bison@2.7
-</pre>
-* export bison 2.7, you may also want to add it into your .zprofile:
-if MacOS on Intel CPU:
-<pre>
-export PATH="/usr/local/opt/bison@2.7/bin:${PATH}"
-export LDFLAGS="-L/usr/local/opt/bison@2.7/lib ${LDFLAGS}"
-</pre>
-if MacOS on Apple Arm64 CPU (a.k.a. M1):
-<pre>
-export PATH="/opt/homebrew/opt/bison@2.7/bin:${PATH}"
-export LDFLAGS="-L/opt/homebrew/opt/bison@2.7/lib ${LDFLAGS}"
-</pre>
-* verify bison version
-<pre>
-bison --version
-....
-bison (GNU Bison) 2.7.12-4996
-</pre>
-
 === Install MPI ===
 
 OpenM++ is using MPI to run the models on multiple computers in your network, in cloud or HPC cluster environment. 
@@ -184,17 +180,17 @@ OpenM++ is using MPI to run the models on multiple computers in your network, in
 mpirun (Open MPI) 1.10.7
 </pre>
 
+You may need to load MPI module in your environment on RedHat / CentOS:
+<pre>
+module load mpi/openmpi-x86_64
+mpirun --version
+</pre>
+
 '''Windows:''' To check your MPI version:
 <pre>
 C:\> mpiexec /?
 Microsoft MPI Startup Program [Version 10.0.12498.5]
 ........
-</pre>
-
-You may need to load MPI module in your environment on RedHat / CentOS:
-<pre>
-module load mpi/openmpi-x86_64
-mpirun --version
 </pre>
 
 '''Windows:''' download and install [https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi Microsoft MPI SDK and MPI Redistributable].
