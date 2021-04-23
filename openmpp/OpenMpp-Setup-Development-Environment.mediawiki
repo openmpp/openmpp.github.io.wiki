@@ -289,17 +289,20 @@ It is recommended to use [https://code.visualstudio.com/ Visual Studio Code] for
 * '''MacOS on Intel CPU:''' download and install fresh Go version, for example: https://golang.org/dl/go1.16.3.darwin-amd64.pkg
 * '''MacOS on Arm64 CPU:''' download and install fresh Go version, for example: https://golang.org/dl/go1.16.3.darwin-arm64.pkg
 * '''MacOS''' Go also can be installed from <code>go1.16.3.linux-amd64.tar.gz</code> or <code>go1.16.3.linux-arm64.tar.gz</code> archive, similar to Linux
+* '''MacOS''': include into your .zprofile PATH to Go, for example:
+<pre>
+export GOROOT=$HOME/go
+export PATH=$GOROOT/bin:${PATH}
+</pre>
 ''Note: above version number 1.16.3 is only an example, please most recent stable version.''
 
 * '''Linux:'''
-** download Go, for example version 1.16.3 https://golang.org/dl/go1.16.3.linux-amd64.tar.gz
+** download Go, for example version 1.16.3 from: https://golang.org/dl/go1.16.3.linux-amd64.tar.gz
 ** unpack into any directory, e.g.: <code>~/go</code>
-** create your Go working directory, e.g.: <code>~/go_workspace</code>
-** set your environment variables:
+** set your environment variables (in .profile or .bash_profile or .bashrc, etc.):
 <pre>
 export GOROOT=$HOME/go
-export GOPATH=$HOME/go_workspace
-export PATH=$GOROOT/bin:$GOPATH/bin:$PATH
+export PATH=$GOROOT/bin:${PATH}
 </pre>
 
 If you want to copy models database content from SQLite to other vendors then you may also need to install unixODBC development package:
@@ -311,25 +314,59 @@ You can use dbcopy utility to copy model data between any of vendors above, for 
 
 === Install node.js ===
 
-You need <code>node.js</code> in order to build and develop openM++ UI. Please download and install stable version from [https://nodejs.org Node.js]. You can use installation package on Windows, which installs it by default into <code>C:\node</code> directory. In order to start development please open command prompt and type:
+You need <code>node.js</code> in order to build and develop openM++ UI. Please download and install stable version from [https://nodejs.org Node.js].
+
+'''Windows'''
+Use any of:
+* MSI installer: https://nodejs.org/dist/v14.16.1/node-v14.16.1-x64.msi
+* Zip archive: https://nodejs.org/dist/v14.16.1/node-v14.16.1-win-x64.zip
+And install it into <code>C:\node</code> directory. In order to start development please open command prompt and type:
 <pre>
 C:\node\nodevars.bat
-cd C:\my-openm-dir\ompp-ui
+cd C:\my-openm-plus-plus-dir\ompp-ui
 npm install
 </pre>
 
-Setup for Linux can be done through your favorite package manager or by directly downloading archive from [https://nodejs.org Node.js]:
+'''Linux'''
+* Use your favorite package manager 
+* Or directly download archive from [https://nodejs.org Node.js] and unpack into <code>$HOME/node</code>:
 <pre>
-curl https://nodejs.org/dist/v12.17.0/node-v12.17.0-linux-x64.tar.xz -o node.tar.xz
-mkdir node
+curl https://nodejs.org/dist/v14.16.1/node-v14.16.1-linux-x64.tar.xz -o node.tar.xz
+mkdir $HOME/node
 tar -xJf node.tar.xz -C node --strip-components=1
-export PATH=$HOME/node/bin/:$PATH
-cd my-openm-dir/ompp-ui
+</pre>
+* add PATH to Node into your .bash_profile (or .profile or .bashrc, etc): <code>export PATH=$HOME/node/bin/:${PATH}</code>
+* checkout and build UI:
+<pre>
+cd my-openm-plus-plus-dir
+git clone https://github.com/openmpp/UI.git ompp-ui
+cd ompp-ui
 npm install
+npm run build
 </pre>
 
-On MacOS download and install latest LTS Node.js version, for example: https://nodejs.org/dist/v12.17.0/node-v12.17.0.pkg
+'''MacOS on Intel CPU'''
+Use any of:
+* Installer: https://nodejs.org/dist/v14.16.1/node-v14.16.1.pkg
+* Archive: https://nodejs.org/dist/v14.16.1/node-v14.16.1-darwin-x64.tar.gz
+* if you are using archive then unpack it into <code>$HOME/node</code> and try checkout and build UI:
+<pre>
+mkdir $HOME/node
+tar -xzf node-v14.16.1-darwin-x64.tar.gz -C node --strip-components=1
+</pre>
+* add PATH to Node into your .zprofile: <code>export PATH=$HOME/node/bin/:${PATH}</code>
+* checkout and build UI as described in Linux section above
 
-'''Note: In examples above <code>node-v12.17.0</code> is an example of current LTS (long term support) version. Please check [https://nodejs.org Node.js] site to download latest LTS version.'''
+'''MacOS on Arm64 CPU'''
+* install HomeBrew from GUI terminal:
+<pre>
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+</pre>
+* install Node.js LTS versionusing HomeBrew:
+<pre>
+brew install node@14
+</pre>
+* add PATH to Node into your .zprofile: <code>export PATH=/opt/homebrew/opt/node@14/bin:${PATH}</code>
+* checkout and build UI as described in Linux section above
 
-
+''Note: In examples above <code>node-v14.16.1</code> is an example of current LTS (long term support) version. Please check [https://nodejs.org Node.js] site to download latest LTS version.''
