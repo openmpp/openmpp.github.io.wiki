@@ -288,11 +288,12 @@ It is recommended to use [https://code.visualstudio.com/ Visual Studio Code] for
 
 * '''MacOS on Intel CPU:''' download and install fresh Go version, for example: https://golang.org/dl/go1.16.3.darwin-amd64.pkg
 * '''MacOS on Arm64 CPU:''' download and install fresh Go version, for example: https://golang.org/dl/go1.16.3.darwin-arm64.pkg
-* '''MacOS''' Go also can be installed from <code>go1.16.3.linux-amd64.tar.gz</code> or <code>go1.16.3.linux-arm64.tar.gz</code> archive, similar to Linux.
-''Note: above version number 1.16.3 is an example only, please most recent stable version.''
+* '''MacOS''' Go also can be installed from <code>go1.16.3.linux-amd64.tar.gz</code> or <code>go1.16.3.linux-arm64.tar.gz</code> archive, similar to Linux
+''Note: above version number 1.16.3 is only an example, please most recent stable version.''
 
 * '''Linux:'''
-** download Go from https://golang.org/ and unpack into any directory, e.g.: <code>~/go</code>
+** download Go, for example version 1.16.3 https://golang.org/dl/go1.16.3.linux-amd64.tar.gz
+** unpack into any directory, e.g.: <code>~/go</code>
 ** create your Go working directory, e.g.: <code>~/go_workspace</code>
 ** set your environment variables:
 <pre>
