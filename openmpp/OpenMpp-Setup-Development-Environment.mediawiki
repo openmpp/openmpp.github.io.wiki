@@ -320,7 +320,7 @@ You need <code>node.js</code> in order to build and develop openM++ UI. Please d
 * Use any of:
 ** MSI installer: https://nodejs.org/dist/v14.16.1/node-v14.16.1-x64.msi
 ** Zip archive: https://nodejs.org/dist/v14.16.1/node-v14.16.1-win-x64.zip
-And install it into <code>C:\node</code> directory. In order to start development please open command prompt and type:
+* if you are using archive then unpack it into <code>C:\node</code> directory and to start development open command prompt and type:
 <pre>
 C:\node\nodevars.bat
 cd C:\my-openm-plus-plus-dir\ompp-ui
