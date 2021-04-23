@@ -362,7 +362,7 @@ tar -xzf node-v14.16.1-darwin-x64.tar.gz -C node --strip-components=1
 <pre>
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 </pre>
-* install Node.js LTS versionusing HomeBrew:
+* install Node.js LTS version using HomeBrew:
 <pre>
 brew install node@14
 </pre>
