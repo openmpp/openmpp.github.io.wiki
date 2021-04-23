@@ -225,26 +225,37 @@ You can use dbcopy utility to copy model data between any of vendors above, for 
 Instructions below assuming Windows environment and it is very much identical for Linux and MacOS, except of course, back slashes in directory paths.
 
 * setup <code>node.js</code> environment as described at: [[OpenMpp-Setup-Development-Environment|Setup Development Environment]].
-* make sure you have <code>models\bin</code> populated with *.sqlite db files and model executables.
-* start oms web-service by invoking <code>ompp_ui.bat</code> (on Windows only) or:
+* checkout and build UI:
 <pre>
-cd my-openm-dir
-bin\oms -oms.LogRequest
+cd my-openm-plus-plus-dir
+git clone https://github.com/openmpp/UI.git ompp-ui
+cd ompp-ui
+npm install
+</pre>
+* make sure you have <code>models\bin</code> populated with *.sqlite db files and model executables.
+* it is recommended to have <code>my-openm-plus-plus-dir\etc</code> folder which can be found at openM++ release archive
+* start oms web-service by invoking:
+** <code>ompp_ui.bat</code> on Windows
+** <code>ompp_ui.sh</code> on Linux
+** <code>ompp_ui.command</code> on MacOS
+** or do it in command line:
+<pre>
+cd my-openmn-plus-plus-dir
+bin\oms -oms.HomeDir models -oms.LogRequest
 </pre>
 * start UI in debug mode:
 <pre>
-C:\node\nodevars.bat
-cd my-openm-dir/ompp-ui
+cd my-openm-plus-plus-dir/ompp-ui
 npm run dev
 </pre>
 * open your favorite browser at <code>http://localhost:8080</code>
 * to build UI for production:
 <pre>
-C:\node\nodevars.bat
-cd my-openm-dir/ompp-ui
+cd my-openm-plus-plus-dir/ompp-ui
 npm run build
-copy dist ..\html
 </pre>
+* copy HTML results folder <code>my-openm-plus-plus-dir\dist\spa\*</code> into <code>my-openm-plus-plus-dir\html\</code>
+* open your favorite browser at <code>http://localhost:4040</code> and refresh (clear browser cache if required)
 
 ''Note: UI is beta version and you need to stop <code>oms</code> web-service in order to update, add or remove model *.sqlite db files.''
 
