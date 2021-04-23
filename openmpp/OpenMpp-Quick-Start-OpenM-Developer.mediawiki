@@ -220,7 +220,7 @@ go install -tags odbc github.com/openmpp/go/dbcopy
 Currently supported database vendors are: SQLite (default), Microsoft SQL Server, MySql, PostgreSQL, IBM DB2, Oracle.
 You can use dbcopy utility to copy model data between any of vendors above, for example copy from MySQL to MSSQL or from PostgeSQL to SQLite.
 
-=== Build ompp-ui ===
+=== Build UI ===
 
 Instructions below assuming Windows environment and it is very much identical for Linux and MacOS, except of course, back slashes in directory paths.
 
@@ -245,13 +245,13 @@ bin\oms -oms.HomeDir models -oms.LogRequest
 </pre>
 * start UI in debug mode:
 <pre>
-cd my-openm-plus-plus-dir/ompp-ui
+cd my-openm-plus-plus-dir\ompp-ui
 npm run dev
 </pre>
 * open your favorite browser at <code>http://localhost:8080</code>
 * to build UI for production:
 <pre>
-cd my-openm-plus-plus-dir/ompp-ui
+cd my-openm-plus-plus-dir\ompp-ui
 npm run build
 </pre>
 * copy HTML results folder <code>my-openm-plus-plus-dir\dist\spa\*</code> into <code>my-openm-plus-plus-dir\html\</code>
