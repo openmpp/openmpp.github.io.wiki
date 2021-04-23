@@ -185,10 +185,15 @@ Expected output:
 === Build Go utilities ===
 
 * setup Go envirnment as described at: [[OpenMpp-Setup-Development-Environment|Setup Development Environment]].
-* initial checkout and compile Go utilities:
+* initial checkout:
 <pre>
-cd go_workspace
+mkdir $HOME/ompp
+cd $HOME/ompp
+export GOPATH=$HOME/ompp
 git clone https://github.com/openmpp/go ompp-go
+</pre>
+* build Go utilities:
+<pre>
 cd ompp-go
 go get github.com/openmpp/go/dbcopy
 go get github.com/openmpp/go/oms
@@ -196,7 +201,7 @@ go get github.com/openmpp/go/oms
 
 * rebuild Go utilities if you change source code:
 <pre>
-cd go_workspace/ompp-go
+cd $HOME/ompp/ompp-go
 go install github.com/openmpp/go/dbcopy
 go install github.com/openmpp/go/oms
 </pre>
@@ -217,7 +222,7 @@ You can use dbcopy utility to copy model data between any of vendors above, for 
 
 === Build ompp-ui ===
 
-Instructions below assuming Windows environment and it is very much identical for Linux, except of course, back slashes in directory paths.
+Instructions below assuming Windows environment and it is very much identical for Linux and MacOS, except of course, back slashes in directory paths.
 
 * setup <code>node.js</code> environment as described at: [[OpenMpp-Setup-Development-Environment|Setup Development Environment]].
 * make sure you have <code>models\bin</code> populated with *.sqlite db files and model executables.
