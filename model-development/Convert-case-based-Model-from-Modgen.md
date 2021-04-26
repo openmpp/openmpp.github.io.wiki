@@ -66,7 +66,7 @@ Open `RiskPaths-ompp.sln` solution in Visual Studio and build the model, fix err
 Last, but obviously very important step, is to run the model and compare Modgen and openM++ simulation results.
 
 Check `parameters/Default/Framework.odat` values:
-```c
+```cpp
 parameters {
   int SimulationSeed = 16807;
   long long SimulationCases = 5000;
