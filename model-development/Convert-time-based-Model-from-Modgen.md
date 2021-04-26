@@ -2,7 +2,7 @@
 
 OpenM++ provides superset of Modgen language specification and therefore able to compile Modgen source files. Conversion from Modgen include following:
 
-* Make sure you are done with: [[Windows-Quick-Start-Developer|Windows: Quick Start for Model Developers]]
+* Make sure you are done with: [[Windows: Quick Start for Model Developers|Windows-Quick-Start-Developer]]
 * Clone existing openM++ time-based model, for example: NewTimeBased
 * Rename model directory and solution to YourModelName, for example: IDMM
 * Replace NewTimeBased *.mpp modules with your model IDMM *.mpp files and inspect your code for any quirks (often none)
