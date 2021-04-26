@@ -26,10 +26,6 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 * **From Modgen to OpenM++**: [[Convert time-based model to openM++|Convert-time-based-Model-from-Modgen]]
 * **From Modgen to OpenM++**: [[Convert Modgen models and use of C++ in openM++ code|Convert-Modgen-models-and-potential-cpp-issues]]
 * [[Model Localization: Translation of model messages|Model-Localization]]
-* [[Model Output Expressions|Model-Output-Expressions]]
-* [[OpenM++ ini-file format|Ini-File-Format]]
-* [[Ompp-UI: openM++ user interface|Ompp-UI-User-Interface]]
-* [[Ompp-UI Localization: Translation of openM++ UI|Ompp-UI-Localization]]
 
 ### Using OpenM++
 
