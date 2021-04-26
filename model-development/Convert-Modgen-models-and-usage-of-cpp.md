@@ -5,7 +5,7 @@
 It may be your model is using microdata files or it contains references
 to Modgen global variables: `gpoEventQueue, gbCanceled, gbErrors`
 or functions: `StartCase(), SignalCase()`. For example if your Modgen code look like:
-```c++
+```cpp
 // The Simulation function is called by Modgen to simulate a set of cases.
 void Simulation()
 {
