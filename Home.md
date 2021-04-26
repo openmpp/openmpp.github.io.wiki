@@ -17,20 +17,28 @@ On the other hands, you can compile and run Modgen models by using OpenM++.
 * **MacOS**: [[Quick Start for Model Developers|MacOS-Quick-Start-Developer]]
 * [[Model Run: How to Run the Model|Model-Run-HowTo]]
 
-### Using OpenM++
+### Model development in OpenM++
 
-* [[How To: Set Model Parameters and Get Results|Model-Data-Get-and-Set-Quick-Start]]
 * **Windows**: [[Create and Debug Models|Windows-Create-and-Debug-Model]]
 * **Linux**: [[Create and Debug Models|Linux-Create-and-Debug-Model]]
 * **MacOS**: [[Create and Debug Models|MacOS-Create-and-Debug-Model|]]
-* **Modgen**: [[Convert case-based model to openM++|Convert-case-based-Model-from-Modgen]]
-* **Modgen**: [[Convert time-based model to openM++|Convert-time-based-Model-from-Modgen]]
-* [[Model Run: How model finds input parameters|Model-Run-and-Parameters]]
-* [Model Data Import-Export: How to Use dbcopy](https://godoc.org/github.com/openmpp/go/dbcopy)
-* [[Model Run Options and ini-file|Model-Run-Options-and-ini-file]]
-* [[OpenM++ Compiler (omc) Run Options|Omc-Run-Options]]
+* **From Modgen to OpenM++**: [[Convert case-based model to openM++|Convert-case-based-Model-from-Modgen]]
+* **From Modgen to OpenM++**: [[Convert time-based model to openM++|Convert-time-based-Model-from-Modgen]]
+* **From Modgen to OpenM++**: [[Convert Modgen models and use of C++ in openM++ code|Convert-Modgen-models-and-potential-cpp-issues]]
 * [[Model Localization: Translation of model messages|Model-Localization]]
 * [[Model Output Expressions|Model-Output-Expressions]]
+* [[OpenM++ ini-file format|Ini-File-Format]]
+* [[Ompp-UI: openM++ user interface|Ompp-UI-User-Interface]]
+* [[Ompp-UI Localization: Translation of openM++ UI|Ompp-UI-Localization]]
+
+### Using OpenM++
+
+* [[How To: Set Model Parameters and Get Results|Model-Data-Get-and-Set-Quick-Start]]
+* [Model Data Import-Export: How to Use dbcopy](https://godoc.org/github.com/openmpp/go/dbcopy)
+* [[Model Run: How model finds input parameters|Model-Run-and-Parameters]]
+* [[Model Output Expressions|Model-Output-Expressions]]
+* [[Model Run Options and ini-file|Model-Run-Options-and-ini-file]]
+* [[OpenM++ Compiler (omc) Run Options|Omc-Run-Options]]
 * [[OpenM++ ini-file format|Ini-File-Format]]
 * [[Ompp-UI: openM++ user interface|Ompp-UI-User-Interface]]
 * [[Ompp-UI Localization: Translation of openM++ UI|Ompp-UI-Localization]]
