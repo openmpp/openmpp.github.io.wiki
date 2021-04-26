@@ -68,7 +68,7 @@ Open `IDMM-ompp.sln` solution in Visual Studio and build the model, fix errors, 
 Last, but obviously very important step, is to run the model and compare Modgen and openM++ simulation results.
 
 Check `parameters/Default/Framework.odat` values:
-```c
+```cpp
 parameters {
   int SimulationSeed = 16807;
   Time SimulationEnd = 101.0;
