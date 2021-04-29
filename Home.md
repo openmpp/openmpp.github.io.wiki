@@ -4,7 +4,7 @@ OpenM++ is an open source microsimulation platform inspired by and compatible wi
 OpenM++, compared to its closed source predecessor, has many advantages like portability, scalability and open source. 
 It is **not** a copy of Modgen, but rather a new, functionally equivalent implementation of the publicly available specification of the Modgen language, with optional enhancements. 
 OpenM++ does not depend on Modgen, does not use Modgen and does not share any source code with Modgen. 
-On the other hand, you can compile and run Modgen models by using OpenM++.
+On the other hand, you can compile and run Modgen models by using OpenM++.  Some changes may be required to make a model buildable on either Modgen or OpenM++ from the same model source code.
 
 ### Getting Started
 
