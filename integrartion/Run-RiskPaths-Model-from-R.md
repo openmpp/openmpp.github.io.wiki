@@ -12,7 +12,7 @@ scaleValues <- seq(from = 0.44, to = 1.00, by = 0.02)
 Please keep in mind, scaling above result in 841 runs of RiskPaths model and task may take long time to be completed.
 If you want to get results faster scale values by 0.08 instead of 0.02.
 
-[[/images/openmpp_R_riskpaths_20140919.png|alt=OpenM++ Run RiskPaths Model from R]]
+![OpenM++ Run RiskPaths Model from R](/images/openmpp_R_riskpaths_20140919.png)
 
 ### R script
 
