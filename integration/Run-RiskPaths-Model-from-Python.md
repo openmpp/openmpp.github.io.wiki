@@ -1,4 +1,4 @@
-=== OpenM++ integration with Python: using RiskPaths model ===
+### OpenM++ integration with Python: using RiskPaths model
 
 This example shows how Python can be used to automate modeling, using very general openM++ interfaces. These same interfaces can be used by platforms and applications other than Python with equivalent functionality.
 
@@ -6,49 +6,49 @@ Following Python script is running "RiskPaths" model to analyze childlessness by
 * Age baseline for first union formation
 * Relative risks of union status on first pregnancy
 by following scale factor:
-<pre>
+```python
 scaleStep = 0.02
 scaleValues = [0.44 + i * scaleStep for i in range(1 + round((1.00 - 0.44) / scaleStep))]
-</pre>
+```
 Please keep in mind, scaling above result in 841 runs of RiskPaths model and task may take long time to be completed.
 If you want to get results faster scale values by 0.08 instead of 0.02.
 
-=== How to run the script ===
+### How to run the script
 
 Python example script is using openM++ web-service in order to run the model, modify parameters and read output values.
-OpenM++ web-service does not require any installation, just [https://github.com/openmpp/main/releases/latest download latest release of openM++], unpack it into any directory, start <code>oms.exe</code> and run the script:
+OpenM++ web-service does not require any installation, just [download latest release of openM++](https://github.com/openmpp/main/releases/latest), unpack it into any directory, start `oms.exe` and run the script:
 
 Windows:
-<pre>
+```
 cd C:\my-openmpp-release
 bin\oms
 py ompp-python\riskpaths_childlessness.py
-</pre>
+```
 
 Linux / MacOS:
-<pre>
+```
 cd ~/my-openmpp-release
 bin/oms
 python3 ompp-python/riskpaths_childlessness.py
-</pre>
+```
 
-As result <code>oms</code> web-service will start to listen incoming requests on <code>http://localhost:4040</code> and Python script will do all actions using [[Oms-web-service-API|oms web-service API]].
+As result `oms` web-service will start to listen incoming requests on `http://localhost:4040` and Python script will do all actions using [[Oms-web-service-API|oms web-service API]].
 
-You may also need to install <code>mathplotlib</code> to display the chart and <code>requests</code> to communicate with web-service:
-<pre>
+You may also need to install `mathplotlib` to display the chart and `requests` to communicate with web-service:
+```
 pip install -U matplotlib
 pip install requests
-</pre>
+```
 
 '''Important:'''
 
 This is an example script and error handling intentionally omitted.
-It is highly recommended to use <code>try ... except</code> in production code.
+It is highly recommended to use `try ... except` in production code.
 
 
 [[/images/openmpp_Python_riskpaths_childlessness_20200505.png|alt=OpenM++ Run RiskPaths Model from Python]]
 
-=== Python script ===
+### Python script
 
 ```python
 #
