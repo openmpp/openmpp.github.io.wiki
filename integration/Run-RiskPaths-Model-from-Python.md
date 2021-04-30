@@ -32,7 +32,8 @@ bin/oms
 python3 ompp-python/riskpaths_childlessness.py
 ```
 
-As result `oms` web-service will start to listen incoming requests on `http://localhost:4040` and Python script will do all actions using [[Oms-web-service-API|oms web-service API]].
+As result `oms` web-service will start to listen incoming requests on `http://localhost:4040` and Python script
+will do all actions using [oms web-service API](Oms-web-service-API).
 
 You may also need to install `mathplotlib` to display the chart and `requests` to communicate with web-service:
 ```
