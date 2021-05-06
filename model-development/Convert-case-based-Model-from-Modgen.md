@@ -57,7 +57,7 @@ Please copy it into `parameters/Fixed/` sub-folder.
 
 ### Open Visual Studio solution and build the model
 
-Open `RiskPaths-ompp.sln` solution in Visual Studio and build the model, fix errors, if necessary ''(I wish you have none)''.
+Open `RiskPaths-ompp.sln` solution in Visual Studio and build the model, fix errors, if necessary _(I wish you have none)_.
 
 ![Build RiskPaths model](./images/convert_to_ompp_riskpaths/to_ompp_8_RiskPaths_build_Model_2020_04_07.png "Build RiskPaths model")
 
