@@ -12,7 +12,7 @@ OpenM++ provides superset of Modgen language specification and therefore able to
 
 Below is step-by-step example how to convert RiskPaths model from Modgen 12.1 to openM++.
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_1_RiskPaths_2020_04_07.png|alt=Convert Modgen RiskPaths to openM++|Convert Modgen RiskPaths to openM++]]
+![Convert Modgen RiskPaths to openM++](./images/convert_to_ompp_riskpaths/to_ompp_1_RiskPaths_2020_04_07.png "Convert Modgen RiskPaths to openM++")
 
 ### Clone existing openM++ model
 
