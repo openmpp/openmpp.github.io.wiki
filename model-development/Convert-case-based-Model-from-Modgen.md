@@ -18,7 +18,7 @@ Below is step-by-step example how to convert RiskPaths model from Modgen 12.1 to
 
 As starting point please copy one of openM++ sample models, for case-based model we can start from NewCaseBased.
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_2_RiskPaths_copy_NewCaseBased_2020_04_07.png|alt=Copy existing NewCaseBased model|Copy existing NewCaseBased model]]
+![Copy existing NewCaseBased model](./images/convert_to_ompp_riskpaths/to_ompp_2_RiskPaths_copy_NewCaseBased_2020_04_07.png "Copy existing NewCaseBased model")
 
 ### Rename model directory and solution
 
@@ -29,7 +29,7 @@ Rename directory and model solution into `YourModelName.sln`:
 
 ''Note: It is not required to use model name as directory name and solution name, but it is openM++ convention and significantly simplifies model maintenance.''
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_3_RiskPaths_rename_2020_04_07.png|alt=Rename directory and projects from NewCaseBased to RiskPaths|Rename directory and projects from NewCaseBased to RiskPaths]]
+![Rename directory and projects from NewCaseBased to RiskPaths](./images/convert_to_ompp_riskpaths/to_ompp_3_RiskPaths_rename_2020_04_07.png "Rename directory and projects from NewCaseBased to RiskPaths")
 
 ### Replace sample model *.mpp modules with your model *.mpp files
 
@@ -37,9 +37,9 @@ Delete NewCaseBased *.mpp modules and copy your model substantive *.mpp files in
 
 It is also rare, but possible for some *.mpp modules to contain special quirky code in order to overcome issues in old version of Modgen or c++. Please inspect your code and adjust it, if necessary, to comply with c++17 standard.
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_4_RiskPaths_copy_mpp_2020_04_07.png|alt=Replace NewCaseBased modules with your model modules|Replace NewCaseBased modules with your model modules]]
+![Replace NewCaseBased modules with your model modules](./images/convert_to_ompp_riskpaths/to_ompp_4_RiskPaths_copy_mpp_2020_04_07.png "Replace NewCaseBased modules with your model modules")
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_5_RiskPaths_copy_mpp_done_2020_04_07.png|alt=RiskPaths *.mpp modules|RiskPaths *.mpp modules]]
+![RiskPaths *.mpp modules](./images/convert_to_ompp_riskpaths/to_ompp_5_RiskPaths_copy_mpp_done_2020_04_07.png "RiskPaths *.mpp modules")
 
 ### Replace sample model parameter data with your model *.dat files
 
@@ -51,15 +51,15 @@ For our example we need to:
 For complex models it is also possible to have `Fixed` parameters data.
 Please copy it into `parameters/Fixed/` sub-folder.
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_6_RiskPaths_copy_dat_2020_04_07.png|alt=Copy RiskPaths parameters data|Copy RiskPaths parameters data]]
+![Copy RiskPaths parameters data](./images/convert_to_ompp_riskpaths/to_ompp_6_RiskPaths_copy_dat_2020_04_07.png "Copy RiskPaths parameters data")
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_7_RiskPaths_mv_dat_2020_04_07.png|alt=RiskPaths default parameters data|RiskPaths default parameters data]]
+![RiskPaths default parameters data](./images/convert_to_ompp_riskpaths/to_ompp_7_RiskPaths_mv_dat_2020_04_07.png "RiskPaths default parameters data")
 
 ### Open Visual Studio solution and build the model
 
 Open `RiskPaths-ompp.sln` solution in Visual Studio and build the model, fix errors, if necessary ''(I wish you have none)''.
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_8_RiskPaths_build_Model_2020_04_07.png|alt=Build RiskPaths model|Build RiskPaths model]]
+![Build RiskPaths model](./images/convert_to_ompp_riskpaths/to_ompp_8_RiskPaths_build_Model_2020_04_07.png "Build RiskPaths model")
 
 ### Run the model and verify simulation results
 
@@ -76,9 +76,9 @@ and adjust number of simulation cases if required, re-build the model to update 
 
 You can run openM++ model from command line, or from Visual Studio by changing `Project -> Properties -> OpenM++ -> Run Options`:
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_9_RiskPaths_build_props_2020_04_07.png|alt=Project properties to run the model and open UI|Project properties to run the model and open UI]]
+![Project properties to run the model and open UI](./images/convert_to_ompp_riskpaths/to_ompp_9_RiskPaths_build_props_2020_04_07.png "Project properties to run the model and open UI")
 
 It is possible to open model run results in openM++ UI (beta version) to examine model parameters and output results:
 
-[[/images/convert_to_ompp_riskpaths/to_ompp_10_RiskPaths_UI_2020_04_07.png|alt=RiskPaths run results in openM++ UI|RiskPaths run results in openM++ UI]]
+![RiskPaths run results in openM++ UI](./images/convert_to_ompp_riskpaths/to_ompp_10_RiskPaths_UI_2020_04_07.png "RiskPaths run results in openM++ UI")
 
