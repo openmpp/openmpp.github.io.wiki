@@ -42,7 +42,7 @@ pip install -U matplotlib
 pip install requests
 ```
 
-'''Important:'''
+**Important:**
 
 This is an example script and error handling intentionally omitted.
 It is highly recommended to use `try ... except` in production code.
