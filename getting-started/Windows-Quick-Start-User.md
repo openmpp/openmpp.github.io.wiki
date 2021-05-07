@@ -20,12 +20,12 @@ Because all necessary software will be installed in container your host system w
 * download and unzip [Windows desktop binaries openmpp_win_YYYYMMDD.zip](https://github.com/openmpp/main/releases/latest) into C:\SomeDir\
 
 * run modelOne model with single subsample on local machine: 
-```
+```plaintext
 C:
 cd \SomeDir\openmpp_win_20180205\models\bin
 modelOne.exe
 ```
-```
+```plaintext
 2014-03-17 17:14:24.0023 Model: modelOne
 2014-03-17 17:14:24.0070 Reading Parameters
 2014-03-17 17:14:24.0085 Running Simulation
@@ -34,10 +34,10 @@ modelOne.exe
 ```
 
 * run modelOne model with 16 subsamples and 4 threads: 
-```
+```plaintext
 modelOne.exe -OpenM.Subvalues 16 -OpenM.Threads 4
 ```
-```
+```plaintext
 2017-06-06 17:35:29.0421 modelOne
 2017-06-06 17:35:29.0435 One-time initialization
 2017-06-06 17:35:29.0454 Run: 106
@@ -49,15 +49,15 @@ modelOne.exe -OpenM.Subvalues 16 -OpenM.Threads 4
 ```
 
 * run other models (i.e. NewCaseBased, NewTimeBased, RiskPaths):
-```
+```plaintext
 NewCaseBased.exe -OpenM.Subvalues 8 -OpenM.Threads 2
 ```
 
 * run RiskPaths model with new parameter value `CanDie = true` and all other parameter values the same as in previous model run:
-```
+```plaintext
 RiskPaths.exe -Parameter.CanDie true -OpenM.BaseRunId 102
 ```
-```
+```plaintext
 2020-08-14 17:27:48.574 RiskPaths
 2020-08-14 17:27:48.610 Run: 103
 2020-08-14 17:27:48.618 Sub-value: 0
@@ -67,10 +67,10 @@ RiskPaths.exe -Parameter.CanDie true -OpenM.BaseRunId 102
 ```
 
 * run modelOne to compute modeling task "taskOne": 
-```
+```plaintext
 modelOne.exe -OpenM.Subvalues 16 -OpenM.Threads 4 -OpenM.TaskName taskOne
 ```
-```
+```plaintext
 2017-06-06 17:39:24.0757 modelOne
 2017-06-06 17:39:24.0782 One-time initialization
 2017-06-06 17:39:24.0800 Run: 107
@@ -84,13 +84,13 @@ modelOne.exe -OpenM.Subvalues 16 -OpenM.Threads 4 -OpenM.TaskName taskOne
 ```
 
 * in case if previous model run fail, for example, due to power outage, then it can be "restarted": 
-```
+```plaintext
 modelOne.exe -OpenM.RestartRunId 1234
 ```
 output may vary depending on the stage where previous modelOne run failed, but still similar to above.
 
 _Note: We recommend to use normal Windows command line cmd.exe. If you are using Windows PowerShell then it may be necessary to put "quotes" around command line options, e.g:_
-```
+```plaintext
 model.exe "-OpenM.Subvalues" 16
 ```
 
@@ -105,12 +105,12 @@ and is located in a subdirectory **mpi**.
   * or pull Docker image `docker pull openmpp/openmpp-run:windows-1903` to run models inside the container (see below).
 
 * run modelOne model with single subsample on local machine: 
-```
+```plaintext
 C:
 cd \AnyDir\openmpp_win_mpi_20180205\models\bin
 modelOne_mpi.exe
 ```
-```
+```plaintext
 2014-03-17 17:14:24.0023 Model: modelOne
 2014-03-17 17:14:24.0070 Reading Parameters
 2014-03-17 17:14:24.0085 Running Simulation
@@ -119,10 +119,10 @@ modelOne_mpi.exe
 ```
 
 * run two instances of modelOne to compute 16 subsamples and 4 threads: 
-```
+```plaintext
 mpiexec -n 2 modelOne_mpi.exe -OpenM.Subvalues 16 -OpenM.Threads 4
 ```
-```
+```plaintext
 2017-06-06 17:52:06.0143 modelOne
 2017-06-06 17:52:06.0145 modelOne
 2017-06-06 17:52:06.0179 Parallel run of 2 modeling processes, 4 thread(s) each
@@ -138,7 +138,7 @@ mpiexec -n 2 modelOne_mpi.exe -OpenM.Subvalues 16 -OpenM.Threads 4
 ```
 
 * run other models (i.e. NewCaseBased, NewTimeBased, RiskPaths):
-```
+```plaintext
 mpiexec -n 8 NewCaseBased_mpi.exe -OpenM.Subvalues 64 -OpenM.Threads 4
 ```
 
@@ -151,15 +151,15 @@ It is also possible to use Microsoft Azure cloud where compute nodes available f
 * make sure you have [Docker for Windows](https://docs.docker.com/docker-for-windows/install/) installed, see [Microsoft documentation](https://docs.microsoft.com/en-us/virtualization/windowscontainers/manage-docker/configure-docker-daemon) for more details.
 
 * pull Docker image:
-```
+```plaintext
 docker pull openmpp/openmpp-run:windows-1903
 ```
 
 * run modelOne model with single subsample:
-```
+```plaintext
 docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 modelOne.exe
 ```
-```
+```plaintext
 2014-03-17 17:14:24.0023 Model: modelOne
 2014-03-17 17:14:24.0070 Reading Parameters
 2014-03-17 17:14:24.0085 Running Simulation
@@ -168,10 +168,10 @@ docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-r
 ```
 
 * run two instances of modelOne to compute 16 subsamples and 4 threads: 
-```
+```plaintext
 docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 mpiexec -n 2 modelOne_mpi.exe -OpenM.Subvalues 16 -OpenM.Threads 4
 ```
-```
+```plaintext
 2017-06-06 17:52:06.0143 modelOne
 2017-06-06 17:52:06.0145 modelOne
 2017-06-06 17:52:06.0179 Parallel run of 2 modeling processes, 4 thread(s) each
@@ -187,6 +187,6 @@ docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-r
 ```
 
 * run other models (i.e. NewCaseBased, NewTimeBased, RiskPaths):
-```
+```plaintext
 docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 mpiexec -n 8 NewCaseBased_mpi.exe -OpenM.Subvalues 64 -OpenM.Threads 4
 ```
