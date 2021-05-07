@@ -1,4 +1,4 @@
-=== Why Docker? ===
+### Why Docker?
 
 There are multiple cases when you want to use Docker containers for openM++ development:
 
@@ -15,95 +15,95 @@ Also because containers are isolated from host environment there is nothing (exc
 In order to use containers Docker for Windows must be installed. It can be done on your host system or on virtual machine.
 There are short notes about Docker installation at the bottom of that page.
 
-=== Where to find openM++ Docker images ===
+### Where to find openM++ Docker images
 
 You can download openM++ images from Docker Hub:
 
-* to run openM++ models pull: <code>docker pull openmpp/openmpp-run:windows-20H2</code>
-** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:windows-20H2]
-** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
+* to run openM++ models pull: `docker pull openmpp/openmpp-run:windows-20H2`
+  * Docker Hub description: [openmpp/openmpp-run:windows-20H2](https://hub.docker.com/r/openmpp/openmpp-run)
+  * GitHub: [source code and Dockerfile](https://github.com/openmpp/docker)
 
-* to build latest version of openM++ and re-build your models: <code>docker pull openmpp/openmpp-build:windows-20H2</code>
-** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-build openmpp/openmpp-build:windows-20H2]
-** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
+* to build latest version of openM++ and re-build your models: `docker pull openmpp/openmpp-build:windows-20H2`
+  * Docker Hub description: [openmpp/openmpp-build:windows-20H2](https://hub.docker.com/r/openmpp/openmpp-build)
+  * GitHub: [source code and Dockerfile](https://github.com/openmpp/docker)
 
-=== How to use <code>openmpp/openmpp-run:windows-20H2</code> to run your models ===
+### How to use `openmpp/openmpp-run:windows-20H2` to run your models
 
 To run openM++ model do:
-<pre>
+```dos
 docker run .... openmpp/openmpp-run:windows-20H2 MyModel.exe
-</pre>
+```
 
-For example, if your models are in <code>C:\my\models\bin</code> directory then:
-<pre>
+For example, if your models are in `C:\my\models\bin` directory then:
+```dos
 docker run -v C:\my\models\bin:C:\ompp openmpp/openmpp-run:windows-20H2 MyModel.exe
 docker run -v C:\my\models\bin:C:\ompp openmpp/openmpp-run:windows-20H2 mpiexec -n 2 MyModel_mpi.exe -OpenM.SubValues 16
 docker run -v C:\my\models\bin:C:\ompp -e OM_ROOT=C:\ompp openmpp/openmpp-run:windows-20H2 MyModel.exe
-</pre>
-also you can use <code>-e OM_ROOT=C:\ompp</code> to set environment variable for your model, if necessary. 
+```
+also you can use `-e OM_ROOT=C:\ompp` to set environment variable for your model, if necessary. 
 
 To start command prompt do:
-<pre>
+```dos
 docker run -v C:\my\models\bin:C:\ompp -it openmpp/openmpp-run:windows-20H2
-</pre>
+```
 
-=== How to use <code>openmpp/openmpp-build:windows-20H2</code> to build openM++ and models ===
+### How to use `openmpp/openmpp-build:windows-20H2` to build openM++ and models
 
 To build latest version of openM++ from source code and rebuild your models do:
-<pre>
+```dos
 docker run .... openmpp/openmpp-build:windows-20H2 build-all
-</pre>
+```
 
-For example, if your build in <code>C:\my\build</code> directory then: 
-<pre>
+For example, if your build in `C:\my\build` directory then: 
+```dos
 docker run -v C:\my\build:C:\build openmpp/openmpp-build:windows-20H2 build-all
 docker run -v C:\my\build:C:\build -e OM_BUILD_PLATFORMS=x64 openmpp/openmpp-build:windows-20H2 build-all
 docker run -v C:\my\build:C:\build -e MODEL_DIRS=RiskPaths   openmpp/openmpp-build:windows-20H2 build-all
-</pre>
+```
 
 Following environment variables used to control openM++ build: 
-<pre>
+```dos
 set OM_BUILD_CONFIGS=Release,Debug (default: Release)
 set OM_BUILD_PLATFORMS=Win32,x64   (default: Win32)
 set OM_MSG_USE=MPI                 (default: EMPTY)
 set MODEL_DIRS=modelOne,NewCaseBased,NewTimeBased,NewCaseBased_bilingual,NewTimeBased_bilingual,IDMM,OzProj,OzProjGen,RiskPaths
-</pre>
+```
 
 To build only openM++ libraries and omc compiler do:
-<pre>
+```dos
 docker run .... openmpp/openmpp-build:windows-20H2 build-openm
-</pre>
-Environment variables to control <code>build-openm: OM_BUILD_CONFIGS, OM_BUILD_PLATFORMS, OM_MSG_USE</code>
+```
+Environment variables to control `build-openm: OM_BUILD_CONFIGS, OM_BUILD_PLATFORMS, OM_MSG_USE`
 
 To build models do:
-<pre>
+```dos
 docker run .... openmpp/openmpp-build:windows-20H2 build-models
-</pre>
-Environment variables to control <code>build-models: OM_BUILD_CONFIGS, OM_BUILD_PLATFORMS, OM_MSG_USE, MODEL_DIRS</code>
+```
+Environment variables to control `build-models: OM_BUILD_CONFIGS, OM_BUILD_PLATFORMS, OM_MSG_USE, MODEL_DIRS`
 
-For example, if want to build your own model <code>MyModel</code> copy model code into
-<code> C:\my\build\models\MyModel</code> directory and do:
-<pre>
+For example, if want to build your own model `MyModel` copy model code into
+` C:\my\build\models\MyModel` directory and do:
+```dos
 docker run -v C:\my\build:C:\build -e MODEL_DIRS=MyModel openmpp/openmpp-build:windows-20H2 build-models
 docker run -v C:\my\build:C:\build -e MODEL_DIRS=MyModel -e OM_BUILD_PLATFORMS=x64 openmpp/openmpp-build:windows-20H2 build-models
-</pre>
+```
 
 To build openM++ tools do any of:
-<pre>
+```dos
 docker run .... openmpp/openmpp-build:windows-20H2 build-go   # Go oms web-service and dbcopy utility
 docker run .... openmpp/openmpp-build:windows-20H2 build-r    # openMpp R package
 docker run .... openmpp/openmpp-build:windows-20H2 build-perl # Perl utilities
 docker run .... openmpp/openmpp-build:windows-20H2 build-ui   # openM++ UI
-</pre>
+```
 
-To create <code>openmpp_win_YYYYMMDD.zip</code> deployment archive:
-<pre>
+To create `openmpp_win_YYYYMMDD.zip` deployment archive:
+```dos
 docker run .... openmpp/openmpp-build:windows-20H2 build-zip
-</pre>
-Environment variables to control <code>build-zip: OM_MSG_USE, MODEL_DIRS</code>
+```
+Environment variables to control `build-zip: OM_MSG_USE, MODEL_DIRS`
 
 To customize build you can change any of build scripts inside of $HOME/build directory:
-<pre>
+```dos
 C:\my\build\build-all.bat     # rebuild entire openM++ and create openmpp_centos_YYYYMMDD.tar.gz archive
 C:\my\build\build-openm.bat   # rebuild entire openM++ runtime libraries and compiler
 C:\my\build\build-models.bat  # rebuild openM++ models specified by MODEL_DIRS
@@ -111,33 +111,34 @@ C:\my\build\build-go.bat      # rebuild Go oms web-service and dbcopy utility
 C:\my\build\build-r.bat       # rebuild openMpp R package
 C:\my\build\build-ui.bat      # rebuild openM++ UI
 C:\my\build\build-zip.bat     # create openmpp_centos_YYYYMMDD.zip archive
-</pre>
+```
 
 To open cmd command prompt or Perl command prompt:
-<pre>
+```dos
 docker run -v C:\my\build:C:\build -it openmpp/openmpp-build:windows-20H2 cmd
 docker run -v C:\my\build:C:\build -it openmpp/openmpp-build:windows-20H2 C:\perl\portableshell
-</pre>
+```
 
-=== Docker for Windows installation ===
+### Docker for Windows installation
 
-Please follow official [https://docs.microsoft.com/en-us/virtualization/windowscontainers/manage-docker/configure-docker-daemon Microsoft documentation] and [https://docs.docker.com/docker-for-windows/install/ Docker documentation] to download and install Docker for Windows. There are few notes below, which you may find useful.
+Please follow official [Microsoft documentation](https://docs.microsoft.com/en-us/virtualization/windowscontainers/manage-docker/configure-docker-daemon) 
+and [Docker documentation](https://docs.docker.com/docker-for-windows/install/) to download and install Docker for Windows. 
+There are few notes below, which you may find useful.
 
 Final result should be "Docker is running": 
 
-[[/images/docker/docker_is_running_20190216.png|alt=Docker is running]]
+![Docker is running](./images/docker/docker_is_running_20190216.png "Docker is running")
 
 You should do "Switch to Windows containers":
 
-[[/images/docker/docker_switch_to_win_20190216.png|alt=Switch to Windows containers done]]
+![Switch to Windows containers done](./images/docker/docker_switch_to_win_20190216.png "Switch to Windows containers done")
 
 Docker installation require Hyper-V Windows feature "On": 
 
-[[/images/docker/docker_windows_features_2019_06_11.png|alt=Windows features to run Docker]]
+![Windows features to run Docker](./images/docker/docker_windows_features_2019_06_11.png "Windows features to run Docker")
 
 If you installing Docker inside of VMware virtual machine then it may be necessary to turn on "Virtualize Intel VT-x/EPT or AMD-V/RVI" settings.
 You can turn it off after setup completed:  
 
-[[/images/docker/docker_vmware_settings_20190216.png|alt=VMware settings to install Docker]]
-
+![VMware settings to install Docker](./images/docker/docker_vmware_settings_20190216.png "VMware settings to install Docker")
 

@@ -1,4 +1,4 @@
-=== Why Docker? ===
+### Why Docker?
 
 There are multiple cases when you want to use Docker containers for openM++ development:
 
@@ -12,44 +12,44 @@ However in that case you will spend a few hours or even days with installing and
 Use of Docker allow to skip unnecessary steps and focus on model development.
 Also because containers are isolated from host environment there is nothing (except of Docker itself) get installed on your host system and you keep it clean, no software versions conflicts.
 
-To install Docker on CentOS / RedHat do: <code>dnf install podman</code>
+To install Docker on CentOS / RedHat do: `dnf install podman`
 
-=== Where to find openM++ Docker images ===
+### Where to find openM++ Docker images
 
 You can download openM++ images from Docker Hub:
 
-* to run openM++ models pull: <code>podman pull openmpp/openmpp-run:centos-8</code>
-** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-run openmpp/openmpp-run:centos-8]
-** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
+* to run openM++ models pull: `podman pull openmpp/openmpp-run:centos-8`
+  * Docker Hub description: [openmpp/openmpp-run:centos-8](https://hub.docker.com/r/openmpp/openmpp-run)
+  * GitHub: [source code and Dockerfile](https://github.com/openmpp/docker)
 
-* to build latest version of openM++ and re-build your models: <code>podman pull openmpp/openmpp-build:centos-8</code>
-** Docker Hub description: [https://hub.docker.com/r/openmpp/openmpp-build openmpp/openmpp-build:centos-8]
-** GitHub: [https://github.com/openmpp/docker source code and Dockerfile]
+* to build latest version of openM++ and re-build your models: `podman pull openmpp/openmpp-build:centos-8`
+  * Docker Hub description: [openmpp/openmpp-build:centos-8](https://hub.docker.com/r/openmpp/openmpp-build)
+  * GitHub: [source code and Dockerfile](https://github.com/openmpp/docker)
 
-=== User name and home directory ===
+### User name and home directory
 
-Both containers <code>openmpp/openmpp-run:centos-8</code> and <code>openmpp/openmpp-build:centos-8</code>
-created with for user <code>ompp, HOME=/home/ompp</code>.
-To avoid permissions issues you may need to map that user to your host user namespace and use <code>:z</code> option if you want to mount host local directory, for example:
-<pre>
+Both containers `openmpp/openmpp-run:centos-8` and `openmpp/openmpp-build:centos-8`
+created with for user `ompp, HOME=/home/ompp`.
+To avoid permissions issues you may need to map that user to your host user namespace and use `:z` option if you want to mount host local directory, for example:
+```bash
 podman run -userns=host -v $HOME/build:/home/build:z -e OMPP_USER=build openmpp/openmpp-build:centos-8 ./build-all
-</pre>
-Above we are mapping container user <code>build</code> to our current host user and container user home directory <code>/home/build</code> to sub-folder <code>$HOME/build</code>.
+```
+Above we are mapping container user `build` to our current host user and container user home directory `/home/build` to sub-folder `$HOME/build`.
 
-Or if want to use container user <code>models</code> to run our models:
-<pre>
+Or if want to use container user `models` to run our models:
+```bash
 podman run -userns=host -v $HOME/models:/home/models:z -e OMPP_USER=models openmpp/openmpp-run:centos-8 ./modelOne
-</pre>
+```
 
-=== How to use <code>openmpp/openmpp-run:centos-8</code> to run your models ===
+### How to use `openmpp/openmpp-run:centos-8` to run your models
 
 To run openM++ model do:
-<pre>
+```bash
 podman run .... openmpp/openmpp-run:centos-8 ./modelOne
-</pre>
+```
 
-For example, if your models are in <code>$HOME/models/bin</code> directory then:
-<pre>
+For example, if your models are in `$HOME/models/bin` directory then:
+```bash
 podman run \
   -userns=host \
   -v $HOME/models/bin:/home/models:z \
@@ -63,28 +63,28 @@ podman run \
   -e OMPP_USER=models \
   openmpp/openmpp-run:centos-8 \
   mpiexec --allow-run-as-root -n 2 MyModel_mpi -OpenM.SubValues 16
-</pre>
-Also you can use <code>-e OM_ROOT=/home/models/my-openMpp-dir</code> to set environment variable for your model, if necessary. 
+```
+Also you can use `-e OM_ROOT=/home/models/my-openMpp-dir` to set environment variable for your model, if necessary. 
 
 To start shell inside of conatiner do:
-<pre>
+```bash
 podman run -it openmpp/openmpp-run:centos-8 bash
-</pre>
+```
 
 Following environment variable is used to map container user and home directory to you host directory:
-<pre>
+```bash
 OMPP_USER=ompp   # default: ompp, container user name and HOME
-</pre>
+```
 
-=== How to use <code>openmpp/openmpp-build:centos-8</code> to build openM++ and models ===
+### How to use `openmpp/openmpp-build:centos-8` to build openM++ and models
 
 To build latest version of openM++ from source code and rebuild your models do:
-<pre>
+```bash
 podman run .... openmpp/openmpp-build:centos-8 ./build-all
-</pre>
+```
 
-For example, if your build in <code>$HOME/build</code> or in <code>$HOME/build_mpi</code> directory then:
-<pre>
+For example, if your build in `$HOME/build` or in `$HOME/build_mpi` directory then:
+```bash
 podman run \
   -userns=host \
   -v $HOME/build:/home/build:z \
@@ -103,55 +103,55 @@ podman run \
 podman run .... -e MODEL_DIRS=RiskPaths,IDMM      openmpp/openmpp-build:centos-8 ./build-all
 podman run .... -e OM_BUILD_CONFIGS=RELEASE,DEBUG openmpp/openmpp-build:centos-8 ./build-all
 podman run .... -e OM_MSG_USE=MPI                 openmpp/openmpp-build:centos-8 ./build-all
-</pre>
+```
 
 Following environment variables used to control openM++ build:
-<pre>
+```bash
 OM_BUILD_CONFIGS=RELEASE,DEBUG # default: RELEASE,DEBUG for libraries and RELEASE for models
 OM_MSG_USE=MPI                 # default: EMPTY
 MODEL_DIRS=modelOne,NewCaseBased,NewTimeBased,NewCaseBased_bilingual,NewTimeBased_bilingual,IDMM,OzProj,OzProjGen,RiskPaths
-</pre>
+```
 
 Following environment variable is used to map container user and home directory to you host directory:
-<pre>
+```bash
 OMPP_USER=ompp   # default: ompp, container user name and HOME
-</pre>
+```
 
 To build only openM++ libraries and omc compiler do:
-<pre>
+```bash
 podman run .... openmpp/openmpp-build:centos-8 ./build-openm
-</pre>
-Environment variables to control <code>build-openm: OM_BUILD_CONFIGS, OM_MSG_USE</code>
+```
+Environment variables to control `build-openm: OM_BUILD_CONFIGS, OM_MSG_USE`
 
 To build only models do:
-<pre>
+```bash
 podman run .... openmpp/openmpp-build:centos-8 ./build-models
-</pre>
-Environment variables to control <code>build-models: OM_BUILD_CONFIGS, OM_MSG_USE, MODEL_DIRS</code>
+```
+Environment variables to control `build-models: OM_BUILD_CONFIGS, OM_MSG_USE, MODEL_DIRS`
 
-For example, if want to build your own model <code>MyModel</code> copy model code into
-<code>$HOME/build/models/MyModel</code> directory and do:
-<pre>
+For example, if want to build your own model `MyModel` copy model code into
+`$HOME/build/models/MyModel` directory and do:
+```bash
 podman run .... openmpp/openmpp-build:centos-8 ./build-models
 podman run .... -e MODEL_DIRS=MyModel openmpp/openmpp-build:centos-8 ./build-models
 podman run .... -e MODEL_DIRS=MyModel -e OM_BUILD_CONFIGS=RELEASE,DEBUG openmpp/openmpp-build:centos-8 ./build-models
-</pre>
+```
 
 To build openM++ tools do any of:
-<pre>
+```bash
 podman run .... openmpp/openmpp-build:centos-8 ./build-go   # Go oms web-service and dbcopy utility
 podman run .... openmpp/openmpp-build:centos-8 ./build-r    # openMpp R package
 podman run .... openmpp/openmpp-build:centos-8 ./build-ui   # openM++ UI
-</pre>
+```
 
-To create <code>openmpp_centos_YYYYMMDD.tar.gz</code> deployment archive:
-<pre>
+To create `openmpp_centos_YYYYMMDD.tar.gz` deployment archive:
+```bash
 podman run .... openmpp/openmpp-build:centos-8 ./build-tar-gz
-</pre>
-Environment variables to control <code>build-tar-gz: OM_MSG_USE, MODEL_DIRS</code>
+```
+Environment variables to control `build-tar-gz: OM_MSG_USE, MODEL_DIRS`
 
-To customize build you can change any of build scripts inside of <code>$HOME/build</code> directory:
-<pre>
+To customize build you can change any of build scripts inside of `$HOME/build` directory:
+```bash
 $HOME/build/build-all     # rebuild entire openM++ and create openmpp_centos_YYYYMMDD.tar.gz archive
 $HOME/build/build-openm   # rebuild entire openM++ runtime libraries and compiler
 $HOME/build/build-models  # rebuild openM++ models specified by MODEL_DIRS
@@ -159,10 +159,10 @@ $HOME/build/build-go      # rebuild Go oms web-service and dbcopy utility
 $HOME/build/build-r       # rebuild openMpp R package
 $HOME/build/build-ui      # rebuild openM++ UI
 $HOME/build/build-tar-gz  # create openmpp_centos_YYYYMMDD.tar.gz archive
-</pre>
+```
 
 To start shell inside of container do:
-<pre>
+```bash
 podman run -it openmpp/openmpp-build:centos-8 bash
-</pre>
+```
 
