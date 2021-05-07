@@ -22,8 +22,8 @@ On the other hand, you can compile and run Modgen models by using OpenM++.  Some
 * **Windows**: [[Create and Debug Models|Windows-Create-and-Debug-Model]]
 * **Linux**: [[Create and Debug Models|Linux-Create-and-Debug-Model]]
 * **MacOS**: [[Create and Debug Models|MacOS-Create-and-Debug-Model|]]
-* **Modgen**: [[Convert case-based model to openM++|Convert-case-based-Model-from-Modgen]]
-* **Modgen**: [[Convert time-based model to openM++|Convert-time-based-Model-from-Modgen]]
+* **Modgen**: [Convert case-based model to openM++](Convert-case-based-Model-from-Modgen)
+* **Modgen**: [Convert time-based model to openM++](Convert-time-based-Model-from-Modgen)
 * **Modgen**: [[Convert Modgen models and usage of C++ in openM++ code|Convert-Modgen-models-and-usage-of-cpp]]
 * [[Model Localization: Translation of model messages|Model-Localization]]
 
