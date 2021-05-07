@@ -16,17 +16,18 @@ If you want to get results faster scale values by 0.08 instead of 0.02.
 ### How to run the script
 
 Python example script is using openM++ web-service in order to run the model, modify parameters and read output values.
-OpenM++ web-service does not require any installation, just [download latest release of openM++](https://github.com/openmpp/main/releases/latest), unpack it into any directory, start `oms.exe` and run the script:
+OpenM++ web-service does not require any installation, just [download latest release of openM++](https://github.com/openmpp/main/releases/latest), 
+unpack it into any directory, start `oms.exe` and run the script:
 
 Windows:
-```
+```dos
 cd C:\my-openmpp-release
 bin\oms
 py ompp-python\riskpaths_childlessness.py
 ```
 
 Linux / MacOS:
-```
+```bash
 cd ~/my-openmpp-release
 bin/oms
 python3 ompp-python/riskpaths_childlessness.py
@@ -36,7 +37,7 @@ As result `oms` web-service will start to listen incoming requests on `http://lo
 will do all actions using [oms web-service API](Oms-web-service-API).
 
 You may also need to install `mathplotlib` to display the chart and `requests` to communicate with web-service:
-```
+```bash
 pip install -U matplotlib
 pip install requests
 ```
@@ -47,7 +48,7 @@ This is an example script and error handling intentionally omitted.
 It is highly recommended to use `try ... except` in production code.
 
 
-[[/images/openmpp_Python_riskpaths_childlessness_20200505.png|alt=OpenM++ Run RiskPaths Model from Python]]
+![OpenM++ Run RiskPaths Model from Python](./images/openmpp_Python_riskpaths_childlessness_20200505.png "OpenM++ Run RiskPaths Model from Python")
 
 ### Python script
 

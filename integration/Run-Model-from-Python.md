@@ -1,6 +1,7 @@
 ### OpenM++ integration with Python
 
-This example shows how Python can be used to automate modeling, using very general openM++ interfaces. These same interfaces can be used by platforms and applications other than Python with equivalent functionality.
+This example shows how Python can be used to automate modeling, using very general openM++ interfaces. 
+These same interfaces can be used by platforms and applications other than Python with equivalent functionality.
 
 Following Python script is running openM++ "NewCaseBased" test model with 16 subsamples using mortality hazard data:
 
@@ -17,24 +18,24 @@ OpenM++ web-service does not require any installation, just [download latest rel
 unpack it into any directory, start `oms.exe` and run the script:
 
 Windows:
-```
+```dos
 cd C:\my-openmpp-release
 bin\ompp_ui.bat
 py ompp-python\life_vs_mortality.py
 ```
 
 Linux / MacOS:
-```
+```bash
 cd ~/my-openmpp-release
 bin/oms
 python3 ompp-python/life_vs_mortality.py
 ```
 
 As result `oms` web-service will start to listen incoming requests on `http://localhost:4040` and
-Python script will do all actions using [[Oms-web-service-API|oms web-service API]].
+Python script will do all actions using [oms web-service API](Oms-web-service-API).
 
 You may also need to install `mathplotlib` to display the chart and `requests` to communicate with web-service:
-```
+```bash
 pip install -U matplotlib
 pip install requests
 ```
@@ -51,7 +52,7 @@ Obviously this can work only if model relatively simple.
 DO NOT USE this in production, please use modeling task instead.
 
 
-[[/images/openmpp_Python_life_vs_mortality_20200505.png|alt=OpenM++ Model Run from Python]]
+![OpenM++ Model Run from Python](./images/openmpp_Python_life_vs_mortality_20200505.png "OpenM++ Model Run from Python")
 
 ### Python script
 

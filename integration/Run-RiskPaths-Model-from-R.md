@@ -1,6 +1,7 @@
 ### OpenM++ integration with R: using RiskPaths model
 
-It is a convenient to use [http://www.r-project.org/ GNU R] to prepare model parameters and analyze output values. OpenM++ provides R package <code>openMpp</code> to simplify access to openM++ database for R developers.
+It is a convenient to use [GNU R](http://www.r-project.org/) to prepare model parameters and analyze output values. 
+OpenM++ provides R package `openMpp` to simplify access to openM++ database for R developers.
 
 Following R example is running "RiskPaths" model to analyze childlessness by varying two parameters:
 * Age baseline for first union formation
@@ -12,7 +13,7 @@ scaleValues <- seq(from = 0.44, to = 1.00, by = 0.02)
 Please keep in mind, scaling above result in 841 runs of RiskPaths model and task may take long time to be completed.
 If you want to get results faster scale values by 0.08 instead of 0.02.
 
-[[/images/openmpp_R_riskpaths_20140919.png|OpenM++ Run RiskPaths Model from R]]
+![OpenM++ Run RiskPaths Model from R](./images/openmpp_R_riskpaths_20140919.png "OpenM++ Run RiskPaths Model from R")
 
 ### R script
 

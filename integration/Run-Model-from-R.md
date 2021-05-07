@@ -1,20 +1,21 @@
-=== OpenM++ integration with R ===
+### OpenM++ integration with R
 
-It is a convenient to use [http://www.r-project.org/ GNU R] to prepare model parameters and analyze output values. OpenM++ provides R package <code>openMpp</code> to simplify access to openM++ database for R developers.
+It is a convenient to use [GNU R](http://www.r-project.org/) to prepare model parameters and analyze output values. 
+OpenM++ provides R package `openMpp` to simplify access to openM++ database for R developers.
 
 Following R example is running openM++ "NewCaseBased" test model with 16 subsamples using mortality hazard data:
 
-<pre>
+```r
 mortalityData <- data.frame( 
   value = seq(from = 0.014, by = 0.005, length.out = 20)
 )
-</pre>
+```
 
 As result Mortality Hazard increases about eight times in the range of [0.014, 0.109] and we can see eight time decrease of Duration of Life from initial 72 years down to 9 years.
 
-[[/images/openmpp_R_life_vs_mortality_20160215.png|alt=OpenM++ Model Run from R]]
+![OpenM++ Model Run from R](./images/openmpp_R_life_vs_mortality_20160215.png "OpenM++ Model Run from R")
 
-=== R script ===
+### R script
 
 ```r
 # use openMpp library for openM++ database access
