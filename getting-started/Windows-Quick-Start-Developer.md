@@ -44,7 +44,7 @@ To build and run **debug version** of the model use desktop (non-MPI) version of
   * Rebuild project
 
 At bottom Output window of Visual Studio you will see something like:
-```
+```text
 1>Model.vcxproj -> C:\SomeDir\models\NewCaseBased\ompp\bin//NewCaseBasedD.exe
 1>2017-06-06 18:21:08.0092 NewCaseBased
 1>2017-06-06 18:21:08.0160 Run: 102
@@ -65,7 +65,7 @@ At bottom Output window of Visual Studio you will see something like:
 ![Visual Studio Model Project Properties](./images/visual_studio/visual_studio_model_props_2020_08_25.png "Visual Studio Model Project Properties")
 
 **If you getting build error MSB8036:**
-```
+```text
 C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\VC\VCTargets\Platforms\Win32\PlatformToolsets\v141\Toolset.targets(34,5): 
 error MSB8036: The Windows SDK version 10.0.14393.0 was not found. 
 Install the required version of Windows SDK or change the SDK version in the project property pages or by right-clicking the solution and selecting "Retarget solution".
@@ -84,7 +84,7 @@ Make sure you have latest version of [Microsoft MPI SDK and MPI Redistributable]
 * download and unzip [openmpp_win_mpi_YYYYMMDD.zip Windows cluster binaries](https://github.com/openmpp/main/releases/latest) into C:\AnyDir\. 
 Please notice name of cluster version archive has **_mpi_** in it, i.e. `openmpp_win_mpi_20180205.zip`.
 * use Notepad to open `C:\AnyDir\models\NewCaseBased\Model.props` and make sure you have:
-```
+```text
 ........
   <GRID_COMPUTING>MPI</GRID_COMPUTING>
 ........
