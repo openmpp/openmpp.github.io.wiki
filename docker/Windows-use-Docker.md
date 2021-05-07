@@ -103,7 +103,7 @@ docker run .... openmpp/openmpp-build:windows-20H2 build-zip
 Environment variables to control `build-zip: OM_MSG_USE, MODEL_DIRS`
 
 To customize build you can change any of build scripts inside of $HOME/build directory:
-```dos
+```plaintext
 C:\my\build\build-all.bat     # rebuild entire openM++ and create openmpp_centos_YYYYMMDD.tar.gz archive
 C:\my\build\build-openm.bat   # rebuild entire openM++ runtime libraries and compiler
 C:\my\build\build-models.bat  # rebuild openM++ models specified by MODEL_DIRS
