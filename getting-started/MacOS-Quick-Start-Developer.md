@@ -11,6 +11,7 @@ Also, please check [Model Run: How to Run the Model](Model-Run-HowTo) page for m
 * Install Xcode and command line developer tools, if not installed already by Xcode: `xcode-select --install`.
 * (optional) Install Visual Studio Code for cross-platform development: https://code.visualstudio.com/docs/?dv=osx
 * Check if clang, make and sqlite3 are installed on your computer:
+
 ```
 g++ --version
 ....
