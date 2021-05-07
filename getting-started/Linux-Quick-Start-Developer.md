@@ -1,17 +1,17 @@
-=== Where is OpenM++ ===
+### Where is OpenM++
 
 * Download:
-** desktop version: [https://github.com/openmpp/main/releases/latest binary files and source code openmpp_debian_YYYYMMDD.tar.gz]
-** cluster version: [https://github.com/openmpp/main/releases/latest binary files and source code openmpp_debian_mpi_YYYYMMDD.tar.gz]
-* How to: [[Linux-Create-and-Debug-Model|create and debug models on Linux]]
+  * desktop version: [binary files and source code openmpp_debian_YYYYMMDD.tar.gz](https://github.com/openmpp/main/releases/latest)
+  * cluster version: [binary files and source code openmpp_debian_mpi_YYYYMMDD.tar.gz](https://github.com/openmpp/main/releases/latest)
+* How to: [create and debug models on Linux](Linux-Create-and-Debug-Model)
 
 It is recommended to start from desktop version of openM++. 
 
 You need to use cluster version of openM++ to run the model on multiple computers in your network, in cloud or HPC cluster environment. 
-OpenM++ is using [http://www.open-mpi.org/ MPI] to run the models on multiple computers. 
-Please check [[Model-Run-HowTo|Model Run: How to Run the Model]] page for more details.
+OpenM++ is using [MPI](http://www.open-mpi.org/) to run the models on multiple computers. 
+Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more details.
 
-=== Build on Linux ===
+### Build on Linux
 
 Tested platforms:
 * Debian 10, MX Linux 19, Ubuntu 20.04, RedHat (CentOS) 8
@@ -23,54 +23,54 @@ It is also occasionally tested on openSUSE, Mint, Manjaro, Solus and others.
 
 It is not supported, but may also work on older versions, for example Ubuntu 18.04 and RedHat 7 with with devtolset-7 module enabled.
 
-==== Build on Ubuntu 20.04 ====
+#### Build on Ubuntu 20.04
 
 There is a minor incompatibility of shared libraries between Ubuntu 20.04 and Debian 10.
 As result you need to rebuild our model run-time libraries before building you own model:
 * download and unpack openM++ into any folder:
-<pre>
+```
 wget https://github.com/openmpp/main/releases/download/v1.8.6/openmpp_debian_20210415.tar.gz
 tar xzf openmpp_debian_20210415.tar.gz
-</pre>
+```
 * rebuild model run-time libraries:
-<pre>
+```
 cd openmpp_debian_20210415/openm
 wget https://github.com/openmpp/main/releases/download/v1.8.6/openmpp_debian_20210415.tar.gz
 tar xzf openmpp_debian_20210415.tar.gz
-</pre>
+```
 
-=== Build debug version of the model ===
+### Build debug version of the model
 
 You can use any of test models makefile, except of modelOne, as starting point to develop your own model. 
 Below we are using NewCaseBased model as example.
 
-To build and run '''debug version''' of the model use desktop (non-MPI) version of openM++:
+To build and run **debug version** of the model use desktop (non-MPI) version of openM++:
 
 * check your g++ --version:
-<pre>
+```
 g++ (Debian 8.3.0-6) 8.3.0
 g++ (Ubuntu 9.3.0-10ubuntu2) 9.3.0
 g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
-</pre>
+```
 
 * download and unpack openM++
-<pre>
+```
 wget https://github.com/openmpp/main/releases/download/v1.8.3/openmpp_debian_20210304.tar.gz
 tar xzf openmpp_debian_20210304.tar.gz
-</pre>
+```
 
 * build debug version of NewCaseBased model and "publish" it ("publish" do create NewCaseBased.sqlite database with default input data set)
-<pre>
+```
 cd openmpp_debian_20210304/models/NewCaseBased/
 make all publish
-</pre>
+```
 
 * run the model
-<pre>
+```
 cd ompp-linux/bin
 ./NewCaseBasedD
-</pre>
-<pre>
+```
+```
 2017-06-06 19:59:12.0429 NewCaseBased
 2017-06-06 19:59:12.0449 Run: 103
 2017-06-06 19:59:12.0449 Get fixed and missing parameters
@@ -83,53 +83,53 @@ cd ompp-linux/bin
 2017-06-06 19:59:12.0505 member=0 write output tables - finish
 2017-06-06 19:59:12.0508 Writing Output Tables Expressions
 2017-06-06 19:59:12.0520 Done.
-</pre>
+```
 
-=== Build release version of the model ===
+### Build release version of the model
 
 Make executable, "publish" and run NewCaseBased test model:
-<pre>
+```
 cd openmpp_debian_20210304/models/NewCaseBased/
 make RELEASE=1 cleanall
 make RELEASE=1 all publish
 cd ompp-linux/bin
 ./NewCaseBased
-</pre>
+```
 
-=== Rebuild all test models ===
+### Rebuild all test models
 
 Make executables, "publish" (create model.sqlite database file) and run all test models:
-<pre>
+```
 cd openmpp_debian_20210304/models/
 make RELEASE=1 cleanall
 make RELEASE=1 all publish run
-</pre>
-results are in <code>openmpp_debian_20210304/models/bin</code> directory
+```
+results are in `openmpp_debian_20210304/models/bin` directory
 
-=== Build cluster version of the model to run on multiple computers over network ===
+### Build cluster version of the model to run on multiple computers over network
 
 Make sure you have MPI installed and configured. 
-For example, on RedHat (CentOS) you may need to load MPI module:<code>module load mpi/openmpi-x86_64</code>
+For example, on RedHat (CentOS) you may need to load MPI module:`module load mpi/openmpi-x86_64`
 
 * download and unpack cluster version of openM++, i.e.:
-<pre>
+```
 wget https://github.com/openmpp/main/releases/download/v1.8.3/openmpp_debian_mpi_20210304.tar.gz
 tar xzf openmpp_debian_mpi_20210304.tar.gz
-</pre>
-please notice name of cluster version archive has '''_mpi_''' in it, i.e. <code>openmpp_debian_mpi_20210304.tar.gz</code>
+```
+please notice name of cluster version archive has **_mpi_** in it, i.e. `openmpp_debian_mpi_20210304.tar.gz`
 
 * make executable and "publish" (create model.sqlite database file) of NewCaseBased test model:
-<pre>
+```
 cd openmpp_debian_mpi_20210304/models/NewCaseBased/
 make RELEASE=1 OM_MSG_USE=MPI all publish
-</pre>
+```
 
 * run 3 instances of NewCaseBased on 3 hosts to compute 16 subsamples using 4 threads
-<pre>
+```
 cd ompp-linux/bin
 mpirun -n 3 -H omm,om1,om2 NewCaseBased_mpi -OpenM.Subvalues 16 -OpenM.Threads 4
-</pre>
-<pre>
+```
+```
 2017-06-06 20:15:12.0050 NewCaseBased
 2017-06-06 20:15:12.0173 NewCaseBased
 2017-06-06 20:15:12.0200 NewCaseBased
@@ -145,7 +145,7 @@ mpirun -n 3 -H omm,om1,om2 NewCaseBased_mpi -OpenM.Subvalues 16 -OpenM.Threads 4
 2017-06-06 20:15:13.0354 Done.
 2017-06-06 20:15:13.0352 Done.
 2017-06-06 20:15:13.0353 Done.
-</pre>
+```
 
 You can use any of test models makefile, except of modelOne, as starting point to develop your own model.
 
