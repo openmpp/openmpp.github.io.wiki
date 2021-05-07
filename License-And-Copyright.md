@@ -49,7 +49,7 @@ All OpenM++ contributors retain copyright on their contributions, but agree to r
 OpenM++ is currently in an intensive foundational development phase of (mostly) full-time developers, 
 which precludes most independent incremental fixes or enhancements.
 Nevertheless, if you or your organization would like to join and contribute to OpenM++ in this phase, 
-please contact us at `openmpp99@gmail.com`.
+please contact us at openmpp99@gmail.com.
 
 To contribute to OpenM++, we also require that you send us an email indicating that you accept the Developer’s Certificate of Origin (DCO).
 Basically, the DCO affirms that you have the right to make contributions under the open source license of OpenM++.
