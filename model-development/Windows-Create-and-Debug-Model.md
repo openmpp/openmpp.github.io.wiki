@@ -37,7 +37,7 @@ As result you will create two input sets of parameters in the model.sqlite datab
 
 **Please notice:** additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
 
-To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#How-to-use-CSV-or-TSV-files-for-input-parameters-values)
+To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#how-to-use-csv-or-tsv-files-for-input-parameters-values)
 
 ![Visual Studio Multiple Scenarios Project Properties](./images/visual_studio/visual_studio_multiple_scenarios_2020_07_30.png "Visual Studio Multiple Scenarios Project Properties")
 
