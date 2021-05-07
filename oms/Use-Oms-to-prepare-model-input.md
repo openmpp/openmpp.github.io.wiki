@@ -1,65 +1,72 @@
-=== Overview ===
+### Overview
 
 OpenM++ provides multiple different ways to supply input parameters and run the models as described at:
-* [[Model-Run-and-Parameters|Model Run Cycle: How model finds input parameters]]
-* [[Model-Run-HowTo|Model Run: How to Run the Model]].
+* [Model Run Cycle: How model finds input parameters](Model-Run-and-Parameters)
+* [Model Run: How to Run the Model]()Model-Run-HowTo)
 
 You don't have to do any programming or database operations in order to provide model input parameters, you can:
-* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Value_as_command_line_argument|provide parameter value as command line argument]]
-* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Default|run model with default workset (default "scenario")]]
-* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Input_set_name_or_Id|use workset name ("scenario" name) to run the model]]
-* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Value_inside_of_inifile|use ini-file to provide model parameters]]
-* [[Model-Run-and-Parameters#How_model_finds_input_parameters_Csv_file|supply parameter values as csv-file(s)]]
+* [provide parameter value as command line argument](Model-Run-and-Parameters#how-model-finds-input-parameters-value-as-command-line-argument)
+* [run model with default workset (default "scenario")](Model-Run-and-Parameters#how-model-finds-input-parameters-default)
+* [use workset name ("scenario" name) to run the model](Model-Run-and-Parameters#how-model-finds-input-parameters-input-set-name-or-id)
+* [use ini-file to provide model parameters](Model-Run-and-Parameters#how-model-finds-input-parameters-value-inside-of-inifile)
+* [supply parameter values as csv-file(s)](Model-Run-and-Parameters#how-model-finds-input-parameters-csv-file)
 
 Also following API available for advanced parameter manipulation and output results processing:
 
-* [[Oms-web-service|JSON web-service]] to use with any modern framework (.NET, JavaScript, Python, etc.)
-* [https://godoc.org/github.com/openmpp/go Go library and tools]
-* [http://openmpp.org/r/html/00Index.html OpenMpp R package] and [[Home#using-openm-from-python-and-r|R usage examples]]
+* [JSON web-service](Oms-web-service) to use with any modern framework (.NET, JavaScript, Python, etc.)
+* [Go library and tools](https://godoc.org/github.com/openmpp/go)
+* [OpenMpp R package](http://openmpp.org/r/html/00Index.html) and [R usage examples](Home#using-openm-from-python-and-r)
 
 Current page describe an usage of openM++ JSON web-service (oms) in order to prepare, examine and modify model input parameters.
-There are two terms are used in text below: "workset" and "base run". Please see [[Model-Run-and-Parameters|Model Run Cycle: How model finds input parameters]] page for details.
+There are two terms are used in text below: "workset" and "base run".
+Please see [Model Run Cycle: How model finds input parameters](Model-Run-and-Parameters) page for details.
 
-==== Workset: set of model input parameters (a.k.a. "scenario") ====
+#### Workset: set of model input parameters (a.k.a. "scenario")
 
-Workset is a set of model input parameters in database which we can use to run the model. Each workset has unique name. Each model must have "default workset", which is a first set of model input parameters. Model user can create, modify and delete worksets.
+Workset is a set of model input parameters in database which we can use to run the model.
+Each workset has unique name. Each model must have "default workset", which is a first set of model input parameters.
+Model user can create, modify and delete worksets.
 
-==== Base run ====
+#### Base run
 
-Each model run started from creating full copy of model input parameters in database, which are used for that particular model run. Because usually only small portion of model parameters are changing between model runs it is convenient to create new workset (new "scenario") based on input parameters of previous model run, which is called "base run". In that case we only need to supply few modified parameter values and the rest is coming from "base run" parameters.
+Each model run started from creating full copy of model input parameters in database, which are used for that particular model run.
+Because usually only small portion of model parameters are changing between model runs it is convenient to create new workset (new "scenario")
+based on input parameters of previous model run, which is called "base run". In that case we only need to supply few modified parameter values
+and the rest is coming from "base run" parameters.
 
-=== Start Oms: OpenM++ JSON web-service ===
+### Start Oms: OpenM++ JSON web-service
 
-Below we are using [[Oms-web-service|oms web-service]] to prepare model input. Most examples are created with browser output and <code>curl</code> to avoid any unnecessary programing languages details.
+Below we are using [oms web-service](Oms-web-service) to prepare model input.
+Most examples are created with browser output and `curl` to avoid any unnecessary programing languages details.
 
 You can start oms web-service on Windows:
-<pre>
+```dos
 C:
 cd \SomeDir\openmpp_win_20190508\
 bin\oms.exe -oms.ApiOnly
-</pre>
+```
 
 Or Linux:
-<pre>
+```bash
 cd openmpp_centos_20190508/
 bin/oms -oms.ApiOnly
-</pre>
+```
 
-If your models are not in <code>models/bin</code> sub-folder then use:
-<pre>
+If your models are not in `models/bin` sub-folder then use:
+```bash
 bin/oms -oms.ApiOnly -oms.ModelDir ../my_model_dir
-</pre>
-Please see [[Oms-web-service|Oms web-service]] page for more details.
+```
+Please see [Oms web-service](Oms-web-service) page for more details.
 
-=== Get list of published models ===
+### Get list of published models
 
 We need to know model name at least, or better model digest to find or modify model input parameters.
 Open your favorite browser and type: 
-<pre>
+```text
 http://localhost:4040/api/model-list
-</pre>
+```
 Result can look like:
-<pre>
+```json
 [
   {
     "ModelId": 1,
@@ -80,14 +87,15 @@ Result can look like:
     "DefaultLangCode": "EN"
   }
 ]
-</pre>
+```
 
-=== Get list of model worksets (set of input parameters, a.k.a. "scenarios") ===
+### Get list of model worksets (set of input parameters, a.k.a. "scenarios")
 
 Go to:
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/workset-list
-
+```
+```json
 [
   {
     "ModelName": "modelOne",
@@ -101,19 +109,20 @@ http://localhost:4040/api/model/modelOne/workset-list
   },
 ........
 ]
-</pre>
+```
 
-=== Model default set of input parameters ===
+### Model default set of input parameters
 
 First workset is a default set of model input parameters.
 You can explore more it at
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/workset/Default/text
-</pre>
+```
 and look at each parameter values, for example:
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/workset/Default/parameter/StartingSeed/value
-
+```
+```json
 [
   {
     "Dims": [],
@@ -122,12 +131,13 @@ http://localhost:4040/api/model/modelOne/workset/Default/parameter/StartingSeed/
     "SubId": 0
   }
 ]
-</pre>
+```
 
 Or
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/workset/Default/parameter/ageSex/value
-
+```
+```json
 [
 {"Dims":["10-20","M"],"IsNull":false,"Value":0.1,"SubId":0}
 ,{"Dims":["10-20","F"],"IsNull":false,"Value":0.2,"SubId":0}
@@ -138,14 +148,15 @@ http://localhost:4040/api/model/modelOne/workset/Default/parameter/ageSex/value
 ,{"Dims":["40+","M"],"IsNull":false,"Value":0.7,"SubId":0}
 ,{"Dims":["40+","F"],"IsNull":false,"Value":0.8,"SubId":0}
 ]
-</pre>
+```
 
-=== Model run results and run input parameters ===
+### Model run results and run input parameters
 
 To see the history of model runs:
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/run-list
-
+```
+```json
 [
   {
     "ModelName": "modelOne",
@@ -182,17 +193,18 @@ http://localhost:4040/api/model/modelOne/run-list
   },
 ........
 ]
-</pre>
+```
 Model run can be uniquely identified by run digest, for example above: 
-* digest: <code>"ac72e96b549638d31acaf6ee965b23c2"</code>, run name: "Parameter sub-values 2 from csv"
-* digest: <code>"6fbad822cb9ae42deea1ede626890711"</code>, run name: "Default"
+* digest: `"ac72e96b549638d31acaf6ee965b23c2"`, run name: "Parameter sub-values 2 from csv"
+* digest: `"6fbad822cb9ae42deea1ede626890711"`, run name: "Default"
 
 Run name may not be unique, but in examples below we going to use name just to improve readability.
 
 To see the parameter value from particular model run: 
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/run/Default/parameter/StartingSeed/value
-
+```
+```json
 [
   {
     "Dims": [],
@@ -201,12 +213,13 @@ http://localhost:4040/api/model/modelOne/run/Default/parameter/StartingSeed/valu
     "SubId": 0
   }
 ]
-</pre>
+```
 
 Or
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/run/Default/parameter/baseSalary/value
-
+```
+```json
 [
   {
     "Dims": [],
@@ -215,14 +228,14 @@ http://localhost:4040/api/model/modelOne/run/Default/parameter/baseSalary/value
     "SubId": 0
   }
 ]
-</pre>
+```
 
-=== Use model profile to supply parameter values ===
+### Use model profile to supply parameter values
 
 Profile is a set of key-value options, similar to ini-file, which can be used to run the model. Each profile can be identified by profile name. It may be more convenient to use profiles instead of ini-files because profiles are stored in database and you don't need to deal with multiple files in order to publish and run the model in cloud.
 
-To create profile named <code>seed-1-base-full</code> with values of <code>StartingSeed</code> and <code>baseSalary</code> parameters :
-<pre>
+To create profile named `seed-1-base-full` with values of `StartingSeed` and `baseSalary` parameters :
+```text
 curl -v -X PATCH -H "Content-Type: application/json" \
   "http://localhost:4040/api/model/modelOne/profile" \
   -d \
@@ -232,13 +245,14 @@ curl -v -X PATCH -H "Content-Type: application/json" \
        "OpenM.baseSalary": "Full"
      } 
   }'
-</pre>
-''Above curl command line is Linux specific, on Windows you must use ^ instead of \ for multi-line input and also double "quotes" and \" instead of single 'quotes'.'' 
+```
+_Above curl command line is Linux specific, on Windows you must use ^ instead of \ for multi-line input and also double "quotes" and \" instead of single 'quotes'._ 
 
 To view model profile:
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/profile/seed-1-base-full
-
+```
+```json
 {
   "Name": "seed-1-base-full",
   "Opts": {
@@ -246,37 +260,39 @@ http://localhost:4040/api/model/modelOne/profile/seed-1-base-full
     "OpenM.baseSalary": "Full"
   }
 }
-</pre>
+```
 
 To modify profile value:
-<pre>
+```bash
 curl -v -X POST http://localhost:4040/api/model/modelOne/profile/seed-1-base-full/key/Parameter.StartingSeed/value/4095
-</pre>
+```
 
-You can create multiple profiles similar to above in order to run the model with different <code>StartingSeed</code> and <code>baseSalary</code> parameter values:
-<pre>
+You can create multiple profiles similar to above in order to run the model with different `StartingSeed` and `baseSalary` parameter values:
+```bash
 modelOne -OpenM.Profile seed-1-base-full
 modelOne -OpenM.Profile seed-1-base-part
 modelOne -OpenM.Profile seed-2-base-full
 modelOne -OpenM.Profile seed-2-base-part
-</pre>
+```
 
 It is the same as supply parameter values on command line:
-<pre>
+```bash
 modelOne -Parameter.StartingSeed 1023 -Parameter.baseSalary Full
 modelOne -Parameter.StartingSeed 1023 -Parameter.baseSalary Part
 modelOne -Parameter.StartingSeed 2047 -Parameter.baseSalary Full
 modelOne -Parameter.StartingSeed 2047 -Parameter.baseSalary Part
-</pre>
+```
 
-Above model runs are using profile or command line values of <code>StartingSeed</code> and <code>baseSalary</code> and all other parameters are coming from "default" workset (default set of input parameters, a.k.a. default "scenario").
+Above model runs are using profile or command line values of `StartingSeed` and `baseSalary` and all other parameters
+are coming from "default" workset (default set of input parameters, a.k.a. default "scenario").
 
-=== Simple way to create new workset (input set of parameters) ===
+### Simple way to create new workset (input set of parameters)
 
-If you already run the model then database contains run results in output tables and copy of input parameters of that model run. We can use previous run parameters as "base" for our new workset, modify only some of it and run our model again.
+If you already run the model then database contains run results in output tables and copy of input parameters of that model run.
+We can use previous run parameters as "base" for our new workset, modify only some of it and run our model again.
 
-'''1. To create <code>New-Set</code> of model parameters''' based on model run named "Default" with digest "6fbad822cb9ae42deea1ede626890711":
-<pre>
+**1. To create `New-Set` of model parameters** based on model run named "Default" with digest "6fbad822cb9ae42deea1ede626890711":
+```text
 curl -v -X PUT \
   -F 'workset={
        "ModelName": "modelOne",
@@ -314,19 +330,22 @@ curl -v -X PUT \
        ]
      }' \
   http://localhost:4040/api/workset-create
-</pre>
-That <code>New-Set</code> conatins new values for <code>StartingSeed</code> and <code>ageSex</code> parameters. All other input values are identical to previous "Default" model run input.
+```
+That `New-Set` conatins new values for `StartingSeed` and `ageSex` parameters. All other input values are identical to previous "Default" model run input.
 
-Each input set of model parameters (each workset) must have unique name. Different models can have worksets with same name, i.e. each model can have workset with name "Default". If workset with the same name <code>New-Set<code> already exist then this method return an error.
+Each input set of model parameters (each workset) must have unique name. Different models can have worksets with same name,
+i.e. each model can have workset with name "Default". If workset with the same name `New-Set` already exist then this method return an error.
 
-You don't have to create workset based on previous model run, you can omit <code>BaseRunDigest</code> and include all parameter values in the new workset. However it may be difficult for complex model with hundreds input parameters.
+You don't have to create workset based on previous model run, you can omit `BaseRunDigest` and include all parameter values in the new workset.
+However it may be difficult for complex model with hundreds input parameters.
 
-=== Advanced way to create new workset (input set of parameters) based on previous model run ===
+### Advanced way to create new workset (input set of parameters) based on previous model run
 
-If you already run the model then database contains run results in output tables and copy of input parameters of that model run. We can use previous run parameters as "base" for our new workset, modify only some of it and run our model again.
+If you already run the model then database contains run results in output tables and copy of input parameters of that model run.
+We can use previous run parameters as "base" for our new workset, modify only some of it and run our model again.
 
-'''1. To create new <code>MyFirstSet</code> of model parameters''' based on model run named "Default" with digest "6fbad822cb9ae42deea1ede626890711":
-<pre>
+**1. To create new `MyFirstSet` of model parameters** based on model run named "Default" with digest "6fbad822cb9ae42deea1ede626890711":
+```text
 curl -v -X PUT \
   -F 'workset={
       "ModelName": "modelOne",
@@ -337,22 +356,22 @@ curl -v -X PUT \
       ]
      }' \
   http://localhost:4040/api/workset-new
-</pre>
+```
 That workset does not yet include any new parameter values, all input is identical to previous "Default" model run input.
 In order to modify parameter values we first need to copy into our new workset from any model run, any other workset or upload as csv-file.
 
-'''2. Copy parameter <code>StartingSeed</code> value into <code>MyFirstSet</code>''' workset from <code>Default-4</code> model run:
-<pre>
+**2. Copy parameter `StartingSeed` value into `MyFirstSet`** workset from `Default-4` model run:
+```text
 curl -v -X PUT http://localhost:4040/api/model/modelOne/workset/MyFirstSet/copy/parameter/StartingSeed/from-run/Default-4
-</pre>
+```
 
-'''3. Copy parameter <code>baseSalary</code> value into <code>MyFirstSet</code>''' workset from <code>modelOne_other</code> workset:
-<pre>
+**3. Copy parameter `baseSalary` value into `MyFirstSet`** workset from `modelOne_other` workset:
+```text
 curl -v -X PUT http://localhost:4040/api/model/modelOne/workset/MyFirstSet/copy/parameter/baseSalary/from-workset/modelOne_other
-</pre>
+```
 
-'''4. Upload parameter <code>ageSex</code> values into <code>MyFirstSet</code>''' workset from <code>my_age_sex.csv</code> csv file:
-<pre>
+**4. Upload parameter `ageSex` values into `MyFirstSet`** workset from `my_age_sex.csv` csv file:
+```text
 curl -v -X PATCH \
   -F 'workset={
       "ModelName": "modelOne",
@@ -363,9 +382,9 @@ curl -v -X PATCH \
      }' \
   -F 'parameter-csv=@my_age_sex.csv;filename=ageSex.csv' \
   http://localhost:4040/api/workset
-</pre>
+```
 where content of my_age_sex.csv is:
-<pre>
+```text
 sub_id,dim0,dim1,param_value
 0,10-20,M,11
 0,10-20,F,12
@@ -375,45 +394,48 @@ sub_id,dim0,dim1,param_value
 0,30-40,F,16
 0,40+,M,17
 0,40+,F,18
-</pre>
+```
 
 It is also possible to modify some part of parameter values.
-For example, <code>ageSex</code> parameter above is 4*3 matrix and if want to modify values:
+For example, `ageSex` parameter above is 4*3 matrix and if want to modify values:
+```text
  [30-40, M] = 0.15
  [30-40, F] = 0.16
+```
 then:
-<pre>
+```text
 curl -v -X PATCH -H "Content-Type: application/json" \
   http://localhost:4040/api/model/modelOne/workset/MyFirstSet/parameter/ageSex/new/value \
   -d '[
       {"Dims": ["30-40", "M"], "IsNull": false, "SubId":0, "Value": 0.15},
       {"Dims": ["30-40", "F"], "IsNull": false, "SubId":0, "Value": 0.16}
     ]'
-</pre>
+```
 
-'''Finally''' our "MyFirstSet" input set contains new values for 3 parameters: <code>StartingSeed, baseSalary, ageSex</code>, 
-which different from previous "base run" parameters. And now we can '''run our model with that new workset:'''
-<pre>
+**Finally** our "MyFirstSet" input set contains new values for 3 parameters: `StartingSeed, baseSalary, ageSex`, 
+which different from previous "base run" parameters. And now we can **run our model with that new workset:**
+```text
 modelOne -OpenM.SetName MyFirstSet
-</pre>
+```
 
 It is also possible to delete parameter from workset, delete entire workset in order to cleanup database and perform some other operations.
-Please see [[Oms-web-service-API|Oms: openM++ web-service API]] for details.
+Please see [Oms: openM++ web-service API](Oms-web-service-API) for details.
 
-=== Create or modify modeling task ===
+### Create or modify modeling task
 
 Modeling task consists of multiple sets of input data and can be run in batch mode.
-There is an example of modeling task at [[Run-RiskPaths-Model-from-R|Run RiskPaths model from R]] page 
+There is an example of modeling task at [Run RiskPaths model from R](Run-RiskPaths-Model-from-R) page 
 where we creating 800 sets of input data to study Childlessness by varying
 * Age baseline for first union formation
 * Relative risks of union status on first pregnancy
-After preparing such modeling task we can submit RiskPath model to high performance cluster (HPC) grid or in cloud where model will read 800 input sets and produce 800 model run outputs. 
+After preparing such modeling task we can submit RiskPath model to high performance cluster (HPC) grid or in cloud
+where model will read 800 input sets and produce 800 model run outputs. 
 
 It is also possible to create or modify or delete modeling task without R, using Oms JSON web-service from programming language of your choice.
 
 In order to do this we need first to prepare our input worksets as described above and after that we can create modeling task.
-For example, if we have two worksets: <code>MyFirstSet, MySecondSet</code> then we can create task:
-<pre>
+For example, if we have two worksets: `MyFirstSet, MySecondSet` then we can create task:
+```text
 curl -v -X PUT -H "Content-Type: application/json" \
   http://localhost:4040/api/task-new \
   -d '{
@@ -430,22 +452,22 @@ curl -v -X PUT -H "Content-Type: application/json" \
       "MySecondSet"
     ]
   }'
-</pre>
+```
 
 You can see the list of modeling tasks:
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/task-list
-</pre>
+```
 examine task metadata, input sets or task run history:
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/task/MyTask/text
 http://localhost:4040/api/model/modelOne/task/MyTask/sets
 http://localhost:4040/api/model/modelOne/task/MyTask/runs
-</pre>
+```
 
 It is also possible to delete or modify task. 
-For example, if you want to add <code>MyThirdSet</code> set of parameters to the task above:
-<pre>
+For example, if you want to add `MyThirdSet` set of parameters to the task above:
+```text
 curl -v -X PATCH -H "Content-Type: application/json" \
   http://localhost:4040/api/task \
   -d '{
@@ -455,11 +477,12 @@ curl -v -X PATCH -H "Content-Type: application/json" \
       "MyThirdSet"
     ]
   }'
-</pre>
+```
 After that task will contain 3 input worksets:
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/task/MyTask/sets
-
+```
+```json
 {
   "ModelName": "modelOne",
   "ModelDigest": "_201208171604590148_",
@@ -472,16 +495,17 @@ http://localhost:4040/api/model/modelOne/task/MyTask/sets
   ],
   "TaskRun": []
 }
-</pre>
+```
 
 Now you can run the model with that task:
-<pre>
+```text
 modelOne -OpenM.SubValues 16 -OpenM.TaskName MyTask -OpenM.TaskRunName MyTask-sub16
-</pre>
+```
 and examine history of modeling task run:
-<pre>
+```text
 http://localhost:4040/api/model/modelOne/task/MyTask/runs
-
+```
+```json
 {
   "ModelName": "modelOne",
   "ModelDigest": "_201208171604590148_",
@@ -529,5 +553,5 @@ http://localhost:4040/api/model/modelOne/task/MyTask/runs
       ]
     }
   ]
-</pre>
+```
 
