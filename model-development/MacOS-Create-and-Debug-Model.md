@@ -7,7 +7,7 @@
 
 * Tested on: MacOS 10.15 Catalina And Big Sur >= 11.1.
 * Install Xcode and command line developer tools, if not installed already by Xcode: `xcode-select --install`.
-* (optional) Install Visual Studio Code for cross-platform development: [MacOS: Install VSCode](MacOS-Quick-Start-Developer#Install-VSCode)
+* (optional) Install Visual Studio Code for cross-platform development: [MacOS: Install VSCode](MacOS-Quick-Start-Developer#install-vscode)
 * Check if clang, make and sqlite3 are installed on your computer:
 ```bash
 g++ --version
@@ -224,7 +224,7 @@ To start model UI after build completed please change `Model.xcconfig` variable 
 ### Build openM++ models using VSCode
 
 **Prerequisites:**
-* install Visual Studio Code and configure it for openM++ model development: [MacOS: Install VSCode](MacOS-Quick-Start-Developer#Install-VSCode)
+* install Visual Studio Code and configure it for openM++ model development: [MacOS: Install VSCode](MacOS-Quick-Start-Developer#install-vscode)
 * follow steps described above to [create new model](MacOS-Create-and-Debug-Model#create-new-model)
 
 _Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name._
