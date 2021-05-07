@@ -2,7 +2,7 @@
 
 OpenM++ provides superset of Modgen language specification and therefore able to compile Modgen source files. Conversion from Modgen include following:
 
-* Make sure you are done with: [[Windows: Quick Start for Model Developers|Windows-Quick-Start-Developer]]
+* Make sure you are done with: [Windows: Quick Start for Model Developers](Windows-Quick-Start-Developer)
 * Clone existing openM++ case-based model, for example: NewCaseBased
 * Rename model directory and solution to YourModelName, for example: RiskPaths
 * Replace NewCaseBased *.mpp modules with your model RiskPaths *.mpp files and inspect your code for any quirks (often none)
@@ -27,7 +27,7 @@ Rename directory and model solution into `YourModelName.sln`:
 * rename `NewCaseBased-ompp.sln` into `RiskPaths-ompp.sln`
 * (optional) rename `NewCaseBased-modgen.sln` into `RiskPaths-modgen.sln`
 
-''Note: It is not required to use model name as directory name and solution name, but it is openM++ convention and significantly simplifies model maintenance.''
+_Note: It is not required to use model name as directory name and solution name, but it is openM++ convention and significantly simplifies model maintenance._
 
 ![Rename directory and projects from NewCaseBased to RiskPaths](./images/convert_to_ompp_riskpaths/to_ompp_3_RiskPaths_rename_2020_04_07.png "Rename directory and projects from NewCaseBased to RiskPaths")
 

@@ -1,34 +1,34 @@
-=== What do you need ===
+### What do you need
 
-* Download: [https://github.com/openmpp/main/releases/latest latest binary files and source code]
-* Documentation: [[Linux-Quick-Start-Developer|Linux Quick Start for Developers]]
+* Download: [latest binary files and source code](https://github.com/openmpp/main/releases/latest)
+* Documentation: [Linux Quick Start for Developers](Linux-Quick-Start-Developer)
 
-=== Before you begin ===
+### Before you begin
 
 * check your g++ --version:
-<pre>
+```bash
 g++ (Debian 8.3.0-6) 8.3.0
 g++ (Ubuntu 9.3.0-10ubuntu2) 9.3.0
 g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
-</pre>
+```
 
-'''Optional:'''
+**Optional:**
 
-If you want to debug your model then you will need to rebuild openM++ runtime library first as described at [[Linux-Quick-Start-Developer|Linux Quick Start for Developers]]
+If you want to debug your model then you will need to rebuild openM++ runtime library first as described at [Linux Quick Start for Developers](Linux-Quick-Start-Developer)
 
-To build and run '''debug version''' of the model use desktop (non-MPI) version of openM++:
-<pre>
+To build and run **debug version** of the model use desktop (non-MPI) version of openM++:
+```bash
 wget https://github.com/openmpp/main/releases/download/v1.8.3/openmpp_debian_20210304.tar.gz
 tar xzf openmpp_debian_20210304.tar.gz
 cd openmpp_debian_20210304/openm/
 make libopenm
-</pre>
+```
 
-=== Create new Model ===
+### Create new Model
 
-* create new directory for your model under models subfolder i.e.: <code>models/MyModel</code>
+* create new directory for your model under models subfolder i.e.: `models/MyModel`
 * copy other test model makefile into your model folder, copy your model files and data files:
-<pre>
+```bash
 cd openmpp_debian_20210304/models/
 mkdir MyModel
 cd MyModel
@@ -39,57 +39,57 @@ cp ~/my_model_sources/*.cpp code
 cp ~/my_model_sources/*.h code
 mkdir -p parameters/Default
 cp ~/my_model_data/*dat parameters/Default
-</pre>
+```
 
 * build your model and "publish" it:
-<pre>
+```bash
 make all publish
-</pre>
+```
 
 * run the model:
-<pre>
+```bash
 cd ompp-linux/bin
 ./MyModelD
 cd ..
-</pre>
+```
 
-'''Please note:''' It is recommended (not required) to have directory name exactly the same as model name. Linux file and directory names are case-sensitive and <code>myModel</code> is '''not''' the same as <code>MyModel</code>
+**Please note:** It is recommended (not required) to have directory name exactly the same as model name. Linux file and directory names are case-sensitive and `myModel` is **not** the same as `MyModel`
 
-=== Create multiple input sets of parameters (multiple scenarios) ===
+### Create multiple input sets of parameters (multiple scenarios)
 
-In example above we were creating only one "Default" scenario for our model from *.dat files in <code>parameters/Default</code> directory. It is also possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
-<pre>
+In example above we were creating only one "Default" scenario for our model from *.dat files in `parameters/Default` directory. It is also possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
+```bash
 make SCENARIO_NAME=Default,Other OMC_SCENARIO_PARAM_DIR=parameters/Default,parameters/SomeOther all publish
-</pre>
+```
 Above command will create two input sets of parameters:
 * scenario "Default" from *.dat, *.odat, *.csv and *.tsv files in parameters/Default directory
 * scenario "Other" from *.csv and *.tsv files in parameters/SomeOther directory
 
-'''Please notice:''' additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
+**Please notice:** additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
 
-To find out more about CSV and TSV parameter files please read: [[Omc-Run-Options#How-to-use-CSV-or-TSV-files-for-input-parameters-values|How to use CSV or TSV files for input parameters values]]
+To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#How-to-use-CSV-or-TSV-files-for-input-parameters-values)
 
-=== Use AddressSanitizer to catch memory violation bugs === 
+### Use AddressSanitizer to catch memory violation bugs ### 
 
-There is an excellent [https://github.com/google/sanitizers/wiki/AddressSanitizer AddressSanitizer] tool which allow to catch most of memory violation bugs.
+There is an excellent [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer) tool which allow to catch most of memory violation bugs.
 For example:
-<pre>
+```cpp
 int x[10];
 int main (int argc, char ** argv)
 {
     x[20] = 20;  // error: global buffer overflow
     ........
 }
-</pre>
+```
 
 It is not recommended to use AddressSanitizer in production, it slows down model code execution approximately by 70% and double memory usage.
 For that reason openM++ binary release does not enable AddressSanitizer by default
 and you will need to re-build openM++ run-time libraries to use it for your models testing.
 
 To enable AddressSanitizer for your developement do:
-* unpack openM++ release in separate folder, for example: <code>~/openmpp-asan</code>. It is not recommended to use it in your main development folder
+* unpack openM++ release in separate folder, for example: `~/openmpp-asan`. It is not recommended to use it in your main development folder
 * re-build openM++ run-time library:
-<pre>
+```bash
 cd ~/openmpp-asan
 rm -rf lib
 rm -rf build
@@ -97,50 +97,50 @@ rm -rf build
 cd openm
 make USE_ASAN=1 libopenm
 make USE_ASAN=1 RELEASE=1 libopenm
-</pre>
-* rebuild your model with AddressSanitizer, for example if your model name is <code>RiskPaths</code> you can build Debug and Release model versions by:
-<pre>
+```
+* rebuild your model with AddressSanitizer, for example if your model name is `RiskPaths` you can build Debug and Release model versions by:
+```bash
 cd ~/ompp-main/models/RiskPaths
 make cleanall
 make USE_ASAN=1 all publish
 make USE_ASAN=1 RELEASE=1 all publish
-</pre>
+```
 * and now you can run Debug or Release version of your model:
-<pre>
+```plaintext
 cd ompp-linux/bin
 ./RiskPathsD
 ./RiskPaths
-</pre>
+```
 Please notice, Debug version of the model executable is always significantly slower than Release. 
 It is recommended to prepare smaller version of your test scenario to run it with Debug model.
 Or, maybe adjust some parameters from default scenario, for example:
-<pre>
+```bash
 cd ompp-linux/bin
 ./RiskPathsD -Parameter.SimulationCases 1234
-</pre>
+```
 
-=== Debug your Model using Visual Studio Code === 
+### Debug your Model using Visual Studio Code ### 
 
-'''Prerequisites:'''
-* install [https://code.visualstudio.com/download Visual Studio Code]
-* follow steps described above to [[Linux-Create-and-Debug-Model#Create_new_Model|create new model]]
+**Prerequisites:**
+* install [Visual Studio Code](https://code.visualstudio.com/download)
+* follow steps described above to [create new model](Linux-Create-and-Debug-Model#create-new-model)
 
-''Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name.'' 
+_Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name._
 
 Make sure you have GDB, g++, make and other build tools installed on your system, for example on RedHat (CentOS):
-<pre>
+```bash
 dnf install gcc-c++
 dnf install make
 dnf install bison flex
 dnf install git
 dnf install sqlite
 dnf install gdb
-</pre>
+```
 
 Start Visual Studio Code and go to: File -> Open Folder... -> ~/openmpp_debian_20210304/models/RiskPaths
 
 Create build task for your model using menu: Terminal -> Configure Tasks...
-<pre>
+```json
 {
     // See https://go.microsoft.com/fwlink/?LinkId=733558
     // for the documentation about the tasks.json format
@@ -192,10 +192,10 @@ Create build task for your model using menu: Terminal -> Configure Tasks...
         }
     ]
 }
-</pre>
+```
 
 Create model debug configuration using menu: Debug -> Add Configuration...:
-<pre>
+```json
 {
     // Use IntelliSense to learn about possible attributes.
     // Hover to view descriptions of existing attributes.
@@ -223,30 +223,30 @@ Create model debug configuration using menu: Debug -> Add Configuration...:
         }
     ]
 }
-</pre>
+```
 
-In order to debug *.mpp and *.ompp files as c++ go to menu File -> Preferences -> Settings -> Text Editor -> Files -> Associations -> click on "Edit in settings.json" and add into <code>settings.json</code>:
-<pre>
+In order to debug *.mpp and *.ompp files as c++ go to menu File -> Preferences -> Settings -> Text Editor -> Files -> Associations -> click on "Edit in settings.json" and add into `settings.json`:
+```json
 {
     "files.associations": {
       "*.mpp": "cpp",
       "*.ompp": "cpp"
     }
 }
-</pre>
+```
 
 Build your model using Terminal -> Run Build Task...
 
 Start model debugging by using Run -> Start Debugging
 
 * open any model.ompp or *.mpp file and put breakpoint in it
-* (optional) add breakpoint(s) at <code>RunSimulation</code> entry point using File -> Open File... -> <code>use/case_based/case_based_common.ompp -> RunSimulation()</code>
-* (optional) you may also add breakpoint(s) at <code>main</code> entry point: File -> Open File... -> openm/libopenm/main.cpp
-* open model with UI by using Terminal -> Run Task... -> <code>start-ui-RiskPaths</code>. You can see UI screenshots at [[Ompp-UI-User-Interface|Ompp-UI: openM++ user interface]] page.
+* (optional) add breakpoint(s) at `RunSimulation` entry point using File -> Open File... -> `use/case_based/case_based_common.ompp -> RunSimulation()`
+* (optional) you may also add breakpoint(s) at `main` entry point: File -> Open File... -> openm/libopenm/main.cpp
+* open model with UI by using Terminal -> Run Task... -> `start-ui-RiskPaths`. You can see UI screenshots at [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface) page.
 
-[[/images/vscode/model_debug_vscode_2020_06_12.png|alt=Debug model using Visual Studio Code]]
+![Debug model using Visual Studio Code](./images/vscode/model_debug_vscode_2020_06_12.png "Debug model using Visual Studio Code")
 
 To inspect model parameters add Watch variable:
 
-[[/images/vscode/vs_code_linux_debug_parameter_value_2020_08_12.png|alt=View RiskPaths model parameters in VSCode]]
+![View RiskPaths model parameters in VSCode](./images/vscode/vs_code_linux_debug_parameter_value_2020_08_12.png "View RiskPaths model parameters in VSCode")
 
