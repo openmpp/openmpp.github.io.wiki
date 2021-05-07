@@ -239,7 +239,7 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
 
 ![Configure model build tasks](./images/vscode/vscode_5_configure_task_2_2020_06_23.png "Configure model build tasks")
 
-```json
+```js
 {
     // See https://go.microsoft.com/fwlink/?LinkId=733558
     // for the documentation about the tasks.json format
@@ -309,7 +309,7 @@ Create your model debug configuration by using menu Run -> Add Configuration...
 
 ![Add model debug configuration](./images/vscode/vscode_7_create_debug_launch_json_2020_06_23.png "Add model debug configuration")
 
-```json
+```js
 {
     // Use IntelliSense to learn about possible attributes.
     // Hover to view descriptions of existing attributes.
