@@ -2,7 +2,7 @@
 
 OpenM++ provides multiple different ways to supply input parameters and run the models as described at:
 * [Model Run Cycle: How model finds input parameters](Model-Run-and-Parameters)
-* [Model Run: How to Run the Model]()Model-Run-HowTo)
+* [Model Run: How to Run the Model](Model-Run-HowTo)
 
 You don't have to do any programming or database operations in order to provide model input parameters, you can:
 * [provide parameter value as command line argument](Model-Run-and-Parameters#how-model-finds-input-parameters-value-as-command-line-argument)
@@ -94,8 +94,7 @@ Result can look like:
 Go to:
 ```text
 http://localhost:4040/api/model/modelOne/workset-list
-```
-```json
+
 [
   {
     "ModelName": "modelOne",
@@ -155,8 +154,7 @@ http://localhost:4040/api/model/modelOne/workset/Default/parameter/ageSex/value
 To see the history of model runs:
 ```text
 http://localhost:4040/api/model/modelOne/run-list
-```
-```json
+
 [
   {
     "ModelName": "modelOne",
