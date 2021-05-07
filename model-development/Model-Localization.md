@@ -58,11 +58,11 @@ To find translated message model does lookup in:
 Search done in order of user preferred languages.
 
 For example, if `modelOne.message.ini` is same as above and database table `model_word` contains entry:
-```plaintext
+```text
 fr-CA  Done.  Fini.
 ```
 Then model messages in French Canadian environment can be similar to: 
-```plaintext
+```text
 2014-03-17 17:14:24.0023 Model: modelOne
 2014-03-17 17:14:24.0070 Exécution 101
 ....
@@ -75,7 +75,7 @@ however "Model" still untranslated. To fix this you can update `modelOne.message
 Model = Modèle
 ```
 Then result would look like:
-```plaintext
+```text
 2014-03-17 17:14:24.0023 Modèle: modelOne
 2014-03-17 17:14:24.0070 Exécution 101
 ....

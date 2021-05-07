@@ -106,7 +106,7 @@ make USE_ASAN=1 all publish
 make USE_ASAN=1 RELEASE=1 all publish
 ```
 * and now you can run Debug or Release version of your model:
-```plaintext
+```bash
 cd ompp-linux/bin
 ./RiskPathsD
 ./RiskPaths
