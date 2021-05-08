@@ -19,6 +19,7 @@ On the other hand, you can compile and run Modgen models by using OpenM++.  Some
 
 ### Model development in OpenM++
 
+* [Model Code: Programming a model](Model-Code)
 * **Windows**: [Create and Debug Models](Windows-Create-and-Debug-Model)
 * **Linux**: [Create and Debug Models](Linux-Create-and-Debug-Model)
 * **MacOS**: [Create and Debug Models](MacOS-Create-and-Debug-Model)
