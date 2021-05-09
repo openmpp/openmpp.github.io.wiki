@@ -1,23 +1,26 @@
 ## This page is under construction
 
-This page contains general information about the source code of an OpenM++ model.
+This page contains general information about the source code of an OpenM++ model.  It describes model source code in broad terms, the contents of a model source code folder including source code file names and file extensions, and the Default scenario.  It also outlines the build process which transforms model source code into an executable and accompanying database.
 
-For more specific information, please see
+For more specific information about model code, please see
 
 * [The OpenM++ language](Forthcoming-Content)
 * [The OpenM++ API](Forthcoming-Content)
-* [C++ issues in model source code](Forthcoming-Content)
-* [IDE issues in model source code](Forthcoming-Content)
+* [Inside OpenM++ code modules: syntactic islands and C++](Forthcoming-Content)
+* [C++ language issues in C++ model code](Forthcoming-Content)
+* [IDE issues in model code](Forthcoming-Content)
 
 Topics on this page:
 * [OpenM++ language and C++](#OpenM++-language-and-C++)
 * [Model code folder and model source files](#Model-code-folder-and-model-source-files)
+* [The model Default scenario](#The-model-Default-scenario)
+* [The model build process](#The-model-build-process)
 
 References to Modgen in this documentation refer to the Statistics Canada Modgen platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models (x-compatible for short).  While Modgen may be mentioned in this documentation, it is not required to develop an OpenM++ model.
 
 ### OpenM++ language and C++
 
-OpenM++ models are written in two languages: the OpenM++ language and the C++ language.  The OpenM++ language is used to specify the *declarative* aspects of a model, for example the model's classifications, parameters, entities, attributes, events, and tables.  The C++ language is used to specify the *procedural* aspects of a model, for example statements which change an entity's attributes when an event occurs in the simulation.
+OpenM++ models are written in two languages: the OpenM++ language and the C++ language.  The OpenM++ language is used to specify the *declarative* aspects of a model, for example the model's classifications, parameters, entities, attributes, events, and tables.  The C++ language is used to specify the *procedural* aspects of a model, for example the statements which change an entity's attributes when an event occurs in the simulation.
 
 ### Model code folder and model source files
 
