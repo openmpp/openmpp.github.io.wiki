@@ -8,7 +8,7 @@ For more specific information, please see
 * [C++ issues in model source code](Forthcoming-Content)
 * [IDE issues in model source code](Forthcoming-Content)
 
-References to Modgen in this documentation refer to the Statistics Canada Modgen platform. Models with a single set of source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models (x-compatible for short).
+References to Modgen in this documentation refer to the Statistics Canada Modgen platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models (x-compatible for short).  While Modgen may be mentioned in this documentation, it is not required to develop an OpenM++ model.
 
 ### OpenM++ language and C++
 
@@ -33,12 +33,11 @@ The following model source files must be present, but may be empty:
 
 The following model source file is present, by convention:
 
-* `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of additional source modules to be included when the model is built. Those additional source modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.
+* `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of additional source modules to be incorporated when the model is built. Those additional source modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.
 
 Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically the model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, eg from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.
 
-* `case_based.h` Model-independent declarations for a case-based model.
-* `time_based.h` Model-independent  declarations for a time-based model.
+* `case_based.h` Model-independent declaration of a strucutre used in case-based models.
 * `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based model (for Modgen).
 * `modgen_time_based.mpp` Model-independent implementation of the simulation core of a time-based model (for Modgen).
 
