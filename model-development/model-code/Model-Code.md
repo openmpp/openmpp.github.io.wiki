@@ -3,10 +3,15 @@
 This page contains general information about the source code of an OpenM++ models.
 
 For more specific information, please see
+
 * [The OpenM++ language](Forthcoming-Content)
 * [The OpenM++ API](Forthcoming-Content)
 * [C++ issues in model source code](Forthcoming-Content)
 * [IDE issues in model source code](Forthcoming-Content)
+
+Topics on this page:
+* [OpenM++ language and C++](#OpenM++ language and C++)
+* [Model code folder and model source files](#Model code folder and model source files)
 
 References to Modgen in this documentation refer to the Statistics Canada Modgen platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models (x-compatible for short).  While Modgen may be mentioned in this documentation, it is not required to develop an OpenM++ model.
 
@@ -35,7 +40,7 @@ The following model source file is present, by convention:
 
 * `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of additional source modules to be incorporated when the model is built. Those additional source modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.
 
-Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically the model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, eg from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.
+Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically the model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, eg from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.  They are:
 
 * `case_based.h` Model-independent declaration of a strucutre used in case-based models.
 * `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based model (for Modgen).
@@ -43,7 +48,7 @@ Some source files in the OpenM++ model code folder have fixed names and fixed co
 
 ### The model Default scenario
 
-As part of the build process, a model requires a starting scenario with a complete set of values for all input parameters.  By convention, that scenario is named `Default` and files containing the values of all input parameters are in the folder `*model*/Parameters/Default`. It is possible to publish multiple scenarios when a model is built.  For more information, see [Model Run: How model finds input parameters](Model-Run-and-Parameters).
+As part of the build process, a model requires a starting scenario with a complete set of values for all input parameters.  By convention, that scenario is named `Default` and files containing the values of all input parameters are in the subfolder `Parameters/Default` of the model folder. It is possible to publish multiple scenarios when a model is built.  For more information, see [Model Run: How model finds input parameters](Model-Run-and-Parameters).
 
 ### The model build process
 
