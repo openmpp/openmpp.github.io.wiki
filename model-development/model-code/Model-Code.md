@@ -1,6 +1,6 @@
 ## This page is under construction
 
-This page contains general information about the source code of an OpenM++ models.
+This page contains general information about the source code of an OpenM++ model.
 
 For more specific information, please see
 
@@ -10,8 +10,8 @@ For more specific information, please see
 * [IDE issues in model source code](Forthcoming-Content)
 
 Topics on this page:
-* [OpenM++ language and C++](#OpenM++ language and C++)
-* [Model code folder and model source files](#Model code folder and model source files)
+* [OpenM++ language and C++](#OpenM++-language-and-C++)
+* [Model code folder and model source files](#Model-code-folder-and-model-source-files)
 
 References to Modgen in this documentation refer to the Statistics Canada Modgen platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models (x-compatible for short).  While Modgen may be mentioned in this documentation, it is not required to develop an OpenM++ model.
 
@@ -52,7 +52,7 @@ As part of the build process, a model requires a starting scenario with a comple
 
 ### The model build process
 
-The model build process uses the model source and the Default scenario to construct an executable and accompanying database which implement the model.  The model build process can be launched by issuing a command inside an Integrated Development Environment (IDE) such as Visual Studio on Windows, or Visual Studio Code on Linux or MacOS.  The build process can also be launched by a command line utility such as msbuild on Windows or make in Linux.  For more information please see [Model development in OpenM++](Home#Model development in OpenM++).
+The model build process uses the model source and the Default scenario to construct an executable and accompanying database which implement the model.  The model build process can be launched by issuing a command inside an Integrated Development Environment (IDE) such as Visual Studio on Windows, or Visual Studio Code on Linux or MacOS.  The build process can also be launched by a command line utility such as msbuild on Windows or make in Linux.  For more information please see [Model development in OpenM++](Home#Model-development-in-OpenM++).
 
 #### Part 1: OpenM++ build
 
