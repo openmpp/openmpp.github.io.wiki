@@ -25,19 +25,21 @@ Typically only a small, limited portion of the C++ language is used in model cod
 
 The C++ language elements most used in model code are 
 [expressions](https://en.cppreference.com/w/cpp/language/expressions) to compute values,
-[assignments](https://en.cppreference.com/w/cpp/language/operator_assignment)assignments) to store those values,
+[assignments](https://en.cppreference.com/w/cpp/language/operator_assignment) to store those values,
 [if statements](https://en.cppreference.com/w/cpp/language/if) to implement branching logic, and
 [for statements](https://en.cppreference.com/w/cpp/language/for) or
 [range for](https://en.cppreference.com/w/cpp/language/range-for) statements
-to iterate.
-[C++ functions](https://en.cppreference.com/w/cpp/language/functions) are used to specify when events occur and what happens when they do.  Functions are also used to compute derived parameters and derived tables.  Functions can also be used to facultatively to organize code in complex models.  
+for iteration.
+[C++ functions](https://en.cppreference.com/w/cpp/language/functions) are used to specify when events occur and what happens when they do.  Functions are also used to compute derived parameters and derived tables.  Functions can also be used facultatively to organize code in complex models.  
 
 The C++ standard library can be used in model code.  It includes useful and powerful components such as
 [array](https://en.cppreference.com/w/cpp/container/array) and
 [vector](https://en.cppreference.com/w/cpp/container/vector) in the 
 [containers](https://en.cppreference.com/w/cpp/container) library, and string formatting 
 
-The limited dialect of C++ used for coding models can be explored by perusing the source code of existing models, and referring to comprehensive C++ documentation or C++ tutorials when needed.
+The limited dialect of C++ used for coding models is perhaps best explored by perusing the source code of existing models and referring to
+[comprehensive C++ documentation](https://en.cppreference.com/w/) or
+the many C++ tutorials available on the web.
 
 
 ### Model code folder and model source files
