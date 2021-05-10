@@ -12,6 +12,7 @@ Topics on this page:
 * [Coding in OpenM++](#Coding-in-OpenM++)
 * [Model code folder and model source files](#Model-code-folder-and-model-source-files)
 * [Content of model source files](#Content-of-model-source-files)
+* [Hiding syntactic islands from the C++ compiler or IDE](Hiding-syntactic-islands-from-the-C++-compiler-or-IDE)
 * [Model Default scenario](#Model-Default-scenario)
 * [Model build process](#Model-build-process)
 
@@ -70,7 +71,7 @@ Some source files in the OpenM++ model code folder have fixed names and fixed co
 
 ### Content of model source files
 
-A model source file can contain only C++ content, only OpenM++ language content, or a mixture of both.  The OpenM++ compiler uses keywords at the outermost level of code to recognize OpenM++ *syntactic islands*, which contain declarative information about the model.  The following is an example of an OpenM++ syntactic island in a model source file:
+A model source file can contain only C++ content, only OpenM++ language content, or a mixture of both.  The OpenM++ compiler uses keywords at the outermost level of code to recognize OpenM++ *syntactic islands* which contain declarative information about the model.  Here's an example of an OpenM++ syntactic island in a model source file:
 
 ```cpp
 parameters 
@@ -84,8 +85,59 @@ parameters
 };
 ```
 
-This syntactic island starts with the keyword `parameters` and ends with the terminating `;`.
+This syntactic island starts with the OpenM++ keyword `parameters` and ends with the terminating `;`.
 
+All code outside of a syntactic island is C++ code.  Here's an example of C++ code outside of a syntactic island.  This code defines the function of the Person entity which implements the Mortality event when it occurs during the simulation.
+
+```cpp
+// The implement function of MortalityEvent
+void Person::MortalityEvent()
+{
+    alive = FALSE;
+
+    // Remove the entity from the simulation.
+    Finish();
+}
+```
+
+When processing `*.mpp` and `*.ompp` model code files, the OpenM++ compiler extracts all C++ code found outside of syntactic islands and assembles it into the single C++ file `src/om_developer.cpp`.  By default, the OpenM++ compiler inserts `#line` directives into this file so that any errors or warnings from the C++ compiler will refer back to the original model source file, and not to the assembled file `src/om_developer.cpp`.
+
+When processing a `*.cpp` model code file, the OpenM++ compiler processes any syntactic islands, but does not extract C++ code outside of syntactic islands.  This allows one to place all model code in `.cpp` files in the model code folder, and pass those files directly to the C++ compiler in Step 2 of the model build process ([see below](#Model-build-process)).  *NOT YET IMPLEMENTED*
+
+### Hiding syntactic islands from the C++ compiler or IDE
+
+Modern IDEs have powerful abilities to navigate C++ code, eg context sensitite menus which can find all uses of a symbol.  However, these abilities require that the project include valid C++.  OpenM++ syntactic islands are not valid C++, and will produce errors if processed by a C++ compiler or useless behaviour by an IDE.  Syntactic islands can be hidden from a C++ compiler or IDE by using C++ preprocessor [conditional inclusion](https://en.cppreference.com/w/cpp/preprocessor/conditional) statements.  Here's an example showing how the syntactic island in a previous example can be hidden from the C++ compiler or IDE.
+
+```cpp
+#if 0 // Hide from C++ compiler / IDE
+parameters
+{
+    //EN Annual hazard of death
+    double MortalityHazard;
+    /* NOTE(MortalityHazard, EN)
+        A constant hazard of death results in an exponential
+        survival function.
+    */
+};
+#endif // Hide from C++ compiler / IDE
+```
+
+ The OpenM++ compiler will still process the syntactic island, because it ignores C++ preprocessor statements.
+ 
+ C++ code in `*.mpp` and `*.ompp` model code files will not be considered valid by an IDE if a required master header file is absent.  That's because C++ model code requires appropriate declarations of the symbols used in C++ model code.  To rectify this, one can include the master header file at the top of a model code file as follows:
+
+```cpp
+#include "omc/omSimulation.h" // For C++ compiler and IDE
+```
+
+For cross-compatible models, one may want to disable this include to avoid spurious behaviour when compiling in the Modgen environment, as follows:
+
+```cpp
+#if defined(OPENM)
+#include "omc/omSimulation.h" // For C++ compiler and IDE
+#endif
+```
+The manifest constant `OPENM` is always defined when building in the OpenM++ environment, and is not defined when building in the Modgen environment.
 
 
 ### Model Default scenario
