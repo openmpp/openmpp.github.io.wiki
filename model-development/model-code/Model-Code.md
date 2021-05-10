@@ -12,9 +12,9 @@ Topics on this page:
 * [Coding in OpenM++](#Coding-in-OpenM++)
 * [Model code folder and model source files](#Model-code-folder-and-model-source-files)
 * [Content of model source files](#Content-of-model-source-files)
-* [Hiding syntactic islands from the C++ compiler or IDE](Hiding-syntactic-islands-from-the-C++-compiler-or-IDE)
 * [Model Default scenario](#Model-Default-scenario)
 * [Model build process](#Model-build-process)
+* [Hiding syntactic islands from the C++ compiler or IDE](Hiding-syntactic-islands-from-the-C++-compiler-or-IDE)
 
 References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen) platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models (x-compatible for short).  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
 
@@ -63,7 +63,7 @@ The following model source file is present, by convention:
 
 * `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of framework source modules to be incorporated when the model is built. Framework source modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.  For more information, see [OpenM++ Framework Library](Forthcoming-Content).
 
-Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically the model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, eg from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.  They are:
+Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically a model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, eg from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.  They are:
 
 * `case_based.h` Model-independent declaration of a structure used in case-based models.
 * `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based model (for Modgen).
@@ -100,16 +100,50 @@ void Person::MortalityEvent()
 }
 ```
 
-When processing `*.mpp` and `*.ompp` model code files, the OpenM++ compiler extracts all C++ code found outside of syntactic islands and assembles it into the single C++ file `src/om_developer.cpp`.  By default, the OpenM++ compiler inserts `#line` directives into this file so that any errors or warnings from the C++ compiler will refer back to the original model source file, and not to the assembled file `src/om_developer.cpp`.
+When processing `.mpp` and `.ompp` model code files, the OpenM++ compiler extracts all C++ code found outside of syntactic islands and assembles it into the single C++ file `src/om_developer.cpp` for subsequent processing by the C++ compiler.  By default, the OpenM++ compiler inserts 
+[#line directives](https://en.cppreference.com/w/cpp/preprocessor/line)
+ into this file so that any errors or warnings from the C++ compiler will refer back to the original model source file and line rather than to the assembled file `src/om_developer.cpp`.
 
-When processing a `*.cpp` model code file, the OpenM++ compiler processes any syntactic islands, but does not extract C++ code outside of syntactic islands.  This allows one to place all model code in `.cpp` files in the model code folder, and pass those files directly to the C++ compiler in Step 2 of the model build process ([see below](#Model-build-process)).  *NOT YET IMPLEMENTED*
+When processing a `.cpp` model code file, the OpenM++ compiler processes any syntactic islands, but does not extract C++ code outside of syntactic islands.  This allows one to place all model code in `.cpp` files in the model code folder, and pass those files directly to the C++ compiler in Step 2 of the model build process ([see below](#Model-build-process)).  One could also place all OpenM++ language content in `.ompp` files, and all C++ content in `.cpp` files.  **NOT YET IMPLEMENTED**
+
+### Model Default scenario
+
+The model build process requires a starting scenario with a complete set of values for all input parameters.  This design enables OpenM++ users to create a new scenario by modifying an existing scenario. By convention, the starting scenario is named `Default`.  Files containing the values of all input parameters are usually in the subfolder `parameters/Default` of the model folder. It is possible to publish multiple scenarios when a model is built.  For more information, see [Model Run: How model finds input parameters](Model-Run-and-Parameters).  It is also possible to specify that some parameters be treated as invariant and incorporated directly into the model executable.  This can be done either by placing those parameters into a distinct model subfolder, typically `parameters/Fixed`, or by using the OpenM++ language statements `parameters_retain` or `parameters_suppress` in model code.
+
+The following file types for input parameters are recognized:
+* `.dat` Contains values for one or more parameters in Modgen format
+* `.odat` Contains values for one or more parameters in Modgen format (ignored by Modgen)
+* `.csv` Contains values for one parameter in csv format (ignored by Modgen)
+* `.tsv` Contains values for one parameter in tsv format (ignored by Modgen)
+
+### Model build process
+
+The model build process uses the model source and the Default scenario to construct an executable and accompanying database which implement the model.  The model build process can be launched by issuing a command inside an Integrated Development Environment (IDE) such as Visual Studio on Windows, or Visual Studio Code on Linux or MacOS.  The build process can also be launched by a command line utility such as `msbuild` on Windows or `make` in Linux.  For more information please see [Model development in OpenM++](Home#Model-development-in-OpenM++).  The model build process consists of two steps.  Each step can produce warning and error messages which usually refer to model source code by file and line number.  In an IDE, these error messages can usually be clicked to navigate directly to the associated file and line in the IDE code editor.
+
+#### Step 1: OpenM++ build
+
+The OpenM++ compiler reads and parses the files in the model source folder and the files for the Default scenario, checks for errors, and performs the following steps:
+- Extracts the C++ portions of model code from all `.mpp` and `.ompp` files and assembles them into a single C++ source file.
+- Generates several C++ header files and a C++ source file which implements the model specification.
+- Generates a C++ source file which contains the values of invariant parameters.
+- Creates a new empty database for the model if needed.
+- Publishes the model's metadata to the database, including classifications, parameter properties, table properties, parameter and table hierarchies, labels and notes, etc.
+- Publishes the Default scenario to the database, consisting of the values of all modifiable parameters in the Default scenario.  Also publishes additional scenarios if requested.
+
+#### Step 2: C++ build
+
+After Step 1 completes, the C++ compiler is invoked.  The input to the C++ compiler consists of all C++ files in the model source code folder (`*.cpp`, `*.h`), together with the C++ files generated by the OpenM++ compiler in Step 1.  Additional general purpose code is included from the OpenM++ distribution and from the C++ standard library.
+
+The results of the C++ compilation are linked with standard C++ libraries and an OpenM++ support library to create the model executable.  Because OpenM++ integrates with C++, it is possible to link in other components such as a math library, or even a complete additional model, possibly written in a different language like Fortran.
 
 ### Hiding syntactic islands from the C++ compiler or IDE
 
-Modern IDEs have powerful abilities to navigate C++ code, eg context sensitite menus which can find all uses of a symbol.  However, these abilities require that the project include valid C++.  OpenM++ syntactic islands are not valid C++, and will produce errors if processed by a C++ compiler or useless behaviour by an IDE.  Syntactic islands can be hidden from a C++ compiler or IDE by using C++ preprocessor [conditional inclusion](https://en.cppreference.com/w/cpp/preprocessor/conditional) statements.  Here's an example showing how the syntactic island in a previous example can be hidden from the C++ compiler or IDE.
+Modern IDEs have powerful abilities to navigate C++ code, eg context sensitive popup menus which identify all uses of a symbol.  However, these abilities require that the project consist of valid C++.  OpenM++ syntactic islands are not valid C++, and will produce errors if processed by a C++ compiler or an IDE.  Syntactic islands can be hidden from a C++ compiler or IDE by using C++ preprocessor 
+[conditional inclusion](https://en.cppreference.com/w/cpp/preprocessor/conditional)
+ directives.  Here's an example showing how the syntactic island in the earlier example can be hidden from the C++ compiler or IDE.
 
 ```cpp
-#if 0 // Hide from C++ compiler / IDE
+#if 0 // Hide from C++ compiler or IDE
 parameters
 {
     //EN Annual hazard of death
@@ -119,53 +153,24 @@ parameters
         survival function.
     */
 };
-#endif // Hide from C++ compiler / IDE
+#endif // Hide from C++ compiler or IDE
 ```
 
- The OpenM++ compiler will still process the syntactic island, because it ignores C++ preprocessor statements.
+ The OpenM++ compiler will still process the syntactic island because it ignores C++ preprocessor statements.
  
- C++ code in `*.mpp` and `*.ompp` model code files will not be considered valid by an IDE if a required master header file is absent.  That's because C++ model code requires appropriate declarations of the symbols used in C++ model code.  To rectify this, one can include the master header file at the top of a model code file as follows:
+ C++ code in model code files will not be considered valid by a C++ compiler or IDE if a required master header file is absent.  That's because C++ requires appropriate declarations of the symbols used in C++ model code.  To rectify this, one can include the master header file at the top of a model code file as follows:
 
 ```cpp
-#include "omc/omSimulation.h" // For C++ compiler and IDE
+#include "omc/omSimulation.h" // For C++ compiler or IDE
 ```
 
-For cross-compatible models, one may want to disable this include to avoid spurious behaviour when compiling in the Modgen environment, as follows:
+For cross-compatible models, one may want to disable this `#include` to avoid spurious behaviour when compiling in the Modgen environment.  Here's how:
 
 ```cpp
 #if defined(OPENM)
-#include "omc/omSimulation.h" // For C++ compiler and IDE
+#include "omc/omSimulation.h" // For C++ compiler or IDE
 #endif
 ```
-The manifest constant `OPENM` is always defined when building in the OpenM++ environment, and is not defined when building in the Modgen environment.
+The manifest constant `OPENM` is always defined in the OpenM++ build environment, and not defined in the  Modgen build environment.
 
 
-### Model Default scenario
-
-The model build process requires a starting scenario with a complete set of values for all input parameters.  This design enables OpenM++ users to create a new scenario by modifying an existing scenario. By convention, the starting scenario is named `Default`.  Files containing the values of all input parameters are usually in the subfolder `parameters/Default` of the model folder. It is possible to publish multiple scenarios when a model is built.  For more information, see [Model Run: How model finds input parameters](Model-Run-and-Parameters).  It is also possible to specify that some parameters be treated as invariant and incorporated directly into the model executable.  This can be done either by placing those parameters into a distinct model subfolder, typically `parameters/Fixed`, or by using the OpenM++ language statements `parameters_retain` or `parameters_suppress` in model code.
-
-The following file types for input parameters are recognized:
-* `*.dat` Each file contains values for one or more parameters in Modgen format
-* `*.odat` Each file contains values for one or more parameters in Modgen format (ignored by Modgen)
-* `*.csv` Each file contains values for one parameter in csv format (ignored by Modgen)
-* `*.tsv` Each file contains values for one parameter in tsv format (ignored by Modgen)
-
-### Model build process
-
-The model build process uses the model source and the Default scenario to construct an executable and accompanying database which implement the model.  The model build process can be launched by issuing a command inside an Integrated Development Environment (IDE) such as Visual Studio on Windows, or Visual Studio Code on Linux or MacOS.  The build process can also be launched by a command line utility such as `msbuild` on Windows or `make` in Linux.  For more information please see [Model development in OpenM++](Home#Model-development-in-OpenM++).  The model build process consists of two steps.  Each step can produce warning and error messages which usually refer to model source code by file and line number.  In an IDE, these error messages can usually be clicked to navigate directly to the associated file and line in the IDE code editor.
-
-#### Step 1: OpenM++ build
-
-The OpenM++ compiler reads and parses the files in the model source folder and the files for the Default scenario, checks for errors, and performs the following steps:
-- Extracts the C++ portions of model source from `*.mpp` and `*.ompp` files and assembles them into a single C++ source file.
-- Generates a C++ header file and a C++ source file which implement the model as specified in the OpenM++ language portions of the model source.
-- Generates a C++ file which contains the values of invariant parameters.
-- Creates a new empty database for the model if needed.
-- Publishes the model's metadata to the database, including classifications, parameter definitions, table definitions, parameter and table hierarchies, labels and notes, etc.
-- Publishes the Default scenario to the database, consisting of the values of all modifiable parameters in the Default scenario.  Publishes additional scenarios if requested.
-
-#### Step 2: C++ build
-
-After Step 1 completes, the C++ compiler is invoked.  The input to the C++ compiler consists of all C++ files in the model source code folder (`*.cpp`, `*.h`), together with the C++ files generated by the OpenM++ compiler in Step 1.  Additional general purpose code is included from the OpenM++ distribution and from the C++ standard library.
-
-The results of the C++ compilation are linked with standard C++ libraries and an OpenM++ support library to create the model executable.  Because OpenM++ integrates with C++, it is possible to link in other components such as a math library, or even a complete additional model, possibly written in a different language like Fortran.
