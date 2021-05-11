@@ -89,7 +89,7 @@ modelOne.exe -OpenM.RestartRunId 1234
 ```
 output may vary depending on the stage where previous modelOne run failed, but still similar to above.
 
-_Note: We recommend to use normal Windows command line cmd.exe. If you are using Windows PowerShell then it may be necessary to put "quotes" around command line options, e.g:_
+*Note: We recommend to use normal Windows command line cmd.exe. If you are using Windows PowerShell then it may be necessary to put "quotes" around command line options, e.g:*
 ```text
 model.exe "-OpenM.Subvalues" 16
 ```

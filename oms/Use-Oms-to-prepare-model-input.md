@@ -244,7 +244,7 @@ curl -v -X PATCH -H "Content-Type: application/json" \
      } 
   }'
 ```
-_Above curl command line is Linux specific, on Windows you must use ^ instead of \ for multi-line input and also double "quotes" and \" instead of single 'quotes'._ 
+*Above curl command line is Linux specific, on Windows you must use ^ instead of \ for multi-line input and also double "quotes" and \" instead of single 'quotes'.*
 
 To view model profile:
 ```text

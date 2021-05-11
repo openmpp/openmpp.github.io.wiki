@@ -28,7 +28,7 @@ Tested platforms:
 * Visual Studio 2019, including Community Edition
 * (optional) Microsoft MPI SDK Redistributable Package
 
-_Note: It does work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, we just simply not testing it regualry on every possible Windows version._
+*Note: It does work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, we just simply not testing it regualry on every possible Windows version.*
 
 ### Build debug version of the model
 
@@ -93,4 +93,4 @@ Please notice name of cluster version archive has **_mpi_** in it, i.e. `openmpp
 * make sure you Release Configuration selected to build
 * build model solution
 
-_Note: you can build Debug version of the model and run it on cluster, but actual debuging on cluster is far from being trivial._
+*Note: you can build Debug version of the model and run it on cluster, but actual debuging on cluster is far from being trivial.*

@@ -27,7 +27,7 @@ Rename directory and model solution into `YourModelName.sln`:
 * rename `NewCaseBased-ompp.sln` into `RiskPaths-ompp.sln`
 * (optional) rename `NewCaseBased-modgen.sln` into `RiskPaths-modgen.sln`
 
-_Note: It is not required to use model name as directory name and solution name, but it is openM++ convention and significantly simplifies model maintenance._
+*Note: It is not required to use model name as directory name and solution name, but it is openM++ convention and significantly simplifies model maintenance.*
 
 ![Rename directory and projects from NewCaseBased to RiskPaths](./images/convert_to_ompp_riskpaths/to_ompp_3_RiskPaths_rename_2020_04_07.png "Rename directory and projects from NewCaseBased to RiskPaths")
 
@@ -57,7 +57,7 @@ Please copy it into `parameters/Fixed/` sub-folder.
 
 ### Open Visual Studio solution and build the model
 
-Open `RiskPaths-ompp.sln` solution in Visual Studio and build the model, fix errors, if necessary _(I wish you have none)_.
+Open `RiskPaths-ompp.sln` solution in Visual Studio and build the model, fix errors, if necessary.
 
 ![Build RiskPaths model](./images/convert_to_ompp_riskpaths/to_ompp_8_RiskPaths_build_Model_2020_04_07.png "Build RiskPaths model")
 

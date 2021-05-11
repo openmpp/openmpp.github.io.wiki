@@ -27,7 +27,7 @@ Rename directory and model solution into `YourModelName.sln`:
 * rename `NewTimeBased-ompp.sln` into `IDMM-ompp.sln`
 * (optional) rename `NewTimeBased-modgen.sln` into `IDMM-modgen.sln`
 
-_Note: It is not required to use model name as directory name and solution name, but it is openM++ convention and significantly simplifies model maintenance._
+*Note: It is not required to use model name as directory name and solution name, but it is openM++ convention and significantly simplifies model maintenance.*
 
 ![Rename directory and projects from NewTimeBased to IDMM](./images/convert_to_ompp_idmm/to_ompp_3_IDMM_rename_2020_04_07_1.png "Rename directory and projects from NewTimeBased to IDMM")
 
@@ -59,7 +59,7 @@ Please copy it into `parameters/Fixed/` sub-folder.
 
 ### Open Visual Studio solution and build the model
 
-Open `IDMM-ompp.sln` solution in Visual Studio and build the model, fix errors, if necessary _(I wish you have none)_.
+Open `IDMM-ompp.sln` solution in Visual Studio and build the model, fix errors, if necessary.
 
 ![Build IDMM model](./images/convert_to_ompp_idmm/to_ompp_8_IDMM_build_Model_2020_04_07.png "Build IDMM model")
 

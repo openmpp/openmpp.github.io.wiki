@@ -109,7 +109,7 @@ results are in `openmpp_debian_20210304/models/bin` directory
 ### Build cluster version of the model to run on multiple computers over network
 
 Make sure you have MPI installed and configured. 
-For example, on RedHat (CentOS) you may need to load MPI module:`module load mpi/openmpi-x86_64`
+For example, on RedHat (CentOS) you may need to load MPI module: `module load mpi/openmpi-x86_64`
 
 * download and unpack cluster version of openM++, i.e.:
 ```text

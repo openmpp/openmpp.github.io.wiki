@@ -130,8 +130,8 @@ Start Xcode and open any example model workspace, for example: `~/openmpp_mac_20
 
 Use menu to select Product -> Scheme -> NewCaseBased:
 
-_Known issue:_
-_Xcode UI may not update check mark on selected scheme. To fix it go to Product -> Scheme -> Manage Schemes and use mouse to drag any scheme to move it up or down._
+*Known issue:*
+*Xcode UI may not update check mark on selected scheme. To fix it go to Product -> Scheme -> Manage Schemes and use mouse to drag any scheme to move it up or down.*
 
 ![Select NewCaseBased example model Scheme](./images/xcode/xcode_4_product_scheme_model_2020_05_20.png "Select NewCaseBased example model Scheme")
 

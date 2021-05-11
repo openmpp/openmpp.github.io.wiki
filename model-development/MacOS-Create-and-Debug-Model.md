@@ -195,8 +195,8 @@ Start Xcode and open your model workspace, for example: `~/openmpp_mac_20200621/
 
 Use menu to select your model scheme: Product -> Scheme -> MyModel:
 
-_Known issue:_
-_Xcode UI may not update check mark on selected scheme. To fix it go to Product -> Scheme -> Manage Schemes... and use mouse to drag any scheme to move it up or down._
+*Known issue:*
+*Xcode UI may not update check mark on selected scheme. To fix it go to Product -> Scheme -> Manage Schemes... and use mouse to drag any scheme to move it up or down.*
 
 ![Select model scheme](./images/xcode/xcode_4_product_scheme_model_2020_05_20.png "Select model scheme")
 
@@ -228,7 +228,7 @@ To start model UI after build completed please change `Model.xcconfig` variable 
 * install Visual Studio Code and configure it for openM++ model development: [MacOS: Install VSCode](MacOS-Quick-Start-Developer#install-vscode)
 * follow steps described above to [create new model](MacOS-Create-and-Debug-Model#create-new-model)
 
-_Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name._
+*Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name.*
 
 Start VSCode and use menu to File -> Open... -> ~/openmpp_mac_20200621/models/RiskPaths:
 
