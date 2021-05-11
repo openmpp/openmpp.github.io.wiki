@@ -9,6 +9,7 @@
 * Install Xcode and command line developer tools, if not installed already by Xcode: `xcode-select --install`.
 * (optional) Install Visual Studio Code for cross-platform development: [MacOS: Install VSCode](MacOS-Quick-Start-Developer#install-vscode)
 * Check if clang, make and sqlite3 are installed on your computer:
+
 ```bash
 g++ --version
 ....
