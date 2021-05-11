@@ -104,4 +104,3 @@ On the other hand, you can compile and run Modgen models by using OpenM++.  Some
 * [OpenM++ on GitHub](https://github.com/openmpp)
 * [OpenM++ on DockerHub](https://hub.docker.com/u/openmpp)
 
-[Тест](Тест)
