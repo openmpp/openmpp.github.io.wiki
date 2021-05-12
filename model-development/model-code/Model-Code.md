@@ -220,7 +220,7 @@ parameters
 #include "omc/omSimulation.h" // For C++ compiler or IDE
 ```
 
-*Modgen-specific*: In cross-compatible models one may want to disable this `#include` when compiling in the Modgen environment.  Here's how:
+*Modgen-specific*: In cross-compatible models one may want to disable this `#include` when compiling in the Modgen environment, to avoid passing erroneous declarations to the IDE in the Modgen project and getting spurious error messages referring to OpenM++ constructs.  Here's how:
 
 ```cpp
 #if defined(OPENM)
