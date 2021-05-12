@@ -1,6 +1,6 @@
 This page contains general information about the source code of an OpenM++ model.  It describes model source code in broad terms, the contents of a model source code folder including source code file names and file extensions, and the Default scenario.  It also outlines the build process which transforms model source code and a Default scenario into an executable and accompanying database.
 
-Related pages:
+#### Related pages
 * [OpenM++ Language Reference](Forthcoming-Content)
 * [OpenM++ Framework Library](Forthcoming-Content)
 * [OpenM++ Function Library](Forthcoming-Content)
@@ -8,7 +8,7 @@ Related pages:
 * [Naming conventions in model code](Forthcoming-Content)
 * [Cross-compatible models](Forthcoming-Content)
 
-Topics on this page:
+#### Topics on this page
 * [Coding in OpenM++](#coding-in-openm)
 * [Model code folder and model source files](#model-code-folder-and-model-source-files)
 * [Content of model source files](#content-of-model-source-files)
@@ -16,9 +16,9 @@ Topics on this page:
 * [Model build process](#model-build-process)
 * [Hiding syntactic islands from the C++ compiler or IDE](#hiding-syntactic-islands-from-the-c-compiler-or-ide)
 
-References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen) platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models.  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
+*Modgen-specific*: References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen) platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models.  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
 
-### Coding in OpenM++
+### Coding in OpenM++ [page contents](Topics-on-this-page)
 
 OpenM++ models are written in two languages: the OpenM++ language and the C++ language.  The OpenM++ language is used to specify the *declarative* aspects of a model, for example the model's classifications, parameters, entities, attributes, events, tables, labels, and notes.  The C++ language is used to specify the *procedural* aspects of a model, for example the sequentially executed statements which change an entity's attributes when an event occurs in the simulation.
 
@@ -44,9 +44,9 @@ classification SEX //EN Sex
 This example declares an OpenM++ `classification` named `SEX`.  It has two possible values `MALE` and `FEMALE`.
 The declaration of `SEX` in the model means it can be used as the dimension of a parameter or table, or as the type (characteristic) of an attribute of an entity in a simulation.
 
-The OpenM++ language also recognizes certain `//` and `/* ... */` comments.  Recognized comments are optional and do not affect the model specification.  They contain textual information stored with the model which can be used to produce more human-readable input and output and a user interface.  They are human-language specific.
+The OpenM++ language also recognizes specially `//` and `/* ... */` comments.  Recognized comments are optional and do not affect the model specification.  They contain textual information stored with the model which can be used to produce more human-readable input and output and a user interface.  OpenM++ is multilingual.  The human language of the textual information is specified inside the comment.
 
-The `//EN` comments in the example provide English-language labels for the `SEX` classification and its values.  These labels will appear in the uer interface of the model, for example as row or column headers and labels of multi-dimensional parameters and tables.
+The `//EN` comments in the example provide English-language labels for the `SEX` classification and its values.  These labels will appear in the user interface of the model, for example as row or column headers and labels of multi-dimensional parameters and tables.
 
 #### The C++ language in model code
 
@@ -79,36 +79,37 @@ for iteration.
 The C++ standard library can be used in model code.  It includes useful and powerful components such as
 [array](https://en.cppreference.com/w/cpp/container/array) and
 [vector](https://en.cppreference.com/w/cpp/container/vector) in the 
-[containers](https://en.cppreference.com/w/cpp/container) library, and string operations. 
+[containers](https://en.cppreference.com/w/cpp/container) library, and supports string operations.
 
 The limited dialect of C++ used for coding models is perhaps best explored by perusing the source code of existing models and referring to
 [comprehensive C++ documentation](https://en.cppreference.com/w/) when necessary, or to
 the many C++ tutorials available on the web.
 
-*Modgen-specific*: Unlike Modgen, the OpenM++ compiler does not modify the C++ language portions of model code.  This provides logical clarity and allows an IDE and other tools to function as designed with the C++ code of a model.
+*Modgen-specific*: Unlike Modgen, the OpenM++ compiler does not modify the C++ language portions of model code.  This provides logical clarity and allows an IDE and other tools to function as intended with the C++ code of a model.
 
 #### Model symbols in OpenM++ and C++
 
-Many of the named symbols declared in the OpenM++ code of a model are transformed by the OpenM++ compiler into identically named C++ symbols for use in the C++ code of the model.  In the previous example, the `alive` attribute of the `Person` entity, and the `Person` entity itself, are such.  These C++ symbols can be used in simple ways in C++ model code but might be implemented as more complex C++ objects 'under the hood'.  For example, when the `alive` attribute is assigned the value `false` in the example, the wrapped attribute `alive` silently implements side-effects to update any tables, derived attributes, or events which depend on the change in its value.
+Many of the named symbols declared in the OpenM++ code of a model are transformed by the OpenM++ compiler into identically named C++ symbols for use in the C++ code of the model.  The `alive` attribute of the `Person` entity in the previous example is such a symbol.  These C++ symbols can usually be used transparently in C++ model code even though they may be implemented as more complex C++ objects 'under the hood'.  So, when `alive` is assigned the value `false` in the example, the C++ symbol `alive` will silently implement side-effects to update any tables, derived attributes, or events which depend on the change in its value.
 
 #### Model functions in OpenM++ and OpenM++ 
 
 The OpenM++ compiler ignores the functions defined in the C++ language portions of model code, with several exceptions:
 * Event time function definitions in model code are parsed by the OpenM++ compiler to determine which attributes can affect the event time.  An event time function will be called to recompute the event time if any of those attributes change value.
 * `PreSimulation` function definitions are recognized by the OpenM++ compiler and will be called before the simulation starts.  `PreSimulation` functions are used to validate input parameters and assign values to derived parameters.
-* `UserTable` function definitions are recognized by the OpenM++ compiler and will be called after the simulation completes.  `UserTables` functions are used to compute the values of derived tables.
+* `UserTables` function definitions are recognized by the OpenM++ compiler and will be called after the simulation completes.  `UserTables` functions are used to compute the values of derived tables.
 
 ### Model code folder and model source files
 
 The source code of an OpenM++ model is in one or more source files (also called modules) located in a single model code folder, eg `Alpha2/code` for the Alpha2 model.  Each model source file has a name and extension which determine its language and role when the model is built, as follows:
 
 * `*.h` C++ header files included by other source files.
-* `*.cpp` C++ source files, can also contain OpenM++ source **NOT YET IMPLEMENTED**
-* `*.mpp` OpenM++ source files, can also contain C++ source
-* `*.ompp` OpenM++ source files, can also contain C++ code (ignored by Modgen)
+* `*.cpp` C++ source files, can also contain OpenM++ code **NOT YET IMPLEMENTED**
+* `*.mpp` OpenM++ source files, can also contain C++ code
+* `*.ompp` OpenM++ source files, can also contain C++ code
 * `modgen_*.ompp` Modgen source files, can also contain C++ source (ignored by OpenM++)
 
-The names and extensions `*.ompp` and `modgen_*.mpp` allow selected model source files to be processed exclusively by OpenM++ or exclusively by Modgen.  This is useful in x-compatible models.
+*Modgen-specific: Only files with the .mpp extension are recongized by Modgen.
+The names and extensions `*.ompp` and `modgen_*.mpp` allow selected model source files to be processed exclusively by OpenM++ or exclusively by Modgen.  This is useful in cross-compatible models.
 
 The following model-specific source files must be present:
 
