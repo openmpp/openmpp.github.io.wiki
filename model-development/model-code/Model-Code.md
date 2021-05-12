@@ -1,4 +1,4 @@
-This page contains general information about the source code of an OpenM++ model.  It describes model source code in broad terms, the contents of a model source code folder including source code file names and file extensions, and the Default scenario.  It also outlines the build process which transforms model source code and a Default scenario into an executable and accompanying database.
+This page contains general information about the source code of an OpenM++ model.  It describes model source code in broad terms, the contents of the model source code folder, and the Default scenario.  It also outlines the build process which transforms model source code and a Default scenario into an executable and accompanying database.
 
 #### Related pages
 * [OpenM++ Language Reference](Forthcoming-Content)
