@@ -98,8 +98,9 @@ On the other hand, you can compile and run Modgen models by using OpenM++.  Some
 ### Contact Us
 
 * [OpenM++ web-site](https://openmpp.org)
-* E-mail: openmpp <dot> org <at> gmail <dot> com
+* E-mail: `openmpp dot org at gmail dot com`
 * [License, Copyright and Contribution: OpenM++ is Open Source and Free](License-And-Copyright)
 * [MIT License](https://openmpp.org/LICENSE.txt)
 * [OpenM++ on GitHub](https://github.com/openmpp)
-* [ OpenM++ on DockerHub](https://hub.docker.com/u/openmpp)
+* [OpenM++ on DockerHub](https://hub.docker.com/u/openmpp)
+

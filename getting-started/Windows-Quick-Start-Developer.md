@@ -28,7 +28,7 @@ Tested platforms:
 * Visual Studio 2019, including Community Edition
 * (optional) Microsoft MPI SDK Redistributable Package
 
-_Note: It does work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, we just simply not testing it regualry on every possible Windows version._
+*Note: It does work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, we just simply not testing it regualry on every possible Windows version.*
 
 ### Build debug version of the model
 
@@ -44,7 +44,7 @@ To build and run **debug version** of the model use desktop (non-MPI) version of
   * Rebuild project
 
 At bottom Output window of Visual Studio you will see something like:
-```text
+```
 1>Model.vcxproj -> C:\SomeDir\models\NewCaseBased\ompp\bin//NewCaseBasedD.exe
 1>2017-06-06 18:21:08.0092 NewCaseBased
 1>2017-06-06 18:21:08.0160 Run: 102
@@ -65,7 +65,7 @@ At bottom Output window of Visual Studio you will see something like:
 ![Visual Studio Model Project Properties](./images/visual_studio/visual_studio_model_props_2020_08_25.png "Visual Studio Model Project Properties")
 
 **If you getting build error MSB8036:**
-```text
+```
 C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\VC\VCTargets\Platforms\Win32\PlatformToolsets\v141\Toolset.targets(34,5): 
 error MSB8036: The Windows SDK version 10.0.14393.0 was not found. 
 Install the required version of Windows SDK or change the SDK version in the project property pages or by right-clicking the solution and selecting "Retarget solution".
@@ -93,4 +93,4 @@ Please notice name of cluster version archive has **_mpi_** in it, i.e. `openmpp
 * make sure you Release Configuration selected to build
 * build model solution
 
-_Note: you can build Debug version of the model and run it on cluster, but actual debuging on cluster is far from being trivial._
+*Note: you can build Debug version of the model and run it on cluster, but actual debuging on cluster is far from being trivial.*

@@ -9,12 +9,12 @@ Related pages:
 * [Cross-compatible models](Forthcoming-Content)
 
 Topics on this page:
-* [Coding in OpenM++](#Coding-in-OpenM++)
-* [Model code folder and model source files](#Model-code-folder-and-model-source-files)
-* [Content of model source files](#Content-of-model-source-files)
-* [Model Default scenario](#Model-Default-scenario)
-* [Model build process](#Model-build-process)
-* [Hiding syntactic islands from the C++ compiler or IDE](Hiding-syntactic-islands-from-the-C++-compiler-or-IDE)
+* [Coding in OpenM++](#coding-in-openm)
+* [Model code folder and model source files](#model-code-folder-and-model-source-files)
+* [Content of model source files](#content-of-model-source-files)
+* [Model Default scenario](#model-default-scenario)
+* [Model build process](#model-build-process)
+* [Hiding syntactic islands from the C++ compiler or IDE](#hiding-syntactic-islands-from-the-c-compiler-or-ide)
 
 References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen) platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models.  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
 

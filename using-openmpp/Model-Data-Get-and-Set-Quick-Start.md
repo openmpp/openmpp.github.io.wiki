@@ -1,105 +1,105 @@
-=== Overview ===
+### Overview
 
 There multiple examples how to set input parameters, run the model and get results:
-* [[Run-Model-from-Python|run model from Python: simple loop over model parameter]]
-* [[Run-RiskPaths-Model-from-Python|run RiskPaths model from Python: advanced parameters scaling]]
-* [[Run-Model-from-R|run model from R: simple loop over model parameter]]
-* [[Run-RiskPaths-Model-from-R|run RiskPaths model: advanced parameters scaling]]
-* [[Use-Oms-to-prepare-model-input|oms web-service: How to prepare model input parameters]]
+* [run model from Python: simple loop over model parameter](Run-Model-from-Python)
+* [run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
+* [run model from R: simple loop over model parameter](Run-Model-from-R)
+* [run RiskPaths model: advanced parameters scaling](Run-RiskPaths-Model-from-R)
+* [oms web-service: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
 
 Also openM++ support following APIs:
-* [[Oms-web-service|oms: openM++ web-service]] which you can use from any modern environment: Python, .NET, JavaScript, etc.
-* [http://openmpp.org/r/html/00Index.html openMpp R package]
-* [https://godoc.org/github.com/openmpp/go Go library and tools]
+* [oms: openM++ web-service](Oms-web-service) which you can use from any modern environment: Python, .NET, JavaScript, etc.
+* [openMpp R package](http://openmpp.org/r/html/00Index.html)
+* [Go library and tools](https://godoc.org/github.com/openmpp/go)
 
-Quick examples below do not cover all possible options, please check links above and [[Model-Run-and-Parameters|Model Run: How model finds input parameters]]
+Quick examples below do not cover all possible options, please check links above and [Model Run: How model finds input parameters](Model-Run-and-Parameters)
 for more details.
 
-=== Sub-values: sub-samples, members, replicas ===
+### Sub-values: sub-samples, members, replicas
 
 Following terms: "simulation member", "replica", "sub-sample" are often used in micro-simulation conversations interchangeably, depending on context.
 To avoid terminology discussion openM++ uses "sub-value" as equivalent of all above and some older pages of that wiki may contain "sub-sample" in that case.
 
-==== Model output tables: sub-values, accumulators and expressions ====
+#### Model output tables: sub-values, accumulators and expressions
 
 There are two kind of model output tables:
 * accumulators table: output sub-values (similar to Modgen sub-samples)
-* expressions table: [[Model-Output-Expressions|model output value]] calculated as accumulators aggregated across sub-values (e.g. <code>mean</code> or <code>CV</code> or <code>SE</code>)
+* expressions table: [model output value](Model-Output-Expressions) calculated as accumulators aggregated across sub-values (e.g. `mean` or `CV` or `SE`)
 
 All output accumulator tables always contain same number of sub-values, for example model run:
-<pre>
+```
 model.exe -OpenM.SubValues 16
-</pre>
+```
 will create 16 sub-values for each accumulator in each output accumulator table.
 
-==== Model parameters: sub-values (optional) ====
+#### Model parameters: sub-values (optional)
 
 OpenM++ parameters can also contain sub-values. 
 Parameters sub-values are not required, it is a user choice to run the model and supply sub-values for some parameters. 
 
-For example, if user wants to describe statistical uncertanty of parameter <code>SalaryByYearByProvince</code>
+For example, if user wants to describe statistical uncertanty of parameter `SalaryByYearByProvince`
 then csv file with 16 sub-values can be supplied to run the model:
-<pre>
+```
 model.exe -OpenM.SubValues 16 -SubFrom.SalaryByYearByProvince csv -OpenM.ParamDir C:\MyCsv\
-</pre>
+```
 
-=== Parameters: Re-use same parameters values as in previous model run ===
+### Parameters: Re-use same parameters values as in previous model run
 
 Most of the model parameters are not changing between simulations and only few are varying.
 It is convenient to select all unchanged parameters from previous model run (from "base" run):
-<pre>
+```
 model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunId 1234
 model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunDigest 5dc848891ea57db19d8dc08ec7a30804
 model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunName "My base run of the Model"
-</pre>
-Above command do run the model with parameter <code>Ratio = 0.7</code>
-and the rest of parameters values are the same as it was in previous run with <code>id = 1234</code>.
+```
+Above command do run the model with parameter `Ratio = 0.7`
+and the rest of parameters values are the same as it was in previous run with `id = 1234`.
 
 It is also possible to use run diegst or run name to identify "base" model run:
-<pre>
+```
 model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunDigest 5dc848891ea57db19d8dc08ec7a30804
 model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunName "My base run of the Model"
-</pre>
+```
 Please keep in mind, model run may not be unique and if database contains multiple model runs with the same name then first run will be selected.
 
-=== Parameter: Value as command line argument ===
+### Parameter: Value as command line argument
 
 It is possible to specify value of any scalar parameter as command line argument, for example:
-<pre>
+```
 model.exe -Parameter.Ratio 0.7
-</pre>
+```
 
-There is an example of such technique at [[Run-Model-from-R|Run model from R: simple loop over model parameter]] page,
+There is an example of such technique at [Run model from R: simple loop over model parameter](Run-Model-from-R) page,
 where we using NewCaseBased model to study effect of Mortality Hazard input parameter on Duration of Life output:
-<pre>
+```r
 for (mortalityValue from 0.014 to 0.109 by step 0.005)
 {
   # run the model
   NewCaseBased.exe -Parameter.MortalityHazard mortalityValue
 }
-</pre>
+```
 
 If parameter is enum-based (e.g. classification) then you can specify code or enum id:
-<pre>
+```
 modelOne.exe -Parameter.baseSalary Full
 modelOne.exe -Parameter.baseSalary 22 -OpenM.IdParameterValue true
-</pre>
+```
 
-=== Parameter: Sub-values [0, N-1] as command line argument ===
+### Parameter: Sub-values [0, N-1] as command line argument
 
 If we want to run the model with multiple sub-values (a.k.a. sub-samples) and want "Grade" parameter sub-values to be created as [0, N-1] then:
-<pre>
+```
 model.exe -OpenM.SubValues 16 -SubFrom.Grade iota
-</pre>
-as result sub-values parameter <code>Grade</code> would be: [0, ..., 15]
+```
+as result sub-values parameter `Grade` would be: [0, ..., 15]
 
-=== Parameter: Value inside of ini.file ===
+### Parameter: Value inside of ini.file
 
 Also any scalar parameter can be defined in model ini-file, i.e.:
-<pre>
+```
 model.exe -ini my.ini
-</pre>
-<pre>
+```
+```ini
 ; inside of my.ini file:
 ;
 [Parameter]
@@ -107,27 +107,27 @@ Z_Parameter = XYZ      ; string parameter
 SomeInt     = 1234     ; integer parameter
 OrLogical   = true     ; boolean parameter
 Anumber     = 9.876e5  ; float parameter
-</pre>
+```
 
-=== Parameters: Csv files ===
+### Parameters: Csv files
 
 It is also possible to supply some (or even all) model parameters as csv-file(s). For example:
-<pre>
+```
 model.exe -OpenM.ParamDir C:\my_csv
-</pre>
+```
 
-If directory <code>C:\my_csv\</code> exist and contains <code>parameterName.csv</code> files then model will use it parameter values.
-For example, <code>C:\my_csv\Sex.csv</code> values of "Sex" parameter:
-<pre>
+If directory `C:\my_csv\` exist and contains `parameterName.csv` files then model will use it parameter values.
+For example, `C:\my_csv\Sex.csv` values of "Sex" parameter:
+```
 sub_id,dim0,param_value
 0,     F,   true
 0,     M,   false
-</pre>
+```
 
-=== Parameters: Csv files with multiple sub-values ===
+### Parameters: Csv files with multiple sub-values
 
 If user want to supply up to 32 sub-values of "Sex" parameter:
-<pre>
+```
 sub_id,dim0,param_value
 0,     F,   true
 0,     M,   false
@@ -136,60 +136,60 @@ sub_id,dim0,param_value
 .................
 31,    F,   false
 31,    M,   true
-</pre>
+```
 
-'''Important:''' Presence of multiple sub-values in csv file (or in database) does not mean model will use all parameter sub-values.
+**Important:** Presence of multiple sub-values in csv file (or in database) does not mean model will use all parameter sub-values.
 Only explicitly specified parameter(s) receiving sub-values.
 
 For example, if user run the model 3 times:
-<pre>
+```
 model.exe -OpenM.SubValues 16
 model.exe -OpenM.SubValues 16 -OpenM.ParamDir C:\my_csv
 model.exe -OpenM.SubValues 16 -OpenM.ParamDir C:\my_csv -SubFrom.Sex csv
-</pre>
-# "Sex" parameter expected to be in database and no sub-values used
-# "Sex" parameter value is sub-value 0 from <code>C:\my_csv\Sex.csv</code>
-# "Sex" parameter using sub-values [0, 15] from <code>C:\my_csv\Sex.csv</code>
+```
+* "Sex" parameter expected to be in database and no sub-values used
+* "Sex" parameter value is sub-value 0 from `C:\my_csv\Sex.csv`
+* "Sex" parameter using sub-values [0, 15] from `C:\my_csv\Sex.csv`
 
-=== Output Tables: Suppress output tables ===
+### Output Tables: Suppress output tables
 
 By default model calculate all output tables and write it into database as model run results.
 Sometime it may be convenient to save only some output tables to reduce a time of each model run.
 This can be done by either suppressing model output table(s) or table group(s):
-<pre>
+```
 model.exe -Tables.Suppress ageSexIncome
 model.exe -Tables.Suppress ageSexIncome,fullAgeSalary,A_TablesGroup
-</pre>
+```
 
 Or by suppressing output for all tables except of some:
-<pre>
+```
 model.exe -Tables.Retain ageSexIncome
 model.exe -Tables.Retain ageSexIncome,fullAgeSalary,A_TablesGroup
-</pre>
+```
 
 Suppress and Retain options are mutually exclusive and cannot be mixed.
 For example, this model run would fail:
-<pre>
+```
 model.exe -Tables.Suppress ageSexIncome -Tables.Retain fullAgeSalary
-</pre>
+```
 
-=== Use dbcopy: Export entire model into text files ===
+### Use dbcopy: Export entire model into text files
 
-<pre>
+```
 dbcopy -m modelOne
 dbcopy -m modelOne -dbcopy.Zip
-</pre>
+```
 It will create modelOne directory and modelOne.Zip file with:
 * all model metadata (e.g. parameters, description, notes,...) in .json files
 * csv files with sets of model input parameters
 * csv files with model run results and input parameters
 
-=== Use dbcopy: Export entire model into csv files ===
+### Use dbcopy: Export entire model into csv files
 
-<pre>
+```
 dbcopy -m modelOne -dbcopy.To csv
 dbcopy -m modelOne -dbcopy.To csv -dbcopy.Zip
-</pre>
+```
 It will create modelOne directory and modelOne.Zip file with:
 * all model metadata (e.g. parameters, description, notes,...) in .csv files
 * csv files with sets of model input parameters
@@ -197,53 +197,53 @@ It will create modelOne directory and modelOne.Zip file with:
 Each model run result and each input parameters set will be in separate sub-directory.
 
 Other variation of csv output is:
-<pre>
+```
 dbcopy -m modelOne -dbcopy.To csv-1
-</pre>
+```
 In that case all model runs will be in "all_model_runs" sub-directory and all input sets are in "all_input_sets".
 
-=== Use dbcopy: Export set of input parameters into text files ===
+### Use dbcopy: Export set of input parameters into text files
 
-<pre>
+```
 dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir pDir
-</pre>
-It will create <code>pDir</code> directory with:
+```
+It will create `pDir` directory with:
 * input parameters set metadata (name, description, notes,...) in .json file
 * csv files with sets of model input parameters
 
-=== Use dbcopy: Export model run results into text files ===
+### Use dbcopy: Export model run results into text files
 
-<pre>
+```
 dbcopy -m modelOne -dbcopy.RunId 101
 dbcopy -m modelOne -dbcopy.RunName modelOne_2016_11_22_11_38_49_0945_101
-</pre>
+```
 It will create a directory with:
 * model run metadata (name, description, notes,...) in .json file
 * csv files with input parameters used to run the model
 * csv files with model output tables values
 
-=== Use dbcopy: Import parameters from csv files into database ===
+### Use dbcopy: Import parameters from csv files into database
 
-<pre>
+```
 dbcopy -m myModel -s MyInput -dbcopy.ParamDir P -dbcopy.ToDatabase "Database=myModel.sqlite;OpenMode=ReadWrite"
-</pre>
-If any <code>parameterName.csv</code> file(s) exist in directory <code>P</code> then it will be loaded into <code>MyInput</code> set of input parameters.
+```
+If any `parameterName.csv` file(s) exist in directory `P` then it will be loaded into `MyInput` set of input parameters.
 
-It is recommended to run <code>dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir P</code> to get familiar how csv files look like.
+It is recommended to run `dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir P` to get familiar how csv files look like.
 
-=== Use dbcopy: Import parameters, description and notes from text files into database ===
+### Use dbcopy: Import parameters, description and notes from text files into database
 
-<pre>
+```
 dbcopy -m myModel -s MyInput -dbcopy.ToDatabase "Database=myModel.sqlite;OpenMode=ReadWrite"
-</pre>
+```
 It will insert or update MyInput set of input parameters in database with:
 * if json metadata file exist then input set description, notes and parameter value note updated
 * if any parameterName.csv files exist then it will be loaded into database
 
-It is recommended to run <code>dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir P</code> to get familiar how json and csv files look like.
+It is recommended to run `dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir P` to get familiar how json and csv files look like.
 
-Example of json metadata file for "ageSexData" input set of parameters with description, notes and <code>ageSex</code> parameter value notes:
-<pre>
+Example of json metadata file for "ageSexData" input set of parameters with description, notes and `ageSex` parameter value notes:
+```json
 {
   "ModelName" : "modelOne",
   "Name" : "ageSexData",
@@ -259,14 +259,15 @@ Example of json metadata file for "ageSexData" input set of parameters with desc
           "LangCode" : "EN",
           "Note" : "Age by Sex values"
         }
-    ]
+      ]
+    }
   ]
 }
-</pre>
-It is also must exist csv file with parameter values: <code>ageSex.csv</code>
+```
+It is also must exist csv file with parameter values: `ageSex.csv`
 
 Example of json metadata file for "emptyData" input set of parameters with description and notes in English and French:
-<pre>
+```json
 {
   "ModelName" : "modelOne",
   "Name" : "emptyData",
@@ -280,5 +281,5 @@ Example of json metadata file for "emptyData" input set of parameters with descr
     }
   ]
 }
-</pre>
+```
 

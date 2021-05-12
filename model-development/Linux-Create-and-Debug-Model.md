@@ -125,7 +125,7 @@ cd ompp-linux/bin
 * install [Visual Studio Code](https://code.visualstudio.com/download)
 * follow steps described above to [create new model](Linux-Create-and-Debug-Model#create-new-model)
 
-_Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name._
+*Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name.*
 
 Make sure you have GDB, g++, make and other build tools installed on your system, for example on RedHat (CentOS):
 ```bash

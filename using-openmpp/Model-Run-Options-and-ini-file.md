@@ -1,40 +1,42 @@
-=== Overview ===
+### Overview
 
 There are many options which control model run, i.e.: number of cases, random generator starting seed, etc. OpenM++ model gets run options in following order:
 * as command line arguments
 * from ini-file (similar to Modgen .sce file)
-* from database <code>profile_option</code> tables
+* from database `profile_option` tables
 * use default values
 
-Each option has unique key string associated with it, i.e. "Parameter.StartingSeed" is model input parameter "StartingSeed", which is most likely, random generator starting seed. You can use this key to specify model parameter on command line, in ini-file or database. For example:
-<pre>
+Each option has unique key string associated with it, i.e. "Parameter.StartingSeed" is model input parameter "StartingSeed",
+which is most likely, random generator starting seed. You can use this key to specify model parameter on command line, in ini-file or database.
+For example:
+```
 modelOne.exe -Parameter.StartingSeed 123 -ini small.ini
-</pre>
-would run "modelOne" model with starting seed = 123 and other options from <code>small.ini</code> file.
+```
+would run "modelOne" model with starting seed = 123 and other options from `small.ini` file.
 
-''Note: We recommend to use normal Windows command line cmd.exe. If you are using Windows PowerShell then it may be necessary to put "quotes" around command line options, e.g:
-''
-<pre>
+*Note: We recommend to use normal Windows command line cmd.exe. If you are using Windows PowerShell then it may be necessary to put "quotes" around command line options, e.g:*
+
+```
 modelOne.exe "-Parameter.StartingSeed" 123 "-ini" "small.ini"
-</pre>
+```
 
-=== OpenM++ database connection ===
+### OpenM++ database connection
 
-If database connection string is not specified then model try to open SQLite database OM_MODEL_NAME.sqlite (i.e.: <code>modelOne.sqlite</code>) in current working directory. Default database connection string is:
-<pre>
+If database connection string is not specified then model try to open SQLite database OM_MODEL_NAME.sqlite (i.e.: `modelOne.sqlite`) in current working directory. Default database connection string is:
+```
 Database=OM_MODEL_NAME.sqlite; Timeout=86400; OpenMode=ReadWrite;
-</pre>
-Please notice, Linux file names are case sensitive and <code>modelOne.sqlite</code> is different from <code>ModelOne.sqlite</code>.
+```
+Please notice, Linux file names are case sensitive and `modelOne.sqlite` is different from `ModelOne.sqlite`.
 
 You can specify database connection string as command line argument, i.e.:
-<pre>
+```
 modelOne.exe -OpenM.Database "Database=C:\My Model\m1.sqlite; Timeout=86400; OpenMode=ReadWrite;"
-</pre>
+```
 
 Or, more convenient, by using ini-file
-<pre>
+```
 modelOne.exe -ini C:\MyModel\small.ini
-</pre>
+```
 
 Following parameters allowed for SQLite database connection:
 * Database - (required) database file name or URI, file name can be empty
@@ -42,26 +44,26 @@ Following parameters allowed for SQLite database connection:
 * OpenMode - (optional) database file open mode: ReadOnly, ReadWrite, Create, default=ReadOnly
 * DeleteExisting - (optional) if true then delete existing database file, default: false
 
-Please notice: to run the model you need <code>OpenMode=ReadWrite</code>.
+Please notice: to run the model you need `OpenMode=ReadWrite`.
 
-=== Model development options ===
+### Model development options
 
 Model developer can pass an arbitrary run option from ini-file and use it to debug model code. In order to do that model should be started with following command line arguments:
-<pre>
+```
 model.exe -ini some.ini -OpenM.IniAnyKey
-</pre>
+```
 Or any of equivalent formats:
-<pre>
+```
 model.exe -ini some.ini           -OpenM.IniAnyKey true
 model.exe -OpenM.IniFile some.ini -OpenM.IniAnyKey true
 model.exe -OpenM.IniFile some.ini -OpenM.IniAnyKey 1
 model.exe -OpenM.IniFile some.ini -OpenM.IniAnyKey yes
-</pre>
+```
 
-Special boolean option <code>-OpenM.IniAnyKey true</code> allow to pass any key and values to model development code from ini-file. 
+Special boolean option `-OpenM.IniAnyKey true` allow to pass any key and values to model development code from ini-file.
 
 For example, you can process following ini-file development options:
-<pre>
+```ini
 [MyTest]
 ShowReport = yes                ; true if: "yes", "1", "true" or empty value, false if missing
 ReportStyle = readable          ; string option
@@ -69,9 +71,9 @@ MinimumTime = 1234.56           ; double value, use as default: -inf
 LineCount = 4321                ; integer option
 EntityId = 1234567890123456789  ; long long integer
 SelectedNames = e1,e2,e3        ; comma separated list of event names
-</pre>
-by including code below into <code>ompp_framework.ompp</code>:
-<pre>
+```
+by including code below into `ompp_framework.ompp`:
+```cpp
 // process development model run options from model ini-file
 void ProcessDevelopmentOptions(const IRunOptions * const i_options)
 {
@@ -100,23 +102,24 @@ using namespace std;
 	// string value = opt.second;
     }
 }
-</pre>
+```
 
-'''Important:'''
+**Important:**
 
-'''Model development options should not be used as model parameters and should not affect modeling results. It is strictly for debugging and development purpose. OpenM++ does not provide any guarantee about model development options.'''
+**Model development options should not be used as model parameters and should not affect modeling results. It is strictly for debugging and development purpose. OpenM++ does not provide any guarantee about model development options.**
 
-=== OpenM++ ini-file run options ===
+### OpenM++ ini-file run options
 
-To specify name of ini-file you can use <code>-s</code> or <code>-ini</code> or <code>-OpenM.IniFile</code> command line option. Please see [[Ini-File-Format|OpenM++ ini-file format]] to find out more about ini-file structure supported by openM++.
+To specify name of ini-file you can use `-s` or `-ini` or `-OpenM.IniFile` command line option. Please see [OpenM++ ini-file format](Ini-File-Format)
+to find out more about ini-file structure supported by openM++.
 
 Example of model ini-file:
-<pre>
+```ini
 ;#============================================================================
 ;#
 ;# model parameters
 ;# any scalar model parameter can be specified in [Parameter] section
-;# or as command line argument or in profile_option table 
+;# or as command line argument or in profile_option table
 ;
 [Parameter]
 
@@ -151,8 +154,8 @@ Example of model ini-file:
 ;# if more threads specified then sub-values run in parallel.
 ;#
 ;# for example:
-;#   model.exe -OpenM.SubValues 8 
-;#   model.exe -OpenM.SubValues 8 -OpenM.Threads 4 
+;#   model.exe -OpenM.SubValues 8
+;#   model.exe -OpenM.SubValues 8 -OpenM.Threads 4
 ;#   mpiexec -n 2 model.exe -OpenM.SubValues 31 -OpenM.Threads 7
 ;
 ; Threads = 4
@@ -213,7 +216,7 @@ Example of model ini-file:
 
 ;# run id to restart model run (i.e. after power failure)
 ;
-; RestartRunId = 
+; RestartRunId =
 
 ;# task id is an id of modeling task
 ;# if modeling task id specified then
@@ -232,13 +235,13 @@ Example of model ini-file:
 ;
 ; TaskRunName = run-first-task-with-16-sub-values
 
-;# task "wait": 
+;# task "wait":
 ;# default value: false
 ;# empty value:   true
 ;#
 ;# allow to dynamically append new input data into modeling task
 ;# modeling task not completed automatically
-;# it is waiting until some external script signal: 
+;# it is waiting until some external script signal:
 ;#   UPDATE task_run_lst SET status = 'p' WHERE task_run_id = 1234;
 ;
 ; TaskWait = false
@@ -266,7 +269,7 @@ Example of model ini-file:
 ;# value of scalar parameter(s) can be specified in [Parameter] section (see above)
 ;# or as command line argument -Parameter.Name of model.exe
 ;#
-;# if IdParameterValue is true 
+;# if IdParameterValue is true
 ;# then scalar parameter(s) value is enum id's, default: enum code
 ;# default value: false
 ;# empty value:   true
@@ -295,7 +298,7 @@ Example of model ini-file:
 ; ProgressStep = 1000
 
 ;# language to display output messages
-;# default: set in Windows Control Panel or by Linux LANG 
+;# default: set in Windows Control Panel or by Linux LANG
 ;
 ; MessageLanguage = en-CA
 
@@ -325,7 +328,7 @@ Example of model ini-file:
 ; LogToStampedFile = false      ; log to "stamped" file
 ; LogUseTimeStamp  = false      ; use time-stamp in log "stamped" file name
 ; LogUsePidStamp   = false      ; use pid-stamp in log "stamped" file name
-; LogFilePath      = model.log  ; log file path, default = current/dir/modelExeName.log 
+; LogFilePath      = model.log  ; log file path, default = current/dir/modelExeName.log
 ; LogNoMsgTime     = false      ; if true then do not prefix log messages with date-time
 ; LogSql           = false      ; debug only: log sql statements
 
@@ -370,7 +373,7 @@ Example of model ini-file:
 ;#
 ;# Ouput tables suppression.
 ;#
-;# It can be in one of the two forms: 
+;# It can be in one of the two forms:
 ;#   Suppress = ATable,BTable,Group1,Group2
 ;# Or:
 ;#   Retain   = ATable,BTable,Group1,Group2
@@ -430,8 +433,8 @@ Example of model ini-file:
 ;# SubValues option can be:
 ;#   range:        SubValues.Age [1,4]
 ;#   list of id's: SubValues.Age 2,1,4,3
-;#   bit mask:     SubValues.Age x0F 
-;#   single id:    SubValues.Age 7 
+;#   bit mask:     SubValues.Age x0F
+;#   single id:    SubValues.Age 7
 ;#   default id:   SubValues.Age default
 ;#
 ;# if you running:
@@ -595,11 +598,11 @@ Example of model ini-file:
 ; SelectedEntities =              ; comma separated list of integers
 ; SelectedEvents =  e1,e2,e3      ; comma separated list of event names
 
-</pre>
+```
 
-Number of sub-values stored in <code>run_lst.sub_count</code> table:
-<pre>
+Number of sub-values stored in `run_lst.sub_count` table:
+```
 run_id      model_id    run_name                           sub_count   sub_started  sub_completed  create_dt
 ----------  ----------  ---------------------------------  ----------  -----------  -------------  ------------------------
 11           1           ModelOne 2013-05-30 22:50:29.0447  4           4            4              2013-05-30 22:50:29.0447
-</pre>
+```

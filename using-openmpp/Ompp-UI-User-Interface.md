@@ -1,4 +1,4 @@
-=== How to use openM++ UI ===
+### How to use openM++ UI
 
 Open++ user interface (ompp-ui) is a lightweight web UI which is:
 * scalable: can be run on single end-user desktop and in cluster environment
@@ -7,12 +7,12 @@ Open++ user interface (ompp-ui) is a lightweight web UI which is:
 * open source: it is open source product
 
 By default ompp-ui does not require any installation, to run it do one of the following:
-* on Windows double click on <code>bin\ompp_ui.bat</code>
-* on Linux double click on <code>bin/ompp_ui.sh</code>
-* on MacOS double click on <code>bin/ompp_ui.command</code>
+* on Windows double click on `bin\ompp_ui.bat`
+* on Linux double click on `bin/ompp_ui.sh`
+* on MacOS double click on `bin/ompp_ui.command`
 
 Any of above script is relatively simple, all it does is starting oms web-service:
-<pre>
+```
 cd ~/openmpp_mac_20200704
 bin/oms
 .....
@@ -20,39 +20,41 @@ bin/oms
 2020-06-19 16:07:57.930 Listen at localhost:4040
 2020-06-19 16:07:57.930 To start open in your browser: localhost:4040
 2020-06-19 16:07:57.931 To finish press Ctrl+C
-</pre>
-and open your browser at <code>http://localhost:4040</code>
+```
+and open your browser at `http://localhost:4040`
 
 
 It is also possible to run the model and open UI from IDE:
-* Visual Studio, details at [[Windows-Create-and-Debug-Model|Windows: Create and Debug Models]]
-* Visual Studio Code, details at [[Linux-Create-and-Debug-Model|Linux: Create and Debug Models]]
-* Xcode, details at [[MacOS-Create-and-Debug-Model|MacOS: Create and Debug Models]]
+* Visual Studio, details at [Windows: Create and Debug Models](Windows-Create-and-Debug-Model)
+* Visual Studio Code, details at [Linux: Create and Debug Models](Linux-Create-and-Debug-Model)
+* Xcode, details at [MacOS: Create and Debug Models](MacOS-Create-and-Debug-Model)
 
-'''Current openM++ UI status: beta version of UI suitable for single user.'''
+**Current openM++ UI status: beta version of UI suitable for single user.**
 
-OpenM++ UI is an advanced beta which incorporates significant portions of core required UI functionality, but which is missing others. The underlying software architecture is modern and layered, to make it easy to change or evolve the UI. Lower layers of openM++ contain functionality (eg run import and export, result export, distributed cloud execution) which is not yet exposed or accessible in the current UI.
+OpenM++ UI is an advanced beta which incorporates significant portions of core required UI functionality, but which is missing others.
+The underlying software architecture is modern and layered, to make it easy to change or evolve the UI.
+Lower layers of openM++ contain functionality (eg run import and export, result export, distributed cloud execution)
+which is not yet exposed or accessible in the current UI.
 
-Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [https://github.com/openmpp/UI/discussions discussion of the openM++ UI on GitHub.]
+Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [discussion of the openM++ UI on GitHub](https://github.com/openmpp/UI/discussions).
 
+![OpenM++ UI chart](./images/omppUI_chart_2020_04_10.png "OpenM++ UI chart")
 
-[[/images/omppUI_chart_2020_04_10.png|alt=OpenM++ UI chart]]
+![OpenM++ UI heat map](./images/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI heat map")
 
-[[/images/omppUI_pivot_heat_map_2020_04_10.png|alt=OpenM++ UI heat map]]
-
-=== Start model UI on Windows from Visual Studio ===
+### Start model UI on Windows from Visual Studio
 
 To open UI from Visual Studio solution model build change project settings as on screenshot below.
 Optionally you may also want to run the model during model build to see results in UI.
 
-[[/images/open_model_ui_from_vs_2020_04_02.png|alt=Run model and open UI from Visual Studio]]
+![Run model and open UI from Visual Studio](./images/open_model_ui_from_vs_2020_04_02.png "Run model and open UI from Visual Studio")
 
-=== Start model UI on Linux from Visual Studio Code ===
+### Start model UI on Linux from Visual Studio Code
 
 To open UI from Visual Studio Code on Linux please configure "Start UI" task for the model.
-It can be done by using menu Terminal -> Configure Tasks... and create tasks similar to <code>RiskPaths</code> model below:
+It can be done by using menu Terminal -> Configure Tasks... and create tasks similar to `RiskPaths` model below:
 
-<pre>
+```
 {
     // See https://go.microsoft.com/fwlink/?LinkId=733558
     // for the documentation about the tasks.json format
@@ -116,16 +118,16 @@ It can be done by using menu Terminal -> Configure Tasks... and create tasks sim
         }
     ]
 }
-</pre>
+```
 
-To start UI please go to menu Terminal -> Run Task... -> <code>start-ui-RiskPaths</code>
-After you done with UI it is recommended to shutdown background oms web-service by using Terminal -> Run Task... -> <code>stop-ui-RiskPaths</code>
+To start UI please go to menu Terminal -> Run Task... -> `start-ui-RiskPaths`
+After you done with UI it is recommended to shutdown background oms web-service by using Terminal -> Run Task... -> `stop-ui-RiskPaths`
 
-[[/images/vscode/vscode_start_ui_2020_06_12.png|alt=Start UI from Visual Studio Code on Linux]]
+![Start UI from Visual Studio Code on Linux](./images/vscode/vscode_start_ui_2020_06_12.png "Start UI from Visual Studio Code on Linux")
 
-=== Start model UI on MacOS from Xcode ===
+### Start model UI on MacOS from Xcode
 
-To start model UI after build completed please change <code>Model.xcconfig</code> variable <code>START_OMPP_UI</code> to "1" or "true" or "yes" (case-sensitive)
+To start model UI after build completed please change `Model.xcconfig` variable `START_OMPP_UI` to "1" or "true" or "yes" (case-sensitive)
 
-[[/images/xcode/xcode_8_config_ui_open_2020_06_12.png|alt=Change model config to start UI from XCode]]
+![Change model config to start UI from XCode](./images/xcode/xcode_8_config_ui_open_2020_06_12.png "Change model config to start UI from XCode")
 

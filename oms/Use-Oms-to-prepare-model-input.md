@@ -62,7 +62,7 @@ Please see [Oms web-service](Oms-web-service) page for more details.
 
 We need to know model name at least, or better model digest to find or modify model input parameters.
 Open your favorite browser and type: 
-```text
+```
 http://localhost:4040/api/model-list
 ```
 Result can look like:
@@ -92,7 +92,7 @@ Result can look like:
 ### Get list of model worksets (set of input parameters, a.k.a. "scenarios")
 
 Go to:
-```text
+```
 http://localhost:4040/api/model/modelOne/workset-list
 
 [
@@ -114,11 +114,11 @@ http://localhost:4040/api/model/modelOne/workset-list
 
 First workset is a default set of model input parameters.
 You can explore more it at
-```text
+```
 http://localhost:4040/api/model/modelOne/workset/Default/text
 ```
 and look at each parameter values, for example:
-```text
+```
 http://localhost:4040/api/model/modelOne/workset/Default/parameter/StartingSeed/value
 ```
 ```json
@@ -133,7 +133,7 @@ http://localhost:4040/api/model/modelOne/workset/Default/parameter/StartingSeed/
 ```
 
 Or
-```text
+```
 http://localhost:4040/api/model/modelOne/workset/Default/parameter/ageSex/value
 ```
 ```json
@@ -152,7 +152,7 @@ http://localhost:4040/api/model/modelOne/workset/Default/parameter/ageSex/value
 ### Model run results and run input parameters
 
 To see the history of model runs:
-```text
+```
 http://localhost:4040/api/model/modelOne/run-list
 
 [
@@ -199,7 +199,7 @@ Model run can be uniquely identified by run digest, for example above:
 Run name may not be unique, but in examples below we going to use name just to improve readability.
 
 To see the parameter value from particular model run: 
-```text
+```
 http://localhost:4040/api/model/modelOne/run/Default/parameter/StartingSeed/value
 ```
 ```json
@@ -214,7 +214,7 @@ http://localhost:4040/api/model/modelOne/run/Default/parameter/StartingSeed/valu
 ```
 
 Or
-```text
+```
 http://localhost:4040/api/model/modelOne/run/Default/parameter/baseSalary/value
 ```
 ```json
@@ -233,7 +233,7 @@ http://localhost:4040/api/model/modelOne/run/Default/parameter/baseSalary/value
 Profile is a set of key-value options, similar to ini-file, which can be used to run the model. Each profile can be identified by profile name. It may be more convenient to use profiles instead of ini-files because profiles are stored in database and you don't need to deal with multiple files in order to publish and run the model in cloud.
 
 To create profile named `seed-1-base-full` with values of `StartingSeed` and `baseSalary` parameters :
-```text
+```
 curl -v -X PATCH -H "Content-Type: application/json" \
   "http://localhost:4040/api/model/modelOne/profile" \
   -d \
@@ -244,10 +244,10 @@ curl -v -X PATCH -H "Content-Type: application/json" \
      } 
   }'
 ```
-_Above curl command line is Linux specific, on Windows you must use ^ instead of \ for multi-line input and also double "quotes" and \" instead of single 'quotes'._ 
+*Above curl command line is Linux specific, on Windows you must use ^ instead of \ for multi-line input and also double "quotes" and \" instead of single 'quotes'.*
 
 To view model profile:
-```text
+```
 http://localhost:4040/api/model/modelOne/profile/seed-1-base-full
 ```
 ```json
@@ -290,7 +290,7 @@ If you already run the model then database contains run results in output tables
 We can use previous run parameters as "base" for our new workset, modify only some of it and run our model again.
 
 **1. To create `New-Set` of model parameters** based on model run named "Default" with digest "6fbad822cb9ae42deea1ede626890711":
-```text
+```
 curl -v -X PUT \
   -F 'workset={
        "ModelName": "modelOne",
@@ -343,7 +343,7 @@ If you already run the model then database contains run results in output tables
 We can use previous run parameters as "base" for our new workset, modify only some of it and run our model again.
 
 **1. To create new `MyFirstSet` of model parameters** based on model run named "Default" with digest "6fbad822cb9ae42deea1ede626890711":
-```text
+```
 curl -v -X PUT \
   -F 'workset={
       "ModelName": "modelOne",
@@ -359,17 +359,17 @@ That workset does not yet include any new parameter values, all input is identic
 In order to modify parameter values we first need to copy into our new workset from any model run, any other workset or upload as csv-file.
 
 **2. Copy parameter `StartingSeed` value into `MyFirstSet`** workset from `Default-4` model run:
-```text
+```
 curl -v -X PUT http://localhost:4040/api/model/modelOne/workset/MyFirstSet/copy/parameter/StartingSeed/from-run/Default-4
 ```
 
 **3. Copy parameter `baseSalary` value into `MyFirstSet`** workset from `modelOne_other` workset:
-```text
+```
 curl -v -X PUT http://localhost:4040/api/model/modelOne/workset/MyFirstSet/copy/parameter/baseSalary/from-workset/modelOne_other
 ```
 
 **4. Upload parameter `ageSex` values into `MyFirstSet`** workset from `my_age_sex.csv` csv file:
-```text
+```
 curl -v -X PATCH \
   -F 'workset={
       "ModelName": "modelOne",
@@ -382,7 +382,7 @@ curl -v -X PATCH \
   http://localhost:4040/api/workset
 ```
 where content of my_age_sex.csv is:
-```text
+```
 sub_id,dim0,dim1,param_value
 0,10-20,M,11
 0,10-20,F,12
@@ -396,12 +396,12 @@ sub_id,dim0,dim1,param_value
 
 It is also possible to modify some part of parameter values.
 For example, `ageSex` parameter above is 4*3 matrix and if want to modify values:
-```text
+```
  [30-40, M] = 0.15
  [30-40, F] = 0.16
 ```
 then:
-```text
+```
 curl -v -X PATCH -H "Content-Type: application/json" \
   http://localhost:4040/api/model/modelOne/workset/MyFirstSet/parameter/ageSex/new/value \
   -d '[
@@ -412,7 +412,7 @@ curl -v -X PATCH -H "Content-Type: application/json" \
 
 **Finally** our "MyFirstSet" input set contains new values for 3 parameters: `StartingSeed, baseSalary, ageSex`, 
 which different from previous "base run" parameters. And now we can **run our model with that new workset:**
-```text
+```
 modelOne -OpenM.SetName MyFirstSet
 ```
 
@@ -433,7 +433,7 @@ It is also possible to create or modify or delete modeling task without R, using
 
 In order to do this we need first to prepare our input worksets as described above and after that we can create modeling task.
 For example, if we have two worksets: `MyFirstSet, MySecondSet` then we can create task:
-```text
+```
 curl -v -X PUT -H "Content-Type: application/json" \
   http://localhost:4040/api/task-new \
   -d '{
@@ -453,11 +453,11 @@ curl -v -X PUT -H "Content-Type: application/json" \
 ```
 
 You can see the list of modeling tasks:
-```text
+```
 http://localhost:4040/api/model/modelOne/task-list
 ```
 examine task metadata, input sets or task run history:
-```text
+```
 http://localhost:4040/api/model/modelOne/task/MyTask/text
 http://localhost:4040/api/model/modelOne/task/MyTask/sets
 http://localhost:4040/api/model/modelOne/task/MyTask/runs
@@ -465,7 +465,7 @@ http://localhost:4040/api/model/modelOne/task/MyTask/runs
 
 It is also possible to delete or modify task. 
 For example, if you want to add `MyThirdSet` set of parameters to the task above:
-```text
+```
 curl -v -X PATCH -H "Content-Type: application/json" \
   http://localhost:4040/api/task \
   -d '{
@@ -477,7 +477,7 @@ curl -v -X PATCH -H "Content-Type: application/json" \
   }'
 ```
 After that task will contain 3 input worksets:
-```text
+```
 http://localhost:4040/api/model/modelOne/task/MyTask/sets
 ```
 ```json
@@ -496,11 +496,11 @@ http://localhost:4040/api/model/modelOne/task/MyTask/sets
 ```
 
 Now you can run the model with that task:
-```text
+```
 modelOne -OpenM.SubValues 16 -OpenM.TaskName MyTask -OpenM.TaskRunName MyTask-sub16
 ```
 and examine history of modeling task run:
-```text
+```
 http://localhost:4040/api/model/modelOne/task/MyTask/runs
 ```
 ```json
