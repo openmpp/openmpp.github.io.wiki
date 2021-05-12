@@ -1,14 +1,15 @@
-=== OpenM++ ini-file format ===
+### OpenM++ ini-file format
 
-OpenM++ ini-files are similar to other well-known implementations of ini-files. It is a text file consist of <code>[sections]</code> of <code>key = value</code> pairs and optional comments. For example:
-<pre>
+OpenM++ ini-files are similar to other well-known implementations of ini-files.
+It is a text file consist of `[sections]` of `key = value` pairs and optional comments. For example:
+```ini
 [General]
 Cases = 12345 ; number of cases
 
 ; openM++ specific options
 [OpenM]
 SparseOutput = true
-</pre>
+```
 
 Ini-file can contain following lines:
 * [section] line where section is [anything in square brackets]
@@ -17,7 +18,7 @@ Ini-file can contain following lines:
 
 Value can take multiple lines with \ at the end of the line for continuation.
 
-Value can be a string, integer, double or boolean type. 
+Value can be a string, integer, double or boolean type.
 Boolean values:
 * True value is any of:  "yes", "1", "true"  or empty value
 * False value is any of: "no"   "0", "false"
@@ -27,7 +28,7 @@ Double values must be in "C" locale, which means using dot as decimals separator
 Comments are optional and can start from either semicolon or hash sign at any position of the line. You can escape comment separator by putting value in single 'apostrophes' or double "quotes".
 
 Example of ini-file format recorgnized by openM++:
-<pre>
+```ini
 [Test]    ; section is required, global entries are not allowed
           # this is also a comment
           ; next line is empty value without comment
@@ -72,5 +73,5 @@ UseSparse = true
 val=new value of no comments
 dsn="new value of UID='user'; PWD='secret';"       ; new database connection string
 lst=new value of "the # quick" fox 'jumps # over'  # new list of test words
-</pre>
+```
 
