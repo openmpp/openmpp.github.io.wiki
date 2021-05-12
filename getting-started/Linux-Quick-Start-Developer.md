@@ -28,12 +28,12 @@ It is not supported, but may also work on older versions, for example Ubuntu 18.
 There is a minor incompatibility of shared libraries between Ubuntu 20.04 and Debian 10.
 As result you need to rebuild our model run-time libraries before building you own model:
 * download and unpack openM++ into any folder:
-```text
+```
 wget https://github.com/openmpp/main/releases/download/v1.8.6/openmpp_debian_20210415.tar.gz
 tar xzf openmpp_debian_20210415.tar.gz
 ```
 * rebuild model run-time libraries:
-```text
+```
 cd openmpp_debian_20210415/openm
 wget https://github.com/openmpp/main/releases/download/v1.8.6/openmpp_debian_20210415.tar.gz
 tar xzf openmpp_debian_20210415.tar.gz
@@ -47,30 +47,30 @@ Below we are using NewCaseBased model as example.
 To build and run **debug version** of the model use desktop (non-MPI) version of openM++:
 
 * check your g++ --version:
-```text
+```
 g++ (Debian 8.3.0-6) 8.3.0
 g++ (Ubuntu 9.3.0-10ubuntu2) 9.3.0
 g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
 ```
 
 * download and unpack openM++
-```text
+```
 wget https://github.com/openmpp/main/releases/download/v1.8.3/openmpp_debian_20210304.tar.gz
 tar xzf openmpp_debian_20210304.tar.gz
 ```
 
 * build debug version of NewCaseBased model and "publish" it ("publish" do create NewCaseBased.sqlite database with default input data set)
-```text
+```
 cd openmpp_debian_20210304/models/NewCaseBased/
 make all publish
 ```
 
 * run the model
-```text
+```
 cd ompp-linux/bin
 ./NewCaseBasedD
 ```
-```text
+```
 2017-06-06 19:59:12.0429 NewCaseBased
 2017-06-06 19:59:12.0449 Run: 103
 2017-06-06 19:59:12.0449 Get fixed and missing parameters
@@ -88,7 +88,7 @@ cd ompp-linux/bin
 ### Build release version of the model
 
 Make executable, "publish" and run NewCaseBased test model:
-```text
+```
 cd openmpp_debian_20210304/models/NewCaseBased/
 make RELEASE=1 cleanall
 make RELEASE=1 all publish
@@ -99,7 +99,7 @@ cd ompp-linux/bin
 ### Rebuild all test models
 
 Make executables, "publish" (create model.sqlite database file) and run all test models:
-```text
+```
 cd openmpp_debian_20210304/models/
 make RELEASE=1 cleanall
 make RELEASE=1 all publish run
@@ -112,24 +112,24 @@ Make sure you have MPI installed and configured.
 For example, on RedHat (CentOS) you may need to load MPI module: `module load mpi/openmpi-x86_64`
 
 * download and unpack cluster version of openM++, i.e.:
-```text
+```
 wget https://github.com/openmpp/main/releases/download/v1.8.3/openmpp_debian_mpi_20210304.tar.gz
 tar xzf openmpp_debian_mpi_20210304.tar.gz
 ```
 please notice name of cluster version archive has **_mpi_** in it, i.e. `openmpp_debian_mpi_20210304.tar.gz`
 
 * make executable and "publish" (create model.sqlite database file) of NewCaseBased test model:
-```text
+```
 cd openmpp_debian_mpi_20210304/models/NewCaseBased/
 make RELEASE=1 OM_MSG_USE=MPI all publish
 ```
 
 * run 3 instances of NewCaseBased on 3 hosts to compute 16 subsamples using 4 threads
-```text
+```
 cd ompp-linux/bin
 mpirun -n 3 -H omm,om1,om2 NewCaseBased_mpi -OpenM.Subvalues 16 -OpenM.Threads 4
 ```
-```text
+```
 2017-06-06 20:15:12.0050 NewCaseBased
 2017-06-06 20:15:12.0173 NewCaseBased
 2017-06-06 20:15:12.0200 NewCaseBased

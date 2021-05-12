@@ -33,7 +33,7 @@ If no any options specified to run the model then
 * all parameters are from default input data set
 * single thread is used for modeling
 * only one sub-value calculated
-```text
+```
 modelOne.exe
 ```
 It is most simple way to debug your model.
@@ -46,12 +46,12 @@ If only single computer available then
 * user can specify which set of input data to use (by set name or id)
 * number of sub-values to calculate
 * number of modeling threads to use
-```text
+```
 modelOne.exe -OpenM.SetName modelOne -OpenM.SubValues 16 -OpenM.Threads 4
 ```
 
 After model run completed user can repeat it with modified parameter(s) values:
-```text
+```
 model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunId 7 -OpenM.SubValues 16 -OpenM.Threads 4
 ```
 
@@ -64,7 +64,7 @@ Please see [Model Run: How model finds input parameters](Model-Run-and-Parameter
 ### Restart run: finish model run after previous failure
 
 If previous model run was not completed (i.e. due to power failure or insufficient disk space) you can restart it by specifying run id:
-```text
+```
 modelOne.exe -OpenM.RestartRunId 11
 ```
 
@@ -77,7 +77,7 @@ For example, it is make sense to create modeling task to [Run RiskPaths model fr
 to study Childlessness by varying
 * Age baseline for first union formation
 * Relative risks of union status on first pregnancy
-```text
+```
 RiskPaths.exe -OpenM.TaskName Childlessness -OpenM.SubValues 8 -OpenM.Threads 4
 ```
 Run of such modeling task will read 800 input sets with set id [1, 800] and produce 800 model run outputs with run id [801, 1600] respectively.
@@ -88,7 +88,7 @@ It is possible to append new sets of input data to the task as it runs.
 That allow you to use some optimization methods rather than simply calculate all possible combinations of input parameters.
 In that case modeling task does not completed automatically but wait for external "task can be completed" signal.
 For example:
-```text
+```
 #
 # pseudo script to run RiskPaths and find optimal solution for Childlessness problem
 # you can use R or any other tools of your choice
@@ -115,7 +115,7 @@ RiskPaths.exe -OpenM.TaskName Childlessness -OpenM.TaskWait true
 
 You use [MPI](http://www.open-mpi.org/) to run the model on multiple computers over network or in cloud or on HPC cluster.
 For example, to run 4 instances of modelOne.exe with 2 threads each and compute 16 sub-values: 
-```text
+```
 mpiexec -n 4 modelOne.exe -OpenM.Threads 2 -OpenM.SubValues 16
 ```
 Please notice, usage of `"mpiexec -n 4 ...."` as above is suitable for test only and you should use your cluster tools for real model run.
@@ -124,7 +124,7 @@ Please notice, usage of `"mpiexec -n 4 ...."` as above is suitable for test only
 
 Modeling task with 1000x input data sets can take long time to run and it is recommended to use cluster (multiple computers over network) or cloud, such as Google Compute Engine, to do that.
 For example, RiskPaths task above can be calculated much faster if 200 servers available to run it: 
-```text
+```
 mpiexec -n 200 RiskPaths.exe -OpenM.TaskName Childlessness -OpenM.SubValues 16 -OpenM.Threads 4
 ```
 

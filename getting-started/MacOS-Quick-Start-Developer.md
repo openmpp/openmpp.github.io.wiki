@@ -12,7 +12,7 @@ Also, please check [Model Run: How to Run the Model](Model-Run-HowTo) page for m
 * (optional) Install Visual Studio Code for cross-platform development: https://code.visualstudio.com/docs/?dv=osx
 * Check if clang, make and sqlite3 are installed on your computer:
 
-```text
+```
 g++ --version
 ....
 Apple clang version 11.0.0 (clang-1100.0.33.12)
@@ -36,7 +36,7 @@ On Big Sur it is very likely to get an security error when you are trying to run
 
 * please reply "Cancel" to that question (click "Cancel" button). 
 * remove quarantine attribute from openM++ installation directory, for example:
-```text
+```
 xattr -r -d com.apple.quarantine ~/openmpp_mac_20200621
 ```
 
@@ -48,28 +48,28 @@ Below we are using NewCaseBased model as example.
 To build and run **debug version** of the model:
 
 * download and unpack latest openM++ release using Safari or curl:
-```text
+```
 curl -L -o om.tar.gz https://github.com/openmpp/main/releases/download/v1.6.0/openmpp_mac_20200621.tar.gz
 tar -xzf om.tar.gz
 ```
 
 * remove quarantine attribute from openM++ installation directory:
-```text
+```
 xattr -r -d com.apple.quarantine openmpp_mac_20200621
 ```
 
 * build debug version of NewCaseBased model and "publish" it ("publish" do create NewCaseBased.sqlite database with default input data set)
-```text
+```
 cd openmpp_mac_20200621/models/NewCaseBased/
 make all publish
 ```
 
 * run the model
-```text
+```
 cd ompp-mac/bin
 ./NewCaseBasedD
 ```
-```text
+```
 2017-06-06 19:59:12.0429 NewCaseBased
 2017-06-06 19:59:12.0449 Run: 103
 2017-06-06 19:59:12.0449 Get fixed and missing parameters
@@ -85,7 +85,7 @@ cd ompp-mac/bin
 ```
 
 * you can also build and run the model using make:
-```text
+```
 make all publish run
 ..........
 2017-06-06 19:59:12.0429 NewCaseBased
@@ -98,7 +98,7 @@ make all publish run
 ### Build release version of the model from terminal command line
 
 Make executable, "publish" and run NewCaseBased test model:
-```text
+```
 cd openmpp_mac_20200621/models/NewCaseBased/
 make RELEASE=1 cleanall
 make RELEASE=1 all publish
@@ -109,7 +109,7 @@ cd ompp-mac/bin
 ### Rebuild all test models
 
 Make executables, "publish" (create model.sqlite database file) and run all test models:
-```text
+```
 cd openmpp_mac_20200621/models/
 make RELEASE=1 cleanall
 make RELEASE=1 all publish run
@@ -119,7 +119,7 @@ results are in `openmpp_mac_20200621/models/bin` directory
 ### Build openM++ examples model using Xcode
 
 Download and unpack latest openM++ release using Safari or curl:
-```text
+```
 curl -L -o om.tar.gz https://github.com/openmpp/main/releases/download/v1.6.0/openmpp_mac_20200621.tar.gz
 tar xzf om.tar.gz
 ```

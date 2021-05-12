@@ -1,5 +1,5 @@
 ### Web-service methods arguments
-```text
+```
 :model   - model digest or model name 
 :lang    - language code 
 :run     - model run digest or run stamp or run name, modeling task run stamp or task run name 

@@ -17,7 +17,7 @@ C:
 cd \SomeDir\openmpp_win_20190508\
 bin\oms.exe -oms.ApiOnly
 ```
-```text
+```
 2017-12-19 12:14:22.0363 Model directory: models/bin
 2017-12-19 12:14:22.0400 Starting at localhost:4040
 2017-12-19 12:14:22.0402 To finish press Ctrl+C
@@ -34,7 +34,7 @@ tar xzf openmpp_centos_20190508.tar.gz
 cd openmpp_centos_20190508/
 bin/oms -oms.ApiOnly
 ```
-```text
+```
 2017-12-19 12:14:22.0363 Model directory: models/bin
 2017-12-19 12:14:22.0400 Starting at localhost:4040
 2017-12-19 12:14:22.0402 To finish press Ctrl+C
@@ -54,7 +54,7 @@ oms -ini oms.ini
 ```
 
 Following options supported by oms:
-```text
+```
 -oms.Listen:        address to listen, default: localhost:4040
 -l:                 address to listen (short form of -oms.Listen)
 -oms.RootDir:       oms root directory, default: current directory
@@ -110,7 +110,7 @@ oms -oms.ApiOnly
 #### Oms directory structure and log options
 
 Following directory structure expected by default:
-```text
+```
 ./         -> oms "root" directory, by default it is current directory
     html/        -> web-UI directory with HTML, js, css, images...
     etc/         -> config files directory, contain template(s) to run models on MPI cluster
@@ -151,12 +151,12 @@ Following arguments most often used in web-service methods:
 #### :model - model digest or model name
 
 Example of method:
-```text
+```
 GET /api/model/:model
 ```
 
 Call example:
-```text
+```
 http://localhost:4040/api/model/f5024ac32c4e8abfc696a0f925141c95
 http://localhost:4040/api/model/modelOne
 ```
@@ -166,13 +166,13 @@ Model can be identified by digest or by model name. It is recommended to use dig
 #### :run - model run or model task run
 
 Example of method:
-```text
+```
 GET /api/model/:model/run/:run/status
 GET /api/model/:model/task/:task/run-status/run/:run
 ```
 
 Call example:
-```text
+```
 http://localhost:4040/api/model/modelOne/run/modelOne_first_run/status
 http://localhost:4040/api/model/modelOne/run/d06f4a0a45a9514c22593025e489f933/status
 http://localhost:4040/api/model/modelOne/task/taskOne/run-status/run/First Task Run
@@ -189,12 +189,12 @@ It is also possible to use run name, which is more human readable than digest, b
 #### :lang - language code
 
 Example of method:
-```text
+```
 GET /api/model/:model/text/lang/:lang
 ```
 
 Call example:
-```text
+```
 http://localhost:4040/api/model/modelOne/text/lang/EN
 http://localhost:4040/api/model/modelOne/text/lang/en_US
 ```
@@ -208,13 +208,13 @@ If no such language then result is in default model language or can be empty.
 #### :set - set of input data (a.k.a. workset)
 
 Method examples:
-```text
+```
 GET  /api/model/:model/workset/:set/status
 POST /api/model/:model/workset/:set/readonly/:val
 ```
 
 Call examples:
-```text
+```
 http://localhost:4040/api/model/modelOne/workset/modelOne_set/status
 curl -v -X POST http://localhost:4040/api/model/modelOne/workset/modelOne_set/readonly/1
 ```
@@ -225,12 +225,12 @@ Each model workset uniquely identified by name.
 #### :task - modeling task
 
 Method examples:
-```text
+```
 GET /api/model/:model/task/:task/text/lang=FR
 ```
 
 Call examples:
-```text
+```
 http://localhost:4040/api/model/modelOne/task/taskOne/text
 curl -v http://localhost:4040/api/model/modelOne/task/taskOne/text/lang=fr_CA
 ```
@@ -241,13 +241,13 @@ Task can be used to run the model in batch mode.
 #### :profile - set of key-value options
 
 Method examples:
-```text
+```
 GET /api/model/:model/profile/:profile
 POST /api/model/:model/profile/:profile/key/:key/value/:value
 ```
 
 Call examples:
-```text
+```
 http://localhost:4040/api/model/modelOne/profile/modelOne
 curl -v -X POST http://localhost:4040/api/model/modelOne/profile/m1/key/Parameter.StartingSeed/value/4095
 ```
@@ -261,7 +261,7 @@ Each profile can include multiple key-value options.
 #### Run status
 
 Model run status and task run status may contain one of the following values:
-```text
+```
  i = initial state, not running yet
  p = run in progress
  w = task wait for additional input
