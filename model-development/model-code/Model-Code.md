@@ -19,7 +19,6 @@ This page contains general information about the source code of an OpenM++ model
 *Modgen-specific*: References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen) platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models.  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
 
 ### Coding in OpenM++
-[[page TOC]](Topics-on-this-page)
 
 OpenM++ models are written in two languages: the OpenM++ language and the C++ language.  The OpenM++ language is used to specify the *declarative* aspects of a model, for example the model's classifications, parameters, entities, attributes, events, tables, labels, and notes.  The C++ language is used to specify the *procedural* aspects of a model, for example the sequentially executed statements which change an entity's attributes when an event occurs in the simulation.
 
@@ -99,6 +98,7 @@ The OpenM++ compiler ignores the functions defined in the C++ language portions 
 * `PreSimulation` function definitions are recognized by the OpenM++ compiler and will be called before the simulation starts.  `PreSimulation` functions are used to validate input parameters and assign values to derived parameters.
 * `UserTables` function definitions are recognized by the OpenM++ compiler and will be called after the simulation completes.  `UserTables` functions are used to compute the values of derived tables.
 
+[[back to page topics]](#Topics-on-this-page)
 ### Model code folder and model source files
 
 The source code of an OpenM++ model is in one or more source files (also called modules) located in a single model code folder, eg `Alpha2/code` for the Alpha2 model.  Each model source file has a name and extension which determine its language and role when the model is built, as follows:
@@ -127,6 +127,7 @@ Some source files in the OpenM++ model code folder have fixed names and fixed co
 * `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based model (for Modgen).
 * `modgen_time_based.mpp` Model-independent implementation of the simulation core of a time-based model (for Modgen).
 
+[[back to page topics]](#Topics-on-this-page)
 ### Content of model source files
 
 A model source file can contain only C++ content, only OpenM++ language content, or a mixture of both.  The OpenM++ compiler uses keywords at the outermost level of code to recognize OpenM++ *syntactic islands* which contain declarative information about the model.  Here's an example of an OpenM++ syntactic island in a model source file:
