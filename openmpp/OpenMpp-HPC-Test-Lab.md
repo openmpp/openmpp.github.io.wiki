@@ -7,7 +7,7 @@
 * Download: [binary files](https://github.com/openmpp/main/releases/latest)
 * Source code: [openM++ git](https://github.com/openmpp/main/)
 * Documentation: this wiki
-* HPC cluster (test lab): ssh -p 4022 USER@omm.some-where.com
+* HPC cluster (test lab): `ssh -p 4022 USER@omm.some-where.com`
 
 OpenM++ HPC cluster test lab consists of:
 * master node and 2 quad cores computational nodes.
