@@ -18,7 +18,8 @@ This page contains general information about the source code of an OpenM++ model
 
 *Modgen-specific*: References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen) platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models.  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
 
-### Coding in OpenM++ [page contents](Topics-on-this-page)
+### Coding in OpenM++
+[[page TOC]](Topics-on-this-page)
 
 OpenM++ models are written in two languages: the OpenM++ language and the C++ language.  The OpenM++ language is used to specify the *declarative* aspects of a model, for example the model's classifications, parameters, entities, attributes, events, tables, labels, and notes.  The C++ language is used to specify the *procedural* aspects of a model, for example the sequentially executed statements which change an entity's attributes when an event occurs in the simulation.
 
