@@ -27,7 +27,7 @@ It is possible to use model name, which is more human readable than digest, but 
 
 **JSON argument:**
 
-It is expected to be similar JSON return of [[GET user views for the model|Oms-API-GET-user-view]] method.
+It is expected to be similar JSON return of [GET user views for the model](Oms-API-GET-user-view) method.
 
 For example (modelOne.view.json file):
 
