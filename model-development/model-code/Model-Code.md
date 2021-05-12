@@ -16,7 +16,8 @@ This page contains general information about the source code of an OpenM++ model
 * [Model build process](#model-build-process)
 * [Hiding syntactic islands from the C++ compiler or IDE](#hiding-syntactic-islands-from-the-c-compiler-or-ide)
 
-*Modgen-specific*: References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen) platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models.  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
+*Modgen-specific*: References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen)&#8593;
+ platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models.  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
 
 ### Coding in OpenM++
 
@@ -44,7 +45,7 @@ classification SEX //EN Sex
 This example declares an OpenM++ `classification` named `SEX`.  It has two possible values `MALE` and `FEMALE`.
 The declaration of `SEX` in the model means it can be used as the dimension of a parameter or table, or as the type (characteristic) of an attribute of an entity in a simulation.
 
-The OpenM++ language also recognizes specially `//` and `/* ... */` comments.  Recognized comments are optional and do not affect the model specification.  They contain textual information stored with the model which can be used to produce more human-readable input and output and a user interface.  OpenM++ is multilingual.  The human language of the textual information is specified inside the comment.
+The OpenM++ language also recognizes specially formatted `//` and `/* ... */` comments.  Recognized comments are optional and do not affect the model specification.  They contain textual information stored with the model which can be used to produce more human-readable input and output and a user interface.  OpenM++ is multilingual.  The human language of the textual information is specified inside the comment.
 
 The `//EN` comments in the example provide English-language labels for the `SEX` classification and its values.  These labels will appear in the user interface of the model, for example as row or column headers and labels of multi-dimensional parameters and tables.
 
@@ -151,7 +152,7 @@ When processing `.mpp` and `.ompp` model code files, the OpenM++ compiler extrac
 [#line directives](https://en.cppreference.com/w/cpp/preprocessor/line)
  into this file so that any errors or warnings from the C++ compiler will refer back to the original model source file and line rather than to the assembled file `src/om_developer.cpp`.
 
-When processing a `.cpp` model code file, the OpenM++ compiler processes any syntactic islands, but does not extract C++ code outside of syntactic islands.  This allows one to place all model code in `.cpp` files in the model code folder, and pass those files directly to the C++ compiler in Step 2 of the model build process ([see below](#Model-build-process)).  Alternatively one could organize all OpenM++ language content in `.ompp` files, and all C++ content in `.cpp` files.  **NOT YET IMPLEMENTED**
+When processing a `.cpp` model code file, the OpenM++ compiler processes any syntactic islands, but does not extract C++ code outside of syntactic islands.  This lets one organize all model code into `.cpp` files in the model code folder, and pass those files directly to the C++ compiler in Step 2 of the model build process ([see below](#Model-build-process)).  Alternatively one could organize all OpenM++ language content in `.ompp` files, and all C++ content in `.cpp` files.  **NOT YET IMPLEMENTED**
 
 [[back to page topics]](#Page-topics)
 ### Model Default scenario
