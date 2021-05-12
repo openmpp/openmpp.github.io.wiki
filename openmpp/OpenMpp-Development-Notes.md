@@ -1,42 +1,43 @@
-=== OpenM++ development notes ===
+### OpenM++ development notes
 
-This page contains various notes '''only for OpenM++ developers'''. There is no useful information on that page for anyone else. It is a notes, they are not in any specific order and may not true. OK, you have been warned.
+This page contains various notes **only for OpenM++ developers**. There is no useful information on that page for anyone else.
+It is a notes, they are not in any specific order and may not true. OK, you have been warned.
 
-=== Git layout of main repository ===
+### Git layout of main repository
 
-OpenM++ consists of 6 source code repositories published at [https://github.com/openmpp GitHub / openmpp].
-Core portion of openM++ located at [https://github.com/openmpp/main GitHub / openmpp / main] and has following structure:
+OpenM++ consists of 6 source code repositories published at [GitHub / openmpp](https://github.com/openmpp).
+Core portion of openM++ located at [GitHub / openmpp / main](https://github.com/openmpp/main) and has following structure:
 
 * bin - used for OpenM++ compiled binaries and third party tools
 * include - includes for public interfaces of compiler and libraries
-** libopenm - model runtime library public interface
-** omc - model compiler public interface
+  * libopenm - model runtime library public interface
+  * omc - model compiler public interface
 * licenses - third party lincences
 * models - test models, for example:
-** NewCaseBased - simple test model
-** NewTimeBased - simple test model
-** modelOne - test model for runtime library, does not use OpenM++ compiler
+  * NewCaseBased - simple test model
+  * NewTimeBased - simple test model
+  * modelOne - test model for runtime library, does not use OpenM++ compiler
 * openm - OpenM++ core source code
-** libopenm - model runtime library (libopenm) and compiler library (libopenm_omc_db)
-*** common - common helper routines, for example: log
-*** db - data access classes
-*** include - includes for libopenm and libopenm_omc_db
-*** model - model base classes
-*** msg - message passing library
-** main.cpp - models main() entry point
-** libsqlite - SQLite with extension functions such as SQRT()
-** omc - OpenM++ compiler
+  * libopenm - model runtime library (libopenm) and compiler library (libopenm_omc_db)
+    * common - common helper routines, for example: log
+    * db - data access classes
+    * include - includes for libopenm and libopenm_omc_db
+    * model - model base classes
+    * msg - message passing library
+  * main.cpp - models main() entry point
+  * libsqlite - SQLite with extension functions such as SQRT()
+  * omc - OpenM++ compiler
 * Perl - perl scripts
 * props - VC++ project includes to build the models
 * R - openMpp R library: integration between OpenM++ and R
 * sql - sql scripts to create openM++ database
-** db2 - DB2 version of openM++ database scripts
-** mssql - Microsoft SQL Server version of openM++ database scripts
-** mysql - MySql version of openM++ database scripts
-** postgresql - PostgreSql version of openM++ database scripts
-** sqlite - SQLite version of openM++ database scripts
+  * db2 - DB2 version of openM++ database scripts
+  * mssql - Microsoft SQL Server version of openM++ database scripts
+  * mysql - MySql version of openM++ database scripts
+  * postgresql - PostgreSql version of openM++ database scripts
+  * sqlite - SQLite version of openM++ database scripts
 
-=== OpenM++ logs and trace ===
+### OpenM++ logs and trace
 
 As it is now model executable output log messages into three streams:
 * standard output (console)
@@ -45,9 +46,9 @@ As it is now model executable output log messages into three streams:
 
 Model trace output is similar to log output but works much faster. Trace output is buffered and may be lost if something goes wrong and model crushed.
 
-You can adjust output log and trace output inside of main() by changing: <code>theLog->init(...);</code> parameters. It is also be controlled by .ini options file.
+You can adjust output log and trace output inside of main() by changing: `theLog->init(...);` parameters. It is also be controlled by .ini options file.
 
-=== Defines for OpenM++ ===
+### Defines for OpenM++
 
 You may need to change defines to build OpenM++ from source code:
 * OM_DB_SQLITE: use SQLite as database provider (only one supported at the moment)
@@ -56,19 +57,19 @@ You may need to change defines to build OpenM++ from source code:
 * OM_UCVT_MSSTL: use c++11 STL to convert strings to UTF-8 (default on Windows)
 * OM_UCVT_ICONV: use glibc iconv to convert strings and file content to UTF-8 (default on Linux)
 
-Please note: 
+Please note:
 * OM_MSG_MPI and OM_MSG_EMPTY mutually exclusive
-* to set defines properly change <code>openm.build.props</code> (on Windows) or use <code>make OM_MSG_USE=MPI</code> (on Linux)
+* to set defines properly change `openm.build.props` (on Windows) or use `make OM_MSG_USE=MPI` (on Linux)
 * OM_UCVT_MSSTL and OM_UCVT_ICONV mutually exclusive
-* OM_UCVT_MSSTL tested on Windows with VC++2012 and account for Microsoft-specific implementation of STL <code>codecvt</code> classes.
+* OM_UCVT_MSSTL tested on Windows with VC++2012 and account for Microsoft-specific implementation of STL `codecvt` classes.
 
-=== Defines and other changes for VC++ ===
+### Defines and other changes for VC++
 
 Defines to compile libsqlite library with extension functions: SQLITE_ENABLE_COLUMN_METADATA; SQLITE_OMIT_LOAD_EXTENSION; HAVE_ACOSH; HAVE_ASINH; HAVE_ATANH;
 
 To avoid innumerous compatibility errors and warnings following must be defined:  _CRT_SECURE_NO_WARNINGS and _CRT_NONSTDC_NO_WARNINGS.
 
-=== OpenM++ data library notes ===
+### OpenM++ data library notes
 
 IDbExec interface is db-connection wrapper and only the place where real SQL operations executed. All other classes are to wrap OpenM++ database tables and implement "business logic".
 
@@ -78,29 +79,29 @@ Difference between OpenM++ database schema and Modgen schema:
 * support multiple models and multiple versions of the same model
 * support multiple run results of each model
 * tends to be more "relational", i.e.:
-** language-specific rows moved to separate tables
-** sub-samples are in rows not in columns
+  * language-specific rows moved to separate tables
+  * sub-samples are in rows not in columns
 
 Database schema "read-only" compatible with Modgen database. For each Modgen table corresponding view created which allow to read from OpenM++ database as from Modgen database. If OpenM++ database contains multiple models (or versions) then it not be exposed to Modgen compatibility views.
 
-=== OpenM++ database notes ===
+### OpenM++ database notes
 
 If database connection string is not specified then model try to open SQLite database with name ModelName.sqlite (i.e.: modelOne.sqlite) in current working directory. Other word, default database connection strig is:
-<pre>
+```
 Database=ModelName.sqlite; Timeout=86400; OpenMode=ReadWrite;
-</pre>
+```
 
 Database can be created by following commands:
-<pre>
-cd 
+```
+cd
 sqlite3 ModelName.sqlite < ../sql/sqlite/create_db_sqlite.sql
 sqlite3 ModelName.sqlite < ModelName_create_model.sql
 sqlite3 ModelName.sqlite < ModelName_insert_parameters.sql
-</pre>
+```
 
-On Linux slite3 executable most likely in your PATH. On Windows you must download [http://www.sqlite.org/download.html sqlite3.exe] from SQLite web-site.
+On Linux slite3 executable most likely in your PATH. On Windows you must download [sqlite3.exe](http://www.sqlite.org/download.html) from SQLite web-site.
 
-=== OpenM++ data library notes: SQLite ===
+### OpenM++ data library notes: SQLite
 
 Following parameters allowed for SQLite database connection:
 * Database - (required) database file name or URI, file name can be empty
@@ -110,9 +111,9 @@ Following parameters allowed for SQLite database connection:
 
 If OpenMode=Create specified then database file created if not exist, which is default SQLite behavior.
 
-'''Note:''' minimal connection string syntax for SQLite provider is: "Database=" and in that case SQLite will open temporary database. That kind of connection string does not really make sense for OpenM++ models because temporary database will be deleted after model exit.
+**Note:** minimal connection string syntax for SQLite provider is: "Database=" and in that case SQLite will open temporary database. That kind of connection string does not really make sense for OpenM++ models because temporary database will be deleted after model exit.
 
-=== OpenM++ message passing library notes ===
+### OpenM++ message passing library notes
 
 Message passing library (a.k.a. execute library) used for:
 * broadcast metadata and input parameters from root process to slave modeling processes
@@ -122,20 +123,20 @@ That library has two versions:
 * define OM_MSG_MPI: MPI-based version which does the job as described above (MPI component must be installed)
 * define OM_MSG_EMPTY: empty version of library, which does nothing and don't required anything installed
 
-When empty version of library can useful? 
+When empty version of library can useful?
 
 To develop and debug your model without having MPI installed and without complexity of multi-process debugging. Obviously, some technique must be used to debug modeling logic inside of single process.
 
-IMsgExec interface is main class for message passing library. All processes involved in the modeling must can be identified by integer process rank. Root process rank is zero. 
+IMsgExec interface is main class for message passing library. All processes involved in the modeling must can be identified by integer process rank. Root process rank is zero.
 
 Messaging library is NOT thread-safe, at least for now, do not pass it objects between model threads without proper guards. It may change in the future versions.
 
-=== OpenM++ and UTF-8 strings ===
+### OpenM++ and UTF-8 strings
 
 All strings inside of openM++ source code expected to be are UTF-8 encoded. If you need to pass string to openM++ API, please convert it to UTF-8 first. There is helper function which return file content converted as UTF-8 string:
-<pre>
+```cpp
 string fileContent = fileToUtf8("someFile.txt");
-</pre>
+```
 
 Following rules applied to detect file encoding:
 * if byte order mark (BOM) present in the file then it converted according to BOM
@@ -144,31 +145,31 @@ Following rules applied to detect file encoding:
 * default user code page (encoding name) used to convert file content to UTF-8
 
 You can use optional parameter to explicitly specify code page (encoding name):
-<pre>
+```cpp
 string fileContent = fileToUtf8("someFile.txt", "English_Canada.1252"); // Windows: CP-1252
 string fileContent = fileToUtf8("someFile.txt", "WINDOWS-1252");        // Linux:   CP-1252
-</pre>
+```
 Encoding name is OS-specific and conversion would fail if name is invalid.
 
-'''Note:''' conversion from UTF-32 to UTF-8 not supported on Windows.
+**Note:** conversion from UTF-32 to UTF-8 not supported on Windows.
 
-=== Model digest, parameter digest, output table digest, etc. ===
+### Model digest, parameter digest, output table digest, etc.
 
 OpenM++ is using MD5 digest to compare and find models, parameters, output tables and types in database.
-There are two digests calculated for model run: 
-* model run values digest which based on 
-** values in model run output tables
-** values of model run input parameters
+There are two digests calculated for model run:
+* model run values digest which based on
+  * values in model run output tables
+  * values of model run input parameters
 * model run metadata digest which is unique key of model run
 Model run values digest calculated only after run is completed. It can be empty if run failed.
 
-Model run results do include output table values and all input parameter values. Model runs are stored in database as single copy only. 
-For example, if digest of (parameter A value of model run 101) == digest of (parameter A value of model run 123) 
+Model run results do include output table values and all input parameter values. Model runs are stored in database as single copy only.
+For example, if digest of (parameter A value of model run 101) == digest of (parameter A value of model run 123)
 then only value from run 101 actually stored in database and run 123 is a link to run 101 value.
 
 Following rules are used to calculate digests:
-<pre>
 
+```
 Model digest:
 -------------
 model name, model type, model version
@@ -286,5 +287,5 @@ for all value rows:
   example (4 dimensions):
     1,11,22,33,44,0.789
 
-</pre>
+```
 

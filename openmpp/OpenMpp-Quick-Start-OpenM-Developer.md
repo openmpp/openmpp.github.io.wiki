@@ -1,0 +1,261 @@
+### Where is OpenM++
+
+* Download: [binary files and source code](https://github.com/openmpp/main/releases/latest)
+* Latest source code: [openM++ git](https://github.com/openmpp/main/)
+* (optional) Go source code: [openM++ Go git](https://github.com/openmpp/go)
+* (optional) UI source code: [openM++ Go git](https://github.com/openmpp/UI)
+* Documentation: this wiki
+* Pre-requisits described at: [Setup Development Environment](OpenMpp-Setup-Development-Environment).
+
+It is recommended to start from desktop version of openM++, not a cluster (MPI) version.
+
+You need to use cluster version of openM++ to run the model on multiple computers in your network, in cloud or HPC cluster environment.
+OpenM++ is using [MPI](http://www.open-mpi.org/) to run the models on multiple computers.
+Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more details.
+
+### Build on Linux
+
+Tested platforms:
+* Debian 10, MX Linux 19, Ubuntu 20.04, RedHat (CentOS) 8
+* g++ >= 8.3
+* (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
+* (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)
+
+It is not supported, but may also work on older versions, for example Ubuntu 18.04 and RedHat 7 with with devtolset-7 module enabled.
+
+Check your `g++ --version`:
+```
+g++ (Debian 8.3.0-6) 8.3.0
+g++ (Ubuntu 9.3.0-10ubuntu2) 9.3.0
+g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
+```
+
+To build **debug version** of openM++:
+```
+git clone https://github.com/openmpp/main.git master
+cd master/openm/
+make
+cd ../models/
+make
+```
+
+To build **release version** of openM++: `make RELEASE=1`
+
+To build **MPI version** of openM++: `make OM_MSG_USE=MPI`
+
+**Note:** openM++ binary downloads build as: `make RELEASE=1 OM_MSG_USE=MPI`
+
+**RedHat / CentOS:** to build and run MPI version of openM++:
+```
+module load mpi/openmpi-x86_64
+```
+Of course, you can also use 32bit version of OpenMPI or MPICH.
+
+### Build on Windows
+
+Tested platforms:
+* Windows 10, Windows 7 (64 and 32 bits), 2016 (64 bit)
+* expected to work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, not regulary tested
+* Visual Studio 2019 or 2017 (VS 2017 not supported, but may work), including Community Edition
+* (optional) Microsoft MPI SDK Redistributable Package
+
+To build **debug version** of openM++:
+
+* checkout from [openM++ git](https://github.com/openmpp/main) using your favorite Git client into `C:\SomeDir\` or use command line:
+```
+git clone https://github.com/openmpp/main.git SomeDir
+```
+
+* download and unzip [Windows version of bison and flex](http://sourceforge.net/projects/winflexbison/files/latest/download?source=files) into `C:\SomeDir\bin\`.
+
+* download and unzip [sqlite3.exe](http://www.sqlite.org/download.html) into `C:\SomeDir\bin\`.
+
+* use Visual Studio or MSBuild to build `C:\SomeDir\openm\openm.sln` solution.
+
+* to build test model(s), i.e.: NewCaseBased, use Visual Studio or MSBuild: `C:\SomeDir\models\NewCaseBased\NewCaseBased-ompp.sln`.
+
+To build **MPI version** of openM++:
+
+* download and install [Microsoft MPI SDK and MPI Redistributable](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi).
+
+* use Notepad to open `C:\SomeDir\openm\openm.build.props`, find and edit the line:
+```xml
+<OM_MSG_USE>MPI</OM_MSG_USE>
+```
+* build `C:\SomeDir\openm\openm.sln` solution.
+* use Notepad to open `C:\SomeDir\models\models\NewCaseBased\Model.props` and make sure you have:
+```xml
+........
+    <GRID_COMPUTING>MPI</GRID_COMPUTING>
+........
+```
+* build model solution, i.e.: `C:\SomeDir\models\NewCaseBased\NewCaseBased-ompp.sln`
+
+**Note:** binary downloads build with [Microsoft MPI SDK and MPI Redistributable](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi).
+
+**Note:** If you getting build error MSB8036:
+```
+C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\VC\VCTargets\Platforms\Win32\PlatformToolsets\v141\Toolset.targets(34,5):
+error MSB8036: The Windows SDK version 10.0.14393.0 was not found.
+Install the required version of Windows SDK or change the SDK version in the project property pages or by right-clicking the solution and selecting "Retarget solution".
+```
+then do one of the following:
+* "Retarget solution"
+* use Visual Stidio 2019
+* start Visual Studio 2017 Installer (VS 2017 not supported but may work)
+  * Modify
+  * right column
+  * check box Windows 8.1 SDK and UCRT SDK
+
+### Build on MacOS
+
+* Tested on MacOS 10.15 Catalina and 11.1+ Big Sur
+
+Check your clang, make, bison, SQLite version:
+
+```
+clang --version
+....
+Apple clang version 11.0.0 (clang-1100.0.33.12)
+
+make --version
+....
+GNU Make 3.81
+
+bison --version
+....
+bison (GNU Bison) 2.7.12-4996
+
+sqlite3 --version
+....
+3.28.0 2019-04-15 14:49:49
+```
+
+To build **debug version** of openM++:
+```
+git clone https://github.com/openmpp/main.git ompp-main
+cd ompp-main/openm/
+make
+cd ../models/
+make
+```
+
+To build **release version** of openM++: `make RELEASE=1`
+
+You can also use Xcode `~/ompp-main/openm/openm.xcworkspace`.
+
+In order to build omc complier you need to use menu and select Product -> Scheme -> omc
+
+*Known issue:*
+*Xcode UI does not update check mark on selected scheme To fix it go to Product -> Scheme -> Manage Schemes and use mouse to drag any scheme to move it up or down.*
+
+**Release version of omc is required in order to build any model other than modelOne.**
+
+In order to build and debug modelOne using Xcode please open `~/ompp-main/models/modelOne/modelOne.xcworkspace`
+
+### Build R package
+
+* clone from GitHub:
+```
+git clone https://github.com/openmpp/R.git ompp-r
+```
+
+* Windows:
+```
+cd C:>C:\ompp-r
+"C:\Program Files\R\R-3.4.0\bin\R.exe" CMD build openMpp
+```
+
+* Linux and MacOS:
+```
+cd ompp-r
+R CMD build openMpp
+```
+
+Expected output:
+```
+* checking for file ‘openMpp/DESCRIPTION’ ... OK
+* preparing ‘openMpp’:
+* checking DESCRIPTION meta-information ... OK
+* checking for LF line-endings in source and make files and shell scripts
+* checking for empty or unneeded directories
+* building ‘openMpp_0.8.3.tar.gz’
+```
+
+### Build Go utilities
+
+* setup Go envirnment as described at: [Setup Development Environment](OpenMpp-Setup-Development-Environment).
+* initial checkout:
+```
+mkdir $HOME/ompp
+cd $HOME/ompp
+export GOPATH=$HOME/ompp
+git clone https://github.com/openmpp/go ompp-go
+```
+* build Go utilities:
+```
+cd ompp-go
+go get github.com/openmpp/go/dbcopy
+go get github.com/openmpp/go/oms
+```
+
+* rebuild Go utilities if you change source code:
+```
+cd $HOME/ompp/ompp-go
+go install github.com/openmpp/go/dbcopy
+go install github.com/openmpp/go/oms
+```
+
+After initial checkout first `go get` command can take ~30 seconds because go needs to get all dependencies.
+To see more deatils you can use:
+```
+go get -v github.com/openmpp/go/dbcopy
+```
+
+By default only SQLite model databases supported by `dbcopy` and `oms`.
+If you want to use other databases vendors please compile `dbcopy` with ODBC enabled:
+```
+go install -tags odbc github.com/openmpp/go/dbcopy
+```
+Currently supported database vendors are: SQLite (default), Microsoft SQL Server, MySql, PostgreSQL, IBM DB2, Oracle.
+You can use dbcopy utility to copy model data between any of vendors above, for example copy from MySQL to MSSQL or from PostgeSQL to SQLite.
+
+### Build UI
+
+Instructions below assuming Windows environment and it is very much identical for Linux and MacOS, except of course, back slashes in directory paths.
+
+* setup `node.js` environment as described at: [Setup Development Environment](OpenMpp-Setup-Development-Environment).
+* checkout and build UI:
+```
+cd my-openm-plus-plus-dir
+git clone https://github.com/openmpp/UI.git ompp-ui
+cd ompp-ui
+npm install
+```
+* make sure you have `models\bin` populated with *.sqlite db files and model executables.
+* it is recommended to have `my-openm-plus-plus-dir\etc` folder which can be found at openM++ release archive
+* start oms web-service by invoking:
+  * `ompp_ui.bat` on Windows
+  * `ompp_ui.sh` on Linux
+  * `ompp_ui.command` on MacOS
+  * or do it in command line:
+```
+cd my-openmn-plus-plus-dir
+bin\oms -oms.HomeDir models -oms.LogRequest
+```
+* start UI in debug mode:
+```
+cd my-openm-plus-plus-dir\ompp-ui
+npm run dev
+```
+* open your favorite browser at `http://localhost:8080`
+* to build UI for production:
+```
+cd my-openm-plus-plus-dir\ompp-ui
+npm run build
+```
+* copy HTML results folder `my-openm-plus-plus-dir\dist\spa\*` into `my-openm-plus-plus-dir\html\`
+* open your favorite browser at `http://localhost:4040` and refresh (clear browser cache if required)
+
+*Note: UI is beta version and you need to stop `oms` web-service in order to update, add or remove model *.sqlite db files.*
+
