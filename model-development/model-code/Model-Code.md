@@ -111,7 +111,7 @@ The source code of an OpenM++ model is in one or more source files (also called 
 * *Modgen-specific*: `modgen_*.ompp` Modgen source files explicitly ignored by OpenM++
 
 *Modgen-specific*: Only model source files with the .mpp extension are recognized by Modgen.
-The names and extensions `*.ompp` and `modgen_*.mpp` allow selected model source code files to be processed exclusively by OpenM++ or exclusively by Modgen.  This can be useful in cross-compatible models.  For example, tables which use the median statistic (which is not supported by Modgen) could be declared in a model source file named `OrdinalStatistics.ompp`.  Those tables would be present in the OpenM++ version of the model, but absent in the Modgen version.  Declaring those tables in a file with extension `.ompp` means that they will not cause Modgen to stop with a syntax error when during the model build.
+The names and extensions `*.ompp` and `modgen_*.mpp` allow selected model source code files to be processed exclusively by OpenM++ or exclusively by Modgen.  This can be useful in cross-compatible models.  For example, tables which use the median statistic (which is not supported by Modgen) could be declared in a model source file named `OrdinalStatistics.ompp`.  Those tables would be present in the OpenM++ version of the model, but absent in the Modgen version.  Declaring those tables in a file with extension `.ompp` means that they will not cause Modgen to stop with a syntax error when building the Modgen version of the model.
 
 The following model-specific source files must be present:
 
