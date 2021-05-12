@@ -259,7 +259,8 @@ Example of json metadata file for "ageSexData" input set of parameters with desc
           "LangCode" : "EN",
           "Note" : "Age by Sex values"
         }
-    ]
+      ]
+    }
   ]
 }
 ```
