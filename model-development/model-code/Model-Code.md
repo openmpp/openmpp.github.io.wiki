@@ -16,7 +16,7 @@ This page contains general information about the source code of an OpenM++ model
 * [Model build process](#model-build-process)
 * [Hiding syntactic islands from the C++ compiler or IDE](#hiding-syntactic-islands-from-the-c-compiler-or-ide)
 
-*Modgen-specific*: References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen)&#8593;
+*Modgen-specific*: References to Modgen in this documentation refer to the Statistics Canada [Modgen](https://www.statcan.gc.ca/eng/microsimulation/modgen/modgen)&#2197;
  platform. Models with common source code from which either a Modgen executable or an OpenM++ executable can be built are called cross-compatible models.  While Modgen may be mentioned in this documentation, Modgen is not required to develop an OpenM++ model.
 
 ### Coding in OpenM++
