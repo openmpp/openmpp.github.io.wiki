@@ -110,8 +110,8 @@ The source code of an OpenM++ model is in one or more source files (also called 
 * `*.ompp` OpenM++ source files, can also contain C++ code
 * `modgen_*.ompp` Modgen source files, can also contain C++ source (ignored by OpenM++)
 
-*Modgen-specific: Only files with the .mpp extension are recongized by Modgen.
-The names and extensions `*.ompp` and `modgen_*.mpp` allow selected model source files to be processed exclusively by OpenM++ or exclusively by Modgen.  This is useful in cross-compatible models.
+*Modgen-specific*: Only files with the .mpp extension are recognized by Modgen.
+The names and extensions `*.ompp` and `modgen_*.mpp` allow selected model source code files to be processed exclusively by OpenM++ or exclusively by Modgen.  This can be useful in cross-compatible models.
 
 The following model-specific source files must be present:
 
@@ -122,11 +122,11 @@ The following model source file is present, by convention:
 
 * `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of framework source modules to be incorporated when the model is built. Framework source modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.  For more information, see [OpenM++ Framework Library](Forthcoming-Content).
 
-Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically a model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, eg from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.  They are:
+Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically a model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, for example from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.  They are:
 
-* `case_based.h` Model-independent declaration of a structure used in case-based models.
-* `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based model (for Modgen).
-* `modgen_time_based.mpp` Model-independent implementation of the simulation core of a time-based model (for Modgen).
+* `case_based.h` Model-independent declaration of a structure present in case-based models.
+* *Modgen-specific*: `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based Modgen model.
+* *Modgen-specific*: `modgen_time_based.mpp` Model-independent implementation of the simulation core of a time-based Modgen model.
 
 [[back to page topics]](#Page-topics)
 ### Content of model source files
@@ -161,9 +161,12 @@ The model build process requires a starting scenario with a complete set of valu
 
 The following file types for input parameters are recognized:
 * `.dat` Contains values for one or more parameters in Modgen format
-* `.odat` Contains values for one or more parameters in Modgen format (ignored by Modgen)
-* `.csv` Contains values for one parameter in csv format (ignored by Modgen)
-* `.tsv` Contains values for one parameter in tsv format (ignored by Modgen)
+* `.odat` Contains values for one or more parameters in Modgen format
+* `.csv` Contains values for one parameter in csv format
+* `.tsv` Contains values for one parameter in tsv format
+
+*Modgen-specific*: Only parameter files with the `.dat` extension are recognized by Modgen.
+The `.odat` extension lets a selected parameter file be processed only by OpenM++.  This can be useful in cross-compatible models.  It is used in OpenM++ sample cross-compatible models to provide values for parameters which are implemented by scenario properties in Modgen.  For example, for the NewCaseBased model, the parameter input file  `OM_ROOT/models/NewCaseBased/parameters/Default/Framework.odat` provides values for the `SimulationSeed` and `SimulationCases` parameters.  The file `OM_ROOT/models/NewCaseBased/parameters/Default/scenario_info.odat` contains no parameters but provides a label and note for the scenario, comments which would otherwise generate an error in Modgen.
 
 [[back to page topics]](#Page-topics)
 ### Model build process
