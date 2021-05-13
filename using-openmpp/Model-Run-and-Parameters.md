@@ -127,7 +127,7 @@ It is often convenient to re-use parameters from previous model run:
 model.exe -Parameter.Ratio 0.7 -OpenM.BaseRunId 42
 ```
 As result model will be using same parameters values as it was for run with `run_id = 42` except of parameter `Ratio = 0.7`.
-For more details please see below: [How to specify model base run](Model-Run-and-Parameters#How-to-Specify-model-base-run).
+For more details please see below: [How to specify model base run](#How-to-Specify-model-base-run).
 
 ### How model finds input parameters: Value as command line argument
 
