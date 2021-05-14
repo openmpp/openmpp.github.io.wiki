@@ -183,7 +183,7 @@ For explanation of:
   -v $HOME/models/bin:/home/models \
   -e OMPP_USER=models -e OMPP_GROUP=models -e OMPP_UID=$UID -e OMPP_GID=`id -g` \
 ```
-please take a look at [User, group, home_directory](Linux-use-Docker#User_name_user_ID_group_ID_home_directory) topic.
+please take a look at [User, group, home_directory](Linux-use-Docker#user-name-user-id-group-id-home-directory) topic.
 
 * run two instances of modelOne to compute 16 subsamples and 4 threads: 
 ```
