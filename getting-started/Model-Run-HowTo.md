@@ -27,7 +27,7 @@ To avoid terminology discussion openM++ uses "sub-value" as equivalent of all ab
 
 ### Default run: simplest
 
-![OpenM++ Model run: Default](/images/model_run_default_20170605_1.png "OpenM++ Model run: Default")
+![OpenM++ Model run: Default](images/model_run_default_20170605_1.png "OpenM++ Model run: Default")
 
 If no any options specified to run the model then
 * all parameters are from default input data set
