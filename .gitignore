@@ -1,0 +1,7 @@
+*.sh
+*.bat
+*.cmd
+*.command
+
+# VSCode user directory
+/vs_code_user
