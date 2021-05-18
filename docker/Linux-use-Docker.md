@@ -12,8 +12,10 @@ However in that case you will spend a few hours or even days with installing and
 Use of Docker allow to skip unnecessary steps and focus on model development.
 Also because containers are isolated from host environment there is nothing (except of Docker itself) get installed on your host system and you keep it clean, no software versions conflicts.
 
-To install Docker on Ubuntu do: `sudo apt-get install docker`, for Debian and MX Linux: `su -c "apt-get install docker"`.
-For most recent RedHat 8 / CentOS 8 please follow [CentOS 8: How to use Docker](CentOS-8-use-Docker) instructions.
+To install Docker:
+* on Ubuntu do: `sudo apt-get install docker`
+* on Debian or MX Linux: `su -c "apt-get install docker"`
+* for RedHat 8 / CentOS 8 please follow [CentOS 8: How to use Docker](CentOS-8-use-Docker) instructions.
 
 ### Where to find openM++ Docker images
 
@@ -203,3 +205,18 @@ docker run \
   bash
 ```
 
+### How to use `openmpp/openmpp-build:debian` to update openM++ documentation
+
+To build latest version of openM++ documentation do:
+```bash
+docker run ....options.... openmpp/openmpp-build:debian ./make-doc
+```
+
+For example, if your want to make a documenation in `$HOME/build_doc` directory then:
+```bash
+docker run \
+  -v $HOME/build_doc:/home/build_doc \
+  -e OMPP_USER=build_doc -e OMPP_GROUP=build_doc -e OMPP_UID=$UID -e OMPP_GID=`id -g` \
+  openmpp/openmpp-build:debian \
+  ./make-doc
+```
