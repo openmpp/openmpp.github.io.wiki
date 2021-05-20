@@ -110,14 +110,14 @@ You may get linkage errors if your model `.obj` files incompatible with object f
 1>C:\openmpp_win_20210304\models\RiskPaths\ompp\bin\RiskPaths.exe : fatal error LNK1120: 4 unresolved externals
 ```
 
-1.Clean existing model intermediate files and build model again. Assuming your model directory is `C:\openmpp_win_20210304\models\RiskPaths` then remove following directories:
+1. Clean existing model intermediate files and build model again. Assuming your model directory is `C:\openmpp_win_20210304\models\RiskPaths` then remove following directories:
 ```
 C:\openmpp_win_20210304\models\RiskPaths\ompp\bin\
 C:\openmpp_win_20210304\models\RiskPaths\ompp\build\
 C:\openmpp_win_20210304\models\RiskPaths\ompp\src\
 ```
 
-2.If you are using Visual Studio 2017 then recepie above may not solve the problem. In that case you need to rebuild  `libopenm` openM++ model run-time libarary.
+2. If you are using Visual Studio 2017 then recepie above may not solve the problem. In that case you need to rebuild  `libopenm` openM++ model run-time libarary.
 
 * Open solution `C:\openmpp_win_20210304\openm\openm.sln`:
 
