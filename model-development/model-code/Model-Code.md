@@ -10,7 +10,7 @@ This page contains general information about the source code of an OpenM++ model
 * [Symbol naming conventions](Forthcoming-Content)
 * *Modgen-specific*: [Cross-compatible models](Forthcoming-Content)
 
-#### Contents
+#### Topic contents
 * [Coding a model](#coding-a-model)
 * [Code folder and source files](#code-folder-and-source-files)
 * [Source file content](#source-file-content)
@@ -101,7 +101,7 @@ OpenM++ ignores function definitions in the C++ language portions of model code,
 * `PreSimulation` function definitions are recognized by OpenM++ and will be called before the simulation starts.  `PreSimulation` functions are used to validate input parameters and assign values to derived parameters.
 * `UserTables` function definitions are recognized by OpenM++ and will be called after the simulation completes.  `UserTables` functions are used to compute the values of derived tables.
 
-[[back to contents]](#contents)
+[[back to topic contents]](#topic-contents)
 
 ### Code folder and source files
 
@@ -162,7 +162,7 @@ C++ directives can be inserted into model code to improve the usability of an ID
 
 *Modgen-specific*: Modgen processes only `.mpp` files, not `.cpp` files.
 
-[[back to contents]](#contents)
+[[back to topic contents]](#topic-contents)
 
 ### Default scenario
 
@@ -179,7 +179,7 @@ The following file types for input parameters are recognized:
 *Modgen-specific*: Only parameter files with the `.dat` extension are recognized by Modgen.
 The `.odat` extension lets a selected parameter file be processed only by OpenM++.  This can be useful in cross-compatible models.  It is used in OpenM++ sample cross-compatible models to provide values for parameters which are implemented by scenario properties in Modgen.  For example, for the NewCaseBased model, the parameter input file  `OM_ROOT/models/NewCaseBased/parameters/Default/Framework.odat` provides values for the `SimulationSeed` and `SimulationCases` parameters.  The file `OM_ROOT/models/NewCaseBased/parameters/Default/scenario_info.odat` contains no parameters but provides a label and note for the scenario.  Those structured comments would generate an error in Modgen if they were in a `.dat` file.
 
-[[back to contents]](#contents)
+[[back to topic contents]](#topic-contents)
 
 ### Model build
 
@@ -203,7 +203,7 @@ After Step 1 completes, the C++ compiler is invoked.  The input to the C++ compi
 
 The results of the C++ compilation are linked with standard C++ libraries and an OpenM++ support library to create the model executable.  Because OpenM++ integrates with C++, it is possible to link in other components such as a math library, or even a complete additional model, possibly written in a different language like Fortran.
 
-[[back to contents]](#contents)
+[[back to topic contents]](#topic-contents)
 
 ### Hiding syntactic islands
 
@@ -244,5 +244,5 @@ parameters
 ```
 This works because the manifest constant `OPENM` is always defined in the OpenM++ build environment, and is not defined in the Modgen build environment.
 
-[[back to contents]](#contents)
+[[back to topic contents]](#topic-contents)
 
