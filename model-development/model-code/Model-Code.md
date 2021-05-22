@@ -6,7 +6,7 @@ This topic contains general information about the source code of an OpenM++ mode
 * [Language Reference](forthcoming-content) **forthcoming content**
 * [Framework Library](forthcoming-content) **forthcoming content**
 * [Function Library](forthcoming-content) **forthcoming content**
-* [Entity attributes in C++](entity-attributes-in-cpp)
+* [Entity attributes in C++](entity-attributes-in-c)
 * [Symbol naming conventions](forthcoming-content) **forthcoming content**
 * *Modgen-specific*: [Cross-compatible models](forthcoming-content) **forthcoming content**
 
@@ -94,7 +94,7 @@ the many C++ tutorials available on the web.
 
 Many of the named symbols declared in the OpenM++ code of a model are transformed by OpenM++ into identically named C++ symbols for use in the C++ code of the model.  The `alive` attribute of the `Person` entity in the previous example is such a symbol.  These C++ symbols can usually be used transparently in C++ model code even though they may be implemented as more complex C++ objects 'under the hood'.  So, when `alive` is assigned the value `false` in the example, the C++ symbol `alive` will silently implement side-effects to update any tables, derived attributes, or events which depend on the change in its value.  Incidentally, these wrapped objects have no memory overhead (the `alive` attribute consumes a single byte of memory) and little computational overhead.
 
-There are some situations where the objects which implement entity attributes can produce unexpected C++ compiler error messages in C++ model code.  For more on this issue and how to address it, see [Entity attributes in C++](entity-attributes-in-cpp).
+There are some situations where the objects which implement entity attributes can produce unexpected C++ compiler error messages in C++ model code.  For more on this issue and how to address it, see [Entity attributes in C++](entity-attributes-in-c).
 
 #### Model functions in OpenM++ and C++ 
 
