@@ -1,14 +1,14 @@
 [Home](home) > **Model Code**
 
-This page contains general information about the source code of an OpenM++ model.  It describes model source code in broad terms, the contents of the model source code folder, and the Default scenario.  It also briefly outlines the build process which transforms model source code and a Default scenario into an executable and accompanying database.
+This topic contains general information about the source code of an OpenM++ model.  It describes model source code in broad terms, the contents of the model source code folder, and the Default scenario.  It also briefly outlines the build process which transforms model source code and a Default scenario into an executable and accompanying database.
 
 #### Related topics
-* [Language Reference](Forthcoming-Content)
-* [Framework Library](Forthcoming-Content)
-* [Function Library](Forthcoming-Content)
-* [Entity attributes in C++](Forthcoming-Content)
-* [Symbol naming conventions](Forthcoming-Content)
-* *Modgen-specific*: [Cross-compatible models](Forthcoming-Content)
+* [Language Reference](forthcoming-content) **forthcoming content**
+* [Framework Library](forthcoming-content) **forthcoming content**
+* [Function Library](forthcoming-content) **forthcoming content**
+* [Entity attributes in C++](entity-attributes-in-cpp)
+* [Symbol naming conventions](forthcoming-content) **forthcoming content**
+* *Modgen-specific*: [Cross-compatible models](forthcoming-content) **forthcoming content**
 
 #### Topic contents
 * [Coding a model](#coding-a-model)
@@ -92,7 +92,9 @@ the many C++ tutorials available on the web.
 
 #### Model symbols in OpenM++ and C++
 
-Many of the named symbols declared in the OpenM++ code of a model are transformed by OpenM++ into identically named C++ symbols for use in the C++ code of the model.  The `alive` attribute of the `Person` entity in the previous example is such a symbol.  These C++ symbols can usually be used transparently in C++ model code even though they may be implemented as more complex C++ objects 'under the hood'.  So, when `alive` is assigned the value `false` in the example, the C++ symbol `alive` will silently implement side-effects to update any tables, derived attributes, or events which depend on the change in its value.
+Many of the named symbols declared in the OpenM++ code of a model are transformed by OpenM++ into identically named C++ symbols for use in the C++ code of the model.  The `alive` attribute of the `Person` entity in the previous example is such a symbol.  These C++ symbols can usually be used transparently in C++ model code even though they may be implemented as more complex C++ objects 'under the hood'.  So, when `alive` is assigned the value `false` in the example, the C++ symbol `alive` will silently implement side-effects to update any tables, derived attributes, or events which depend on the change in its value.  Incidentally, these wrapped objects have no memory overhead (the `alive` attribute consumes a single byte of memory) and little computational overhead.
+
+There are some situations where the objects which implement entity attributes can produce unexpected C++ compiler error messages in C++ model code.  For more on this issue and how to address it, see [Entity attributes in C++](entity-attributes-in-cpp).
 
 #### Model functions in OpenM++ and C++ 
 
