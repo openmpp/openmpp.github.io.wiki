@@ -131,7 +131,7 @@ Some source files in the OpenM++ model code folder have fixed names and fixed co
 * *Modgen-specific*: `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based Modgen model.
 * *Modgen-specific*: `modgen_time_based.mpp` Model-independent implementation of the simulation core of a time-based Modgen model.
 
-[[back to contents]](#contents)
+[[back to topic contents]](#topic-contents)
 
 ### Source file content
 
