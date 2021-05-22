@@ -6,7 +6,7 @@ This topic contains general information about the source code of an OpenM++ mode
 * [Language Reference](forthcoming-content) **forthcoming content**
 * [Framework Library](forthcoming-content) **forthcoming content**
 * [Function Library](forthcoming-content) **forthcoming content**
-* [Entity attributes in C++](entity-attributes-in-c)
+* [Entity attributes in C++](entity-attributes-in-c++)
 * [Symbol naming conventions](forthcoming-content) **forthcoming content**
 * *Modgen-specific*: [Cross-compatible models](forthcoming-content) **forthcoming content**
 
