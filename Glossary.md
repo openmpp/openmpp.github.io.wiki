@@ -1,6 +1,6 @@
 [Home](home) > **Glossary**
 
-The following table contains a sorted list of terms used in this wiki, along with a brief explanation of each.
+The following table contains a list of some terms used in this wiki, along with a brief explanation of each.
 
 Term                        | Explanation
 --------------------------- | ----------
@@ -13,7 +13,7 @@ replicate                   | A duplicate of a simulation, with some input param
 MCE                         | See Monte Carlo Error
 Monte Carlo Error           | The uncertainty in aggregate results of a model due to the use of a Random Number Generator to sample distributions.  Monte Carlo Error can be reduced by increasing population size or by averaging a larger number of replicate simulations.
 RNG                         | See Random Number Generator
-Random Number Generator     | A deterministic algorithm which generates a sequence of apparently uncorrelated values which can be used to draw a sample from a statistical distribution
+Random&nbsp;Number&nbsp;Generator     | A deterministic algorithm which generates a sequence of apparently uncorrelated values which can be used to draw a sample from a statistical distribution
 entity                      | An object which participates in a microsimulation model.  An entity can have attributes and can evolve through time as the simulation progresses.
 attribute                   | A characteristic of an entity, such as `age`.
 identity&nbsp;attribute     | An attribute which is identical to a mathematical expression involving other attributes
