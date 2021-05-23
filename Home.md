@@ -111,7 +111,7 @@ Docker is a technology used here to quickly replicate preconfigured operating sy
 
 ### OpenM++ development
 
-This section contains technical information for programmers interested in OpenM++ itself, as opposed to model developers or model users.  It describes how to set up a programming environment to build and modifty OpenM++.
+This section contains technical information for programmers interested in OpenM++ itself, as opposed to model developers or model users.  It describes how to set up a programming environment to build and modify OpenM++.
 
 * [Quick Start for OpenM++ Developers](OpenMpp-Quick-Start-OpenM-Developer)
 * [Setup Development Environment](OpenMpp-Setup-Development-Environment)
@@ -122,7 +122,7 @@ This section contains technical information for programmers interested in OpenM+
 
 ### OpenM++ design
 
-This section contains technical and project information mostly of interest to programmers or system architects.  It mostly dates from the inception and 'alpha' days of the OpenM++ project.  The road map diagram remains somewhat relevant and may be useful for a broad overview of the major components of OpenM++ from the perspective of a programmer or system architect.
+This section contains technical and project information of interest to programmers or system architects.  It dates from the inception and 'alpha' days of the OpenM++ project.  The road map diagram remains somewhat relevant and may be useful for a broad overview of the major components of OpenM++ from the perspective of a programmer or system architect.
 
 **Project Status: production stable since February 2016**
 
@@ -139,7 +139,7 @@ This section contains technical and project information mostly of interest to pr
 
 ### OpenM++ source code
 
-This section contains technical information for programmers interested in OpenM++ itself, as opposed to model developers or model users.  It contains links to the OpenM++ source code and documentation of that source code.
+This section contains technical information for programmers interested in OpenM++ itself, as opposed to model developers or model users.  It contains links to the OpenM++ source code and to the documentation of that source code.
 
 * [GitHub: Run-time and compiler c++ Source code&#8599;](https://github.com/openmpp/main)
 * [Source code documentation: Runtime library&#8599;](https://openmpp.org/libopenm_doxygen/html/index.html)
