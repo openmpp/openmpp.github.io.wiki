@@ -1,7 +1,7 @@
 This is the home of the OpenM++ wiki.
 It consists mostly of links to other topics, organized into sections.
 For a brief description of what OpenM++ is please see the
-[Introduction](#introduction).
+[Introduction](#introduction).  Our [Glossary](glossary) contains brief explanations of terms.
 
 #### Contents
 
@@ -82,7 +82,7 @@ This section describes how to get OpenM++ installed and working on Windows, Linu
 
 Platform-independent information:
 
-* [Model Code](Model-Code): The OpenM++ language and related topics
+* [Model Code](Model-Code): Model source code files and their content
 * [Model Localization](Model-Localization): Translation of model messages
 
 Platform-specific information: 
