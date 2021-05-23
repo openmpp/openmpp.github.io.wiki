@@ -19,11 +19,28 @@ For a brief description of what OpenM++ is please see the
 
 ### Introduction
 
-OpenM++ is an open source microsimulation platform inspired by and compatible with [Modgen&#8599;](http://www.statcan.gc.ca/microsimulation/modgen/modgen-eng.htm). 
-OpenM++, compared to its closed source predecessor, has many advantages like portability, scalability and open source. 
-It is **not** a copy of Modgen, but rather a new, functionally equivalent implementation of the publicly available specification of the Modgen language, with optional enhancements. 
-OpenM++ does not depend on Modgen, does not use Modgen and does not share any source code with Modgen. 
-On the other hand, you can compile and run Modgen models by using OpenM++.  Some changes may be required to make a Modgen model buildable on either Modgen or OpenM++ from the same model source code.
+OpenM++ is an open source platform to develop, use, and deploy microsimulation models.
+Here is a summary of some OpenM++ features:
+
+* open source: OpenM++ and all components are licensed under the very broad MIT license.
+* cross-platform: Model development and use can occur on Windows, Linux, or MacOS.
+* generated UI: A model-specific UI is generated from the model specification.
+* browser-based UI: The UI requires only a browser, and runs on almost any modern browser.
+* cloud-enabled: Models can be deployed to a cloud and accessed remotely over the web, from a browser.
+* high-level language: Model types, parameters, entities, events, tables, etc. are specified using a compact domain-specific language targeted to microsimulation.
+* scalable complexity: From simple 'toy' models to highly complex models.
+* grid-enabled, cloud-enabled: Supports MPI to distribute execution on a small or large computational grid or the cloud.
+* scalable computation: Designed to scale linearly with population size when possible
+* modularity: New events and processes can be easily added to a model, often with no modification to existing model source code.
+* computationally efficient: model code is transformed to C++ which is in turn compiled to a highly efficient executable program
+* replicate support: All tables can have underlying replicate simulations to assess the uncertainty of any cell of any output table.
+* multilingual support: For UI and for model.
+* continuous or discrete time, or a mixture.
+* automation: Models can be controlled by scripts, eg Python or R.
+* import/export: Models and runs can be moved between databases, or to standard formats for upstream input preparation or for downstream analysis.
+
+The OpenM++ language is based on the 
+[Modgen&#8599;](http://www.statcan.gc.ca/microsimulation/modgen/modgen-eng.htm) language developed at Statistics Canada.  Existing Modgen models, with minor modifications to model source code, can work with either Modgen or OpenM++ using the same model source code.
 
 [[back to contents]](#contents)
 
