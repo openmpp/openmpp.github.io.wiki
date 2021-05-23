@@ -1,6 +1,4 @@
-[Home](home)
-
-This is the home topic of the [OpenM++](#introduction) wiki.
+This is the home of the OpenM++ wiki.
 It consists mostly of links to other topics, organized into sections.
 For a brief description of what OpenM++ is please see the
 [Introduction](#introduction).
@@ -14,9 +12,9 @@ For a brief description of what OpenM++ is please see the
 * [Model API](#model-api)
 * [Model scripting](#model-scripting)
 * [Docker](#docker)
-* *for programmers:* [OpenM++ development](#openm++-development)
-* *for programmers:* [OpenM++ design](#openm++-design)
-* *for programmers:* [OpenM++ source code](#openm++-source-code)
+* *for programmers:* [OpenM++ development](#openm-development)
+* *for programmers:* [OpenM++ design](#openm-design)
+* *for programmers:* [OpenM++ source code](#openm-source-code)
 * [Contact us](#contact-us)
 
 ### Introduction
@@ -31,7 +29,7 @@ On the other hand, you can compile and run Modgen models by using OpenM++.  Some
 
 ### Getting started
 
-This section describes how to get OpenM++ installed and working on Windows, Linux, or MacOS, either for model users or for model developers.  The installation kits include a collection of simple illustrative models.  That same collection of models is also present in the cloud, where they can be used from any web browser with no installation required.  For more information on the OpenM++ cloud collection, please [Contact us](#contact-us).
+This section describes how to get OpenM++ installed and working on Windows, Linux, or MacOS, for model users or for model developers.  The installation kits include a collection of simple illustrative models.  That same collection of models is also present in the cloud, where it can be accessed from any web browser, with no installation required.  For more information on the OpenM++ cloud collection, please [Contact us](#contact-us).
 
 * [Download OpenM++ for Windows, Linux or MacOS&#8599;](https://github.com/openmpp/main/releases/latest)
 * **Windows**: [Quick Start for Model Users](Windows-Quick-Start-User)
@@ -89,7 +87,7 @@ The model API provides programmatic access to scenario management, model inputs,
 
 ### Model scripting
 
-The topics in this section illustrate model-based analysis in two different scripting environments: Python and R.  The [Model API](#model-api) is used in these environments to create scenarios, run the model iteratively, and retrieve results for graphical presentation in the environment.
+The topics in this section illustrate model-based analysis in two different scripting environments: Python and R.  The [Model API](#model-api) is used in these environments to create scenarios, run the model iteratively, and retrieve results for graphical presentation in the scripting environment.
 
 * [Run model from Python: simple loop over model parameter](Run-Model-from-Python)
 * [Run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
@@ -101,7 +99,7 @@ The topics in this section illustrate model-based analysis in two different scri
 
 ### Docker
 
-Docker is a technology used here to quickly replicate pre-configured operating system environments with OpenM++ functionality.
+Docker is a technology used here to quickly replicate preconfigured operating system environments containing OpenM++ functionality.
 
 * [Windows: Use Docker to get latest version of OpenM++](Windows-use-Docker)
 * [Linux: Use Docker to get latest version of OpenM++](Linux-use-Docker)
@@ -124,7 +122,7 @@ This section contains technical information for programmers interested in OpenM+
 
 ### OpenM++ design
 
-This section contains information dating from the inception and 'alpha' days of the OpenM++ project, and is mostly of historical interest.  The road map diagram remains relevant and may be useful for a broad overview of the major components of OpenM++ from the perspective of a programmer or system architect.
+This section contains technical and project information mostly of interest to programmers or system architects.  It mostly dates from the inception and 'alpha' days of the OpenM++ project.  The road map diagram remains somewhat relevant and may be useful for a broad overview of the major components of OpenM++ from the perspective of a programmer or system architect.
 
 **Project Status: production stable since February 2016**
 
