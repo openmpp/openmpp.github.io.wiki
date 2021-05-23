@@ -2,8 +2,8 @@
 
 The following table contains a sorted list of terms used in this wiki, along with a brief explanation of each.
 
-Term | Explanation
----- | ----------
+Term      | Explanation
+--------- | ----------
 API     | Application Program Interface, a well-defined set of methods by which one code in one application application can make use of code in another.
 case-based | A microsimulation model consisting of independent cases, each with one or more entities, which are simulated sequentially with no coordination fo time between cases.
 OpenM++ | A platform for developing, running and deploying microsimulation models
