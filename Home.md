@@ -29,8 +29,8 @@ Here is a summary of some OpenM++ features:
 * cloud-enabled: Models can be deployed to a cloud and accessed remotely over the web, from a browser.
 * high-level language: Model types, parameters, entities, events, tables, etc. are specified using a compact domain-specific language targeted to microsimulation.
 * scalable complexity: From simple 'toy' models to highly complex models.
-* grid-enabled, cloud-enabled: Supports MPI to distribute execution on a small or large computational grid or the cloud.
-* scalable computation: Designed to scale linearly with population size when possible
+* grid-enabled, cloud-enabled: Supports MPI to distribute execution to a small or large computational grid or to the cloud.
+* scalable computation: Designed to scale linearly with population size or replicates when possible
 * modularity: New events and processes can be easily added to a model, often with no modification to existing model source code.
 * computationally efficient: model code is transformed to C++ which is in turn compiled to a highly efficient executable program
 * replicate support: All tables can have underlying replicate simulations to assess the uncertainty of any cell of any output table.
