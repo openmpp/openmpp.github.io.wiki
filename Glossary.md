@@ -4,7 +4,7 @@ The following table contains a list of some terms used in this wiki, along with 
 
 Term                        | Explanation
 --------------------------- | ----------
-API                         | Stand for Application Program Interface - a well-defined set of methods by which code in one application can make use of code in another.
+API                         | Short for Application Program Interface, which is a well-defined set of methods by which code in one application can make use of functionality in another.
 case&#8209;based&nbsp;model | A microsimulation model which simulates a set of independent cases, where each case consists of one or more entities, sequentially with no coordination of time between cases.
 OpenM++                     | A platform for developing, running and deploying microsimulation models
 Modgen  | A platform for developing and running microsimulation models on Windows.  Predecessor of OpenM++

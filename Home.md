@@ -1,7 +1,7 @@
 This is the home of the OpenM++ wiki.
 It consists mostly of links to other topics, organized into sections.
 For a brief description of what OpenM++ is please see the
-[Introduction](#introduction).  Our [Glossary](glossary) contains brief explanations of terms.
+[Introduction](#introduction).  Our [Glossary](glossary) contains brief explanations of some of the terms used in this wiki.
 
 #### Contents
 
