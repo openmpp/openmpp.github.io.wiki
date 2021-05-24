@@ -82,10 +82,11 @@ This section describes how to get OpenM++ installed and working on Windows, Linu
 
 Platform-independent information:
 
-* [Model Code](Model-Code): Model source code files and their content
+* [Model Code](Model-Code): Home topic about the OpenM++ language and coding a model
+* [Test Models](Test-Models): The test_models utility to build, run, and compare model results
 * [Model Localization](Model-Localization): Translation of model messages
 
-Platform-specific information: 
+Platform-specific information:
 
 * **Windows**: [Create and Debug Models](Windows-Create-and-Debug-Model)
 * **Linux**: [Create and Debug Models](Linux-Create-and-Debug-Model)
@@ -93,7 +94,6 @@ Platform-specific information:
 
 *Modgen-specific* information:
 
-* **Modgen**: [Create and Debug Models](Modgen-Create-and-Debug-Model)
 * **Modgen**: [Convert case-based model to openM++](Convert-case-based-Model-from-Modgen)
 * **Modgen**: [Convert time-based model to openM++](Convert-time-based-Model-from-Modgen)
 * **Modgen**: [Convert Modgen models and usage of C++ in openM++ code](Convert-Modgen-models-and-usage-of-cpp)
