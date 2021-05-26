@@ -119,7 +119,7 @@ Example of model ini-file:
 ;#
 ;# model parameters
 ;# any scalar model parameter can be specified in [Parameter] section
-;# or as command line argument or in profile_option table
+;# or as command line argument or in profile_option table 
 ;
 [Parameter]
 
@@ -154,8 +154,8 @@ Example of model ini-file:
 ;# if more threads specified then sub-values run in parallel.
 ;#
 ;# for example:
-;#   model.exe -OpenM.SubValues 8
-;#   model.exe -OpenM.SubValues 8 -OpenM.Threads 4
+;#   model.exe -OpenM.SubValues 8 
+;#   model.exe -OpenM.SubValues 8 -OpenM.Threads 4 
 ;#   mpiexec -n 2 model.exe -OpenM.SubValues 31 -OpenM.Threads 7
 ;
 ; Threads = 4
@@ -216,7 +216,7 @@ Example of model ini-file:
 
 ;# run id to restart model run (i.e. after power failure)
 ;
-; RestartRunId =
+; RestartRunId = 
 
 ;# task id is an id of modeling task
 ;# if modeling task id specified then
@@ -235,13 +235,13 @@ Example of model ini-file:
 ;
 ; TaskRunName = run-first-task-with-16-sub-values
 
-;# task "wait":
+;# task "wait": 
 ;# default value: false
 ;# empty value:   true
 ;#
 ;# allow to dynamically append new input data into modeling task
 ;# modeling task not completed automatically
-;# it is waiting until some external script signal:
+;# it is waiting until some external script signal: 
 ;#   UPDATE task_run_lst SET status = 'p' WHERE task_run_id = 1234;
 ;
 ; TaskWait = false
@@ -269,7 +269,7 @@ Example of model ini-file:
 ;# value of scalar parameter(s) can be specified in [Parameter] section (see above)
 ;# or as command line argument -Parameter.Name of model.exe
 ;#
-;# if IdParameterValue is true
+;# if IdParameterValue is true 
 ;# then scalar parameter(s) value is enum id's, default: enum code
 ;# default value: false
 ;# empty value:   true
@@ -298,15 +298,9 @@ Example of model ini-file:
 ; ProgressStep = 1000
 
 ;# language to display output messages
-;# default: set in Windows Control Panel or by Linux LANG
+;# default: set in Windows Control Panel or by Linux LANG 
 ;
 ; MessageLanguage = en-CA
-
-;# if true then log model version info
-;# default value: false
-;# empty value:   true
-;
-; Version = false
 
 ;# process run stamp, default: log file time stamp
 ;# use it to find model run(s) in run_lst table
@@ -328,7 +322,7 @@ Example of model ini-file:
 ; LogToStampedFile = false      ; log to "stamped" file
 ; LogUseTimeStamp  = false      ; use time-stamp in log "stamped" file name
 ; LogUsePidStamp   = false      ; use pid-stamp in log "stamped" file name
-; LogFilePath      = model.log  ; log file path, default = current/dir/modelExeName.log
+; LogFilePath      = model.log  ; log file path, default = current/dir/modelExeName.log 
 ; LogNoMsgTime     = false      ; if true then do not prefix log messages with date-time
 ; LogSql           = false      ; debug only: log sql statements
 
@@ -373,7 +367,7 @@ Example of model ini-file:
 ;#
 ;# Ouput tables suppression.
 ;#
-;# It can be in one of the two forms:
+;# It can be in one of the two forms: 
 ;#   Suppress = ATable,BTable,Group1,Group2
 ;# Or:
 ;#   Retain   = ATable,BTable,Group1,Group2
@@ -433,8 +427,8 @@ Example of model ini-file:
 ;# SubValues option can be:
 ;#   range:        SubValues.Age [1,4]
 ;#   list of id's: SubValues.Age 2,1,4,3
-;#   bit mask:     SubValues.Age x0F
-;#   single id:    SubValues.Age 7
+;#   bit mask:     SubValues.Age x0F 
+;#   single id:    SubValues.Age 7 
 ;#   default id:   SubValues.Age default
 ;#
 ;# if you running:
