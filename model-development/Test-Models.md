@@ -7,18 +7,22 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * **Windows** [Quick start](#windows-quick-start)
 * **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Concepts](#concepts)
-* [Usage](#usage)
-* [Example 1](#example1): Preparation
-* [Example 2](#example2): Creating the first set of reference outputs
+* [Output - Report](#output-report)
+* [Output - Files](#output-files)
+* [Control - Options](#control-options)
+* [Control - Files](#control-files)
+* [Example 1](#example1): Run preparation
+* [Example 2](#example2): Creating the first set of Reference outputs
 * [Example 3](#example3): Comparing results across platforms - Windows vs. Linux
 * [Example 4](#example4): Comparing results across platforms - OpenM++ vs. Modgen
 * [Example 5](#example5): Comparing results after a model code change
-* [Example 6](#example6): Updating the reference outputs
-* [Example 7](#example7): Routine test of a model using Debug mode
+* [Example 6](#example6): Updating the Reference outputs
+* [Example 7](#example7): Test a model using Debug mode
 
 ### Introduction
 
 ** This section is under construction **
+
 The test_models utility builds, runs, and compares results for different versions of the same model, or for the same model built on different platforms.  It can process multiple models in a single invocation and can compare OpenM++ and Modgen versions of cross-compatible models.  It can play a useful role during incremental model development, and for quality assurance.  
 
 It is more powerful, designed to integrate with a model development workflow, and much more efficient. It is efficient enough that it can be used routinely in model development workflow cycles, even for large models (using a small sized Default simulation).  I use it perhaps 3-4 times per hour or more when doing any model development.
@@ -232,11 +236,47 @@ Output should be similar to the following:
 
 **Forthcoming content**
 
+#### Run version - Current or Reference 
+
+**Forthcoming content**
+
+#### Run flavour - Windows, Linux, MacOS, Modgen
+
+**Forthcoming content**
+
+#### Output comparison and digests
+
+**Forthcoming content**
+
 [[back to topic contents]](#topic-contents)
 
-### Usage
+### Output - Report
 
-The test_models utility is a Perl script in the `OM_ROOT/Perl/test_models.pl`.  For the convenience of Windows users who may not have Perl installed, a stand-alone compiled version is in the `OM_ROOT/bin/test_models.exe`.
+`test_models` produces two kinds of outputs: A report it writes to the command window where it was invoked, and files written which record and persist information about the model runs it performed.
+
+[[back to topic contents]](#topic-contents)
+
+### Output - Files
+
+`test_models` produces two kinds of outputs: A report it writes to the command window where it was invoked, and files written which record and persist information about the model runs it performed.
+
+[[back to topic contents]](#topic-contents)
+
+### Control - Options
+
+`test_model` operation is controlled mainly by command-line options, but also by the presence and contents of specially-named files in the model folder.
+
+`test_models` displays a complete list of available options when invoked with the -h option, as follows:
+
+**Forthcoming content**
+
+[[back to topic contents]](#topic-contents)
+
+### Control - Files
+
+`test_model` operation is controlled mainly by command-line options, but also by the presence and contents of specially-named files in the model folder.
+
+`test_models` displays a complete list of available options when invoked with the -h option, as follows:
 
 **Forthcoming content**
 
