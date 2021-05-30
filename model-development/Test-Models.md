@@ -58,7 +58,7 @@ Test_models can run and process a single model, or multiple models in subfolders
 #### 1. Verify installation of `test_models` (Windows)
 
 A Windows executable version of `test_models` is distributed with OpenM++ at `OM_ROOT/bin/test_models.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.
-To test installation and operation of `test_models`, open a command prompt in Windows, change the current directory to `OM_ROOT\bin`, and type the command
+To test installation and operation of `test_models`, open a command prompt, change the current directory to `OM_ROOT\bin`, and type the command
 
 `test_models -v`
 
@@ -85,7 +85,7 @@ Output should be similar to the following:
 ````text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
-        --newref                    replace reference results with current
+        --newref                    replace Reference results with Current results
         --noompp                    skip OpenM++ build and run
         --nomodgen                  skip Modgen build and run
         --nocomp                    skip flavour comparison
@@ -153,12 +153,10 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
 
 ### Linux or MacOS Quick Start
 
-The intructions in this subtopic also apply to MacOS.
-
 #### 1. Verify installation of `test_models` (Linux, MacOS)
 
 `test_models` is a Perl script distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`, where `OM_ROOT` stands for the OpenM++ installation directory.
-To test installation and operation of `test_models`, open a command prompt in Windows, change the current directory to `OM_ROOT\bin`, and type the command
+To test installation and operation of `test_models`, open a command prompt, change the current directory to `OM_ROOT\Perl`, and type the command
 
 `perl test_models.pl -v`
 
@@ -166,7 +164,7 @@ Output should be similar to the following:
 
 `test_models version 2.0`
 
-Depending on your operating system version and installation history, Perl may ask you to install missing Perl components required by `test_models`.  If so, it will name them explcitly when you invoke `test_models.pl`.
+Depending on your operating system version and installation history, Perl may ask you to install missing Perl components required by `test_models.pl`.  If so, it will name them explictly when you invoke `test_models.pl`.
 
 #### 2. Display `test_models` options (Linux, MacOS)
 
@@ -179,7 +177,7 @@ Output should be similar to the following:
 ````text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
-        --newref                    replace reference results with current
+        --newref                    replace Reference results with Current results
         --noompp                    skip OpenM++ build and run
         --nomodgen                  skip Modgen build and run
         --nocomp                    skip flavour comparison
