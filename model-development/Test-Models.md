@@ -131,7 +131,7 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths: modgen: Run model using RiskPaths.ini
              RiskPaths: modgen: Convert outputs (7 digits of precision)
              RiskPaths: modgen: Create digests of current outputs
-             RiskPaths: modgen: No reference outputs - create using current outputs.
+             RiskPaths: modgen: No Reference outputs - create using Current outputs.
              RiskPaths: modgen: Current vs. Reference:   9 the same (of 9)
              RiskPaths:
              RiskPaths: ompp-win: Build and publish model and Default scenario
@@ -139,7 +139,7 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths: ompp-win: Run model using RiskPaths.ini
              RiskPaths: ompp-win: Convert outputs (7 digits of precision)
              RiskPaths: ompp-win: Create digests of current outputs
-             RiskPaths: ompp-win: No reference outputs - create using current outputs.
+             RiskPaths: ompp-win: No Reference outputs - create using Current outputs.
              RiskPaths: ompp-win: Current vs. Reference:   9 the same (of 9)
              RiskPaths:
              RiskPaths:     Flavour comparisons:
@@ -222,7 +222,7 @@ Output should be similar to the following:
              RiskPaths: ompp-linux: Run model using RiskPaths.ini
              RiskPaths: ompp-linux: Convert outputs (7 digits of precision)
              RiskPaths: ompp-linux: Create digests of current outputs
-             RiskPaths: ompp-linux: No reference outputs - create using current outputs.
+             RiskPaths: ompp-linux: No Reference outputs - create using Current outputs.
              RiskPaths: ompp-linux: Current vs. Reference:   9 the same (of 9)
 ````
 
