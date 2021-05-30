@@ -58,7 +58,7 @@ Test_models can run and process a single model, or multiple models in subfolders
 #### 1. Verify installation of `test_models` (Windows)
 
 A Windows executable version of `test_models` is distributed with OpenM++ at `OM_ROOT/bin/test_models.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.
-To test installation and operation of `test_models`, open a command prompt, change the current directory to `OM_ROOT\bin`, and type the command
+To test installation and operation of `test_models`, open a command prompt, change the current directory to `OM_ROOT/bin`, and type the command
 
 `test_models -v`
 
@@ -131,7 +131,7 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths: modgen: Run model using RiskPaths.ini
              RiskPaths: modgen: Convert outputs (7 digits of precision)
              RiskPaths: modgen: Create digests of current outputs
-             RiskPaths: modgen: No Reference outputs - create using Current outputs.
+             RiskPaths: modgen: No Reference outputs - create using Current outputs
              RiskPaths: modgen: Current vs. Reference:   9 the same (of 9)
              RiskPaths:
              RiskPaths: ompp-win: Build and publish model and Default scenario
@@ -139,14 +139,14 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths: ompp-win: Run model using RiskPaths.ini
              RiskPaths: ompp-win: Convert outputs (7 digits of precision)
              RiskPaths: ompp-win: Create digests of current outputs
-             RiskPaths: ompp-win: No Reference outputs - create using Current outputs.
+             RiskPaths: ompp-win: No Reference outputs - create using Current outputs
              RiskPaths: ompp-win: Current vs. Reference:   9 the same (of 9)
              RiskPaths:
              RiskPaths:     Flavour comparisons:
              RiskPaths:
              RiskPaths: ompp-win vs. modgen:      Reference:   9 the same (of 9)
              RiskPaths:
-             RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)````
+             RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)
 ````
 
 [[back to topic contents]](#topic-contents)
