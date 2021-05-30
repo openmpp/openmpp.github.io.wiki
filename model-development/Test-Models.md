@@ -4,7 +4,8 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 
 #### Topic contents
 * [Introduction](#introduction)
-* [Quick start](#quick-start)
+* **Windows** [Quick start](#windows-quick-start)
+* **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Concepts](#concepts)
 * [Usage](#usage)
 * [Example 1](#example1): Preparation
@@ -17,6 +18,7 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 
 ### Introduction
 
+** This section is under construction **
 The test_models utility builds, runs, and compares results for different versions of the same model, or for the same model built on different platforms.  It can process multiple models in a single invocation and can compare OpenM++ and Modgen versions of cross-compatible models.  It can play a useful role during incremental model development, and for quality assurance.  
 
 It is more powerful, designed to integrate with a model development workflow, and much more efficient. It is efficient enough that it can be used routinely in model development workflow cycles, even for large models (using a small sized Default simulation).  I use it perhaps 3-4 times per hour or more when doing any model development.
@@ -51,7 +53,7 @@ Test_models can run and process a single model, or multiple models in subfolders
 
 [[back to topic contents]](#topic-contents)
 
-### Quick Start
+### Windows Quick Start
 
 #### Verify installation of `test_models` (Windows)
 
@@ -64,33 +66,19 @@ Output should be similar to the following:
 
 `test_models version 2.0`
 
-`test_models` is written in the Perl language, and distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`.  Examples in this topic invoke `test_models` using the Perl interpreter from the `OM_ROOT/Perl` directory, eg
+`test_models` is written in the Perl language, and distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`.  Most examples in this topic invoke `test_models` using the Perl interpreter from the `OM_ROOT/Perl` directory, eg
 
 `perl test_models.pl -v`
 
-On Windows, unless you have Perl and the required Perl components installed, it is simpler to invoke the executable version of `test_models` from `OM_ROOT/bin` irectory with a corresponding command like
+On Windows, unless you have Perl and the required Perl components installed, invoke the executable version of `test_models` from the `OM_ROOT/bin` directory with a corresponding command like
 
 `test_models -v`
 
+#### Display `test_models` options (Windows)
 
-#### Verify installation of `test_models` (Linux, MacOS)
+From the `OM_ROOT/bin` directory, type the command
 
-`test_models` is a Perl script distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`, where `OM_ROOT` stands for the OpenM++ installation directory.
-To test installation and operation of `test_models`, open a command prompt in Windows, change the current directory to `OM_ROOT\bin`, and type the command
-
-`perl test_models.pl -v`
-
-Output should be similar to the following:
-
-`test_models version 2.0`
-
-Depending on your operating system version and installation history, Perl may ask you to install missing Perl components required by `test_models`.  If so, it will name them explcitly when you invole `test_models.pl`.
-
-#### Display `test_models` options
-
-Type the command
-
-`perl test_models.pl -h`
+`test_models -h`
 
 Output should be similar to the following:
 
@@ -124,7 +112,7 @@ test_models [-hmv] [long options...] model...
 
 #### Run `test_models` on the RiskPaths model (Windows)
 
-On Windows, from the `OM_ROOT/bin` directory, type the command
+From the `OM_ROOT/bin` directory, type the command
 
 `test_models -m ../models RiskPaths`
 
@@ -160,9 +148,65 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths:
              RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)````
 
+
+[[back to topic contents]](#topic-contents)
+
+### Linux or MacOS Quick Start
+
+The intructions in this subtopic also apply to MacOS.
+
+#### Verify installation of `test_models` (Linux, MacOS)
+
+`test_models` is a Perl script distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`, where `OM_ROOT` stands for the OpenM++ installation directory.
+To test installation and operation of `test_models`, open a command prompt in Windows, change the current directory to `OM_ROOT\bin`, and type the command
+
+`perl test_models.pl -v`
+
+Output should be similar to the following:
+
+`test_models version 2.0`
+
+Depending on your operating system version and installation history, Perl may ask you to install missing Perl components required by `test_models`.  If so, it will name them explcitly when you invoke `test_models.pl`.
+
+#### Display `test_models` options (Linux, MacOS)
+
+From the `OM_ROOT/Perl` directory, type the command
+
+`perl test_models.pl -h`
+
+Output should be similar to the following:
+
+````text
+test_models [-hmv] [long options...] model...
+        -m STR --models_root STR    directory containing models (default is .)
+        --newref                    replace reference results with current
+        --noompp                    skip OpenM++ build and run
+        --nomodgen                  skip Modgen build and run
+        --nocomp                    skip flavour comparison
+        --allfiles                  report all unique and different files
+        --timing                    report timing information of various steps
+        --nosteps                   skip reporting which step is being
+                                    performed
+        --config STR                build configuration: debug or
+                                    release(default)
+        --ini STR                   OpenM++ model ini file to pass to model
+                                    (in model root, default is
+                                    test_models.ini if present)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --significant_digits INT    significant digits (default 7)
+        -h --help                   print usage message and exit
+        -v --version                print version and exit
+        --clean                     remove all build files after run
+        --windows_platform STR      Windows platform: x64(default) or Win32
+        --modgen_platform STR       Modgen platform: Win32(default) or x64
+        --nounroundedtables         suppress creation of unrounded versions
+                                    of tables
+````
+
 #### Run `test_models` on the RiskPaths model (Linux, MacOS)
 
-On Linux or MacOS, from the `OM_ROOT/Perl` directory, type the command
+From the `OM_ROOT/Perl` directory, type the command
 
 `perl test_models.pl -m ../models RiskPaths`
 
