@@ -112,7 +112,7 @@ test_models [-hmv] [long options...] model...
 
 #### 3. Run `test_models` on the RiskPaths model (Windows)
 
-From the `OM_ROOT\bin` directory, type the command
+From the `OM_ROOT/bin` directory, type the command
 
 `test_models -m ../models RiskPaths`
 
@@ -147,7 +147,7 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths: ompp-win vs. modgen:      Reference:   9 the same (of 9)
              RiskPaths:
              RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)````
-
+````
 
 [[back to topic contents]](#topic-contents)
 
