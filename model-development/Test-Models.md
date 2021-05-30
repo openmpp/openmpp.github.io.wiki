@@ -55,7 +55,7 @@ Test_models can run and process a single model, or multiple models in subfolders
 
 ### Windows Quick Start
 
-#### Verify installation of `test_models` (Windows)
+#### 1. Verify installation of `test_models` (Windows)
 
 A Windows executable version of `test_models` is distributed with OpenM++ at `OM_ROOT/bin/test_models.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.
 To test installation and operation of `test_models`, open a command prompt in Windows, change the current directory to `OM_ROOT\bin`, and type the command
@@ -74,7 +74,7 @@ On Windows, unless you have Perl and the required Perl components installed, inv
 
 `test_models -v`
 
-#### Display `test_models` options (Windows)
+#### 2. Display `test_models` options (Windows)
 
 From the `OM_ROOT/bin` directory, type the command
 
@@ -110,9 +110,9 @@ test_models [-hmv] [long options...] model...
                                     of tables
 ````
 
-#### Run `test_models` on the RiskPaths model (Windows)
+#### 3. Run `test_models` on the RiskPaths model (Windows)
 
-From the `OM_ROOT/bin` directory, type the command
+From the `OM_ROOT\bin` directory, type the command
 
 `test_models -m ../models RiskPaths`
 
@@ -155,7 +155,7 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
 
 The intructions in this subtopic also apply to MacOS.
 
-#### Verify installation of `test_models` (Linux, MacOS)
+#### 1. Verify installation of `test_models` (Linux, MacOS)
 
 `test_models` is a Perl script distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`, where `OM_ROOT` stands for the OpenM++ installation directory.
 To test installation and operation of `test_models`, open a command prompt in Windows, change the current directory to `OM_ROOT\bin`, and type the command
@@ -168,7 +168,7 @@ Output should be similar to the following:
 
 Depending on your operating system version and installation history, Perl may ask you to install missing Perl components required by `test_models`.  If so, it will name them explcitly when you invoke `test_models.pl`.
 
-#### Display `test_models` options (Linux, MacOS)
+#### 2. Display `test_models` options (Linux, MacOS)
 
 From the `OM_ROOT/Perl` directory, type the command
 
@@ -204,7 +204,7 @@ test_models [-hmv] [long options...] model...
                                     of tables
 ````
 
-#### Run `test_models` on the RiskPaths model (Linux, MacOS)
+#### 3. Run `test_models` on the RiskPaths model (Linux, MacOS)
 
 From the `OM_ROOT/Perl` directory, type the command
 
