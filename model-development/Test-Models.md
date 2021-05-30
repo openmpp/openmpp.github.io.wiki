@@ -1,9 +1,11 @@
 [Home](home) > **Test Models**
 
-This topic contains detailed information about the OpenM++ `test_models` utility, which can build, run, and compare model results across platforms, or between different versions of the same model during incremental development.
+This topic contains detailed information about the OpenM++ `test_models` utility.  `test_models` builds, runs, and compares results for different versions of the same model, or for the same model built on different platforms..
 
 #### Topic contents
 * [Introduction](#introduction)
+* [Quick start](#quick-start)
+* [Concepts](#concepts)
 * [Usage](#usage)
 * [Example 1](#example1): Preparation
 * [Example 2](#example2): Creating the first set of reference outputs
@@ -15,9 +17,11 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 
 ### Introduction
 
-Test_models can be thought of as a distant descendant of comparedb.pl but was developed independently.  It is more powerful, designed to integrate with a model development workflow, and much more efficient. It is efficient enough that it can be used routinely in model development workflow cycles, even for large models (using a small sized Default simulation).  I use it perhaps 3-4 times per hour or more when doing any model development.
+The test_models utility builds, runs, and compares results for different versions of the same model, or for the same model built on different platforms.  It can process multiple models in a single invocation and can compare OpenM++ and Modgen versions of cross-compatible models.  It can play a useful role during incremental model development, and for quality assurance.  
 
-When used routinely to assess the effects of incremental model changes, test_models can help to identify bugs in model logic.  It highlights when model changes have unexpected effects in model outputs (all cells of all tables).
+It is more powerful, designed to integrate with a model development workflow, and much more efficient. It is efficient enough that it can be used routinely in model development workflow cycles, even for large models (using a small sized Default simulation).  I use it perhaps 3-4 times per hour or more when doing any model development.
+
+When used routinely to assess the effects of incremental model changes, test_models can help to identify bugs in model logic.  It highlights when model changes have unexpected effects in model outputs, by comparing all cells of all output tables between the Current run and the Reference run.
 
 It also works with Linux and MacOS, and we use it to compare outputs of ompp model versions across platforms.  Such differences are rare, and are typically caused by errors in model logic (often due to bad C++ code in models, eg use of uninitialized variables).
 
@@ -44,6 +48,147 @@ Test_models also notes some tombstone information about each set of outputs, eg 
 Test_models has evolved significantly since the first version, and that evolution continues.  It contains some older code which predates the creation of our ompp tools dbcopy and oms.  Instead, test-models reads directly from an ompp DB.  That older code should be converted to use the utilities, and respect the layered ompp architecture.
 
 Test_models can run and process a single model, or multiple models in subfolders of a ‘models’ folder.  This is useful to test changes to ompp, and not typically useful for model developers.
+
+[[back to topic contents]](#topic-contents)
+
+### Quick Start
+
+#### Verify installation of `test_models` (Windows)
+
+A Windows executable version of `test_models` is distributed with OpenM++ at `OM_ROOT/bin/test_models.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.
+To test installation and operation of `test_models`, open a command prompt in Windows, change the current directory to `OM_ROOT\bin`, and type the command
+
+`test_models -v`
+
+Output should be similar to the following:
+
+`test_models version 2.0`
+
+`test_models` is written in the Perl language, and distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`.  Examples in this topic invoke `test_models` using the Perl interpreter from the `OM_ROOT/Perl` directory, eg
+
+`perl test_models.pl -v`
+
+On Windows, unless you have Perl and the required Perl components installed, it is simpler to invoke the executable version of `test_models` from `OM_ROOT/bin` irectory with a corresponding command like
+
+`test_models -v`
+
+
+#### Verify installation of `test_models` (Linux, MacOS)
+
+`test_models` is a Perl script distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`, where `OM_ROOT` stands for the OpenM++ installation directory.
+To test installation and operation of `test_models`, open a command prompt in Windows, change the current directory to `OM_ROOT\bin`, and type the command
+
+`perl test_models.pl -v`
+
+Output should be similar to the following:
+
+`test_models version 2.0`
+
+Depending on your operating system version and installation history, Perl may ask you to install missing Perl components required by `test_models`.  If so, it will name them explcitly when you invole `test_models.pl`.
+
+#### Display `test_models` options
+
+Type the command
+
+`perl test_models.pl -h`
+
+Output should be similar to the following:
+
+````text
+test_models [-hmv] [long options...] model...
+        -m STR --models_root STR    directory containing models (default is .)
+        --newref                    replace reference results with current
+        --noompp                    skip OpenM++ build and run
+        --nomodgen                  skip Modgen build and run
+        --nocomp                    skip flavour comparison
+        --allfiles                  report all unique and different files
+        --timing                    report timing information of various steps
+        --nosteps                   skip reporting which step is being
+                                    performed
+        --config STR                build configuration: debug or
+                                    release(default)
+        --ini STR                   OpenM++ model ini file to pass to model
+                                    (in model root, default is
+                                    test_models.ini if present)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --significant_digits INT    significant digits (default 7)
+        -h --help                   print usage message and exit
+        -v --version                print version and exit
+        --clean                     remove all build files after run
+        --windows_platform STR      Windows platform: x64(default) or Win32
+        --modgen_platform STR       Modgen platform: Win32(default) or x64
+        --nounroundedtables         suppress creation of unrounded versions
+                                    of tables
+````
+
+#### Run `test_models` on the RiskPaths model (Windows)
+
+On Windows, from the `OM_ROOT/bin` directory, type the command
+
+`test_models -m ../models RiskPaths`
+
+If Modgen is installed, `test_models` will build and run both the OpenM++ and the Modgen version af RiskPaths, and compare their results.  Output should be similar to the following:
+
+````text
+             =========================
+              test_models 2.0
+             =========================
+
+             Testing: RiskPaths
+             modgen settings: version=12,1,3,0 (2019-12-19 20:31 GMT) platform=Win32 configuration=release
+             ompp-win settings: compiler=omc.exe (2021-05-28 02:28 GMT) platform=x64 configuration=release
+
+             RiskPaths: modgen: Build model and prepare Default scenario
+             RiskPaths: modgen: Run model using RiskPaths.ini
+             RiskPaths: modgen: Convert outputs (7 digits of precision)
+             RiskPaths: modgen: Create digests of current outputs
+             RiskPaths: modgen: No reference outputs - create using current outputs.
+             RiskPaths: modgen: Current vs. Reference:   9 the same (of 9)
+             RiskPaths:
+             RiskPaths: ompp-win: Build and publish model and Default scenario
+  warning => RiskPaths: ompp-win: 10 build warning(s) - see RiskPaths/test_models/current/ompp-win/logs/build.log
+             RiskPaths: ompp-win: Run model using RiskPaths.ini
+             RiskPaths: ompp-win: Convert outputs (7 digits of precision)
+             RiskPaths: ompp-win: Create digests of current outputs
+             RiskPaths: ompp-win: No reference outputs - create using current outputs.
+             RiskPaths: ompp-win: Current vs. Reference:   9 the same (of 9)
+             RiskPaths:
+             RiskPaths:     Flavour comparisons:
+             RiskPaths:
+             RiskPaths: ompp-win vs. modgen:      Reference:   9 the same (of 9)
+             RiskPaths:
+             RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)````
+
+#### Run `test_models` on the RiskPaths model (Linux, MacOS)
+
+On Linux or MacOS, from the `OM_ROOT/Perl` directory, type the command
+
+`perl test_models.pl -m ../models RiskPaths`
+
+Output should be similar to the following:
+
+````text
+             =========================
+              test_models 2.0 
+             =========================
+              
+             Testing: RiskPaths
+             ompp-linux settings: compiler=omc (2021-05-29 16:47 GMT) configuration=release
+              
+             RiskPaths: ompp-linux: Build and publish model and Default scenario
+             RiskPaths: ompp-linux: Run model using RiskPaths.ini
+             RiskPaths: ompp-linux: Convert outputs (7 digits of precision)
+             RiskPaths: ompp-linux: Create digests of current outputs
+             RiskPaths: ompp-linux: No reference outputs - create using current outputs.
+             RiskPaths: ompp-linux: Current vs. Reference:   9 the same (of 9)
+````
+
+[[back to topic contents]](#topic-contents)
+
+### Concepts
+
+**Forthcoming content**
 
 [[back to topic contents]](#topic-contents)
 
