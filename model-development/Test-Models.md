@@ -7,10 +7,10 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * **Windows** [Quick start](#windows-quick-start)
 * **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Concepts](#concepts)
-* [Output - Report](#output-report)
-* [Output - Files](#output-files)
-* [Control - Options](#control-options)
-* [Control - Files](#control-files)
+* [Output - Report](#output---report)
+* [Output - Files](#output---files)
+* [Control - Options](#control---options)
+* [Control - Files](#control---files)
 * [Example 1](#example1): Run preparation
 * [Example 2](#example2): Creating the first set of Reference outputs
 * [Example 3](#example3): Comparing results across platforms - Windows vs. Linux
@@ -21,7 +21,7 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 
 ### Introduction
 
-** This section is under construction **
+*** under construction ***
 
 The test_models utility builds, runs, and compares results for different versions of the same model, or for the same model built on different platforms.  It can process multiple models in a single invocation and can compare OpenM++ and Modgen versions of cross-compatible models.  It can play a useful role during incremental model development, and for quality assurance.  
 
@@ -234,23 +234,25 @@ Output should be similar to the following:
 
 ### Concepts
 
-**Forthcoming content**
+*** under construction ***
 
 #### Run version - Current or Reference 
 
-**Forthcoming content**
+*** under construction ***
 
 #### Run flavour - Windows, Linux, MacOS, Modgen
 
-**Forthcoming content**
+*** under construction ***
 
 #### Output comparison and digests
 
-**Forthcoming content**
+*** under construction ***
 
 [[back to topic contents]](#topic-contents)
 
 ### Output - Report
+
+*** under construction ***
 
 `test_models` produces two kinds of outputs: A report it writes to the command window where it was invoked, and files written which record and persist information about the model runs it performed.
 
@@ -258,39 +260,41 @@ Output should be similar to the following:
 
 ### Output - Files
 
+*** under construction ***
+
 `test_models` produces two kinds of outputs: A report it writes to the command window where it was invoked, and files written which record and persist information about the model runs it performed.
 
 [[back to topic contents]](#topic-contents)
 
 ### Control - Options
 
+*** under construction ***
+
 `test_model` operation is controlled mainly by command-line options, but also by the presence and contents of specially-named files in the model folder.
 
 `test_models` displays a complete list of available options when invoked with the -h option, as follows:
-
-**Forthcoming content**
 
 [[back to topic contents]](#topic-contents)
 
 ### Control - Files
 
+*** under construction ***
+
 `test_model` operation is controlled mainly by command-line options, but also by the presence and contents of specially-named files in the model folder.
 
 `test_models` displays a complete list of available options when invoked with the -h option, as follows:
-
-**Forthcoming content**
 
 [[back to topic contents]](#topic-contents)
 
 ### Example 1
 
-**Forthcoming content**
+*** under construction ***
 
 [[back to topic contents]](#topic-contents)
 
 ### Example 2
 
-**Forthcoming content**
+*** under construction ***
 
 [[back to topic contents]](#topic-contents)
 
