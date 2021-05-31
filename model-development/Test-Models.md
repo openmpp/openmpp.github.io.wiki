@@ -254,11 +254,13 @@ This section describes the command line options of `test_models`, including defa
 
 * [Syntax](#syntax): The syntax of test_models arguments
 * [Models](#models): The models to process 
-* [Actions](#actions): The actions to perform on the model
-* [Verbosity](#verbosity): The level of detail of output
-* [Build options](#build-options): How the model is built
-* [Run options](#run-options): How the model is run
-* [Other options](#other-options): Other options
+* [Actions](#actions): The actions to perform on a model
+* [Verbosity](#verbosity): The level of report detail
+* [Build](#build): How a model is built
+* [Run](#run): How a model is run
+* [Digests](#digests): How result digests are generated
+* [Other](#other): Other options
+* [Deprecated](#other): Deprecated options
 
 sections.  A complete list of options is displayed by issuing the command
 
@@ -400,7 +402,7 @@ If no models are specified on the command line, `test_models` will process **All
 
 Unless instructed otherwise, `test_models` builds and runs all available 'flavours' of a model on the current operating system.  On Windows, two flavours are available: OpenM++ and Modgen (if installed).  On Linux and MacOS, the only available flavour is OpenM++.  After building and running each flavour, `test_models` compares Current results to existing Reference results.  If there are no Reference results, `test_models` creates them by copying Current results.  After completing all flavours for a model, `test_models` compares results for other flavours (if present) to results for the OpenM++ flavour on the current operating system.
 
-This default behaviour can be modified by command options as follows:
+This default behaviour can be modified by the following command options:
 
 * `--newref` For each flavour in this invocation, discard all Reference results and replace them with Current results
 * `--noompp` Suppress processing the OpenM++ flavour
@@ -439,19 +441,19 @@ In this invocation, the RiskPaths model was neither built nor run. `test_models`
 
 #### Verbosity
 
-Unless instructed otherwise, `test_models` reports which step it is processing,  It does not report the elapsed time of each step.  When comparing results, `test_models` reports file counts and outputs by name the first five differing or orphaned files.
+Unless instructed otherwise, `test_models` reports which step it is processing,  It does not report the elapsed time of each step.  When comparing results, `test_models` reports file counts and reports by name the first five differing or orphaned files.
 
-This default behaviour can be modified by command options as follows:
+This default behaviour can be modified by the following command options:
 
-* `--allfiles` Report each unique and differing file by name, not just the first five
-* `--timing` Also report the elapsed time for eact step
-* `--nosteps` Suppress lines telling which step is being processed
+* `--allfiles` Report each differing and orphaned file by name, not just the first five
+* `--timing` Also report the elapsed time for each step
+* `--nosteps` Don't report which step is being processed
 
 For example, on Windows, the command
 
 `perl test_models.pl -m ../models --nomodgen --nocomp --timing --allfiles --significant_digits 8 OzProj`
 
-instructs `test_models` to build and run just the OpenM++ version of OzProj, suppress the flavour comparison output, report elapsed time of each step, and report every differing file by name, not just the first five.  For illustrative purposes, this invocation also changes the number of significant digits used to construct digests from 7 to 8 to deliberately produce differences between Current and Reference results.  Output is similar to the following:
+instructs `test_models` to build and run just the OpenM++ version of OzProj, suppress the flavour comparison output, report elapsed time of each step, and report every differing file by name, not just the first five.  For illustrative purposes, this invocation also changes the number of significant digits used to construct digests from 7 to 8 to deliberately produce differences between Current and Reference OzProj results.  Output is similar to the following:
 
 ````text
              =========================
@@ -487,23 +489,71 @@ The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` is described elswhe
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
-#### Build options
+#### Build
 
 *** under construction ***
+
+Unless instructed otherwise, ...
+
+This default behaviour can be modified by the following command options:
+
+* `--config` Build configuration: debug or release(default)
+* `--mpi_processes` Build MPI version (default 0, means no MPI)
+* `--windows_platform` Windows platform: x64(default) or Win32
+
+For example, ...
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
-#### Run options
+#### Run
 
 *** under construction ***
+
+Unless instructed otherwise, ...
+
+This default behaviour can be modified by the following command options:
+
+* `--ini` OpenM++ model ini file to pass to model
+* `--mpi_processes` Number of mpi processes to launch
+* `--clean` remove all build files after run
+
+For example, ...
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
-#### Other options
+#### Digests
 
 *** under construction ***
+
+Unless instructed otherwise, ...
+
+This default behaviour can be modified by the following command options:
+
+* `--significant_digits` The number pof sigificant digits
+
+For example, ...
+
+[[back to command options]](#control---command-options)  
+[[back to topic contents]](#topic-contents)
+
+#### Miscellaneous
+
+*** under construction ***
+
+* `--help` report usage message and exit
+* `--version` report test_models version and exit
+
+[[back to command options]](#control---command-options)  
+[[back to topic contents]](#topic-contents)
+
+#### Deprecated
+
+*** under construction ***
+
+* `--modgen_platform` Modgen platform: Win32(default) or x64
+* `--nounroundedtables` suppress creation of unrounded versions of tables
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
