@@ -296,7 +296,7 @@ test_models [-hmv] [long options...] model...
 
 Arguments to `test_models` consist of a series of options followed by a list of models to process.  Either or both may be empty, in which case default values are used.  An option starts with `--` followed immediately by the option name.  Some options may be followed by an option value.  Some options have a synonymous short form consisting of a single `-` followed imediately by a single letter.
 
-[[back to command options]](#control---command-options)
+[[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Models
@@ -393,7 +393,7 @@ On Windows with Modgen installed, output would be similar to:
 
 If no models are specified on the command line, `test_models` will process **All** subfolders of the models root.
 
-[[back to command options]](#control---command-options)
+[[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Actions
@@ -434,7 +434,7 @@ would process the RiskPaths model, but skip build and run of both Windows flavou
 
 In this invocation, the RiskPaths model was neither built nor run. `test_models` detected the presence of Current and Reference results for two other flavours (Modgen and OpenM++ on Linux), and compared them to results from OpenM++ on Windows which were present from a previous invocation of `test_models`.  Incidentally, because `test_models` uses digests to compare results, comparing all results between two flavours is almost instantaneous, even for models with many tables or with very large tables.
 
-[[back to command options]](#control---command-options)
+[[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Verbosity
@@ -484,28 +484,28 @@ DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           PersonY
 
 The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` is described elswhere in this topic.
 
-[[back to command options]](#control---command-options)
+[[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Build options
 
 *** under construction ***
 
-[[back to command options]](#control---command-options)
+[[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Run options
 
 *** under construction ***
 
-[[back to command options]](#control---command-options)
+[[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Other options
 
 *** under construction ***
 
-[[back to command options]](#control---command-options)
+[[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 ### Control - Files
