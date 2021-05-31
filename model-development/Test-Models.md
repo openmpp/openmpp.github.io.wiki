@@ -250,7 +250,7 @@ Output should be similar to the following:
 
 ### Control - Command Options
 
-This subtopic describes the command line options of `test_models`, organized into the following sections.  It also describes default `test_models` behaviour for each section.
+This subtopic describes the command line options of `test_models`, organized into sections.  It also describes default `test_models` behaviour for each section.
 
 * [Syntax](#syntax): The syntax of test_models arguments
 * [Models](#models): The models to process 
@@ -262,7 +262,7 @@ This subtopic describes the command line options of `test_models`, organized int
 * [Miscellaneous](#miscellaneous): Miscellaneous options
 * [Deprecated](#deprecated): Deprecated options
 
-sections.  A complete list of options is displayed by issuing the command
+A complete list of options is displayed by issuing the command
 
 `perl test_models.pl -h`
 
@@ -311,7 +311,7 @@ On Windows without Perl installed, a similar command would be issued after setti
 
 `test_models -m ../models NewCaseBased RiskPaths`
 
-The command instructs `test_models` to set the models roots to the sister directory `models` in the OpenM++ distribution.  That folder is `OM_ROOT/models` and contains several sample models distributed with OpenM++, each in its own subfolder, eg `OM_ROOT/models/RiskPaths`.  The final two arguments instruct `test_models` to process the two models in the subfolders `OM_ROOT/models/NewCaseBased` and `OM_ROOT/models/RiskPaths`.
+The command instructs `test_models` to set the models root to the sister directory `models` in the OpenM++ distribution.  That folder is `OM_ROOT/models` and contains several sample models distributed with OpenM++, each in its own subfolder, eg `OM_ROOT/models/RiskPaths`.  The final two arguments instruct `test_models` to process the two models in the subfolders `OM_ROOT/models/NewCaseBased` and `OM_ROOT/models/RiskPaths`.
 
 On Linux, output is similar to:
 
@@ -559,7 +559,7 @@ Output is similar to the following:
              RiskPaths: ompp-win: Current vs. Reference:   9 the same (of 9)
 ````
 
-The first lines of the amalgamated log file of the run is similar to the following:
+The truncated log file of the run is similar to the following:
 
 ````text
 2021-05-31 16:18:57.819 RiskPaths
@@ -606,7 +606,7 @@ The following options are informational.
 
 They have short form versions `-h` and `-v`.
 
-If either option is on the command line, `test_models` will display the requrested infromation and immediately exit.
+If either option is on the command line, `test_models` will display the requested information and immediately exit.
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
