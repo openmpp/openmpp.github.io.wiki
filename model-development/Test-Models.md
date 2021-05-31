@@ -439,7 +439,7 @@ In this invocation, the RiskPaths model was neither built nor run. `test_models`
 
 #### Verbosity
 
-Unless instructed otherwise, `test_models` reports which step it is processing and does not report the elapsed time of each step.  When comparing results, `test_models` reports counts of files and lists by name only the first five files which differ or which are unique to one of the two runs.
+Unless instructed otherwise, `test_models` reports which step it is processing,  It does not report the elapsed time of each step.  When comparing results, `test_models` reports file counts and outputs by name the first five differing or orphaned files.
 
 This default behaviour can be modified by command options as follows:
 
