@@ -392,27 +392,42 @@ On Windows with Modgen installed, output would be similar to:
 
 If no models are specified on the command line, `test_models` will process **All** subfolders of the models root.
 
+[[back to command options]](#control---command-options)
 
 #### Actions
 
-*** under construction ***
+Unless instructed otherwise, `test_models` will build and run all available 'flavours' of a model on the current operating system.  On Windows, two flavours are available: OpenM++ and Modgen (if installed).  On Linux and MacOS, the only available flavour is OpenM++.  After building and running each flavour, `test_models` compares Current results to Reference results.  After completing all flavours for a model, `test_models` compares results for other flavours (if present) to results for the OpenM++ flavour on the current operating system.  This default behaviour can be modified by options as follows:
+
+* `--newref` For each flavour in this invocation, discard all Reference results and replace them with Current results
+* `--noompp` Suppress processing the OpenM++ flavour
+* `--nomodgen` Suppress processing the Modgen flavour (only applies on the IWndows operating system)
+* `--nocomp` Suppress reporting on differences between flavours
+
+[[back to command options]](#control---command-options)
 
 #### Verbosity
 
 *** under construction ***
 
+[[back to command options]](#control---command-options)
+
 #### Build options
 
 *** under construction ***
+
+[[back to command options]](#control---command-options)
 
 #### Run options
 
 *** under construction ***
 
+[[back to command options]](#control---command-options)
+
 #### Other options
 
 *** under construction ***
 
+[[back to command options]](#control---command-options)
 
 [[back to topic contents]](#topic-contents)
 
