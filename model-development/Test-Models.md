@@ -482,7 +482,7 @@ DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experim
 DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           PersonYearsLived.csv
 ````
 
-The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` ios described elswhere in this topic.
+The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` is described elswhere in this topic.
 
 [[back to command options]](#control---command-options)
 [[back to topic contents]](#topic-contents)
