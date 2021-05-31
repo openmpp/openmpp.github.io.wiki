@@ -252,6 +252,7 @@ Output should be similar to the following:
 
 This section describes the command line options of `test_models`, including default behaviour, organized into the following sections:
 
+* [Syntax](#syntax): The syntax of test_models arguments
 * [Models](#models): The models to process 
 * [Actions](#actions): The actions to perform on the model
 * [Verbosity](#verbosity): The level of detail of output
@@ -291,9 +292,11 @@ test_models [-hmv] [long options...] model...
                                     of tables
 ````
 
-#### Command syntax
+#### Syntax
 
 Arguments to `test_models` consist of a series of options followed by a list of models to process.  Either or both may be empty, in which case default values are used.  An option starts with `--` followed immediately by the option name.  Some options may be followed by an option value.  Some options have a synonymous short form consisting of a single `-` followed imediately by a single letter.
+
+[[back to command options]](#control---command-options)
 
 #### Models
 
