@@ -7,7 +7,7 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * **Windows** [Quick start](#windows-quick-start)
 * **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Concepts](#concepts)
-* [Control - Options](#control---options)
+* [Control - Command Options](#control---command-options)
 * [Control - Files](#control---files)
 * [Output - Report](#output---report)
 * [Output - Files](#output---files)
@@ -20,8 +20,6 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Example 7](#example7): Test a model using Debug mode
 
 ### Introduction and overview
-
-*** under construction ***
 
 The `test_models` utility builds, runs, and compares results for different versions of the same model, or for the same model built on different platforms.  It can process multiple models in a single invocation and can compare OpenM++ and Modgen versions of cross-compatible models.  It can play a useful role during incremental model development, and for quality assurance.  
 
@@ -250,13 +248,148 @@ Output should be similar to the following:
 
 [[back to topic contents]](#topic-contents)
 
-### Control - Options
+### Control - Command Options
 
-*** under construction ***
+This section describes the command line options of `test_models`, organized into sections.  A complete list of options is displayed by issuing the command
 
-`test_model` operation is controlled mainly by command-line options, but also by the presence and contents of specially-named files in the model folder.
+`perl test_models.pl -h`
 
-`test_models` displays a complete list of available options when invoked with the -h option, as follows:
+````text
+test_models [-hmv] [long options...] model...
+        -m STR --models_root STR    directory containing models (default is .)
+        --newref                    replace Reference results with Current results
+        --noompp                    skip OpenM++ build and run
+        --nomodgen                  skip Modgen build and run
+        --nocomp                    skip flavour comparison
+        --allfiles                  report all unique and different files
+        --timing                    report timing information of various steps
+        --nosteps                   skip reporting which step is being
+                                    performed
+        --config STR                build configuration: debug or
+                                    release(default)
+        --ini STR                   OpenM++ model ini file to pass to model
+                                    (in model root, default is
+                                    test_models.ini if present)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --significant_digits INT    significant digits (default 7)
+        -h --help                   print usage message and exit
+        -v --version                print version and exit
+        --clean                     remove all build files after run
+        --windows_platform STR      Windows platform: x64(default) or Win32
+        --modgen_platform STR       Modgen platform: Win32(default) or x64
+        --nounroundedtables         suppress creation of unrounded versions
+                                    of tables
+````
+
+#### Command syntax
+
+Arguments to `test_models` consist of a series of options followed by a list of models to process.  Either or both may be empty, in which case default values are used.  An option starts with `--` followed immediately by the option name.  Some options may be followed by an option value.  Some options have a synonymous short form consisting of a single `-` followed imediately by a single letter.
+
+#### Models
+
+The `--models_root` (short form `-m`) option specifies the parent folder of one or more folders containing models, with each model in its own subfolder of the parent folder.  If not specified, the models root is the current working directory.  Consider the following command, issued after setting the current working directory to  `OM_ROOT/Perl`:
+
+`perl test_models.pl -m ../models NewCaseBased RiskPaths`
+
+On Windows without Perl installed, a corresponding command would be issued after setting the current working directory to `OM_ROOT/bin`, and would instead be
+
+`test_models -m ../models NewCaseBased RiskPaths`
+
+The command instructs `test_models` to set the models roots to the sister directory `models` in the OpenM++ distribution.  That folder contains several sample models distributed with OpenM++, each in its own subfolder, eg `OM_ROOT/models/RiskPaths`.  The final two arguments instruct `test_models` to process the two models in the subfolders `OM_ROOT/models/NewCaseBased` and `OM_ROOT/models/RiskPaths`.
+
+On Linux, output would be similar to:
+
+````text
+             =========================
+              test_models 2.0 
+             =========================
+              
+             Testing: NewCaseBased, RiskPaths
+             ompp-linux settings: compiler=omc (2021-05-29 16:47 GMT) configuration=release
+              
+             NewCaseBased: ompp-linux: Build and publish model and Default scenario
+             NewCaseBased: ompp-linux: Run model using test_models.ini
+             NewCaseBased: ompp-linux: Convert outputs (7 digits of precision)
+             NewCaseBased: ompp-linux: Create digests of current outputs
+             NewCaseBased: ompp-linux: No Reference outputs - create using Current outputs
+             NewCaseBased: ompp-linux: Current vs. Reference:   3 the same (of 3)
+              
+             RiskPaths: ompp-linux: Build and publish model and Default scenario
+             RiskPaths: ompp-linux: Run model using RiskPaths.ini
+             RiskPaths: ompp-linux: Convert outputs (7 digits of precision)
+             RiskPaths: ompp-linux: Create digests of current outputs
+             RiskPaths: ompp-linux: No Reference outputs - create using Current outputs
+             RiskPaths: ompp-linux: Current vs. Reference:   9 the same (of 9)
+
+````
+
+On Windows with Modgen installed, output would be similar to:
+
+````text
+             =========================
+              test_models 2.0
+             =========================
+
+             Testing: NewCaseBased, RiskPaths
+             modgen settings: version=12,1,3,0 (2019-12-19 20:31 GMT) platform=Win32 configuration=release
+             ompp-win settings: compiler=omc.exe (2021-05-28 02:28 GMT) platform=x64 configuration=release
+
+             NewCaseBased: modgen: Build model and prepare Default scenario
+             NewCaseBased: modgen: Run model using test_models.ini
+             NewCaseBased: modgen: Convert outputs (7 digits of precision)
+             NewCaseBased: modgen: Create digests of current outputs
+             NewCaseBased: modgen: No Reference outputs - create using Current outputs
+             NewCaseBased: modgen: Current vs. Reference:   3 the same (of 3)
+             NewCaseBased:
+             NewCaseBased: ompp-win: Build and publish model and Default scenario
+  warning => NewCaseBased: ompp-win: 3 build warning(s) - see NewCaseBased/test_models/current/ompp-win/logs/build.log
+             NewCaseBased: ompp-win: Run model using test_models.ini
+             NewCaseBased: ompp-win: Convert outputs (7 digits of precision)
+             NewCaseBased: ompp-win: Create digests of current outputs
+             NewCaseBased: ompp-win: No Reference outputs - create using Current outputs
+             NewCaseBased: ompp-win: Current vs. Reference:   3 the same (of 3)
+             NewCaseBased:
+             NewCaseBased:     Flavour comparisons:
+             NewCaseBased:
+             NewCaseBased: ompp-win vs. modgen:      Reference:   3 the same (of 3)
+             NewCaseBased:
+             NewCaseBased: ompp-win vs. modgen:      Current:     3 the same (of 3)
+
+             RiskPaths: modgen: Build model and prepare Default scenario
+             RiskPaths: modgen: Run model using RiskPaths.ini
+             RiskPaths: modgen: Convert outputs (7 digits of precision)
+             RiskPaths: modgen: Create digests of current outputs
+             RiskPaths: modgen: No Reference outputs - create using Current outputs
+             RiskPaths: modgen: Current vs. Reference:   9 the same (of 9)
+             RiskPaths:
+             RiskPaths: ompp-win: Build and publish model and Default scenario
+  warning => RiskPaths: ompp-win: 10 build warning(s) - see RiskPaths/test_models/current/ompp-win/logs/build.log
+             RiskPaths: ompp-win: Run model using RiskPaths.ini
+             RiskPaths: ompp-win: Convert outputs (7 digits of precision)
+             RiskPaths: ompp-win: Create digests of current outputs
+             RiskPaths: ompp-win: No Reference outputs - create using Current outputs
+             RiskPaths: ompp-win: Current vs. Reference:   9 the same (of 9)
+             RiskPaths:
+             RiskPaths:     Flavour comparisons:
+             RiskPaths:
+             RiskPaths: ompp-win vs. modgen:      Reference:   9 the same (of 9)
+             RiskPaths:
+             RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)
+````
+
+If no models are specified on the command line, `test_models` will process *All* subfolders of the models root.
+
+
+#### Actions
+
+
+#### Verbosity
+
+#### Build options
+
+#### Other options
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -264,7 +397,7 @@ Output should be similar to the following:
 
 *** under construction ***
 
-`test_model` operation is controlled mainly by command-line options, but also by the presence and contents of specially-named files in the model folder.
+`test_model` operation is controlled mainly by command-line options, but also by the presence and contents of optional specially-named files in the model folder.
 
 `test_models` displays a complete list of available options when invoked with the -h option, as follows:
 
