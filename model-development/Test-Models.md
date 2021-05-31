@@ -308,7 +308,7 @@ On Windows without Perl installed, a similar command would be issued after setti
 
 `test_models -m ../models NewCaseBased RiskPaths`
 
-The command instructs `test_models` to set the models roots to the sister directory `models` in the OpenM++ distribution.  That folder contains several sample models distributed with OpenM++, each in its own subfolder, eg `OM_ROOT/models/RiskPaths`.  The final two arguments instruct `test_models` to process the two models in the subfolders `OM_ROOT/models/NewCaseBased` and `OM_ROOT/models/RiskPaths`.
+The command instructs `test_models` to set the models roots to the sister directory `models` in the OpenM++ distribution.  That folder is `OM_ROOT/models` and contains several sample models distributed with OpenM++, each in its own subfolder, eg `OM_ROOT/models/RiskPaths`.  The final two arguments instruct `test_models` to process the two models in the subfolders `OM_ROOT/models/NewCaseBased` and `OM_ROOT/models/RiskPaths`.
 
 On Linux, output would be similar to:
 
@@ -396,12 +396,37 @@ If no models are specified on the command line, `test_models` will process **All
 
 #### Actions
 
-Unless instructed otherwise, `test_models` will build and run all available 'flavours' of a model on the current operating system.  On Windows, two flavours are available: OpenM++ and Modgen (if installed).  On Linux and MacOS, the only available flavour is OpenM++.  After building and running each flavour, `test_models` compares Current results to Reference results.  After completing all flavours for a model, `test_models` compares results for other flavours (if present) to results for the OpenM++ flavour on the current operating system.  This default behaviour can be modified by options as follows:
+Unless instructed otherwise, `test_models` will build and run all available 'flavours' of a model on the current operating system.  On Windows, two flavours are available: OpenM++ and Modgen (if installed).  On Linux and MacOS, the only available flavour is OpenM++.  After building and running each flavour, `test_models` compares Current results to existing Reference results.  If there are no Reference results, `test_models` will create them by copying Current results.  After completing all flavours for a model, `test_models` compares results for other flavours (if present) to results for the OpenM++ flavour on the current operating system.  This default behaviour can be modified by command options as follows:
 
 * `--newref` For each flavour in this invocation, discard all Reference results and replace them with Current results
 * `--noompp` Suppress processing the OpenM++ flavour
-* `--nomodgen` Suppress processing the Modgen flavour (only applies on the IWndows operating system)
+* `--nomodgen` Suppress processing the Modgen flavour (only applies if invoked on Windows)
 * `--nocomp` Suppress reporting on differences between flavours
+
+For example, on Windows, the command 
+
+`test_models -m ../models --noompp --nomodgen RiskPaths`
+
+would process the RiskPaths model, but skip build and run of both flavours available on Windows (OpenM++ and Modgen).  `test_models` would still compare results for any previously run flavours to the OpenM++ Windows results.  Output might be similar to the following (or could be empty, if no other flavours were run previously):
+
+````text
+             =========================
+              test_models 2.0
+             =========================
+
+             Testing: RiskPaths
+
+             RiskPaths:
+             RiskPaths:     Flavour comparisons:
+             RiskPaths:
+             RiskPaths: ompp-win vs. modgen:      Reference:   9 the same (of 9)
+             RiskPaths:
+             RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)
+             RiskPaths:
+             RiskPaths: ompp-win vs. ompp-linux:  Reference:   9 the same (of 9)
+             RiskPaths:
+             RiskPaths: ompp-win vs. ompp-linux:  Current:     9 the same (of 9)
+```` 
 
 [[back to command options]](#control---command-options)
 
