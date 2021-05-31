@@ -250,7 +250,16 @@ Output should be similar to the following:
 
 ### Control - Command Options
 
-This section describes the command line options of `test_models`, organized into sections.  A complete list of options is displayed by issuing the command
+This section describes the command line options of `test_models`, including default behaviour, organized into the following sections:
+
+* [Models](#models): The models to process 
+* [Actions](#actions): The actions to perform on the model
+* [Verbosity](#verbosity): The level of detail of output
+* [Build options](#build-options): How the model is built
+* [Run options](#run-options): How the model is run
+* [Other options](#other-options): Other options
+
+sections.  A complete list of options is displayed by issuing the command
 
 `perl test_models.pl -h`
 
@@ -288,11 +297,11 @@ Arguments to `test_models` consist of a series of options followed by a list of 
 
 #### Models
 
-The `--models_root` (short form `-m`) option specifies the parent folder of one or more folders containing models, with each model in its own subfolder of the parent folder.  If not specified, the models root is the current working directory.  Consider the following command, issued after setting the current working directory to  `OM_ROOT/Perl`:
+The `--models_root` option (short form `-m`) specifies the parent folder of one or more folders each of which contains a model.  If not specified, the models root is the current working directory.  Consider the following command, issued after setting the current working directory to  `OM_ROOT/Perl`:
 
 `perl test_models.pl -m ../models NewCaseBased RiskPaths`
 
-On Windows without Perl installed, a corresponding command would be issued after setting the current working directory to `OM_ROOT/bin`, and would instead be
+On Windows without Perl installed, a similar command would be issued after setting the current working directory to `OM_ROOT/bin`:
 
 `test_models -m ../models NewCaseBased RiskPaths`
 
@@ -378,17 +387,28 @@ On Windows with Modgen installed, output would be similar to:
              RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)
 ````
 
-If no models are specified on the command line, `test_models` will process *All* subfolders of the models root.
+If no models are specified on the command line, `test_models` will process **All** subfolders of the models root.
 
 
 #### Actions
 
+*** under construction ***
 
 #### Verbosity
 
+*** under construction ***
+
 #### Build options
 
+*** under construction ***
+
+#### Run options
+
+*** under construction ***
+
 #### Other options
+
+*** under construction ***
 
 
 [[back to topic contents]](#topic-contents)
