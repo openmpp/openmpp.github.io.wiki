@@ -588,42 +588,38 @@ The first lines of the amalgamated log file of the run is similar to the followi
 
 #### Digests
 
-*** under construction ***
+After running a model, `test_models` extracts each output table from the model database and converts it to a standardized csv format with the value of each cell rounded to 7 significant digits.  `test_models` then computes and stores a digest of each csv file which it uses for subsequent comparisons.  The digests are computed using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T01_LifeExpectancy` in the `Default` run, rounded to 7 digits and normalized to csv is the hexadecimal value `71005aaa412eeb7ba9e5b68342ddaf96`.  The digest is always 32 hexadecimal digits in length, independent of the size of the input file.  It is very unlikely (read almost impossible) for different files to have different digests.
 
-Unless instructed otherwise, ...
+The number of significant digits used for rounding can be modified using the `--significant_digits` option.
 
-This default behaviour can be modified by the following command options:
-
-* `--significant_digits` The number pof sigificant digits
-
-For example, ...
+Rounding is used to reduce the number of spurious differences which would otherwise be reported.  It is not unusual for different model versions to produce slightly different numerical results, often at the level of numeric precision (15-16 digits of precision).  This often occurs due to different C++ compiler optimizations, or by logically equivalent but slightly different algorithms in models. Rounding to less precision reduces the number of spurious differences reported by `test_models`.  Most spurious differences are eliminated by rounding, but not all.  For example, two numbers can differ only at the 15th digit of precision but round to different values at 7 digits of precision, if the two numbers happen to fall on different sides of a 'rounding boundary' (last digit 5).  This issue may be mitigated in a future version of `test_models`. 
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Miscellaneous
 
-*** under construction ***
+The following options are informational.
 
 * `--help` report usage message and exit
 * `--version` report test_models version and exit
+
+They have short form versions `-h` and `-v`.
+
+If either option is on the command line, `test_models` will display the requrested infromation and immediately exit.
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Deprecated
 
-*** under construction ***
-
 * `--windows_platform` Windows platform: x64(default) or Win32
 * `--modgen_platform` Modgen platform: Win32(default) or x64
 * `--nounroundedtables` suppress creation of unrounded versions of tables
 
-If desired, a 32-bit model version can be built instead of a 64-bit version, on Windows only, using the `--windows_platform` option.
+If desired, a 32-bit OpenM++ version of a model can be built instead of a 64-bit version, on Windows only, using the `--windows_platform` option.
 
-
-
-
+Possibly, a 64-bit version of a Modgen model can be built instead of a 32-bit version using the `--modgen_platform` option.  The build or run may fail, and run functionality may be limited or compromised.
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
