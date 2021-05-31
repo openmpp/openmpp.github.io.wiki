@@ -3,7 +3,7 @@
 This topic contains detailed information about the OpenM++ `test_models` utility.  `test_models` builds, runs, and compares results for different versions of the same model, or for the same model built on different platforms.
 
 #### Topic contents
-* [Introduction and overview](#introduction=and=overview)
+* [Introduction and overview](#introduction-and-overview)
 * **Windows** [Quick start](#windows-quick-start)
 * **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Concepts](#concepts)
