@@ -259,8 +259,8 @@ This section describes the command line options of `test_models`, including defa
 * [Build](#build): How a model is built
 * [Run](#run): How a model is run
 * [Digests](#digests): How result digests are generated
-* [Other](#other): Other options
-* [Deprecated](#other): Deprecated options
+* [Miscellaneous](#miscellaneous): Miscellaneous options
+* [Deprecated](#deprecated): Deprecated options
 
 sections.  A complete list of options is displayed by issuing the command
 
@@ -313,7 +313,7 @@ On Windows without Perl installed, a similar command would be issued after setti
 
 The command instructs `test_models` to set the models roots to the sister directory `models` in the OpenM++ distribution.  That folder is `OM_ROOT/models` and contains several sample models distributed with OpenM++, each in its own subfolder, eg `OM_ROOT/models/RiskPaths`.  The final two arguments instruct `test_models` to process the two models in the subfolders `OM_ROOT/models/NewCaseBased` and `OM_ROOT/models/RiskPaths`.
 
-On Linux, output would be similar to:
+On Linux, output is similar to:
 
 ````text
              =========================
@@ -339,7 +339,7 @@ On Linux, output would be similar to:
 
 ````
 
-On Windows with Modgen installed, output would be similar to:
+On Windows with Modgen installed, output is similar to:
 
 ````text
              =========================
