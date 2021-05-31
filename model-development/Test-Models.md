@@ -396,7 +396,7 @@ If no models are specified on the command line, `test_models` will process **All
 
 #### Actions
 
-Unless instructed otherwise, `test_models` will build and run all available 'flavours' of a model on the current operating system.  On Windows, two flavours are available: OpenM++ and Modgen (if installed).  On Linux and MacOS, the only available flavour is OpenM++.  After building and running each flavour, `test_models` compares Current results to existing Reference results.  If there are no Reference results, `test_models` will create them by copying Current results.  After completing all flavours for a model, `test_models` compares results for other flavours (if present) to results for the OpenM++ flavour on the current operating system.  This default behaviour can be modified by command options as follows:
+Unless instructed otherwise, `test_models` builds and runs all available 'flavours' of a model on the current operating system.  On Windows, two flavours are available: OpenM++ and Modgen (if installed).  On Linux and MacOS, the only available flavour is OpenM++.  After building and running each flavour, `test_models` compares Current results to existing Reference results.  If there are no Reference results, `test_models` creates them by copying Current results.  After completing all flavours for a model, `test_models` compares results for other flavours (if present) to results for the OpenM++ flavour on the current operating system.  This default behaviour can be modified by command options as follows:
 
 * `--newref` For each flavour in this invocation, discard all Reference results and replace them with Current results
 * `--noompp` Suppress processing the OpenM++ flavour
