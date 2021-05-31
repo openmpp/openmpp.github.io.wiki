@@ -7,10 +7,10 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * **Windows** [Quick start](#windows-quick-start)
 * **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Concepts](#concepts)
-* [Output - Report](#output---report)
-* [Output - Files](#output---files)
 * [Control - Options](#control---options)
 * [Control - Files](#control---files)
+* [Output - Report](#output---report)
+* [Output - Files](#output---files)
 * [Example 1](#example1): Run preparation
 * [Example 2](#example2): Creating the first set of Reference outputs
 * [Example 3](#example3): Comparing results across platforms - Windows vs. Linux
@@ -250,22 +250,6 @@ Output should be similar to the following:
 
 [[back to topic contents]](#topic-contents)
 
-### Output - Report
-
-*** under construction ***
-
-`test_models` writes a report line by line to the command window where it was invoked as it carries out operations.  
-
-[[back to topic contents]](#topic-contents)
-
-### Output - Files
-
-*** under construction ***
-
-`test_models` produces two kinds of outputs: A report it writes to the command window where it was invoked, and files written which record and persist information about the model runs it performed.
-
-[[back to topic contents]](#topic-contents)
-
 ### Control - Options
 
 *** under construction ***
@@ -283,6 +267,22 @@ Output should be similar to the following:
 `test_model` operation is controlled mainly by command-line options, but also by the presence and contents of specially-named files in the model folder.
 
 `test_models` displays a complete list of available options when invoked with the -h option, as follows:
+
+[[back to topic contents]](#topic-contents)
+
+### Output - Report
+
+*** under construction ***
+
+`test_models` writes a report line by line to the command window where it was invoked as it carries out operations.  
+
+[[back to topic contents]](#topic-contents)
+
+### Output - Files
+
+*** under construction ***
+
+`test_models` produces two kinds of outputs: A report it writes to the command window where it was invoked, and files written which record and persist information about the model runs it performed.
 
 [[back to topic contents]](#topic-contents)
 
