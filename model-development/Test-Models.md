@@ -297,6 +297,7 @@ test_models [-hmv] [long options...] model...
 Arguments to `test_models` consist of a series of options followed by a list of models to process.  Either or both may be empty, in which case default values are used.  An option starts with `--` followed immediately by the option name.  Some options may be followed by an option value.  Some options have a synonymous short form consisting of a single `-` followed imediately by a single letter.
 
 [[back to command options]](#control---command-options)
+[[back to topic contents]](#topic-contents)
 
 #### Models
 
@@ -393,10 +394,13 @@ On Windows with Modgen installed, output would be similar to:
 If no models are specified on the command line, `test_models` will process **All** subfolders of the models root.
 
 [[back to command options]](#control---command-options)
+[[back to topic contents]](#topic-contents)
 
 #### Actions
 
-Unless instructed otherwise, `test_models` builds and runs all available 'flavours' of a model on the current operating system.  On Windows, two flavours are available: OpenM++ and Modgen (if installed).  On Linux and MacOS, the only available flavour is OpenM++.  After building and running each flavour, `test_models` compares Current results to existing Reference results.  If there are no Reference results, `test_models` creates them by copying Current results.  After completing all flavours for a model, `test_models` compares results for other flavours (if present) to results for the OpenM++ flavour on the current operating system.  This default behaviour can be modified by command options as follows:
+Unless instructed otherwise, `test_models` builds and runs all available 'flavours' of a model on the current operating system.  On Windows, two flavours are available: OpenM++ and Modgen (if installed).  On Linux and MacOS, the only available flavour is OpenM++.  After building and running each flavour, `test_models` compares Current results to existing Reference results.  If there are no Reference results, `test_models` creates them by copying Current results.  After completing all flavours for a model, `test_models` compares results for other flavours (if present) to results for the OpenM++ flavour on the current operating system.
+
+This default behaviour can be modified by command options as follows:
 
 * `--newref` For each flavour in this invocation, discard all Reference results and replace them with Current results
 * `--noompp` Suppress processing the OpenM++ flavour
@@ -407,7 +411,7 @@ For example, on Windows, the command
 
 `test_models -m ../models --noompp --nomodgen RiskPaths`
 
-would process the RiskPaths model, but skip build and run of both flavours available on Windows (OpenM++ and Modgen).  `test_models` would still compare results for any previously run flavours to the OpenM++ Windows results.  Output might be similar to the following (or could be empty, if no other flavours were run previously):
+would process the RiskPaths model, but skip build and run of both Windows flavours (OpenM++ and Modgen).  `test_models` would still compare results for any previously run flavours to OpenM++ Windows results (if present).  Output might be similar to the following (or could be empty, if no other flavours were run previously):
 
 ````text
              =========================
@@ -428,32 +432,80 @@ would process the RiskPaths model, but skip build and run of both flavours avail
              RiskPaths: ompp-win vs. ompp-linux:  Current:     9 the same (of 9)
 ```` 
 
+In this invocation, the RiskPaths model was neither built nor run. `test_models` detected the presence of Current and Reference results for two other flavours (Modgen and OpenM++ on Linux), and compared them to results from OpenM++ on Windows which were present from a previous invocation of `test_models`.  Incidentally, because `test_models` uses digests to compare results, comparing all results between two flavours is almost instantaneous, even for models with many tables or with very large tables.
+
 [[back to command options]](#control---command-options)
+[[back to topic contents]](#topic-contents)
 
 #### Verbosity
 
-*** under construction ***
+Unless instructed otherwise, `test_models` reports which step it is processing and does not report the elapsed time of each step.  When comparing results, `test_models` reports counts of files and lists by name only the first five files which differ or which are unique to one of the two runs.
+
+This default behaviour can be modified by command options as follows:
+
+* `--allfiles` Report each unique and differing file by name, not just the first five
+* `--timing` Also report the elapsed time for eact step
+* `--nosteps` Suppress lines telling which step is being processed
+
+For example, on Windows, the command
+
+`perl test_models.pl -m ../models --nomodgen --nocomp --timing --allfiles --significant_digits 8 OzProj`
+
+instructs `test_models` to build and run just the OpenM++ version of OzProj, suppress the flavour comparison output, report elapsed time of each step, and report every differing file by name, not just the first five.  For illustrative purposes, this invocation also changes the number of significant digits used to construct digests from 7 to 8 to deliberately produce differences between Current and Reference results.  Output is similar to the following:
+
+````text
+             =========================
+              test_models 2.0
+             =========================
+
+             Testing: OzProj
+             ompp-win settings: compiler=omc.exe (2021-05-28 02:28 GMT) platform=x64 configuration=release
+
+             OzProj: ompp-win: Build and publish model and Default scenario
+             OzProj: ompp-win: Build time 0m 7s
+  warning => OzProj: ompp-win: 63 build warning(s) - see OzProj/test_models/current/ompp-win/logs/build.log
+             OzProj: ompp-win: Run model using OzProj.ini
+             OzProj: ompp-win: Run time 0m 2s
+             OzProj: ompp-win: Convert outputs (8 digits of precision)
+             OzProj: ompp-win: Convert time 0m 0s
+             OzProj: ompp-win: Create digests of current outputs
+             OzProj: ompp-win: Digest time 0m 0s
+             OzProj: ompp-win: Current vs. Reference:  13 the same (of 21)
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference:   8 differ
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           0_SIGNIFICANT_DIGITS.txt
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experiment1.csv
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experiment2.csv
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experiment3.csv
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experiment4.csv
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experiment5.csv
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experiment6.csv
+DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           PersonYearsLived.csv
+````
+
+The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` ios described elswhere in this topic.
 
 [[back to command options]](#control---command-options)
+[[back to topic contents]](#topic-contents)
 
 #### Build options
 
 *** under construction ***
 
 [[back to command options]](#control---command-options)
+[[back to topic contents]](#topic-contents)
 
 #### Run options
 
 *** under construction ***
 
 [[back to command options]](#control---command-options)
+[[back to topic contents]](#topic-contents)
 
 #### Other options
 
 *** under construction ***
 
 [[back to command options]](#control---command-options)
-
 [[back to topic contents]](#topic-contents)
 
 ### Control - Files
