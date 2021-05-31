@@ -366,9 +366,9 @@ That can be done by using `cpanm`:
 ```
 cpan App::cpanminus              # initialize cpanm
 
+cpanm Config::Tiny
 cpanm Getopt::Long::Descriptive
 cpanm Capture::Tiny
-cpanm Config::Tiny
 cpanm File::Copy::Recursive
 cpanm File::Which
 ```
