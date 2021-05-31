@@ -491,34 +491,97 @@ The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` is described elswhe
 
 #### Build
 
-*** under construction ***
-
-Unless instructed otherwise, ...
+Unless instructed otherwise, `test_models` builds a Release version of a model, without MPI multi-processing capability.
 
 This default behaviour can be modified by the following command options:
 
 * `--config` Build configuration: debug or release(default)
 * `--mpi_processes` Build MPI version (default 0, means no MPI)
-* `--windows_platform` Windows platform: x64(default) or Win32
 
-For example, ...
+The Debug version of a model is typically considerably slower than the Release version.  The Debug version can, however, perform run-time checks which are absent in the Release version.  This is particularly true if C++ model code uses 
+[assert&#8599;](https://en.cppreference.com/w/cpp/error/assert) 
+to verify that expected logical conditions are satisfied at run time (in Debug mode only).
+
+Supply a non-zero value to `--mpi_processes` to build an MPI-enabled model (OpenM++ only). The value will be used to launch that number of MPI instances when the model is subsequently run as described in [Run](#run). The suffix `_mpi` will be appended to the name of the model executable to distinguish it from the normal non-MPI version.
+
+Incidentally, models are capable of multi-threading independent of MPI.
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Run
 
-*** under construction ***
-
-Unless instructed otherwise, ...
+Unless instructed otherwise, `test_models` builds and runs a non-MPI enabled model using the Default scenario. It retains all files from the build, including the model executable and database after the model is run. Also by default, `test_models` looks in the model root for a model ini file to use to run the model.  The search for the ini file proceeds as follows: If the file `test_models.ini` is present, it is used.  If `test_models.ini` is not present, the file `MODEL.ini` is used if present, where `MODEL` stands for the name of the model.  For more on how `test_models` uses a model ini file, see [Control - Files](#control---files). 
 
 This default behaviour can be modified by the following command options:
 
-* `--ini` OpenM++ model ini file to pass to model
+* `--ini` OpenM++ model ini file passed to model when run
 * `--mpi_processes` Number of mpi processes to launch
 * `--clean` remove all build files after run
 
-For example, ...
+For example, if the file `OM_ROOT/RiskPaths/Test.ini` exists with content
+````ini
+[OpenM]
+SubValues = 16
+Threads = 4
+
+[Parameter]
+SimulationCases = 16000000
+````
+
+and the following command is issued
+
+`perl test_models.pl -m ../models --newref --nomodgen --nocomp --timing --mpi_processes 4 --ini Test.ini RiskPaths`
+
+an MPI-enabled version of RiskPaths is built and 4 instances are launched on the workstation under MPI control.  The run consists of 16 replicates with 1,000,000 cases in each replicate, for a total of 16,000,000 cases.  Each MPI instance will run with 4 threads.
+
+Output is similar to the following:
+
+````text
+             =========================
+              test_models 2.0
+             =========================
+
+             Testing: RiskPaths
+             ompp-win settings: compiler=omc.exe (2021-05-28 02:28 GMT) platform=x64 configuration=release mpi_processes=4
+
+             RiskPaths: ompp-win: Deleting previous Reference information
+             RiskPaths: ompp-win: Build and publish model and Default scenario
+             RiskPaths: ompp-win: Build time 0m 5s
+  warning => RiskPaths: ompp-win: 10 build warning(s) - see RiskPaths/test_models/current/ompp-win/logs/build.log
+             RiskPaths: ompp-win: Run model using Test.ini
+             RiskPaths: ompp-win: Run time 2m 15s
+             RiskPaths: ompp-win: Convert outputs (7 digits of precision)
+             RiskPaths: ompp-win: Convert time 0m 0s
+             RiskPaths: ompp-win: Create digests of current outputs
+             RiskPaths: ompp-win: Digest time 0m 0s
+             RiskPaths: ompp-win: No Reference outputs - create using Current outputs
+             RiskPaths: ompp-win: Current vs. Reference:   9 the same (of 9)
+````
+
+The first lines of the amalgamated log file of the run is similar to the following:
+
+````text
+2021-05-31 16:18:57.819 RiskPaths
+2021-05-31 16:18:57.819 RiskPaths
+2021-05-31 16:18:57.993 Parallel run of 4 modeling processes, 4 thread(s) each
+2021-05-31 16:18:57.994 Model build    : Windows 64 bit Release 
+2021-05-31 16:18:57.995 Prepare fixed and missing parameters
+2021-05-31 16:18:58.012 Run: 102 Default
+2021-05-31 16:18:58.012 Get scenario parameters for process
+2021-05-31 16:18:58.013 Model build    : Windows 64 bit Release 
+2021-05-31 16:18:58.013 Prepare fixed and missing parameters
+2021-05-31 16:18:58.013 Run: 102 Default
+2021-05-31 16:18:58.014 Get scenario parameters for process
+2021-05-31 16:18:58.014 member=0 Bind scenario parameters
+2021-05-31 16:18:58.014 member=0 Compute derived parameters
+2021-05-31 16:18:58.014 member=0 Prepare for simulation
+2021-05-31 16:18:58.015 member=1 Bind scenario parameters
+2021-05-31 16:18:58.015 member=1 Compute derived parameters
+2021-05-31 16:18:58.015 member=1 Prepare for simulation
+2021-05-31 16:18:58.015 member=0 Simulation progress=0% cases=0
+...
+````
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
@@ -552,8 +615,15 @@ For example, ...
 
 *** under construction ***
 
+* `--windows_platform` Windows platform: x64(default) or Win32
 * `--modgen_platform` Modgen platform: Win32(default) or x64
 * `--nounroundedtables` suppress creation of unrounded versions of tables
+
+If desired, a 32-bit model version can be built instead of a 64-bit version, on Windows only, using the `--windows_platform` option.
+
+
+
+
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
@@ -564,7 +634,9 @@ For example, ...
 
 `test_model` operation is controlled mainly by command-line options, but also by the presence and contents of optional specially-named files in the model folder.
 
-`test_models` displays a complete list of available options when invoked with the -h option, as follows:
+OpenM++ model ini files are described 
+[here](model-run-options-and-ini-file#openm-ini-file-run-options).
+
 
 [[back to topic contents]](#topic-contents)
 
