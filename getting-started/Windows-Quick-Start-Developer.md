@@ -84,20 +84,7 @@ Please notice name of cluster version archive has **_mpi_** in it, i.e. `openmpp
 
 ### Using older versions of Visual Studio
 
-OpenM++ tested on current version of Windows 10 and Visual Studio and it is likely works on previous versions too, but it is not tested. If you experincing an issues with model build please try below recepies.
-
-**If you getting build error MSB8036:**
-```
-C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\VC\VCTargets\Platforms\Win32\PlatformToolsets\v141\Toolset.targets(34,5): 
-error MSB8036: The Windows SDK version 10.0.14393.0 was not found. 
-Install the required version of Windows SDK or change the SDK version in the project property pages or by right-clicking the solution and selecting "Retarget solution".
-```
-then do one of:
-* "Retarget solution"
-* use Visual Studio 2019 
-* install Windows 8.1 SDK and UCRT SDK:
-
-![Install Windows 8.1 SDK](./images/visual_studio_2017/vc2017_win_sdk81_20170503.png "Install Windows 8.1 SDK")
+OpenM++ tested on current version of Windows 10 and Visual Studio and it is likely works on previous versions too, but it is not tested. If you experiencing an issues with model build please try below recepies.
 
 **If you getting link unresolved external symbol errors:**
 
@@ -130,4 +117,17 @@ C:\openmpp_win_20210304\models\RiskPaths\ompp\src\
 * Open your model solution and do rebuild. It is expected to work and you should be able to debug your model even with Visual Studio 2017:
 
 ![Visual Studio 2017 model debug](./images/visual_studio_2017/vs2017_rebuild_3_build_and_debug_model_2021_03_10.png "Visual Studio 2017 model debug")
+
+**If you getting build error MSB8036:**
+```
+C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\VC\VCTargets\Platforms\Win32\PlatformToolsets\v141\Toolset.targets(34,5): 
+error MSB8036: The Windows SDK version 10.0.14393.0 was not found. 
+Install the required version of Windows SDK or change the SDK version in the project property pages or by right-clicking the solution and selecting "Retarget solution".
+```
+then do one of:
+* "Retarget solution"
+* use Visual Studio 2019 
+* install Windows 8.1 SDK and UCRT SDK:
+
+![Install Windows 8.1 SDK](./images/visual_studio_2017/vc2017_win_sdk81_20170503.png "Install Windows 8.1 SDK")
 
