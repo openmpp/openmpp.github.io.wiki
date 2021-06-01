@@ -249,19 +249,3 @@ Start model debugging by using Run -> Start Debugging
 To inspect model parameters add Watch variable:
 
 ![View RiskPaths model parameters in VSCode](./images/vscode/vs_code_linux_debug_parameter_value_2020_08_12.png "View RiskPaths model parameters in VSCode")
-
-
-### Using Perl test_models.pl script
-
-You may need to install additional Perl modules if want to use `test_models.pl` script.
-That can be done by using `cpanm`:
-```
-cpan App::cpanminus              # initialize cpanm
-
-cpanm Getopt::Long::Descriptive
-cpanm Capture::Tiny
-cpanm Config::Tiny
-cpanm File::Copy::Recursive
-cpanm File::Which
-```
-Above list of modules can be different and depend on your current Perl configuration.

@@ -357,19 +357,3 @@ To stop backgound `oms` web-service after you done with model UI use: Terminal -
 ![Start model UI from VSCode](./images/vscode/vscode_10_model_ui_1_2020_06_23.png "Start model UI from VSCode")
 
 ![Start model UI from VSCode](./images/vscode/vscode_10_model_ui_2_2020_06_23.png "Start model UI from VSCode")
-
-
-### Using Perl test_models.pl script
-
-You may need to install additional Perl modules if want to use `test_models.pl` script.
-That can be done by using `cpanm`:
-```
-cpan App::cpanminus              # initialize cpanm
-
-cpanm Config::Tiny
-cpanm Getopt::Long::Descriptive
-cpanm Capture::Tiny
-cpanm File::Copy::Recursive
-cpanm File::Which
-```
-Above list of modules can be different and depend on your current Perl configuration.
