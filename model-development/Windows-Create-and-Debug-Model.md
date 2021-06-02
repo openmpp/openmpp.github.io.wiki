@@ -33,11 +33,11 @@ You can set model name of your new model using Visual Studio menu: Project -> Pr
 ### Model run options ### 
 
 As described at [Windows: Quick Start for Model Users](Windows-Quick-Start-User) you can run the model with different options.
-For example, with 8 sub-values (a.k.a. members, sub-samples, replicas) and use 4 threads to simulate 8000 cases:
+For example, you can calculate 8 sub-values (a.k.a. sub-samples, members, replicas), use 4 threads and simulate 8000 cases:
 ```
 MyModel.exe -OpenM.SubValues 8 -OpenM.Threads 4 -Parameter.SimulationCases 8000
 ```
-You can supply such run options using command line arguments or store it in the `MyModel.ini` file:
+You can supply run options as model command line arguments or use model.ini file:
 ```ini
 [OpenM]
 SubValues = 8
