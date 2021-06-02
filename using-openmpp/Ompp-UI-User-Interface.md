@@ -6,6 +6,21 @@ Open++ user interface (ompp-ui) is a lightweight web UI which is:
 * portable: work on Windows, Linux and MacOS, 32 and 64 bit versions
 * open source: it is open source product
 
+**Current openM++ UI status: beta version of UI suitable for single user.**
+
+OpenM++ UI is an advanced beta which incorporates significant portions of core required UI functionality, but which is missing others.
+The underlying software architecture is modern and layered, to make it easy to change or evolve the UI.
+Lower layers of openM++ contain functionality (eg run import and export, result export, distributed cloud execution)
+which is not yet exposed or accessible in the current UI.
+
+Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [discussion of the openM++ UI on GitHub](https://github.com/openmpp/UI/discussions).
+
+![OpenM++ UI chart](./images/ompp_ui/omppUI_chart_2020_04_10.png "OpenM++ UI chart")
+
+![OpenM++ UI heat map](./images/ompp_ui/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI heat map")
+
+### Start openM++ UI
+
 By default ompp-ui does not require any installation, to run it do one of the following:
 * on Windows double click on `bin\ompp_ui.bat`
 * on Linux double click on `bin/ompp_ui.sh`
@@ -38,19 +53,6 @@ It is also possible to run the model and open UI from IDE:
 * Visual Studio, details at [Windows: Create and Debug Models](Windows-Create-and-Debug-Model)
 * Visual Studio Code, details at [Linux: Create and Debug Models](Linux-Create-and-Debug-Model)
 * Xcode, details at [MacOS: Create and Debug Models](MacOS-Create-and-Debug-Model)
-
-**Current openM++ UI status: beta version of UI suitable for single user.**
-
-OpenM++ UI is an advanced beta which incorporates significant portions of core required UI functionality, but which is missing others.
-The underlying software architecture is modern and layered, to make it easy to change or evolve the UI.
-Lower layers of openM++ contain functionality (eg run import and export, result export, distributed cloud execution)
-which is not yet exposed or accessible in the current UI.
-
-Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [discussion of the openM++ UI on GitHub](https://github.com/openmpp/UI/discussions).
-
-![OpenM++ UI chart](./images/ompp_ui/omppUI_chart_2020_04_10.png "OpenM++ UI chart")
-
-![OpenM++ UI heat map](./images/ompp_ui/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI heat map")
 
 ### Start model UI on Windows from Visual Studio
 
