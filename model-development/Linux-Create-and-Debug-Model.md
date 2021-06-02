@@ -272,7 +272,7 @@ SimulationCases=8000
 
 There are two possible ways to use model ini-file with Visual Studio Code:
 
-* by adding `-ini RiskPaths.ini` command line argument to model executable. Go to menu -> Run -> Open Configurations and edit `launch.json`:
+* by adding `-ini RiskPaths.ini` command line argument to model executable. Go to menu -> Run -> Open Configurations and edit `launch.json` at `"program"` line:
 ```js
 {
     // .... .... ....
@@ -281,7 +281,7 @@ There are two possible ways to use model ini-file with Visual Studio Code:
 }
 ```
 
-* by adding `MODEL_INI=RiskPaths.ini` command line argument to model make. Go to menu -> Terminal -> Configure Task -> build-RiskPaths and edit `tasks.json`:
+* by adding `MODEL_INI=RiskPaths.ini` command line argument to model make. Go to menu -> Terminal -> Configure Task -> build-RiskPaths and edit `tasks.json` at `"command": "make ....` line:
 ```js
 {
     "tasks": [
