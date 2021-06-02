@@ -21,6 +21,24 @@ You can set model name of your new model using Visual Studio menu: Project -> Pr
 
 ![Set model name in Visual Studio Project Properties](./images/visual_studio/visual_studio_props_set_model_name_2021_05_31.png "Set model name in Visual Studio Project Properties")
 
+### Create multiple input sets of parameters (multiple scenarios)
+
+In example above we were creating only one "Default" scenario for our model from *.dat files in `parameters/Default` directory.
+It is also possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
+* go to menu: Project -> Properties -> Configuration Properties -> OpenM++
+* change: Names -> Scenario Names -> Default;CSV_Values
+* Rebuild the project
+
+As result you will create two input sets of parameters in the model.sqlite database:
+* scenario "Default" from *.dat, *.odat, *.csv and *.tsv files in `..\parameters\Default` directory
+* scenario "CSV_Values" from *.csv and *.tsv files in `..\parameters\CSV_Values` directory
+
+**Please notice:** additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
+
+To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#how-to-use-csv-or-tsv-files-for-input-parameters-values)
+
+![Visual Studio Multiple Scenarios Project Properties](./images/visual_studio/visual_studio_props_multiple_scenarios_2021_05_31.png "Visual Studio Multiple Scenarios Project Properties")
+
 ### Debug your Model ### 
 
 * build your model as described above
@@ -56,24 +74,6 @@ There are two possible ways to specify model ini-file using Visual Studio menu P
 ![Use model ini-fle as openM++ property in Visual Studio](./images/visual_studio/visual_studio_model_props_ini_file_2021_05_31.png "Use model ini-fle as openM++ property in Visual Studio")
 
 ![Use model ini-fle as command argument in Visual Studio](./images/visual_studio/visual_studio_model_cmd_ini_file_2021_05_31.png "Use model ini-fle as command argument in Visual Studio")
-
-### Create multiple input sets of parameters (multiple scenarios)
-
-In example above we were creating only one "Default" scenario for our model from *.dat files in `parameters/Default` directory.
-It is also possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
-* go to menu: Project -> Properties -> Configuration Properties -> OpenM++
-* change: Names -> Scenario Names -> Default;CSV_Values
-* Rebuild the project
-
-As result you will create two input sets of parameters in the model.sqlite database:
-* scenario "Default" from *.dat, *.odat, *.csv and *.tsv files in `..\parameters\Default` directory
-* scenario "CSV_Values" from *.csv and *.tsv files in `..\parameters\CSV_Values` directory
-
-**Please notice:** additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
-
-To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#how-to-use-csv-or-tsv-files-for-input-parameters-values)
-
-![Visual Studio Multiple Scenarios Project Properties](./images/visual_studio/visual_studio_props_multiple_scenarios_2021_05_31.png "Visual Studio Multiple Scenarios Project Properties")
 
 ### Debug Model with microdata files ### 
 
