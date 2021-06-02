@@ -47,7 +47,7 @@ Your feedback on the openM++ UI is welcomed. Please feel free to join and partic
 To open UI from Visual Studio solution model build change project settings as on screenshot below.
 Optionally you may also want to run the model during model build to see results in UI.
 
-![Run model and open UI from Visual Studio](./images/open_model_ui_from_vs_2020_04_02.png "Run model and open UI from Visual Studio")
+![Run model and open UI from Visual Studio](./images/open_model_ui_from_vs_2021_05_31.png "Run model and open UI from Visual Studio")
 
 ### Start model UI on Linux from Visual Studio Code
 

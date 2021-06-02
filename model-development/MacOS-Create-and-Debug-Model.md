@@ -357,3 +357,50 @@ To stop backgound `oms` web-service after you done with model UI use: Terminal -
 ![Start model UI from VSCode](./images/vscode/vscode_10_model_ui_1_2020_06_23.png "Start model UI from VSCode")
 
 ![Start model UI from VSCode](./images/vscode/vscode_10_model_ui_2_2020_06_23.png "Start model UI from VSCode")
+
+### Model run options ### 
+
+As described at [Linux Quick Start for Model Users](MacOS-Quick-Start-User) you can run the model with different options.
+For example, with 8 sub-values (a.k.a. members, sub-samples, replicas) and use 4 threads to simulate 8000 cases:
+```
+./RiskPathsD -OpenM.SubValues 8 -OpenM.Threads 4 -Parameter.SimulationCases 8000
+```
+You can supply such run options using command line arguments or store it in the `RiskPathsD.ini` file:
+```ini
+[OpenM]
+SubValues = 8
+Threads = 4
+
+[Parameter]
+SimulationCases=8000
+```
+```
+./RiskPathsD -ini RiskPathsD.ini
+```
+
+There are two possible ways to use model ini-file with Visual Studio Code:
+
+* by adding `-ini RiskPaths.ini` command line argument to model executable. Go to menu -> Run -> Open Configurations, edit launch.json:
+```js
+{
+    // .... .... ....
+    "program": "${workspaceFolder}/ompp-linux/bin/RiskPathsD -ini RiskPaths.ini",
+    // .... .... ....
+}
+```
+
+* by adding `MODEL_INI=RiskPaths.ini` command line argument to model make. Go to menu -> Terminal -> Configure Task -> build-RiskPaths, edit tasks.json:
+```js
+{
+    "tasks": [
+        {
+            "label": "build-RiskPaths",
+            "command": "make MODEL_INI=RiskPaths.ini all publish run",
+        // .... .... ....
+        }]
+}
+```
+That `MODEL_INI` argument will be passed to model executable when `make` run the model as:
+```
+ompp-linux/bin/RiskPathsD -ini RiskPaths.ini
+```

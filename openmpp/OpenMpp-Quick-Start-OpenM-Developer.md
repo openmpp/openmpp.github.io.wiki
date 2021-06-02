@@ -83,13 +83,40 @@ To build **MPI version** of openM++:
 <OM_MSG_USE>MPI</OM_MSG_USE>
 ```
 * build `C:\SomeDir\openm\openm.sln` solution.
-* use Notepad to open `C:\SomeDir\models\models\NewCaseBased\Model.props` and make sure you have:
-```xml
-........
-    <GRID_COMPUTING>MPI</GRID_COMPUTING>
-........
+* rebuild the model and run it:
+  * go to menu: Project -> Properties -> Configuration Properties -> OpenM++
+  * change: Build Options -> Grid computing (MPI) -> MPI-enabled Executable (MPI)
+  * change: Run Options -> Number of processes to launch -> ....2 or more (depends on your cluster configuration)...
+  * change: Run Options -> Run the scenario after build -> Yes
+  * Rebuild Model project
+
+At bottom Output window of Visual Studio you will see something like:
 ```
-* build model solution, i.e.: `C:\SomeDir\models\NewCaseBased\NewCaseBased-ompp.sln`
+1>Model.vcxproj -> C:\SomeDir\models\RiskPaths\ompp\bin\RiskPaths_mpi.exe
+1>2021-06-01 20:57:28.146 RiskPaths
+1>2021-06-01 20:57:28.146 RiskPaths
+1>2021-06-01 20:57:28.146 RiskPaths
+1>2021-06-01 20:57:28.163 RiskPaths
+........
+1>2021-06-01 20:57:28.366 OpenM++ build  : Windows 64 bit Release MPI
+1>2021-06-01 20:57:28.367 Parallel run of 4 modeling processes, 1 thread(s) each
+........
+1>2021-06-01 20:57:28.859 member=3 Simulation progress=100% cases=2000
+1>2021-06-01 20:57:28.867 member=3 Simulation summary: cases=2000, events/case=112.9, entities/case=1.0, elapsed=0.453989s
+1>2021-06-01 20:57:28.868 member=3 Write output tables - start
+1>2021-06-01 20:57:28.873 member=3 Write output tables - finish
+1>2021-06-01 20:57:29.233 member=0 Write output tables - finish
+1>2021-06-01 20:57:29.919 Writing into aggregated output tables, run: 102
+1>2021-06-01 20:57:32.607 Done.
+1>2021-06-01 20:57:32.607 Done.
+1>2021-06-01 20:57:32.607 Done.
+1>2021-06-01 20:57:32.607 Done.
+1>Done building project "Model.vcxproj".
+========== Rebuild All: 1 succeeded, 0 failed, 0 skipped ==========
+```
+
+![Visual Studio MPI model run](./images/visual_studio/visual_studio_model_props_mpi_2021_05_31.png "Visual Studio MPI model run")
+
 
 **Note:** binary downloads build with [Microsoft MPI SDK and MPI Redistributable](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi).
 

@@ -1,16 +1,16 @@
 ### Step by Step
 
 * Download desktop version zip archive: [openmpp_win_YYYYMMDD.zip binary files and source code](https://github.com/openmpp/main/releases/latest)
-* Extract zip archive to C:\SomeDir\
+* Extract zip archive to C:\openmpp_win_20210112\
 * Build the example RiskPaths model and run the Default scenario
-  * Open C:\SomeDir\models\RiskPaths\RiskPaths-ompp.sln using Visual Studio 2019
+  * Open C:\openmpp_win_20210112\models\RiskPaths\RiskPaths-ompp.sln using Visual Studio 2019
   * 'Rebuild' in Visual Studio 2019 to build the model and run the Default scenario
   * (optional) Enable in project Properties -> OpenM++ -> "Run scenario after build" to examine model run results
   * (optional) Enable "Export model run results into csv files" to create CSV files containing values of model parameters and output tables
   * (optional) Enable "Open model web UI" to modify parameters, run the model and view model results
 * (optional) set the OM_ROOT environment variable to enable model development from any directory
   * Open a Command Prompt window
-  * type the command `setx OM_ROOT C:\SomeDir`
+  * type the command `setx OM_ROOT C:\openmpp_win_20210112`
 * How to: [create and debug models on Windows](Windows-Create-and-Debug-Model)
 
 #### OpenM++ Models: desktop? clusters? MPI?
@@ -36,8 +36,8 @@ You can use any of test models solution, except of modelOne, as starting point t
 
 To build and run **debug version** of the model use desktop (non-MPI) version of openM++:
 
-* download and unzip [openmpp_win_YYYYMMDD.zip Windows desktop binaries](https://github.com/openmpp/main/releases/latest) into C:\SomeDir\
-* build Debug version of the model using solution: `C:\SomeDir\models\NewCaseBased\NewCaseBased-ompp.sln`
+* download and unzip [openmpp_win_YYYYMMDD.zip Windows desktop binaries](https://github.com/openmpp/main/releases/latest) into C:\openmpp_win_20210112\
+* build Debug version of the model using solution: `C:\openmpp_win_20210112\models\NewCaseBased\NewCaseBased-ompp.sln`
 * (optional) Rebuild the model and run it:
   * go to menu: Project -> Properties -> Configuration Properties -> OpenM++
   * change: Run Options -> Run the scenario after build -> Yes
@@ -45,7 +45,7 @@ To build and run **debug version** of the model use desktop (non-MPI) version of
 
 At bottom Output window of Visual Studio you will see something like:
 ```
-1>Model.vcxproj -> C:\SomeDir\models\NewCaseBased\ompp\bin//NewCaseBasedD.exe
+1>Model.vcxproj -> C:\openmpp_win_20210112\models\NewCaseBased\ompp\bin//NewCaseBasedD.exe
 1>2017-06-06 18:21:08.0092 NewCaseBased
 1>2017-06-06 18:21:08.0160 Run: 102
 1>2017-06-06 18:21:08.0163 Get fixed and missing parameters
@@ -62,23 +62,48 @@ At bottom Output window of Visual Studio you will see something like:
 ======= Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped =======
 ```
 
-![Visual Studio Model Project Properties](./images/visual_studio/visual_studio_model_props_2020_08_25.png "Visual Studio Model Project Properties")
+![Visual Studio Model Project Properties](./images/visual_studio/visual_studio_model_props_v2_2021_05_31.png "Visual Studio Model Project Properties")
 
 ### Build cluster version of the model to run on multiple computers over network
 
 Make sure you have latest version of [Microsoft MPI SDK and MPI Redistributable](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi) installed. 
 
-* download and unzip [openmpp_win_mpi_YYYYMMDD.zip Windows cluster binaries](https://github.com/openmpp/main/releases/latest) into C:\AnyDir\. 
+* download and unzip [openmpp_win_mpi_YYYYMMDD.zip Windows cluster binaries](https://github.com/openmpp/main/releases/latest) into C:\openmpp_win_mpi_20180205\. 
 Please notice name of cluster version archive has **_mpi_** in it, i.e. `openmpp_win_mpi_20180205.zip`.
-* use Notepad to open `C:\AnyDir\models\NewCaseBased\Model.props` and make sure you have:
-```xml
-........
-  <GRID_COMPUTING>MPI</GRID_COMPUTING>
-........
+
+* Rebuild the model and run it:
+  * go to menu: Project -> Properties -> Configuration Properties -> OpenM++
+  * change: Build Options -> Grid computing (MPI) -> MPI-enabled Executable (MPI)
+  * change: Run Options -> Number of processes to launch -> ....2 or more (depends on your cluster configuration)...
+  * change: Run Options -> Run the scenario after build -> Yes
+  * Rebuild Model project
+
+At bottom Output window of Visual Studio you will see something like:
 ```
-* open model solution: `C:\AnyDir\models\NewCaseBased\NewCaseBased-ompp.sln`
-* make sure you Release Configuration selected to build
-* build model solution
+1>Model.vcxproj -> C:\openmpp_win_mpi_20180205\models\RiskPaths\ompp\bin\RiskPaths_mpi.exe
+1>2021-06-01 20:57:28.146 RiskPaths
+1>2021-06-01 20:57:28.146 RiskPaths
+1>2021-06-01 20:57:28.146 RiskPaths
+1>2021-06-01 20:57:28.163 RiskPaths
+........
+1>2021-06-01 20:57:28.366 OpenM++ build  : Windows 64 bit Release MPI
+1>2021-06-01 20:57:28.367 Parallel run of 4 modeling processes, 1 thread(s) each
+........
+1>2021-06-01 20:57:28.859 member=3 Simulation progress=100% cases=2000
+1>2021-06-01 20:57:28.867 member=3 Simulation summary: cases=2000, events/case=112.9, entities/case=1.0, elapsed=0.453989s
+1>2021-06-01 20:57:28.868 member=3 Write output tables - start
+1>2021-06-01 20:57:28.873 member=3 Write output tables - finish
+1>2021-06-01 20:57:29.233 member=0 Write output tables - finish
+1>2021-06-01 20:57:29.919 Writing into aggregated output tables, run: 102
+1>2021-06-01 20:57:32.607 Done.
+1>2021-06-01 20:57:32.607 Done.
+1>2021-06-01 20:57:32.607 Done.
+1>2021-06-01 20:57:32.607 Done.
+1>Done building project "Model.vcxproj".
+========== Rebuild All: 1 succeeded, 0 failed, 0 skipped ==========
+```
+
+![Visual Studio MPI model run](./images/visual_studio/visual_studio_model_props_mpi_2021_05_31.png "Visual Studio MPI model run")
 
 *Note: you can build Debug version of the model and run it on cluster, but actual debuging on cluster is far from being trivial.*
 
