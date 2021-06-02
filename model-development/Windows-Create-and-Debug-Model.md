@@ -67,9 +67,11 @@ SimulationCases=8000
 ```
 MyModel.exe -ini MyModel.ini
 ```
-There are two possible ways to specify model ini-file using Visual Studio menu Project -> Properties:
-* Configuration Properties -> OpenM++ -> Model ini file = `MyModel.ini`
-* Configuration Properties -> Debugging -> Command Arguments = `-ini MyModel.ini`
+There are two possible ways to specify model ini-file using Visual Studio menu:
+* Project -> Properties -> Configuration Properties -> OpenM++ -> Run Options
+  * Model ini file = `MyModel.ini`
+  * Run scenario after build = Yes
+* Project -> Properties -> Configuration Properties -> Debugging -> Command Arguments = `-ini MyModel.ini`
 
 ![Use model ini-fle as openM++ property in Visual Studio](./images/visual_studio/visual_studio_model_props_ini_file_2021_05_31.png "Use model ini-fle as openM++ property in Visual Studio")
 
