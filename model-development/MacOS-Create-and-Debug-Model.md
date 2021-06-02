@@ -365,7 +365,7 @@ For example, you can calculate 8 sub-values (a.k.a. sub-samples, members, replic
 ```
 ./RiskPathsD -OpenM.SubValues 8 -OpenM.Threads 4 -Parameter.SimulationCases 8000
 ```
-You can supply run options as model command line arguments or use model.ini file:
+You can supply run options as model command line arguments or by using model.ini file:
 ```ini
 [OpenM]
 SubValues = 8
