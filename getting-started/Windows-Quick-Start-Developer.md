@@ -74,7 +74,7 @@ Please notice name of cluster version archive has **_mpi_** in it, i.e. `openmpp
 * Rebuild the model and run it:
   * go to menu: Project -> Properties -> Configuration Properties -> OpenM++
   * change: Build Options -> Grid computing (MPI) -> MPI-enabled Executable (MPI)
-  * change: Run Options -> Number of processes to launch -> ....2 or more (depends on your cluster configuration)...
+  * change: Run Options -> Number of processes to launch -> _use 2 or more (depends on your cluster configuration)_
   * change: Run Options -> Run the scenario after build -> Yes
   * Rebuild Model project
 
