@@ -48,9 +48,9 @@ which is not yet exposed or accessible in the current UI.
 
 Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [discussion of the openM++ UI on GitHub](https://github.com/openmpp/UI/discussions).
 
-![OpenM++ UI chart](./images/omppUI_chart_2020_04_10.png "OpenM++ UI chart")
+![OpenM++ UI chart](./images/ompp_ui/omppUI_chart_2020_04_10.png "OpenM++ UI chart")
 
-![OpenM++ UI heat map](./images/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI heat map")
+![OpenM++ UI heat map](./images/ompp_ui/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI heat map")
 
 ### Start model UI on Windows from Visual Studio
 
