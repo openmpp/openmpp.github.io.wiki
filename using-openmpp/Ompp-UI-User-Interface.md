@@ -23,6 +23,16 @@ bin/oms
 ```
 and open your browser at `http://localhost:4040`
 
+**Linux:** Not every distribution do run executable by double click, if this action does not work then do it from command line:
+```
+cd openmpp_debian_20200704
+./bin/ompp_ui.sh
+```
+It is possible you will be asked to confirm or select the action "Run in terminal" or "Open with Terminal":
+
+![OpenM++ UI start on Ubuntu 2004](./images/ompp_ui/omppUI_start_u2004_2021_05_31.png "OpenM++ UI start on Ubuntu 2004")
+
+![OpenM++ UI start on MX Linux 19](./images/ompp_ui/omppUI_start_mx19_2021_05_31.png "OpenM++ UI start on MX Linux 19")
 
 It is also possible to run the model and open UI from IDE:
 * Visual Studio, details at [Windows: Create and Debug Models](Windows-Create-and-Debug-Model)
