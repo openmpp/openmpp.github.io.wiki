@@ -660,19 +660,15 @@ OpenM++ model ini files are described
 
 `test_models` produces two kinds of outputs: A 
 [report](#output---report)
- it writes to the command window where it was invoked, and files which record and persist information about the model runs it performed.  The files created by `test_folders` can be useful to probe details behind the summary information in a `test_models`
+ it writes to the command window where it was invoked, and files which record and persist information about the model runs it performs.  The files created by `test_folders` can be useful to probe details behind the summary information in a `test_models`
  [report](#output---report).
- For example, `test_models` reports the number of warnings during model build with a line like
-````text
-warning => RiskPaths: ompp-win: 10 build warning(s) - see RiskPaths/test_models/current/ompp-win/logs/build.log
-````
-and it also creates a file named `build.log` which contains more information about those warnings.
+ For example, `test_models` reports a count of warnings during model build and also creates the file `build.log` containing more information about those warnings.
 
 This subtopic contains the following sections.
 
 * [test_models folder](#test_models-folder): The folder and folder hierarchy of test_models results
 * [table outputs](#table-outputs): The tables produced by a model run
-* [other outputs](#other-outputs): Other outputs produced by build and run of a model 
+* [other outputs](#other-outputs): Other outputs produced for a model 
 * [event trace](#event-trace): Normalized event trace output from a model run
 
  
@@ -740,14 +736,21 @@ The `test_models` folder organizes runs using two folder hierarchy levels, as il
 
 *=== under construction ===*
 
+[[back to output files]](#output---files)  
+[[back to topic contents]](#topic-contents)
+
 #### other outputs ####
 
 *=== under construction ===*
+
+[[back to output files]](#output---files)  
+[[back to topic contents]](#topic-contents)
 
 #### event trace ####
 
 *=== under construction ===*
 
+[[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
 
 ### Example 1
