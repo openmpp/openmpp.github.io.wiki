@@ -244,19 +244,19 @@ Output should be similar to the following:
 
 ### Concepts
 
-*** under construction ***
+*=== under construction ===*
 
 #### Run version - Current or Reference 
 
-*** under construction ***
+*=== under construction ===*
 
 #### Run flavour - Windows, Linux, MacOS, Modgen
 
-*** under construction ***
+*=== under construction ===*
 
 #### Output comparison and digests
 
-*** under construction ***
+*=== under construction ===*
 
 [[back to topic contents]](#topic-contents)
 
@@ -638,7 +638,7 @@ Possibly, a 64-bit version of a Modgen model can be built instead of a 32-bit ve
 
 ### Control - Files
 
-*** under construction ***
+*=== under construction ===*
 
 `test_model` operation is controlled mainly by command-line options, but also by the presence and contents of optional specially-named files in the model folder.
 
@@ -650,7 +650,7 @@ OpenM++ model ini files are described
 
 ### Output - Report
 
-*** under construction ***
+*=== under construction ===*
 
 `test_models` writes a report line by line to the command window where it was invoked as it carries out operations.  
 
@@ -667,6 +667,14 @@ OpenM++ model ini files are described
 warning => RiskPaths: ompp-win: 10 build warning(s) - see RiskPaths/test_models/current/ompp-win/logs/build.log
 ````
 and it also creates a file named `build.log` which contains more information about those warnings.
+
+This subtopic contains the following sections.
+
+* [test_models folder](#test_models-folder): The folder and folder hierarchy of test_models results
+* [table outputs](#table-outputs): The tables produced by a model run
+* [other outputs](#other-outputs): Other outputs produced by build and run of a model 
+* [event trace](#event-trace): Normalized event trace output from a model run
+
  
 #### test_models folder ####
  
@@ -725,6 +733,8 @@ NewCaseBased
 
 The `test_models` folder organizes runs using two folder hierarchy levels, as illustrated.  For example, `NewCaseBased` results for the Reference run with the Modgen flavour are in the folder `NewCaseBased/test_models/reference/modgen`.
 
+[[back to output files]](#output---files)  
+[[back to topic contents]](#topic-contents)
 
 #### table outputs ####
 
@@ -737,7 +747,6 @@ The `test_models` folder organizes runs using two folder hierarchy levels, as il
 #### event trace ####
 
 *=== under construction ===*
-
 
 [[back to topic contents]](#topic-contents)
 
