@@ -660,45 +660,24 @@ OpenM++ model ini files are described
 
 *** under construction ***
 
-`test_models` produces two kinds of outputs: A report it writes to the command window where it was invoked, and files written which record and persist information about the model runs it performed.
+`test_models` produces two kinds of outputs: A 
+[report](#output-report)
+ it writes to the command window where it was invoked, and files which record and persist information about the model runs it performed.  That second kind of output is written to files in a subdirectory `test_models` of a model directory.  The `test_models` subfolder and any required subfolders are created automatically by `test_models` if they do not already exist.  The following diagram shows the hierarchical structure of the `test_models` folder for the `NewCaseBased` model, with some other subfolders of `NewCaseBased` shown for context.
 
 
 ````
-C:\DEVELOPMENT\X\OMPP\MODELS\NEWCASEBASED
+NewCaseBased
 ├───code
-├───Model.xcodeproj
-├───Model.xcworkspace
-│   └───xcshareddata
 ├───modgen
 │   ├───bin
-│   ├───build
-│   │   └───release
-│   │       └───Win32
-│   │           └───model.tlog
 │   └───src
 ├───ompp
 │   ├───bin
-│   ├───build
-│   │   ├───Debug
-│   │   │   └───Win32
-│   │   │       └───Model.tlog
-│   │   └───Release
-│   │       ├───Win32
-│   │       │   └───Model.tlog
-│   │       └───x64
-│   │           └───Model.tlog
 │   └───src
 ├───ompp-linux
 │   ├───bin
-│   ├───build
-│   │   └───release
-│   │       ├───deps
-│   │       ├───obj
-│   │       └───src
 │   └───src
 ├───parameters
-│   ├───csv
-│   ├───csv_sub_value
 │   └───Default
 └───test_models
     ├───current
