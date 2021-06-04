@@ -137,7 +137,7 @@ C:\openmpp_win_20210304\models\RiskPaths\ompp\src\
 
 * Rebuild `libopenm` library:
   * Visual Studio menu -> Build -> Batch Build...
-  * select all `libopnem` projects: `Debug / Release / x64 / Win32`
+  * select all `libopenm` projects: `Debug / Release / x64 / Win32`
   * click on Rebuild
 
 ![Rebuild libopenm library](./images/visual_studio_2017/vs2017_2_batch_rebuild_libopenm_2021_06_03.png "Rebuild libopenm library")
