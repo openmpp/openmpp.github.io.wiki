@@ -135,9 +135,12 @@ C:\openmpp_win_20210304\models\RiskPaths\ompp\src\
 
 ![Open openm.sln solution](./images/visual_studio_2017/vs2017_rebuild_1_open_runtime_library_solution_2021_03_10.png "Open openm.sln solution")
 
-* Rebuild `libopenm` library for each configuration: `Debug / Release / x64 / Win32`:
+* Rebuild `libopenm` library:
+  * Visual Studio menu -> Build -> Batch Build...
+  * select all `libopnem` projects: `Debug / Release / x64 / Win32`
+  * click on Rebuild
 
-![Rebuild libopenm library](./images/visual_studio_2017/vs2017_rebuild_2_rebuild_runtime_library_2021_03_10.png "Rebuild libopenm library")
+![Rebuild libopenm library](./images/visual_studio_2017/vs2017_2_batch_rebuild_libopenm_2021_06_03.png "Rebuild libopenm library")
 
 * Open your model solution and do rebuild. It is expected to work and you should be able to debug your model even with Visual Studio 2017:
 
