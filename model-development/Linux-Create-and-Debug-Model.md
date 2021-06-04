@@ -250,3 +250,49 @@ To inspect model parameters add Watch variable:
 
 ![View RiskPaths model parameters in VSCode](./images/vscode/vs_code_linux_debug_parameter_value_2020_08_12.png "View RiskPaths model parameters in VSCode")
 
+### Model run options ### 
+
+As described at [Linux Quick Start for Model Users](Linux-Quick-Start-User) you can run the model with different options.
+For example, you can calculate 8 sub-values (a.k.a. sub-samples, members, replicas), use 4 threads and simulate 8000 cases:
+```
+./RiskPathsD -OpenM.SubValues 8 -OpenM.Threads 4 -Parameter.SimulationCases 8000
+```
+You can supply run options as model command line arguments or by using model.ini file:
+```ini
+[OpenM]
+SubValues = 8
+Threads = 4
+
+[Parameter]
+SimulationCases=8000
+```
+```
+./RiskPathsD -ini RiskPathsD.ini
+```
+
+There are two possible ways to use model ini-file with Visual Studio Code:
+
+* by adding `-ini RiskPaths.ini` command line argument to model executable. Go to menu -> Run -> Open Configurations and edit `launch.json` at `"program"` line:
+```js
+{
+    // .... .... ....
+    "program": "${workspaceFolder}/ompp-linux/bin/RiskPathsD -ini RiskPaths.ini",
+    // .... .... ....
+}
+```
+
+* by adding `MODEL_INI=RiskPaths.ini` command line argument to model make. Go to menu -> Terminal -> Configure Task -> build-RiskPaths and edit `tasks.json` at `"command": "make ....` line:
+```js
+{
+    "tasks": [
+        {
+            "label": "build-RiskPaths",
+            "command": "make MODEL_INI=RiskPaths.ini all publish run",
+        // .... .... ....
+        }]
+}
+```
+That `MODEL_INI` argument will be passed to model executable when `make` run the model as:
+```
+ompp-linux/bin/RiskPathsD -ini RiskPaths.ini
+```

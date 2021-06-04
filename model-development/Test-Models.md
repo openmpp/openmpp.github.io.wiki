@@ -166,7 +166,19 @@ Output should be similar to the following:
 
 `test_models version 2.0`
 
-Depending on your operating system version and installation history, Perl may ask you to install missing Perl components required by `test_models.pl`.  If so, it will name them explictly when you invoke `test_models.pl`.
+Depending on your operating system version and installation history, Perl may ask you to install missing Perl modules required by `test_models.pl`.
+If so, it will name them explicitly when you invoke `test_models.pl`.
+We do recommend to use `cpanm` for Perl modules installation. Typical scenario is:
+```
+cpan App::cpanminus              # initialize cpanm, if not done before
+
+cpanm Getopt::Long::Descriptive
+cpanm Capture::Tiny
+cpanm Config::Tiny
+cpanm File::Copy::Recursive
+cpanm File::Which
+```
+Above list of modules can be different and depends on your current Perl configuration.
 
 #### 2. Display `test_models` options (Linux, MacOS)
 

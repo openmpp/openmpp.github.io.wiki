@@ -78,7 +78,7 @@ and adjust number of simulation end time if required, re-build the model to upda
 
 You can run openM++ model from command line, or from Visual Studio by changing `Project -> Properties -> OpenM++ -> Run Options`:
 
-![Project properties to run the model and open UI](./images/convert_to_ompp_riskpaths/to_ompp_9_RiskPaths_build_props_2020_04_07.png "Project properties to run the model and open UI")
+![Project properties to run the model and open UI](./images/visual_studio/visual_studio_props_open_model_ui_2021_05_31.png "Project properties to run the model and open UI")
 
 It is possible to open model run results in openM++ UI (beta version) to examine model parameters and output results:
 

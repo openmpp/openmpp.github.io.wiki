@@ -17,29 +17,27 @@ Download and unzip openM++ [Windows desktop binaries](https://github.com/openmpp
 * save your new `Model.sln` solution
 * build your model
 
-You can set model name of your new model using Visual Studio menu: Project -> Properties -> Configuration Properties -> OpenM++ -> Name -> Model Name: MyModel or by editing `C:\openmpp_win_20210112\models\MyModel\ompp\Model.props` in Notepad:
-```xml
-<MODEL_NAME>MyModel</MODEL_NAME>
-```
-![Set model name in Visual Studio Project Properties](./images/visual_studio/vs_set_model_name_2021_03_29.png "Set model name in Visual Studio Project Properties")
+You can set model name of your new model using Visual Studio menu: Project -> Properties -> Configuration Properties -> OpenM++ -> Name -> Model Name: `MyModel`
+
+![Set model name in Visual Studio Project Properties](./images/visual_studio/visual_studio_props_set_model_name_2021_05_31.png "Set model name in Visual Studio Project Properties")
 
 ### Create multiple input sets of parameters (multiple scenarios)
 
-In example above we were creating only one "Default" scenario for our model from *.dat files in `parameters/Default` directory. It is also possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
+In example above we were creating only one "Default" scenario for our model from *.dat files in `parameters/Default` directory.
+It is also possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
 * go to menu: Project -> Properties -> Configuration Properties -> OpenM++
-* change: Names -> Scenario Names -> Default;Other
-* change: Folders -> Scenario Parameter Folders -> ..\parameters\Default;..\parameters\Other
+* change: Names -> Scenario Names -> Default;CSV_Values
 * Rebuild the project
 
 As result you will create two input sets of parameters in the model.sqlite database:
 * scenario "Default" from *.dat, *.odat, *.csv and *.tsv files in `..\parameters\Default` directory
-* scenario "Other" from *.csv and *.tsv files in `..\parameters\Other` directory
+* scenario "CSV_Values" from *.csv and *.tsv files in `..\parameters\CSV_Values` directory
 
 **Please notice:** additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
 
 To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#how-to-use-csv-or-tsv-files-for-input-parameters-values)
 
-![Visual Studio Multiple Scenarios Project Properties](./images/visual_studio/visual_studio_multiple_scenarios_2020_07_30.png "Visual Studio Multiple Scenarios Project Properties")
+![Visual Studio Multiple Scenarios Project Properties](./images/visual_studio/visual_studio_props_multiple_scenarios_2021_05_31.png "Visual Studio Multiple Scenarios Project Properties")
 
 ### Debug your Model ### 
 
@@ -49,6 +47,35 @@ To find out more about CSV and TSV parameter files please read: [How to use CSV 
 * to inspect model parameters go to Watch tab and do "Add item to watch"
 
 ![View RiskPaths model parameters in Visual Studio](./images/visual_studio/visual_studio_win_debug_parameter_value_2020_08_12.png "View RiskPaths model parameters in Visual Studio")
+
+### Model run options ### 
+
+As described at [Windows: Quick Start for Model Users](Windows-Quick-Start-User) you can run the model with different options.
+For example, you can calculate 8 sub-values (a.k.a. sub-samples, members, replicas), use 4 threads and simulate 8000 cases:
+```
+MyModel.exe -OpenM.SubValues 8 -OpenM.Threads 4 -Parameter.SimulationCases 8000
+```
+You can supply run options as model command line arguments or by using model.ini file:
+```ini
+[OpenM]
+SubValues = 8
+Threads = 4
+
+[Parameter]
+SimulationCases=8000
+```
+```
+MyModel.exe -ini MyModel.ini
+```
+There are two possible ways to specify model ini-file using Visual Studio menu:
+* Project -> Properties -> Configuration Properties -> OpenM++ -> Run Options
+  * Model ini file = `MyModel.ini`
+  * Run scenario after build = Yes
+* Project -> Properties -> Configuration Properties -> Debugging -> Command Arguments = `-ini MyModel.ini`
+
+![Use model ini-fle as openM++ property in Visual Studio](./images/visual_studio/visual_studio_model_props_ini_file_2021_05_31.png "Use model ini-fle as openM++ property in Visual Studio")
+
+![Use model ini-fle as command argument in Visual Studio](./images/visual_studio/visual_studio_model_cmd_ini_file_2021_05_31.png "Use model ini-fle as command argument in Visual Studio")
 
 ### Debug Model with microdata files ### 
 
@@ -67,8 +94,11 @@ Or, to make it independent from hard coded openM++ installation path, you can se
 
 ### Debug model c++ code ### 
 
-By default model compiled to debug only *.ompp and *.mpp source files, not a model c++ code.
-Assuming you have openM++ installed in `C:\openmpp_win_20210112` directory then model `Chapter5` *.cpp and *.h source files are located in `C:\openmpp_win_20210112\models\Chapter5\ompp\src` folder:
+By default model compiled to debug only `*.ompp` and `*.mpp` source code, not a model C++ code.
+Normally it is enough to debug only `*.ompp` and `*.mpp` code but in some exceptional circumstances you may also want to debug model c++ code, generated by openM++ omc compiler.
+
+C++ model files are located in `ompp/src` directory, for example, if you have openM++ installed in `C:\openmpp_win_20210112` directory
+then model `Chapter5` *.cpp and *.h source files are in `C:\openmpp_win_20210112\models\Chapter5\ompp\src` folder:
 
 ![Model c++ source files on Windows](./images/visual_studio/vs_debug_cpp_Chapter5_src_2021-01-26.png "Model c++ source files on Windows")
 

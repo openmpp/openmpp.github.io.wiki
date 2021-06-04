@@ -6,6 +6,21 @@ Open++ user interface (ompp-ui) is a lightweight web UI which is:
 * portable: work on Windows, Linux and MacOS, 32 and 64 bit versions
 * open source: it is open source product
 
+**Current openM++ UI status: beta version of UI suitable for single user.**
+
+OpenM++ UI is an advanced beta which incorporates significant portions of core required UI functionality, but which is missing others.
+The underlying software architecture is modern and layered, to make it easy to change or evolve the UI.
+Lower layers of openM++ contain functionality (eg run import and export, result export, distributed cloud execution)
+which is not yet exposed or accessible in the current UI.
+
+Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [discussion of the openM++ UI on GitHub](https://github.com/openmpp/UI/discussions).
+
+![OpenM++ UI chart](./images/ompp_ui/omppUI_chart_2020_04_10.png "OpenM++ UI chart")
+
+![OpenM++ UI heat map](./images/ompp_ui/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI heat map")
+
+### Start openM++ UI
+
 By default ompp-ui does not require any installation, to run it do one of the following:
 * on Windows double click on `bin\ompp_ui.bat`
 * on Linux double click on `bin/ompp_ui.sh`
@@ -23,31 +38,28 @@ bin/oms
 ```
 and open your browser at `http://localhost:4040`
 
+**Linux:** Not every distribution do run executable by double click, if this action does not work then do it from command line:
+```
+cd openmpp_debian_20200704
+./bin/ompp_ui.sh
+```
+It is possible you will be asked to confirm or select the action "Run in terminal" or "Open with Terminal":
+
+![OpenM++ UI start on Ubuntu 2004](./images/ompp_ui/omppUI_start_u2004_2021_05_31.png "OpenM++ UI start on Ubuntu 2004")
+
+![OpenM++ UI start on MX Linux 19](./images/ompp_ui/omppUI_start_mx19_2021_05_31.png "OpenM++ UI start on MX Linux 19")
 
 It is also possible to run the model and open UI from IDE:
 * Visual Studio, details at [Windows: Create and Debug Models](Windows-Create-and-Debug-Model)
 * Visual Studio Code, details at [Linux: Create and Debug Models](Linux-Create-and-Debug-Model)
 * Xcode, details at [MacOS: Create and Debug Models](MacOS-Create-and-Debug-Model)
 
-**Current openM++ UI status: beta version of UI suitable for single user.**
-
-OpenM++ UI is an advanced beta which incorporates significant portions of core required UI functionality, but which is missing others.
-The underlying software architecture is modern and layered, to make it easy to change or evolve the UI.
-Lower layers of openM++ contain functionality (eg run import and export, result export, distributed cloud execution)
-which is not yet exposed or accessible in the current UI.
-
-Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [discussion of the openM++ UI on GitHub](https://github.com/openmpp/UI/discussions).
-
-![OpenM++ UI chart](./images/omppUI_chart_2020_04_10.png "OpenM++ UI chart")
-
-![OpenM++ UI heat map](./images/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI heat map")
-
 ### Start model UI on Windows from Visual Studio
 
 To open UI from Visual Studio solution model build change project settings as on screenshot below.
 Optionally you may also want to run the model during model build to see results in UI.
 
-![Run model and open UI from Visual Studio](./images/open_model_ui_from_vs_2020_04_02.png "Run model and open UI from Visual Studio")
+![Run model and open UI from Visual Studio](./images/open_model_ui_from_vs_2021_05_31.png "Run model and open UI from Visual Studio")
 
 ### Start model UI on Linux from Visual Studio Code
 
