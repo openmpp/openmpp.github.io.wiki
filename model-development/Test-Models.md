@@ -673,7 +673,7 @@ OpenM++ model ini files are described
 
 This subtopic contains the following sections.
 
-* [test_models folder](#test_models-folder): The test_models folder and folder hierarchy of test_models
+* [test_models folder](#test_models-folder): The test_models folder hierarchy
 * [table outputs](#table-outputs): The tables and table digests from a model run
 * [other outputs](#other-outputs): Other outputs from a model build and run
 * [event trace](#event-trace): The normalized event trace from a model run
