@@ -726,18 +726,19 @@ RiskPaths
                 └───original
 ````
 
-`test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the Modgen flavour are in the folder `RiskPaths/test_models/reference/modgen`.
+`test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the `ompp-win` flavour are in the folder `RiskPaths/test_models/reference/ompp-win`.
 
 The files produced by `test_models` are as follows:
 
-* `tombstone.txt` - description
-* `logs/build.log` - description
-* `logs/run.log` - description
-* `outputs/trace.txt` - description
-* `outputs/0_MODEL_INI.txt` - description
-* `outputs/0_SIGNIFICANT_DIGITS.txt` - description
-* `outputs/*.csv` - description
-* `outputs/original/*.csv` - description
+* `tombstone.txt` - Contains basic information about the compiler, members, etc. `test_models` reports if this file differs between Current and Reference.
+* `logs/build.log` - A copy of captured console output from all stages of the build process 
+* `logs/run.log` - A copy of the log file produced by the model when run
+* `outputs/trace.txt` - A normalized version of the event trace file, if produced by the model.
+* `outputs/0_MODEL_INI.txt` - A copy of the model ini file used to run the model, if any
+* `outputs/0_SIGNIFICANT_DIGITS.txt` - Contains information about the number of significant digits used to round tables in output, before computation of digests
+* `outputs/digests.txt` - Contains the name and digest value of each file in the outputs folder
+* `outputs/*.csv` - Model output tables, rounded
+* `outputs/original/*.csv` - Model output tables, original (unrounded)
 
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
