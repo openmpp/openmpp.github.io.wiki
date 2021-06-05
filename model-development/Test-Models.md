@@ -673,11 +673,9 @@ OpenM++ model ini files are described
 
 This subtopic contains the following sections.
 
-* [test_models folder](#test_models-folder): The test_models folder hierarchy
-* [table outputs](#table-outputs): The tables and table digests from a model run
-* [other outputs](#other-outputs): Other outputs from a model build and run
+* [test_models folder](#test_models-folder): The test_models folder hierarchy and files
+* [table outputs](#table-outputs): The tables from a model run
 * [event trace](#event-trace): The normalized event trace from a model run
-
  
 #### test_models folder ####
  
@@ -728,22 +726,9 @@ RiskPaths
                 └───original
 ````
 
-`test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the Modgen flavour are in the folder `RiskPaths/test_models/reference/modgen`.  The contents of these folders are described in other sections of
-[this topic](#output---files).
+`test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the Modgen flavour are in the folder `RiskPaths/test_models/reference/modgen`.
 
-[[back to output files]](#output---files)  
-[[back to topic contents]](#topic-contents)
-
-#### table outputs ####
-
-*=== under construction ===*
-
-[[back to output files]](#output---files)  
-[[back to topic contents]](#topic-contents)
-
-#### other outputs ####
-
-*=== under construction ===*
+The files produced by `test_models` are as follows:
 
 * `tombstone.txt` - description
 * `logs/build.log` - description
@@ -753,6 +738,13 @@ RiskPaths
 * `outputs/0_SIGNIFICANT_DIGITS.txt` - description
 * `outputs/*.csv` - description
 * `outputs/original/*.csv` - description
+
+[[back to output files]](#output---files)  
+[[back to topic contents]](#topic-contents)
+
+#### table outputs ####
+
+*=== under construction ===*
 
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
