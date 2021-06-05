@@ -191,25 +191,27 @@ Output should be similar to the following:
 ````text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
-        --newref                    replace Reference results with Current results
+        --newref                    replace Reference results with Current
+                                    results
         --noompp                    skip OpenM++ build and run
         --nomodgen                  skip Modgen build and run
         --nocomp                    skip flavour comparison
-        --allfiles                  report all unique and different files
-        --timing                    report timing information of various steps
+        --allfiles                  report all different and orphaned files
+        --timing                    report elapsed time of steps
         --nosteps                   skip reporting which step is being
                                     performed
         --config STR                build configuration: debug or
                                     release(default)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --gencode                   keep a copy of the generated C++ code
         --ini STR                   OpenM++ model ini file to pass to model
                                     (in model root, default is
                                     test_models.ini if present)
-        --mpi_processes INT         build MPI version and run with n
-                                    processes (default 0, means no MPI)
-        --significant_digits INT    significant digits (default 7)
-        -h --help                   print usage message and exit
-        -v --version                print version and exit
         --clean                     remove all build files after run
+        --significant_digits INT    significant digits (default 7)
+        -h --help                   report usage message and exit
+        -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
         --nounroundedtables         suppress creation of unrounded versions
@@ -281,25 +283,27 @@ A complete list of options is displayed by issuing the command
 ````text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
-        --newref                    replace Reference results with Current results
+        --newref                    replace Reference results with Current
+                                    results
         --noompp                    skip OpenM++ build and run
         --nomodgen                  skip Modgen build and run
         --nocomp                    skip flavour comparison
-        --allfiles                  report all unique and different files
-        --timing                    report timing information of various steps
+        --allfiles                  report all different and orphaned files
+        --timing                    report elapsed time of steps
         --nosteps                   skip reporting which step is being
                                     performed
         --config STR                build configuration: debug or
                                     release(default)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --gencode                   keep a copy of the generated C++ code
         --ini STR                   OpenM++ model ini file to pass to model
                                     (in model root, default is
                                     test_models.ini if present)
-        --mpi_processes INT         build MPI version and run with n
-                                    processes (default 0, means no MPI)
-        --significant_digits INT    significant digits (default 7)
-        -h --help                   print usage message and exit
-        -v --version                print version and exit
         --clean                     remove all build files after run
+        --significant_digits INT    significant digits (default 7)
+        -h --help                   report usage message and exit
+        -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
         --nounroundedtables         suppress creation of unrounded versions
@@ -503,18 +507,21 @@ The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` is described elswhe
 
 #### Build
 
-Unless instructed otherwise, `test_models` builds a Release version of a model, without MPI multi-processing capability.
+Unless instructed otherwise, `test_models` builds a Release version of a model, without MPI multi-processing capability, and does not save copy of generated C++ code.
 
 This default behaviour can be modified by the following command options:
 
 * `--config` Build configuration: debug or release(default)
 * `--mpi_processes` Build MPI version (default 0, means no MPI)
+* `--gencode` Save a copy of the generated C++ code in subfolder `generated_code`
 
 The Debug version of a model is typically considerably slower than the Release version.  The Debug version can, however, perform run-time checks which are absent in the Release version.  This is particularly true if C++ model code uses 
 [assert&#8599;](https://en.cppreference.com/w/cpp/error/assert) 
 to verify that expected logical conditions are satisfied at run time (in Debug mode only).
 
 Supply a non-zero value to `--mpi_processes` to build an MPI-enabled model (OpenM++ only). The value will be used to launch that number of MPI instances when the model is subsequently run as described in [Run](#run). The suffix `_mpi` will be appended to the name of the model executable to distinguish it from the normal non-MPI version.
+
+The specialized --gencode option creates a copy of the C++ code generated by the omc compiler (or by the Modgen compiler for the `modgen` flavour).  If this option is activated, the `src` temporary build folder is copied to the output folder `generated_code`.  The `--gencode` option can be used to compare the C++ code generated by different versions of the OpenM++ compiler.
 
 Incidentally, models are capable of multi-threading independent of MPI.
 
