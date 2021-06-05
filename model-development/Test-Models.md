@@ -734,7 +734,7 @@ Here is a list of all files produced by `test_models` within each flavour folder
 * `logs/build.log` - A copy of captured console output from all stages of the build process 
 * `logs/run.log` - A copy of the log file produced by the model when run
 * `outputs/trace.txt` - A normalized version of the event trace file, if produced by the model.
-* `outputs/0_MODEL_INI.txt` - A copy of the model ini file used to run the model, if any
+* `outputs/0_MODEL_INI.txt` - The contents of the model ini file used to run the model, if any
 * `outputs/0_SIGNIFICANT_DIGITS.txt` - Contains the number of significant digits used to round model output tables before computing digests
 * `outputs/digests.txt` - Contains the name and digest value of each file in the outputs folder (excluding subfolders)
 * `outputs/*.csv` - Model output tables, rounded
