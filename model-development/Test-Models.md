@@ -745,6 +745,15 @@ RiskPaths
 
 *=== under construction ===*
 
+* `tombstone.txt` - description
+* `logs/build.log` - description
+* `logs/run.log` - description
+* `outputs/trace.txt` - description
+* `outputs/0_MODEL_INI.txt` - description
+* `outputs/0_SIGNIFICANT_DIGITS.txt` - description
+* `outputs/*.csv` - description
+* `outputs/original/*.csv` - description
+
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
 
