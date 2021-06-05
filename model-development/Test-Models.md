@@ -673,7 +673,7 @@ OpenM++ model ini files are described
 
 This subtopic contains the following sections.
 
-* [test_models folder](#test_models-folder): The test_models folder hierarchy and files
+* [test_models folder](#test_models-folder): The test_models folder hierarchy and contents
 * [table outputs](#table-outputs): The tables from a model run
 * [event trace](#event-trace): The normalized event trace from a model run
  
@@ -728,15 +728,15 @@ RiskPaths
 
 `test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the `ompp-win` flavour are in the folder `RiskPaths/test_models/reference/ompp-win`.
 
-Here is a list of all files which may be produced by `test_models` within each flavour folder, eg within `current/ompp-win`:
+Here is a list of all files produced by `test_models` within each flavour folder, eg within `current/ompp-win`:
 
 * `tombstone.txt` - Contains basic information about the compiler, members, ini file, etc. used to build and run the model. `test_models` reports if this file differs between Current and Reference.
 * `logs/build.log` - A copy of captured console output from all stages of the build process 
 * `logs/run.log` - A copy of the log file produced by the model when run
 * `outputs/trace.txt` - A normalized version of the event trace file, if produced by the model.
 * `outputs/0_MODEL_INI.txt` - A copy of the model ini file used to run the model, if any
-* `outputs/0_SIGNIFICANT_DIGITS.txt` - Contains information about the number of significant digits used to round tables in output, before computation of digests
-* `outputs/digests.txt` - Contains the name and digest value of each file in the outputs folder
+* `outputs/0_SIGNIFICANT_DIGITS.txt` - Contains the number of significant digits used to round model output tables before computing digests
+* `outputs/digests.txt` - Contains the name and digest value of each file in the outputs folder (excluding subfolders)
 * `outputs/*.csv` - Model output tables, rounded
 * `outputs/original/*.csv` - Model output tables, original (unrounded)
 
