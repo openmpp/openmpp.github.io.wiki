@@ -728,9 +728,9 @@ RiskPaths
 
 `test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the `ompp-win` flavour are in the folder `RiskPaths/test_models/reference/ompp-win`.
 
-The files produced by `test_models` are as follows:
+Here is a list of all files which may be produced by `test_models` within each flavour folder, eg within `current/ompp-win`:
 
-* `tombstone.txt` - Contains basic information about the compiler, members, etc. `test_models` reports if this file differs between Current and Reference.
+* `tombstone.txt` - Contains basic information about the compiler, members, ini file, etc. used to build and run the model. `test_models` reports if this file differs between Current and Reference.
 * `logs/build.log` - A copy of captured console output from all stages of the build process 
 * `logs/run.log` - A copy of the log file produced by the model when run
 * `outputs/trace.txt` - A normalized version of the event trace file, if produced by the model.
