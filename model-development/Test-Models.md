@@ -702,36 +702,29 @@ RiskPaths
 └───test_models
     ├───current
     │   ├───modgen
-    │   │   ├───generated_code
     │   │   ├───logs
     │   │   └───outputs
     │   │       └───original
     │   ├───ompp-linux
-    │   │   ├───generated_code
     │   │   ├───logs
     │   │   └───outputs
     │   │       └───original
     │   └───ompp-win
-    │       ├───generated_code
     │       ├───logs
     │       └───outputs
     └───reference
         ├───modgen
-        │   ├───generated_code
         │   ├───logs
         │   └───outputs
         │       └───original
         ├───ompp-linux
-        │   ├───generated_code
         │   ├───logs
         │   └───outputs
         │       └───original
         └───ompp-win
-            ├───generated_code
             ├───logs
             └───outputs
                 └───original
-
 ````
 
 The `test_models` folder organizes runs using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the Modgen flavour are in the folder `RiskPaths/test_models/reference/modgen`.
