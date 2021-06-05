@@ -727,7 +727,8 @@ RiskPaths
                 └───original
 ````
 
-The `test_models` folder organizes runs using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the Modgen flavour are in the folder `RiskPaths/test_models/reference/modgen`.
+The `test_models` folder organizes runs using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the Modgen flavour are in the folder `RiskPaths/test_models/reference/modgen`.  The contents of these folders are described in other sections of
+[this topic](#output---files).
 
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
