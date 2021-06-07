@@ -272,7 +272,7 @@ This subtopic describes the command line options of `test_models`, organized int
 * [Verbosity](#verbosity): The level of report detail
 * [Build](#build): How a model is built
 * [Run](#run): How a model is run
-* [Digests](#digests): How result digests are generated
+* [Comparison](#comparison): How result are compared
 * [Miscellaneous](#miscellaneous): Miscellaneous options
 * [Deprecated](#deprecated): Deprecated options
 
@@ -605,13 +605,24 @@ The truncated log file of the run is similar to the following:
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
-#### Digests
+#### Comparison
 
-After running a model, `test_models` extracts each output table from the model database and converts it to a standardized csv format with the value of each cell rounded to 7 significant digits.  `test_models` then computes and stores a digest of each csv file which it uses for subsequent comparisons.  The digests are computed using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T01_LifeExpectancy` in the `Default` run, rounded to 7 digits and normalized to csv is the hexadecimal value `71005aaa412eeb7ba9e5b68342ddaf96`.  The digest is always 32 hexadecimal digits in length, independent of the size of the input file.  Files with different digests are guaranteed to be different, and it is extremely unlikely (read almost impossible) for different files to have the same digest.
+After running a model, `test_models` extracts each output table from the model database and saves a copy of the original data as well as a version rounded to 6 significant digits.  `test_models` then computes and stores a digest of each rounded csv file which it uses for subsequent comparisons.  When a rounded table differs, `test_models` verifies that at least one cell differs by more than one part per million using the original table data.
 
-The number of significant digits used for rounding can be modified using the `--significant_digits` option.
+This default behaviour can be modified by the following command options:
 
-Rounding is used to reduce the number of spurious differences which would otherwise be reported.  It is not unusual for different model versions to produce slightly different results, often at the level of numerical precision (15-16 digits of precision).  This often occurs due to different C++ compiler optimizations, or by logically equivalent but slightly different algorithms in models. Rounding to less precision reduces the number of spurious differences reported by `test_models`.  Most spurious differences are eliminated by rounding, but not all.  For example, two numbers can differ only at the 15th digit of precision but round to different values at 7 digits of precision, if the two numbers happen to fall on different sides of a 'rounding boundary' (last digit 5).  This issue may be mitigated in a future version of `test_models`. 
+* `--significant_digits` The number of significant digits for table result comparison
+* `--nocells` Disable fallback cell-by-cell verification of differing tables and copy of original data
+
+The number of significant digits used for rounding can be modified using the `--significant_digits` option. The default value is 6 (one part in one million).  This level of precision can help reduce the number of differing tables reported by test_models while still identifying differences of substantive or logical significance.
+
+Rounding reduces the number of spurious differences which would otherwise be reported by `test_models`.  It is not unusual for different model versions to produce slightly different results, often at the level of numerical precision (15-16 digits of precision).  This can occur due to different C++ compiler optimizations, or by logically equivalent but slightly different algorithms in models. Rounding to less precision reduces the number of spurious differences reported by `test_models`.
+
+Most spurious differences are eliminated by rounding, but not all.  For example, two numbers can differ only at the 7th digit of precision but round to different values at 6 digits of precision if the two numbers happen to fall on different sides of a 'rounding boundary' (last digit 5).  `test_models` eliminates these false positives by verifying differing rounded tables using the original unrounded data.  In practice, this verification is rapid.  This verification can be disabled using the --nocells command line option.  The --nocells option also disables the creation of original (unrounded) copies of model output tables.
+
+The value of a table cell can be undefined, eg the mean value of an attribute for a cell with no observations.  This is not the same as a table cell value of zero, eg a mean value of 0.0 calculated from one or more observations. `test_models` considers an undefined value to be different from the value 0.
+
+`test_models` computes digests using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T01_LifeExpectancy` in the `Default` run, rounded to 7 digits and normalized to csv is the hexadecimal value `71005aaa412eeb7ba9e5b68342ddaf96`.  The MD5 digest is always 32 hexadecimal digits in length, independent of the size of the input file.  Files with different digests are guaranteed to be different, and it is extremely unlikely (read almost impossible) for different files to have the same digest.
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
@@ -728,17 +739,17 @@ RiskPaths
 
 `test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the `ompp-win` flavour are in the folder `RiskPaths/test_models/reference/ompp-win`.
 
-Here is a list of all files produced by `test_models` within each flavour folder, eg within `current/ompp-win`:
+Below is a list of all files produced by `test_models` within each flavour folder, eg within `RiskPaths/current/ompp-win`:
 
 * `tombstone.txt` - Contains basic information about the compiler, members, ini file, etc. used to build and run the model. `test_models` reports if this file differs between Current and Reference.
-* `logs/build.log` - A copy of captured console output from all stages of the build process 
-* `logs/run.log` - A copy of the log file produced by the model when run
+* `logs/build.log` - A copy of captured console output from all stages of the build process.
+* `logs/run.log` - A copy of the log file produced by the model when run.
 * `outputs/trace.txt` - A normalized version of the event trace file, if produced by the model.
-* `outputs/0_MODEL_INI.txt` - The contents of the model ini file used to run the model, if any
-* `outputs/0_SIGNIFICANT_DIGITS.txt` - Contains the number of significant digits used to round model output tables before computing digests
-* `outputs/digests.txt` - Contains the name and digest value of each file in the outputs folder (excluding subfolders)
-* `outputs/*.csv` - Model output tables, rounded
-* `outputs/original/*.csv` - Model output tables, original (unrounded)
+* `outputs/0_MODEL_INI.txt` - The contents of the model ini file used to run the model, if any.
+* `outputs/0_SIGNIFICANT_DIGITS.txt` - Contains the number of significant digits used to round model output tables before computing digests.
+* `outputs/digests.txt` - Contains the name and digest value of each file in the outputs folder (excluding subfolders).
+* `outputs/*.csv` - Model output tables, rounded.
+* `outputs/original/*.csv` - Model output tables, original (unrounded).
 
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
