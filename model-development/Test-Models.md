@@ -66,7 +66,7 @@ To test installation and operation of `test_models`, open a command prompt, chan
 
 Output should be similar to the following:
 
-`test_models version 2.0`
+`test_models version 2.1`
 
 `test_models` is written in the Perl language, and distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`.  Most examples in this topic invoke `test_models` using the Perl interpreter from the `OM_ROOT/Perl` directory, eg
 
@@ -87,28 +87,32 @@ Output should be similar to the following:
 ````text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
-        --newref                    replace Reference results with Current results
+        --newref                    replace Reference results with Current
+                                    results
         --noompp                    skip OpenM++ build and run
         --nomodgen                  skip Modgen build and run
         --nocomp                    skip flavour comparison
-        --allfiles                  report all unique and different files
-        --timing                    report timing information of various steps
+        --allfiles                  report all different and orphaned files
+        --timing                    report elapsed time of steps
         --nosteps                   skip reporting which step is being
                                     performed
         --config STR                build configuration: debug or
                                     release(default)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --gencode                   keep a copy of the generated C++ code
         --ini STR                   OpenM++ model ini file to pass to model
                                     (in model root, default is
                                     test_models.ini if present)
-        --mpi_processes INT         build MPI version and run with n
-                                    processes (default 0, means no MPI)
-        --significant_digits INT    significant digits (default 7)
-        -h --help                   print usage message and exit
-        -v --version                print version and exit
         --clean                     remove all build files after run
+        --significant_digits INT    significant digits (default 6)
+        --nocells                   disable fallback cell-by-cell
+                                    verification of differing tables and copy
+                                    of original data
+        -h --help                   report usage message and exit
+        -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
-        --modgen_platform STR       Modgen platform: Win32(default) or x64
-        --nounroundedtables         suppress creation of unrounded versions
+        --modgen_platform STR       Modgen platform: Win32(default) or x64on of unrounded versions
                                     of tables
 ````
 
@@ -164,7 +168,7 @@ To test installation and operation of `test_models`, open a command prompt, chan
 
 Output should be similar to the following:
 
-`test_models version 2.0`
+`test_models version 2.1`
 
 Depending on your operating system version and installation history, Perl may ask you to install missing Perl modules required by `test_models.pl`.
 If so, it will name them explicitly when you invoke `test_models.pl`.
@@ -209,13 +213,14 @@ test_models [-hmv] [long options...] model...
                                     (in model root, default is
                                     test_models.ini if present)
         --clean                     remove all build files after run
-        --significant_digits INT    significant digits (default 7)
+        --significant_digits INT    significant digits (default 6)
+        --nocells                   disable fallback cell-by-cell
+                                    verification of differing tables and copy
+                                    of original data
         -h --help                   report usage message and exit
         -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
-        --nounroundedtables         suppress creation of unrounded versions
-                                    of tables
 ````
 
 #### 3. Run `test_models` on the RiskPaths model (Linux, MacOS)
@@ -301,13 +306,14 @@ test_models [-hmv] [long options...] model...
                                     (in model root, default is
                                     test_models.ini if present)
         --clean                     remove all build files after run
-        --significant_digits INT    significant digits (default 7)
+        --significant_digits INT    significant digits (default 6)
+        --nocells                   disable fallback cell-by-cell
+                                    verification of differing tables and copy
+                                    of original data
         -h --help                   report usage message and exit
         -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
-        --nounroundedtables         suppress creation of unrounded versions
-                                    of tables
 ````
 
 #### Syntax
@@ -607,7 +613,7 @@ The truncated log file of the run is similar to the following:
 
 #### Comparison
 
-After running a model, `test_models` extracts each output table from the model database and saves a copy of the original data as well as a version rounded to 6 significant digits.  `test_models` then computes and stores a digest of each rounded csv file which it uses for subsequent comparisons.  When a rounded table differs, `test_models` verifies that at least one cell differs by more than one part per million using the original table data.
+After running a model, `test_models` extracts each output table from the model database and saves a copy of the original data as well as a version rounded to 6 significant digits.  `test_models` then computes and stores a digest of each rounded csv file which it uses for subsequent comparisons.  When a rounded table differs, `test_models` verifies that at least one cell differs by more than one part per million using the original table data, before reporting the table as different.
 
 This default behaviour can be modified by the following command options:
 
@@ -622,7 +628,7 @@ Most spurious differences are eliminated by rounding, but not all.  For example,
 
 The value of a table cell can be undefined, eg the mean value of an attribute for a cell with no observations.  This is not the same as a table cell value of zero, eg a mean value of 0.0 calculated from one or more observations. `test_models` considers an undefined value to be different from the value 0.
 
-`test_models` computes digests using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T01_LifeExpectancy` in the `Default` run, rounded to 7 digits and normalized to csv is the hexadecimal value `71005aaa412eeb7ba9e5b68342ddaf96`.  The MD5 digest is always 32 hexadecimal digits in length, independent of the size of the input file.  Files with different digests are guaranteed to be different, and it is extremely unlikely (read almost impossible) for different files to have the same digest.
+`test_models` computes digests using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T04_FertilityRatesByAgeGroup` in the `Default` run, rounded to 6 digits and normalized to csv is the hexadecimal value `993ead71da6eed5dde398342278f629a`.  The MD5 digest is always 32 hexadecimal digits in length, independent of the size of the input file.  Files with different digests are guaranteed to be different, and it is extremely unlikely (read almost impossible) for different files to have the same digest.
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
