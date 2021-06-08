@@ -651,7 +651,6 @@ If either option is on the command line, `test_models` will display the requeste
 
 * `--windows_platform` Windows platform: x64(default) or Win32
 * `--modgen_platform` Modgen platform: Win32(default) or x64
-* `--nounroundedtables` suppress creation of unrounded versions of tables
 
 If desired, a 32-bit OpenM++ version of a model can be built instead of a 64-bit version, on Windows only, using the `--windows_platform` option.
 
