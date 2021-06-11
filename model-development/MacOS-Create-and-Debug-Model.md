@@ -249,7 +249,7 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
         {
             "label": "build-RiskPaths",
             "type": "shell",
-            "command": "make all publish run",
+            "command": "make all publish",
             "problemMatcher": "$gcc",
             "group": {
                 "kind": "build",
@@ -325,7 +325,9 @@ Create your model debug configuration by using menu Run -> Add Configuration...
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}/ompp-mac/bin",
-            "environment": [],
+            "environment": [
+              { "name": "OM_RiskPaths", "value": "${workspaceFolder}" }
+            ],
             "externalConsole": false,
             "MIMode": "lldb"
         }

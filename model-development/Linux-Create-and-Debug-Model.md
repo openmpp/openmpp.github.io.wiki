@@ -149,7 +149,7 @@ Create build task for your model using menu: Terminal -> Configure Tasks...
         {
             "label": "build-RiskPaths",
             "type": "shell",
-            "command": "make all publish run",
+            "command": "make all publish",
             "problemMatcher": "$gcc",
             "group": {
                 "kind": "build",
@@ -210,7 +210,9 @@ Create model debug configuration using menu: Debug -> Add Configuration...:
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}/ompp-linux/bin",
-            "environment": [],
+            "environment": [
+              { "name": "OM_RiskPaths", "value": "${workspaceFolder}" }
+            ],
             "externalConsole": false,
             "MIMode": "gdb",
             "setupCommands": [
