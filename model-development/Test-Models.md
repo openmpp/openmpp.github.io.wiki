@@ -66,7 +66,7 @@ To test installation and operation of `test_models`, open a command prompt, chan
 
 Output should be similar to the following:
 
-`test_models version 2.0`
+`test_models version 2.1`
 
 `test_models` is written in the Perl language, and distributed with OpenM++ at `OM_ROOT/Perl/test_models.pl`.  Most examples in this topic invoke `test_models` using the Perl interpreter from the `OM_ROOT/Perl` directory, eg
 
@@ -87,28 +87,32 @@ Output should be similar to the following:
 ````text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
-        --newref                    replace Reference results with Current results
+        --newref                    replace Reference results with Current
+                                    results
         --noompp                    skip OpenM++ build and run
         --nomodgen                  skip Modgen build and run
         --nocomp                    skip flavour comparison
-        --allfiles                  report all unique and different files
-        --timing                    report timing information of various steps
+        --allfiles                  report all different and orphaned files
+        --timing                    report elapsed time of steps
         --nosteps                   skip reporting which step is being
                                     performed
         --config STR                build configuration: debug or
                                     release(default)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --gencode                   keep a copy of the generated C++ code
         --ini STR                   OpenM++ model ini file to pass to model
                                     (in model root, default is
                                     test_models.ini if present)
-        --mpi_processes INT         build MPI version and run with n
-                                    processes (default 0, means no MPI)
-        --significant_digits INT    significant digits (default 7)
-        -h --help                   print usage message and exit
-        -v --version                print version and exit
         --clean                     remove all build files after run
+        --significant_digits INT    significant digits (default 6)
+        --nocells                   disable fallback cell-by-cell
+                                    verification of differing tables and copy
+                                    of original data
+        -h --help                   report usage message and exit
+        -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
-        --modgen_platform STR       Modgen platform: Win32(default) or x64
-        --nounroundedtables         suppress creation of unrounded versions
+        --modgen_platform STR       Modgen platform: Win32(default) or x64on of unrounded versions
                                     of tables
 ````
 
@@ -164,7 +168,7 @@ To test installation and operation of `test_models`, open a command prompt, chan
 
 Output should be similar to the following:
 
-`test_models version 2.0`
+`test_models version 2.1`
 
 Depending on your operating system version and installation history, Perl may ask you to install missing Perl modules required by `test_models.pl`.
 If so, it will name them explicitly when you invoke `test_models.pl`.
@@ -191,29 +195,32 @@ Output should be similar to the following:
 ````text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
-        --newref                    replace Reference results with Current results
+        --newref                    replace Reference results with Current
+                                    results
         --noompp                    skip OpenM++ build and run
         --nomodgen                  skip Modgen build and run
         --nocomp                    skip flavour comparison
-        --allfiles                  report all unique and different files
-        --timing                    report timing information of various steps
+        --allfiles                  report all different and orphaned files
+        --timing                    report elapsed time of steps
         --nosteps                   skip reporting which step is being
                                     performed
         --config STR                build configuration: debug or
                                     release(default)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --gencode                   keep a copy of the generated C++ code
         --ini STR                   OpenM++ model ini file to pass to model
                                     (in model root, default is
                                     test_models.ini if present)
-        --mpi_processes INT         build MPI version and run with n
-                                    processes (default 0, means no MPI)
-        --significant_digits INT    significant digits (default 7)
-        -h --help                   print usage message and exit
-        -v --version                print version and exit
         --clean                     remove all build files after run
+        --significant_digits INT    significant digits (default 6)
+        --nocells                   disable fallback cell-by-cell
+                                    verification of differing tables and copy
+                                    of original data
+        -h --help                   report usage message and exit
+        -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
-        --nounroundedtables         suppress creation of unrounded versions
-                                    of tables
 ````
 
 #### 3. Run `test_models` on the RiskPaths model (Linux, MacOS)
@@ -244,19 +251,19 @@ Output should be similar to the following:
 
 ### Concepts
 
-*** under construction ***
+*=== under construction ===*
 
 #### Run version - Current or Reference 
 
-*** under construction ***
+*=== under construction ===*
 
 #### Run flavour - Windows, Linux, MacOS, Modgen
 
-*** under construction ***
+*=== under construction ===*
 
 #### Output comparison and digests
 
-*** under construction ***
+*=== under construction ===*
 
 [[back to topic contents]](#topic-contents)
 
@@ -270,7 +277,7 @@ This subtopic describes the command line options of `test_models`, organized int
 * [Verbosity](#verbosity): The level of report detail
 * [Build](#build): How a model is built
 * [Run](#run): How a model is run
-* [Digests](#digests): How result digests are generated
+* [Comparison](#comparison): How result are compared
 * [Miscellaneous](#miscellaneous): Miscellaneous options
 * [Deprecated](#deprecated): Deprecated options
 
@@ -281,29 +288,32 @@ A complete list of options is displayed by issuing the command
 ````text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
-        --newref                    replace Reference results with Current results
+        --newref                    replace Reference results with Current
+                                    results
         --noompp                    skip OpenM++ build and run
         --nomodgen                  skip Modgen build and run
         --nocomp                    skip flavour comparison
-        --allfiles                  report all unique and different files
-        --timing                    report timing information of various steps
+        --allfiles                  report all different and orphaned files
+        --timing                    report elapsed time of steps
         --nosteps                   skip reporting which step is being
                                     performed
         --config STR                build configuration: debug or
                                     release(default)
+        --mpi_processes INT         build MPI version and run with n
+                                    processes (default 0, means no MPI)
+        --gencode                   keep a copy of the generated C++ code
         --ini STR                   OpenM++ model ini file to pass to model
                                     (in model root, default is
                                     test_models.ini if present)
-        --mpi_processes INT         build MPI version and run with n
-                                    processes (default 0, means no MPI)
-        --significant_digits INT    significant digits (default 7)
-        -h --help                   print usage message and exit
-        -v --version                print version and exit
         --clean                     remove all build files after run
+        --significant_digits INT    significant digits (default 6)
+        --nocells                   disable fallback cell-by-cell
+                                    verification of differing tables and copy
+                                    of original data
+        -h --help                   report usage message and exit
+        -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
-        --nounroundedtables         suppress creation of unrounded versions
-                                    of tables
 ````
 
 #### Syntax
@@ -503,18 +513,21 @@ The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` is described elswhe
 
 #### Build
 
-Unless instructed otherwise, `test_models` builds a Release version of a model, without MPI multi-processing capability.
+Unless instructed otherwise, `test_models` builds a Release version of a model, without MPI multi-processing capability, and does not save copy of generated C++ code.
 
 This default behaviour can be modified by the following command options:
 
 * `--config` Build configuration: debug or release(default)
 * `--mpi_processes` Build MPI version (default 0, means no MPI)
+* `--gencode` Save a copy of the generated C++ code in subfolder `generated_code`
 
 The Debug version of a model is typically considerably slower than the Release version.  The Debug version can, however, perform run-time checks which are absent in the Release version.  This is particularly true if C++ model code uses 
 [assert&#8599;](https://en.cppreference.com/w/cpp/error/assert) 
 to verify that expected logical conditions are satisfied at run time (in Debug mode only).
 
 Supply a non-zero value to `--mpi_processes` to build an MPI-enabled model (OpenM++ only). The value will be used to launch that number of MPI instances when the model is subsequently run as described in [Run](#run). The suffix `_mpi` will be appended to the name of the model executable to distinguish it from the normal non-MPI version.
+
+The specialized --gencode option creates a copy of the C++ code generated by the omc compiler (or by the Modgen compiler for the `modgen` flavour).  If this option is activated, the `src` temporary build folder is copied to the output folder `generated_code`.  The `--gencode` option can be used to compare the C++ code generated by different versions of the OpenM++ compiler.
 
 Incidentally, models are capable of multi-threading independent of MPI.
 
@@ -598,13 +611,24 @@ The truncated log file of the run is similar to the following:
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
 
-#### Digests
+#### Comparison
 
-After running a model, `test_models` extracts each output table from the model database and converts it to a standardized csv format with the value of each cell rounded to 7 significant digits.  `test_models` then computes and stores a digest of each csv file which it uses for subsequent comparisons.  The digests are computed using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T01_LifeExpectancy` in the `Default` run, rounded to 7 digits and normalized to csv is the hexadecimal value `71005aaa412eeb7ba9e5b68342ddaf96`.  The digest is always 32 hexadecimal digits in length, independent of the size of the input file.  Files with different digests are guaranteed to be different, and it is extremely unlikely (read almost impossible) for different files to have the same digest.
+After running a model, `test_models` extracts each output table from the model database and saves a copy of the original data as well as a version rounded to 6 significant digits.  `test_models` then computes and stores a digest of each rounded csv file which it uses for subsequent comparisons.  When a rounded table differs, `test_models` verifies that at least one cell differs by more than one part per million using the original table data, before reporting the table as different.
 
-The number of significant digits used for rounding can be modified using the `--significant_digits` option.
+This default behaviour can be modified by the following command options:
 
-Rounding is used to reduce the number of spurious differences which would otherwise be reported.  It is not unusual for different model versions to produce slightly different results, often at the level of numerical precision (15-16 digits of precision).  This often occurs due to different C++ compiler optimizations, or by logically equivalent but slightly different algorithms in models. Rounding to less precision reduces the number of spurious differences reported by `test_models`.  Most spurious differences are eliminated by rounding, but not all.  For example, two numbers can differ only at the 15th digit of precision but round to different values at 7 digits of precision, if the two numbers happen to fall on different sides of a 'rounding boundary' (last digit 5).  This issue may be mitigated in a future version of `test_models`. 
+* `--significant_digits` The number of significant digits for table result comparison
+* `--nocells` Disable fallback cell-by-cell verification of differing tables and copy of original data
+
+The number of significant digits used for rounding can be modified using the `--significant_digits` option. The default value is 6 (one part in one million).  This level of precision can help reduce the number of differing tables reported by test_models while still identifying differences of substantive or logical significance.
+
+Rounding reduces the number of spurious differences which would otherwise be reported by `test_models`.  It is not unusual for different model versions to produce slightly different results, often at the level of numerical precision (15-16 digits of precision).  This can occur due to different C++ compiler optimizations, or by logically equivalent but slightly different algorithms in models. Rounding to less precision reduces the number of spurious differences reported by `test_models`.
+
+Most spurious differences are eliminated by rounding, but not all.  For example, two numbers can differ only at the 7th digit of precision but round to different values at 6 digits of precision if the two numbers happen to fall on different sides of a 'rounding boundary' (last digit 5).  `test_models` eliminates these false positives by verifying differing rounded tables using the original unrounded data.  In practice, this verification is rapid.  This verification can be disabled using the --nocells command line option.  The --nocells option also disables the creation of original (unrounded) copies of model output tables.
+
+The value of a table cell can be undefined, eg the mean value of an attribute for a cell with no observations.  This is not the same as a table cell value of zero, eg a mean value of 0.0 calculated from one or more observations. `test_models` considers an undefined value to be different from the value 0.
+
+`test_models` computes digests using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T04_FertilityRatesByAgeGroup` in the `Default` run, rounded to 6 digits and normalized to csv is the hexadecimal value `993ead71da6eed5dde398342278f629a`.  The MD5 digest is always 32 hexadecimal digits in length, independent of the size of the input file.  Files with different digests are guaranteed to be different, and it is extremely unlikely (read almost impossible) for different files to have the same digest.
 
 [[back to command options]](#control---command-options)  
 [[back to topic contents]](#topic-contents)
@@ -627,7 +651,6 @@ If either option is on the command line, `test_models` will display the requeste
 
 * `--windows_platform` Windows platform: x64(default) or Win32
 * `--modgen_platform` Modgen platform: Win32(default) or x64
-* `--nounroundedtables` suppress creation of unrounded versions of tables
 
 If desired, a 32-bit OpenM++ version of a model can be built instead of a 64-bit version, on Windows only, using the `--windows_platform` option.
 
@@ -638,7 +661,7 @@ Possibly, a 64-bit version of a Modgen model can be built instead of a 32-bit ve
 
 ### Control - Files
 
-*** under construction ***
+*=== under construction ===*
 
 `test_model` operation is controlled mainly by command-line options, but also by the presence and contents of optional specially-named files in the model folder.
 
@@ -650,7 +673,7 @@ OpenM++ model ini files are described
 
 ### Output - Report
 
-*** under construction ***
+*=== under construction ===*
 
 `test_models` writes a report line by line to the command window where it was invoked as it carries out operations.  
 
@@ -658,21 +681,107 @@ OpenM++ model ini files are described
 
 ### Output - Files
 
-*** under construction ***
+`test_models` produces two kinds of output: A 
+[report](#output---report)
+ it writes to the command window where it was invoked, and files which record and persist information about the model runs it performs.  The files created by `test_folders` can be useful to probe details behind the summary information in a `test_models`
+ [report](#output---report).
+ For example, `test_models` reports a count of warnings during model build and also creates the file `build.log` containing more information about those warnings.
 
-`test_models` produces two kinds of outputs: A report it writes to the command window where it was invoked, and files written which record and persist information about the model runs it performed.
+This subtopic contains the following sections.
 
+* [test_models folder](#test_models-folder): The test_models folder hierarchy and contents
+* [table outputs](#table-outputs): The tables from a model run
+* [event trace](#event-trace): The normalized event trace from a model run
+ 
+#### test_models folder ####
+ 
+The output files generated by `test_models` are in the subfolder `test_models` of the model folder.  The `test_models` subfolder and hierarchy are created automatically by `test_models` as needed.  The `test_models` subfolder can be deleted at any time, and will be recreated on a subsequent invocation of `test_models`.
+ 
+The following diagram shows the hierarchical structure of the `test_models` folder for the `RiskPaths` model, with some other subfolders of `RiskPaths` shown for context.  In this example, `test_models` was previously invoked for the three flavours `ompp-win`, `ompp-linux`, and `modgen`.
+
+````
+RiskPaths
+├───code
+├───modgen
+│   ├───bin
+│   └───src
+├───ompp
+│   ├───bin
+│   └───src
+├───ompp-linux
+│   ├───bin
+│   └───src
+├───parameters
+│   └───Default
+└───test_models
+    ├───current
+    │   ├───modgen
+    │   │   ├───logs
+    │   │   └───outputs
+    │   │       └───original
+    │   ├───ompp-linux
+    │   │   ├───logs
+    │   │   └───outputs
+    │   │       └───original
+    │   └───ompp-win
+    │       ├───logs
+    │       └───outputs
+    │           └───original
+    └───reference
+        ├───modgen
+        │   ├───logs
+        │   └───outputs
+        │       └───original
+        ├───ompp-linux
+        │   ├───logs
+        │   └───outputs
+        │       └───original
+        └───ompp-win
+            ├───logs
+            └───outputs
+                └───original
+````
+
+`test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the `ompp-win` flavour are in the folder `RiskPaths/test_models/reference/ompp-win`.
+
+Below is a list of all files produced by `test_models` within each flavour folder, eg within `RiskPaths/current/ompp-win`:
+
+* `tombstone.txt` - Contains basic information about the compiler, members, ini file, etc. used to build and run the model. `test_models` reports if this file differs between Current and Reference.
+* `logs/build.log` - A copy of captured console output from all stages of the build process.
+* `logs/run.log` - A copy of the log file produced by the model when run.
+* `outputs/trace.txt` - A normalized version of the event trace file, if produced by the model.
+* `outputs/0_MODEL_INI.txt` - The contents of the model ini file used to run the model, if any.
+* `outputs/0_SIGNIFICANT_DIGITS.txt` - Contains the number of significant digits used to round model output tables before computing digests.
+* `outputs/digests.txt` - Contains the name and digest value of each file in the outputs folder (excluding subfolders).
+* `outputs/*.csv` - Model output tables, rounded.
+* `outputs/original/*.csv` - Model output tables, original (unrounded).
+
+[[back to output files]](#output---files)  
+[[back to topic contents]](#topic-contents)
+
+#### table outputs ####
+
+*=== under construction ===*
+
+[[back to output files]](#output---files)  
+[[back to topic contents]](#topic-contents)
+
+#### event trace ####
+
+*=== under construction ===*
+
+[[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
 
 ### Example 1
 
-*** under construction ***
+*=== under construction ===*
 
 [[back to topic contents]](#topic-contents)
 
 ### Example 2
 
-*** under construction ***
+*=== under construction ===*
 
 [[back to topic contents]](#topic-contents)
 
