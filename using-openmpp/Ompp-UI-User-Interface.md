@@ -111,7 +111,7 @@ It can be done by using menu Terminal -> Configure Tasks... and create tasks sim
         {
             "label": "clean-RiskPaths",
             "type": "shell",
-            "command": "make cleanall",
+            "command": "make clean-all",
             "options": {
                 "cwd": "models/RiskPaths"
             },
