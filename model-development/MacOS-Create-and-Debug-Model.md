@@ -125,7 +125,7 @@ make USE_ASAN=1 RELEASE=1 libopenm
 * rebuild your model with AddressSanitizer, for example if your model name is `RiskPaths` you can build Debug and Release model versions by:
 ```bash
 cd ~/ompp-main/models/RiskPaths
-make cleanall
+make clean-all
 make USE_ASAN=1 all publish
 make USE_ASAN=1 RELEASE=1 all publish
 ```
@@ -276,7 +276,7 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
         {
             "label": "clean-RiskPaths",
             "type": "shell",
-            "command": "make cleanall",
+            "command": "make clean-all",
             "group": "build",
             "problemMatcher": []
         },

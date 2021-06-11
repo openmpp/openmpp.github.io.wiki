@@ -100,7 +100,7 @@ make all publish run
 Make executable, "publish" and run NewCaseBased test model:
 ```
 cd openmpp_mac_20200621/models/NewCaseBased/
-make RELEASE=1 cleanall
+make RELEASE=1 clean-all
 make RELEASE=1 all publish
 cd ompp-mac/bin
 ./NewCaseBased
@@ -111,7 +111,7 @@ cd ompp-mac/bin
 Make executables, "publish" (create model.sqlite database file) and run all test models:
 ```
 cd openmpp_mac_20200621/models/
-make RELEASE=1 cleanall
+make RELEASE=1 clean-all
 make RELEASE=1 all publish run
 ```
 results are in `openmpp_mac_20200621/models/bin` directory

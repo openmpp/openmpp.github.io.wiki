@@ -90,7 +90,7 @@ cd ompp-linux/bin
 Make executable, "publish" and run NewCaseBased test model:
 ```
 cd openmpp_debian_20210304/models/NewCaseBased/
-make RELEASE=1 cleanall
+make RELEASE=1 clean-all
 make RELEASE=1 all publish
 cd ompp-linux/bin
 ./NewCaseBased
@@ -101,7 +101,7 @@ cd ompp-linux/bin
 Make executables, "publish" (create model.sqlite database file) and run all test models:
 ```
 cd openmpp_debian_20210304/models/
-make RELEASE=1 cleanall
+make RELEASE=1 clean-all
 make RELEASE=1 all publish run
 ```
 results are in `openmpp_debian_20210304/models/bin` directory
