@@ -75,10 +75,7 @@ It can be done by using menu Terminal -> Configure Tasks... and create tasks sim
         {
             "label": "build-RiskPaths",
             "type": "shell",
-            "command": "make all publish run",
-            "options": {
-                "cwd": "models/RiskPaths"
-            },
+            "command": "make all publish",
             "problemMatcher": "$gcc",
             "group": {
                 "kind": "build",
@@ -94,27 +91,18 @@ It can be done by using menu Terminal -> Configure Tasks... and create tasks sim
             "label": "start-ui-RiskPaths",
             "type": "shell",
             "command": "../start-ompp-ui-linux.sh",
-            "options": {
-                "cwd": "models/RiskPaths"
-            },
             "problemMatcher": []
         },
         {
             "label": "stop-ui-RiskPaths",
             "type": "shell",
             "command": "../stop-ompp-ui-linux.sh",
-            "options": {
-                "cwd": "models/RiskPaths"
-            },
             "problemMatcher": []
         },
         {
             "label": "clean-RiskPaths",
             "type": "shell",
-            "command": "make cleanall",
-            "options": {
-                "cwd": "models/RiskPaths"
-            },
+            "command": "make clean-all",
             "group": "build",
             "problemMatcher": []
         },
@@ -123,7 +111,7 @@ It can be done by using menu Terminal -> Configure Tasks... and create tasks sim
             "type": "shell",
             "command": "make libopenm",
             "options": {
-                "cwd": "openm"
+                "cwd": "../../openm"
             },
             "problemMatcher": "$gcc",
             "group": "build"
