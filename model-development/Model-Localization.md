@@ -105,22 +105,22 @@ if (myBadDay .... // memory access violation, model crash
 ```
 
 **How to avoid string concatenation.**
-String concatenation considered as bad practice in almost any translation guide.
-For example this is a bad practice:
+String concatenation considered as bad practice by any translation guide.
+For example, if you have something like:
 ```cpp
 string msg = LT("Table has ") + std::to_string(rowCount) + LT(" rows");
 theLog->logMsg(msg.c_str());
 ```
-and it should be:
+the try to replace it with:
 ```cpp
 theLog->logFormatted("Table has %d rows", rowCount);
 ```
 
-**Non-translatable strings**
+**Non-translatable strings.**
 Not every output in your model you want to translate, for example, you may don't want to translate your model trace output:
 ```cpp
-WriteDebugLogEntry(NO_LT"-----------");
+WriteDebugLogEntry(NO_LT"------------");
 WriteDebugLogEntry(NO_LT"{1, 2, 3, 4}");
-WriteDebugLogEntry(NO_LT"-----------");
+WriteDebugLogEntry(NO_LT"------------");
 ```
 Please use `NO_LT` macro to disable unnecessary translation.
