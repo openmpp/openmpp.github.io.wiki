@@ -17,6 +17,7 @@
 * [**Windows**: Create and Debug Models](Windows-Create-and-Debug-Model)
 * [**Linux**: Create and Debug Models](Linux-Create-and-Debug-Model)
 * [**MacOS**: Create and Debug Models](MacOS-Create-and-Debug-Model)
+* [**MacOS**: Create and Debug Models using Xcode](MacOS-Create-and-Debug-Model-using-Xcode)
 * [**Modgen**: Convert case-based model to openM++](Convert-case-based-Model-from-Modgen)
 * [**Modgen**: Convert time-based model to openM++](Convert-time-based-Model-from-Modgen)
 * [**Modgen**: Convert Modgen models and usage of C++ in openM++ code](Convert-Modgen-models-and-usage-of-cpp)
