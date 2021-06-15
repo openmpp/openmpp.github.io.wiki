@@ -89,6 +89,7 @@ Omc model compiler automatically include first `"const char *"` argument of
 * `theLog->logFormatted("some format %d %g %s",....);`
 * macro `LT("some message")`
 * `WriteLogEntry("some message");`
+* `WriteDebugLogEntry("some message");`
 * `WarningMsg("some message");`
 * `ModelExit("some message");`
 into output `model.message.ini` file, which can be used as translation starting point.
@@ -96,11 +97,30 @@ into output `model.message.ini` file, which can be used as translation starting 
 If your source code directory already contains translated `code/model.message.ini` then such file is merged
 with newly added model messages into output `bin/model.message.ini`, which you can forward to translation team.
 
-It is possible to use macro LT("something") in order to build concatenated message, 
+It is possible to use macro `LT("something")` in order to build concatenated message,
 however LT is "strictly inline" because it returns temporary `const char *` pointer. As result following will crash your model:
 ```cpp
 const char * myBadDay = LT("nice day");
 if (myBadDay .... // memory access violation, model crash
 ```
-Also string concatenation considered as bad practice by any translation guide.
 
+**How to avoid string concatenation.**
+String concatenation considered as bad practice in almost any translation guide.
+For example this is a bad practice:
+```cpp
+string msg = LT("Table has ") + std::to_string(rowCount) + LT(" rows");
+theLog->logMsg(msg.c_str());
+```
+and it should be:
+```cpp
+theLog->logFormatted("Table has %d rows", rowCount);
+```
+
+**Non-translatable strings**
+Not every output in your model you want to translate, for example, you may don't want to translate your model trace output:
+```cpp
+WriteDebugLogEntry(NO_LT"-----------");
+WriteDebugLogEntry(NO_LT"{1, 2, 3, 4}");
+WriteDebugLogEntry(NO_LT"-----------");
+```
+Please use `NO_LT` macro to disable unnecessary translation.
