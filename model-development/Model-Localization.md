@@ -111,13 +111,13 @@ For example, if you have something like:
 string msg = LT("Table has ") + std::to_string(rowCount) + LT(" rows");
 theLog->logMsg(msg.c_str());
 ```
-the try to replace it with:
+then try to replace it with:
 ```cpp
 theLog->logFormatted("Table has %d rows", rowCount);
 ```
 
 **Non-translatable strings.**
-Not every output in your model you want to translate, for example, you may don't want to translate your model trace output:
+Not every output in your model you want to translate For example, you may don't want to translate your model trace output:
 ```cpp
 WriteDebugLogEntry(NO_LT"------------");
 WriteDebugLogEntry(NO_LT"{1, 2, 3, 4}");
