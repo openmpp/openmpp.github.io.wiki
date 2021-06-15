@@ -219,11 +219,12 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
 }
 ```
 
-**Note** Model build task `make all publish run` does:
-* create model executable
+**Note:** Model default build task `make all publish run` does:
+* create Debug version of model executable
 * copy model SQLite database file into `ompp-mac/bin` "publish" folder
 
 If you also want to run the model after successful build then use: `make all publish run`.
+If you want to build Release version of the model then use: `make RELEASE=1 all publish`.
 
 To build and run your model please use menu: Terminal -> Run Build Task...
 
