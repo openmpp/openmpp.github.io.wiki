@@ -161,13 +161,13 @@ then by default `etc/mpiModelRun.template.txt` will be used.
 
 **Example 4:**
 
-Run OzProj model, which is required `OM_ROOT` environment variable:
+Run OzProj model, which may required `OM_OzProj` environment variable:
 ```
 {
   "ModelName": "OzProj",
   "RunStamp": "My-uniqueStamp-of-OzProj-run",
   "Env": {
-    "OM_ROOT": "../../"
+    "OM_OzProj": "../../OzProj"
   },
   "Opts": {
     "OpenM.ProgressPercent": "25"
@@ -177,8 +177,7 @@ Run OzProj model, which is required `OM_ROOT` environment variable:
 
 Oms web-service execute following commands:
 ```
-export OM_ROOT=../../
-./OzProj -OpenM.RunStamp My-uniqueStamp-of-OzProj-run -OpenM.LogToConsole true -OpenM.ProgressPercent 25
+OM_OzProj=../../OzProj ./OzProj -OpenM.RunStamp My-uniqueStamp-of-OzProj-run -OpenM.LogToConsole true -OpenM.ProgressPercent 25
 ```
 
 Because `RunStamp` explicitly specified model console output log file name is: `OzProj.My-uniqueStamp-of-OzProj-run.console.log`.

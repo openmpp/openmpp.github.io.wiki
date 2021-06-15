@@ -112,11 +112,27 @@ Make executables, "publish" (create model.sqlite database file) and run all test
 ```
 cd openmpp_mac_20200621/models/
 make RELEASE=1 clean-all
-make RELEASE=1 all publish run
+make RELEASE=1 all publish run publish-all
 ```
 results are in `openmpp_mac_20200621/models/bin` directory
 
-### Build openM++ examples model using Xcode
+### OM_ROOT: How to separate model folder and openM++ release folder
+
+To keep your model code separate from openM++ release folder you will need to set `OM_ROOT` environmenmt variable.
+For example if model is in `$HOME/my-models/BestModel` then you can build it as:
+```
+cd my-models/BestModel
+OM_ROOT=openmpp_mac_20200621 make all publish run
+```
+Or edit `$HOME/my-models/BestModel/makefile` to set `OM_ROOT`:
+```mak
+ifndef OM_ROOT
+  OM_ROOT = $(HOME)/openmpp_mac_20200621
+endif
+```
+Or add `export OM_ROOT=$HOME/openmpp_mac_20200621` into your `.zprofile`
+
+### Build openM++ sample model using Xcode
 
 Download and unpack latest openM++ release using Safari or curl:
 ```

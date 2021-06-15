@@ -79,18 +79,17 @@ There are two possible ways to specify model ini-file using Visual Studio menu:
 
 ### Debug Model with microdata files ### 
 
-If your model using microdata file(s) and in the model code you do open microdata file using environment variable path:
+If your `BestModel` using microdata file(s) and in the model code you do open microdata file using environment variable path:
 ```cpp
   input_csv in_csv;
-  in_csv.open("$OM_ROOT/models/microdata/StartingPopulation_SI_2018.csv");
+  in_csv.open("$OM_BestModel/microdata/OzProj22_5K.csv");
   ............
 ```
-then you need to export environment variable `OM_ROOT` into your debugging environment.
-For example, if your openM++ location is: `C:\openmpp-mix` then: `OM_ROOT=C:\openmpp-mix`.
-Or, to make it independent from hard coded openM++ installation path, you can set it relative to your project directory: `OM_ROOT=$(ProjectDir)..\..\..\`:
+then you need to export environment variable `OM_BestModel` into your debugging environment.
+For example, if your model location is: `C:\my-models\BestModel` then: `OM_BestModel=C:\my-models\BestModel`.
+Or you can set it relative to your project directory: `OM_BestModel=$(ProjectDir)..\..\..`:
 
-![Set OM_ROOT environment variable in Visual Studio project](./images/visual_studio/vs_set_OM_ROOT-1-2021-01-31.png "Set OM_ROOT environment variable in Visual Studio project")
-![Define OM_ROOT environment variable in Visual Studio project](./images/visual_studio/VisualStudio_set_OM_ROOT_2-2021-01-25.png "Define OM_ROOT environment variable in Visual Studio project")
+![Set OM_Model environment variable in Visual Studio project](./images/visual_studio/visual_studio_set_OM_OzProj-2021-06-14.png "Set OM_Model environment variable in Visual Studio project")
 
 ### Debug model c++ code ### 
 
