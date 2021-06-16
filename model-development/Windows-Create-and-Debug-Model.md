@@ -85,7 +85,7 @@ If your `BestModel` is using microdata file(s) then it is possible to start micr
   in_csv.open("$OM_BestModel/microdata/OzProj22_5K.csv");
   ............
 ```
-You may need to export environment variable `OM_BestModel` in order to debug the model under Visual Studio.
+You may need to export that `OM_BestModel` variable in order to debug the model under Visual Studio.
 For example, if your model location is: `C:\my-models\BestModel` then add: `OM_BestModel=C:\my-models\BestModel` into the model Debugging Environment:
 
 ![Set OM_Model environment variable in Visual Studio project](./images/visual_studio/visual_studio_set_OM_OzProj-2021-06-14.png "Set OM_Model environment variable in Visual Studio project")
