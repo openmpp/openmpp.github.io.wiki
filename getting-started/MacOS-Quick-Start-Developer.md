@@ -118,8 +118,9 @@ results are in `openmpp_mac_20200621/models/bin` directory
 
 ### OM_ROOT: How to separate model folder and openM++ release folder
 
-To keep your model code separate from openM++ release folder you will need to set `OM_ROOT` environmenmt variable.
-For example if model is in `$HOME/my-models/BestModel` then you can build it as:
+If you want to keep model development folder(s) outside of openM++ release directory
+then set `OM_ROOT` environment variable to specify openM++ release location.
+For example if your model is in `$HOME/my-models/BestModel` then to build it do any of:
 ```
 cd my-models/BestModel
 OM_ROOT=openmpp_mac_20200621 make all publish run
