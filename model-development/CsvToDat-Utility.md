@@ -69,7 +69,7 @@ CsvToDat [-hkv] [long options...]
         --verbose               verbose log output
 ````
 
-The arguments `--model`, `--ompp_database`, and `--scenario_folder` are required.  `--model` is a name, and the other two are paths.  See below for an example.
+The arguments `--model`, `--ompp_database`, and `--scenario_folder` are required.  `--model` is a name which is usually the same as the model folder, and the other two arguments are paths.  See below for an example.
 The `-k` argument is optional and does not affect the operation of `CsvToDat`.  Without this flag, `CsvToDat` tells the `dbcopy` utility to write metadata and parameters to a temporary folder which is deleted when `CsvToDat` completes.  This flag will instead place `dbcopy` output to a fixed subfolder named `./tmp_CsvToDat` where it can be examined.
 
 The argument `--scenario` is optional.  The default value is the `Default` scenario.  This option is untested.
