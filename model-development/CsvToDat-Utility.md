@@ -41,7 +41,7 @@ parameters {
 };
 ````
 
-The `CsvToDat` utility can be used to create, for each parameter supplied in csv or tsv format, a corresponding `dat` file for the Modgen version of a model.  OpenM++ ignores input files with prefix `modgen_`, so `CsvToDat` deliberately generates `.dat` files with that prefix.  That ensures that OpenM++ will not attempt to read two versions of the same parameter from two input files, which would result in a build error.  Continuing the example, `CsvToDat` would create a file named `modgen_UnionDurationBaseline.dat`.  `CsvToDat` will silently overwrite any existing version of such an output file.
+The `CsvToDat` utility can be used to create, for each parameter supplied in csv or tsv format, a corresponding `dat` file for the Modgen version of a model.  OpenM++ ignores input files with prefix `modgen_`, so `CsvToDat` deliberately generates `.dat` files with that prefix.  That ensures that OpenM++ will not attempt to read two versions of the same parameter from two input files, which would result in a build error.  Continuing the example, `CsvToDat` would create a file named `modgen_UnionDurationBaseline.dat`.  `CsvToDat` will silently overwrite any existing version of a generated file like `modgen_UnionDurationBaseline.dat`.
 
  `CsvToDat` does not actually read and convert the `csv` file `UnionDurationBaseline.csv`.  Instead, `CsvToDat` notes that `UnionDurationBaseline` was specified in `csv` format by the presence of that file.  It then obtains the values of the parameter and its metadata (dimension names) from the published OpenM++ database for the model to construct the contents of the geherated file `modgen_UnionDurationBaseline.dat` (see above for what the generated contents look like).
  
