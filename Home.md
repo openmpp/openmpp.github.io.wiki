@@ -23,6 +23,8 @@ For a brief description of what OpenM++ can bring to a microsimulation or agent-
 OpenM++ is an open source platform to develop, use, and deploy microsimulation models.
 OpenM++ was designed to enable non-programmers to develop simple or complex microsimulation models.
 
+[[back to contents]](#contents)
+
 ### Features
 
 Here is a summary of some OpenM++ features:
