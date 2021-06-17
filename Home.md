@@ -100,7 +100,7 @@ Platform-specific information:
 
 *Modgen-specific* information:
 
-* **Modgen**: [CsvToDat utility](csvtodat): Command-line utility to convert CSV parameters to DAT format
+* **Modgen**: [CsvToDat utility](CsvToDat-Utility): Command-line utility to convert CSV parameters to DAT format
 * **Modgen**: [Convert case-based model to openM++](Convert-case-based-Model-from-Modgen)
 * **Modgen**: [Convert time-based model to openM++](Convert-time-based-Model-from-Modgen)
 * **Modgen**: [Convert Modgen models and usage of C++ in openM++ code](Convert-Modgen-models-and-usage-of-cpp)
