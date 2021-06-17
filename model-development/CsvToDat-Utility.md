@@ -44,8 +44,6 @@ parameters {
 The `CsvToDat` utility can be used to create, for each parameter supplied in csv or tsv format, a corresponding `dat` file for the Modgen version of a model.  OpenM++ ignores input files with prefix `modgen_`, so `CsvToDat` deliberately generates `.dat` files with that prefix.  That ensures that OpenM++ will not attempt to read two versions of the same parameter from two input files, which would result in a build error.  Continuing the example, `CsvToDat` would create a file named `modgen_UnionDurationBaseline.dat`.  `CsvToDat` will silently overwrite any existing version of a generated file like `modgen_UnionDurationBaseline.dat`.
 
  `CsvToDat` does not actually read and convert the `csv` file `UnionDurationBaseline.csv`.  Instead, `CsvToDat` notes that `UnionDurationBaseline` was specified in `csv` format by the presence of that file.  It then obtains the values of the parameter and its metadata (dimension names) from the published OpenM++ database for the model to construct the contents of the generated file `modgen_UnionDurationBaseline.dat` (see above for what the generated contents look like).
- 
- 
 
 [[back to topic contents]](#topic-contents)
 
@@ -66,12 +64,15 @@ CsvToDat [-hkv] [long options...]
         --ompp_database STR     path of ompp database containing scenario
         --scenario_folder STR   path of scenario folder for generated dat
                                 files
+        --scenario STR          name of scenario (default is Default)
         -k --keep_tmp           keep temporary files in folder ./tmp_CsvToDat
         --verbose               verbose log output
 ````
 
-The arguments `--model`, `--ompp_database`, and `--scenario_folder` are required.  See below for an example.
-The `-k` argument is optional and does not affect the operation of `CsvToDat`.  Without this flag, `CsvToDat` tells the `dbcopy` utility to write metadata and parameters to a temporary folder which is deleted when `CsvToDat` completes.  This flag will instead place `dbcopy` output to a fixed subfolder named `./tmp_CsvToDat`.
+The arguments `--model`, `--ompp_database`, and `--scenario_folder` are required.  `--model` is a name, and the other two are paths.  See below for an example.
+The `-k` argument is optional and does not affect the operation of `CsvToDat`.  Without this flag, `CsvToDat` tells the `dbcopy` utility to write metadata and parameters to a temporary folder which is deleted when `CsvToDat` completes.  This flag will instead place `dbcopy` output to a fixed subfolder named `./tmp_CsvToDat` where it can be examined.
+
+The argument `--scenario` is optional.  The default value is the `Default` scenario.  This option is untested.
 
 [[back to topic contents]](#topic-contents)
 
@@ -139,7 +140,7 @@ C:\Development\X\ompp\models\RiskPaths_csv>dir parameters\Default
                2 Dir(s)  1,729,318,125,568 bytes free
 ````
 
-`CsvToDat` has created 4 new files with the `.dat` extension, one for each parameter which was specified in `csv` format.  The Modgen version of `RiskPaths_csv` can now read these files and run without error.  The OpenM++ version of `RiskPaths_csv` will ignore these 4 new files because their names start with `modgen_`, and will continue to run without error.
+`CsvToDat` has created 4 new files with the `.dat` extension, one for each parameter which was specified in `csv` format.  The Modgen version of `RiskPaths_csv` can now read these files and build and run without error.  The OpenM++ version of `RiskPaths_csv` will ignore these 4 new files because their names start with `modgen_`, and will continue to build and run without error.
 
 
 [[back to topic contents]](#topic-contents)
