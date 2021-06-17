@@ -1,7 +1,7 @@
 This is the home of the OpenM++ wiki.
 It consists mostly of links to other topics, organized into sections.
-For a brief description of features which OpenM++ can bring to microsimulation or agent-based modeling please see the
-[Features](#features) sectin.  Our [Glossary](glossary) contains brief explanations of some of the terms used in this wiki.
+For a brief description of what OpenM++ can bring to a microsimulation or agent-based modeling project please see the
+[Features](#features) section.  Our [Glossary](glossary) contains brief explanations of some of the terms used in this wiki.
 
 #### Contents
 
