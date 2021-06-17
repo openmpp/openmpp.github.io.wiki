@@ -43,7 +43,7 @@ parameters {
 
 The `CsvToDat` utility can be used to create, for each parameter supplied in csv or tsv format, a corresponding `dat` file for the Modgen version of a model.  OpenM++ ignores input files with prefix `modgen_`, so `CsvToDat` deliberately generates `.dat` files with that prefix.  That ensures that OpenM++ will not attempt to read two versions of the same parameter from two input files, which would result in a build error.  Continuing the example, `CsvToDat` would create a file named `modgen_UnionDurationBaseline.dat`.  `CsvToDat` will silently overwrite any existing version of a generated file like `modgen_UnionDurationBaseline.dat`.
 
- `CsvToDat` does not actually read and convert the `csv` file `UnionDurationBaseline.csv`.  Instead, `CsvToDat` notes that `UnionDurationBaseline` was specified in `csv` format by the presence of that file.  It then obtains the values of the parameter and its metadata (dimension names) from the published OpenM++ database for the model to construct the contents of the geherated file `modgen_UnionDurationBaseline.dat` (see above for what the generated contents look like).
+ `CsvToDat` does not actually read and convert the `csv` file `UnionDurationBaseline.csv`.  Instead, `CsvToDat` notes that `UnionDurationBaseline` was specified in `csv` format by the presence of that file.  It then obtains the values of the parameter and its metadata (dimension names) from the published OpenM++ database for the model to construct the contents of the generated file `modgen_UnionDurationBaseline.dat` (see above for what the generated contents look like).
  
  
 
@@ -77,8 +77,69 @@ The `-k` argument is optional and does not affect the operation of `CsvToDat`.  
 
 ### Example
 
-The `CsvToDat` utility is supplied in Perl .pl form as well as a stand-alone executable `CsvToDat.exe` for the convenience of Windows users who may not have Perl installed.  The two function identically.
+The `CsvToDat` utility is supplied as the Perl script `CsvToDat.pl` as well as a stand-alone executable `CsvToDat.exe` for the convenience of Windows users who may not have Perl installed.  The two versions function identically.  In this example the Perl script version is used.
 
+Consider a model named `RiskPaths_csv` which is a clone of the `RiskPaths` model, but with some input parameters specified in `csv` formats instead of the `.dat` format.
+
+A command prompt is opened, and the current working directory set to the model folder `RiskPaths_csv`.
+
+The Default scenario folder `RiskPaths_csv/parameters/Default` contains the following files:
+
+````text
+C:\Development\X\ompp\models\RiskPaths_csv>dir parameters\Default
+ Volume in drive C is OS
+ Volume Serial Number is 14E2-D15F
+
+ Directory of C:\Development\X\ompp\models\RiskPaths_csv\parameters\Default
+
+2021-06-14  09:06 PM    <DIR>          .
+2021-06-14  09:06 PM    <DIR>          ..
+2021-06-12  04:12 AM               179 AgeBaselineForm1.id.csv
+2021-06-12  04:12 AM                88 AgeBaselinePreg1.value.csv
+2021-06-12  04:12 AM                22 CanDie.csv
+2021-06-12  04:12 AM                82 Framework.odat
+2021-06-14  10:24 AM               484 RiskPaths.dat
+2021-06-12  04:12 AM               426 UnionDurationBaseline.csv
+              10 File(s)          2,211 bytes
+               2 Dir(s)  1,729,317,085,184 bytes free
+````
+
+As can be seen from the file names and extensions, the 4 RiskPaths parameters `AgeBaselineForm1`, `AgeBaselinePreg1`, `CanDie`, and `UnionDurationBaseline` are specified using a `csv` format.  The remaining RiskPaths parameters are specified in `.dat` format in the files `RiskPaths.dat` and `Framework.odat`.
+
+If the Modgen version of the model were run, it would fail with an error about missing values for those 4 parameters.
+
+`CsvToDat` is invoked to create Modgen `.dat` versions of the missing parameters, as follows:
+
+ ````text
+ C:\Development\X\ompp\models\RiskPaths_csv>perl ../../Perl/CsvToDat.pl --model RiskPaths_csv --ompp_database ompp/bin/RiskPaths_csv.sqlite --scenario_folder parameters/Default
+ ````
+
+`CsvToDat` is invoked specifying the three required arguments.  In this ivocation, the paths to the OpenM++ database and to the scnerio folder are specified relative to the current working directoy, which is the model folder `RiskPaths_csv`.  After running, the contents of the scenario directory have changed:
+
+````text
+C:\Development\X\ompp\models\RiskPaths_csv>dir parameters\Default
+ Volume in drive C is OS
+ Volume Serial Number is 14E2-D15F
+
+ Directory of C:\Development\X\ompp\models\RiskPaths_csv\parameters\Default
+
+2021-06-14  09:06 PM    <DIR>          .
+2021-06-14  09:06 PM    <DIR>          ..
+2021-06-12  04:12 AM               179 AgeBaselineForm1.id.csv
+2021-06-12  04:12 AM                88 AgeBaselinePreg1.value.csv
+2021-06-12  04:12 AM                22 CanDie.csv
+2021-06-12  04:12 AM                82 Framework.odat
+2021-06-17  12:08 PM               285 modgen_AgeBaselineForm1.dat
+2021-06-17  12:08 PM               267 modgen_AgeBaselinePreg1.dat
+2021-06-17  12:08 PM                47 modgen_CanDie.dat
+2021-06-17  12:08 PM               331 modgen_UnionDurationBaseline.dat
+2021-06-14  10:24 AM               484 RiskPaths.dat
+2021-06-12  04:12 AM               426 UnionDurationBaseline.csv
+              10 File(s)          2,211 bytes
+               2 Dir(s)  1,729,318,125,568 bytes free
+````
+
+`CsvToDat` has created 4 new files with `.dat` extension, one for each parameter which was specified in `csv` format.  Modgen will read these files and run without error.
 
 
 [[back to topic contents]](#topic-contents)
