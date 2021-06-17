@@ -4,7 +4,7 @@ This topic documents the experimental OpenM++ `CsvToDat` utility.  `CsvToDat` cr
 
 #### Topic contents
 * [Introduction](#introduction)
-* [Command arguments](#command-arguments)
+* [Arguments and options](#arguments-and-options)
 * [Example](#example)
 
 ### Introduction
@@ -47,7 +47,7 @@ The `CsvToDat` utility can be used to create, for each parameter supplied in csv
 
 [[back to topic contents]](#topic-contents)
 
-### Command arguments
+### Arguments and options
 
 This subtopic describes the command line options of the `CsvToDat` utility.
 `CsvToDat` is experimental, and options and behaviour may change in subsequent releases.
