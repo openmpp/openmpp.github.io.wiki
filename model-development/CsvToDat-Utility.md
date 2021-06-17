@@ -100,7 +100,7 @@ C:\Development\X\ompp\models\RiskPaths_csv>dir parameters\Default
 2021-06-12  04:12 AM                82 Framework.odat
 2021-06-14  10:24 AM               484 RiskPaths.dat
 2021-06-12  04:12 AM               426 UnionDurationBaseline.csv
-              10 File(s)          2,211 bytes
+               6 File(s)          2,211 bytes
                2 Dir(s)  1,729,317,085,184 bytes free
 ````
 
