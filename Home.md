@@ -94,6 +94,7 @@ Platform-specific information:
 * **Windows**: [Create and Debug Models](Windows-Create-and-Debug-Model)
 * **Linux**: [Create and Debug Models](Linux-Create-and-Debug-Model)
 * **MacOS**: [Create and Debug Models](MacOS-Create-and-Debug-Model)
+* **MacOS**: [Create and Debug Models using Xcode](MacOS-Create-and-Debug-Model-using-Xcode)
 
 *Modgen-specific* information:
 

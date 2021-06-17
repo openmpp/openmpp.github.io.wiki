@@ -134,7 +134,7 @@ MALE,   2020, 0.6
 MALE,   2021, 0.7
 ```
 * Line order in the file is not important and openM++ will sort it automatically.
-* If there some line(s) are missing then parameter value will be a default for that parameter type, for example: double NaN.
+* If there some line(s) are missing then parameter value will be a default for that parameter type, for example: 0.0.
 
 #### CSV (or TSV) file with dimension(s) and multiple parameter sub-values
 

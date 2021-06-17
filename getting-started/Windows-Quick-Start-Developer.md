@@ -8,9 +8,12 @@
   * (optional) Enable in project Properties -> OpenM++ -> "Run scenario after build" to examine model run results
   * (optional) Enable "Export model run results into csv files" to create CSV files containing values of model parameters and output tables
   * (optional) Enable "Open model web UI" to modify parameters, run the model and view model results
-* (optional) set the OM_ROOT environment variable to enable model development from any directory
-  * Open a Command Prompt window
-  * type the command `setx OM_ROOT C:\openmpp_win_20210112`
+* (optional) to enable model development from any directory, independent of `C:\openmpp_win_20210112` location, do any of:
+  * open a Command Prompt window and type the command: `setx OM_ROOT C:\openmpp_win_20210112`
+  * open your model Model.vcrproj file in Notepad and update line:
+  ```xml
+  <OM_ROOT>C:\openmpp_win_20210112</OM_ROOT>
+  ```
 * How to: [create and debug models on Windows](Windows-Create-and-Debug-Model)
 
 #### OpenM++ Models: desktop? clusters? MPI?
