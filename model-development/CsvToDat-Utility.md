@@ -139,7 +139,7 @@ C:\Development\X\ompp\models\RiskPaths_csv>dir parameters\Default
                2 Dir(s)  1,729,318,125,568 bytes free
 ````
 
-`CsvToDat` has created 4 new files with `.dat` extension, one for each parameter which was specified in `csv` format.  The Modgen version of `RiskPaths_csv` can read these files and run without error.
+`CsvToDat` has created 4 new files with the `.dat` extension, one for each parameter which was specified in `csv` format.  The Modgen version of `RiskPaths_csv` can now read these files and run without error.  The OpenM++ version of `RiskPaths_csv` will ignore these 4 new files because their names start with `modgen_`, and will continue to run without error.
 
 
 [[back to topic contents]](#topic-contents)
