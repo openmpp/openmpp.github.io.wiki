@@ -182,7 +182,7 @@ cpanm Config::Tiny
 cpanm File::Copy::Recursive
 cpanm File::Which
 ```
-Above list of modules can be different and depends on your current Perl configuration.
+Above list of modules can be different and depends on your current Perl configuration, and on the version of test_models.
 
 #### 2. Display `test_models` options (Linux, MacOS)
 
@@ -667,6 +667,9 @@ Possibly, a 64-bit version of a Modgen model can be built instead of a 32-bit ve
 
 OpenM++ model ini files are described 
 [here](model-run-options-and-ini-file#openm-ini-file-run-options).
+`test_models` always enables 
+[Model development options](model-run-options-and-ini-file#model-development-options)
+by automatically specifying the `-OpenM.IniAnyKey` to the model when a model ini file is used.
 
 
 [[back to topic contents]](#topic-contents)
