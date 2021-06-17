@@ -108,13 +108,13 @@ As can be seen from the file names and extensions, the 4 RiskPaths parameters `A
 
 If the Modgen version of the model were run, it would fail with an error about missing values for those 4 parameters.
 
-`CsvToDat` is invoked to create Modgen `.dat` versions of the missing parameters, as follows:
+Next, `CsvToDat` is invoked to create Modgen `.dat` versions of the missing parameters, as follows:
 
  ````text
  C:\Development\X\ompp\models\RiskPaths_csv>perl ../../Perl/CsvToDat.pl --model RiskPaths_csv --ompp_database ompp/bin/RiskPaths_csv.sqlite --scenario_folder parameters/Default
  ````
 
-Next, `CsvToDat` is invoked specifying the three required arguments.  In this invocation, the paths to the OpenM++ database and to the scenario folder are specified relative to the current working directoy, which was set to the model folder `RiskPaths_csv`.  After `CsvToDat` completes, the contents of the scenario directory have changed, as follows:
+`CsvToDat` was invoked specifying the three required arguments.  In this invocation, the paths to the OpenM++ database and to the scenario folder were specified relative to the current working directory, which was set to the model folder `RiskPaths_csv` previously.  After `CsvToDat` completes, the contents of the scenario directory have changed, as follows:
 
 ````text
 C:\Development\X\ompp\models\RiskPaths_csv>dir parameters\Default
