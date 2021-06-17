@@ -77,9 +77,9 @@ The `-k` argument is optional and does not affect the operation of `CsvToDat`.  
 
 ### Example
 
-The `CsvToDat` utility is supplied as the Perl script `CsvToDat.pl` as well as a stand-alone executable `CsvToDat.exe` for the convenience of Windows users who may not have Perl installed.  The two versions function identically.  In this example the Perl script version is used.
+The `CsvToDat` utility is supplied as the Perl script `CsvToDat.pl` as well as the stand-alone executable `CsvToDat.exe` for the convenience of Windows users who may not have Perl installed.  The two versions function identically.  In this example the Perl script version is used.
 
-Consider a model named `RiskPaths_csv` which is a clone of the `RiskPaths` model, but with some input parameters specified in `csv` formats instead of the `.dat` format.
+Consider a model named `RiskPaths_csv` which is a clone of the `RiskPaths` model, but with some input parameters specified in a `csv` format instead of the `.dat` format.
 
 A command prompt is opened, and the current working directory set to the model folder `RiskPaths_csv`.
 
@@ -114,7 +114,7 @@ If the Modgen version of the model were run, it would fail with an error about m
  C:\Development\X\ompp\models\RiskPaths_csv>perl ../../Perl/CsvToDat.pl --model RiskPaths_csv --ompp_database ompp/bin/RiskPaths_csv.sqlite --scenario_folder parameters/Default
  ````
 
-`CsvToDat` is invoked specifying the three required arguments.  In this ivocation, the paths to the OpenM++ database and to the scnerio folder are specified relative to the current working directoy, which is the model folder `RiskPaths_csv`.  After running, the contents of the scenario directory have changed:
+Next, `CsvToDat` is invoked specifying the three required arguments.  In this invocation, the paths to the OpenM++ database and to the scenario folder are specified relative to the current working directoy, which was set to the model folder `RiskPaths_csv`.  After `CsvToDat` completes, the contents of the scenario directory have changed, as follows:
 
 ````text
 C:\Development\X\ompp\models\RiskPaths_csv>dir parameters\Default
@@ -139,7 +139,7 @@ C:\Development\X\ompp\models\RiskPaths_csv>dir parameters\Default
                2 Dir(s)  1,729,318,125,568 bytes free
 ````
 
-`CsvToDat` has created 4 new files with `.dat` extension, one for each parameter which was specified in `csv` format.  Modgen will read these files and run without error.
+`CsvToDat` has created 4 new files with `.dat` extension, one for each parameter which was specified in `csv` format.  The Modgen version of `RiskPaths_csv` can read these files and run without error.
 
 
 [[back to topic contents]](#topic-contents)
