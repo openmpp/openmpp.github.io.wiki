@@ -216,6 +216,13 @@ sub_id,dim0,param_value
 0,     M,   false
 ```
 
+Together with csv files you can also supply parameter value note file(s) to describe scenario data values in each model language.
+Parameter value note files must be located in the same csv directory are named as: `parameterName.LANG-CODE.md`.
+For example, `C:\my_csv\Sex.EN.md` is an English notes for `Sex` parameter values:
+```
+Sex parameter values in this scenario contain indicators of increased gender-specific hazards.
+```
+
 It is also possible to have enum id's in csv files instead of codes, for example `C:\my_csv\Sex.csv` can be:
 ```
 sub_id,dim0,param_value
@@ -241,13 +248,6 @@ If parameter is boolean then following values expected (not case sensitive):
 
 Parameter.csv file must contain all values, e.g. if parameter has 123456 values then csv must have all 123456 lines + header.
 Sorting order of lines are not important.
-
-It is important to describe your parameter values to make sure model users clearly understand scenario data.
-In order to do that you can supply parameter value notes file(s) `parameterName.LANG.md` where `LANG` is a code abbreviation for one of model languages.
-For example, parameter value notes `C:\my_csv\Sex.EN.md` for "Sex" parameter:
-```
-Sex parameter values in this scenario contain indicators of increased gender-specific hazards.
-```
 
 #### Csv file with multiple sub-values
 
