@@ -242,6 +242,13 @@ If parameter is boolean then following values expected (not case sensitive):
 Parameter.csv file must contain all values, e.g. if parameter has 123456 values then csv must have all 123456 lines + header.
 Sorting order of lines are not important.
 
+It is important to describe your parameter values to make sure model users clearly understand scenario data.
+In order to do that you can supply parameter value notes file(s) `parameterName.LANG.md` where `LANG` is a code abbreviation for one of model languages.
+For example, parameter value notes `C:\my_csv\Sex.EN.md` for "Sex" parameter:
+```
+Sex parameter values in this scenario contain indicators of increased gender-specific hazards.
+```
+
 #### Csv file with multiple sub-values
 
 If user want to supply up to 32 sub-values of "Sex" parameter then Sex.csv file look like:

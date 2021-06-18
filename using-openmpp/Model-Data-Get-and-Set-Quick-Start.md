@@ -117,12 +117,19 @@ model.exe -OpenM.ParamDir C:\my_csv
 ```
 
 If directory `C:\my_csv\` exist and contains `parameterName.csv` files then model will use it parameter values.
+It is important to describe your parameter values to make sure model users clearly understand scenario data.
+In order to do that you can supply parameter value notes files `parameterName.LANG.md` where `LANG` is a code abbreviation for one of model languages.
 For example, `C:\my_csv\Sex.csv` values of "Sex" parameter:
 ```
 sub_id,dim0,param_value
 0,     F,   true
 0,     M,   false
 ```
+And parameter value notes `C:\my_csv\Sex.EN.md`:
+```
+Sex parameter values in this scenario contain indicators of increased gender-specific hazards.
+```
+**Note:** _As it is today Markdown content of parameter value notes may not always display correctly in openM++ UI._
 
 ### Parameters: Csv files with multiple sub-values
 
