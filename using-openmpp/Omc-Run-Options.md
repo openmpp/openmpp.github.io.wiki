@@ -15,12 +15,13 @@ Following options supported by omc command line:
 * `-Omc.ModelName`     name/of/model/executable, e.g. RiskPaths
 * `-Omc.ScenarioName`  name/of/base/scenario, e.g. Base, it can be list of names
 * `-Omc.InputDir`      input/dir/to/find/source/files
-* `-Omc.OutputDir`     output/dir/to/place/compiled/cpp_and_h_and_sql/files
+* `-Omc.OutputDir`     output/dir/to/place/model/cpp_and_h_and_sql/files
 * `-Omc.UseDir`        use/dir/with/ompp/files
 * `-Omc.ParamDir`      input/dir/to/find/parameter/files/for/scenario, it can be list of directories
 * `-Omc.FixedDir`      input/dir/to/find/fixed/parameter/files/
 * `-Omc.CodePage`      code page for converting source files, e.g. windows-1252
-* `-Omc.SqlDir`        sql/script/dir to create SQLite database
+* `-Omc.SqlDir`        sql/script/dir to create model SQLite database
+* `-Omc.SqliteDir`     output directory to create model SQLite database
 * `-Omc.SqlPublishTo`  create sql scripts to publish in `SQLite,MySQL,PostgreSQL,MSSQL,Oracle,DB2`, default: `SQLite`
 * `-OpenM.IniFile`     some/optional/omc.ini
 * `-Omc.TraceScanning` detailed tracing from scanner
@@ -232,7 +233,7 @@ Example of omc ini-file:
 ; output directory to place generated .cpp and .h files for the model
 ; default = current directory
 ;
-; OutputDir = ../build/NewCaseBased
+; OutputDir = ./src
 
 ;
 ; use directory to resolve 'use' statements
@@ -255,20 +256,26 @@ Example of omc ini-file:
 ;
 ; default = Default
 ;
-; ParamDir = parameters/Default
-; ParamDir = parameters/Default,parameters/Other/dir,parameters/some/Test
+; ParamDir = ../parameters/Default
+; ParamDir = ../parameters/Default,../parameters/Other/dir,../parameters/some/Test
 
 ;
 ; fixed directory to get source .dat files with fixed parameter values
 ; default = Fixed
 ;
-; FixedDir = parameters/Fixed
+; FixedDir = ../parameters/Fixed
 
 ;
 ; directory where common sql scripts located (used to create SQLite database)
 ; default = directory/of/omc.exe/../sql/
 ;
-; SqlDir = ../../sql         sql/script/dir to create SQLite database
+; SqlDir = ../../sql
+
+;
+; output directory to create model.sqlite database
+; default: value of OutputDir (see above)
+;
+; SqliteDir = ./src
 
 ;
 ; database providers comma-separated list
@@ -315,11 +322,11 @@ Example of omc ini-file:
 
 LogToConsole     = true       ; log to console
 LogNoMsgTime     = true       ; if true then do not prefix log messages with date-time
-; LogToFile        = true     ; log to file
-; LogToStampedFile = true     ; log to "stamped" file
-; LogUseTimeStamp  = true     ; use time-stamp in log "stamped" file name
-; LogUsePidStamp   = true     ; use pid-stamp in log "stamped" file name
+; LogToFile        = false    ; log to file
+; LogToStampedFile = false    ; log to "stamped" file
+; LogUseTimeStamp  = false    ; use time-stamp in log "stamped" file name
+; LogUsePidStamp   = false    ; use pid-stamp in log "stamped" file name
 ; LogFilePath      = omc.log  ; log file path, default = current/dir/omc.log
-; LogSql           = true       ; debug only: log sql statements (reserved, but not used by omc)
+; LogSql           = false    ; debug only: log sql statements (reserved, but not used by omc)
 
 ```
