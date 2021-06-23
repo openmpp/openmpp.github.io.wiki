@@ -48,11 +48,11 @@ omc.exe -m RiskPaths -Omc.InputDir ../code -ini my-omc.ini
 ```
 would compile model `RiskPaths` source files: `../code/*.ompp` and `../../code/*.mpp` with some other options specified through my-omc.ini file.
 
-Omc do compile model source *.ompp and *.mpp files and create model.sqlite database with parameter values from *.odat, *.dat, *.csv and *.tsv files:
+Omc do compile model source *.ompp and *.mpp files and create model.sqlite database with parameter values from *.odat, *.dat, *.csv, *.tsv and *.md files:
 ```
 omc.exe -m RiskPaths -i ../code -s Default -p ../parameters/Default
 ```
-Command above will read *.odat, *.dat, *.csv and *.tsv files from `../parameters/Default` directory and create `RiskPaths.sqlite`
+Command above will read *.odat, *.dat, *.csv, *.tsv and *.md files from `../parameters/Default` directory and create `RiskPaths.sqlite`
 database with `Default` input set of parameters (`Default` scenario).
 
 It is possible to create multiple input sets of parameters (multiple scenarios) when you are building the model:
@@ -60,10 +60,10 @@ It is possible to create multiple input sets of parameters (multiple scenarios) 
 omc.exe -m RiskPaths -i ../code -s Default,Other -p ../parameters/Default,../parameters/other/dir
 ```
 Above command will create two input sets of parameters:
-* scenario `Default` from *.dat, *.odat, *.csv and *.tsv files in `../parameters/Default` directory
-* scenario `Other` from *.csv and *.tsv files in `../parameters/other/dir`
+* scenario `Default` from *.dat, *.odat, *.csv, *.tsv and *.md files in `../parameters/Default` directory
+* scenario `Other` from *.csv, *.tsv and *.md files in `../parameters/other/dir`
 
-Please notice: additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
+Please notice: additional scenario directory can contain only CSV or TSV and Markdown files and not .dat or .odat files.
 
 ### How to use CSV or TSV files for input parameters values
 
@@ -87,6 +87,21 @@ dim0,      param_value
 "[6,10)",  0.1099149
 "[10,15)", 0.0261186
 "[15,∞)",  0.0456905
+```
+If parameter values are coming from CSV or TSV file then you can use Markdown file(s) to provide parameter value notes.
+For example, `RiskPaths/parameters/SeparationDurationBaseline.EN.md`:
+```
+This is a parameter values for Separation Duration Baseline of 2nd Formation.
+
+It is a test sample model and data may not be accurate.
+```
+and `RiskPaths/parameters/SeparationDurationBaseline.FR.md`:
+```
+**Translation below created by Google, please provide a proper French translation before publishing the model**
+
+Il s'agit d'une valeur de paramètre pour la ligne de base de la durée de séparation de la 2e formation.
+
+Il s'agit d'un modèle d'échantillon de test et les données peuvent ne pas être exactes.
 ```
 
 Following rules applied to parameter CSV or TSV files:
