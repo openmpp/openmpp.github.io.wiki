@@ -84,7 +84,7 @@ From the `OM_ROOT/bin` directory, type the command
 
 Output should be similar to the following:
 
-````text
+```text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
         --newref                    replace Reference results with Current
@@ -114,7 +114,7 @@ test_models [-hmv] [long options...] model...
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64on of unrounded versions
                                     of tables
-````
+```
 
 #### 3. Run `test_models` on the RiskPaths model (Windows)
 
@@ -124,7 +124,7 @@ From the `OM_ROOT/bin` directory, type the command
 
 If Modgen is installed, `test_models` will build and run both the OpenM++ and the Modgen version af RiskPaths, and compare their results.  Output should be similar to the following:
 
-````text
+```text
              =========================
               test_models 2.0
              =========================
@@ -153,7 +153,7 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths: ompp-win vs. modgen:      Reference:   9 the same (of 9)
              RiskPaths:
              RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)
-````
+```
 
 [[back to topic contents]](#topic-contents)
 
@@ -192,7 +192,7 @@ From the `OM_ROOT/Perl` directory, type the command
 
 Output should be similar to the following:
 
-````text
+```text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
         --newref                    replace Reference results with Current
@@ -221,7 +221,7 @@ test_models [-hmv] [long options...] model...
         -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
-````
+```
 
 #### 3. Run `test_models` on the RiskPaths model (Linux, MacOS)
 
@@ -231,7 +231,7 @@ From the `OM_ROOT/Perl` directory, type the command
 
 Output should be similar to the following:
 
-````text
+```text
              =========================
               test_models 2.0 
              =========================
@@ -245,7 +245,7 @@ Output should be similar to the following:
              RiskPaths: ompp-linux: Create digests of current outputs
              RiskPaths: ompp-linux: No Reference outputs - create using Current outputs.
              RiskPaths: ompp-linux: Current vs. Reference:   9 the same (of 9)
-````
+```
 
 [[back to topic contents]](#topic-contents)
 
@@ -285,7 +285,7 @@ A complete list of options is displayed by issuing the command
 
 `perl test_models.pl -h`
 
-````text
+```text
 test_models [-hmv] [long options...] model...
         -m STR --models_root STR    directory containing models (default is .)
         --newref                    replace Reference results with Current
@@ -314,7 +314,7 @@ test_models [-hmv] [long options...] model...
         -v --version                report test_models version and exit
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
-````
+```
 
 #### Syntax
 
@@ -337,7 +337,7 @@ The command instructs `test_models` to set the models root to the sister directo
 
 On Linux, output is similar to:
 
-````text
+```text
              =========================
               test_models 2.0 
              =========================
@@ -359,11 +359,11 @@ On Linux, output is similar to:
              RiskPaths: ompp-linux: No Reference outputs - create using Current outputs
              RiskPaths: ompp-linux: Current vs. Reference:   9 the same (of 9)
 
-````
+```
 
 On Windows with Modgen installed, output is similar to:
 
-````text
+```text
              =========================
               test_models 2.0
              =========================
@@ -413,7 +413,7 @@ On Windows with Modgen installed, output is similar to:
              RiskPaths: ompp-win vs. modgen:      Reference:   9 the same (of 9)
              RiskPaths:
              RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)
-````
+```
 
 If no models are specified on the command line, `test_models` will process **All** subfolders of the models root.
 
@@ -437,7 +437,7 @@ For example, on Windows, the command
 
 would process the RiskPaths model, but skip build and run of both Windows flavours (OpenM++ and Modgen).  `test_models` would still compare results for any previously run flavours to OpenM++ Windows results (if present).  Output might be similar to the following (or could be empty, if no other flavours were run previously):
 
-````text
+```text
              =========================
               test_models 2.0
              =========================
@@ -454,7 +454,7 @@ would process the RiskPaths model, but skip build and run of both Windows flavou
              RiskPaths: ompp-win vs. ompp-linux:  Reference:   9 the same (of 9)
              RiskPaths:
              RiskPaths: ompp-win vs. ompp-linux:  Current:     9 the same (of 9)
-```` 
+``` 
 
 In this invocation, the RiskPaths model was neither built nor run. `test_models` detected the presence of Current and Reference results for two other flavours (Modgen and OpenM++ on Linux), and compared them to results from OpenM++ on Windows which were present from a previous invocation of `test_models`.  Incidentally, because `test_models` uses digests to compare results, comparing all results between two flavours is almost instantaneous, even for models with many tables or with very large tables.
 
@@ -477,7 +477,7 @@ For example, on Windows, the command
 
 instructs `test_models` to build and run just the OpenM++ version of OzProj, suppress the flavour comparison output, report elapsed time of each step, and report every differing file by name, not just the first five.  For illustrative purposes, this invocation also changes the number of significant digits used to construct digests from 7 to 8 to deliberately produce differences between Current and Reference OzProj results.  Output is similar to the following:
 
-````text
+```text
              =========================
               test_models 2.0
              =========================
@@ -504,7 +504,7 @@ DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experim
 DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experiment5.csv
 DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           Experiment6.csv
 DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           PersonYearsLived.csv
-````
+```
 
 The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` is described elswhere in this topic.
 
@@ -545,14 +545,14 @@ This default behaviour can be modified by the following command options:
 * `--clean` Remove all build files after the run
 
 For example, if the file `OM_ROOT/RiskPaths/Test.ini` exists with content
-````ini
+```ini
 [OpenM]
 SubValues = 16
 Threads = 4
 
 [Parameter]
 SimulationCases = 16000000
-````
+```
 
 and the following command is issued
 
@@ -562,7 +562,7 @@ an MPI-enabled version of RiskPaths is built and 4 instances are launched on the
 
 Output is similar to the following:
 
-````text
+```text
              =========================
               test_models 2.0
              =========================
@@ -582,11 +582,11 @@ Output is similar to the following:
              RiskPaths: ompp-win: Digest time 0m 0s
              RiskPaths: ompp-win: No Reference outputs - create using Current outputs
              RiskPaths: ompp-win: Current vs. Reference:   9 the same (of 9)
-````
+```
 
 The truncated log file of the run is similar to the following:
 
-````text
+```text
 2021-05-31 16:18:57.819 RiskPaths
 2021-05-31 16:18:57.819 RiskPaths
 2021-05-31 16:18:57.993 Parallel run of 4 modeling processes, 4 thread(s) each
@@ -606,7 +606,7 @@ The truncated log file of the run is similar to the following:
 2021-05-31 16:18:58.015 member=1 Prepare for simulation
 2021-05-31 16:18:58.015 member=0 Simulation progress=0% cases=0
 ...
-````
+```
 
 [[back to arguments and options]](#control---arguments-and-options)  
 [[back to topic contents]](#topic-contents)
@@ -702,7 +702,7 @@ The output files generated by `test_models` are in the subfolder `test_models` o
  
 The following diagram shows the hierarchical structure of the `test_models` folder for the `RiskPaths` model, with some other subfolders of `RiskPaths` shown for context.  In this example, `test_models` was previously invoked for the three flavours `ompp-win`, `ompp-linux`, and `modgen`.
 
-````
+```
 RiskPaths
 ├───code
 ├───modgen
@@ -743,7 +743,7 @@ RiskPaths
             ├───logs
             └───outputs
                 └───original
-````
+```
 
 `test_models` organizes information using two folder hierarchy levels, as illustrated.  For example, `RiskPaths` results for the Reference run with the `ompp-win` flavour are in the folder `RiskPaths/test_models/reference/ompp-win`.
 
