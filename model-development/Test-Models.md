@@ -858,7 +858,7 @@ Step 3 uses `test_models` to create a Reference run to serve as a basis for comp
 perl test_models.pl -m C:/Temp --timing --nomodgen OncoSimX
 ```
 
-The temporary `OncoSimX` clone was created in the folder `C:/Temp`, so that folder is specified as the models folder using the `-m` option. Timing information is requested using the `--timing` option.  The experiment is being done on a Windows workstation with Modgen installed, and the experiment has no need of Modgen results, so the `--nomodgen` argument is used to suppress that flavour.
+The temporary `OncoSimX` clone was created in the folder `C:/Temp`, so that folder is specified as the models folder using the `-m` option. Timing information is requested using the `--timing` option.  The experiment is being done on a Windows workstation with Modgen installed, so the `--nomodgen` argument is used to suppress that flavour.
 
 The output is
 
@@ -887,7 +887,7 @@ The output is
 
 Note that `test_models` created Reference results from Current results because no Reference run was present.  The reported run time was 98m 8s.
 
-Step 4 modifies the model.  Because this is a temporary clone of OncoSimX which will be discarded after the experiment, the source code can be modified freely with no consequences.  The small source file `TraceOptions.mpp` was selected arbitrarily to implement the experiment, and the following line added:
+Step 4 modifies the model to remove the normal run-time checks for the experiment.  Because this is a temporary clone of OncoSimX which will be discarded after the experiment, the source code can be modified freely with no consequences.  The small source file `TraceOptions.mpp` was selected arbitrarily to implement the experiment, and the following line added:
 
 ```cpp
 options verify_attribute_modification = off;
@@ -924,26 +924,26 @@ The output is
              OncoSimX: Flavour compare time 0m 0s
 ```
 
-All model outputs are identical as expected.  `test_models` reports one run-time warning which was absent in the first run.  That's because OpenM++, by design, emits a warning on every run of a model which disables run-time checking of event times, and `test_models` picked that up and reported it when it analyzed the run log.  The reported run time was 95m 16s.
+All model outputs are identical as expected.  `test_models` reports one run-time warning which was absent in the first run.  That's because OpenM++, by design, emits a warning on every run of a model which disables run-time checking of event times. `test_models` noted the warning and reported it when it analyzed the run log.  The reported run time was 95m 16s.
 
-Step 6 compares performance between the Reference and Current runs.  The model run time in the Current run was 172s less than the Reference run, and shows that about 2.9% of the elapsed time of the Reference run was overhead associated with the run-time checks. That is a realistic assessment of the overhead of those run-time checks for `OncoSimX` when used in production.
+Step 6 compares performance between the Reference and Current runs.  The model run time in the Current run was 172s less than the Reference run, and shows that about 2.9% of the elapsed time of the Reference run was overhead associated with the run-time checks. That is a realistic assessment of the overhead of the run-time checks for `OncoSimX` when used in production.
 
-The elapsed time reported by `test_models` includes the time required to read parameters and assemble and write tables, which can be significant.  It might also be interesting to assess the performance effect on the simulation time alone, removing the fixed cost of parameter reading and table writing. The model log files saved by `test_models` can be used to perform that calculation.
+The elapsed time reported by `test_models` includes the time required to read parameters and to assemble and write tables, which can be significant.  It might also be interesting to assess the performance effect on the simulation time alone, removing the fixed cost of parameter reading and table assembly and writing. The model log files saved by `test_models` can be used to perform that calculation.
 
-Here's an extract from the Reference log file, located at  
+Here's a line extracted from the Reference log file, located at  
 `C:/Temp/OncoSimX/test_models/reference/ompp-win/logs/run.log`:
 
 ```
 2021-07-01 10:16:52.928 member=0 Simulation summary: cases=1000000, events/case=1128.9, entities/case=5.4, elapsed=5693.747633s
 ```
 
-and here's the corresponding extract from the Current log file, located at  
+and here's the corresponding line extracted from the Current log file, located at  
 `C:/Temp/OncoSimX/test_models/current/ompp-win/logs/run.log`.
 
 ```
 2021-07-01 12:31:45.777 member=0 Simulation summary: cases=1000000, events/case=1128.9, entities/case=5.4, elapsed=5525.430919s
 ```
 
-Conveniently, this line in the OpenM++ model log reports the elapsed time of the computational phase, in seconds.  The simulation time was 5694s for the Reference run and 5525s for the Current run, for a difference of 168s.  So about 3.0% of the computation time was overhead associated with the run-time checks.  That's only slightly higher than the proportion computed using elapsed time because the time required to read parameters and assemble and write tables (about 190s) is a relatively small part of the elapsed time of an `OncoSimX` run of 1,000,000 (5525s).
+Conveniently, this line in the OpenM++ model log reports the elapsed time of the computational phase, in seconds.  The simulation time was 5694s for the Reference run and 5525s for the Current run, for a difference of 168s.  So about 3.0% of the computation time was overhead associated with the run-time checks.  That's only slightly higher than the proportion computed using elapsed time because the time required to read parameters and to assemble and write tables (about 190s) is a relatively small portion of the elapsed time of an `OncoSimX` run of 1,000,000 (5525s).
 
 [[back to topic contents]](#topic-contents)
