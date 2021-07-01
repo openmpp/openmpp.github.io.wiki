@@ -11,14 +11,14 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Control - Files](#control---files)
 * [Output - Report](#output---report)
 * [Output - Files](#output---files)
-* [Example 1](#example1): Preparation and first run
-* [Example 2](#example2): Platform comparison - Windows vs. Linux
-* [Example 3](#example3): Platform comparison - OpenM++ vs. Modgen
-* [Example 4](#example4): Model code change
-* [Example 5](#example5): Verify Debug version of model
+* [Example 1](#example1): Preparation and first run (TO FOLLOW)
+* [Example 2](#example2): Platform comparison - Windows vs. Linux (TO FOLLOW)
+* [Example 3](#example3): Platform comparison - OpenM++ vs. Modgen (TO FOLLOW)
+* [Example 4](#example4): Model code change (TO FOLLOW)
+* [Example 5](#example5): Verify Debug version of model (TO FOLLOW)
 * [Example 6](#example-6-performance-comparison): Performance comparison
-* [Example 7](#example7): OpenM++ version comparison
-* [Example 8](#example8): Event trace comparison
+* [Example 7](#example7): OpenM++ version comparison (TO FOLLOW)
+* [Example 8](#example8): Event trace comparison (TO FOLLOW)
 
 ### Introduction and overview
 
@@ -921,7 +921,8 @@ The output is
              OncoSimX: ompp-win: Digest time 0m 0s
              OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)
              OncoSimX: ompp-win: Compare time 0m 0s
-             OncoSimX: Flavour compare time 0m 0s```
+             OncoSimX: Flavour compare time 0m 0s
+```
 
 All model outputs are identical as expected.  `test_models` reports one run-time warning which was absent in the first run.  That's because OpenM++, by design, emits a warning on every run of a model which disables run-time checking of event times, and `test_models` picked that up and reported it when it analyzed the run log.  The reported run time was 95m 16s.
 
