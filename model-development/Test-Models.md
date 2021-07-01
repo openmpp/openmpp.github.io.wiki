@@ -7,17 +7,18 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * **Windows** [Quick start](#windows-quick-start)
 * **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Concepts](#concepts)
-* [Control - Arguments and Options](#control---arguments-and-options)
+* [Arguments and Options](#arguments-and-options)
 * [Control - Files](#control---files)
 * [Output - Report](#output---report)
 * [Output - Files](#output---files)
-* [Example 1](#example1): Run preparation
-* [Example 2](#example2): Creating the first set of Reference outputs
-* [Example 3](#example3): Comparing results across platforms - Windows vs. Linux
-* [Example 4](#example4): Comparing results across platforms - OpenM++ vs. Modgen
-* [Example 5](#example5): Comparing results after a model code change
-* [Example 6](#example6): Updating the Reference outputs
-* [Example 7](#example7): Test a model using Debug mode
+* [Example 1](#example1): Preparation and first run
+* [Example 2](#example2): Platform comparison - Windows vs. Linux
+* [Example 3](#example3): Platform comparison - OpenM++ vs. Modgen
+* [Example 4](#example4): Model code change
+* [Example 5](#example5): Verify Debug version of model
+* [Example 6](#example-6-performance-comparison): Performance comparison
+* [Example 7](#example7): OpenM++ version comparison
+* [Example 8](#example8): Event trace comparison
 
 ### Introduction and overview
 
@@ -251,23 +252,55 @@ Output should be similar to the following:
 
 ### Concepts
 
-*=== under construction ===*
+This subtopic describes key underlying concepts used in `test_models`.
 
-#### Run version - Current or Reference 
-
-*=== under construction ===*
-
-#### Run flavour - Windows, Linux, MacOS, Modgen
-
-*=== under construction ===*
-
-#### Output comparison and digests
-
-*=== under construction ===*
+* [Run version](#run-version): Current or Reference
+* [Run flavour](#run-flavour): Windows, Linux, MacOS, Modgen
+* [Output comparison](#output-comparison): 
+* [Build options](#build-options): 
+* [Run options](#run-options): 
 
 [[back to topic contents]](#topic-contents)
 
-### Control - Arguments and Options
+#### Run version
+
+*=== under construction ===*
+
+ - Current or Reference 
+
+[[back to concepts]](#concepts)  
+[[back to topic contents]](#topic-contents)
+
+#### Run flavour
+
+*=== under construction ===*
+ - Windows, Linux, MacOS, Modgen
+
+[[back to concepts]](#concepts)  
+[[back to topic contents]](#topic-contents)
+
+#### Output comparison
+
+*=== under construction ===*
+
+[[back to concepts]](#concepts)  
+[[back to topic contents]](#topic-contents)
+
+#### Build options
+
+*=== under construction ===*
+
+[[back to concepts]](#concepts)  
+[[back to topic contents]](#topic-contents)
+
+#### Run options
+
+*=== under construction ===*
+
+[[back to concepts]](#concepts)  
+[[back to topic contents]](#topic-contents)
+
+### Arguments and Options
 
 This subtopic describes the command line options and arguments of `test_models`, organized into sections.  It also describes default `test_models` behaviour for each section.
 
@@ -316,11 +349,14 @@ test_models [-hmv] [long options...] model...
         --modgen_platform STR       Modgen platform: Win32(default) or x64
 ```
 
+[[back to arguments and options]](#arguments-and-options)  
+[[back to topic contents]](#topic-contents)
+
 #### Syntax
 
 Arguments to `test_models` consist of a series of options followed by a list of models to process.  Either or both may be empty, in which case default values are used.  An option starts with `--` followed immediately by the option name.  Some options may be followed by an option value.  Some options have a synonymous short form consisting of a single `-` followed imediately by a single letter.
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Models
@@ -417,7 +453,7 @@ On Windows with Modgen installed, output is similar to:
 
 If no models are specified on the command line, `test_models` will process **All** subfolders of the models root.
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Actions
@@ -458,7 +494,7 @@ would process the RiskPaths model, but skip build and run of both Windows flavou
 
 In this invocation, the RiskPaths model was neither built nor run. `test_models` detected the presence of Current and Reference results for two other flavours (Modgen and OpenM++ on Linux), and compared them to results from OpenM++ on Windows which were present from a previous invocation of `test_models`.  Incidentally, because `test_models` uses digests to compare results, comparing all results between two flavours is almost instantaneous, even for models with many tables or with very large tables.
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Verbosity
@@ -508,7 +544,7 @@ DIFFERS ===> OzProj: ompp-win: Current vs. Reference: DIFFERS:           PersonY
 
 The specially-named 'result' file `0_SIGNIFICANT_DIGITS.txt` is described elswhere in this topic.
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Build
@@ -531,7 +567,7 @@ The specialized --gencode option creates a copy of the C++ code generated by the
 
 Incidentally, models are capable of multi-threading independent of MPI.
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Run
@@ -608,7 +644,7 @@ The truncated log file of the run is similar to the following:
 ...
 ```
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Comparison
@@ -630,7 +666,7 @@ The value of a table cell can be undefined, eg the mean value of an attribute fo
 
 `test_models` computes digests using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T04_FertilityRatesByAgeGroup` in the `Default` run, rounded to 6 digits and normalized to csv is the hexadecimal value `993ead71da6eed5dde398342278f629a`.  The MD5 digest is always 32 hexadecimal digits in length, independent of the size of the input file.  Files with different digests are guaranteed to be different, and it is extremely unlikely (read almost impossible) for different files to have the same digest.
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Miscellaneous
@@ -644,7 +680,7 @@ They have short form versions `-h` and `-v`.
 
 If either option is on the command line, `test_models` will display the requested information and immediately exit.
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Deprecated
@@ -656,7 +692,7 @@ If desired, a 32-bit OpenM++ version of a model can be built instead of a 64-bit
 
 Possibly, a 64-bit version of a Modgen model can be built instead of a 32-bit version using the `--modgen_platform` option.  The build or run may fail, and run functionality may be limited or compromised.
 
-[[back to arguments and options]](#control---arguments-and-options)  
+[[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 ### Control - Files
@@ -788,3 +824,125 @@ Below is a list of all files produced by `test_models` within each flavour folde
 
 [[back to topic contents]](#topic-contents)
 
+### Example 6 Performance comparison
+
+In this example, `test_models` is used to evaluate the performance difference between two versions of the same model, holding other effects constant.  Specifically, this example seeks to measure the performance cost of  the run-time checks which OpenM++ performs to ensure that attributes are not modified directly or indirectly in event time functions.  Although those runtime checks are core OpenM++ functionality, the OpenM++ option `verify_attribute_modification` can be used to remove them.
+
+Step 1 sets up the experiment. The `OncoSimX` model is chosen because it is a large-scale production model with many events.  The experiment is done on a secondary (older) Windows workstation which will run no other tasks during the experiment.  The experiment is temporary, so a single git command is issued to create a new clone of `OncoSimX` in a convenient temporary location, which in this example is `C:/Temp/OncoSimX`.
+
+Step 2 changes the model run to serve as a performance test.   Normally, a model run for `test_models` is small and fast.  This experiment requires a run which is  large and long enough to produce reliable performance information.  The `OncoSimX` model uses the model ini file `test_models.ini` to create small fast runs for rapid development, so we'll modify it.  The current contents are:
+
+```ini
+[OpenM]
+SubValues = 1
+Threads = 1
+
+[Parameter]
+SimulationSeed = 1
+SimulationCases = 5000
+
+[Tables]
+;Retain = \
+;	 TG01_Breast_Cancer_Tables
+```
+
+A single line is modified to increase the number of cases from 5,000 to 1,000,000:
+
+```ini
+SimulationCases = 1000000
+```
+
+Step 3 uses `test_models` to create a Reference run to serve as a basis for comparison.  A command window is opened and `test_models` is invoked:
+
+```
+perl test_models.pl -m C:/Temp --timing --nomodgen OncoSimX
+```
+
+The temporary `OncoSimX` clone was created in the folder `C:/Temp`, so that folder is specified as the models folder using the `-m` option. Timing information is requested using the `--timing` option.  The experiment is being done on a Windows workstation with Modgen installed, and the experiment has no need of Modgen results, so the `--nomodgen` argument is used to suppress that flavour.
+
+The output is
+
+```
+             =========================
+              test_models 2.1
+             =========================
+
+             Testing: OncoSimX
+             ompp-win settings: compiler=omc.exe (2021-07-01 12:27 GMT) platform=x64 configuration=release
+
+             OncoSimX: ompp-win: Build and publish model and Default scenario
+             OncoSimX: ompp-win: Build time 3m 58s
+  warning => OncoSimX: ompp-win: 1794 build warnings - see OncoSimX/test_models/current/ompp-win/logs/build.log
+             OncoSimX: ompp-win: Run model using test_models.ini
+             OncoSimX: ompp-win: Run time 98m 8s
+             OncoSimX: ompp-win: Convert outputs (6 digits of precision)
+             OncoSimX: ompp-win: Convert time 2m 10s
+             OncoSimX: ompp-win: Create digests of current outputs
+             OncoSimX: ompp-win: Digest time 0m 1s
+             OncoSimX: ompp-win: No Reference outputs - create using Current outputs
+             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)
+             OncoSimX: ompp-win: Compare time 0m 0s
+             OncoSimX: Flavour compare time 0m 0s
+```
+
+Note that `test_models` copied Current results to Reference results because no Reference run was present.  The reported run time was 98m 8s.
+
+Step 4 modifies the model.  Because this is a temporary clone of OncoSimX which will be discarded after the experiment, the source code can be modified freely with no consequences.  The small source file `TraceOptions.mpp` was selected arbitrarily to implement the experiment, and the following line added:
+
+```cpp
+options verify_attribute_modification = off;
+```
+
+Step 5 uses `test_models` to create a Current run which will be compared to the Reference run.  The invocation of `test_models` is identical to the previous invocation.
+
+```
+perl test_models.pl -m C:/Temp --timing --nomodgen OncoSimX
+```
+
+The output is
+
+```
+             =========================
+              test_models 2.1
+             =========================
+
+             Testing: OncoSimX
+             ompp-win settings: compiler=omc.exe (2021-07-01 12:27 GMT) platform=x64 configuration=release
+
+             OncoSimX: ompp-win: Build and publish model and Default scenario
+             OncoSimX: ompp-win: Build time 3m 58s
+  warning => OncoSimX: ompp-win: 1794 build warnings - see OncoSimX/test_models/current/ompp-win/logs/build.log
+             OncoSimX: ompp-win: Run model using test_models.ini
+             OncoSimX: ompp-win: Run time 95m 16s
+  warning => OncoSimX: ompp-win: 1 run warnings - see OncoSimX/test_models/current/ompp-win/logs/run.log
+             OncoSimX: ompp-win: Convert outputs (6 digits of precision)
+             OncoSimX: ompp-win: Convert time 2m 12s
+             OncoSimX: ompp-win: Create digests of current outputs
+             OncoSimX: ompp-win: Digest time 0m 0s
+             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)
+             OncoSimX: ompp-win: Compare time 0m 0s
+             OncoSimX: Flavour compare time 0m 0s```
+
+All model outputs are identical as expected.  `test_models` reports one run-time warning which was absent in the first run.  That's because OpenM++, by design, emits a warning on every run of a model which disables run-time checking of event times, and `test_models` picked that up and reported it when it analyzed the run log.  The reported run time was 95m 16s.
+
+Step 6 compares performance between the Reference and Current runs.  The model run time in the Current run was 172s less than the Reference run, and shows that about 2.9% of the elapsed time of the Reference run was overhead associated with the run-time checks. That is a realistic assessment of the overhead of those run-time checks for `OncoSimX` when used in production.
+
+The elapsed time reported by `test_models` includes the time required to read parameters and assemble and write tables, which can be significant.  It might also be interesting to assess the performance effect on the simulation time alone, removing the fixed cost of parameter reading and table writing. The model log files saved by `test_models` can be used to perform that calculation.
+
+Here's an extract from the Reference log file, located at  
+`C:/Temp/OncoSimX/test_models/reference/ompp-win/logs/run.log`:
+
+```
+2021-07-01 10:16:52.928 member=0 Simulation summary: cases=1000000, events/case=1128.9, entities/case=5.4, elapsed=5693.747633s
+```
+
+and here's the corresponding extract from the Current log file, located at  
+`C:/Temp/OncoSimX/test_models/current/ompp-win/logs/run.log`.
+
+```
+2021-07-01 12:31:45.777 member=0 Simulation summary: cases=1000000, events/case=1128.9, entities/case=5.4, elapsed=5525.430919s
+```
+
+Conveniently, the OpenM++ model log includes a line which reports the elapsed time of the computational phase in seconds.  The simulation time was 5694s for the Reference run and 5525s for the Current run, for a difference of 168s.  So about 3.0% of the computation time was overhead associated with the run-time checks.  That's only slightly higher than the proportion computed using elapsed time because the time required to read parameters and assemble and write tables (about 190s) is a relatively small part of the elapsed time of an `OncoSimX` run of 1,000,000 (5525s).
+
+[[back to topic contents]](#topic-contents)
