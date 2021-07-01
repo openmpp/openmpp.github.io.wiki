@@ -828,9 +828,9 @@ Below is a list of all files produced by `test_models` within each flavour folde
 
 In this example, `test_models` is used to evaluate the performance difference between two versions of the same model, holding other effects constant.  Specifically, this example seeks to measure the performance cost of  the run-time checks which OpenM++ performs to ensure that attributes are not modified directly or indirectly in event time functions.  Although those runtime checks are core OpenM++ functionality, the OpenM++ option `verify_attribute_modification` can be used to remove them.
 
-Step 1 sets up the experiment. The `OncoSimX` model is chosen because it is a large-scale production model with many events.  The experiment is done on a secondary (older) Windows workstation which will run no other tasks during the experiment.  The experiment is temporary, so a single git command is issued to create a new clone of `OncoSimX` in a convenient temporary location, which in this example is `C:/Temp/OncoSimX`.
+Step 1 sets up the experiment. The `OncoSimX` model is chosen because it is a large-scale production model with many events.  The experiment is done on a secondary (older) Windows workstation which will run no other tasks during the experiment.  The experiment is temporary, so a single git command is issued to create a new clone of `OncoSimX` in a convenient temporary location, which in this example is `C:/Temp/OncoSimX`.  The `OncoSimX` clone contains no `test_models` results, which is appropriate for a model git repository.  It does contain the model ini file `test_models.ini` in the model root. 
 
-Step 2 changes the model run to serve as a performance test.   Normally, a model run for `test_models` is small and fast.  This experiment requires a run which is  large and long enough to produce reliable performance information.  The `OncoSimX` model uses the model ini file `test_models.ini` to create small fast runs for rapid development, so we'll modify it.  The current contents are:
+Step 2 sets up the `test_models` model run to serve as a performance test. Normally, a model run for `test_models` is small and fast.  This experiment requires a run which is large enough to produce reliable performance information.  The `OncoSimX` model ini file `test_models.ini` produces small fast runs for rapid development.  The contents are:
 
 ```ini
 [OpenM]
@@ -846,7 +846,7 @@ SimulationCases = 5000
 ;	 TG01_Breast_Cancer_Tables
 ```
 
-A single line is modified to increase the number of cases from 5,000 to 1,000,000:
+A single line is modified to increase the number of cases from 5,000 to 1,000,000 for the experiment.
 
 ```ini
 SimulationCases = 1000000
@@ -885,7 +885,7 @@ The output is
              OncoSimX: Flavour compare time 0m 0s
 ```
 
-Note that `test_models` copied Current results to Reference results because no Reference run was present.  The reported run time was 98m 8s.
+Note that `test_models` created Reference results from Current results because no Reference run was present.  The reported run time was 98m 8s.
 
 Step 4 modifies the model.  Because this is a temporary clone of OncoSimX which will be discarded after the experiment, the source code can be modified freely with no consequences.  The small source file `TraceOptions.mpp` was selected arbitrarily to implement the experiment, and the following line added:
 
@@ -944,6 +944,6 @@ and here's the corresponding extract from the Current log file, located at
 2021-07-01 12:31:45.777 member=0 Simulation summary: cases=1000000, events/case=1128.9, entities/case=5.4, elapsed=5525.430919s
 ```
 
-Conveniently, the OpenM++ model log includes a line which reports the elapsed time of the computational phase in seconds.  The simulation time was 5694s for the Reference run and 5525s for the Current run, for a difference of 168s.  So about 3.0% of the computation time was overhead associated with the run-time checks.  That's only slightly higher than the proportion computed using elapsed time because the time required to read parameters and assemble and write tables (about 190s) is a relatively small part of the elapsed time of an `OncoSimX` run of 1,000,000 (5525s).
+Conveniently, this line in the OpenM++ model log reports the elapsed time of the computational phase, in seconds.  The simulation time was 5694s for the Reference run and 5525s for the Current run, for a difference of 168s.  So about 3.0% of the computation time was overhead associated with the run-time checks.  That's only slightly higher than the proportion computed using elapsed time because the time required to read parameters and assemble and write tables (about 190s) is a relatively small part of the elapsed time of an `OncoSimX` run of 1,000,000 (5525s).
 
 [[back to topic contents]](#topic-contents)
