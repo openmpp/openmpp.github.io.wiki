@@ -12,7 +12,7 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Output - Report](#output---report)
 * [Output - Files](#output---files)
 * [Example 1](#example-1-preparing-the-run): Preparing the run (*under construction*)
-* [Example 2](#example-2-a-new-openm-release): A new OpenM++ release (*under construction*)
+* [Example 2](#example-2-a-new-openm-release): A new OpenM++ release
 * [Example 3](#example-3-a-model-code-change): A model code change (*under construction*)
 * [Example 4](#example-4-when-results-differ): When results differ (*under construction*)
 * [Example 5](#example-5-exercising-a-model-in-debug): Exercising a model in Debug (*under construction*)
@@ -819,7 +819,166 @@ Below is a list of all files produced by `test_models` within each flavour folde
 
 ### Example 2 A new OpenM++ release
 
-*=== under construction ===*
+In this example, a new OpenM++ release has been announced, and a model developer is asked to verify that the team's model successfully builds and runs with the new version and produces identical results.  The model developer uses a Windows workstation.
+
+Step 1 downloads and extracts the new version of OpenM++, released on 2021-06-29, to a new folder on the workstation.  To simplify changing between OpenM++ versions, the model developer previously created a folder named `C:/ompp_versions` on the workstation.  A new command prompt is opened and used to verify the contents of that folder after the download and extraction:
+
+```
+C:\ompp_versions>dir
+ Volume in drive C is OS
+ Volume Serial Number is 14E2-D15F
+
+ Directory of C:\ompp_versions
+
+2021-06-29  07:27 AM    <DIR>          .
+2021-06-29  07:27 AM    <DIR>          ..
+2021-06-12  09:49 PM    <DIR>          openmpp_win_20210505
+2021-06-12  09:50 PM    <DIR>          openmpp_win_20210602
+2021-06-12  09:50 PM    <DIR>          openmpp_win_20210612
+2021-06-29  07:27 AM    <DIR>          openmpp_win_20210629
+               0 File(s)              0 bytes
+               6 Dir(s)  1,717,655,265,280 bytes free
+```
+
+A command is issued to verify the version of OpenM++ currently in use on the workstation:
+
+```
+C:\ompp_versions>echo %OM_ROOT%
+C:\ompp_versions\openmpp_win_20210602
+```
+
+The version currently in use is 2021-06-02 which is two versions old because the development team decided to skip over the mid-month OpenM++ bug-fix release because that bug was known not to affect the team's model.
+
+Step 2 prepare the test.  The `OncoSimX` model is used in this example and it's assumed that the model developer is working actively on the model and has unchecked code changes.  To not interfere with that current work-in-progress, git is used to create a new temporary clone of the stable trunk version of `OncoSimX` to the temporary folder `C:/Temp/OncoSimX`.
+
+Step 3 invokes `test_models` to create a Reference run using the team's working version (2021-06-02) of OpenM++:
+
+```
+C:\ompp_versions>cd C:\Temp\OncoSimX
+C:\temp\OncoSimX>perl %OM_ROOT%/perl/test_models.pl -m .. --nomodgen --nocomp OncoSimX
+             =========================
+              test_models 2.0
+             =========================
+
+             Testing: OncoSimX
+             ompp-win settings: compiler=omc.exe (2021-06-02 03:23 GMT) platform=x64 configuration=release
+
+             OncoSimX: ompp-win: Build and publish model and Default scenario
+  warning => OncoSimX: ompp-win: 1794 build warning(s) - see OncoSimX/test_models/current/ompp-win/logs/build.log
+             OncoSimX: ompp-win: Run model using test_models.ini
+             OncoSimX: ompp-win: Convert outputs (7 digits of precision)
+             OncoSimX: ompp-win: Create digests of current outputs
+             OncoSimX: ompp-win: No Reference outputs - create using Current outputs
+             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)
+```
+
+The `-m ..` option specifies that the folder containing models is the parent folder of the current folder.
+
+Step 4 switches to the new OpenM++ release dated 2021-06-29 by changing the `OM_ROOT` environment variable:
+
+```
+C:\temp\OncoSimX>set OM_ROOT=C:\ompp_versions\openmpp_win_20210629
+```
+
+and invokes `test_models` again using the same arguments:
+
+```
+C:\temp\OncoSimX>perl %OM_ROOT%/perl/test_models.pl -m .. --nomodgen --nocomp OncoSimX
+             =========================
+              test_models 2.1
+             =========================
+
+             Testing: OncoSimX
+             ompp-win settings: compiler=omc.exe (2021-06-29 06:31 GMT) platform=x64 configuration=release
+
+             OncoSimX: ompp-win: Build and publish model and Default scenario
+  warning => OncoSimX: ompp-win: 1794 build warnings - see OncoSimX/test_models/current/ompp-win/logs/build.log
+             OncoSimX: ompp-win: Run model using test_models.ini
+             OncoSimX: ompp-win: Convert outputs (6 digits of precision)
+             OncoSimX: ompp-win: Create digests of current outputs
+             OncoSimX: ompp-win: Current vs. Reference: tombstone info differs:
+             OncoSimX: ompp-win:   Reference: compiler=omc.exe (2021-06-02 03:23 GMT) platform=x64 configuration=release members=1
+             OncoSimX: ompp-win:   Current:   compiler=omc.exe (2021-06-29 06:31 GMT) platform=x64 configuration=release members=1
+             OncoSimX: ompp-win: Current vs. Reference: 214 the same (of 215)
+DIFFERS ===> OncoSimX: ompp-win: Current vs. Reference:   1 differ
+DIFFERS ===> OncoSimX: ompp-win: Current vs. Reference: DIFFERS:           0_SIGNIFICANT_DIGITS.txt
+```
+
+`test_models` reports that the OpenM++ compiler versions for the Reference and Current runs differ, as expected.  Unexpectedly, it reported a single differing file.  The name of that file and the two `test_models` reports pinpoint the cause: The default number of digits used by `test_models` was changed from 7 digits to 6 digits between the two OpenM++ releases.  The change in the number of significant digits turned out not to affect the rounded versions of the model output tables in the two runs.
+
+The test, at this point, has established that the model builds and runs successfully with the new version of OpenM++ and produces identical outputs for the small fast run used normally by `test_models` during `OncoSimX` development.
+
+On step 5, the model developer decides to perform a more demanding verification by comparing results between the two OpenM++ releases using a larger run of 1,000,000 cases and 12 replicates. These are the settings in the model ini file OncoSimX/OncoSimX.ini:
+
+```ini
+[OpenM]
+SubValues = 12
+Threads = 6
+
+[Parameter]
+SimulationCases = 1000000
+SimulationSeed = 16807
+
+; Complete example of ini-file located at: props/model/ompp/Model-example.ini
+```
+
+The OpenM++ version is switched back to the older 2021-06-02 version
+
+```
+C:\temp\OncoSimX>set OM_ROOT=C:\ompp_versions\openmpp_win_20210602
+```
+
+and `test_models` is invoked, this time explicitly specifying the number of significant digits as well as the model ini file to use.  The `--newref` option is used to create a new Reference run using the larger run specified in the ini file.
+
+```
+C:\temp\OncoSimX>perl %OM_ROOT%/perl/test_models.pl -m .. --nomodgen --nocomp --significant_digits 6 --ini OncoSimX.ini --newref OncoSimX
+             =========================
+              test_models 2.0
+             =========================
+
+             Testing: OncoSimX
+             ompp-win settings: compiler=omc.exe (2021-06-02 03:23 GMT) platform=x64 configuration=release
+
+             OncoSimX: ompp-win: Deleting previous Reference information
+             OncoSimX: ompp-win: Build and publish model and Default scenario
+  warning => OncoSimX: ompp-win: 1794 build warning(s) - see OncoSimX/test_models/current/ompp-win/logs/build.log
+             OncoSimX: ompp-win: Run model using OncoSimX.ini
+             OncoSimX: ompp-win: Convert outputs (6 digits of precision)
+             OncoSimX: ompp-win: Create digests of current outputs
+             OncoSimX: ompp-win: No Reference outputs - create using Current outputs
+             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)```
+
+The OpenM++ version is switched once again to the new release 2021-06-29
+
+```
+C:\temp\OncoSimX>set OM_ROOT=C:\ompp_versions\openmpp_win_20210629
+```
+
+and `test_models` is run again to produce a comparable Current run and compare it to the Reference run:
+
+```
+C:\temp\OncoSimX>perl %OM_ROOT%/perl/test_models.pl -m .. --nomodgen --nocomp --significant_digits 6 --ini OncoSimX.ini OncoSimX
+             =========================
+              test_models 2.1
+             =========================
+
+             Testing: OncoSimX
+             ompp-win settings: compiler=omc.exe (2021-06-29 06:31 GMT) platform=x64 configuration=release
+
+             OncoSimX: ompp-win: Build and publish model and Default scenario
+  warning => OncoSimX: ompp-win: 1794 build warnings - see OncoSimX/test_models/current/ompp-win/logs/build.log
+             OncoSimX: ompp-win: Run model using OncoSimX.ini
+             OncoSimX: ompp-win: Convert outputs (6 digits of precision)
+             OncoSimX: ompp-win: Create digests of current outputs
+             OncoSimX: ompp-win: Current vs. Reference: tombstone info differs:
+             OncoSimX: ompp-win:   Reference: compiler=omc.exe (2021-06-02 03:23 GMT) platform=x64 configuration=release members=12
+             OncoSimX: ompp-win:   Current:   compiler=omc.exe (2021-06-29 06:31 GMT) platform=x64 configuration=release members=12
+             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)
+```
+
+The larger run executed successfully with the new OpenM++ release, and all output results were the same to 6 significant digits.
+
+In this example, the `OM_ROOT` environment variable was changed using the `set` command to select an OpenM++ version.  The changed value of `OM_ROOT` applies only to the current command prompt window used for the test.
 
 [[back to topic contents]](#topic-contents)
 
