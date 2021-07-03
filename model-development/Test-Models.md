@@ -849,7 +849,7 @@ C:\ompp_versions\openmpp_win_20210602
 
 The version currently in use is 2021-06-02 which is two versions old because the development team decided to skip over the mid-month OpenM++ bug-fix release because that bug was known not to affect the team's model.
 
-Step 2 prepare the test.  The `OncoSimX` model is used in this example and it's assumed that the model developer is working actively on the model and has unchecked code changes.  To not interfere with that current work-in-progress, git is used to create a new temporary clone of the stable trunk version of `OncoSimX` to the temporary folder `C:/Temp/OncoSimX`.
+Step 2 prepares the test.  The `OncoSimX` model is used in this example and it's assumed that the model developer is working actively on the model and has unchecked code changes.  To not interfere with that current work-in-progress, git is used to create a new temporary clone of the stable trunk version of `OncoSimX` to the temporary folder `C:/Temp/OncoSimX`.
 
 Step 3 invokes `test_models` to create a Reference run using the team's working version (2021-06-02) of OpenM++:
 
@@ -908,7 +908,7 @@ DIFFERS ===> OncoSimX: ompp-win: Current vs. Reference: DIFFERS:           0_SIG
 
 The test, at this point, has established that the model builds and runs successfully with the new version of OpenM++ and produces identical outputs for the small fast run used normally by `test_models` during `OncoSimX` development.
 
-On step 5, the model developer decides to perform a more demanding verification by comparing results between the two OpenM++ releases using a larger run of 1,000,000 cases and 12 replicates. These are the settings in the model ini file OncoSimX/OncoSimX.ini:
+In step 5, the model developer decides to perform a more demanding verification by comparing results between the two OpenM++ releases using a larger run of 1,000,000 cases and 12 replicates. These are the settings in the model ini file OncoSimX/OncoSimX.ini:
 
 ```ini
 [OpenM]
@@ -947,6 +947,7 @@ C:\temp\OncoSimX>perl %OM_ROOT%/perl/test_models.pl -m .. --nomodgen --nocomp --
              OncoSimX: ompp-win: Create digests of current outputs
              OncoSimX: ompp-win: No Reference outputs - create using Current outputs
              OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)```
+```
 
 The OpenM++ version is switched once again to the new release 2021-06-29
 
