@@ -979,7 +979,7 @@ C:\temp\OncoSimX>perl %OM_ROOT%/perl/test_models.pl -m .. --nomodgen --nocomp --
 
 The larger run executed successfully with the new OpenM++ release, and all output results were the same to 6 significant digits.
 
-In this example, the `OM_ROOT` environment variable was changed using the `set` command to select an OpenM++ version.  The changed value of `OM_ROOT` applies only to the current command prompt window used for the test.
+In this example, the `OM_ROOT` environment variable was changed using the `set` command (not the `setx` command) to select an OpenM++ version.  The changed value of `OM_ROOT` applied only to commands issued in the command prompt window used for the test.  The value of `OM_ROOT` in other command prompt windows or Visual Studio sessions was unaffected by the test.
 
 [[back to topic contents]](#topic-contents)
 
