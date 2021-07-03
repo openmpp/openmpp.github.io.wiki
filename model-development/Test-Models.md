@@ -11,13 +11,13 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Control - Files](#control---files)
 * [Output - Report](#output---report)
 * [Output - Files](#output---files)
-* [Example 1](#example-1-preparing-the-run): Preparing the run (TO FOLLOW)
-* [Example 2](#example-2-a-new-openm-release): A new OpenM++ release (TO FOLLOW)
-* [Example 3](#example-3-a-model-code-change): A model code change (TO FOLLOW)
-* [Example 4](#example-4-when-results-differ): When results differ (TO FOLLOW)
-* [Example 5](#example-5-exercising-a-model-in-debug): Exercising a model in Debug (TO FOLLOW)
+* [Example 1](#example-1-preparing-the-run): Preparing the run (*under construction*)
+* [Example 2](#example-2-a-new-openm-release): A new OpenM++ release (*under construction*)
+* [Example 3](#example-3-a-model-code-change): A model code change (*under construction*)
+* [Example 4](#example-4-when-results-differ): When results differ (*under construction*)
+* [Example 5](#example-5-exercising-a-model-in-debug): Exercising a model in Debug (*under construction*)
 * [Example 6](#example-6-a-performance-comparison): A performance comparison
-* [Example 7](#example-7-using-event-trace-output): Using event trace output (TO FOLLOW)
+* [Example 7](#example-7-using-event-trace-output): Using event trace output (*under construction*)
 
 ### Introduction and overview
 
