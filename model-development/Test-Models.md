@@ -1,6 +1,6 @@
 [Home](home) > **Test Models**
 
-This topic contains detailed information about the OpenM++ `test_models` utility.  `test_models` builds, runs, and compares results for different versions of the same model, or for the same model built on different platforms.
+This topic contains detailed information about the OpenM++ `test_models` utility.  `test_models` builds, runs, and compares results for different versions of the same model, or for the same model built in different ways or on different platforms.
 
 #### Topic contents
 * [Introduction and overview](#introduction-and-overview)
@@ -11,14 +11,13 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Control - Files](#control---files)
 * [Output - Report](#output---report)
 * [Output - Files](#output---files)
-* [Example 1](#example1): Preparation and first run (TO FOLLOW)
-* [Example 2](#example2): Platform comparison - Windows vs. Linux (TO FOLLOW)
-* [Example 3](#example3): Platform comparison - OpenM++ vs. Modgen (TO FOLLOW)
-* [Example 4](#example4): Model code change (TO FOLLOW)
-* [Example 5](#example5): Verify Debug version of model (TO FOLLOW)
-* [Example 6](#example-6-performance-comparison): Performance comparison
-* [Example 7](#example7): OpenM++ version comparison (TO FOLLOW)
-* [Example 8](#example8): Event trace comparison (TO FOLLOW)
+* [Example 1](#example1): Preparing the run (TO FOLLOW)
+* [Example 2](#example2): A new OpenM++ release (TO FOLLOW)
+* [Example 3](#example3): A model code change (TO FOLLOW)
+* [Example 4](#example4): When results differ (TO FOLLOW)
+* [Example 5](#example5): Exercising the Debug model (TO FOLLOW)
+* [Example 6](#example-6-performance-comparison): A performance comparison
+* [Example 7](#example7): Using event trace output (TO FOLLOW)
 
 ### Introduction and overview
 
@@ -812,19 +811,37 @@ Below is a list of all files produced by `test_models` within each flavour folde
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
 
-### Example 1
+### Example 1 Preparing the run
 
 *=== under construction ===*
 
 [[back to topic contents]](#topic-contents)
 
-### Example 2
+### Example 2 A new OpenM++ release
 
 *=== under construction ===*
 
 [[back to topic contents]](#topic-contents)
 
-### Example 6 Performance comparison
+### Example 3 A model code change
+
+*=== under construction ===*
+
+[[back to topic contents]](#topic-contents)
+
+### Example 4 When results differ
+
+*=== under construction ===*
+
+[[back to topic contents]](#topic-contents)
+
+### Example 5 Exercising the Debug model
+
+*=== under construction ===*
+
+[[back to topic contents]](#topic-contents)
+
+### Example 6 A performance comparison
 
 In this example, `test_models` is used to evaluate the performance difference between two versions of the same model, holding other effects constant.  Specifically, this example seeks to measure the performance cost of  the run-time checks which OpenM++ performs to ensure that attributes are not modified directly or indirectly in event time functions.  Although those runtime checks are core OpenM++ functionality, the OpenM++ option `verify_attribute_modification` can be used to remove them.
 
@@ -947,3 +964,10 @@ and here's the corresponding line extracted from the Current log file, located a
 Conveniently, this line in the OpenM++ model log reports the elapsed time of the computational phase, in seconds.  The simulation time was 5694s for the Reference run and 5525s for the Current run, for a difference of 168s.  So about 3.0% of the computation time was overhead associated with the run-time checks.  That's only slightly higher than the proportion computed using elapsed time because the time required to read parameters and to assemble and write tables (about 190s) is a relatively small portion of the elapsed time of an `OncoSimX` run of 1,000,000 (5525s).
 
 [[back to topic contents]](#topic-contents)
+
+### Example 7 Using event trace output
+
+*=== under construction ===*
+
+[[back to topic contents]](#topic-contents)
+
