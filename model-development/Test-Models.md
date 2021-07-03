@@ -16,7 +16,7 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Example 3](#example-3-a-model-code-change): A model code change (TO FOLLOW)
 * [Example 4](#example-4-when-results-differ): When results differ (TO FOLLOW)
 * [Example 5](#example-5-exercising-a-model-in-debug): Exercising a model in Debug (TO FOLLOW)
-* [Example 6](#example-6-performance-comparison): A performance comparison
+* [Example 6](#example-6-a-performance-comparison): A performance comparison
 * [Example 7](#example-7-using-event-trace-output): Using event trace output (TO FOLLOW)
 
 ### Introduction and overview
