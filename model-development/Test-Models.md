@@ -896,9 +896,9 @@ C:\temp\OncoSimX>%OM_ROOT%\bin\test_models -m .. --nomodgen --nocomp --timing --
              OncoSimX: ompp-win: Compare time 0m 0s
 ```
 
-The report shows that `model_ini.ini` was used as intended.  The total time for `test_models` to build, run, and compare results was 4m 47s, which is about what was targeted as a quick test for incremental model development.
+The report shows that `test_models.ini` was used as intended.  The total time for `test_models` to build, run, and compare results was 4m 47s, which is about what was targeted as a quick test for incremental model development.
 
-Step 4 uses git to add `test_models.ini` to the local repository in `C:/Temp/OncoSimX`, and then push the change to the server repository to persist it and make it available to others on the modelling team.
+Step 4 uses git to add `test_models.ini` to the local repository in `C:/Temp/OncoSimX`, and then push the change to the server repository to persist it and make it available to others on the modelling team.  The folder `C:/Temp/OncoSimX` is then deleted, having served its purpose.
 
 [[back to topic contents]](#topic-contents)
 
