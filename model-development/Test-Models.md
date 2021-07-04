@@ -813,7 +813,7 @@ Below is a list of all files produced by `test_models` within each flavour folde
 
 ### Example 1 Preparing the default run
 
-This example illustrates how to arrange that the default `test_models` run is fast, and is easier to debug or investigate if run-time anomalies or unexpected outputs occur during model development.  The underlying idea is to develop a model in small incremental steps, and use `test_models` to "test often and fail early", after each incremental change to the model.  This approach is efficient only if the testing phase is fast.  This example uses the `OncoSimX` model on the Windows platform.
+This example illustrates how to arrange that the default `test_models` run is fast, and is easier to debug or investigate if run-time anomalies or unexpected outputs occur during model development.  The underlying idea is to develop a model in small incremental steps, and use `test_models` to "test often, fail early", after each incremental change to the model.  This approach is efficient only if the testing phase is fast.  This example uses the `OncoSimX` model on the Windows platform.
 
 Step 1 investigates how the model performs with a normal Default run.  First, a fresh version of the model is created using git to clone from the git server to the temporary folder `C:/Temp/OncoSimX`.  Next, `test_models` is run with the `--timing` option to evaluate the performance of the Default run.
 
