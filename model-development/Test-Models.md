@@ -854,9 +854,9 @@ SimulationSeed = 16807
 ; Complete example of ini-file located at: props/model/ompp/Model-example.ini
 ```
 
-The run had 1,000,000 cases divided among 12 members (aka replicates or sub-samples), and was accelerated by running 6 threads in parallel (the workstation for the run had 8 processor cores).  As a test, 1,000,000 cases does explore many conditions in the model and can produce statistically meaningful results, but a run of that size with `OncoSimX` is not suitable for quick iteration during model development.  Moreover, a multi-threaded run is much more difficult to debug than a single-threaded run, making it a poor choice for testing furing development.  Ignoring run time, `test_models` took about 3m 15s.  If the run were modified to take 1m 45s of run time instead, with one thread of execution, the total time would be about 5m, which would be acceptable for rapid testing.
+The run had 1,000,000 cases divided among 12 members (aka replicates or sub-samples), and was accelerated by running 6 threads in parallel (the workstation for the run had 8 processor cores).  As a test, 1,000,000 cases does explore many conditions in the model and can produce statistically meaningful results, but a run of that size with `OncoSimX` is not suitable for quick iteration during model development.  Moreover, a multi-threaded run is much more difficult to debug than a single-threaded run, making it a poor choice for testing during development.  Ignoring run time, `test_models` took about 3m 15s.  If the run were modified to take 1m 45s of run time instead, with one thread of execution, the total time would be about 5m, which would be acceptable for rapid testing.
 
-Step 2 creates a new model ini file named `test_models.ini` based on the original model ini file `OncoSimX.ini` with several modifications.  The number of members is changed to 1, the number of threads to 1, and the the number of cases to 5,000 (somewhat arbitrarily to see how fast that will turn out):
+Step 2 creates a new model ini file named `test_models.ini` based on the original model ini file `OncoSimX.ini` with several modifications.  The number of members is changed to 1, the number of threads to 1, and the the number of cases changed somewhat arbitrarily to 5,000 to see how fast that will turn out:
 
 ```ini
 [OpenM]
