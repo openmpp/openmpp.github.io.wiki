@@ -11,7 +11,7 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Control - Files](#control---files)
 * [Output - Report](#output---report)
 * [Output - Files](#output---files)
-* [Example 1](#example-1-preparing-the-run): Preparing the run (*under construction*)
+* [Example 1](#example-1-preparing-the-run): Preparing the run
 * [Example 2](#example-2-a-new-openm-release): A new OpenM++ release
 * [Example 3](#example-3-a-model-code-change): A model code change (*under construction*)
 * [Example 4](#example-4-when-results-differ): When results differ (*under construction*)
@@ -813,7 +813,92 @@ Below is a list of all files produced by `test_models` within each flavour folde
 
 ### Example 1 Preparing the run
 
-*=== under construction ===*
+This example illustrates how to arrange that `test_models`, by default, runs quickly and is easier to debug or investigate if run-time anomalies occur or if unexpected outputs are revealed during model  development.  The underlying idea is to develop a model in small incremental steps, and use `test_models` to test often, after each incremental change.  This approach is efficient only if the testing phase is fast.  This example uses the `OncoSimX` model on the Windows platform.
+
+Step 1 investigates how the model performs with a normal Default run.  First, a fresh version of the model is created using git to clone from the git server to the temporary folder `C:/Temp/OncoSimX`.  Next, `test_models` is run with the `--timing` option to evaluate the performance of the Default run, as configured in the git server.
+
+```
+C:\temp\OncoSimX>%OM_ROOT%\bin\test_models -m .. --nomodgen --nocomp --timing OncoSimX
+             =========================
+              test_models 2.1
+             =========================
+
+             Testing: OncoSimX
+             ompp-win settings: compiler=omc.exe (2021-06-29 06:31 GMT) platform=x64 configuration=release
+
+             OncoSimX: ompp-win: Build and publish model and Default scenario
+             OncoSimX: ompp-win: Build time 1m 47s
+  warning => OncoSimX: ompp-win: 1794 build warnings - see OncoSimX/test_models/current/ompp-win/logs/build.log
+             OncoSimX: ompp-win: Run model using OncoSimX.ini
+             OncoSimX: ompp-win: Run time 25m 3s
+             OncoSimX: ompp-win: Convert outputs (6 digits of precision)
+             OncoSimX: ompp-win: Convert time 1m 33s
+             OncoSimX: ompp-win: Create digests of current outputs
+             OncoSimX: ompp-win: Digest time 0m 0s
+             OncoSimX: ompp-win: No Reference outputs - create using Current outputs
+             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)
+             OncoSimX: ompp-win: Compare time 0m 0s
+```  
+
+The `test_models` report shows that the run itself took 25m, and that the model ini file `OncoSimX.ini` was used.  An ini file with the same name as the model is used by default if it exists.  Here's the contents of that file:
+
+```ini
+[OpenM]
+SubValues = 12
+Threads = 6
+
+[Parameter]
+SimulationCases = 1000000
+SimulationSeed = 16807
+
+; Complete example of ini-file located at: props/model/ompp/Model-example.ini
+```
+
+The run had 1,000,000 cases divided among 12 members (aka replicates or sub-samples), and was accelerated by running 6 threads in parallel (the workstation for the run had 8 processor cores).  As a test, 1,000,000 cases does explore many conditions in the model, but a run of that size with `OncoSimX` is not suitable for quick iteration during model development.  Moreover, a multi-threaded run is much more difficult to debug than a single-threaded run, making it a poor choice for development testing.  Run time aside, `test_models` took about 3m 15s.  If the run is modified to take 1m 45s with one thread of execution, the total time would be about 5m, which would be acceptable for rapid testing. 
+
+Step 2 creates a new model ini file named `test_models.ini` based on the original model ini file `OncoSimX.ini` with the following modifications.  The number of members is changed to 1, the number of threads to 1, and the the number of cases to 5,000 (somewhat arbitrarily to see how fast that will turn out):
+
+```ini
+[OpenM]
+SubValues = 1
+Threads = 1
+
+[Parameter]
+SimulationSeed = 1
+SimulationCases = 5000
+```
+
+The choice of file name for the modified model ini file was not arbitrary.  `test_models` will use by default a model ini file named `test_models.ini' if it exists.
+
+Step 3 runs `test_models` with the new model ini `test_models.ini` which it will use by default.  The `--newref` option is used to replace the previous results, to avoid reporting differences which mean nothing for the current exercise.
+
+```
+C:\temp\OncoSimX>%OM_ROOT%\bin\test_models -m .. --nomodgen --nocomp --timing --newref OncoSimX
+             =========================
+              test_models 2.1
+             =========================
+
+             Testing: OncoSimX
+             ompp-win settings: compiler=omc.exe (2021-06-29 06:31 GMT) platform=x64 configuration=release
+
+             OncoSimX: ompp-win: Deleting previous Reference information
+             OncoSimX: ompp-win: Build and publish model and Default scenario
+             OncoSimX: ompp-win: Build time 1m 46s
+  warning => OncoSimX: ompp-win: 1794 build warnings - see OncoSimX/test_models/current/ompp-win/logs/build.log
+             OncoSimX: ompp-win: Run model using test_models.ini
+             OncoSimX: ompp-win: Run time 1m 41s
+             OncoSimX: ompp-win: Convert outputs (6 digits of precision)
+             OncoSimX: ompp-win: Convert time 1m 19s
+             OncoSimX: ompp-win: Create digests of current outputs
+             OncoSimX: ompp-win: Digest time 0m 1s
+             OncoSimX: ompp-win: No Reference outputs - create using Current outputs
+             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)
+             OncoSimX: ompp-win: Compare time 0m 0s
+```
+
+The report shows that the model ini file used was `model_ini.ini` as it should.  The total time for `test_models` to build, run, and compare results was 4m 43s, which is about what was targeted as a quick test for incremental model development.
+
+Step 4 uses git to add `test_models.ini` to the local repository in `C:/Temp/OncoSimX`, and then push the change to the server repository to persist it and maje it available to others on the modelling team.
 
 [[back to topic contents]](#topic-contents)
 
