@@ -868,9 +868,9 @@ SimulationSeed = 1
 SimulationCases = 5000
 ```
 
-The choice of file name for the modified model ini file was not arbitrary.  `test_models` will use by default a model ini file named `test_models.ini' if it exists.
+The choice of file name for the modified model ini file was not arbitrary.  `test_models` will use by default a model ini file named `test_models.ini` if it exists.
 
-Step 3 runs `test_models` with the new model ini `test_models.ini` which it will use by default.  The `--newref` option is used to replace the previous results, to avoid reporting meaningless differences in the current context.
+Step 3 runs `test_models` with the new model ini `test_models.ini` which it will use by default.  The `--newref` option is used to replace the previous results to avoid reporting meaningless differences.
 
 ```
 C:\temp\OncoSimX>%OM_ROOT%\bin\test_models -m .. --nomodgen --nocomp --timing --newref OncoSimX
