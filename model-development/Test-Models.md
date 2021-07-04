@@ -11,7 +11,7 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Control - Files](#control---files)
 * [Output - Report](#output---report)
 * [Output - Files](#output---files)
-* [Example 1](#example-1-preparing-the-run): Preparing the run
+* [Example 1](#example-1-preparing-the-default-run): Preparing the default run
 * [Example 2](#example-2-a-new-openm-release): A new OpenM++ release
 * [Example 3](#example-3-a-model-code-change): A model code change (*under construction*)
 * [Example 4](#example-4-when-results-differ): When results differ (*under construction*)
@@ -811,7 +811,7 @@ Below is a list of all files produced by `test_models` within each flavour folde
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
 
-### Example 1 Preparing the run
+### Example 1 Preparing the default run
 
 This example illustrates how to arrange that the default `test_models` run is fast, and is easier to debug or investigate if run-time anomalies or unexpected outputs occur during model development.  The underlying idea is to develop a model in small incremental steps, and use `test_models` to "test often and fail early", after each incremental change to the model.  This approach is efficient only if the testing phase is fast.  This example uses the `OncoSimX` model on the Windows platform.
 
