@@ -898,7 +898,37 @@ C:\temp\OncoSimX>%OM_ROOT%\bin\test_models -m .. --nomodgen --nocomp --timing --
 
 The report shows that `test_models.ini` was used as intended.  The total time for `test_models` to build, run, and compare results was 4m 47s, which is about what was targeted as a quick test for incremental model development.
 
-Step 4 uses git to add `test_models.ini` to the local repository in `C:/Temp/OncoSimX`, and then push the change to the server repository to persist it and make it available to others on the modelling team.  The folder `C:/Temp/OncoSimX` is then deleted, having served its purpose.
+Step 4 uses git to add `test_models.ini` to the local repository in `C:/Temp/OncoSimX`, and then push the change to the server repository to persist it and make it available to others on the modelling team.
+
+Step 5 runs `test_models` a final time using `test_models.ini` to see how long the Modgen version takes.
+
+```
+C:\Development\X\ompp\Perl>perl test_models.pl -m ../../models --noompp --timing OncoSimX
+             =========================
+              test_models 2.1
+             =========================
+
+             Testing: OncoSimX
+             modgen settings: version=12,1,3,0 (2019-12-19 20:31 GMT) platform=Win32 configuration=release
+
+             OncoSimX: modgen: Build model and prepare Default scenario
+             OncoSimX: modgen: Build time 0m 15s
+  warning => OncoSimX: modgen: 1 build warnings - see OncoSimX/test_models/current/modgen/logs/build.log
+             OncoSimX: modgen: Run model using test_models.ini
+             OncoSimX: modgen: Run time 38m 54s
+  warning => OncoSimX: modgen: 1 run warnings - see OncoSimX/test_models/current/modgen/logs/run.log
+             OncoSimX: modgen: Convert outputs (6 digits of precision)
+             OncoSimX: modgen: Convert time 12m 3s
+             OncoSimX: modgen: Create digests of current outputs
+             OncoSimX: modgen: Digest time 0m 1s
+             OncoSimX: modgen: Current vs. Reference: 205 the same (of 205)
+             OncoSimX: modgen: Compare time 0m 0s
+``` 
+
+Even with the small run in `test_models.ini`, the Modgen version takes 50m 13s, making it not suitable for quick development tests for the `OncoSimmX` model with all tables.  The Modgen version simulates quickly, but writing all table outputs and converting those outputs takes a long time.  The reason is that Modgen uses a Microsoft Access database for storing tables, and MS Access is slow.
+
+
+The folder `C:/Temp/OncoSimX` is now deleted, having served its purpose.
 
 [[back to topic contents]](#topic-contents)
 
@@ -1082,7 +1112,14 @@ In this example, the `OM_ROOT` environment variable was changed using the `set` 
 
 ### Example 5 Exercising a model in Debug
 
-*=== under construction ===*
+In this example, `test_models` is used to build and run Debug versions of a model, using both OpenM++ and Modgen versions.  Debug versions run more slowly but contain more run-time checks which can identify errors, so it is a good idea to test the Debug versions from time to time.  `test_models1 makes that easy.  This example uses the `OncoSimX` model running on a Windows system.
+
+In step 1, a fresh set of Reference runs are created:
+
+```
+```
+
+The Modgen run took considerably longer than the OpenM++ run.
 
 [[back to topic contents]](#topic-contents)
 
