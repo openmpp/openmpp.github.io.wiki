@@ -143,7 +143,7 @@ For example, if sub-values of your model is parts of large population then your 
 ```
 OM_SUM(acc0) / OM_SUM(acc1)
 ```
-Also, if we warp our denominator into `OM_DENOM()` function the result is:
+Also it is recommended to warp our denominator into `OM_DENOM()` function and result is:
 ```
 OM_SUM(acc0) / OM_DENOM( OM_SUM(acc1) )
 ```
