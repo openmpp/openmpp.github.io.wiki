@@ -83,6 +83,10 @@ If your expression include divide by operator then it is strongly recommended to
 ```
 acc1 / OM_DENOM(acc0)
 ```
+`OM_DENOM(acc0)` expanded into SQL as:
+```
+CASE WHEN ABS(acc0) > 1.0e-37 THEN acc0 ELSE NULL END
+```
 
 Following OpenM++ sub-values aggregation functions are supported:
 * `OM_COUNT(...expr...)` - count of values across all sub-values:
