@@ -104,6 +104,16 @@ Following OpenM++ sub-values aggregation functions are supported:
     AVG(...expr...)
 ```
 
+* `OM_MAX(...expr...)` - maximum value over all sub-values:
+```
+    MAX(...expr...)
+```
+
+* `OM_MIN(...expr...)` - minimal value over all sub-values:
+```
+    MIN(...expr...)
+```
+
 * `OM_VAR(...expr...)` - variance over sub-values:
 ```
     SUM( (...expr... - AVG(...expr...) * (...expr... - AVG(...expr...) )
