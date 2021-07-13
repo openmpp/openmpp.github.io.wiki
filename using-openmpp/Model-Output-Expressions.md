@@ -77,8 +77,12 @@ On top of accumulator values for each sub-value model can produce more meaningfu
 To do that model developer (or model user) can specify output aggregation expression, for example, median value is: `OM_AVG(acc0)`.
 
 Each "value" output table can contain unlimited (reasonably unlimited) amount of aggregation expressions.
-Each expression must include aggregation function(s) with accumulators as argument(s) and, optionally, other arithmetic operators and basic SQL functions,
-such as `ABS` or `SQRT`.
+Each expression must include aggregation function(s) with accumulators as argument(s) and, optionally, other arithmetic operators and basic SQL functions, such as `ABS` or `SQRT`.
+
+If your expression include divide by operator then it is strongly recommended to wrap a denominator into special `OM_DENOM()` function to prevent an error when divisor is zero or very small value. For example, if your expression is `acc1 / acc0` then use following syntax:
+```
+acc1 / OM_DENOM(acc0)
+```
 
 Following OpenM++ sub-values aggregation functions are supported:
 * `OM_COUNT(...expr...)` - count of values across all sub-values:
