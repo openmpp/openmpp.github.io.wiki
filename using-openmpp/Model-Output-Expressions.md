@@ -141,6 +141,10 @@ It is possible, as you can see, combine and nest aggregation functions in the ex
 If you want to aggregate simulation results in your own way then it is always possible to combine openM++ and standard SQL functions in some custom expression.
 For example, if sub-values of your model is parts of large population then your may want to collect count and sum in separate accumulators and instead of `OM_AVG(...)` use custom median expression, like:
 ```
+OM_SUM(acc0) / OM_SUM(acc1)
+```
+Also, if we warp our denominator into `OM_DENOM()` function the result is:
+```
 OM_SUM(acc0) / OM_DENOM( OM_SUM(acc1) )
 ```
 
