@@ -77,8 +77,16 @@ On top of accumulator values for each sub-value model can produce more meaningfu
 To do that model developer (or model user) can specify output aggregation expression, for example, median value is: `OM_AVG(acc0)`.
 
 Each "value" output table can contain unlimited (reasonably unlimited) amount of aggregation expressions.
-Each expression must include aggregation function(s) with accumulators as argument(s) and, optionally, other arithmetic operators and basic SQL functions,
-such as `ABS` or `SQRT`.
+Each expression must include aggregation function(s) with accumulators as argument(s) and, optionally, other arithmetic operators and basic SQL functions, such as `ABS` or `SQRT`.
+
+If your expression include divide by operator then it is strongly recommended to wrap a denominator into special `OM_DENOM()` function to prevent an error when divisor is zero or very small value. For example, if your expression is `acc1 / acc0` then use following syntax:
+```
+acc1 / OM_DENOM(acc0)
+```
+`OM_DENOM(acc0)` expanded into SQL as:
+```
+CASE WHEN ABS(acc0) > 1.0e-37 THEN acc0 ELSE NULL END
+```
 
 Following OpenM++ sub-values aggregation functions are supported:
 * `OM_COUNT(...expr...)` - count of values across all sub-values:
@@ -94,6 +102,16 @@ Following OpenM++ sub-values aggregation functions are supported:
 * `OM_AVG(...expr...)` - average value over sub-values:
 ```
     AVG(...expr...)
+```
+
+* `OM_MAX(...expr...)` - maximum value over all sub-values:
+```
+    MAX(...expr...)
+```
+
+* `OM_MIN(...expr...)` - minimal value over all sub-values:
+```
+    MIN(...expr...)
 ```
 
 * `OM_VAR(...expr...)` - variance over sub-values:
@@ -134,6 +152,10 @@ If you want to aggregate simulation results in your own way then it is always po
 For example, if sub-values of your model is parts of large population then your may want to collect count and sum in separate accumulators and instead of `OM_AVG(...)` use custom median expression, like:
 ```
 OM_SUM(acc0) / OM_SUM(acc1)
+```
+Also it is recommended to warp our denominator into `OM_DENOM()` function and result is:
+```
+OM_SUM(acc0) / OM_DENOM( OM_SUM(acc1) )
 ```
 
 ### Examples of aggregation expressions
