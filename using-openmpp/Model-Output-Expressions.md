@@ -71,7 +71,7 @@ Columns are:
 
 Accumulators are low level simulation results and useful mostly to analyze simulation model itself.
 
-### Aggregated values output tables
+### Aggregated output values
 
 On top of accumulator values for each sub-value model can produce more meaningful output results by using OpenM++ output expressions, i.e.: median value across all sub-values.
 To do that model developer (or model user) can specify output aggregation expression, for example, median value is: `OM_AVG(acc0)`.
@@ -79,46 +79,35 @@ To do that model developer (or model user) can specify output aggregation expres
 Each "value" output table can contain unlimited (reasonably unlimited) amount of aggregation expressions.
 Each expression must include aggregation function(s) with accumulators as argument(s) and, optionally, other arithmetic operators and basic SQL functions, such as `ABS` or `SQRT`.
 
-If your expression include divide by operator then it is strongly recommended to wrap a denominator into special `OM_DENOM()` function to prevent an error when divisor is zero or very small value. For example, if your expression is `acc1 / acc0` then use following syntax:
-```
-acc1 / OM_DENOM(acc0)
-```
-`OM_DENOM(acc0)` expanded into SQL as:
-```
-CASE WHEN ABS(acc0) > 1.0e-37 THEN acc0 ELSE NULL END
-```
-
 Following OpenM++ sub-values aggregation functions are supported:
-* `OM_COUNT(...expr...)` - count of values across all sub-values:
+* `OM_COUNT(...expr...)` - count of values across all sub-values, `OM_COUNT(acc0)` result in SQL:
 ```
-    COUNT(...expr...)
-```
-
-* `OM_SUM(...expr...)` - sum of values across all sub-values:
-```
-    SUM(...expr...)
+    COUNT(acc0)
 ```
 
-* `OM_AVG(...expr...)` - average value over sub-values:
+* `OM_SUM(...expr...)` - sum of values across all sub-values, `OM_SUM(acc0)` result in SQL:
 ```
-    AVG(...expr...)
-```
-
-* `OM_MAX(...expr...)` - maximum value over all sub-values:
-```
-    MAX(...expr...)
+    SUM(acc0)
 ```
 
-* `OM_MIN(...expr...)` - minimal value over all sub-values:
+* `OM_AVG(...expr...)` - average value over sub-values, `OM_AVG(acc0)` result in SQL:
 ```
-    MIN(...expr...)
+    AVG(acc0)
 ```
 
-* `OM_VAR(...expr...)` - variance over sub-values:
+* `OM_MAX(...expr...)` - maximum value over all sub-values, `OM_MAX(acc0)` result in SQL:
 ```
-    SUM( (...expr... - AVG(...expr...) * (...expr... - AVG(...expr...) )
-    /
-    ( COUNT(...expr...) - 1 )
+    MAX(acc0)
+```
+
+* `OM_MIN(...expr...)` - minimal value over all sub-values, `OM_MIN(acc0)` result in SQL:
+```
+    MIN(acc0)
+```
+
+* `OM_VAR(...expr...)` - variance over sub-values, `OM_VAR(acc0)` result in SQL:
+```
+    SUM( (acc0 - AVG(acc0) * (acc0 - AVG(acc0) ) / ( COUNT(acc0) - 1 )
 ```
 
 * `OM_SD(...)` - standard deviation:
@@ -135,6 +124,20 @@ Following OpenM++ sub-values aggregation functions are supported:
 ```
     100 * ( OM_SD(...expr...) / AVG(...expr...) )
 ```
+
+There are also non-aggregation functions available:
+
+* `OM_IF(...condition... THEN ...expr... ELSE ....other...)` - if `condition` is true then return `expr` else return `other` (else part is optional). `OM_IF(acc0 > 1.5 THEN acc0 ELSE 1.5)` result in SQL:
+```
+    CASE WHEN acc0 > 1.5 THEN acc0 ELSE 1.5 END
+```
+
+* `OM_DENOM(...expr...)` - wrap expression to make it suitable for denominator:
+```
+    CASE WHEN ABS(acc0) > 1.0e-37 THEN acc0 ELSE NULL END
+```
+
+If your expression include divide by operator then it is strongly recommended to wrap a denominator into `OM_DENOM()` function to prevent an error when divisor is zero or very small value. For example, if your expression is `acc1 / acc0` then use do `acc1 / OM_DENOM(acc0)`.
 
 Aggregation expression can be more complex than a single function, for example:
 `OM_SUM(acc0) / OM_COUNT(acc0)` is equivalent of `OM_AVG(acc0)`. And `OM_SD(acc1)` can be written as:
