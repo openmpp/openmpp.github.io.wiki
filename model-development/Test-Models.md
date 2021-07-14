@@ -310,8 +310,8 @@ This subtopic describes the command line options and arguments of `test_models`,
 * [Build](#build): How a model is built
 * [Run](#run): How a model is run
 * [Comparison](#comparison): How result are compared
-* [Miscellaneous](#miscellaneous): Miscellaneous options
-* [Deprecated](#deprecated): Deprecated options
+* [Informational](#informational): Informational options
+* [EventTrace](#EventTrace): EventTrace options
 
 A complete list of options is displayed by issuing the command
 
@@ -344,6 +344,10 @@ test_models [-hmv] [long options...] model...
                                     of original data
         -h --help                   report usage message and exit
         -v --version                report test_models version and exit
+        --time_format STR           time format for event trace (default
+                                    13.6f)
+        --modgen_id_offset INT      offset adjustment to Modgen IDs (default
+                                    0)
         --windows_platform STR      Windows platform: x64(default) or Win32
         --modgen_platform STR       Modgen platform: Win32(default) or x64
 ```
@@ -668,7 +672,7 @@ The value of a table cell can be undefined, eg the mean value of an attribute fo
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
-#### Miscellaneous
+#### Informational
 
 The following options are informational.
 
@@ -678,6 +682,26 @@ The following options are informational.
 They have short form versions `-h` and `-v`.
 
 If either option is on the command line, `test_models` will display the requested information and immediately exit.
+
+[[back to arguments and options]](#arguments-and-options)  
+[[back to topic contents]](#topic-contents)
+
+#### EventTrace
+
+The following options affect the normalization of event trace output, if present..
+
+* `--time_format STR` time format for event trace (default 13.6f)
+* `--modgen_id_offset INT` offset adjustment to Modgen IDs (default 0)
+
+The `--time_format` option changes the precision of time in the normalized event trace report.  For example, specifying `--time_format 19.12f` increases the precision from 6 to 12 digits after the decimal point, producing output like
+
+```
+  1969.960131010721 BirthdayEvent (Person 29)
+                   1970.960131010721 timeBirthdayEvent (Person 29)
+```
+
+The `--modgen_id_offset` option corrects the entity ID in the Modgen normalized event trace report.  This is helpful if the run reproduces a single case from a larger run using a case seed.  For such runs, Modgen assigns entity IDs incorrectly, causing spurious differences with ompp event trace output.  To fix the issue, the entity IDs in the Modgen event trace report need to be offset by the number of the sub they came from.  That sub # may already be known, but if not it can be calculated from the case seed by dividing the case seed by 2^31 and taking the integer part of the result.  For example, to determine the sub # of the case seed `11636581014`, divide it by `2147483648` giving `5.4187052948...`.  The sub # of the case is `5`.  Specifying `--modgen_id_offset 5` will offset all entity IDs in the Modgen event trace report by 5, correcting the error and bringing the Modgen event trace report into alignment.
+
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
@@ -799,7 +823,18 @@ Below is a list of all files produced by `test_models` within each flavour folde
 
 #### table outputs ####
 
-*=== under construction ===*
+Each table is saved in a flat csv format with a header line.  Zero-based indexes identify the  table cell.  Each row consists of all classificatory dimension indices, followed by the single measure dimension index, followed by the cell value.  The order of classificatory dimensions is the same as the order in the `table` statement which declared the table in model code.  Classificatory dimensions will include an additional trailing level for the margin, if a margin is specified for the dimension in the table declaration.  The measure index is always present even if there is only one measure in the measure dimension.  The cell value can be empty.  Here's an example extract:
+
+```
+Dim0,Dim1,Dim2,Dim3,Value
+0,0,0,0,258.453
+0,0,0,1,1119.96
+0,0,0,2,933.714
+0,0,0,3,86.1511
+0,0,1,0,172.302
+...
+```
+ 
 
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
