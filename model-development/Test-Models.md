@@ -339,6 +339,7 @@ test_models [-hmv] [long options...] model...
                                     test_models.ini if present)
         --clean                     remove all build files after run
         --significant_digits INT    significant digits (default 6)
+        --zero_fuzz NUM             zero fuzz value (default 1e-15)
         --nocells                   disable fallback cell-by-cell
                                     verification of differing tables and copy
                                     of original data
@@ -657,6 +658,7 @@ After running a model, `test_models` extracts each output table from the model d
 This default behaviour can be modified by the following command options:
 
 * `--significant_digits` The number of significant digits for table result comparison
+* `--zero_fuzz` Set table cell values to zero if within this value of zero
 * `--nocells` Disable fallback cell-by-cell verification of differing tables and copy of original data
 
 The number of significant digits used for rounding can be modified using the `--significant_digits` option. The default value is 6 (one part in one million).  This level of precision can help reduce the number of differing tables reported by test_models while still identifying differences of substantive or logical significance.
@@ -666,6 +668,8 @@ Rounding reduces the number of spurious differences which would otherwise be rep
 Most spurious differences are eliminated by rounding, but not all.  For example, two numbers can differ only at the 7th digit of precision but round to different values at 6 digits of precision if the two numbers happen to fall on different sides of a 'rounding boundary' (last digit 5).  `test_models` eliminates these false positives by verifying differing rounded tables using the original unrounded data.  In practice, this verification is rapid.  This verification can be disabled using the --nocells command line option.  The --nocells option also disables the creation of original (unrounded) copies of model output tables.
 
 The value of a table cell can be undefined, eg the mean value of an attribute for a cell with no observations.  This is not the same as a table cell value of zero, eg a mean value of 0.0 calculated from one or more observations. `test_models` considers an undefined value to be different from the value 0.
+
+Table measures using subtraction can sometimes produce values very close to zero as an artifact of floating-point computations.  The presence of such values can produce false positives: tables which `test_models` considers different but which are not different substantively.  `test_models` uses a `zero-fuzz` value to handle this situation.  If the absolute value of a table cell is within `zero_fuzz` of `0.0`, the table cell will be set to `0.0`.  The default `zero_fuzz` value is `1e-15`.  The `zero_fuzz` value can be set to 0 to disable `zero_fuzz` altogether.
 
 `test_models` computes digests using the MD5 cryptographic algorithm.  For example, the MD5 digest of the RiskPaths table `T04_FertilityRatesByAgeGroup` in the `Default` run, rounded to 6 digits and normalized to csv is the hexadecimal value `993ead71da6eed5dde398342278f629a`.  The MD5 digest is always 32 hexadecimal digits in length, independent of the size of the input file.  Files with different digests are guaranteed to be different, and it is extremely unlikely (read almost impossible) for different files to have the same digest.
 
