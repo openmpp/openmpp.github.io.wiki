@@ -847,6 +847,13 @@ Dim0,Dim1,Dim2,Dim3,Value
 
 *=== under construction ===*
 
+Note that times >= 32767 will be shown as 99999, as will +inf, to improve comparability between ompp and Modgen event trace files.
+
+Note options which control normalized event trace operation.
+
+Ompp models must set EventTrace.Style to modgen for event trace files to be normalized and comparable.
+
+
 [[back to output files]](#output---files)  
 [[back to topic contents]](#topic-contents)
 
