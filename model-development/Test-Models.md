@@ -155,6 +155,14 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)
 ```
 
+`test_models` uses the Microsoft application `msbuild.exe` to build models.  `msbuild.exe` is normally installed as part of Visual Studio installation, but the install location can vary.  `test_models` attempts to determine the location of `msbuild.exe` but may not always succeed.  If you encounter issues running `test_models` which seem related to `msbuild.exe` you can provide `test_models` the location explicitly using the environment variable `MSBUILD_EXE`, for example:
+
+```
+set MSBUILD_EXE=C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\msbuild.exe
+```
+
+in the command window before invoking `test_models`.
+
 [[back to topic contents]](#topic-contents)
 
 ### Linux or MacOS Quick Start
@@ -1107,7 +1115,7 @@ C:\temp\OncoSimX>perl %OM_ROOT%/perl/test_models.pl -m .. --nomodgen --nocomp --
              OncoSimX: ompp-win: Convert outputs (6 digits of precision)
              OncoSimX: ompp-win: Create digests of current outputs
              OncoSimX: ompp-win: No Reference outputs - create using Current outputs
-             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)```
+             OncoSimX: ompp-win: Current vs. Reference: 215 the same (of 215)
 ```
 
 The OpenM++ version is switched once again to the new release 2021-06-29
