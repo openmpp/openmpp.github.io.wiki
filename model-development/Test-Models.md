@@ -59,7 +59,7 @@ If one prefers to work in the Modgen environment for model development, one can 
 
 #### 1. Verify installation of `test_models` (Windows)
 
-A Windows executable version of `test_models` is distributed with OpenM++ at `OM_ROOT/bin/test_models.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.
+A 64-bit Windows executable version of `test_models` is distributed with OpenM++ at `OM_ROOT/bin/test_models.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.  A 32-bit version is at `OM_ROOT/bin/test_models32.exe`.  The 32-bit version may be required for the Modgen flavour to work successfully.
 To test installation and operation of `test_models`, open a command prompt, change the current directory to `OM_ROOT/bin`, and type the command
 
 `test_models -v`
@@ -122,7 +122,7 @@ From the `OM_ROOT/bin` directory, type the command
 
 `test_models -m ../models RiskPaths`
 
-If Modgen is installed, `test_models` will build and run both the OpenM++ and the Modgen version af RiskPaths, and compare their results.  Output should be similar to the following:
+If Modgen is installed, use `test_models32` instead of `test_models`. `test_models` will build and run both the OpenM++ and the Modgen versions of RiskPaths, and compare their results.  Output should be similar to the following:
 
 ```text
              =========================
@@ -154,6 +154,8 @@ If Modgen is installed, `test_models` will build and run both the OpenM++ and th
              RiskPaths:
              RiskPaths: ompp-win vs. modgen:      Current:     9 the same (of 9)
 ```
+
+If Modgen is not installed, output will not include the Modgen portion nor the flavour comparison portions of the report.
 
 `test_models` uses the Microsoft application `msbuild.exe` to build models.  `msbuild.exe` is normally installed as part of Visual Studio installation, but the install location can vary.  `test_models` attempts to determine the location of `msbuild.exe` but may not always succeed.  If you encounter issues running `test_models` which seem related to `msbuild.exe` you can provide `test_models` the location explicitly using the environment variable `MSBUILD_EXE`, for example:
 
