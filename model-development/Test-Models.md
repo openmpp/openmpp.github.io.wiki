@@ -59,7 +59,7 @@ If one prefers to work in the Modgen environment for model development, one can 
 
 #### 1. Verify installation of `test_models` (Windows)
 
-A 64-bit Windows executable version of `test_models` is distributed with OpenM++ at `OM_ROOT/bin/test_models.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.  A 32-bit version is at `OM_ROOT/bin/test_models32.exe`.  The 32-bit version may be required for the Modgen flavour to work successfully.
+A 64-bit Windows executable version of `test_models` is distributed with OpenM++ at `OM_ROOT/bin/test_models.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.  A 32-bit version is at `OM_ROOT/bin/test_models32.exe`.  The 32-bit version may be required for the Modgen flavour to work successfully using the executable version of `test_models`.
 To test installation and operation of `test_models`, open a command prompt, change the current directory to `OM_ROOT/bin`, and type the command
 
 `test_models -v`
@@ -72,9 +72,14 @@ Output should be similar to the following:
 
 `perl test_models.pl -v`
 
-On Windows, unless you have Perl and the required Perl components installed, invoke the executable version of `test_models` from the `OM_ROOT/bin` directory with a corresponding command like
+On Windows, unless you have Perl and the required Perl components installed, invoke the executable version of `test_models` from the `OM_ROOT/bin` directory with a command like
 
 `test_models -v`
+
+or
+
+`test_models32 -v`
+
 
 #### 2. Display `test_models` options (Windows)
 
