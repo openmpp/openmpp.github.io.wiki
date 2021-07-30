@@ -234,7 +234,7 @@ It will create a directory with:
 ### Use dbcopy: Import parameters from csv files into database
 
 ```
-dbcopy -m myModel -s MyInput -dbcopy.ParamDir P -dbcopy.ToDatabase "Database=myModel.sqlite;OpenMode=ReadWrite"
+dbcopy -m myModel -s MyInput -dbcopy.ParamDir P -dbcopy.ToSqlite myModel.sqlite
 ```
 If any `parameterName.csv` file(s) exist in directory `P` then it will be loaded into `MyInput` set of input parameters.
 
@@ -243,7 +243,7 @@ It is recommended to run `dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir 
 ### Use dbcopy: Import parameters, description and notes from text files into database
 
 ```
-dbcopy -m myModel -s MyInput -dbcopy.ToDatabase "Database=myModel.sqlite;OpenMode=ReadWrite"
+dbcopy -m myModel -s MyInput -dbcopy.ToSqlite myModel.sqlite
 ```
 It will insert or update MyInput set of input parameters in database with:
 * if json metadata file exist then input set description, notes and parameter value note updated
