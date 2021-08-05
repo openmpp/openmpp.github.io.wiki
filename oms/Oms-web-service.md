@@ -67,6 +67,9 @@ Following options supported by oms:
 -oms.CodePage:      code page to convert source file into utf-8, e.g.: windows-1252
 -oms.DoubleFormat:  format to convert float or double value to string, default: %.15g
 -oms.MaxRunHistory: max number of model runs to keep in run list history, default: 100.
+-oms.UrlSaveTo:     file path to save oms URL in form of: http://localhost:4040, if relative then must be relative to oms root directory
+-oms.HomeDir:       user personal home directory, if relative then must be relative to oms root directory
+-oms.AllowDownload  if true then allow download from user home sub-directory: home/out/download
 
 -OpenM.OptionsFile:      path to ini-file
 -ini:                    path to ini-file (short of -OpenM.OptionsFile)
@@ -113,11 +116,28 @@ Following directory structure expected by default:
 ```
 ./         -> oms "root" directory, by default it is current directory
     html/        -> web-UI directory with HTML, js, css, images...
-    etc/         -> config files directory, contain template(s) to run models on MPI cluster
+    etc/         -> config files directory, contain template(s) to run models
     log/         -> recommended log files directory
     models/
           bin/  -> default model.exe and model.sqlite directory
           log/  -> default directory for models run log files
+```
+
+If `oms.exe` used as desktop UI, for example if it is started from IDE, or in other situations when user have an exclusive access to UI then it is recommend to use home directory for user personal settings, download model run results or input scenarios:
+```
+oms -oms.HomeDir models/home -oms.AllowDownload
+```
+Above command assume directory structure with `home` and `download` subfolders of `models`:
+```
+./         -> oms "root" directory, by default it is current directory
+    html/        -> web-UI directory with HTML, js, css, images...
+    etc/         -> config files directory, contain template(s) to run models
+    log/         -> recommended log files directory
+    models/
+          bin/  -> default model.exe and model.sqlite directory
+          log/  -> default directory for models run log files
+	  home/ -> user personal home directory
+	      out/download -> user directory for download files
 ```
 
 If you don't have `html/` directory and don't want web-UI then:
