@@ -1,8 +1,6 @@
 Delete persistent views for the model from user home directory on the server.
 
-This method only avaliable:
-* if server started in a single user mode
-* if server configured to save a user data in home directory
+This method only avaliable if server configured to save a user data in home directory.
 
 It does delete persistent user views JSON file from user home directory on the server.
 If such file does not exist then method does nothing and return success.

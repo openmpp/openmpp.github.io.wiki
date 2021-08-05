@@ -375,6 +375,27 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [DELETE user views for the model](Oms-API-DELETE-user-view)
     DELETE /api/user/view/model/:model
 
+#### [GET download log file](Oms-API-GET-download-log-file)
+    GET /api/download/log/file/:name
+
+#### [GET all download log files for the model](Oms-API-GET-download-log-model)
+    GET /api/download/log/model/:model
+
+#### [GET all download log files](Oms-API-GET-download-log-all)
+    GET /api/download/log/all
+
+#### [GET download files tree](Oms-API-GET-download-file-tree)
+    GET /api/download/file-tree/:folder
+
+#### [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
+    POST /api/download/model/:model/run/:run
+
+#### [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
+    POST /api/download/model/:model/workset/:set
+
+#### [POST initiate model download](Oms-API-POST-download-model-initiate)
+    POST /api/download/model/:model
+
 ### Administrative: manage web-service state
 	
 #### [GET web-service configuration](Oms-API-GET-service-config)
@@ -391,4 +412,3 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
     PUT /api/admin/shutdown
-

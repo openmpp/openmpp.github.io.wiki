@@ -1,8 +1,6 @@
 Create new or replace existing persistent views for the model as JSON file at user home directory on the server.
 
-This method only avaliable:
-* if server started in a single user mode
-* if server configured to save a user data in home directory
+This method only avaliable if server configured to save a user data in home directory.
 
 It does update existing or save new JSON file with persistent model views in user home directory on the server.
 

@@ -1,8 +1,6 @@
 Get persistent views for the model from user home directory on the server.
 
-This method only avaliable:
-* if server started in a single user mode
-* if server configured to save a user data in home directory
+This method only avaliable if server configured to save a user data in home directory.
 
 *This is a beta version and may change in the future.*
 
