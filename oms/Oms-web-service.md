@@ -123,7 +123,7 @@ Following directory structure expected by default:
           log/  -> default directory for models run log files
 ```
 
-If `oms.exe` used as desktop UI, for example if it is started from IDE, or in other situations when user have an exclusive access to UI then it is recommend to use home directory for user personal settings, download model run results or input scenarios:
+If `oms.exe` used for desktop UI, for example if it is started from IDE, or in other situations when user have an exclusive access to UI then it is recommend to use home directory for user personal settings, download model run results or input scenarios:
 ```
 oms -oms.HomeDir models/home -oms.AllowDownload
 ```
