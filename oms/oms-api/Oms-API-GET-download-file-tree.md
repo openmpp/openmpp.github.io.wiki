@@ -9,7 +9,7 @@ Download can be initiated through UI or by direct API call:
 * [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
 * [POST initiate model download](Oms-API-POST-download-model-workset-initiate)
 
-For each download `oms` service does create:
+For each above method `oms` service will create:
 * download archive, for example: `RiskPaths.run.102.zip`
 * model run `.csv` files for parameters and output tables in `RiskPaths.run.102` folder
 * model run `.json` metadata files
