@@ -9,6 +9,7 @@
 ```
 See more details at: [Arguments of web-service methods](Oms-web-service#arguments-of-web-service-methods).
 
+
 ### GET Model Metadata
 
 #### [GET model list](Oms-API-GET-model-list)
@@ -32,6 +33,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/text/all
     GET /api/model-text-all?model=modelNameOrDigest
 
+
 ### GET Model Extras
 
 #### [GET model languages](Oms-API-GET-lang-list)
@@ -50,6 +52,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET list of profiles](Oms-API-GET-model-profile-list)
     GET /api/model/:model/profile-list
     GET /api/model-profile-list?model=modelNameOrDigest
+
 
 ### GET Model Run results metadata
 
@@ -95,6 +98,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/text/all
     GET /api/model-run-text-all?model=modelNameOrDigest&run=runDigestOrStampOrName
 
+
 ### GET Model Workset metadata: set of input parameters
 
 #### [GET list of model worksets](Oms-API-GET-workset-list)
@@ -125,6 +129,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/workset/:set/text/all
     GET /api/workset-text-all?model=modelNameOrDigest&set=setName
 
+
 ### Read Parameters or Output Tables values
 	
 #### [Read parameter values from workset](Oms-API-Read-Workset-Parameter-value)
@@ -144,6 +149,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [Read output table values from model run (enum id's)](Oms-API-Read-Run-Output-table-value-Ids)
     POST /api/model/:model/run/:run/table/value-id
+
 
 ### GET Parameters or Output Tables values
 
@@ -176,6 +182,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/table/:name/all-acc/start/:start
     GET /api/model/:model/run/:run/table/:name/all-acc/start/:start/count/:count
     GET /api/run-table-all-acc?model=modelNameOrDigest&run=runDigestOrStampOrName&name=salarySex&start=0&count=100
+
 
 ### GET Parameters or Output Tables values as CSV
 
@@ -229,6 +236,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/table/:name/all-acc/csv-id
     GET /api/model/:model/run/:run/table/:name/all-acc/csv-id-bom
 
+
 ### GET Modeling Task metadata and task run history
 
 #### [GET list of modeling tasks](Oms-API-GET-task-list)
@@ -277,6 +285,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/task/:task/text/all
     GET /api/task-text-all?model=modelNameOrDigest&task=taskName
 
+
 ### Update Model Profile: set of key-value options
 	
 #### [POST create or replace profile](Oms-API-POST-replace-profile)
@@ -293,6 +302,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [DELETE profile option](Oms-API-DELETE-profile-option)
     DELETE /api/model/:model/profile/:profile/key/:key
     POST /api/model-profile-key-delete?model=modelNameOrDigest&profile=profileName&key=someKey
+
 
 ### Update Model Workset: set of input parameters
 	
@@ -333,6 +343,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     PUT /api/model/:model/workset/:set/copy/parameter/:name/from-workset/:from-set
     POST /api/copy-parameter-from-workset?model=modelNameOrDigest&set=dstSetName&name=parameterName&from-set=srcSetName"
 
+
 ### Update Model Runs
 	
 #### [PATCH update model run text (description and notes)](Oms-API-PATCH-update-run-text)
@@ -341,6 +352,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [DELETE model run](Oms-API-DELETE-run)
     DELETE /api/model/:model/run/:run
     POST   /api/run-delete?model=modelNameOrDigest&run=runDigestOrStampOrName
+
 
 ### Update Modeling Tasks
 	
@@ -354,6 +366,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     DELETE /api/model/:model/task/:task
     POST   /api/task-delete?model=modelNameOrDigest&task=taskName
 
+
 ### Run Models: run models and monitor progress
 	
 #### [POST a request to run the model](Oms-API-POST-run-the-model)
@@ -363,6 +376,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/run/log/model/:model/stamp/:stamp
     GET /api/run/log/model/:model/stamp/:stamp/start/:start/count/:count
     GET /api/run-log?model=modelNameOrDigest&stamp=runStamp&start=0&count=0
+
 
 ### User: manage user settings and data
 
@@ -395,6 +409,13 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [POST initiate model download](Oms-API-POST-download-model-initiate)
     POST /api/download/model/:model
+
+#### [DELETE download files](Oms-API-DELETE-download-files)
+    DELETE /api/download/delete/:folder
+
+#### [DELETE download files synchronously](Oms-API-DELETE-download-files-synchronous)
+    DELETE /api/download/sync/delete/:folder
+
 
 ### Administrative: manage web-service state
 	

@@ -204,6 +204,7 @@
 * [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
 * [POST initiate entire model download](Oms-API-POST-download-model-initiate)
 * [DELETE download files](Oms-API-DELETE-download-files)
+* [DELETE download files synchronously](Oms-API-DELETE-download-files-synchronous)
 
 **Administrative: manage web-service state**
 	
