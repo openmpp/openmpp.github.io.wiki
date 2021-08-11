@@ -413,8 +413,8 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [DELETE download files](Oms-API-DELETE-download-files)
     DELETE /api/download/delete/:folder
 
-#### [DELETE download files synchronously](Oms-API-DELETE-download-files-synchronous)
-    DELETE /api/download/sync/delete/:folder
+#### [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
+    DELETE /api/download/start/delete/:folder
 
 
 ### Administrative: manage web-service state

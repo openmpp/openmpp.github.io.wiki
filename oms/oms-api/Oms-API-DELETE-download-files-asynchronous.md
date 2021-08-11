@@ -1,4 +1,4 @@
-DELETE download files from the server in synchronously.
+DELETE download files from the server asynchronously.
 
 This method only avaliable if server configured to create downloads for user.
 
@@ -14,11 +14,12 @@ For each above method `oms` service will create:
 * model run `.csv` files for parameters and output tables in `RiskPaths.run.102` folder
 * model run `.json` metadata files
 
-This method deletes download files from the server.
+This method will initiate deleting of download files from the server.
+Actual delete performed in background and results can be checked through log file.
 
 **Method:**
 ```
-// DELETE /api/download/sync/delete/:folder
+DELETE /api/download/start/delete/:folder
 ```
 
 **Arguments:**
@@ -28,5 +29,5 @@ This method deletes download files from the server.
 
 **Call example:**
 ```
-curl -v -X DELETE http://localhost:4040/api/download/sync/delete/modelOne.run.101
+curl -v -X DELETE http://localhost:4040/api/download/start/delete/modelOne.run.101
 ```

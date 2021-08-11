@@ -14,11 +14,11 @@ For each above method `oms` service will create:
 * model run `.csv` files for parameters and output tables in `RiskPaths.run.102` folder
 * model run `.json` metadata files
 
-This method will initiate deleting of download files from the server.
+This method deletes download files from the server.
 
 **Method:**
 ```
-DELETE /api/download/delete/:folder
+// DELETE /api/download/delete/:folder
 ```
 
 **Arguments:**
