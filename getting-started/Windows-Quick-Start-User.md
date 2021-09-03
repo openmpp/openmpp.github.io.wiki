@@ -157,7 +157,7 @@ docker pull openmpp/openmpp-run:windows-1903
 
 * run modelOne model with single subsample:
 ```
-docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 modelOne.exe
+docker run -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 modelOne.exe
 ```
 ```
 2014-03-17 17:14:24.0023 Model: modelOne
@@ -169,7 +169,7 @@ docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-r
 
 * run two instances of modelOne to compute 16 subsamples and 4 threads: 
 ```
-docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 mpiexec -n 2 modelOne_mpi.exe -OpenM.Subvalues 16 -OpenM.Threads 4
+docker run -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 mpiexec -n 2 modelOne_mpi.exe -OpenM.Subvalues 16 -OpenM.Threads 4
 ```
 ```
 2017-06-06 17:52:06.0143 modelOne
@@ -188,5 +188,5 @@ docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-r
 
 * run other models (i.e. NewCaseBased, NewTimeBased, RiskPaths):
 ```
-docker run --isolation process -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 mpiexec -n 8 NewCaseBased_mpi.exe -OpenM.Subvalues 64 -OpenM.Threads 4
+docker run -v C:\AnyDir\models\bin:C:\ompp openmpp/openmpp-run:windows-1903 mpiexec -n 8 NewCaseBased_mpi.exe -OpenM.Subvalues 64 -OpenM.Threads 4
 ```
