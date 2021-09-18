@@ -313,10 +313,10 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [PUT create new workset](Oms-API-PUT-create-new-workset)
     PUT  /api/workset-create
 
-#### [PUT create or replace workset](Oms-API-POST-replace-workset)
+#### [PUT create or replace workset](Oms-API-PUT-replace-workset)
     PUT /api/workset-new
 
-#### [PATCH create or merge workset](Oms-API-POST-update-workset)
+#### [PATCH create or merge workset](Oms-API-PATCH-update-workset)
     PATCH /api/workset
 
 #### [DELETE workset](Oms-API-DELETE-workset)
