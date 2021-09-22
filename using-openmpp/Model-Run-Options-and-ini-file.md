@@ -357,11 +357,21 @@ Example of model ini-file:
 ;
 ; RunDescription = model run with 50,000 cases
 
+;#
+;# path to file with model run notes in English
+;
+; RunNotesPath = run_notes-in-english.md
+
 [FR]
 ;#
 ;# model run description in French
 ;
 ; RunDescription = je suis désolé je ne parle pas français
+
+;#
+;# path to file with model run notes in French
+;
+; RunNotesPath = run_notes-en-français.md
 
 ;#============================================================================
 ;#
