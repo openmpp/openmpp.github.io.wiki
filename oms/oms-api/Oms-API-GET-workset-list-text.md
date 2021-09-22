@@ -5,7 +5,6 @@ Workset is a set of model input parameters (a.k.a. "scenario" input). Workset ca
 ```
 GET /api/model/:model/workset-list/text
 GET /api/model/:model/workset-list/text/lang/:lang
-GET /api/workset-list-text?model=modelNameOrDigest&lang=en
 ```
 
 **Arguments:**
@@ -24,7 +23,6 @@ If no such language exist then text portion of result (description and notes) is
 http://localhost:4040/api/model/modelOne/workset-list/text
 http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset-list/text
 http://localhost:4040/api/model/modelOne/workset-list/text/lang/fr-FR
-http://localhost:4040/api/workset-list-text?model=modelOne&lang=en
 ```
 
 **Return example:**

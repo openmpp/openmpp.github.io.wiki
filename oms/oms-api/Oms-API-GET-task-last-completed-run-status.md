@@ -3,7 +3,6 @@ Get status of modeling task last completed run. Run completed if run status one 
 **Methods:**
 ```
 GET /api/model/:model/task/:task/run-status/last-completed
-GET /api/task-last-completed-run-status?model=modelNameOrDigest&task=taskName
 ```
 
 **Arguments:**
@@ -20,7 +19,6 @@ Task is uniquely identified by name (inside the model). Different models can hav
 ```
 http://localhost:4040/api/model/modelOne/task/taskOne/run-status/last-completed
 http://localhost:4040/api/model/_201208171604590148_/task/taskOne/run-status/last-completed
-http://localhost:4040/api/task-last-completed-run-status?model=modelOne&task=taskOne
 ```
 
 **Return example:**

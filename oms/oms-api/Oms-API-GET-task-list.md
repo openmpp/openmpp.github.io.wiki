@@ -3,7 +3,6 @@ Get list of modeling tasks: language-neutral part of task list metadata.
 **Methods:**
 ```
 GET /api/model/:model/task-list
-GET /api/task-list?model=modelNameOrDigest
 ```
 
 **Arguments:**
@@ -16,7 +15,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 http://localhost:4040/api/model/modelOne/task-list
 http://localhost:4040/api/model/_201208171604590148_/task-list
-http://localhost:4040/api/task-list?model=modelOne
 ```
 
 **Return example:**

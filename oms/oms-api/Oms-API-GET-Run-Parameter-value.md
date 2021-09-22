@@ -10,7 +10,6 @@ Dimension(s) and enum-based parameters returned as enum codes.
 GET /api/model/:model/run/:run/parameter/:name/value
 GET /api/model/:model/run/:run/parameter/:name/value/start/:start
 GET /api/model/:model/run/:run/parameter/:name/value/start/:start/count/:count
-GET /api/run-parameter-value?model=modelNameOrDigest&run=runDigestOrStampOrName&name=parameterName&start=0&count=100
 ```
 
 **Arguments:**
@@ -43,9 +42,6 @@ http://localhost:4040/api/model/modelOne/run/Default/parameter/ageSex/value/star
 http://localhost:4040/api/model/modelOne/run/Default/parameter/ageSex/value/start/2/count/4
 http://localhost:4040/api/model/_201208171604590148_/run/f172e98da17beb058f30f11768053456/parameter/ageSex/value
 http://localhost:4040/api/model/_201208171604590148_/run/2019_01_17_19_59_52_998/parameter/ageSex/value
-http://localhost:4040/api/run-parameter-value?model=modelOne&run=Default&name=ageSex
-http://localhost:4040/api/run-parameter-value?model=modelOne&run=Default&name=ageSex&start=0
-http://localhost:4040/api/run-parameter-value?model=modelOne&run=Default&name=ageSex&start=0&count=100
 ```
 
 **Return example:**

@@ -10,7 +10,6 @@ Dimension(s) returned as enum codes or as string values if dimension type is sim
 GET /api/model/:model/run/:run/table/:name/acc
 GET /api/model/:model/run/:run/table/:name/acc/start/:start
 GET /api/model/:model/run/:run/table/:name/acc/start/:start/count/:count
-GET /api/run-table-acc?model=modelNameOrDigest&run=runDigestOrStampOrName&name=salarySex&start=0&count=100
 ```
 
 **Arguments:**
@@ -43,7 +42,6 @@ http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/acc/start/2
 http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/acc/start/2/count/4
 http://localhost:4040/api/model/_201208171604590148_/run/f172e98da17beb058f30f11768053456/table/salarySex/acc
 http://localhost:4040/api/model/_201208171604590148_/run/2019_01_17_19_59_52_998/table/salarySex/acc
-http://localhost:4040/api/run-table-acc?model=modelOne&run=Default&name=salarySex&start=0&count=100
 ```
 
 **Return example:**

@@ -4,7 +4,6 @@ Get model metadata including text (description and notes) in current user langua
 ```
 GET /api/model/:model/text
 GET /api/model/:model/text/lang/:lang
-GET /api/model-text?model=modelNameOrDigest&lang=en
 ```
 
 **Arguments:**
@@ -23,8 +22,6 @@ If no such language exist then result in model default language or can be empty.
 http://localhost:4040/api/model/modelOne/text
 http://localhost:4040/api/model/modelOne/text/lang/en
 http://localhost:4040/api/model/_201208171604590148_/text/lang/en_CA
-http://localhost:4040/api/model-text?model=modelOne&lang=en
-http://localhost:4040/api/model-text?model=_201208171604590148_&lang=FR
 ```
 
 **Return example:**

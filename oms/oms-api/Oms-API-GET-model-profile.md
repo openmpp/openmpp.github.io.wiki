@@ -3,7 +3,6 @@ Get model profile. Profile is a set of key-value options, similar to ini-file, w
 **Methods:**
 ```
 GET /api/model/:model/profile/:profile
-GET /api/model-profile?model=modelNameOrDigest&profile=profileName
 ```
 
 **Arguments:**
@@ -19,7 +18,6 @@ Profile name is unique per database.
 **Call examples:**
 ```
 http://localhost:4040/api/model/modelOne/profile/modelOne
-http://localhost:4040/api/model-profile?model=modelOne&profile=modelOne
 ```
 
 **Return example:**

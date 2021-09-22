@@ -8,7 +8,6 @@ Dimension(s) and enum-based parameters returned as enum codes.
 ```
 GET /api/model/:model/run/:run/parameter/:name/csv
 GET /api/model/:model/run/:run/parameter/:name/csv-bom
-GET /api/run-parameter-csv?model=modelNameOrDigest&run=runDigestOrStampOrName&name=parameterName&bom=true
 ```
 
 **Arguments:**
@@ -36,7 +35,6 @@ http://localhost:4040/api/model/modelOne/run/Default/parameter/ageSex/csv-bom
 http://localhost:4040/api/model/modelOne/run/f172e98da17beb058f30f11768053456/parameter/ageSex/csv
 http://localhost:4040/api/model/modelOne/run/f172e98da17beb058f30f11768053456/parameter/ageSex/csv-bom
 http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998/parameter/ageSex/csv
-http://localhost:4040/api/run-parameter-csv?model=modelOne&run=Default&name=ageSex&bom=true
 ```
 
 **Return example:**

@@ -4,7 +4,6 @@ Get model list including text (description and notes).
 ```
 GET /api/model-list/text
 GET /api/model-list/text/lang/:lang
-GET /api/model-list-text?lang=en
 ```
 
 **Arguments:**
@@ -18,7 +17,6 @@ If no such language exist then result in model default language or can be empty.
 ```
 http://localhost:4040/api/model-list/text
 http://localhost:4040/api/model-list/text/lang/en
-http://localhost:4040/api/model-list-text?lang=en
 ```
 
 **Return example:**

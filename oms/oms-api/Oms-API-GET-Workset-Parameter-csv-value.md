@@ -8,7 +8,6 @@ Dimension(s) and enum-based parameters returned as enum codes.
 ```
 GET /api/model/:model/workset/:set/parameter/:name/csv
 GET /api/model/:model/workset/:set/parameter/:name/csv-bom
-GET /api/workset-parameter-csv?model=modelNameOrDigest&set=setName&name=parameterName&bom=true
 ```
 
 **Arguments:**
@@ -28,8 +27,6 @@ Workset is uniquely identified by name (inside the model). Different models can 
 ```
 http://localhost:4040/api/model/modelOne/workset/modelOne_other/parameter/ageSex/csv
 http://localhost:4040/api/model/modelOne/workset/modelOne_other/parameter/ageSex/csv-bom
-http://localhost:4040/api/workset-parameter-csv?model=modelOne&set=modelOne_other&name=ageSex
-http://localhost:4040/api/workset-parameter-csv?model=modelOne&set=modelOne_other&name=ageSex&bom=true
 ```
 
 **Return example:**

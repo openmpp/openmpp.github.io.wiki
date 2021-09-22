@@ -17,12 +17,10 @@ Model can be identified by digest or by model name. It is recommended to use dig
 **Method:**
 ```
 PATCH /api/model/:model/profile
-POST /api/model-profile?model=modelNameOrDigest
 ```
 For example:
 ```
 curl -v -X PATCH -H "Content-Type: application/json" "http://localhost:4040/api/model/modelOne/profile" -d @m1.profile.json
-curl -v -X POST -H "Content-Type: application/json" "http://localhost:4040/api/model-profile?model=modelOne" -d @m1.profile.json
 ```
 
 **JSON arguments:**

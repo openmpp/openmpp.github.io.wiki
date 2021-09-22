@@ -4,7 +4,6 @@ Workset is a set of model input parameters (a.k.a. "scenario" input). Workset ca
 **Methods:**
 ```
 GET /api/model/:model/workset-list
-GET /api/workset-list?model=modelNameOrDigest
 ```
 
 **Arguments:**
@@ -17,7 +16,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 http://localhost:4040/api/model/modelOne/workset-list
 http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset-list
-http://localhost:4040/api/workset-list?model=modelOne
 ```
 
 **Return example:**

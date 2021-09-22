@@ -3,7 +3,6 @@ Get model workset metadata, including text (description and notes), in all langu
 **Methods:**
 ```
 GET /api/model/:model/workset/:set/text/all
-GET /api/workset-text-all?model=modelNameOrDigest&set=setName
 ```
 
 **Arguments:**
@@ -20,7 +19,6 @@ Workset is uniquely identified by name (inside the model). Different models can 
 ```
 http://localhost:4040/api/model/modelOne/workset/modelOne_set/text/all
 http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default/text/all
-http://localhost:4040/api/workset-text-all?model=modelOne&set=modelOne_set
 ```
 
 **Return example:**

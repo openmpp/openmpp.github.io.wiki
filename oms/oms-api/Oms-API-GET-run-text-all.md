@@ -3,7 +3,6 @@ Get model run results, including text (description and notes) in all languages
 **Methods:**
 ```
 GET /api/model/:model/run/:run/text/all
-GET /api/model-run-text-all?model=modelNameOrDigest&run=runDigestOrStampOrName
 ```
 
 **Arguments:**
@@ -22,7 +21,6 @@ http://localhost:4040/api/model/modelOne/run/Default/text/all
 http://localhost:4040/api/model/_201208171604590148_/run/Default/text/all
 http://localhost:4040/api/model/modelOne/run/6fbad822cb9ae42deea1ede626890711/text/all
 http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998/text/all
-http://localhost:4040/api/model-run-text-all?model=modelOne&run=Default
 ```
 
 **Return example:**

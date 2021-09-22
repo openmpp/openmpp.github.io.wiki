@@ -3,7 +3,6 @@ Delete model run results from database, including output table values and values
 **Method:**
 ```
 DELETE /api/model/:model/run/:run
-POST /api/run-delete?model=modelNameOrDigest&run=runDigestOrStampOrName
 ```
 
 **Arguments:**
@@ -27,7 +26,6 @@ but if there are multiple runs with same name in database than result is undefin
 curl -v -X DELETE http://localhost:4040/api/model/modelOne/run/Default-4
 curl -v -X DELETE http://localhost:4040/api/model/_201208171604590148_/run/05403de52f30f59b050417561914fbb8
 curl -v -X DELETE http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998
-curl -v -X POST "http://localhost:4040/api/run-delete?model=modelOne&run=Default-4"
 ```
 
 ```

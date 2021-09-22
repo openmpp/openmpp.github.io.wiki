@@ -9,7 +9,6 @@ Update read-only status of model workset.
 **Methods:**
 ```
 POST /api/model/:model/workset/:set/readonly/:readonly
-POST /api/workset-readonly?model=modelNameOrDigest&set=setName&readonly=true
 ```
 
 **Arguments as URL parameters:**

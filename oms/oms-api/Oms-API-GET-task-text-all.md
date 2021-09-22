@@ -3,7 +3,6 @@ Get modeling task and task run history, including text (description and notes) i
 **Methods:**
 ```
 GET /api/model/:model/task/:task/text/all
-GET /api/task-text-all?model=modelNameOrDigest&task=taskName
 ```
 
 **Arguments:**
@@ -20,7 +19,6 @@ Task is uniquely identified by name (inside the model). Different models can hav
 ```
 http://localhost:4040/api/model/modelOne/task/taskOne/text/all
 http://localhost:4040/api/model/_201208171604590148_/task/taskOne/text/all
-http://localhost:4040/api/task-text-all?model=modelOne&task=taskOne
 ```
 
 **Return example:**

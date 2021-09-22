@@ -8,7 +8,6 @@ Dimension(s) returned as enum id's.
 ```
 GET /api/model/:model/run/:run/table/:name/all-acc/csv-id
 GET /api/model/:model/run/:run/table/:name/all-acc/csv-id-bom
-GET /api/run-table-all-acc-csv-id?model=modelNameOrDigest&run=runDigestOrStampOrName&name=tableName&bom=true
 ```
 
 **Arguments:**
@@ -35,7 +34,6 @@ http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/all-acc/csv
 http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/all-acc/csv-id-bom
 http://localhost:4040/api/model/_201208171604590148_/run/f172e98da17beb058f30f11768053456/table/salarySex/all-acc/csv-id
 http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998/table/salarySex/all-acc/csv-id
-http://localhost:4040/api/run-table-all-acc-csv-id?model=modelOne&run=Default&name=salarySex&bom=true
 ```
 
 **Return example:**

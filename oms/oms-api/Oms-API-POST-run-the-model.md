@@ -25,6 +25,12 @@ curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/ru
     "Np":   int    // if non-zero then number of MPI processes
   }
 "Template": string // template file name to make run model command line
+"RunNotes": [ {
+      LangCode string // model language code
+      Note     string // run notes
+    },
+    {....run notes for another language....}
+  ]
 }
 ```
 
@@ -124,14 +130,27 @@ Run RiskPaths model in `models/work` directory:
   "Dir": "models/work",
   "Opts": {
     "OpenM.Database": "Database=../bin/RiskPaths.sqlite;OpenMode=ReadWrite;Timeout=86400;"
-  }
+  },
+  "RunNotes": [{
+      "LangCode": "EN",
+      "Note": "Model run notes.\n----------------\n\nThis is model run notes in English"
+    }, {
+      "LangCode": "FR",
+      "Note": "(FR) Model run notes.\n---------------------\n\nJe suis désolé je ne parle pas français"
+    }
+  ]
 }
 ```
 
 Oms web-service execute following commands:
 ```
 cd models/work
-../bin/RiskPaths -OpenM.RunStamp 2019_01_29_21_32_41_179 -OpenM.LogToConsole true -OpenM.Database Database=../bin/RiskPaths.sqlite;OpenMode=ReadWrite;Timeout=86400;
+../bin/RiskPaths \
+  -OpenM.RunStamp 2019_01_29_21_32_41_179 \
+  -OpenM.LogToConsole true \
+  -OpenM.Database Database=../bin/RiskPaths.sqlite;OpenMode=ReadWrite;Timeout=86400; \
+  -EN.2019_01_29_21_32_41_179.run_notes.EN.md \
+  -FR.2019_01_29_21_32_41_179.run_notes.EN.md
 ```
 
 **Example 3:**

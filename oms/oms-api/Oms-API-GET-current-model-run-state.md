@@ -8,7 +8,6 @@ This method allow get current model run and model stdout and stderr. It can be u
 ```
 GET /api/run/log/model/:model/stamp/:stamp
 GET /api/run/log/model/:model/stamp/:stamp/start/:start/count/:count
-GET /api/run-log?model=modelNameOrDigest&stamp=runStamp&start=0&count=0
 ```
 
 Call examples:
@@ -17,7 +16,6 @@ http://localhost:4040/api/run/log/model/modelOne/stamp/2016_08_17_21_07_55_123
 http://localhost:4040/api/run/log/model/modelOne/stamp/My-own-run-uniqueStamp
 http://localhost:4040/api/run/log/model/modelOne/stamp/My-own-run-uniqueStamp/start/0
 http://localhost:4040/api/run/log/model/modelOne/stamp/My-own-run-uniqueStamp/start/0/count/100
-http://localhost:4040/api/run-log?model=modelOne&stamp=My-own-run-uniqueStamp&start=0&count=100
 ```
 
 **Arguments as URL parameters:**

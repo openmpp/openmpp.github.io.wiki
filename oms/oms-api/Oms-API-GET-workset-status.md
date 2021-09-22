@@ -4,7 +4,6 @@ Get status of model workset. Workset is a set of model input parameters (a.k.a. 
 ```
 GET /api/model/:model/workset/:set/status
 GET /api/model/:model/workset/:set
-GET /api/workset-status?model=modelNameOrDigest&set=setName
 ```
 
 **Arguments:**
@@ -21,7 +20,6 @@ Workset is uniquely identified by name (inside the model). Different models can 
 ```
 http://localhost:4040/api/model/modelOne/workset/modelOne_set/status
 http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default/status
-http://localhost:4040/api/workset-status?model=modelOne&set=modelOne_set
 ```
 
 **Return example:**

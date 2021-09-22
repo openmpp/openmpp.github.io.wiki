@@ -15,13 +15,11 @@ It is possible to use model name, which is more human readable than digest, but 
 **Method:**
 ```
 DELETE /api/model/:model/profile/:profile
-POST /api/model-profile-delete?model=modelNameOrDigest&profile=profileName
 ```
 For example:
 ```
 curl -v -X DELETE http://localhost:4040/api/model/modelOne/profile/m1
 curl -v -X DELETE http://localhost:4040/api/model/_201208171604590148_/profile/m1
-curl -v -X POST "http://localhost:4040/api/model-profile-delete?model=modelOne&profile=m1"
 ```
 ```
 curl -v -X DELETE http://localhost:4040/api/model/modelOne/profile/m1

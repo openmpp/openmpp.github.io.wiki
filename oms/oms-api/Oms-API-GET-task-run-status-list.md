@@ -3,7 +3,6 @@ Get status of modeling task runs.
 **Methods:**
 ```
 GET /api/model/:model/task/:task/run-status/list/:run
-GET /api/task-run-status-list?model=modelNameOrDigest&task=taskName&run=taskRunStampOrName
 ```
 
 **Arguments:**
@@ -26,7 +25,6 @@ It is recommended to specify unique run stamp or run name when you are running t
 ```
 http://localhost:4040/api/model/modelOne/task/taskOne/run-status/list/First%20Task%20Run
 http://localhost:4040/api/model/_201208171604590148_/task/taskOne/run-status/list/2019_01_17_19_59_53_260
-http://localhost:4040/api/task-run-status-list?model=modelOne&task=taskOne&run=First+Task+Run
 ```
 
 **Return example:**

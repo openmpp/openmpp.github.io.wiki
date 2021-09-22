@@ -3,7 +3,6 @@ Get model languages.
 **Methods:**
 ```
 GET /api/model/:model/lang-list
-GET /api/lang-list?model=modelNameOrDigest
 ```
 
 **Arguments:**
@@ -16,8 +15,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 http://localhost:4040/api/model/modelOne/lang-list
 http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/lang-list
-http://localhost:4040/api/lang-list?model=modelOne
-http://localhost:4040/api/lang-list?model=649f17f26d67c37b78dde94f79772445
 ```
 
 **Return example:**

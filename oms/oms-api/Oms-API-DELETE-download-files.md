@@ -18,7 +18,7 @@ This method deletes download files from the server.
 
 **Method:**
 ```
-// DELETE /api/download/delete/:folder
+DELETE /api/download/delete/:folder
 ```
 
 **Arguments:**

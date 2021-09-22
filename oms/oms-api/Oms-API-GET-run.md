@@ -3,7 +3,6 @@ Get model run results metadata and status
 **Methods:**
 ```
 GET /api/model/:model/run/:run
-GET /api/model-run?model=modelNameOrDigest&run=runDigestOrStampOrName
 ```
 
 **Arguments:**
@@ -26,7 +25,6 @@ but if there are multiple runs with same name in database than result is undefin
 http://localhost:4040/api/model/modelOne/run/Default-4
 http://localhost:4040/api/model/_201208171604590148_/run/Default-4
 http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998
-http://localhost:4040/api/model-run-text?model=modelOne&run=Default-4
 ```
 
 **Return example:**

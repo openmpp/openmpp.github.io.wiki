@@ -3,7 +3,6 @@ Get modeling task input sets: language-neutral part of task metadata.
 **Methods:**
 ```
 GET /api/model/:model/task/:task/sets
-GET /api/task-sets?model=modelNameOrDigest&task=taskName
 ```
 
 **Arguments:**
@@ -20,7 +19,6 @@ Task is uniquely identified by name (inside the model). Different models can hav
 ```
 http://localhost:4040/api/model/modelOne/task/taskOne/sets
 http://localhost:4040/api/model/_201208171604590148_/task/taskOne/sets
-http://localhost:4040/api/task-sets?model=modelOne&task=taskOne
 ```
 
 **Return example:**

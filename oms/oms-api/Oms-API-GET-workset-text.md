@@ -4,7 +4,6 @@ Get model workset metadata, including text (description and notes). Workset is a
 ```
 GET /api/model/:model/workset/:set/text
 GET /api/model/:model/workset/:set/text/lang/:lang
-GET /api/workset-text?model=modelNameOrDigest&set=setName&lang=en
 ```
 
 **Arguments:**
@@ -28,7 +27,6 @@ http://localhost:4040/api/model/modelOne/workset/modelOne_set/text
 http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default/text
 http://localhost:4040/api/model/modelOne/workset/modelOne_set/text/lang/FR
 http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default/text/lang/en
-http://localhost:4040/api/workset-text?model=modelOne&set=modelOne_set&lang=en
 ```
 
 **Return example:**

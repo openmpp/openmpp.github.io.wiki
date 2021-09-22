@@ -4,7 +4,6 @@ Get list of model runs, including text (description and notes).
 ```
 GET /api/model/:model/run-list/text
 GET /api/model/:model/run-list/text/lang/:lang
-GET /api/model-run-list-text?model=modelNameOrDigest&lang=en
 ```
 
 **Arguments:**
@@ -23,8 +22,6 @@ If no such language exist then text portion of result (description and notes) is
 http://localhost:4040/api/model/modelOne/run-list/text
 http://localhost:4040/api/model/_201208171604590148_/run-list/text
 http://localhost:4040/api/model/modelOne/run-list/text/lang/en_CA
-http://localhost:4040/api/model-run-list-text?model=modelOne&lang=en
-http://localhost:4040/api/model-run-list-text?model=_201208171604590148_&lang=FR
 ```
 
 **Return example:**

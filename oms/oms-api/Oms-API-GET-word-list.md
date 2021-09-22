@@ -6,7 +6,6 @@ Language-specific strings are (code, label) rows from `lang_word` and `model_wor
 ```
 GET /api/model/:model/word-list
 GET /api/model/:model/word-list/lang/:lang
-GET /api/word-list?model=modelNameOrDigest&lang=en
 ```
 
 **Arguments:**
@@ -23,7 +22,6 @@ If optional lang argument specified then result in that language else in browser
 ```
 http://localhost:4040/api/model/modelOne/word-list
 http://localhost:4040/api/model/modelOne/word-list/lang/fr-CA
-http://localhost:4040/api/word-list?model=modelOne
 http://localhost:4040/api/model/_201208171604590148_/word-list
 ```
 

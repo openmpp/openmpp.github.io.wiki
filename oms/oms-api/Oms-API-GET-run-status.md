@@ -4,7 +4,6 @@ If there is only multiple runs with such stamp or name exist then it is better t
 **Methods:**
 ```
 GET /api/model/:model/run/:run/status
-GET /api/model-run-status?model=modelNameOrDigest&run=runDigestOrStampOrName
 ```
 
 **Arguments:**
@@ -28,8 +27,6 @@ then result is undefined.
 http://localhost:4040/api/model/modelOne/run/Default-4/status
 http://localhost:4040/api/model/modelOne/run/05403de52f30f59b050417561914fbb8/status
 http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998/status
-http://localhost:4040/api/model-run-status?model=modelOne&run=Default-4
-http://localhost:4040/api/model-run-status?model=_201208171604590148_&run=Default
 ```
 
 **Return example:**

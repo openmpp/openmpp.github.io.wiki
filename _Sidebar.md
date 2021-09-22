@@ -157,7 +157,7 @@
 
 **Update Model Profile: set of key-value options**
 	
-* [POST create or replace profile](Oms-API-POST-replace-profile)
+* [PATCH create or replace profile](Oms-API-PATCH-replace-profile)
 * [DELETE profile](Oms-API-DELETE-profile)
 * [POST create or replace profile option](Oms-API-POST-replace-profile-option)
 * [DELETE profile option](Oms-API-DELETE-profile-option)
@@ -170,8 +170,8 @@
 * [PATCH create or merge workset](Oms-API-PATCH-update-workset)
 * [DELETE workset](Oms-API-DELETE-workset)
 * [DELETE parameter from workset](Oms-API-DELETE-workset-parameter)
-* [PATCH update workset parameter values](Oms-API-POST-update-workset-parameter-value)
-* [PATCH update workset parameter values (enum id's)](Oms-API-POST-update-workset-parameter-value-Ids)
+* [PATCH update workset parameter values](Oms-API-PATCH-update-workset-parameter-value)
+* [PATCH update workset parameter values (enum id's)](Oms-API-PATCH-update-workset-parameter-value-Ids)
 * [PUT copy parameter from model run into workset](Oms-API-PUT-copy-parameter-from-run)
 * [PUT copy parameter from workset to another](Oms-API-PUT-copy-parameter-from-workset)
 

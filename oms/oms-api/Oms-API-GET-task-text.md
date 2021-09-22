@@ -4,7 +4,6 @@ Get modeling task and task run history, including text (description and notes)
 ```
 GET /api/model/:model/task/:task/text
 GET /api/model/:model/task/:task/text/lang/:lang
-GET /api/task-text?model=modelNameOrDigest&task=taskName&lang=en
 ```
 
 **Arguments:**
@@ -27,7 +26,6 @@ If no such language exist then text portion of result (description and notes) is
 http://localhost:4040/api/model/modelOne/task/taskOne/text
 http://localhost:4040/api/model/modelOne/task/taskOne/text/lang/EN
 http://localhost:4040/api/model/_201208171604590148_/task/taskOne/text/lang/EN
-http://localhost:4040/api/task-text?model=modelOne&task=taskOne&lang=fr-CA
 ```
 
 **Return example:**

@@ -8,7 +8,6 @@ Copy parameter values and parameter value notes from model run into workset.
 **Method:**
 ```
 PUT /api/model/:model/workset/:set/copy/parameter/:name/from-run/:run
-POST /api/copy-parameter-from-run?model=modelNameOrDigest&set=setName&name=parameterName&run=runDigestOrStampOrName"
 ```
 
 **Arguments:**
@@ -42,7 +41,6 @@ but if there are multiple runs with same name in database than result is undefin
 curl -v -X PUT http://localhost:4040/api/model/modelOne/workset/set2/copy/parameter/ageSex/from-run/Default-4
 curl -v -X PUT http://localhost:4040/api/model/_201208171604590148_/workset/set2/copy/parameter/ageSex/from-run/6fbad822cb9ae42deea1ede626890711
 curl -v -X PUT http://localhost:4040/api/model/modelOne/workset/set2/copy/parameter/ageSex/from-run/2019_01_17_19_59_52_998
-curl -v -X POST "http://localhost:4040/api/copy-parameter-from-run?model=modelOne&set=set2&name=ageSex&run=Default-4"
 ```
 
 ```

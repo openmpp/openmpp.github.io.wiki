@@ -3,7 +3,6 @@ Get status of first model run.
 **Methods:**
 ```
 GET /api/model/:model/run/status/first
-GET /api/model-run-first-status?model=modelNameOrDigest
 ```
 
 **Arguments:**
@@ -16,7 +15,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 http://localhost:4040/api/model/modelOne/run/status/first
 http://localhost:4040/api/model/_201208171604590148_/run/status/first
-http://localhost:4040/api/model-run-first-status?model=modelOne
 ```
 
 **Return example:**

@@ -4,7 +4,6 @@ Get list of modeling tasks, including text (description and notes).
 ```
 GET /api/model/:model/task-list/text
 GET /api/model/:model/task-list/text/lang/:lang
-GET /api/task-list-text?model=modelNameOrDigest&lang=en
 ```
 
 **Arguments:**
@@ -22,7 +21,6 @@ If no such language exist then text portion of result (description and notes) is
 ```
 http://localhost:4040/api/model/modelOne/task-list/text
 http://localhost:4040/api/model/modelOne/task-list/text/lang/EN
-http://localhost:4040/api/task-list-text?model=modelOne&lang=fr-CA
 ```
 
 **Return example:**

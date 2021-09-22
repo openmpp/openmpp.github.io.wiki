@@ -10,7 +10,6 @@ Dimension(s) and enum-based parameters returned as enum codes.
 GET /api/model/:model/workset/:set/parameter/:name/value
 GET /api/model/:model/workset/:set/parameter/:name/value/start/:start
 GET /api/model/:model/workset/:set/parameter/:name/value/start/:start/count/:count
-GET /api/workset-parameter-value?model=modelNameOrDigest&set=setName&name=parameterName&start=0&count=100
 ```
 
 **Arguments:**
@@ -37,9 +36,6 @@ http://localhost:4040/api/model/modelOne/workset/modelOne_other/parameter/ageSex
 http://localhost:4040/api/model/modelOne/workset/modelOne_other/parameter/ageSex/value/start/2
 http://localhost:4040/api/model/modelOne/workset/modelOne_other/parameter/ageSex/value/start/2/count/4
 http://localhost:4040/api/model/_201208171604590148_/workset/modelOne_set/parameter/ageSex/value
-http://localhost:4040/api/workset-parameter-value?model=modelOne&set=modelOne_other&name=ageSex
-http://localhost:4040/api/workset-parameter-value?model=modelOne&set=modelOne_other&name=ageSex&start=0
-http://localhost:4040/api/workset-parameter-value?model=modelOne&set=modelOne_other&name=ageSex&start=0&count=100
 ```
 
 **Return example:**

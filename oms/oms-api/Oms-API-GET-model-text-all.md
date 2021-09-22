@@ -3,7 +3,6 @@ Get model metadata including text (description and notes) in all languages.
 **Methods:**
 ```
 GET /api/model/:model/text/all
-GET /api/model-text-all?model=modelNameOrDigest
 ```
 
 **Arguments:**
@@ -16,8 +15,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 http://localhost:4040/api/model/modelOne/text/all
 http://localhost:4040/api/model/_201208171604590148_/text/all
-http://localhost:4040/api/model-text-all?model=modelOne
-http://localhost:4040/api/model-text-all?model=_201208171604590148_
 ```
 
 **Return example:**

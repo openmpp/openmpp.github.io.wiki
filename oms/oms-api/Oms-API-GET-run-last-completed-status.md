@@ -4,7 +4,6 @@ Run completed if run status one of: s=success, x=exit, e=error
 **Methods:**
 ```
 GET /api/model/:model/run/status/last-completed
-GET /api/model-run-last-completed-status?model=modelNameOrDigest
 ```
 
 **Arguments:**
@@ -17,7 +16,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 http://localhost:4040/api/model/modelOne/run/status/last-completed
 http://localhost:4040/api/model/_201208171604590148_/run/status/last-completed
-http://localhost:4040/api/model-run-last-completed-status?model=modelOne
 ```
 
 **Return example:**

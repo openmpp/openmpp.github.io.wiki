@@ -7,7 +7,6 @@ Delete done only from task_lst, task_txt, task_set, task_run_lst and task_run_se
 **Method:**
 ```
 DELETE /api/model/:model/task/:task
-POST   /api/task-delete?model=modelNameOrDigest&task=taskName
 ```
 
 **Arguments:**
@@ -25,7 +24,6 @@ Task is uniquely identified by name (inside the model). Different models can hav
 ```
 curl -v -X DELETE http://localhost:4040/api/model/modelOne/task/task-2
 curl -v -X DELETE http://localhost:4040/api/model/_201208171604590148_/task/task-2
-curl -v -X POST "http://localhost:4040/api/task-delete?model=modelOne&task=task-2"
 ```
 
 ```

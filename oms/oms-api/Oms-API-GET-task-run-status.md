@@ -3,7 +3,6 @@ Get status of modeling task run.
 **Methods:**
 ```
 GET /api/model/:model/task/:task/run-status/run/:run
-GET /api/task-run-status?model=modelNameOrDigest&task=taskName&run=taskRunStampOrName
 ```
 
 **Arguments:**
@@ -28,7 +27,6 @@ You can use [GET status of modeling task run list](Oms-API-GET-task-run-status-l
 ```
 http://localhost:4040/api/model/modelOne/task/taskOne/run-status/run/First%20Task%20Run
 http://localhost:4040/api/model/_201208171604590148_/task/taskOne/run-status/run/2019_01_17_19_59_53_260
-http://localhost:4040/api/task-run-status?model=modelOne&task=taskOne&run=First+Task+Run
 ```
 
 **Return example:**

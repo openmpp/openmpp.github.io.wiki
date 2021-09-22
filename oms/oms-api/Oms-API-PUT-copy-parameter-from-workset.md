@@ -8,7 +8,6 @@ Copy parameter values and parameter value notes from one workset to another.
 **Method:**
 ```
  PUT /api/model/:model/workset/:set/copy/parameter/:name/from-workset/:from-set
- POST /api/copy-parameter-from-workset?model=modelNameOrDigest&set=dstSetName&name=parameterName&from-set=srcSetName"
 ```
 
 **Arguments:**
@@ -35,7 +34,6 @@ Source workset must be in read-only state.
 ```
 curl -v -X PUT http://localhost:4040/api/model/modelOne/workset/set2/copy/parameter/ageSex/from-workset/modelOne_other
 curl -v -X PUT http://localhost:4040/api/model/_201208171604590148_/workset/set2/copy/parameter/ageSex/from-workset/modelOne_other
-curl -v -X POST "http://localhost:4040/api/copy-parameter-from-workset?model=modelOne&set=set2&name=ageSex&from-set=modelOne_other"
 ```
 
 ```

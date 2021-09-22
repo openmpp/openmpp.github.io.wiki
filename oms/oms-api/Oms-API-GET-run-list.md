@@ -3,7 +3,6 @@ Get list of model run results: language-neutral part of run list metadata.
 **Methods:**
 ```
 GET /api/model/:model/run-list
-GET /api/model-run-list?model=modelNameOrDigest
 ```
 
 **Arguments:**
@@ -16,8 +15,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 http://localhost:4040/api/model/modelOne/run-list
 http://localhost:4040/api/model/_201208171604590148_/run-list
-http://localhost:4040/api/model-run?model=modelOne
-http://localhost:4040/api/model-run?model=_201208171604590148_
 ```
 
 **Return example:**

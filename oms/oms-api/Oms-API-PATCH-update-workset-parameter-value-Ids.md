@@ -19,7 +19,6 @@ with name "Default".
 **Method:**
 ```
 PATCH /api/model/:model/workset/:set/parameter/:name/new/value-id
-POST /api/workset-parameter-new-value-id?model=modelNameOrDigest&set=setName&name=parameterName
 ```
 
 **Arguments:**
@@ -39,7 +38,6 @@ Workset is uniquely identified by name (inside the model). Different models can 
 ```
 curl -v -X PATCH -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/workset/modelOne_set/parameter/ageSex/new/value-id -d @test.json
 curl -v -X PATCH -H "Content-Type: application/json" http://localhost:4040/api/model/_201208171604590148_/workset/modelOne_set/parameter/ageSex/new/value-id -d @test.json
-curl -v -X POST -H "Content-Type: application/json" "http://localhost:4040/api/workset-parameter-new-value-id?model=modelOne&set=modelOne_set&name=ageSex" -d @test.json
 ```
 
 **JSON body:**

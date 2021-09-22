@@ -4,7 +4,6 @@ If there is only single run with such stamp or name exist then result similar to
 **Methods:**
 ```
 GET /api/model/:model/run/:run/status/list
-GET /api/model-run-status-list?model=modelNameOrDigest&run=runDigestOrStampOrName
 ```
 
 **Arguments:**
@@ -26,8 +25,6 @@ It is also possible to use run name, which is more human readable than digest.
 http://localhost:4040/api/model/modelOne/run/Default-4/status/list
 http://localhost:4040/api/model/modelOne/run/05403de52f30f59b050417561914fbb8/status/list
 http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998/status/list
-http://localhost:4040/api/model-run-status-list?model=modelOne&run=Default-4
-http://localhost:4040/api/model-run-status-list?model=_201208171604590148_&run=Default
 ```
 
 **Return example:**

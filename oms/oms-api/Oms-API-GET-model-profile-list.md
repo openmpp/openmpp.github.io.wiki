@@ -5,7 +5,6 @@ Profile is a set of key-value options, similar to ini-file, which can be used to
 **Methods:**
 ```
 GET /api/model/:model/profile-list
-GET /api/model-profile-list?model=modelNameOrDigest
 ```
 
 **Arguments:**
@@ -19,7 +18,6 @@ Model digest or name is used by server to find SQLite database. There is no expl
 **Call examples:**
 ```
 http://localhost:4040/api/model/modelOne/profile-list
-http://localhost:4040/api/model-profile-list?model=modelOne
 ```
 
 **Return example:**

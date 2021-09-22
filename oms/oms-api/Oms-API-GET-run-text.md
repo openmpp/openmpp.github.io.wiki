@@ -4,8 +4,6 @@ Get model run results, including text (description and notes)
 ```
 GET /api/model/:model/run/:run/text
 GET /api/model/:model/run/:run/text/lang/:lang
-GET /api/model-run-text?model=modelNameOrDigest&run=runDigestOrStampOrName
-GET /api/model-run-text?model=modelNameOrDigest&run=runDigestOrStampOrName&lang=en
 ```
 
 **Arguments:**
@@ -35,7 +33,6 @@ http://localhost:4040/api/model/_201208171604590148_/run/Default-4/text
 http://localhost:4040/api/model/modelOne/run/Default-4/text/lang/en
 http://localhost:4040/api/model/modelOne/run/05403de52f30f59b050417561914fbb8/text/lang/en
 http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998/text/lang/en
-http://localhost:4040/api/model-run-text?model=modelOne&run=Default-4&lang=en
 ```
 
 **Return example:**

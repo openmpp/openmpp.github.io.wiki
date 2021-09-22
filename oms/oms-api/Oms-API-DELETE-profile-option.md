@@ -13,7 +13,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 **Method:**
 ```
 DELETE /api/model/:model/profile/:profile/key/:key
-POST /api/model-profile-key-delete?model=modelNameOrDigest&profile=profileName&key=someKey
 ```
 For example:
 ```

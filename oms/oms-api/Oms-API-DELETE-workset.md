@@ -5,7 +5,6 @@ Workset is a set of model input parameters (a.k.a. "scenario" input). Workset ca
 **Method:**
 ```
 DELETE /api/model/:model/workset/:set
-POST /api/workset-delete?model=modelNameOrDigest&set=setName
 ```
 
 **Arguments:**
@@ -23,7 +22,6 @@ Workset is uniquely identified by name (inside the model). Different models can 
 ```
 curl -v -X DELETE http://localhost:4040/api/model/modelOne/workset/modelOne_set2
 curl -v -X DELETE http://localhost:4040/api/model/_201208171604590148_/workset/modelOne_set2
-curl -v -X POST "http://localhost:4040/api/workset-delete?model=modelOne&set=modelOne_set2"
 ```
 
 ```

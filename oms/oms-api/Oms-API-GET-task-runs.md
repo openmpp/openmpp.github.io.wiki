@@ -3,7 +3,6 @@ Get modeling task run history: language-neutral part of task metadata.
 **Methods:**
 ```
 GET /api/model/:model/task/:task/runs
-GET /api/task-runs?model=modelNameOrDigest&task=taskName
 ```
 
 **Arguments:**
@@ -20,7 +19,6 @@ Task is uniquely identified by name (inside the model). Different models can hav
 ```
 http://localhost:4040/api/model/modelOne/task/taskOne/runs
 http://localhost:4040/api/model/modelOne/task/taskOne/runs
-http://localhost:4040/api/task-runs?model=modelOne&task=taskOne
 ```
 
 **Return example:**
