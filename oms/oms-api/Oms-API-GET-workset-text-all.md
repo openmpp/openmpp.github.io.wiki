@@ -26,10 +26,10 @@ http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default
 {
   "ModelName": "modelOne",
   "ModelDigest": "_201208171604590148_",
-  "Name": "modelOne",
+  "Name": "Default",
   "BaseRunDigest": "",
   "IsReadonly": true,
-  "UpdateDateTime": "2013-05-29 23:55:07.1234",
+  "UpdateDateTime": "2021-09-22 21:37:46.792",
   "Txt": [
     {
       "LangCode": "EN",
@@ -46,6 +46,7 @@ http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default
     {
       "Name": "ageSex",
       "SubCount": 1,
+      "DefaultSubId": 0,
       "Txt": [
         {
           "LangCode": "EN",
@@ -60,6 +61,7 @@ http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default
     {
       "Name": "salaryAge",
       "SubCount": 1,
+      "DefaultSubId": 0,
       "Txt": [
         {
           "LangCode": "EN",
@@ -74,6 +76,7 @@ http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default
     {
       "Name": "StartingSeed",
       "SubCount": 1,
+      "DefaultSubId": 0,
       "Txt": [
         {
           "LangCode": "EN",
@@ -84,6 +87,7 @@ http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default
     {
       "Name": "salaryFull",
       "SubCount": 4,
+      "DefaultSubId": 3,
       "Txt": [
         {
           "LangCode": "EN",
@@ -94,14 +98,26 @@ http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445/workset/Default
     {
       "Name": "baseSalary",
       "SubCount": 4,
+      "DefaultSubId": 3,
       "Txt": []
     },
     {
       "Name": "filePath",
       "SubCount": 4,
+      "DefaultSubId": 3,
       "Txt": []
+    },
+    {
+      "Name": "isOldAge",
+      "SubCount": 4,
+      "DefaultSubId": 3,
+      "Txt": [
+        {
+          "LangCode": "EN",
+          "Note": "Is old age default values"
+        }
+      ]
     }
   ]
 }
 ```
-
