@@ -259,10 +259,10 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     PUT  /api/workset-create
 
 #### [PUT create or replace workset](Oms-API-PUT-replace-workset)
-    PUT /api/workset-new
+    PUT /api/workset-replace
 
-#### [PATCH create or merge workset](Oms-API-PATCH-update-workset)
-    PATCH /api/workset
+#### [PATCH create or merge workset](Oms-API-PATCH-merge-workset)
+    PATCH /api/workset-merge
 
 #### [DELETE workset](Oms-API-DELETE-workset)
     DELETE /api/model/:model/workset/:set

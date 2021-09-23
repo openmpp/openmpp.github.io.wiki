@@ -353,7 +353,7 @@ curl -v -X PUT \
         { "LangCode": "EN", "Descr": "My first set of input parameters" }
       ]
      }' \
-  http://localhost:4040/api/workset-new
+  http://localhost:4040/api/workset-replace
 ```
 That workset does not yet include any new parameter values, all input is identical to previous "Default" model run input.
 In order to modify parameter values we first need to copy into our new workset from any model run, any other workset or upload as csv-file.
@@ -379,7 +379,7 @@ curl -v -X PATCH \
       ] 
      }' \
   -F 'parameter-csv=@my_age_sex.csv;filename=ageSex.csv' \
-  http://localhost:4040/api/workset
+  http://localhost:4040/api/workset-merge
 ```
 where content of my_age_sex.csv is:
 ```

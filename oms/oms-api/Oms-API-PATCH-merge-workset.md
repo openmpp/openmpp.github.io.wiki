@@ -28,12 +28,12 @@ Workset is uniquely identified by name (inside the model). Different models can 
 
 **Method:**
 ```
-PATCH /api/workset
+PATCH /api/workset-merge
 ```
 For example:
 ```
-curl -v -X PATCH -F "workset=@test.json" http://localhost:4040/api/workset
-curl -v -X PATCH -F "workset=@test.json" -F "parameter-csv=@new_ageSex.csv;filename=ageSex.csv" http://localhost:4040/api/workset
+curl -v -X PATCH -F "workset=@test.json" http://localhost:4040/api/workset-merge
+curl -v -X PATCH -F "workset=@test.json" -F "parameter-csv=@new_ageSex.csv;filename=ageSex.csv" http://localhost:4040/api/workset-merge
 ```
 
 **JSON arguments:**

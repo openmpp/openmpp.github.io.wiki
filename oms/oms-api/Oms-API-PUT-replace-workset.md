@@ -28,12 +28,12 @@ Workset is uniquely identified by name (inside the model). Different models can 
 
 **Method:**
 ```
-PUT /api/workset-new
+PUT /api/workset-replace
 ```
 For example:
 ```
-curl -v -X PUT -F "workset=@test.json" http://localhost:4040/api/workset-new
-curl -v -X PUT -F "workset=@test.json" -F "parameter-csv=@new_ageSex.csv;filename=ageSex.csv" http://localhost:4040/api/workset-new
+curl -v -X PUT -F "workset=@test.json" http://localhost:4040/api/workset-replace
+curl -v -X PUT -F "workset=@test.json" -F "parameter-csv=@new_ageSex.csv;filename=ageSex.csv" http://localhost:4040/api/workset-replace
 ```
 
 **JSON arguments:**

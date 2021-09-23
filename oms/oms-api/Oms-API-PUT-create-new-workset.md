@@ -18,7 +18,9 @@ Model can be identified by digest or by model name. It is recommended to use dig
 It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
 
 Workset is uniquely identified by name (inside the model). Different models can have worksets with same name, i.e. each model can have workset
-with name "Default". If workset with the same name already exist then method return an error.
+with name "Default".
+
+If workset with the same name already exist then method return an error.
 
 If workset name not specified or empty then new workset created with unique name.
 
