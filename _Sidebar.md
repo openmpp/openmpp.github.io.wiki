@@ -167,7 +167,7 @@
 * [POST update workset read-only status](Oms-API-POST-update-workset-readonly)
 * [PUT create new workset](Oms-API-PUT-create-new-workset)
 * [PUT create or replace workset](Oms-API-PUT-replace-workset)
-* [PATCH create or merge workset](Oms-API-PATCH-update-workset)
+* [PATCH create or merge workset](Oms-API-PATCH-merge-workset)
 * [DELETE workset](Oms-API-DELETE-workset)
 * [DELETE parameter from workset](Oms-API-DELETE-workset-parameter)
 * [PATCH update workset parameter values](Oms-API-PATCH-update-workset-parameter-value)
