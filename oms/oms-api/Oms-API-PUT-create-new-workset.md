@@ -11,8 +11,9 @@ Workset metadata must contain model digest (or model name) and workset name, any
 
 Workset parameters are optional, you can create empty workset and add parameters later.
 Each parameter must have metadata and parameter value(s).
-Metadata must contain parameter name and number of sub-values (use 1 as default), all other metadata are optional.
+Parameter metadata must contain parameter name and if cell values supplied then also number of sub-values (use 1 as default), all other metadata are optional.
 For each parameter values **must** be supplied. Workset cannot contain parameter metadata only, it must have all parameter values.
+See below for information about parameter values.
 
 Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model.
 It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
@@ -38,7 +39,12 @@ curl -v -X PUT -H "Content-Type: application/json" "http://localhost:4040/api/wo
 **JSON body:**
 
 It is expected to be same JSON metadata as return of [Get Workset Metadata in All Languages](Oms-API-GET-workset-text-all) method.
-And for each parameter values expected to be the same as `Page` part of JSON return from [Read parameter values from workset](Oms-API-Read-Workset-Parameter-value) method.
+
+Parameter values must be one of:
+* JSON cell values, identical to output of read parameter "page": [Read parameter values from workset](Oms-API-Read-Workset-Parameter-value)
+* copy of parameter values from model run, use: `{ "Kind": "run", "From": "run digest or run name or run stamp" }`
+* copy of parameter values from other workset, use: `{ "Kind": "set", "From": "workset name" }`
+Source workset must be `readonly`.
 
 **JSON response:**
 
@@ -119,6 +125,69 @@ And for each parameter values expected to be the same as `Page` part of JSON ret
 ```
 
 **Example 3**:
+
+Create workset based on existing model run and copy two parameters:
+* copy parameter `ageSex` from model run `Default-4`
+* copy parameter `salaryAge` from `Default` workset
+
+```
+{
+  "ModelName": "modelOne",
+  "ModelDigest": "_201208171604590148_",
+  "Name": "m1_based_on_first_run",
+  "BaseRunDigest": "09cf2735bbe8aa88fd427c20925ca14a",
+  "Txt": [{
+      "LangCode": "EN",
+      "Descr": "modelOne based on first run",
+      "Note": "modelOne copy parameters from Default-4 run and Default workset"
+    }, {
+      "LangCode": "FR",
+      "Descr": "(FR) modelOne based on first run",
+      "Note": "(FR) modelOne copy parameters from Default-4 run and Default workset"
+    }
+  ],
+  "Param": [
+    {
+      "Name": "ageSex",
+      "Kind": "run",
+      "From": "Default-4"
+    },
+    {
+      "Name": "salaryAge",
+      "Kind": "set",
+      "From": "Default"
+    }
+  ]
+}
+
+```
+
+```
+curl -v -X PUT -H "Content-Type: application/json" "http://localhost:4040/api/workset-create" -d @m1_ws_new_on_run.json
+
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 4040 (#0)
+> PUT /api/workset-create HTTP/1.1
+> Host: localhost:4040
+> User-Agent: curl/7.55.1
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 399
+>
+* upload completely sent off: 399 out of 399 bytes
+< HTTP/1.1 200 OK
+< Content-Location: /api/model/_201208171604590148_/workset/auto_name_set_of_parameters_2020_05_01_15_22_54_807
+< Content-Type: application/json
+< Date: Fri, 01 May 2020 19:22:54 GMT
+< Content-Length: 165
+<
+{"SetId":142,"BaseRunId":101,"ModelId":1,"Name":"auto_name_set_of_parameters_2020_05_01_15_22_54_807","IsReadonly":false,"UpdateDateTime":"2020-05-01 15:22:54.809"}
+* Connection #0 to host localhost left intact
+```
+
+
+**Example 4**:
 
 ```
 {
@@ -287,29 +356,3 @@ And for each parameter values expected to be the same as `Page` part of JSON ret
   ]
 }
 ```
-
-```
-curl -v -X PUT -H "Content-Type: application/json" "http://localhost:4040/api/workset-create" -d @m1_ws_new_on_run.json
-
-*   Trying ::1...
-* TCP_NODELAY set
-* Connected to localhost (::1) port 4040 (#0)
-> PUT /api/workset-create HTTP/1.1
-> Host: localhost:4040
-> User-Agent: curl/7.55.1
-> Accept: */*
-> Content-Type: application/json
-> Content-Length: 399
->
-* upload completely sent off: 399 out of 399 bytes
-< HTTP/1.1 200 OK
-< Content-Location: /api/model/_201208171604590148_/workset/auto_name_set_of_parameters_2020_05_01_15_22_54_807
-< Content-Type: application/json
-< Date: Fri, 01 May 2020 19:22:54 GMT
-< Content-Length: 165
-<
-{"SetId":142,"BaseRunId":101,"ModelId":1,"Name":"auto_name_set_of_parameters_2020_05_01_15_22_54_807","IsReadonly":false,"UpdateDateTime":"2020-05-01 15:22:54.809"}
-* Connection #0 to host localhost left intact
-```
-
-
