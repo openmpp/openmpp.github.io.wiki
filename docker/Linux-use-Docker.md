@@ -29,6 +29,22 @@ You can download openM++ images from Docker Hub:
   * Docker Hub description: [openmpp/openmpp-build:debian](https://hub.docker.com/r/openmpp/openmpp-build)
   * GitHub: [source code and Dockerfile](https://github.com/openmpp/docker)
 
+If you want to use Ubuntu LTS (Ubuntu 20.04):
+
+* to run openM++ models pull: `docker pull openmpp/openmpp-run:ubuntu`
+  * Docker Hub description: [openmpp/openmpp-run:ubuntu](https://hub.docker.com/r/openmpp/openmpp-run)
+  * GitHub: [source code and Dockerfile](https://github.com/openmpp/docker)
+
+* to build latest version of openM++ and re-build your models: `docker pull openmpp/openmpp-build:ubuntu`
+  * Docker Hub description: [openmpp/openmpp-build:ubuntu](https://hub.docker.com/r/openmpp/openmpp-build)
+  * GitHub: [source code and Dockerfile](https://github.com/openmpp/docker)
+
+Documentation below contains Debian examples and it is also applicable to Ubuntu.
+Only difference is `ubuntu` Docker image name and `sudo` to run the `docker` command, for example:
+```bash
+sudo docker run openmpp/openmpp-run:ubuntu models/bin/MyModel
+```
+
 ### User name, user ID, group ID, home directory
 
 Both containers `openmpp/openmpp-run:debian` and `openmpp/openmpp-build:debian`
