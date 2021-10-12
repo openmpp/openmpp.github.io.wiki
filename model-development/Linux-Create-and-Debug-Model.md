@@ -127,14 +127,21 @@ cd ompp-linux/bin
 
 *Note: In example below we are using RiskPaths demo model, please replace "RiskPaths" with your actual model name.*
 
-Make sure you have GDB, g++, make and other build tools installed on your system, for example on RedHat (CentOS):
+Make sure you have GDB, g++, make and other build tools installed on your system.
+For example on Ubuntu:
+```bash
+sudo apt install sqlite
+sudo apt install g++
+sudo apt install make
+sudo apt install git
+```
+For example on RedHat (CentOS):
 ```bash
 dnf install gcc-c++
 dnf install make
-dnf install bison flex
-dnf install git
 dnf install sqlite
 dnf install gdb
+dnf install git
 ```
 
 Start Visual Studio Code and go to: File -> Open Folder... -> ~/openmpp_debian_20210304/models/RiskPaths
