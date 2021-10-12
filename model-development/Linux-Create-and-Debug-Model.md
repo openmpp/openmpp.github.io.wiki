@@ -133,6 +133,7 @@ For example on Ubuntu:
 sudo apt install sqlite
 sudo apt install g++
 sudo apt install make
+sudo apt install curl
 sudo apt install git
 ```
 For example on RedHat (CentOS):
