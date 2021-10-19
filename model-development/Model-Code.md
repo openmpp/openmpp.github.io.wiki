@@ -3,12 +3,12 @@
 This topic contains general information about the source code of an OpenM++ model.  It describes model source code in broad terms, the contents of the model source code folder, and the Default scenario.  It also briefly outlines the build process which transforms model source code and a Default scenario into an executable and accompanying database.
 
 #### Related topics
-* [Language Reference](forthcoming-content) **forthcoming content**
-* [Framework Library](forthcoming-content) **forthcoming content**
-* [Function Library](forthcoming-content) **forthcoming content**
+* [Language Reference](topic-placeholder) **forthcoming content**
+* [Framework Library](topic-placeholder) **forthcoming content**
+* [Function Library](topic-placeholder) **forthcoming content**
 * [Entity attributes in C++](entity-attributes-in-c++)
-* [Symbol naming conventions](forthcoming-content) **forthcoming content**
-* *Modgen-specific*: [Cross-compatible models](forthcoming-content) **forthcoming content**
+* [Symbol naming conventions](topic-placeholder) **forthcoming content**
+* *Modgen-specific*: [Cross-compatible models](topic-placeholder) **forthcoming content**
 
 #### Topic contents
 * [Coding a model](#coding-a-model)
@@ -125,7 +125,7 @@ The following model-specific source files must be present:
 
 The following model source file is present, by convention:
 
-* `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of framework source code modules to be incorporated when the model is built. Framework source code modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.  For more information, see [OpenM++ Framework Library](Forthcoming-Content).
+* `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of framework source code modules to be incorporated when the model is built. Framework source code modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.  For more information, see [OpenM++ Framework Library](topic-placeholder).
 
 Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically a model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, for example from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.  They are:
 
