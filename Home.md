@@ -92,6 +92,7 @@ Platform-independent information:
 * [Test Models](Test-Models): The test_models utility to build, run, and compare model results
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Model Localization](Model-Localization): Translation of model messages
+* [OpenM++ Compiler (omc) Run Options](Omc-Run-Options)
 
 Platform-specific information:
 
@@ -117,7 +118,6 @@ This section describes how to use a previously built model.
 * [Model Run: How model finds input parameters](Model-Run-and-Parameters)
 * [Model Output Expressions](Model-Output-Expressions)
 * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
-* [OpenM++ Compiler (omc) Run Options](Omc-Run-Options)
 * [OpenM++ ini-file format](Ini-File-Format)
 * [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
 * [Ompp-UI: how to start user interface](Ompp-UI-Start_User-Interface)
