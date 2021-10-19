@@ -102,7 +102,6 @@ Platform-specific information:
 
 *Modgen-specific* information:
 
-* **Modgen**: [CsvToDat utility](CsvToDat-Utility): Command-line utility to convert CSV parameters to DAT format
 * **Modgen**: [Convert case-based model to openM++](Convert-case-based-Model-from-Modgen)
 * **Modgen**: [Convert time-based model to openM++](Convert-time-based-Model-from-Modgen)
 * **Modgen**: [Convert Modgen models and usage of C++ in openM++ code](Convert-Modgen-models-and-usage-of-cpp)
@@ -111,7 +110,7 @@ Platform-specific information:
 
 ### Model use
 
-This section describes several ways to prepare model inputs, run a model, and obtain outputs.
+This section describes how to use a previously built model.
 
 * [How To: Set Model Parameters and Get Results](Model-Data-Get-and-Set-Quick-Start)
 * [Model Data Import-Export: How to Use dbcopy&#8599;](https://godoc.org/github.com/openmpp/go/dbcopy)
@@ -123,6 +122,10 @@ This section describes several ways to prepare model inputs, run a model, and ob
 * [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
 * [Ompp-UI: how to start user interface](Ompp-UI-Start_User-Interface)
 * [Ompp-UI Localization: Translation of openM++ UI](Ompp-UI-Localization)
+
+*Modgen-specific* information:
+
+* **Modgen**: [CsvToDat utility](CsvToDat-Utility): Command-line utility to convert CSV parameters to DAT format
 
 [[back to contents]](#contents)
 
