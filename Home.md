@@ -92,7 +92,7 @@ Platform-independent information:
 * [Test Models](Test-Models): The test_models utility to build, run, and compare model results
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Model Localization](Model-Localization): Translation of model messages
-* [OpenM++ Compiler (omc) Run Options](Omc-Run-Options)
+* [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
 
 Platform-specific information:
 
