@@ -1,18 +1,18 @@
 This is the home of the OpenM++ wiki.
 It consists mostly of links to other topics, organized into sections.
-For a brief description of what OpenM++ can bring to a microsimulation or agent-based modeling project please see the
+For a brief description of what OpenM++ can bring to a micro-simulation or agent-based modelling project please see the
 [Features](#features) section.  Our [Glossary](glossary) contains brief explanations of some of the terms used in this wiki.
 
 #### Contents
 
 * [Introduction](#introduction)
-* [Features](#features)
 * [Getting started](#getting-started)
 * [Model development](#model-development)
 * [Model use](#model-use)
 * [Model API](#model-api)
 * [Model scripting](#model-scripting)
 * [Docker](#docker)
+* [Features](#features)
 * *for programmers:* [OpenM++ development](#openm-development)
 * *for programmers:* [OpenM++ design](#openm-design)
 * *for programmers:* [OpenM++ source code](#openm-source-code)
@@ -20,51 +20,9 @@ For a brief description of what OpenM++ can bring to a microsimulation or agent-
 
 ### Introduction
 
-OpenM++ is an open source platform to develop, use, and deploy microsimulation models.
-OpenM++ was designed to enable non-programmers to develop simple or complex microsimulation models.
-
-[[back to contents]](#contents)
-
-### Features
-
-Here is a summary of some OpenM++ features:
-
-*General features*:
-* open source: OpenM++ and all components are licensed under the very broad MIT license.
-* cross-platform: Model development and use on Windows, Linux, or MacOS.
-* standards-based: Uses industry standard formats and technologies.
-* zero-footprint: File-based installation requires no elevation of privileges.
-
-*Model developer features*:
-* high-level language: Model types, parameters, entities, events, tables, etc. are specified using a compact domain-specific language targeted to microsimulation.
-* scalable complexity: From simple 'toy' models to highly complex models.
-* modularity: New events and processes can be added to a model in a new module, often with little or no modification to existing modules.
-* continuous or discrete time, or a mixture.
-* supports multiple versions: Multiple OpenM++ versions can be installed and a single environment variable used to choose among them.
-* result compare: Supports rapid comparison of all model outputs during incremental model development.
-
-*Computational features*:
-* scalable computation: Designed to scale linearly with population size or replicates when possible, N log N scaling for typical interacting populations.
-* grid-enabled, cloud-enabled: Supports MPI for multi-processing to distribute execution of replicates to a small or large computational grid or to the cloud, with automatic result assembly.
-* multi-threaded: Supports multi-threading for parallel execution of replicates on desktop or server.
-* on-the-fly tabulation: Tables are computed during the simulation, eliminating the need to output voluminous microdata for subsequent tabulation.
-* computationally efficient: The model specification is transformed to C++ which is processed by an optimizing C++ compiler to produce a highly efficient executable program.
-
-*Usability features*:
-* generated UI: A model-specific UI is generated from the model specification.
-* browser-based UI: The UI requires only a browser, and runs on almost any modern browser.
-* cloud-enabled: Models can be deployed to a cloud and accessed remotely over the web, from a browser.
-* multilingual support: For UI and for model, with real-time language switching
-
-*Analyst features*:
-* continuous time tabulation: Powerful but easy to use language constructs to tabulate time-in-state, empirical hazards, transitions counts, state changes, etc.
-* replicate support: All tables can have underlying replicate simulations to assess the uncertainty of any cell of any output table.  Statistical measures of uncertainty are computed for all cells of all tables.
-* automation: Models can be controlled by scripts, eg Python or R.
-* import/export: Models and runs can be moved between databases, or to standard formats for upstream  preparation of inputs or for downstream analysis of outputs.
-* dynamic run control: A computational grid can process runs dynamically to enable whole-model estimation or calibration, with a controlling script reading run results and preparing new runs for execution.
-
-The OpenM++ language is based on the 
-[Modgen&#8599;](http://www.statcan.gc.ca/microsimulation/modgen/modgen-eng.htm) language developed at Statistics Canada.  With minor modifications to model source code, existing Modgen models can work with either Modgen or OpenM++.
+OpenM++ is an open source platform to develop, use, and deploy micro-simulation or agent-based models.
+OpenM++ was designed to enable non-programmers to develop simple or complex models.
+Click [here](#features) for an overview of OpenM++ features.
 
 [[back to contents]](#contents)
 
@@ -111,7 +69,7 @@ Platform-specific information:
 
 ### Model use
 
-This section describes how to use a previously built model.
+This section describes how to use a model once built.
 
 * [How To: Set Model Parameters and Get Results](Model-Data-Get-and-Set-Quick-Start)
 * [Model Data Import-Export: How to Use dbcopy&#8599;](https://godoc.org/github.com/openmpp/go/dbcopy)
@@ -161,6 +119,49 @@ Docker is a technology used here to quickly replicate preconfigured operating sy
 * [CentOS 8: Use Docker to get latest version of OpenM++](CentOS-8-use-Docker)
 * [DockerHub: image to run openM++ models&#8599;](https://hub.docker.com/r/openmpp/openmpp-run)
 * [DockerHub: image to build latest openM++ version&#8599;](https://hub.docker.com/r/openmpp/openmpp-build)
+
+[[back to contents]](#contents)
+
+### Features
+
+Here is a summary of some OpenM++ features:
+
+*General features*:
+* open source: OpenM++ and all components are licensed under the very broad MIT license.
+* cross-platform: Model development and use on Windows, Linux, or MacOS.
+* standards-based: Uses industry standard formats and technologies.
+* zero-footprint: File-based installation requires no elevation of privileges.
+
+*Model developer features*:
+* high-level language: Model types, parameters, entities, events, tables, etc. are specified using a compact domain-specific language targeted to microsimulation.
+* scalable complexity: From simple 'toy' models to highly complex models.
+* modularity: New events and processes can be added to a model in a new module, often with little or no modification to existing modules.
+* continuous or discrete time, or a mixture.
+* supports multiple versions: Multiple OpenM++ versions can be installed and a single environment variable used to choose among them.
+* result compare: Supports rapid comparison of all model outputs during incremental model development.
+
+*Computational features*:
+* scalable computation: Designed to scale linearly with population size or replicates when possible, N log N scaling for typical interacting populations.
+* grid-enabled, cloud-enabled: Supports MPI for multi-processing to distribute execution of replicates to a small or large computational grid or to the cloud, with automatic result assembly.
+* multi-threaded: Supports multi-threading for parallel execution of replicates on desktop or server.
+* on-the-fly tabulation: Tables are computed during the simulation, eliminating the need to output voluminous microdata for subsequent tabulation.
+* computationally efficient: The model specification is transformed to C++ which is processed by an optimizing C++ compiler to produce a highly efficient executable program.
+
+*Usability features*:
+* generated UI: A model-specific UI is generated from the model specification.
+* browser-based UI: The UI requires only a browser, and runs on almost any modern browser.
+* cloud-enabled: Models can be deployed to a cloud and accessed remotely over the web, from a browser.
+* multilingual support: For UI and for model, with real-time language switching
+
+*Analyst features*:
+* continuous time tabulation: Powerful but easy to use language constructs to tabulate time-in-state, empirical hazards, transitions counts, state changes, etc.
+* replicate support: All tables can have underlying replicate simulations to assess the uncertainty of any cell of any output table.  Statistical measures of uncertainty are computed for all cells of all tables.
+* automation: Models can be controlled by scripts, eg Python or R.
+* import/export: Models and runs can be moved between databases, or to standard formats for upstream  preparation of inputs or for downstream analysis of outputs.
+* dynamic run control: A computational grid can process runs dynamically to enable whole-model estimation or calibration, with a controlling script reading run results and preparing new runs for execution.
+
+The OpenM++ language is based on the 
+[Modgen&#8599;](http://www.statcan.gc.ca/microsimulation/modgen/modgen-eng.htm) language developed at Statistics Canada.  With minor modifications to model source code, existing Modgen models can work with either Modgen or OpenM++.
 
 [[back to contents]](#contents)
 
@@ -218,3 +219,4 @@ This section contains technical information for programmers interested in OpenM+
 * [OpenM++ on DockerHub&#8599;](https://hub.docker.com/u/openmpp)
 
 [[back to contents]](#contents)
+
