@@ -66,7 +66,7 @@ To build **debug version** of openM++:
 git clone https://github.com/openmpp/main.git SomeDir
 ```
 
-* download and unzip [Windows version of bison and flex](http://sourceforge.net/projects/winflexbison/files/latest/download?source=files) into `C:\SomeDir\bin\`.
+* download and unzip [Windows version of bison and flex](https://github.com/lexxmark/winflexbison/releases/download/v2.5.24/win_flex_bison-2.5.24.zip) into `C:\SomeDir\bin\`.
 
 * download and unzip [sqlite3.exe](http://www.sqlite.org/download.html) into `C:\SomeDir\bin\`.
 
@@ -128,7 +128,7 @@ Install the required version of Windows SDK or change the SDK version in the pro
 ```
 then do one of the following:
 * "Retarget solution"
-* use Visual Stidio 2019
+* use Visual Studio 2019
 * start Visual Studio 2017 Installer (VS 2017 not supported but may work)
   * Modify
   * right column

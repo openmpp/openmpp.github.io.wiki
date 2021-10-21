@@ -13,7 +13,7 @@ Your development and runtime environment must meet following:
   * Visual Studio 2019 or 2017 (VS 2017 not supported but may work), including Community Edition
   * Xcode 11.2+
 * (optional) if want to compile omc (openM++ compiler):
-  * bison 2.6+ and flex 2.5+
+  * bison 3.3+ and flex 2.6+
 * (optional) it is recommended to have MPI installed on your local machine or in your HPC cluster:
   * Linux (tested): OpenMPI 1.6+
   * Windows (tested): Microsoft MPI v8+, expected to work starting from HPC Pack 2012 R2 MS-MPI Redistributable Package
@@ -84,7 +84,7 @@ UK: London
 
 ### Bison and Flex
 
-**Optional:** If you want to recompile omc (OpenM++ compiler) then you need bison version >= 2.6 and <= 3.5 and flex 2.5.35+ installed.
+**Optional:** If you want to recompile omc (OpenM++ compiler) then you need bison version >= 3.3 and flex 2.6+ installed.
 
 To check bison and flex version type following commands:
 ```
@@ -94,14 +94,26 @@ flex --version
 
 Expected output:
 ```
-bison (GNU Bison) 2.7
-flex 2.5.37
+bison (GNU Bison) 3.3.2
+flex 2.6.4
 ```
 
 **Windows:**
 
-* download [Windows version of bison and flex](http://sourceforge.net/projects/winflexbison/files/latest/download?source=files)
-* if your OpenM++ checkout folder is: `C:\SomeDir\` then unzip `win_flex_bison-latest.zip` into `C:\SomeDir\bin\`
+* download [Windows version of bison and flex](https://github.com/lexxmark/winflexbison/releases/download/v2.5.24/win_flex_bison-2.5.24.zip)
+* if your OpenM++ checkout folder is: `C:\SomeDir\` then unzip `win_flex_bison-2.5.24.zip` into `C:\SomeDir\bin\`
+
+To check bison and flex version type following commands with current directory `C:\SomeDir\bin\`:
+```
+win_bison --version
+win_flex --version
+```
+
+Expected output:
+```
+bison (GNU Bison) 3.7.4
+flex 2.6.4
+```
 
 **MacOS Bison:**
 
