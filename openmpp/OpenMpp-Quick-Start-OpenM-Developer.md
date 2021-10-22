@@ -16,18 +16,20 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 ### Build on Linux
 
 Tested platforms:
-* Debian 10, MX Linux 19, Ubuntu 20.04, RedHat (CentOS) 8
+* Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04
+* RedHat (CentOS) 8 supported up to openM++ release 05 October 2021, v1.9.2, next supported RedHat (RockyLinux) version is 9
 * g++ >= 8.3
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
 * (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)
 
-It is not supported, but may also work on older versions, for example Ubuntu 18.04 and RedHat 7 with with devtolset-7 module enabled.
+It is not supported, but may also work on older versions, for example Ubuntu 18.04.
 
 Check your `g++ --version`:
 ```
-g++ (Debian 8.3.0-6) 8.3.0
-g++ (Ubuntu 9.3.0-10ubuntu2) 9.3.0
-g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
+g++ (Debian 8.3.0-6) 8.3.0                 # Debian 10 and MX Linux 19
+g++ (Debian 10.2.1-6) 10.2.1 20210110      # Debian 11 and MX Linux 21
+g++ (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0   # Ubuntu 20.04
+g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8 and CentOS 8
 ```
 
 To build **debug version** of openM++:
@@ -151,7 +153,7 @@ GNU Make 3.81
 
 bison --version
 ....
-bison (GNU Bison) 2.7.12-4996
+bison (GNU Bison) 3.8.2
 
 sqlite3 --version
 ....

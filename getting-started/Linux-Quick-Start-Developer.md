@@ -14,14 +14,15 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 ### Build on Linux
 
 Tested platforms:
-* Debian 10, MX Linux 19, Ubuntu 20.04, RedHat (CentOS) 8
+* Debian 10, MX Linux 19, Ubuntu 20.04
+* RedHat (CentOS) 8 supported up to openM++ release 05 October 2021, v1.9.2, next supported RedHat (RockyLinux) version is 9
 * g++ >= 8.3
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
 * (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)
 
 It is also occasionally tested on openSUSE, Mint, Manjaro, Solus and others.
 
-It is not supported, but may also work on older versions, for example Ubuntu 18.04 and RedHat 7 with with devtolset-7 module enabled.
+It is not supported, but may also work on older versions, for example Ubuntu 18.04.
 
 #### Build on Ubuntu 20.04
 
