@@ -110,14 +110,14 @@ One way of doing it is to rebuild bison from sources:
 curl -o bison-src.tar.gz https://ftp.gnu.org/gnu/bison/bison-3.7.5.tar.gz
 tar -xzf bison-src.tar.gz
 cd bison-3.7.5
-./configure --prefix=/home/my-home-dir/bison
+./configure --prefix=${HOME}/bison
 make
 make install
 ```
 In order to use a newer version of bison export it to your environment:
 ```bash
-export PATH=/home/my-home-dir/bison/bin:${PATH}
-export LDFLAGS="-L/home/my-home-dir/bison/lib ${LDFLAGS}"
+export PATH=${HOME}/bison/bin:${PATH}
+export LDFLAGS="-L${HOME}/bison/lib ${LDFLAGS}"
 ```
 To verify result do `bison --version`, expected output:
 ```
