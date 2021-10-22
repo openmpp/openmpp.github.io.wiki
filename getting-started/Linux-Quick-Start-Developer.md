@@ -14,8 +14,7 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 ### Build on Linux
 
 Tested platforms:
-* Debian 10, MX Linux 19, Ubuntu 20.04
-* RedHat (CentOS) 8 supported up to openM++ release 05 October 2021, v1.9.2, next supported RedHat (RockyLinux) version is 9
+* Debian 10, MX Linux 19, Ubuntu 20.04, RedHat (CentOS) 8
 * g++ >= 8.3
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
 * (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)

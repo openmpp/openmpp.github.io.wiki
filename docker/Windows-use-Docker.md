@@ -104,13 +104,13 @@ Environment variables to control `build-zip: OM_MSG_USE, MODEL_DIRS`
 
 To customize build you can change any of build scripts inside of $HOME/build directory:
 ```
-C:\my\build\build-all.bat     # rebuild entire openM++ and create openmpp_centos_YYYYMMDD.tar.gz archive
+C:\my\build\build-all.bat     # rebuild entire openM++ and create openmpp_win_YYYYMMDD.tar.gz archive
 C:\my\build\build-openm.bat   # rebuild entire openM++ runtime libraries and compiler
 C:\my\build\build-models.bat  # rebuild openM++ models specified by MODEL_DIRS
 C:\my\build\build-go.bat      # rebuild Go oms web-service and dbcopy utility
 C:\my\build\build-r.bat       # rebuild openMpp R package
 C:\my\build\build-ui.bat      # rebuild openM++ UI
-C:\my\build\build-zip.bat     # create openmpp_centos_YYYYMMDD.zip archive
+C:\my\build\build-zip.bat     # create openmpp_win_YYYYMMDD.zip archive
 ```
 
 To open cmd command prompt or Perl command prompt:

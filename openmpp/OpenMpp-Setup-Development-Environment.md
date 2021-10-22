@@ -2,8 +2,7 @@
 
 Your development and runtime environment must meet following:
 * OS: 64 or 32 bits version of:
-  * Linux (tested): Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04
-  * RedHat (CentOS) 8 supported up to openM++ release 05 October 2021, v1.9.2, next supported RedHat (RockyLinux) version is 9
+  * Linux (tested): Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat (CentOS) 8
   * Windows (tested): 10, 7, 2016
   * MacOS 10.15 Catalina and 11.1+ Big Sur, including new Apple Arm64 CPU (a.k.a. M1)
 
@@ -99,8 +98,37 @@ Expected output:
 bison (GNU Bison) 3.3.2  # Debian 10 and MX Linux 19
 bison (GNU Bison) 3.5.1  # Ubuntu 20.04
 bison (GNU Bison) 3.7.5  # Debian 11 and MX Linux 21
-bison (GNU Bison) 3.0.4  # RedHat 8 and CentOS 8
+bison (GNU Bison) 3.0.4  # RedHat 8 and CentOS 8: this version is too OLD
 flex 2.6.4
+```
+
+**RedHat (CentOS) 8**
+
+You need a newer version of bison if you want to rebuild openM++ compiler (omc).
+One way of doing it is to rebuild bison from sources:
+```
+curl -o bison-src.tar.gz https://ftp.gnu.org/gnu/bison/bison-3.7.5.tar.gz
+tar -xzf bison-src.tar.gz
+cd bison-3.7.5
+./configure --prefix=/home/my-home-dir/bison
+make
+make install
+```
+In order to use a newer version of bison export it to your environment:
+```bash
+export PATH=/home/my-home-dir/bison/bin:${PATH}
+export LDFLAGS="-L/home/my-home-dir/bison/lib ${LDFLAGS}"
+```
+To verify result do `bison --version`, expected output:
+```
+bison (GNU Bison) 3.7.5
+```
+*Potential issue*: If `make` fail with error about missing `makeinfo` then you may need to install it from official RedaHat PowerTools repository:
+```
+dnf install dnf-plugins-core
+dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+dnf config-manager --set-enabled powertools
+dnf install texinfo
 ```
 
 **Windows:**

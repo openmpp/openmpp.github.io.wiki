@@ -16,8 +16,7 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 ### Build on Linux
 
 Tested platforms:
-* Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04
-* RedHat (CentOS) 8 supported up to openM++ release 05 October 2021, v1.9.2, next supported RedHat (RockyLinux) version is 9
+* Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat (CentOS) 8
 * g++ >= 8.3
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
 * (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)
@@ -37,6 +36,18 @@ To build **debug version** of openM++:
 git clone https://github.com/openmpp/main.git master
 cd master/openm/
 make
+cd ../models/
+make
+```
+
+**RedHat / CentOS 8**:
+If want to rebuild omc (OpenM++ compiler) then you will need `bison` version 3.3+ and `flex` 2.6+ installed,
+see details at: [Setup Development Environment](OpenMpp-Setup-Development-Environment).
+It is optional and you can avoid it by rebuilding only openM++ run-time libararies:
+```
+git clone https://github.com/openmpp/main.git master
+cd master/openm/
+make libopenm
 cd ../models/
 make
 ```
