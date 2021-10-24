@@ -22,7 +22,7 @@ Attributes like `time` or `age` which undergo unobserved changes between events 
 Another example of a time-like attribute is the identity attribute 
 
 ```cpp
-logical first6months = (age <= 0.5);
+bool first6months = (age <= 0.5);
 ```
 
 Logically, the attribute `first6months` changes value when `age` is exactly equal to 0.5.  However, unless there is an event which occurs precisely at that moment, the transition of `first6months` from `true` to `false` will not be observed when it logically occurs.  For example, if the first event in the entity occurs at age 1.0, the value of `first6months` will become `false` at that time, but the transition of `first6months` from `true` to `false` at age 0.5 will not have been noted at the time it logically occurred.
@@ -36,7 +36,7 @@ bool is_alive = {true);
 
 is event-like.  It has initial value `true` and changes to `false` when the `Mortality` event occurs (code not shown).
 
-All self-scheduling attributes are event-like because they schedule an internal event at appropriate times.  For example, self_scheduling_int(age) is an event-like attribute with value equal to integer age of the entity.  It is event-like because it schedules an internal event when `age` will attain its next integer value.
+All self-scheduling attributes are event-like because they schedule an internal event at appropriate times.  For example, `self_scheduling_int(age)` is an event-like attribute with value equal to integer age of the entity.  It is event-like because it schedules an internal event when `age` will attain its next integer value.
 
 A derived attribute which observes a time-like attribute may be event-like.  For example, the derived attribute
 
@@ -44,7 +44,7 @@ A derived attribute which observes a time-like attribute may be event-like.  For
 value_at_first_entrance(is_alive, false, age)
 ```
 
-which records age at death is event-like because it observes the value of age when is_alive transitions to false during the Mortality event.
+which records age at death is event-like because it observes the value of `age` when `is_alive` transitions to `false` during the Mortality event.
 
 The OpenM++ compiler deduces whether an attribute is event-like or time-like from the model specification.
 
@@ -75,7 +75,7 @@ Logically, this table should sum the value 0.5 for each entity which survives to
 
 For situation 2, consider a modified version of this table which uses the time-like attribute `first6months` as a dimension instead of as a filter.  The total duration in the table would be correct, but it would be misclassified between the two cells in the table.
 
-For situation 3, consider if the time-like attribute `first6months` is used in an event time function, as follows.  Assume that the model implements a first tranche of vaccination when an infant is 6 months old.  Model code in the time function of the `ChildVaccination` event might include a statement like
+For situation 3, consider if the time-like attribute `first6months` is used in an event time function.  Assume that the model implements a first tranche of vaccination when an infant is 6 months old.  Model code in the time function of the `ChildVaccination` event might include a statement like
 
 ```cpp
 if (!vaccinated && !first6months) return WAIT(0);
@@ -106,7 +106,7 @@ Simulation error: Attempt to access the time-like attribute age
  with combined seed 1
 ```
 
-*Modgen-specific*: In Modgen parlance a time-like attribute is called a continuously-updated state (CUS).  Modgen issues an error message at build time for situations 1 and 2.  Modgen attempts to detect situation 3 at build time, by prohibiting some types of C++ code (including links/pointers) in event time functions, and by scanning event time functions for any symbol which has the same name as an attribute.  The OpenM++ design takes a different approach, instead imposing no restrictions on model C++ code, and detecting situation 3 directly at run-time.
+*Modgen-specific*: In Modgen parlance a time-like attribute is called a continuously-updated state (CUS).  Modgen issues an error message at build time for situations 1 and 2.  Modgen attempts to detect situation 3 at build time, by prohibiting some types of C++ code (including links/pointers) in event time functions, and by scanning event time functions for any symbol which has the same name as an attribute.  The OpenM++ design takes a different approach, instead imposing no restrictions on model C++ code and detecting situation 3 directly at run-time.
 
 [[back to topic contents]](#topic-contents)
 
