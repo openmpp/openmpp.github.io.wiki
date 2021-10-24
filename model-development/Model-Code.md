@@ -6,6 +6,7 @@ This topic contains general information about the source code of an OpenM++ mode
 * [Language Reference](topic-placeholder) **forthcoming content**
 * [Framework Library](topic-placeholder) **forthcoming content**
 * [Function Library](topic-placeholder) **forthcoming content**
+* [Time-like Attributes](time-like-attributes) Time-like and event-like attributes
 * [Entity attributes in C++](entity-attributes-in-c++)
 * [Symbol naming conventions](topic-placeholder) **forthcoming content**
 * *Modgen-specific*: [Cross-compatible models](topic-placeholder) **forthcoming content**
