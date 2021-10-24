@@ -6,8 +6,8 @@ This topic describes the distinction between event-like and time-like attributes
 * [Model Code](model-code)
 
 #### Topic contents
-* [Time-like and event-like attributes](#Time--like-and-event--like-attributes): Definitions and examples
-* [Potential issues](#Potential-issues): How time-like attributes could violate the model specification
+* [Time-like and event-like attributes](#Time-like-and-event-like-attributes): Definitions and examples
+* [Potential issues](#potential-issues): How time-like attributes could violate the model specification
 * [Protection against potential issues](#protection-against-potential-issues): How OpenM++ protects against these issues
 * [Disabling protection](#disabling-protection): How to disable OpenM++ run-time protection
 
@@ -48,7 +48,7 @@ which records age at death is event-like because it observes the value of age wh
 
 [[back to topic contents]](#topic-contents)
 
-### Potential issues with time-like attributes
+### Potential issues
 
 There are three situations where use of a time-like attribute could violate the model specification and produce unexpected or incorrect model results.
 
