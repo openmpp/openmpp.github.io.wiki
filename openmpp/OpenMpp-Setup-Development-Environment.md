@@ -2,7 +2,7 @@
 
 Your development and runtime environment must meet following:
 * OS: 64 or 32 bits version of:
-  * Linux (tested): Debian 10, MX Linux 19+, Ubuntu 20.04, RedHat / CentOS 8
+  * Linux (tested): Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat (CentOS) 8
   * Windows (tested): 10, 7, 2016
   * MacOS 10.15 Catalina and 11.1+ Big Sur, including new Apple Arm64 CPU (a.k.a. M1)
 
@@ -12,7 +12,7 @@ Your development and runtime environment must meet following:
   * g++ 8.3+
   * Visual Studio 2019 or 2017 (VS 2017 not supported but may work), including Community Edition
   * Xcode 11.2+
-* (optional) if want to compile omc (openM++ compiler):
+* (optional) if want to build omc (openM++ compiler) from sources:
   * bison 3.3+ and flex 2.6+
 * (optional) it is recommended to have MPI installed on your local machine or in your HPC cluster:
   * Linux (tested): OpenMPI 1.6+
@@ -28,9 +28,10 @@ Optional development tools:
 
 **Linux:** To check g++ version type: `g++ --version`, expected output:
 ```
-g++ (Debian 8.3.0-6) 8.3.0
-g++ (Ubuntu 9.3.0-10ubuntu2) 9.3.0
-g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
+g++ (Debian 8.3.0-6) 8.3.0                 # Debian 10 and MX Linux 19
+g++ (Debian 10.2.1-6) 10.2.1 20210110      # Debian 11 and MX Linux 21
+g++ (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0   # Ubuntu 20.04
+g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8 and CentOS 8
 ```
 
 **MacOS:** To check c++ version type: `clang --version` or `g++ --version`, expected output:
@@ -94,8 +95,40 @@ flex --version
 
 Expected output:
 ```
-bison (GNU Bison) 3.3.2
+bison (GNU Bison) 3.3.2  # Debian 10 and MX Linux 19
+bison (GNU Bison) 3.5.1  # Ubuntu 20.04
+bison (GNU Bison) 3.7.5  # Debian 11 and MX Linux 21
+bison (GNU Bison) 3.0.4  # RedHat 8 and CentOS 8: this version is too OLD
 flex 2.6.4
+```
+
+**RedHat (CentOS) 8**
+
+You need a newer version of bison if you want to rebuild openM++ compiler (omc).
+One way of doing it is to rebuild bison from sources:
+```
+curl -o bison-src.tar.gz https://ftp.gnu.org/gnu/bison/bison-3.7.5.tar.gz
+tar -xzf bison-src.tar.gz
+cd bison-3.7.5
+./configure --prefix=${HOME}/bison
+make
+make install
+```
+In order to use a newer version of bison export it to your environment:
+```bash
+export PATH=${HOME}/bison/bin:${PATH}
+export LDFLAGS="-L${HOME}/bison/lib ${LDFLAGS}"
+```
+To verify result do `bison --version`, expected output:
+```
+bison (GNU Bison) 3.7.5
+```
+*Potential issue*: If `make` fail with error about missing `makeinfo` then you may need to install it from official RedaHat PowerTools repository:
+```
+dnf install dnf-plugins-core
+dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+dnf config-manager --set-enabled powertools
+dnf install texinfo
 ```
 
 **Windows:**
@@ -117,70 +150,35 @@ flex 2.6.4
 
 **MacOS Bison:**
 
-Bison version included in MacOS `bison (GNU Bison) 2.7` released in 2006 and too old for openM++.
-You can install bison 2.7 from:
-* from HomeBrew
-* from source code with Macports patch
+Bison version included in MacOS `bison (GNU Bison) 2.3` released in 2006 and too old for openM++.
+You can install bison 3.8 from [HomeBrew](https://brew.sh/) or from (MacPorts)[https://www.macports.org/]
 
 **MacOS Bison from HomeBrew:**
 
-* install bison version >= 2.6 and <= 3.5, it can be done by HomeBrew:
 * install HomeBrew from GUI terminal:
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```
-* install bison 2.7 using HomeBrew:
+* install bison 3.8 using HomeBrew:
 ```
-brew install bison@2.7
+brew install bison@3.8
 ```
-* export bison 2.7, you may also want to add it into your .zprofile:
+* export bison, you may also want to add it into your .zprofile:
 if MacOS on Intel CPU:
 ```
-export PATH="/usr/local/opt/bison@2.7/bin:${PATH}"
-export LDFLAGS="-L/usr/local/opt/bison@2.7/lib ${LDFLAGS}"
+export PATH="/usr/local/opt/bison/bin:$PATH"
+export LDFLAGS="-L/usr/local/opt/bison/lib ${LDFLAGS}"
 ```
 if MacOS on Apple Arm64 CPU (a.k.a. M1):
 ```
-export PATH="/opt/homebrew/opt/bison@2.7/bin:${PATH}"
-export LDFLAGS="-L/opt/homebrew/opt/bison@2.7/lib ${LDFLAGS}"
+export PATH="/opt/homebrew/opt/bison/bin:${PATH}"
+export LDFLAGS="-L/opt/homebrew/opt/bison/lib ${LDFLAGS}"
 ```
 * verify bison version
 ```
 bison --version
 ....
-bison (GNU Bison) 2.7.12-4996
-```
-
-**MacOS Bison from source code:**
-
-* download and unpack bison sources:
-```
-curl -L -o bison-2.7.1.tar.gz https://ftp.gnu.org/gnu/bison/bison-2.7.1.tar.gz
-tar xzf bison-2.7.1.tar.gz
-cd bison-2.7.1
-```
-* patch lib/vasnprintf.c for MacOS:
-```
-curl -L -o secure_snprintf.patch https://raw.githubusercontent.com/macports/macports-ports/b76d1e48dac/editors/nano/files/secure_snprintf.patch
-patch -p0 < ./secure_snprintf.patch
-```
-* make and install bison into $HOME/bison:
-```
-mkdir ~/bison
-./configure --prefix=${HOME}/bison
-make
-make install
-```
-* export bison 2.7, you may also want to add it into your .zprofile:
-```
-export PATH="${HOME}/bison/bin:${PATH}"
-export LDFLAGS="-L${HOME}/bison/lib ${LDFLAGS}"
-```
-* verify bison version
-```
-bison --version
-....
-bison (GNU Bison) 2.7. ...
+bison (GNU Bison) 3.8.2
 ```
 
 ### Install MPI

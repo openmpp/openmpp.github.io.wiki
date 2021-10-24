@@ -21,7 +21,7 @@ Tested platforms:
 
 It is also occasionally tested on openSUSE, Mint, Manjaro, Solus and others.
 
-It is not supported, but may also work on older versions, for example Ubuntu 18.04 and RedHat 7 with with devtolset-7 module enabled.
+It is not supported, but may also work on older versions, for example Ubuntu 18.04.
 
 #### Build on Ubuntu 20.04
 
