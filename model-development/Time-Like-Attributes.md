@@ -13,7 +13,7 @@ This topic describes the distinction between event-like and time-like attributes
 
 ### Time-like and event-like attributes
 
-An OpenM++ simulation consists of a sequence of events which change values of attributes when events occur.
+An OpenM++ simulation consists of a sequence of events which change values of attributes when the events occur.
 Attributes are observed only at events, not between events.
 Some attributes, however, can undergo unobserved changes between events.
 An example is the built-in attribute `time`, which changes continuously between events, even though it is observed only when events occur.
@@ -25,13 +25,13 @@ Another example of a time-like attribute is the identity attribute
 logical first6months = (age <= 0.5);
 ```
 
-Logically, the attribute `first6months` changes value when `age` is exactly equal to `0.5`.  However, unless there is an event which occurs precisely at that moment, the transition of `first6months` from `true` to `false` will not be observed when it logically occurs.  For example, if the first event in the entity occurs at age 1.0, the value of `first6months` will become `false` at that time, but the transition of `first6months` from `true` to `false` at age 0.5 will not have been noted at the time it logically occurred.
+Logically, the attribute `first6months` changes value when `age` is exactly equal to 0.5.  However, unless there is an event which occurs precisely at that moment, the transition of `first6months` from `true` to `false` will not be observed when it logically occurs.  For example, if the first event in the entity occurs at age 1.0, the value of `first6months` will become `false` at that time, but the transition of `first6months` from `true` to `false` at age 0.5 will not have been noted at the time it logically occurred.
 
 An attribute which changes only at events is called *event-like*.
 For example, the attribute
 
 ```cpp
-logical is_alive = {true);
+bool is_alive = {true);
 ```
 
 is event-like.  It has initial value `true` and changes to `false` when the `Mortality` event occurs (code not shown).
@@ -45,6 +45,9 @@ value_at_first_entrance(is_alive, false, age)
 ```
 
 which records age at death is event-like because it observes the value of age when is_alive transitions to false during the Mortality event.
+
+The OpenM++ compiler deduces whether an attribute is event-like or time-like from the model specification.
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -72,7 +75,7 @@ Logically, this table should sum the value 0.5 for each entity which survives to
 
 For situation 2, consider a modified version of this table which uses the time-like attribute `first6months` as a dimension instead of as a filter.  The total duration in the table would be correct, but it would be misclassified between the two cells in the table.
 
-For situation 3, consider what can happen if the time-like attribute `first6months` is used in an event time function.  Assume that the model implements a first tranche of vaccination when an infant is 6 months old.  Model code in the time function of the `ChildVaccination` event might include a statement like
+For situation 3, consider if the time-like attribute `first6months` is used in an event time function, as follows.  Assume that the model implements a first tranche of vaccination when an infant is 6 months old.  Model code in the time function of the `ChildVaccination` event might include a statement like
 
 ```cpp
 if (!vaccinated && !first6months) return WAIT(0);
@@ -83,9 +86,6 @@ to trigger the `ChildVaccination` event when the child is 6 months old.  However
 [[back to topic contents]](#topic-contents)
 
 ### Protection against potential issues
-
-The OpenM++ compiler determines whether an attribute is event-like or time-like from the model specification.
-
 
 OpenM++ identifies situations 1 and 2 at build time and issues an error message like 
 
