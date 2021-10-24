@@ -6,17 +6,16 @@ This topic describes the distinction between event-like and time-like attributes
 * [Model Code](model-code)
 
 #### Topic contents
-* [Time-like and event-like attributes](#Time--like-and-event--like-attributes) Definitions and examples
-* [Potential issues](#Potential-issues) How time-like attributes could violate the model specification
-* [Protection against potential issues](#protection-against-potential-issues) How OpenM++ protects against these issues
-* [Disabling protection](#disabling-protection) How to disable OpenM++ run-time protection
+* [Time-like and event-like attributes](#Time--like-and-event--like-attributes): Definitions and examples
+* [Potential issues](#Potential-issues): How time-like attributes could violate the model specification
+* [Protection against potential issues](#protection-against-potential-issues): How OpenM++ protects against these issues
+* [Disabling protection](#disabling-protection): How to disable OpenM++ run-time protection
 
-### Time-like vs. event-like attributes
+### Time-like and event-like attributes
 
-An OpenM++ simulation consists of a sequence of events and
-those events change the values of attributes when they occur.
-In the simulation, attributes are observed only at events, not between events.
-However some attributes, by their nature, can undergo unobserved changes between events.
+An OpenM++ simulation consists of a sequence of events which change values of attributes when they occur.
+Attributes are observed only at events, not between events.
+Some attributes, however, can undergo unobserved changes between events.
 An example is the built-in attribute `time`, which changes continuously between events, even though it is observed only when events occur.
 Attributes like `time` or `age` which undergo unobserved changes between events are called *time-like*.
 
