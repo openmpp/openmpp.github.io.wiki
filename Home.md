@@ -45,12 +45,7 @@ This section describes how to get OpenM++ installed and working on Windows, Linu
 
 Platform-independent information:
 
-* [Model Code](Model-Code): Home topic about the OpenM++ language and coding a model
-* [Interface Management](Interface-Management): Parameter and table display and control
-* [Test Models](Test-Models): The test_models utility to build, run, and compare model results
-* [Event Trace](Event-Trace): Probe a model run at the micro level
-* [Model Localization](Model-Localization): Translation of model messages
-* [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
+* [Nodel Development Topics](Model-Development-Topics): A list of topics related to model development in OpenM++
 
 Platform-specific information:
 

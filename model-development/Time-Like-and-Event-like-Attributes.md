@@ -1,4 +1,4 @@
-[Home](home) > [Attributes](Attributes) > Time-like Attributes
+[Home](home) > [Model Development Topics](Model-Development-Topics) > Time-like and Event-like Attributes
 
 This topic describes the distinction between event-like and time-like attributes, and forbidden uses of time-like attributes in model code.
 
