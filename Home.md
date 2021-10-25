@@ -45,7 +45,7 @@ This section describes how to get OpenM++ installed and working on Windows, Linu
 
 Platform-independent information:
 
-* [Nodel Development Topics](Model-Development-Topics): A list of topics related to model development in OpenM++
+* [Model Development Topics](Model-Development-Topics): A list of topics related to model development in OpenM++
 
 Platform-specific information:
 
