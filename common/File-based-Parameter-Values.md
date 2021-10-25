@@ -16,13 +16,13 @@ File-based parameter values are used by several OpenM++ components: build, run, 
 
 ### Introduction
 
-Subtopic 1 content.
+In several contexts, the value(s) of a parameter can be in a file whose name is the name of the  parameter followed by a suffix which indicates content and format.
 
 [[back to topic contents]](#topic-contents)
 
 ### How to use CSV or TSV files for input parameters values
 
-You can use CSV or TSV files to supply input parameters for you model. For example, if RiskPaths model has `SeparationDurationBaseline`parameter:
+You can use CSV or TSV files to supply input parameter values for your model. For example, if the RiskPaths model has the `SeparationDurationBaseline`parameter:
 ```cpp
 partition DISSOLUTION_DURATION	//EN Duration since union dissolution
 {
@@ -59,15 +59,15 @@ Il s'agit d'une valeur de paramètre pour la ligne de base de la durée de sépa
 Il s'agit d'un modèle d'échantillon de test et les données peuvent ne pas être exactes.
 ```
 
-Following rules applied to parameter CSV or TSV files:
-* file name must same as parameter name, which is `SeparationDurationBaseline` in example above
+The following rules are applied to parameter CSV or TSV files:
+* file name must be the same as parameter name, which is `SeparationDurationBaseline` in example above
 * it can be parameter.csv with comma-separated values or parameter.tsv with tab-separated values
 * if dimension item name or parameter value contains comma then it must be "quoted"
 * header line of the file must contain dimension names and "param_value", for example: `dim0,otherDim,dim3,param_value`
 * (optional) if parameter has multiple sub-values then header line must start with "sub_id" (see example below)
-* if scenario directory contains some .dat file with parameter values and also ParameterName.csv then CSV values do override .dat values. That allow you to quickly adjust parameters values by simply dropping CSV files into scenario directory without changing any .dat files.
+* if scenario directory contains some .dat file with parameter values and also ParameterName.csv then CSV values do override .dat values. That allows you to quickly adjust parameters values by simply dropping CSV files into scenario directory without changing any .dat files.
 
-Following formats of CSV or TSV files supported:
+The following formats of CSV or TSV files are supported:
 
 * CSV or TSV file with dimension(s) and parameter value(s)
 * CSV or TSV file with dimension(s) and multiple parameter sub-values

@@ -3,9 +3,14 @@ It consists mostly of links to other topics, organized into sections.
 For a brief description of what OpenM++ can bring to a micro-simulation or agent-based modelling project please see the
 [Features](#features) section.  Our [Glossary](glossary) contains brief explanations of some of the terms used in this wiki.
 
+#### Quick links
+* [Table of Contents](Table-of-Contents)
+* [Glossary](Glossary)
+* [Contact us](#contact-us)
+
 #### Contents
 
-* [Introduction](#introduction)
+* [Introduction to OpenM++](#introduction-to-openm)
 * [Getting started](#getting-started)
 * [Model development](#model-development)
 * [Model use](#model-use)
@@ -18,7 +23,7 @@ For a brief description of what OpenM++ can bring to a micro-simulation or agent
 * *for programmers:* [OpenM++ source code](#openm-source-code)
 * [Contact us](#contact-us)
 
-### Introduction
+### Introduction to OpenM++
 
 OpenM++ is an open source platform to develop, use, and deploy micro-simulation or agent-based models.
 OpenM++ was designed to enable non-programmers to develop simple or complex models.
