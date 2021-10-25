@@ -1,4 +1,4 @@
-[Home](home) > **Event Trace**
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Event Trace**
 
 This topic describes a model developer feature to output detailed human-readable information on the time evolution of individual entities in a run.
  

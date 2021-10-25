@@ -1,3 +1,22 @@
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **OpenM++ compiler arguments and options**
+
+This topic documents the arguments and options of the OpenM++ compiler (omc).  These arguments and options are normally used indirectly by build system components shipped with OpenM++ for the supported development environments.
+
+#### Related topics
+* [Model Code](model-code)
+
+#### Topic contents
+* [Overview](#overview)
+
+How to use CSV or TSV files for input parameters values
+CSV (or TSV) file with dimension(s) and parameter value(s)
+CSV or TSV files with IDs as dimension(s) items
+CSV (or TSV) file with dimension(s) and multiple parameter sub-values
+CSV or TSV files with IDs as dimension(s) items
+CSV or TSV file with parameter values only
+
+* [Omc ini-file options](#omc-ini-file-options)
+
 ### Overview
 
 There are a number of options which control model compilation and publishing.  The most frequently used are:
@@ -64,6 +83,8 @@ Above command will create two input sets of parameters:
 * scenario `Other` from *.csv, *.tsv and *.md files in `../parameters/other/dir`
 
 Please notice: additional scenario directory can contain only CSV or TSV and Markdown files and not .dat or .odat files.
+
+[[back to topic contents]](#topic-contents)
 
 ### How to use CSV or TSV files for input parameters values
 
@@ -345,3 +366,5 @@ LogNoMsgTime     = true       ; if true then do not prefix log messages with dat
 ; LogSql           = false    ; debug only: log sql statements (reserved, but not used by omc)
 
 ```
+
+[[back to topic contents]](#topic-contents)

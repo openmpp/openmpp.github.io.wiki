@@ -1,3 +1,15 @@
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Localization**
+
+This topic describes how to provide translations for model-specific run-time messages.
+
+#### Related topics
+* [Multilingual Support](topic-placeholder) **forthcoming content**
+
+#### Topic contents
+* [Quick start](#quick-start)
+* [How model finds translated message](#how-model-finds-translated-message)
+* [Model developer: How to mark strings for translation in model code](model-developer-how-to-mark-strings-for-translation-in-model-code)
+
 ### Quick Start
 
 You can provide translated messages for your model by editing `modelName.message.ini` 
@@ -39,6 +51,8 @@ Run %d = Exécution: %d
 ```
 
 If translation the same as original message you can exclude it, e.g.: `Model = Model` is not required.
+
+[[back to topic contents]](#topic-contents)
 
 ### How model finds translated message
 
@@ -82,6 +96,8 @@ Then result would look like:
 2014-03-17 17:14:24.0179 Fini.
 ```
 
+[[back to topic contents]](#topic-contents)
+
 ### Model developer: How to mark strings for translation in model code
 
 Omc model compiler automatically include first `"const char *"` argument of
@@ -124,3 +140,5 @@ WriteDebugLogEntry(NO_LT"{1, 2, 3, 4}");
 WriteDebugLogEntry(NO_LT"------------");
 ```
 Please use `NO_LT` macro to disable unnecessary translation.
+
+[[back to topic contents]](#topic-contents)

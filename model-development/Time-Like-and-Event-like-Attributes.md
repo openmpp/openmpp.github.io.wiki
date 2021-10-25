@@ -1,4 +1,4 @@
-[Home](home) > [Model Development Topics](Model-Development-Topics) > Time-like and Event-like Attributes
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Time-like and Event-like Attributes**
 
 This topic describes the distinction between event-like and time-like attributes, and forbidden uses of time-like attributes in model code.
 
@@ -47,7 +47,6 @@ value_at_first_entrance(is_alive, false, age)
 which records age at death is event-like because it observes the value of `age` when `is_alive` transitions to `false` during the Mortality event.
 
 The OpenM++ compiler deduces whether an attribute is event-like or time-like from the model specification.
-
 
 [[back to topic contents]](#topic-contents)
 

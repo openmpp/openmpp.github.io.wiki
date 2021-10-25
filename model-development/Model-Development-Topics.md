@@ -1,6 +1,6 @@
 [Home](home) > **Model Development Topics**
 
-This topic contains links to development topics which have not yet been incorporated into a comprehensive hierarchy.  The list is organized alphabetically.
+This topic contains links to development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
 
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Interface Management](Interface-Management): Parameter and table display and control

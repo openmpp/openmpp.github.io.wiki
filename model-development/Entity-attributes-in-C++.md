@@ -1,4 +1,4 @@
-[Home](home) > [Model Code](model-code) > **Entity attributes in C++**
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Entity attributes in C++**
 
 This topic contains detailed information about specific C++ compiler errors you may encounter in C++ model code which uses entity attributes, eg the `age` attribute of a `Person` entity.  This topic describes the situations which can cause these specific C++ error messages and how to address them in model code.
 
