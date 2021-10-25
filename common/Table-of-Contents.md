@@ -1,8 +1,5 @@
 [Home](home) > **Table of Contents**
 
-#### Related topics
-* [Glossary](Glossary)
-
 #### Table of Contents
 
 * [Features](Home#features)

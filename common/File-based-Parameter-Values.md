@@ -1,7 +1,7 @@
-[Home](home) > [Shared Topics](shared-topics) > **File-based Parameter Values**
+[Home](home) > [Common Topics](common-topics) > **File-based Parameter Values**
 
 This topic describes how parameter values can be represented in files in OpenM++.
-File-based parameter values are used by several OpenM++ components: build, run, UI, scripting, import, export, etc.
+File-based parameter values are used by several OpenM++ components including build, run, UI, scripting, import, export.
 
 #### Related topics
 * [Model Code](model-code)
