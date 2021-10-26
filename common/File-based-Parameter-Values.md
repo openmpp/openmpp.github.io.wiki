@@ -194,8 +194,9 @@ In this format the file contains only parameter value(s) without dimensions, for
   0.5,
   0.6, 0.7
 ```
-* Please notice file naming convention: `ParameterName.value.csv` or `ParameterName.value.tsv`
-* Parameter values order in the file is must be exactly the same as it is in .dat file.
-* Also, similar to c++ initialization and parameter.dat format, any number of values may be given on each line.
+* Please note the file naming convention: `ParameterName.value.csv` or `ParameterName.value.tsv`
+* Values in the file must be ordered according to the dimension order in the parameter declaration, ie the same order as in a .dat file.
+* Any number of values may be given on each line.
+* Each pair of values must be separated by a comma, including the last value on a line and the first value on the subsequent line.
 
 [[back to topic contents]](#topic-contents)
