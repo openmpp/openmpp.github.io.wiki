@@ -1,3 +1,13 @@
+[Home](home) > [Common Topics](common-topics) > **OpenM++ ini Files**
+
+OpenM++ components can use ini files to specify options.
+This topic describes how these ini files are structured.
+
+#### Related topics
+* [model run ini file](model-run-ini-file) options](Model-Run-Options-and-ini-file#openm-ini-file-run-options)
+* [omc ini file options](Omc-Run-Options#omc-ini-file-options)
+
+
 ### OpenM++ ini-file format
 
 OpenM++ ini-files are similar to other well-known implementations of ini-files.

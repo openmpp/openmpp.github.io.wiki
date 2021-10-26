@@ -1,11 +1,10 @@
 [Home](home) > [Common Topics](common-topics) > **File-based Parameter Values**
 
-This topic describes how parameter values can be represented in files in OpenM++.
+This topic describes how parameter values can be be represented in files in OpenM++.
 File-based parameter values are used by several OpenM++ components including build, run, UI, scripting, import, export.
 
 #### Related topics
-* [model run ini file options](Model-Run-Options-and-ini-file#openm-ini-file-run-options)
-* [omc ini file options](Omc-Run-Options#omc-ini-file-options)
+* *Modgen-specific*: [CsvToDat utility](CsvToDat-Utility): Command-line utility to convert CSV parameters to DAT format
 
 #### Topic contents
 * [Introduction](#introduction)
@@ -17,7 +16,22 @@ File-based parameter values are used by several OpenM++ components including bui
 
 ### Introduction
 
-In several contexts, the value(s) of a parameter can be in a file whose name is the name of the  parameter followed by a suffix which indicates content and format.
+In several contexts, the value(s) of a parameter can be in a file whose name is the name of the  parameter followed by a suffix which indicates content and format.  
+
+For example, if a file named `AgeBaselinePreg1.csv` is present in the folder `RiskPaths/parameters/Default', it will be used by the OpenM++ compiler to provide values for that parameter when publishing the Default scenario when the model is built.
+
+The suffix of the file indicates how the contents of the file are interpreted, as follows:
+
+File suffix     | Meaning
+--------------- | ----------
+.csv            | Comma-separated values (CSV) with header and dimension values, one value per line
+.tsv            | Tab-separated values (TSV) with header and dimension values, one value per line
+.id.csv         | CSV with header and dimension values as 0-based ID's
+.id.tsv         | TSV with header and dimension values as 0-based ID's
+.value.csv      | CSV with values only (no header or dimension values)
+.value.tsv      | TSV with values with (no header or dimension values)
+
+The header line contains the column names of indices as specified in the parameter declaration in model code. The header line can optionally start with an initial column named `sub_id`.  If so, the first value in each line is the 0-based index of the replicate (aka sub, subsample, member).
 
 [[back to topic contents]](#topic-contents)
 
@@ -66,14 +80,14 @@ The following rules are applied to parameter CSV or TSV files:
 * if dimension item name or parameter value contains comma then it must be "quoted"
 * header line of the file must contain dimension names and "param_value", for example: `dim0,otherDim,dim3,param_value`
 * (optional) if parameter has multiple sub-values then header line must start with "sub_id" (see example below)
-* if scenario directory contains some .dat file with parameter values and also ParameterName.csv then CSV values do override .dat values. That allows you to quickly adjust parameters values by simply dropping CSV files into scenario directory without changing any .dat files.
+* if the scenario directory contains a .dat file with values for ParameterName and also a file named ParameterName.csv the CSV values will override the .dat values.
 
 The following formats of CSV or TSV files are supported:
 
 * CSV or TSV file with dimension(s) and parameter value(s)
 * CSV or TSV file with dimension(s) and multiple parameter sub-values
 * CSV or TSV files with IDs as dimension(s) items
-* CSV or TSV file with parameter values only, without dimensions
+* CSV or TSV file with parameter values only, without dimensions (omc only)
 
 Subsequent sub-topics describe each in turn, with examples.
 
@@ -167,12 +181,14 @@ Please notice file naming convention: `ParameterName.id.csv` or `ParameterName.i
 
 #### CSV or TSV file with parameter values only
 
-File conatin only paramete value(s) without dimensions, for example SeparationDurationBaseline.value.csv:
+This format is only supported for parameters read at build time by the OpenM++ compiler (omc).
+
+In this format the file contains only parameter value(s) without dimensions, for example `SeparationDurationBaseline.value.csv`:
 ```
   0.1995702, 0.1353028, 0.1099149, 0.0261186, 0.0456905
 ```
 
-GenderByYearRatio.value.csv:
+`GenderByYearRatio.value.csv`:
 ```
   0.1, 0.2, 0.2,
   0.5,
