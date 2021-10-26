@@ -149,7 +149,7 @@ sub_id, dim0,   dim1, param_value
 ```
 * Header line must start with "sub_id" in order to indicate presnse of sub values in parameter.csv file.
 * Sub value id's can be any integer values, for example: -1, 0, 4, 8, 12, 42. It must be integer but does not need to be positive or sequential.
-* Fist sub value id in CSV file considered as "default" sub value for that parameter.
+* The first sub value id in a CSV file is considered to be the "default" sub value for that parameter.
 
 [[back to topic contents]](#topic-contents)
 
@@ -196,6 +196,6 @@ In this format the file contains only parameter value(s) without dimensions, for
 ```
 * Please notice file naming convention: `ParameterName.value.csv` or `ParameterName.value.tsv`
 * Parameter values order in the file is must be exactly the same as it is in .dat file.
-* Also, similar to c++ initialization and parameter.dat file, it is not important how may values are or each line.
+* Also, similar to c++ initialization and parameter.dat format, any number of values may be given on each line.
 
 [[back to topic contents]](#topic-contents)
