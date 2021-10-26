@@ -2,15 +2,6 @@
 
 This topic contains general information about the source code of an OpenM++ model.  It describes model source code in broad terms, the contents of the model source code folder, and the Default scenario.  It also briefly outlines the build process which transforms model source code and a Default scenario into an executable and accompanying database.
 
-#### Related topics
-* [Language Reference](topic-placeholder) **forthcoming content**
-* [Framework Library](topic-placeholder) **forthcoming content**
-* [Function Library](topic-placeholder) **forthcoming content**
-* [Time-like Attributes](time-like-attributes) Time-like and event-like attributes
-* [Entity attributes in C++](entity-attributes-in-c++)
-* [Symbol naming conventions](topic-placeholder) **forthcoming content**
-* *Modgen-specific*: [Cross-compatible models](topic-placeholder) **forthcoming content**
-
 #### Topic contents
 * [Coding a model](#coding-a-model)
 * [Code folder and source files](#code-folder-and-source-files)
