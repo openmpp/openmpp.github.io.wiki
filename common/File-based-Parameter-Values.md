@@ -4,15 +4,16 @@ This topic describes how parameter values can be represented in files in OpenM++
 File-based parameter values are used by several OpenM++ components including build, run, UI, scripting, import, export.
 
 #### Related topics
-* [Model Code](model-code)
+* [model run ini file options](Model-Run-Options-and-ini-file#openm-ini-file-run-options)
+* [omc ini file options](Omc-Run-Options#omc-ini-file-options)
 
 #### Topic contents
 * [Introduction](#introduction)
 * [How to use CSV or TSV files for input parameters values](#how-to-use-csv-or-tsv-files-for-input-parameters-values)
-* [CSV or TSV file with dimension(s) and parameter value(s)](#csv-or-tsv-file-with-dimensions-and-parameter-values)
-* [CSV or TSV file with dimension(s) and multiple parameter sub-values](#csv-or-tsv-file-with-dimensions-and-multiple-parameter-sub-values)
-* [CSV or TSV files with IDs as dimension(s) items](#csv-or-tsv-files-with-ids-as-dimensions-items)
-* [CSV or TSV file with parameter values only](#csv-or-tsv-file-with-parameter-values-only)
+    * [CSV or TSV file with dimension(s) and parameter value(s)](#csv-or-tsv-file-with-dimensions-and-parameter-values)
+    * [CSV or TSV file with dimension(s) and multiple parameter sub-values](#csv-or-tsv-file-with-dimensions-and-multiple-parameter-sub-values)
+    * [CSV or TSV files with IDs as dimension(s) items](#csv-or-tsv-files-with-ids-as-dimensions-items)
+    * [CSV or TSV file with parameter values only](#csv-or-tsv-file-with-parameter-values-only)
 
 ### Introduction
 
@@ -78,7 +79,7 @@ Subsequent sub-topics describe each in turn, with examples.
 
 [[back to topic contents]](#topic-contents)
 
-### CSV (or TSV) file with dimension(s) and parameter value(s)
+#### CSV (or TSV) file with dimension(s) and parameter value(s)
 
 Dimension items must be supplied as item "names", similar to `partition DISSOLUTION_DURATION` above. Or take a look into another example of two-dimensional parameter:
 ```cpp
@@ -113,7 +114,7 @@ MALE,   2021, 0.7
 
 [[back to topic contents]](#topic-contents)
 
-### CSV (or TSV) file with dimension(s) and multiple parameter sub-values
+#### CSV (or TSV) file with dimension(s) and multiple parameter sub-values
 
 It can be used for uncertainty probabilistic analysis, file example:
 ```
@@ -138,7 +139,7 @@ sub_id, dim0,   dim1, param_value
 
 [[back to topic contents]](#topic-contents)
 
-### CSV or TSV files with IDs as dimension(s) items
+#### CSV or TSV files with IDs as dimension(s) items
 
 You can use dimension item ID instead of item names, for example SeparationDurationBaseline.id.csv:
 ```
@@ -164,7 +165,7 @@ Please notice file naming convention: `ParameterName.id.csv` or `ParameterName.i
 
 [[back to topic contents]](#topic-contents)
 
-### CSV or TSV file with parameter values only
+#### CSV or TSV file with parameter values only
 
 File conatin only paramete value(s) without dimensions, for example SeparationDurationBaseline.value.csv:
 ```
