@@ -276,6 +276,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [PATCH update workset parameter values (enum id's)](Oms-API-PATCH-update-workset-parameter-value-Ids)
     PATCH /api/model/:model/workset/:set/parameter/:name/new/value-id
 
+#### [PATCH update workset parameter(s) value notes](Oms-API-PATCH-update-workset-parameter-value-notes)
+    PATCH /api/model/:model/workset/:set/parameter-text
+
 #### [PUT copy parameter from model run into workset](Oms-API-PUT-copy-parameter-from-run)
     PUT /api/model/:model/workset/:set/copy/parameter/:name/from-run/:run
 
@@ -290,6 +293,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE model run](Oms-API-DELETE-run)
     DELETE /api/model/:model/run/:run
+
+#### [PATCH update run parameter(s) value notes](Oms-API-PATCH-update-run-parameter-value-notes)
+    PATCH /api/model/:model/run/:run/parameter-text
 
 
 ### Update Modeling Tasks
