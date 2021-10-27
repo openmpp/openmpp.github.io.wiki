@@ -1,7 +1,6 @@
-[Home](home) > [Model Development Topics](Model-Development-Topics) > **Interface Management**
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Parameter and Table Display and Content**
 
-This topic describes ways to structure a model's user interface to parameters and tables using statements in model code.
-It also describes how to trim down a model by removing parameters or tables without changing model logic.
+This topic describes how to control the display and content of parameters and tables using statements in model code.
 
 #### Related topics
 * [OpenM++ User Interface](ompp-ui-user-interface)
@@ -9,8 +8,9 @@ It also describes how to trim down a model by removing parameters or tables with
 
 #### Topic contents
 * [Parameter and table groups](#parameter-and-table-groups) Creating a hierarchical display of parameters and tables
-* [Dual interface](#dual-interface) Creating a user interface with simplified and detailed views
+* [Dual interface](#dual-interface) Creating a dual user interface with a simplified and detailed view
 * [Model trim down](#model-trim-down) Creating a trimmed down model by removing parameters and tables
+* [Derived parameters as tables](#derived-parameters-as-tables) Output derived parameters as tables
 
 ### Parameter and table groups
 
@@ -41,7 +41,6 @@ The `show` statement has the same syntax.  The `show` statement hides all parame
 `hide` and `show` should also not be confused with the run-time model options `Tables.Suppress` and `Tables.Retain` which specify a subset of tables for a model run.
 
 *Modgen-specific*: The Modgen `hide` syntax which surrounds arguments in parentheses is also supported.  Modgen `hide` functionality is similar but not equivalent to ompp `hide` functionality.  Modgen `hide` of a table suppresses it from the model, and is similar to the ompp `tables_suppress` statement.  Modgen `hide` of a parameter does not remove it, but instructs the UI to not display it.
-
 
 [[back to topic contents]](#topic-contents)
 
