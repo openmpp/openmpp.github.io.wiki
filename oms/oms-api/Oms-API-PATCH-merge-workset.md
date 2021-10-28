@@ -48,6 +48,7 @@ For example (test.json file):
   "ModelDigest": "_201208171604590148_",
   "Name": "modelOne_set2",
   "BaseRunDigest": "",
+  "IsCleanBaseRun": true,
   "IsReadonly": false,
   "Txt": [{
       "LangCode": "EN",
@@ -74,6 +75,9 @@ For example (test.json file):
   ]
 }
 ```
+
+Use `"IsCleanBaseRun": true` and `"BaseRunDigest": ""` if you want to update base run to empty `NULL` value.
+Use only `"BaseRunDigest": ""` if you do not want to update base run.
 
 Each parameter.csv part expected to be same as return of methods:
 * [GET parameter values from model run](Oms-API-GET-Run-Parameter-value)
