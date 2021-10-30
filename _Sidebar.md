@@ -174,7 +174,9 @@
 * [PATCH update workset parameter values (enum id's)](Oms-API-PATCH-update-workset-parameter-value-Ids)
 * [PATCH update workset parameter(s) value notes](Oms-API-PATCH-update-workset-parameter-value-notes)
 * [PUT copy parameter from model run into workset](Oms-API-PUT-copy-parameter-from-run)
+* [PATCH merge parameter from model run into workset](Oms-API-PATCH-merge-parameter-from-run)
 * [PUT copy parameter from workset to another](Oms-API-PUT-copy-parameter-from-workset)
+* [PATCH merge parameter from workset to another](Oms-API-PATCH-merge-parameter-from-workset)
 
 **Update Model Runs**
 	

@@ -1,4 +1,8 @@
-Copy parameter values and parameter value notes from model run into workset.
+Copy and insert new parameter values and parameter value notes from model run into workset.
+
+If parameter with that name already exist in workset then error returned.
+There is similar method [PATCH merge parameter from model run into workset](Oms-API-PATCH-merge-parameter-from-run)
+which does insert new or replace existing parameter.
 
 * Workset is a set of model input parameters (a.k.a. "scenario" input).
 * Workset can be used to run the model.

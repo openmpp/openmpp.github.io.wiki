@@ -282,8 +282,14 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [PUT copy parameter from model run into workset](Oms-API-PUT-copy-parameter-from-run)
     PUT /api/model/:model/workset/:set/copy/parameter/:name/from-run/:run
 
+#### [PATCH merge parameter from model run into workset](Oms-API-PATCH-merge-parameter-from-run)
+    PATCH /api/model/:model/workset/:set/merge/parameter/:name/from-run/:run
+
 #### [PUT copy parameter from workset to another](Oms-API-PUT-copy-parameter-from-workset)
     PUT /api/model/:model/workset/:set/copy/parameter/:name/from-workset/:from-set
+
+#### [PATCH merge parameter from workset to another](Oms-API-PATCH-merge-parameter-from-workset)
+    PATCH /api/model/:model/workset/:set/merge/parameter/:name/from-workset/:from-set
 
 
 ### Update Model Runs
