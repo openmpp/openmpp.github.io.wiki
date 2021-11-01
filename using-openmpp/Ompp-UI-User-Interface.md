@@ -31,6 +31,6 @@ Your feedback on the openM++ UI is welcomed. Please feel free to join and partic
 
 ![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_3_2_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")
 
-![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_run_the_model__2021_08_04.png "OpenM++ UI: run the model")
+![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_run_the_model_2021_11_01.png "OpenM++ UI: run the model")
 
 ![OpenM++ UI: download model data](./images/ompp_ui/omppUI_5_download_page_2021_08_04.png "OpenM++ UI: download model data")
