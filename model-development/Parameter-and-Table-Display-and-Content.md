@@ -113,7 +113,7 @@ tables_retain
 
 OpenM++ also includes the ability to selectively suppress tables at run-time using the model run options `Tables.Suppress` and `Tables.Retain`.  These options allow a model user to economize processing time and storage by restricting output to specific tables of interest from the available tables in the model.
 
-Unlike the model run options `Tables.Suppress` and `Tables.Retain`, the model code statements `tables_suppress` and `tables_retain` remove tables completely from a model, which can improve model build time and model run time, and run storage.
+Unlike the model run options `Tables.Suppress` and `Tables.Retain`, the model code statements `tables_suppress` and `tables_retain` remove tables completely from a model.  That can improve model build time, run time, and run storage, but tables suppressed at build time are not available to users at run time.
 
 A model with suppressed parameters builds faster because its metadata and Default values are not published to the model database.  The model also launches faster because there is no need for it to read the suppressed parameters from the database when the model starts.  A suppressed parameter can be made visible and editable in the model UI by changing the suppress/retain statement and rebuilding the model.  This is simpler than using the Fixed parameter mechanism, which involves moving the file containing the parameter values between folders.
 
