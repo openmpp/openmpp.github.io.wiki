@@ -7,6 +7,7 @@ This topic contains links to development topics which have not yet been incorpor
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Localization](Model-Localization): Translation of model messages
 * [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
+* [Population Size and Scaling](Population-Size-and-Scaling): How a model specifies population size and population scaling
 * [Test Models](Test-Models): The test_models utility to build, run, and compare model results
 * [Time-like and Event-like Attributes](time-like-and-event-like-attributes): Definition of time-like and event-like attributes, and restrictions on use
 
