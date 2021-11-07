@@ -5,6 +5,7 @@ This topic contains links to development topics which have not yet been incorpor
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content): Control parameter and table presence and display
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
+* [Use Modules](Use-Modules): The `use` statement and supplied library of `use` framework modules
 * [Model Localization](Model-Localization): Translation of model messages
 * [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
 * [Population Size and Scaling](Population-Size-and-Scaling): How a model specifies population size and population scaling
