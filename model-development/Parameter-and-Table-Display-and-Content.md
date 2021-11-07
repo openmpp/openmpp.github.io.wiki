@@ -1,24 +1,64 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Parameter and Table Display and Content**
 
-This topic describes how to control the display and content of parameters and tables using statements in model code.
+This topic describes how to control the display and presence of parameters and tables using statements in model code.
 
 #### Related topics
 * [OpenM++ User Interface](ompp-ui-user-interface)
 * [Model Code](model-code)
 
 #### Topic contents
-* [Parameter and table groups](#parameter-and-table-groups) Creating a hierarchical display of parameters and tables
+* [Parameter groups](#parameter-groups) Creating a hierarchical display of parameters
+* [Table groups](#table-groups) Creating a hierarchical display of tables
 * [Dual interface](#dual-interface) Creating a dual user interface with a simplified and detailed view
 * [Model trim down](#model-trim-down) Creating a trimmed down model by removing parameters and tables
 * [Derived parameters as tables](#derived-parameters-as-tables) Output derived parameters as tables
 
-### Parameter and table groups
+### Parameter groups
 
-Content to follow.
+A parameter group is a named, ordered list of input parameters and other parameter groups.
+Parameter groups can be used to organize the input parameters of a model into a hierarchical structure for display and navigation in the model UI.  A parameter or parameter group can be a component of zero, one, or more than one parameter groups.
 
-`parameter_group`
+In the hierarchical display of parameters in the model UI, parameters and parameter groups which are not part of any other parameter group are displayed at the root level in lexicographical order by name.
 
-`table_group`
+Parameter groups are also used to identify groups of parameters in other model code statements such as `hide` or `parameters_retain`.
+
+The following example declares a parameter group named `PG12_SchoolOneFate` which consists of the model input parameter `Educ1Model` followed by three other parameter groups.
+
+```cpp
+parameter_group PG12_SchoolOneFate  //EN Primary School 
+{
+    Educ1Model,
+    PG10_SchoolOneFateBase,
+    PG11_SchoolOneFateRefined,
+    PG10_ShoolOneTracking
+};
+```
+
+[[back to topic contents]](#topic-contents)
+
+
+### Table groups
+
+Table groups are very similar to [Parameter groups](#parameter-groups).
+They are used to display a model's tables in a hierarchy in the model UI.
+A table or table group can be a component of zero, one, or more than one table groups.
+
+In the hierarchical display of tables in the model UI, tables and table groups which are not part of any other table group are displayed at the root level in lexicographical order by name.
+
+Table groups are also used to identify groups of tables in other model code statements such as `hide` or `tables_retain`.
+
+Table groups can be used for run-time table selection using model options `Tables.Retain` or `Tables.Suppress`.
+
+The following example declares a table group named `TG04_Education` which consists of three other table groups.
+
+```code
+table_group TG04_Education //EN Education
+{
+    TG04_Preschool,
+    TG04_Primary,
+    TG04_Secondary
+};
+```
 
 [[back to topic contents]](#topic-contents)
 
@@ -58,5 +98,10 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
+### Derived parameters as tables
 
+Content to follow.  Not yet implemented.
 
+`parameters_to_tables`
+
+[[back to topic contents]](#topic-contents)
