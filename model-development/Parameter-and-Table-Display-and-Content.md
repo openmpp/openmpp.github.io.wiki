@@ -93,7 +93,7 @@ Suppressed parameters are burned into the executable using values published when
 
 Suppressed tables are completely removed from the model.  Large models can benefit both in build time and run time by suppressing tables.
 
-Table dependencies specified using the ‘dependency’ statement are nevertheless respected if a suppressed table is required by a non-suppressed table.  Suppressed tables which are required by other tables are computed internally but are otherwise invisible.
+Table dependencies specified using the `dependency` statement are nevertheless respected if a suppressed table is required by a non-suppressed table.  Suppressed tables which are required by other tables are computed internally but are otherwise invisible.
 
 Branches of the parameter or table hierarchy which become empty because of parameter or table suppression are suppressed from the model metadata and the user interface.
 
@@ -109,7 +109,7 @@ parameters_retain
 tables_retain
     TG01_Breast_Cancer_Tables
 ;
-```cpp
+```
 
 OpenM++ also includes the ability to selectively suppress tables at run-time using the model run options `Tables.Suppress` and `Tables.Retain`.  These options allow a model user to economize processing time and storage by restricting output to specific tables of interest from the available tables in the model.
 
