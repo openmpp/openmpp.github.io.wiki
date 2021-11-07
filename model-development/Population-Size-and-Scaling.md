@@ -25,27 +25,27 @@ real population                | The real-world population represented by a simu
 
 An OpenM++ model specifies population size and scaling in different ways depending on what kind of model it is.  For example, a model which creates a synthetic population from multivariate distributions has no intrinsic size whereas a model based on a micro-data file may have its size fixed to the number of observations in that file.
 
-To support different model frameworks OpenM++ includes a library of model source code modules.  Selected modules from this library are incorporated into a model through `use` statements to implement the desired model framework.  These `use` statements are usually assembled in a model code module named `ompp_framework.ompp`.  For more information, please see the [Use Modules](Use-Modules) topic.
+To support different model frameworks OpenM++ includes a library of source code modules.  Selected modules from this library are incorporated into a model through `use` statements to implement the desired model framework.  These `use` statements are usually found in a model code module named `ompp_framework.ompp`.  For more information, please see the [Use Modules](Use-Modules) topic.
 
 [[back to topic contents]](#topic-contents)
 
 ### Population size and scaling for a case-based model
 
-Population size and scaling is specified for a case-based model by selecting a pair of modules from the `use` library, one which determines population size and one which determines population scaling.  For example, the following code fragment from the `ompp_frmaewor.ompp` module for a model specifies that population size is specified for the entire run (as opposed to the a single replicate of a run), and that the results are not scaled.
+Population size and scaling is specified for a case-based model by selecting a pair of modules from the `use` library, one which determines population size and one which determines population scaling.  For example, the following code fragment from the `ompp_framework.ompp` module for a model specifies that population size is given for the entire run (rather than for each replicate of the run), and that the results are not scaled.
 
 ```cpp
 use "case_based/case_based_cases_per_run_exogenous.ompp";
 use "case_based/case_based_scaling_none.ompp";
 ```
 
-The following table shows the available choices to specify population size for a case-based model:
+The following table lists the available choices to specify population size for a case-based model:
 
 `use` module      | Description
 ----------------- | ----------
-`case_based/case_based_cases_per_member_exogenous.ompp` | The number of cases in a member/replicate is given by the input parameter `CasesPerMember` which is declared in this module.  The number of cases in the run is the product of `CasesPerMember` and the number of replicates specified for the run.
-`case_based/case_based_cases_per_run_exogenous.ompp` | The number of cases for the entire run is given by the input parameter `SimulationCases` which is declared in this module.  The cases are evenly divided among the replicates specified for the run.
-`case_based/case_based_cases_per_member_endogenous.ompp` | The number of cases in a member/replicate is given endogenously by the derived parameter `CasesPerMember`, which is declared in this module. `CasesPerMember` is set by a `PreSimulation` function in model code.  `CasesPerMember` might, for example, be set to the number of observations in a micro-data input file.  The number of cases in the run is the product of `CasesPerMember` and the number of replicates specified for the run. *NOT YET IMPLEMENTED*
-`case_based/case_based_cases_per_run_endogenous.ompp` | The number of cases for the entire run is given endogenously by the derived parameter `SimulationCases`, which is declared in this module. `SimulationCases` is set by a `PreSimulation` function in model code.  `SimulationCases` might, for example, be set to the number of observations in a micro-data input file.  Model code would allocate observations in the micro-data file evenly to each of the members of the run. *NOT YET IMPLEMENTED*
+`case_based/case_based_cases_per_member_exogenous.ompp` | The number of cases in a member is given by the input parameter `CasesPerMember` which is declared in this module.  The number of cases in the run is the product of `CasesPerMember` and the number of replicates specified for the run.
+`case_based/case_based_cases_per_run_exogenous.ompp` | The number of cases for the entire run is given by the input parameter `SimulationCases` which is declared in this module.  The cases are evenly divided among the members specified for the run.  Any 'extra' cases are assigned to lower-numbered members.
+`case_based/case_based_cases_per_member_endogenous.ompp` | The number of cases in a member is given endogenously by the derived parameter `CasesPerMember`, which is declared in this module. `CasesPerMember` is set by a `PreSimulation` function in model code.  `CasesPerMember` might, for example, be set to the number of observations in a micro-data input file.  The number of cases in the run is the product of `CasesPerMember` and the number of replicates specified for the run. *NOT YET IMPLEMENTED*
+`case_based/case_based_cases_per_run_endogenous.ompp` | The number of cases for the entire run is given endogenously by the derived parameter `SimulationCases`, which is declared in this module. `SimulationCases` is set by a `PreSimulation` function in model code.  `SimulationCases` might, for example, be set to the number of observations in a micro-data input file.  Model code would allocate observations in the micro-data file evenly to each of the members of the run, and allocate any 'extra' cases to lower-numbered members. *NOT YET IMPLEMENTED*
 
 The following table shows the available choices to specify population scaling for a case-based model:
 
