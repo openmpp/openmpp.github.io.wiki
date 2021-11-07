@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Population Size and Scaling**
 
-This topic describes ways a model can specify the size of the simulation population, the size of the real-world population represented by the simulation, and the scaling of table results to the size of the real-world population.
+This topic describes ways a model can specify the size of the simulation population, the size of the real-world population represented by the simulation population, and the scaling of table results to the size of the real-world population.
 
 #### Related topics
 * [Use Modules](Use-Modules): The `use` statement and supplied library of `use` framework modules
