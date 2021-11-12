@@ -207,9 +207,17 @@ Each model run result and each input parameters set will be in separate sub-dire
 
 Other variation of csv output is:
 ```
-dbcopy -m modelOne -dbcopy.To csv-1
+dbcopy -m modelOne -dbcopy.To csv-all
 ```
 In that case all model runs will be in "all_model_runs" sub-directory and all input sets are in "all_input_sets".
+
+For each model output table openM++ store expression values (e.g. average, CV, SE) and also accumulators.
+Accumulators are sub-samples (a.k.a. sub-values or members or replicas, etc.) which used to produces output table aggregated expression value(s).
+By default `dbcopy.To csv` do output both: output table expressions and accumulators.
+If you are interestred only expression values then use `-dbcopy.NoAccumulatorsCsv` to suppress accumulators and get your results faster:
+```
+dbcopy -m modelOne -dbcopy.To csv -dbcopy.NoAccumulatorsCsv
+```
 
 ### Use dbcopy: Export set of input parameters into text files
 
