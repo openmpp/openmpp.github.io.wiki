@@ -36,16 +36,17 @@ http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998
   "SubCount": 4,
   "SubStarted": 4,
   "SubCompleted": 4,
-  "CreateDateTime": "2021-03-11 00:27:57.119",
+  "CreateDateTime": "2021-11-10 19:08:00.578",
   "Status": "s",
-  "UpdateDateTime": "2021-03-11 00:27:57.955",
-  "RunDigest": "c6ced1efa64dca8a98e5cd323ac7f50d",
-  "ValueDigest": "d900353af61f7f824ddae66b47b456ea",
-  "RunStamp": "2021_03_11_00_27_57_080",
+  "UpdateDateTime": "2021-11-10 19:08:04.632",
+  "RunDigest": "77074b15c611d2330acc249286bddc04",
+  "ValueDigest": "3da3d883d9cb45d419847d3b20cbb6e2",
+  "RunStamp": "2021_11_10_19_08_00_552",
   "Txt": [],
   "Opts": {
+    "OpenM.LogFilePath": "modelOne.log",
     "OpenM.RunName": "Default-4",
-    "OpenM.RunStamp": "2021_03_11_00_27_57_080",
+    "OpenM.RunStamp": "2021_11_10_19_08_00_552",
     "OpenM.SetId": "2",
     "OpenM.SetName": "Default",
     "OpenM.SubValues": "4",
@@ -54,91 +55,146 @@ http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998
   "Param": [
     {
       "Name": "ageSex",
+      "Txt": [],
       "SubCount": 1,
       "DefaultSubId": 0,
-      "Txt": []
+      "ValueDigest": "ca3edf7630fae786c75f10781a664933"
     },
     {
       "Name": "salaryAge",
+      "Txt": [],
       "SubCount": 1,
       "DefaultSubId": 0,
-      "Txt": []
+      "ValueDigest": "0becae6201e424a1f3b66e421864b4b3"
     },
     {
       "Name": "StartingSeed",
+      "Txt": [],
       "SubCount": 1,
       "DefaultSubId": 0,
-      "Txt": []
+      "ValueDigest": "cb565f810da2b25939d0bd958cb5392a"
     },
     {
       "Name": "salaryFull",
+      "Txt": [],
       "SubCount": 1,
       "DefaultSubId": 0,
-      "Txt": []
+      "ValueDigest": "a2f1ce089553caf3f7fb080aa170507d"
     },
     {
       "Name": "baseSalary",
+      "Txt": [],
       "SubCount": 1,
       "DefaultSubId": 0,
-      "Txt": []
+      "ValueDigest": "1541b570479f12a40b9d8a782795c7c2"
     },
     {
       "Name": "filePath",
+      "Txt": [],
       "SubCount": 1,
       "DefaultSubId": 0,
-      "Txt": []
+      "ValueDigest": "f5d536e282b0941dc84f17cc11a94091"
     },
     {
       "Name": "isOldAge",
+      "Txt": [],
       "SubCount": 1,
       "DefaultSubId": 0,
-      "Txt": []
+      "ValueDigest": "ef4288d0277e97b1b8a2009ce962323b"
+    },
+    {
+      "Name": "salaryByYears",
+      "Txt": [],
+      "SubCount": 1,
+      "DefaultSubId": 0,
+      "ValueDigest": "41934eed3ed19a88b3cb346e447f689f"
+    },
+    {
+      "Name": "salaryByPeriod",
+      "Txt": [],
+      "SubCount": 1,
+      "DefaultSubId": 0,
+      "ValueDigest": "3871b18ad0ae36bab0a5badd5bcaab6f"
+    },
+    {
+      "Name": "salaryByLow",
+      "Txt": [],
+      "SubCount": 1,
+      "DefaultSubId": 0,
+      "ValueDigest": "b93c3f85f3259f2ad709f39403e7fac9"
+    },
+    {
+      "Name": "salaryByMiddle",
+      "Txt": [],
+      "SubCount": 1,
+      "DefaultSubId": 0,
+      "ValueDigest": "6e0d6bf8f96c2d89ff2d2ae2fd82997b"
     }
   ],
   "Table": [
     {
-      "Name": "salarySex"
+      "Name": "salarySex",
+      "ValueDigest": "5b5f5dd270012d1d2eff0d1440613f68"
     },
     {
-      "Name": "fullAgeSalary"
+      "Name": "fullAgeSalary",
+      "ValueDigest": "2501fe0596490d69a6e37260f0af35bc"
     },
     {
-      "Name": "ageSexIncome"
+      "Name": "ageSexIncome",
+      "ValueDigest": "aa6c5e76c324cc1bd413afe8e6de6f27"
     },
     {
-      "Name": "seedOldAge"
+      "Name": "seedOldAge",
+      "ValueDigest": "4883e0ea0adbb4f649ca19aea3b60a78"
+    },
+    {
+      "Name": "incomeByYear",
+      "ValueDigest": "83b59f82f2b57268886db6fad85bf423"
+    },
+    {
+      "Name": "incomeByLow",
+      "ValueDigest": "d4fac571f0a6943afb96ab428ac79b4a"
+    },
+    {
+      "Name": "incomeByMiddle",
+      "ValueDigest": "818c1b6a7ee16d13377e6ffb5355948f"
+    },
+    {
+      "Name": "incomeByPeriod",
+      "ValueDigest": "5379aabc2d6ca654c6e28766ca597d20"
     }
   ],
   "Progress": [
     {
       "SubId": 0,
-      "CreateDateTime": "2021-03-11 00:27:57.151",
+      "CreateDateTime": "2021-11-10 19:08:04.470",
       "Status": "s",
-      "UpdateDateTime": "2021-03-11 00:27:57.512",
+      "UpdateDateTime": "2021-11-10 19:08:04.552",
       "Count": 100,
       "Value": 0
     },
     {
       "SubId": 1,
-      "CreateDateTime": "2021-03-11 00:27:57.153",
+      "CreateDateTime": "2021-11-10 19:08:04.470",
       "Status": "s",
-      "UpdateDateTime": "2021-03-11 00:27:57.669",
+      "UpdateDateTime": "2021-11-10 19:08:04.522",
       "Count": 100,
       "Value": 0
     },
     {
       "SubId": 2,
-      "CreateDateTime": "2021-03-11 00:27:57.157",
+      "CreateDateTime": "2021-11-10 19:08:04.471",
       "Status": "s",
-      "UpdateDateTime": "2021-03-11 00:27:57.649",
+      "UpdateDateTime": "2021-11-10 19:08:04.538",
       "Count": 100,
       "Value": 0
     },
     {
       "SubId": 3,
-      "CreateDateTime": "2021-03-11 00:27:57.159",
+      "CreateDateTime": "2021-11-10 19:08:04.471",
       "Status": "s",
-      "UpdateDateTime": "2021-03-11 00:27:57.746",
+      "UpdateDateTime": "2021-11-10 19:08:04.570",
       "Count": 100,
       "Value": 0
     }
