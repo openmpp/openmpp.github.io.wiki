@@ -15,6 +15,14 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 You can use Docker containers to avoid installation of multiple additional components in your host computer.
 Because all necessary software will be installed in container your host system will be clean.
 
+### Prerequisites
+
+You may need to install Microsoft Viual C++ redisributable runtime, unless it is already installed as a part of some other software package:
+
+![Microsoft Viual C++ redisributable runtime](./images/visual_studio/MSVC_runtime_2021_11_18.png "Microsoft Viual C++ redisributable runtime")
+
+If it is not present then please follow Microsoft instructions: [Visual C++ Redistributable](https://docs.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist).
+
 ### Run on Windows computer
 
 * download and unzip [Windows desktop binaries openmpp_win_YYYYMMDD.zip](https://github.com/openmpp/main/releases/latest) into C:\SomeDir\
