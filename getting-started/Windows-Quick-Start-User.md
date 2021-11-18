@@ -17,9 +17,9 @@ Because all necessary software will be installed in container your host system w
 
 ### Prerequisites
 
-You may need to install Microsoft Viual C++ redisributable runtime, unless it is already installed as a part of some other software package:
+You may need to install Microsoft Visual C++ redistributable runtime, unless it is already installed as a part of some other software package:
 
-![Microsoft Viual C++ redisributable runtime](./images/visual_studio/MSVC_runtime_2021_11_18.png "Microsoft Viual C++ redisributable runtime")
+![Microsoft Visual C++ Redistributable runtime](./images/visual_studio/MSVC_runtime_2021_11_18.png "Microsoft Visual C++ Redistributable runtime")
 
 If it is not present then please follow Microsoft instructions: [Visual C++ Redistributable](https://docs.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist).
 
