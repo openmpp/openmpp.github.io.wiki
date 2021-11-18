@@ -21,7 +21,7 @@ You may need to install Microsoft Visual C++ redistributable runtime, unless it 
 
 ![Microsoft Visual C++ Redistributable runtime](./images/visual_studio/MSVC_runtime_2021_11_18.png "Microsoft Visual C++ Redistributable runtime")
 
-If it is not present then please follow Microsoft instructions: [Visual C++ Redistributable](https://docs.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist).
+If it is not present then please follow Microsoft instructions about: [Visual C++ Redistributable](https://docs.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist).
 
 ### Run on Windows computer
 
