@@ -31,6 +31,12 @@ Your feedback on the openM++ UI is welcomed. Please feel free to join and partic
 
 ![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_3_2_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")
 
-![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_run_the_model_2021_11_01.png "OpenM++ UI: run the model")
+![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_1_run_the_model_2021_11_01.png "OpenM++ UI: run the model")
 
-![OpenM++ UI: download model data](./images/ompp_ui/omppUI_5_download_page_2021_08_04.png "OpenM++ UI: download model data")
+![OpenM++ UI: compare model runs](./images/ompp_ui/omppUI_4_4_run_compare_select_2021-11-30.png "OpenM++ UI: compare model runs")
+
+![OpenM++ UI: compare run parameters](./images/ompp_ui/omppUI_4_5_run_compare_parameters_2021-11-30.png "OpenM++ UI: compare run parameters")
+
+![OpenM++ UI: download model data](./images/ompp_ui/omppUI_5_1_download_page_2021_08_04.png "OpenM++ UI: download model data")
+
+![OpenM++ UI: download parameter](./images/ompp_ui/omppUI_5_2_download_parameter_to_csv_2021-11-30.png "OpenM++ UI: download parameter")
