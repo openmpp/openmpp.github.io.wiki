@@ -187,9 +187,27 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
             ]
         },
         {
+            "label": "build-RiskPaths-release",
+            "type": "shell",
+            "command": "make RELEASE=1 all publish",
+            "problemMatcher": "$gcc",
+            "group": "build",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "build-libopenm-release",
+                "stop-ui-RiskPaths"
+            ]
+        },
+        {
             "label": "start-ui-RiskPaths",
             "type": "shell",
             "command": "../start-ompp-ui-mac.sh",
+            "problemMatcher": []
+        },
+        {
+            "label": "start-ui-RiskPaths-release",
+            "type": "shell",
+            "command": "RELEASE=1 ../start-ompp-ui-mac.sh",
             "problemMatcher": []
         },
         {
@@ -201,7 +219,7 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
         {
             "label": "clean-RiskPaths",
             "type": "shell",
-            "command": "make clean-all",
+            "command": "make clean-all && make RELEASE=1 clean-all",
             "group": "build",
             "problemMatcher": []
         },
@@ -209,6 +227,16 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
             "label": "build-libopenm",
             "type": "shell",
             "command": "make libopenm",
+            "options": {
+                "cwd": "../../openm"
+            },
+            "problemMatcher": "$gcc",
+            "group": "build"
+        },
+        {
+            "label": "build-libopenm-release",
+            "type": "shell",
+            "command": "make RELEASE=1 libopenm",
             "options": {
                 "cwd": "../../openm"
             },
