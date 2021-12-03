@@ -6,7 +6,9 @@ This topic describes ways a model can specify the size of the simulation populat
 * [Use Modules](Use-Modules): The `use` statement and supplied library of `use` framework modules
 
 #### Topic contents
-* [Introduction](#introduction) 
+* [Introduction](#introduction)
+* [Population size and scaling for a case-based model](#population-size-and-scaling-for-a-case-based model)
+* [Population size and scaling for a time-based model](#population-size-and-scaling-for-a-time-based model)
 
 ### Introduction
 
@@ -55,13 +57,27 @@ The following table shows the available choices to specify population scaling fo
 `case_based/case_based_scaling_endogenous.ompp` |  The simulated population in each member/replicate is scaled to represent the real-world population given by the input parameter `SimulatedPopulation`, which is declared in this module.  Or maybe by a call to the function SetPopulation(). *NOT FULLY TESTED*
 `case_based/case_based_scaling_none.ompp` | The simulated population in each member/replicate is not scaled.
 
-
-
-
-
 [[back to topic contents]](#topic-contents)
 
 ### Population size and scaling for a time-based model
+
+Population size and scaling is specified for a time-based model by selecting a module from the `use` library which determines both population size and scaling.  All such modules declare a parameter `StartingPopulationSize` which gices the size of the starting population.  The size of the starting population is the same for all members of a time-based model run.
+
+The following code fragment from the `ompp_framework.ompp` module for a model specifies that results are not scaled.
+
+```cpp
+use "time_based/time_based_scaling_none.ompp";
+```
+
+The following table shows the available choices to specify population size scaling for a time-based model:
+
+`use` module      | Description
+----------------- | ----------
+`time_based/time_based_scaling_exogenous.ompp` | The simulated population in each member/replicate is scaled to represent the real-world population given by the input parameter `SimulatedPopulation`, which is declared in this module.
+`time_based/time_based_scaling_endogenous.ompp` |  The simulated population in each member/replicate is scaled to represent the real-world population given by the input parameter `SimulatedPopulation`, which is declared in this module.  Or maybe by a call to the function SetPopulation(). *NOT FULLY TESTED*
+`time_based/time_based_scaling_none.ompp` | The simulated population in each member/replicate is not scaled.
+
+
 
 
 [[back to topic contents]](#topic-contents)
