@@ -48,7 +48,7 @@ If the `censor_event_time` option is off, a call to the function `set_censor_tim
 
 If the `censor_event_time` option is on and the function `set_censor_time` is not called, the right-censor time is set to `time_infinite`.
 
-Here's an example.  Consider a model with two parameters, `MaxLife` and `MaxYear`.  An event in the model uses `MaxLife` to stop the simulation of an entity when `age` attains the value `MaxLife`, which might be 119.  Another event truncates the simulation of all entities when time attains the value `MaxYear`. 
+Here's an example.  Consider a model with two parameters, `MaxLife` and `MaxYear`.  An event in the model uses `MaxLife` to stop the simulation of an entity when `age` attains the value `MaxLife`, which might, for example, be 119.  Another event truncates the simulation of all entities when time attains the value `MaxYear`. 
 
 In this example, one can set the right-censor time to the minimum of these two censoring events, as follows:
 
