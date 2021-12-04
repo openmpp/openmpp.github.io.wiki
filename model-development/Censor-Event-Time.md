@@ -40,15 +40,15 @@ options censor_event_time = on;
 ```
 A natural place to insert this statement could be the module `ompp_framework.ompp`.
 
-If an event time exceeds the right-censor time, the simulation framework will not enter the event into the event queue, improving efficiency.  The right-censor test is redone whenever an event time changes during the simulation.
+If an event time exceeds the right-censor time, the simulation framework will not insert the event into the event queue, improving efficiency.  The right-censor test is redone whenever an event time changes during the simulation.
 
-To specify the right censor time for an entity, supply it as argument to the built-in entity function `set_censor_time` before the entity enters the simulation.  If the argument is based on other attributes such as `time` or `age`, ensure that they are assigned before the call to `set_censor_time`.
+To specify the right-censor time for an entity, supply it as argument to the built-in entity function `set_censor_time` before the entity enters the simulation.  If the censor time is based on other attributes such as `time` or `age`, ensure that they are assigned before the call to `set_censor_time`.
 
-If the option `censor_event_time` is off, the call to the function `set_censor_time` has no effect.
+If the `censor_event_time` option is off, a call to the function `set_censor_time` has no effect.
 
-If the option `censor_event_time` is on and the function `set_censor_time` is not called, the right-censor time is set to `time_infinite`.
+If the `censor_event_time` option is on and the function `set_censor_time` is not called, the right-censor time is set to `time_infinite`.
 
-Here's an example.  Consider a model with two parameters, `MaxLife` and `MaxYear`.  An event in the model uses `MaxLife` to stop the simulation of an entity when `age` attains the value `MaxLife`.  Another event stops the simulation of all entities when time attains the value `MaxYear`.
+Here's an example.  Consider a model with two parameters, `MaxLife` and `MaxYear`.  An event in the model uses `MaxLife` to stop the simulation of an entity when `age` attains the value `MaxLife`, which might be 119.  Another event truncates the simulation of all entities when time attains the value `MaxYear`. 
 
 In this example, one can set the right-censor time to the minimum of these two censoring events, as follows:
 
@@ -59,13 +59,13 @@ In this example, one can set the right-censor time to the minimum of these two c
 // whichever comes first.
 set_censor_time(min(WAIT(MaxLife), MaxYear));
 ```
-The `censor_event_time` optimization is valid only if the guarantee promised by the call to `set_censor_time` is correct.  A model developer can probe the guarantee by running the model with `censor_event_time` turned off, then on, and verifying that model outputs are identical in the two runs, perhaps by using the `test_models` utility.  Such a test can also measure the efficiency gain by examining changes in the model run log files for the two runs.
+The `censor_event_time` optimization is valid only if the guarantee promised by the call to `set_censor_time` is correct.  A model developer can probe the correctness of the guarantee by running the model with `censor_event_time` turned off, then on, and verifying that model outputs are identical in the two runs, perhaps by using the `test_models` utility.  Such a test can also measure the efficiency gain by examining the model run log files for the two runs.
 
 [[back to topic contents]](#topic-contents)
 
 ### Modgen issues
 
-A Modgen model does not contain the built-in entity function `set_censor_time`, so a Modgen build will fail with a `symbol not defined` error in the link phase of the build.  This can be avoided by supplying a 'do nothing' global function with that name when building in Modgen.  To do so, insert the follwoing code fragment in the model source file `custom.h`:
+A Modgen model does not contain the built-in entity function `set_censor_time`, so a Modgen build will fail with a `symbol not defined` error in the link phase of the build.  This can be avoided by supplying a 'do nothing' global function with that name when building the Modgen version of a model.  That can be done by inserting the following code fragment in the model source file `custom.h`:
 
 ```cpp
 #if defined(MODGEN)
