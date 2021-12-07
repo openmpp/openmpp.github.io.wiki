@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Weighted Tabulation**
 
-For case-based models, the `weighted_tabulation` option creates, for each entity, the attribute `entity_weight` which scales its contribution to tables.
+For case-based models, the `weighted_tabulation` option creates, for each entity, the built-in attribute `entity_weight` which scales the entity's contribution to tables.
 
 #### Related topics
 * [Model Code](model-code)
@@ -9,6 +9,7 @@ For case-based models, the `weighted_tabulation` option creates, for each entity
 #### Topic contents
 * [Introduction and Background](#introduction-and-background) 
 * [Syntax and Use](#syntax-and-use) How to activate and use
+* [Limitations](#limitations) Limitations of the current implementation
 
 ### Introduction and Background
 
@@ -53,7 +54,30 @@ void CaseSimulation(case_info &ci)
 
 Calling `set_initial_weight` before creating any entities in the case ensures that the built-in attribute `entity_weight` will have that same value for all entities in the case.  The call to `set_initial_weight` also enables the calculation of the sum of case weights.  That sum of weights is used to correctly scale the population to a specified size if the model uses population scaling.  For this to work correctly, `set_initial_weight` must be called exactly once in the logic of the case, before any entities in the case are created.
 
-
 [[back to topic contents]](#topic-contents)
 
+### Limitations
 
+Weighted tabulation works for table statistics based on counts and sums.  It does not yet work for ordinal statistics such as median or the gini coefficient.  Such statistics will be computed ignoring weights, i.e. as though all weights are 1.0.  If a table uses ordinal statistics and `weighted_tabulation` is on, the OpenM++ compiler will issue a warning.  For example, is weighting is on and the model contains the table:
+
+```cpp
+table Person DurationOfLife //EN Duration of Life
+{
+    {
+        value_in(alive),                //EN Population size
+        min_value_out(duration()),      //EN Minimum duration of life decimals=4
+        max_value_out(duration()),      //EN Maximum duration of life decimals=4
+        duration() / value_in(alive),   //EN Life expectancy decimals=4
+        P50(value_out(duration()))   //EN Median duration of life decimals=4
+    }    //EN Demographic characteristics
+};
+```
+
+the OpenM++ compiler will issue a warning like:
+
+```cpp
+warning : weighting is not supported for ordinal 'P50' in table 'DurationOfLife' in symbol ' accumulator 4: P50(value_out(interval(duration())))'
+```
+
+
+[[back to topic contents]](#topic-contents)
