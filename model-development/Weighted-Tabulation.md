@@ -93,7 +93,9 @@ warning : weighting is not supported for ordinal statistic 'P50' in table 'Durat
 
 #### case-based models (Modgen)
 
-Modgen implements similar case weighting functionality and weight-based population scaling using a function named `SetCaseWeight`.  X-compatible models can call `SetCaseWeight` instead of `set_initial_weight` as in the commented statement in the previous example.  The OpenM++ framework supplies versions of `SetCaseWeight` which call `set_initial_weight` internally.
+Modgen implements similar case weighting functionality and weight-based population scaling to OpenM++ using a function named `SetCaseWeight`.  X-compatible models can call `SetCaseWeight` instead of `set_initial_weight` as in the commented statement in the previous example.  The OpenM++ framework supplies versions of `SetCaseWeight` which call `set_initial_weight` internally.
+
+OpenM++ functions intrinsically at the sub-sample/replicate/member level, so the notion of a distinct total weight and sub-sample weight does not apply in OpenM++.
 
 #### time-based models (Modgen)
 
@@ -129,9 +131,9 @@ That `use` module integrates with the OpenM++ framework to scale table counts an
 (double) StartingPopulationRealSize / (double) StartingPopulationSize
 ```
 
-using exogenous parameters named `StartingPopulationRealSize` and `StartingPopulationSize`.
+using the exogenous parameters named `StartingPopulationRealSize` and `StartingPopulationSize`.
 
-To avoid doubly-declaring these two parameters, include a Modgen-only declaration, for example in a file named `modgen_PopulationSize.mpp` with contents like
+These two parameters are already declared in the `use` module in OpenM++.  Declare them in the Modgen version using a Modgen-only source code file name, for example `modgen_PopulationSize.mpp`, with content
 
 ```cpp
 parameters
@@ -144,7 +146,7 @@ parameters
 };
 ```
 
-and make the values of these two parameters visible to both Modgen and OpenM++ by placing them in a file processed by both, for example one named `PopulationSize.dat` with contents like
+and then make the values of these two parameters available to both Modgen and OpenM++ by placing them in a file processed by both, for example `PopulationSize.dat` with contents like
 
 ```cpp
     //EN Simulation population size
@@ -154,5 +156,7 @@ and make the values of these two parameters visible to both Modgen and OpenM++ b
     double StartingPopulationRealSize = 10000000;
 };
 ```
+
+For more information about the visibility of model srouce code and parameter value files in OpenM++ nad Modgen, see the topic [Model Code](model-code).
 
 [[back to topic contents]](#topic-contents)
