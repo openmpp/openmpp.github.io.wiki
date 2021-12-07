@@ -29,6 +29,10 @@ By default, entities are unweighted.  To activate entity weights, include the st
 options weighted_tabulation = on;
 ```
 in the source code of a case-based model.  A natural place to insert this statement is the module `ompp_framework.ompp`.
+If weighting is turned on in a time-based model, an error message like the following is emitted:
+```
+error : weighted tabulation is not allowed with a time-based model, use population scaling instead.
+```
 
 When weighting is turned on, each entity has a new built-in attribute named `entity_weight`, of type `double`.  Usually model code does not assign a value directly to `entity_weight`.  Instead, before entities are created for the case, model code sets the weight of the case itself by calling the function `set_initial_weight`, as in the following contrived example:
 
@@ -58,7 +62,7 @@ Calling `set_initial_weight` before creating any entities in the case ensures th
 
 ### Limitations
 
-Weighted tabulation works for table statistics based on counts and sums.  It does not yet work for ordinal statistics such as median or the gini coefficient.  Such statistics will be computed ignoring weights, i.e. as though all weights are 1.0.  If a table uses ordinal statistics and `weighted_tabulation` is on, the OpenM++ compiler will issue a warning.  For example, the following table 
+Weighted tabulation works for table statistics based on counts and sums.  It does not yet work for ordinal statistics such as median or the gini coefficient.  Such statistics will be computed ignoring weights, i.e. as though all weights are 1.0.  If a table uses ordinal statistics and `weighted_tabulation` is on, the OpenM++ compiler will issue a warning.  For example, the table 
 
 ```cpp
 table Person DurationOfLife //EN Duration of Life
@@ -68,15 +72,16 @@ table Person DurationOfLife //EN Duration of Life
         min_value_out(duration()),      //EN Minimum duration of life decimals=4
         max_value_out(duration()),      //EN Maximum duration of life decimals=4
         duration() / value_in(alive),   //EN Life expectancy decimals=4
-        P50(value_out(duration()))   //EN Median duration of life decimals=4
+        P50(value_out(duration()))      //EN Median duration of life decimals=4
     }    //EN Demographic characteristics
 };
 ```
 
-would generate the warning
+would generate a warning like
 
-```cpp
-warning : weighting is not supported for ordinal 'P50' in table 'DurationOfLife' in symbol ' accumulator 4: P50(value_out(interval(duration())))'
+```
+warning : weighting is not supported for ordinal 'P50' in table 'DurationOfLife'
+                in symbol ' accumulator 4: P50(value_out(interval(duration())))'
 ```
 
 
