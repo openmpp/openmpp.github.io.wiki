@@ -97,7 +97,7 @@ Modgen implements similar case weighting functionality and weight-based populati
 
 #### time-based models (Modgen)
 
-Modgen does not implement population scaling for time-based models.  To work around this limitation, model developers have called the Modgen function `Set_actor_weight` in actor `Start` functions to scale results to represent a larger population.  Consider a time-based model which includes two exogenous parameters, `StartingPopulationRealSize` for the size of the true real-world population which is represented by the model, and `StartingPopulationSize` for the size (number of entities) of the synthetic starting population in the model.  THe Modgen approach might look like this:
+Modgen does not implement population scaling for time-based models.  To work around this limitation, model developers have called the Modgen function `Set_actor_weight` in actor `Start` functions to scale results to represent a larger population.  Consider a time-based model which includes two exogenous parameters, `StartingPopulationRealSize` for the size of the true real-world population which is represented by the model, and `StartingPopulationSize` for the size (number of entities) of the synthetic starting population in the model.  The Modgen approach might look like this:
 
 ```cpp
 void Person::Start()
@@ -113,6 +113,7 @@ void Person::Start()
     double dWeight = (double) StartingPopulationRealSize / (double) StartingPopulationSize;
     Set_actor_weight( dWeight );
     Set_actor_subsample_weight( dWeight );
+...
 ```
 The OpenM++ framework includes do-nothing versions of the Modgen functions `Set_actor_weight` and `Set_actor_subsample_weight` so this same code will build without error in OpenM++.
 
@@ -122,7 +123,7 @@ To perform the identical scaling in the OpenM++ version of the model, include th
 use "time_based/time_based_scaling_exogenous.ompp";
 ```
 
-That `use` module integrates with the OpenM++ framework to scale table counts and sums to the same quotient
+That `use` module integrates with the OpenM++ framework to scale table counts and sums to the factor
 
 ```cpp
 (double) StartingPopulationRealSize / (double) StartingPopulationSize
@@ -130,12 +131,12 @@ That `use` module integrates with the OpenM++ framework to scale table counts an
 
 using exogenous parameters named `StartingPopulationRealSize` and `StartingPopulationSize`.
 
-To avoid doubly-defining these two parameters, include a Modgen-only declaration, for example in a file named `modgen_PopulatinScaling.mpp` with contents like
+To avoid doubly-declaring these two parameters, include a Modgen-only declaration, for example in a file named `modgen_PopulationSize.mpp` with contents like
 
 ```cpp
 parameters
 {
-    //EN Simulated population size
+    //EN Simulation population size
     int StartingPopulationSize;
 
     //EN True population size
@@ -143,16 +144,15 @@ parameters
 };
 ```
 
-and make the values of these two parameters visible to both Modgen and OpenM++ versions by placing them in a file visible to both, for example in a file named `PopulationScaling.dat` with contents like
+and make the values of these two parameters visible to both Modgen and OpenM++ by placing them in a file processed by both, for example one named `PopulationSize.dat` with contents like
 
 ```cpp
-    //EN Simulated population size
+    //EN Simulation population size
     int StartingPopulationSize = 25000;
 
     //EN True population size
     double StartingPopulationRealSize = 10000000;
 };
 ```
-
 
 [[back to topic contents]](#topic-contents)
