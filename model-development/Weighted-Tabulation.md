@@ -58,7 +58,7 @@ Calling `set_initial_weight` before creating any entities in the case ensures th
 
 ### Limitations
 
-Weighted tabulation works for table statistics based on counts and sums.  It does not yet work for ordinal statistics such as median or the gini coefficient.  Such statistics will be computed ignoring weights, i.e. as though all weights are 1.0.  If a table uses ordinal statistics and `weighted_tabulation` is on, the OpenM++ compiler will issue a warning.  For example, is weighting is on and the model contains the table:
+Weighted tabulation works for table statistics based on counts and sums.  It does not yet work for ordinal statistics such as median or the gini coefficient.  Such statistics will be computed ignoring weights, i.e. as though all weights are 1.0.  If a table uses ordinal statistics and `weighted_tabulation` is on, the OpenM++ compiler will issue a warning.  For example, the following table 
 
 ```cpp
 table Person DurationOfLife //EN Duration of Life
@@ -73,7 +73,7 @@ table Person DurationOfLife //EN Duration of Life
 };
 ```
 
-the OpenM++ compiler will issue a warning like:
+would generate the warning
 
 ```cpp
 warning : weighting is not supported for ordinal 'P50' in table 'DurationOfLife' in symbol ' accumulator 4: P50(value_out(interval(duration())))'
