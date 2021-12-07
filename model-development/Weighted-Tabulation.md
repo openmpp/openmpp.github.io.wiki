@@ -125,15 +125,15 @@ To perform the identical scaling in the OpenM++ version of the model, include th
 use "time_based/time_based_scaling_exogenous.ompp";
 ```
 
-That `use` module integrates with the OpenM++ framework to scale table counts and sums to the factor
+That `use` module integrates with the OpenM++ framework to scale table counts and sums by the factor
 
 ```cpp
 (double) StartingPopulationRealSize / (double) StartingPopulationSize
 ```
 
-using the exogenous parameters named `StartingPopulationRealSize` and `StartingPopulationSize`.
+using the exogenous parameters `StartingPopulationRealSize` and `StartingPopulationSize`.
 
-These two parameters are already declared in the `use` module in OpenM++.  Declare them in the Modgen version using a Modgen-only source code file name, for example `modgen_PopulationSize.mpp`, with content
+These two parameters are already declared in the `use` module `time_based_scaling_exogenous.ompp` in OpenM++.  Declare them in the Modgen version using a Modgen-only source code file name, for example `modgen_PopulationSize.mpp`, with content
 
 ```cpp
 parameters
@@ -149,6 +149,8 @@ parameters
 and then make the values of these two parameters available to both Modgen and OpenM++ by placing them in a file processed by both, for example `PopulationSize.dat` with contents like
 
 ```cpp
+parameters
+{
     //EN Simulation population size
     int StartingPopulationSize = 25000;
 
@@ -157,6 +159,6 @@ and then make the values of these two parameters available to both Modgen and Op
 };
 ```
 
-For more information about the visibility of model srouce code and parameter value files in OpenM++ nad Modgen, see the topic [Model Code](model-code).
+For more information about the visibility of model source code and parameter value files in OpenM++ nad Modgen, see [Model Code](model-code#code-folder-and-source-files)
 
 [[back to topic contents]](#topic-contents)
