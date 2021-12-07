@@ -10,6 +10,7 @@ For case-based models, the `weighted_tabulation` option creates, for each entity
 * [Introduction and Background](#introduction-and-background) 
 * [Syntax and Use](#syntax-and-use) How to activate and use
 * [Limitations](#limitations) Limitations of the current implementation
+* [*Modgen-specific* Modgen issues](#modgen-issues) Weighted tabulation in a x-compatible model
 
 ### Introduction and Background
 
@@ -17,7 +18,7 @@ Some case-based microsimulation models use micro-data directly from a survey, ce
 
 OpenM++ contains optional functionality to associate a weight with each entity.  That weight scales the contribution of the entity to table counts and sums.  The functionality facilitates assigning the same case weight to all of the entities in a case, which is generally necessary for coherence.  This can be helpful for models which have multiple entities in each case, e.g. ancillary family members of a core entity which may be created later in the simulation of the case.  The functionality also integrates with population scaling by computing and using the sum of case weights.
 
-A time-based microsimulation model simulates interacting entities.  It is unclear how one might validly represent an interaction of entities which have non-equal weights.  Instead, for time-based models based on weighted micro-data, a micro-data record is typically cloned or sampled based on its weight to produce a starting population of entities whose weights are all equal.  Such an equal-weighted population can represent a real-world population of a different size by using population scaling, rather than by assigning a weight to each entity with all weights being equal.  The end result is the same, but population scaling is more efficient for memory and computation compared to identical entity weights.  For this reason, entity weights can be activated only for case-based models in OpenM++.  To have a time-based model represent a real population of a different size, use population scaling.
+A time-based microsimulation model simulates interacting entities.  It is unclear how one might validly represent an interaction of entities which have non-equal weights.  Instead, for time-based models based on weighted micro-data, a micro-data record is typically cloned or sampled based on its weight to produce a starting population of entities whose weights are all equal.  Such an equal-weighted population can represent a real-world population of a different size by using population scaling, rather than by assigning a weight to each entity with all weights being equal.  The end result is the same, but population scaling is more efficient for memory and computation compared to identical entity weights.  Also, it is not clear how to implement population scaling in a time-based model with entity weights if the model contains entities of different types, e.g. a single special `Ticker` entity, or multiple `Dwelling`, `Person`, and `Family` entities, or a fixed number of `Region` entities.  For these reasons, entity weights are forbidden in time-based models in OpenM++. Use population scaling to make a time-based model represent a real population of a different size.
 
 [[back to topic contents]](#topic-contents)
 
@@ -58,11 +59,15 @@ void CaseSimulation(case_info &ci)
 
 Calling `set_initial_weight` before creating any entities in the case ensures that the built-in attribute `entity_weight` will have that same value for all entities in the case.  The call to `set_initial_weight` also enables the calculation of the sum of case weights.  That sum of weights is used to correctly scale the population to a specified size if the model uses population scaling.  For this to work correctly, `set_initial_weight` must be called exactly once in the logic of the case, before any entities in the case are created.
 
+If weighted tabulation is not enabled, entities have no attribute named `entity_weight`, and calls to `set_initial_weight` have no effect (but are benign).
+
+If weighted tabulation is enabled, but `set_initial_weight` is not called before creating entities in the case, the `entity_weight` attribute will be 1.0.  However, the total sum of weights used for population scaling will be incorrect because it depends on the call to `set_initial_weight`.  Ensure that model code calls `set_initial_weight` once and only once before creating entities in the case.
+
 [[back to topic contents]](#topic-contents)
 
 ### Limitations
 
-Weighted tabulation works for table statistics based on counts and sums.  It does not yet work for ordinal statistics such as median or the gini coefficient.  Such statistics will be computed ignoring weights, i.e. as though all weights are 1.0.  If a table uses ordinal statistics and `weighted_tabulation` is on, the OpenM++ compiler will issue a warning.  For example, the table 
+Weighted tabulation works for table statistics based on counts and sums.  It does not yet work for ordinal statistics such as median or the gini coefficient.  Such statistics will be computed ignoring weights, i.e. as though all weights are 1.0.  If a table uses an ordinal statistic and `weighted_tabulation` is on, the OpenM++ compiler will issue a warning.  For example, the table 
 
 ```cpp
 table Person DurationOfLife //EN Duration of Life
@@ -77,12 +82,55 @@ table Person DurationOfLife //EN Duration of Life
 };
 ```
 
-would generate a warning like
+would emit a warning like
+```
+warning : weighting is not supported for ordinal statistic 'P50' in table 'DurationOfLife' ...
+```
 
+[[back to topic contents]](#topic-contents)
+
+### Modgen issues
+
+#### case-based models (Modgen)
+
+Modgen implements similar case weighting functionality and weight-based population scaling using a function named `SetCaseWeight`.  X-compatible models can call `SetCaseWeight` instead of `set_initial_weight` as in the commented statement in the previous example.  The OpenM++ framework supplies versions of `SetCaseWeight` which call `set_initial_weight` internally.
+
+#### time-based models (Modgen)
+
+Modgen does not implement population scaling for time-based models.  To work around this limitation, model developers have called the Modgen function `Set_actor_weight` in actor `Start` functions to scale results to represent a larger population.  Consider a time-based model which includes two exogenous parameters, `StartingPopulationRealSize` for the size of the true real-world population which is represented by the model, and `StartingPopulationSize` for the size (number of entities) of the synthetic starting population in the model.
+
+```cpp
+void Person::Start(double dAge, int nSex, TIME dTemps)
+{
+    // Initialize all attributes (OpenM++).
+    initialize_attributes();
+
+    // set the parameter set to the current replicate
+    ps = GetReplicate();
+
+    // The following function calls implement population scaling for Modgen,
+    // using identical case weights for each entity in the simulation.
+    // These calls do nothing in OpenM++, which implements population scaling directly
+    // for time-based models.
+    double dWeight = (double) StartingPopulationRealSize / (double) StartingPopulationSize;
+    Set_actor_weight( dWeight );
+    Set_actor_subsample_weight( dWeight );
 ```
-warning : weighting is not supported for ordinal 'P50' in table 'DurationOfLife'
-                in symbol ' accumulator 4: P50(value_out(interval(duration())))'
+The OpenM++ framework includes do-nothing versions of the Modgen functions `Set_actor_weight` and `Set_actor_subsample_weight` so this same code builds without errors in OpenM++.
+
+To perform the identical scaling in the OpenM++ of the model, include the following statement in `ompp_framework.ompp`:
+
+```cpp
+use "time_based/time_based_scaling_exogenous.ompp";
 ```
+
+That `use` module integrates with the OpenM++ framework to scale table counts and sums to the same quotient
+
+```cpp
+(double) StartingPopulationRealSize / (double) StartingPopulationSize
+```
+
+from the exogenous parameters `StartingPopulationRealSize` and `StartingPopulationSize`.
 
 
 [[back to topic contents]](#topic-contents)
