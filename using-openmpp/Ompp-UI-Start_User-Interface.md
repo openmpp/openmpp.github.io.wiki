@@ -36,10 +36,58 @@ It is possible you will be asked to confirm or select the action "Run in termina
 
 ![OpenM++ UI start on MX Linux 19](./images/ompp_ui/omppUI_start_mx19_2021_05_31.png "OpenM++ UI start on MX Linux 19")
 
-It is also possible to run the model and open UI from IDE:
-* Visual Studio, details at [Windows: Create and Debug Models](Windows-Create-and-Debug-Model)
-* Visual Studio Code, details at [Linux: Create and Debug Models](Linux-Create-and-Debug-Model)
-* Xcode, details at [MacOS: Create and Debug Models](MacOS-Create-and-Debug-Model)
+### Start openM++ UI from model source directory
+
+**Linux:** To start UI from your model source code directory:
+```
+cd openmpp_debian_20211130/models/RiskPaths
+../start-ompp-ui-linux.sh
+```
+It is recommended to stop oms web-service after you are done with UI:
+```
+cd openmpp_debian_20211130/models/RiskPaths
+../stop-ompp-ui-linux.sh
+```
+If your model source code directory located outside of openM++ release directory then do `export OM_ROOT`:
+```
+export OM_ROOT=openmpp_debian_20211130
+cd ./my-models/RiskPaths
+$OM_ROOT/start-ompp-ui-linux.sh
+```
+
+**MacOS:** To start UI from your model source code directory:
+```
+cd openmpp_mac_arm64_20211130/models/RiskPaths
+../start-ompp-ui-mac.sh
+```
+It is recommended to stop oms web-service after you are done with UI:
+```
+cd openmpp_mac_arm64_20211130/models/RiskPaths
+../stop-ompp-ui-mac.sh
+```
+If your model source code directory located outside of openM++ release directory then do `export OM_ROOT`:
+```
+export OM_ROOT=openmpp_mac_arm64_20211130
+cd ./my-models/RiskPaths
+$OM_ROOT/start-ompp-ui-mac.sh
+```
+
+**Windows:** To start UI from your model source code directory:
+
+1. Copy `start-ompp-ui.bat` into your model folder, for example: `C:\openmpp_win_20220105\props\start-ompp-ui.bat => C:\openmpp_win_20220105\models\RiskPaths`
+2. Double click on `start-ompp-ui.bat` or from command line window do:
+```
+cd \openmpp_win_20220105\models\RiskPaths
+start-ompp-ui.bat
+```
+3. It is recommended to close `oms` web-service window after you are done with UI.
+
+If your model source code directory located outside of openM++ release directory then `set OM_ROOT`:
+```
+set OM_ROOT=C:\openmpp_win_20220105
+cd \my-models\RiskPaths
+start-ompp-ui.bat
+```
 
 ### Start model UI on Windows from Visual Studio
 
@@ -47,6 +95,8 @@ To open UI from Visual Studio solution model build change project settings as on
 Optionally you may also want to run the model during model build to see results in UI.
 
 ![Run model and open UI from Visual Studio](./images/open_model_ui_from_vs_2021_05_31.png "Run model and open UI from Visual Studio")
+
+More details about using Visual Studio for model development available at [Windows: Create and Debug Models](Windows-Create-and-Debug-Model)
 
 ### Start model UI on Linux from Visual Studio Code
 
@@ -112,9 +162,13 @@ After you done with UI it is recommended to shutdown background oms web-service 
 
 ![Start UI from Visual Studio Code on Linux](./images/vscode/vscode_start_ui_2020_06_12.png "Start UI from Visual Studio Code on Linux")
 
+More details about model development on Linux available at [Linux: Create and Debug Models](Linux-Create-and-Debug-Model)
+
 ### Start model UI on MacOS from Xcode
 
 To start model UI after build completed please change `Model.xcconfig` variable `START_OMPP_UI` to "1" or "true" or "yes" (case-sensitive)
 
 ![Change model config to start UI from XCode](./images/xcode/xcode_8_config_ui_open_2020_06_12.png "Change model config to start UI from XCode")
 
+More details about model development on MacOS available at [MacOS: Create and Debug Models](MacOS-Create-and-Debug-Model)
+More details about using Xcode for model development available at [MacOS: Create and Debug Model using Xcode](MacOS-Create-and-Debug-Model-using-Xcode)
