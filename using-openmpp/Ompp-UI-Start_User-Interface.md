@@ -43,6 +43,11 @@ It is possible you will be asked to confirm or select the action "Run in termina
 cd openmpp_debian_20211130/models/RiskPaths
 ../start-ompp-ui-linux.sh
 ```
+If you do make `RELEASE` model then it may be convenient to do one of the following:
+```
+RELEASE=1 ../start-ompp-ui-linux.sh
+export RELEASE=1 make all publish && ../start-ompp-ui-linux.sh
+```
 It is recommended to stop oms web-service after you are done with UI:
 ```
 cd openmpp_debian_20211130/models/RiskPaths
@@ -52,13 +57,18 @@ If your model source code directory located outside of openM++ release directory
 ```
 export OM_ROOT=$HOME/openmpp_debian_20211130
 cd ~/my-models/RiskPaths
-$OM_ROOT/start-ompp-ui-linux.sh
+$OM_ROOT/models/start-ompp-ui-linux.sh
 ```
 
 **MacOS:** To start UI from your model source code directory:
 ```
 cd openmpp_mac_arm64_20211130/models/RiskPaths
 ../start-ompp-ui-mac.sh
+```
+If you do make `RELEASE` model then it may be convenient to do one of the following:
+```
+RELEASE=1 ../start-ompp-ui-mac.sh
+export RELEASE=1 make all publish && ../start-ompp-ui-mac.sh
 ```
 It is recommended to stop oms web-service after you are done with UI:
 ```
@@ -69,7 +79,7 @@ If your model source code directory located outside of openM++ release directory
 ```
 export OM_ROOT=$HOME/openmpp_mac_arm64_20211130
 cd ~/my-models/RiskPaths
-$OM_ROOT/start-ompp-ui-mac.sh
+$OM_ROOT/models/start-ompp-ui-mac.sh
 ```
 
 **Windows:** To start UI from your model source code directory:
