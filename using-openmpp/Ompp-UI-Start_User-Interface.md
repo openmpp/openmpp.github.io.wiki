@@ -43,7 +43,7 @@ It is possible you will be asked to confirm or select the action "Run in termina
 cd openmpp_debian_20211130/models/RiskPaths
 ../start-ompp-ui-linux.sh
 ```
-If you do make `RELEASE` model then it may be convenient to use one of the following:
+If you `make RELEASE` model then it may be convenient to use one of the following:
 ```
 RELEASE=1 ../start-ompp-ui-linux.sh
 export RELEASE=1 make all publish && ../start-ompp-ui-linux.sh
@@ -65,7 +65,7 @@ $OM_ROOT/models/start-ompp-ui-linux.sh
 cd openmpp_mac_arm64_20211130/models/RiskPaths
 ../start-ompp-ui-mac.sh
 ```
-If you do make `RELEASE` model then it may be convenient to use one of the following:
+If you `make RELEASE` model then it may be convenient to use one of the following:
 ```
 RELEASE=1 ../start-ompp-ui-mac.sh
 export RELEASE=1 make all publish && ../start-ompp-ui-mac.sh
