@@ -50,8 +50,8 @@ cd openmpp_debian_20211130/models/RiskPaths
 ```
 If your model source code directory located outside of openM++ release directory then do `export OM_ROOT`:
 ```
-export OM_ROOT=openmpp_debian_20211130
-cd ./my-models/RiskPaths
+export OM_ROOT=$HOME/openmpp_debian_20211130
+cd ~/my-models/RiskPaths
 $OM_ROOT/start-ompp-ui-linux.sh
 ```
 
@@ -67,8 +67,8 @@ cd openmpp_mac_arm64_20211130/models/RiskPaths
 ```
 If your model source code directory located outside of openM++ release directory then do `export OM_ROOT`:
 ```
-export OM_ROOT=openmpp_mac_arm64_20211130
-cd ./my-models/RiskPaths
+export OM_ROOT=$HOME/openmpp_mac_arm64_20211130
+cd ~/my-models/RiskPaths
 $OM_ROOT/start-ompp-ui-mac.sh
 ```
 
