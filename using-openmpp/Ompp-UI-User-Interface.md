@@ -8,8 +8,19 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background) 
 * [Terminology](#terminology) 
-* [Screenshot: Chart](screenshot-chart)
-* [Screenshot: Heat Map](screenshot-heat-map)
+* [Screenshot: Chart](#screenshot-chart)
+* [Screenshot: Heat map](#screenshot-heat-map)
+* [Screenshot: Model runs](#screenshot-model-runs)
+* [Screenshot: Create new scenario](#screenshot-create-new-scenario)
+* [Screenshot: Edit or delete existing scenario](#screenshot-edit-or-delete-existing-scenario)
+* [Screenshot: Edit existing scenario](#screenshot-edit-existing-scenario)
+* [Screenshot: Model parameters](#screenshot-model-parameters)
+* [Screenshot: Edit parameter](#screenshot-edit-parameter)
+* [Screenshot: Run the model](#screenshot-run-the-model)
+* [Screenshot: Compare model runs](#screenshot-compare-model-runs)
+* [Screenshot: Compare run parameters](#screenshot-compare-run-parameters)
+* [Screenshot: Download model data](#screenshot-download-model-data)
+* [Screenshot: Download parameter](#screenshot-download-parameter)
 
 ### Introduction and Background
 
@@ -42,13 +53,13 @@ content to follow
 
 [[back to topic contents]](#topic-contents)
 
-### Screenshot: Heat Map
+### Screenshot: Heat map
 
 ![OpenM++ UI: heat map](./images/ompp_ui/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI: heat map")
 
 [[back to topic contents]](#topic-contents)
 
-### Screenshot: Model Runs
+### Screenshot: Model runs
 
 ![OpenM++ UI: model runs](./images/ompp_ui/omppUI_1_model_runs_2021_08_04.png "OpenM++ UI: model runs")
 
