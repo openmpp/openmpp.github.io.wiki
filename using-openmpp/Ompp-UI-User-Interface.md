@@ -7,7 +7,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background) 
-* [Terminology](#terminology) 
+* [Terminology and Concepts](#terminology-and-concepts) 
 * [Screenshot: Chart](#screenshot-chart)
 * [Screenshot: Heat map](#screenshot-heat-map)
 * [Screenshot: Model runs](#screenshot-model-runs)
@@ -24,26 +24,41 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 
 ### Introduction and Background
 
-Open++ user interface (ompp-ui) is a lightweight web UI which is:
+The Open++ user interface is a lightweight web UI which can be run from any browser.  It is
 * scalable: can be run on single end-user desktop and in cluster environment
 * cloud ready: can be deployed in private or public cloud (Amazon AWS, Microsoft Azure, Google Cloud, etc.)
-* portable: work on Windows, Linux and MacOS, 32 and 64 bit versions
-* open source: it is open source product
+* portable: works on Windows, Linux and MacOS, 32 and 64 bit versions
+* open source
 
-**Current openM++ UI status: beta version of UI suitable for single user.**
-
-OpenM++ UI is an advanced beta which incorporates significant portions of core required UI functionality, but which is missing others.
+The OpenM++ UI is an advanced beta which includes significant portions of core functionality but omits others.
 The underlying software architecture is modern and layered, to make it easy to change or evolve the UI.
-Lower layers of openM++ contain functionality (eg run import and export, result export, distributed cloud execution)
-which is not yet exposed or accessible in the current UI.
 
 Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [discussion of the openM++ UI on GitHub](https://github.com/openmpp/UI/discussions).
 
 [[back to topic contents]](#topic-contents)
 
-### Terminology
+### Terminology and Concepts
 
-content to follow
+Some key terms:
+
+Term              | Meaning
+------------------|---------
+Scenario          | A set of one or more parameters and the values of those parameters.
+Partial scenario  | A scenario which does not include all model parameters.
+Complete scenario | A scenario consisting of *all* parameters and values for each.
+Run specification | A completely specified set of parameters.  It can be a complete scenario or a partial scenario combined with a base run or a complete scenario.
+Completed run     | All input parameters together with output tables resulting from a model execution.
+
+When a model is first built and published, it includes a complete scenario which is normally named Default. It does not necessarily include a run.
+
+A scenario is best thought of as a *subset* of parameters and their values.  Those values are typically modified with respect to some other scenario or run.
+
+A partial scenario cannot be run.  It must first be paired with a base run or a complete scenario to supply values for parameters which are absent from the partial scenario.  That pairing results in a run specification.
+
+A scenario has a name given when it was created.
+
+A run has a name given when it was specified.
+
 
 [[back to topic contents]](#topic-contents)
 
