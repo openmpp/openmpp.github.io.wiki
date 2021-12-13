@@ -8,6 +8,8 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background) 
 * [Terminology](#terminology) 
+* [Screenshot: Chart](screenshot-chart)
+* [Screenshot: Heat Map](screenshot-heat-map)
 
 ### Introduction and Background
 
@@ -50,22 +52,62 @@ content to follow
 
 ![OpenM++ UI: model runs](./images/ompp_ui/omppUI_1_model_runs_2021_08_04.png "OpenM++ UI: model runs")
 
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Create new scenario
+
 ![OpenM++ UI: create new scenario](./images/ompp_ui/omppUI_2_1_create_new_scenario_2021_11_01.png "OpenM++ UI: create new scenario")
+
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Edit or delete existing scenario
 
 ![OpenM++ UI: edit or delete existing scenario](./images/ompp_ui/omppUI_2_2_edit_scenario_2021_11_01.png "OpenM++ UI: edit or delete existing scenario")
 
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Edit existing scenario
+
 ![OpenM++ UI: edit scenario](./images/ompp_ui/omppUI_2_3_edit_scenario_2021_11_01.png "OpenM++ UI: edit scenario")
+
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Model parameters
 
 ![OpenM++ UI: model parameters](./images/ompp_ui/omppUI_3_1_model_scenario_parameters_2021_11_01.png "OpenM++ UI: model parameters")
 
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Edit parameter
+
 ![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_3_2_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")
+
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Run the model
 
 ![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_1_run_the_model_2021_11_01.png "OpenM++ UI: run the model")
 
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Compare model runs
+
 ![OpenM++ UI: compare model runs](./images/ompp_ui/omppUI_4_4_run_compare_select_2021-11-30.png "OpenM++ UI: compare model runs")
+
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Compare run parameters
 
 ![OpenM++ UI: compare run parameters](./images/ompp_ui/omppUI_4_5_run_compare_parameters_2021-11-30.png "OpenM++ UI: compare run parameters")
 
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Download model data
+
 ![OpenM++ UI: download model data](./images/ompp_ui/omppUI_5_1_download_page_2021_08_04.png "OpenM++ UI: download model data")
+
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Download parameter
 
 ![OpenM++ UI: download parameter](./images/ompp_ui/omppUI_5_2_download_parameter_to_csv_2021-11-30.png "OpenM++ UI: download parameter")
