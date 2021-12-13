@@ -1,4 +1,15 @@
-### How to use openM++ UI
+[Home](home) > **OpenM++ User Interface**
+
+This topic shows functionality of the OpenM++ UI through annotated screenshots.  The UI can also be explored by hovering over elements to display short descriptions.
+
+#### Related topics
+* [Starting the UI](Ompp-UI-Start_User-Interface) How to start the UI
+
+#### Topic contents
+* [Introduction and Background](#introduction-and-background) 
+* [Terminology](#terminology) 
+
+### Introduction and Background
 
 Open++ user interface (ompp-ui) is a lightweight web UI which is:
 * scalable: can be run on single end-user desktop and in cluster environment
@@ -15,9 +26,27 @@ which is not yet exposed or accessible in the current UI.
 
 Your feedback on the openM++ UI is welcomed. Please feel free to join and participate in [discussion of the openM++ UI on GitHub](https://github.com/openmpp/UI/discussions).
 
+[[back to topic contents]](#topic-contents)
+
+### Terminology
+
+content to follow
+
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Chart
+
 ![OpenM++ UI: chart](./images/ompp_ui/omppUI_chart_2020_04_10.png "OpenM++ UI: chart")
 
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Heat Map
+
 ![OpenM++ UI: heat map](./images/ompp_ui/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI: heat map")
+
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Model Runs
 
 ![OpenM++ UI: model runs](./images/ompp_ui/omppUI_1_model_runs_2021_08_04.png "OpenM++ UI: model runs")
 
