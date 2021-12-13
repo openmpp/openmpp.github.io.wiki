@@ -45,7 +45,7 @@ Term              | Meaning
 ------------------|---------
 Scenario          | A set of one or more parameters and the values of those parameters.
 Partial scenario  | A scenario which does not include all parameters.
-Complete scenario | A scenario consisting of *all* parameters and values for each.
+Complete scenario | A scenario consisting of *all* parameters.
 Run specification | A completely specified set of parameters.  It can be either A) a complete scenario or B) a partial scenario combined with a base run or a complete scenario.
 Completed run     | All input parameters together with output tables resulting from a model execution.
 
