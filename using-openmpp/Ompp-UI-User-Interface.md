@@ -14,7 +14,8 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Screenshot: Create new scenario](#screenshot-create-new-scenario)
 * [Screenshot: Edit or delete existing scenario](#screenshot-edit-or-delete-existing-scenario)
 * [Screenshot: Edit existing scenario](#screenshot-edit-existing-scenario)
-* [Screenshot: Model parameters](#screenshot-model-parameters)
+* [Screenshot: Select scenario to edit](#screenshot-select-scenario-to-edit)
+* [Screenshot: Select scenario parameter to view or edit](#screenshot-select-scenario-parameter-to-view-or-edit)
 * [Screenshot: Edit parameter](#screenshot-edit-parameter)
 * [Screenshot: Run the model](#screenshot-run-the-model)
 * [Screenshot: Compare model runs](#screenshot-compare-model-runs)
@@ -93,14 +94,19 @@ Scenario names and run names are distinct and should not be confused.  A scenari
 ![OpenM++ UI: edit scenario](./images/ompp_ui/omppUI_2_3_edit_scenario_2021_11_01.png "OpenM++ UI: edit scenario")  
 [[back to topic contents]](#topic-contents)
 
-### Screenshot: Model parameters
+### Screenshot: Select scenario to edit
 
-![OpenM++ UI: model parameters](./images/ompp_ui/omppUI_3_1_model_scenario_parameters_2021_11_01.png "OpenM++ UI: model parameters")  
+![OpenM++ UI: select scenario to edit](./images/ompp_ui/omppUI_3_1_select_scenario_to_edit_parameter_2021_12_20.png "OpenM++ UI: select scenario to edit")  
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Select scenario parameter to view or edit
+
+![OpenM++ UI: select scenario parameter to view or edit](./images/ompp_ui/omppUI_3_2_model_scenario_parameters_2021_11_01.png "OpenM++ UI: Select scenario parameter to view or edit")  
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Edit parameter
 
-![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_3_2_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")  
+![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_3_3_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")  
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Run the model
