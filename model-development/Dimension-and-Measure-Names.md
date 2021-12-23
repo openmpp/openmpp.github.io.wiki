@@ -42,21 +42,23 @@ Expr1|2|5000
 ...||
 
 Where `dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the measure.
-Default names like `Dim0`, `Expr0`, and `Expr1` are non-descriptive, which can make the `.csv` file harder to use. The table dimension and measures can be assigned descriptive names in the table declaration, as follows:
+Default names like `Dim0`, `Expr0`, and `Expr1` are non-descriptive, which can make the `.csv` file harder to use. 
+
+The `.csv` file can be made easier to use by assigning descriptive names to the dimension and the  measures, as follows:
 
 ```cpp
 table Person T02_TotalPopulationByYear //EN Life table
 {
-	//EN Age
-	age => integer_age *
-	{
+    //EN Age
+    age => integer_age *
+    {
         popstart => unit, //EN Population start of year
         py => duration()  //EN Average population in year
-	}
+    }
 };
 ```
 
-Where the dimension has been named `age` and the measures named `popstart` and `py`.  With this modified declaration, the `.csv` would now look something like this:
+where the table dimension has been named `age` and the two measures named `popstart` and `py`.  With this modified declaration, the `.csv` might look something like this:
 
 expr_name|age|expr_value
 ---------|----|----------
