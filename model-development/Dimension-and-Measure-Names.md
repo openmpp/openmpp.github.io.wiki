@@ -12,7 +12,7 @@ This topic describes how to name a parameter dimension, a table dimension, or a 
 
 ### Introduction and example
 
-Each dimension of a parameter or table and each measure of a table has an associated name.  For example the table
+Each dimension of a parameter or table and each measure of a table has an associated name.  For example the 1-dimensional table
 
 ```cpp
 table Person T02_TotalPopulationByYear  //EN Life table
@@ -60,10 +60,9 @@ table Person T02_TotalPopulationByYear //EN Life table
 };
 ```
 
-With this modified declaration, the `.csv` now looks like this:
+Where the dimension has been named `age` and the measures namedc `popstart` and `py`.  With this modified declaration, the `.csv` now looks like this:
 
-````
-expr_name|*age*|expr_value
+expr_name|age|expr_value
 ---------|----|----------
 popstart|0|5000
 popstart|1|5000
@@ -79,7 +78,6 @@ py|2|5000
 py|3|5000
 py|4|5000
 ...||
-````
 
 [[back to topic contents]](#topic-contents)
 
