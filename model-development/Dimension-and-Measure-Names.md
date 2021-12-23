@@ -52,22 +52,22 @@ table Person T02_TotalPopulationByYear //EN Life table
     //EN Age
     age => integer_age *
     {
-        popstart => unit, //EN Population start of year
-        py => duration()  //EN Average population in year
+        pop => unit,     //EN Population start of year
+        py => duration() //EN Average population in year
     }
 };
 ```
 
-The table dimension is now named `age` and the measures are named `popstart` and `py`.  The `.csv` file would now look something like this:
+The table dimension is now named `age` and the measures are named `pop` and `py`.  The `.csv` file would now look something like this:
 
 expr_name|age|expr_value
 ---------|----|----------
-popstart|0|5000
-popstart|1|5000
-popstart|2|5000
+pop|0|5000
+pop|1|5000
+pop|2|5000
 ...||
-popstart|99|5000
-popstart|100|5000
+pop|99|5000
+pop|100|5000
 py|0|5000
 py|1|5000
 py|2|5000
