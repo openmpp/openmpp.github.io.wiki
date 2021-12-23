@@ -26,7 +26,7 @@ table Person T02_TotalPopulationByYear  //EN Life table
 };
 ```
 
-has a single dimension `Dim0` and two measures `Expr0` and `Expr1`.  These names are used to identify individual cells in the table.  If a run with this table is exported in `.csv` format, an extract of the file `T02_totalPopulationByYear.csv` might contain:
+has a single dimension `Dim0` and two measures `Expr0` and `Expr1`.  These names are used to identify individual cells in the table.  If a run with this table is exported in `.csv` format, an extract of the file `T02_totalPopulationByYear.csv` might look like:
 
 expr_name|dim0|expr_value
 ---------|----|----------
@@ -46,7 +46,40 @@ Expr1|4|5000
 ...||
 
 Where `dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the measure.
-Default names like `Dim0`, `Expr0`, and `Expr1` are non-descriptive.
+Default names like `Dim0`, `Expr0`, and `Expr1` are non-descriptive, which can make the `.csv` file harder to use. The table dimension and measures can be assigned descriptive names in the table declaration, as follows:
+
+```cpp
+table Person T02_TotalPopulationByYear //EN Life table
+{
+	//EN Age
+	age => integer_age *
+	{
+		popstart => unit, //EN Population start of year
+		py => duration()  //EN Average population in year
+	}
+};
+```
+
+With this modified declaration, the `.csv` now looks like this:
+
+````
+expr_name|*age*|expr_value
+---------|----|----------
+popstart|0|5000
+popstart|1|5000
+popstart|2|5000
+popstart|3|5000
+popstart|4|5000
+...||
+popstart|99|5000
+popstart|100|5000
+py|0|5000
+py|1|5000
+py|2|5000
+py|3|5000
+py|4|5000
+...||
+````
 
 [[back to topic contents]](#topic-contents)
 
