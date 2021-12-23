@@ -44,7 +44,7 @@ Expr1|2|5000
 Where `dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the measure.
 The generated default names `Dim0`, `Expr0`, and `Expr1` are non-descriptive.  That can make downstream use of exported results difficult and error-prone.
 
-THe problem can be resolved by assigning descriptive names to the dimension and the measures in the table declaration, as follows:
+The problem can be resolved by assigning descriptive names to the dimension and the measures in the table declaration, as follows:
 
 ```cpp
 table Person T02_TotalPopulationByYear //EN Life table
@@ -58,7 +58,7 @@ table Person T02_TotalPopulationByYear //EN Life table
 };
 ```
 
-The table dimension is now named `age` and the measures are named `popstart` and `py`.  The `.csv` file might now look something like this:
+The table dimension is now named `age` and the measures are named `popstart` and `py`.  The `.csv` file would now look something like this:
 
 expr_name|age|expr_value
 ---------|----|----------
