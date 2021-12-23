@@ -33,16 +33,12 @@ expr_name|dim0|expr_value
 Expr0|0|5000
 Expr0|1|5000
 Expr0|2|5000
-Expr0|3|5000
-Expr0|4|5000
 ...||
 Expr0|99|5000
 Expr0|100|5000
 Expr1|0|5000
 Expr1|1|5000
 Expr1|2|5000
-Expr1|3|5000
-Expr1|4|5000
 ...||
 
 Where `dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the measure.
@@ -54,29 +50,25 @@ table Person T02_TotalPopulationByYear //EN Life table
 	//EN Age
 	age => integer_age *
 	{
-		popstart => unit, //EN Population start of year
-		py => duration()  //EN Average population in year
+        popstart => unit, //EN Population start of year
+        py => duration()  //EN Average population in year
 	}
 };
 ```
 
-Where the dimension has been named `age` and the measures namedc `popstart` and `py`.  With this modified declaration, the `.csv` now looks like this:
+Where the dimension has been named `age` and the measures named `popstart` and `py`.  With this modified declaration, the `.csv` would now look something like this:
 
 expr_name|age|expr_value
 ---------|----|----------
 popstart|0|5000
 popstart|1|5000
 popstart|2|5000
-popstart|3|5000
-popstart|4|5000
 ...||
 popstart|99|5000
 popstart|100|5000
 py|0|5000
 py|1|5000
 py|2|5000
-py|3|5000
-py|4|5000
 ...||
 
 [[back to topic contents]](#topic-contents)
