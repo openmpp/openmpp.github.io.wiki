@@ -1,8 +1,9 @@
 [Home](home) > **Model Development Topics**
 
-This topic contains links to development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
+This topic contains links to model development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
+* [Dimension and Measure Names](dimension-and-measure-names): How to name a parameter dimension, a table dimension, or a table measure 
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Localization](Model-Localization): Translation of model messages
