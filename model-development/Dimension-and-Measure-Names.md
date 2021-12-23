@@ -26,7 +26,7 @@ table Person T02_TotalPopulationByYear  //EN Life table
 };
 ```
 
-has a single dimension `Dim0` and two measures `Expr0` and `Expr1`.  These names are used to identify individual cells in the table.  If a run with this table is exported in `.csv` format, an extract of the file `T02_totalPopulationByYear.csv` might look like:
+has a single dimension named `Dim0` and two measures named `Expr0` and `Expr1`.  These names are used to identify individual cells in the table.  If a run with this table is exported in `.csv` format, an extract of the file `T02_totalPopulationByYear.csv` might look like:
 
 expr_name|dim0|expr_value
 ---------|----|----------
@@ -42,9 +42,9 @@ Expr1|2|5000
 ...||
 
 Where `dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the measure.
-Default names like `Dim0`, `Expr0`, and `Expr1` are non-descriptive, which can make the `.csv` file harder to use. 
+The generated default names `Dim0`, `Expr0`, and `Expr1` are non-descriptive.  That can make downstream use of exported results difficult and error-prone.
 
-The `.csv` file can be made easier to use by assigning descriptive names to the dimension and the  measures, as follows:
+THe problem can be resolved by assigning descriptive names to the dimension and the measures in the table declaration, as follows:
 
 ```cpp
 table Person T02_TotalPopulationByYear //EN Life table
@@ -58,7 +58,7 @@ table Person T02_TotalPopulationByYear //EN Life table
 };
 ```
 
-where the table dimension has been named `age` and the two measures named `popstart` and `py`.  With this modified declaration, the `.csv` might look something like this:
+The table dimension is now named `age` and the measures are named `popstart` and `py`.  The `.csv` file might now look something like this:
 
 expr_name|age|expr_value
 ---------|----|----------
