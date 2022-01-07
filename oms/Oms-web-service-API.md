@@ -326,16 +326,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/run/log/model/:model/stamp/:stamp/start/:start/count/:count
 
 
-### User: manage user settings and data
-
-#### [GET user views for the model](Oms-API-GET-user-view)
-    GET /api/user/view/model/:model
-
-#### [PUT user views for the model](Oms-API-PUT-user-view)
-    PUT /api/user/view/model/:model
-
-#### [DELETE user views for the model](Oms-API-DELETE-user-view)
-    DELETE /api/user/view/model/:model
+### Download model, model run results or input parameters
 
 #### [GET download log file](Oms-API-GET-download-log-file)
     GET /api/download/log/file/:name
@@ -365,6 +356,18 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
     DELETE /api/download/start/delete/:folder
+
+
+### User: manage user settings and data
+
+#### [GET user views for the model](Oms-API-GET-user-view)
+    GET /api/user/view/model/:model
+
+#### [PUT user views for the model](Oms-API-PUT-user-view)
+    PUT /api/user/view/model/:model
+
+#### [DELETE user views for the model](Oms-API-DELETE-user-view)
+    DELETE /api/user/view/model/:model
 
 
 ### Administrative: manage web-service state

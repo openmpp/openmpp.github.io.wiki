@@ -195,11 +195,8 @@
 * [POST a request to run the model](Oms-API-POST-run-the-model)
 * [GET state of current model run](Oms-API-GET-current-model-run-state)
 
-**User: manage user settings and data**
+**Download model, model run results or input parameters**
 
-* [GET user views for the model](Oms-API-GET-user-view)
-* [PUT user views for the model](Oms-API-PUT-user-view)
-* [DELETE user views for the model](Oms-API-DELETE-user-view)
 * [GET download log file](Oms-API-GET-download-log-file)
 * [GET model download log files](Oms-API-GET-download-log-model)
 * [GET all download log files](Oms-API-GET-download-log-all)
@@ -209,6 +206,12 @@
 * [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
 * [DELETE download files](Oms-API-DELETE-download-files)
 * [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
+
+**User: manage user settings and data**
+
+* [GET user views for the model](Oms-API-GET-user-view)
+* [PUT user views for the model](Oms-API-PUT-user-view)
+* [DELETE user views for the model](Oms-API-DELETE-user-view)
 
 **Administrative: manage web-service state**
 	
