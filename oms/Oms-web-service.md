@@ -26,12 +26,12 @@ bin\oms.exe -oms.ApiOnly
 To start openM++ web-service on Linux:
 * download and unpack openM++, i.e.:
 ```bash
-wget https://github.com/openmpp/main/releases/download/v1.2.0/openmpp_centos_20190508.tar.gz
-tar xzf openmpp_centos_20190508.tar.gz
+wget https://github.com/openmpp/main/releases/download/v1.2.0/openmpp_debian_20190508.tar.gz
+tar xzf openmpp_debian_20190508.tar.gz
 ```
 * run oms executable: 
 ```bash
-cd openmpp_centos_20190508/
+cd openmpp_debian_20190508/
 bin/oms -oms.ApiOnly
 ```
 ```

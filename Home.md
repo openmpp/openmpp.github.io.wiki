@@ -116,7 +116,7 @@ Docker is a technology used here to quickly replicate preconfigured operating sy
 
 * [Windows: Use Docker to get latest version of OpenM++](Windows-use-Docker)
 * [Linux: Use Docker to get latest version of OpenM++](Linux-use-Docker)
-* [CentOS 8: Use Docker to get latest version of OpenM++](CentOS-8-use-Docker)
+* [RedHat 8: Use Docker to get latest version of OpenM++](RedHat-8-use-Docker)
 * [DockerHub: image to run openM++ models&#8599;](https://hub.docker.com/r/openmpp/openmpp-run)
 * [DockerHub: image to build latest openM++ version&#8599;](https://hub.docker.com/r/openmpp/openmpp-build)
 

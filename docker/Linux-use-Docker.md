@@ -15,7 +15,7 @@ Also because containers are isolated from host environment there is nothing (exc
 To install Docker:
 * on Ubuntu do: `sudo apt-get install docker`
 * on Debian or MX Linux: `su -c "apt-get install docker"`
-* for RedHat 8 / CentOS 8 please follow [CentOS 8: How to use Docker](CentOS-8-use-Docker) instructions.
+* for RedHat 8 please follow [RedHat 8: How to use Docker](RedHat-8-use-Docker) instructions.
 
 ### Where to find openM++ Docker images
 
@@ -195,7 +195,7 @@ docker run .... openmpp/openmpp-build:debian ./build-r    # openMpp R package
 docker run .... openmpp/openmpp-build:debian ./build-ui   # openM++ UI
 ```
 
-To create `openmpp_centos_YYYYMMDD.tar.gz` deployment archive:
+To create `openmpp_redhat_YYYYMMDD.tar.gz` deployment archive:
 ```bash
 docker run .... openmpp/openmpp-build:debian ./build-tar-gz
 ```
@@ -203,13 +203,13 @@ Environment variables to control `build-tar-gz: OM_MSG_USE, MODEL_DIRS`
 
 To customize build you can change any of build scripts inside of `$HOME/build` directory:
 ```bash
-$HOME/build/build-all     # rebuild entire openM++ and create openmpp_centos_YYYYMMDD.tar.gz archive
+$HOME/build/build-all     # rebuild entire openM++ and create openmpp_redhat_YYYYMMDD.tar.gz archive
 $HOME/build/build-openm   # rebuild entire openM++ runtime libraries and compiler
 $HOME/build/build-models  # rebuild openM++ models specified by MODEL_DIRS
 $HOME/build/build-go      # rebuild Go oms web-service and dbcopy utility
 $HOME/build/build-r       # rebuild openMpp R package
 $HOME/build/build-ui      # rebuild openM++ UI
-$HOME/build/build-tar-gz  # create openmpp_centos_YYYYMMDD.tar.gz archive
+$HOME/build/build-tar-gz  # create openmpp_redhat_YYYYMMDD.tar.gz archive
 ```
 
 To start shell inside of container do:

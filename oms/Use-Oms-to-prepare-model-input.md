@@ -48,7 +48,7 @@ bin\oms.exe -oms.ApiOnly
 
 Or Linux:
 ```bash
-cd openmpp_centos_20190508/
+cd openmpp_debian_20190508/
 bin/oms -oms.ApiOnly
 ```
 

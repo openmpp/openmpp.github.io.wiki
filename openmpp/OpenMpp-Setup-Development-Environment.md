@@ -2,7 +2,7 @@
 
 Your development and runtime environment must meet following:
 * OS: 64 or 32 bits version of:
-  * Linux (tested): Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat (CentOS) 8
+  * Linux (tested): Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat 8
   * Windows (tested): 10, 7, 2016
   * MacOS 10.15 Catalina and 11.1+ Big Sur, including new Apple Arm64 CPU (a.k.a. M1)
 
@@ -31,7 +31,7 @@ Optional development tools:
 g++ (Debian 8.3.0-6) 8.3.0                 # Debian 10 and MX Linux 19
 g++ (Debian 10.2.1-6) 10.2.1 20210110      # Debian 11 and MX Linux 21
 g++ (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0   # Ubuntu 20.04
-g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8 and CentOS 8
+g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8, Rocky Linux, AlmaLinux
 ```
 
 **MacOS:** To check c++ version type: `clang --version` or `g++ --version`, expected output:
@@ -98,11 +98,11 @@ Expected output:
 bison (GNU Bison) 3.3.2  # Debian 10 and MX Linux 19
 bison (GNU Bison) 3.5.1  # Ubuntu 20.04
 bison (GNU Bison) 3.7.5  # Debian 11 and MX Linux 21
-bison (GNU Bison) 3.0.4  # RedHat 8 and CentOS 8: this version is too OLD
+bison (GNU Bison) 3.0.4  # RedHat 8: this version is too OLD
 flex 2.6.4
 ```
 
-**RedHat (CentOS) 8**
+**RedHat 8**
 
 You need a newer version of bison if you want to rebuild openM++ compiler (omc).
 One way of doing it is to rebuild bison from sources:
@@ -191,7 +191,7 @@ OpenM++ is using MPI to run the models on multiple computers in your network, in
 mpirun (Open MPI) 1.10.7
 ```
 
-You may need to load MPI module in your environment on RedHat / CentOS:
+You may need to load MPI module in your environment on RedHat:
 ```
 module load mpi/openmpi-x86_64
 mpirun --version

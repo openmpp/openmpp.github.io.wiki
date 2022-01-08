@@ -52,7 +52,7 @@
 
 * [Windows: Use Docker to get latest version of OpenM++](Windows-use-Docker)
 * [Linux: Use Docker to get latest version of OpenM++](Linux-use-Docker)
-* [CentOS 8: Use Docker to get latest version of OpenM++](CentOS-8-use-Docker)
+* [RedHat 8: Use Docker to get latest version of OpenM++](RedHat-8-use-Docker)
 
 #### OpenM++ Development
 

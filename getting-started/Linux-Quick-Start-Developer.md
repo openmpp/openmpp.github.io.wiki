@@ -14,10 +14,10 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 ### Build on Linux
 
 Tested platforms:
-* Debian 10, MX Linux 19, Ubuntu 20.04, RedHat (CentOS) 8
+* Debian 10, MX Linux 19, Ubuntu 20.04, RedHat 8
 * g++ >= 8.3
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
-* (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)
+* (optional) OpenMPI >= 4.0 on RedHat >= 8.3 (OpenMPI was broken on RedHat 8.1)
 
 It is also occasionally tested on openSUSE, Mint, Manjaro, Solus and others.
 
@@ -126,7 +126,7 @@ Or add `export OM_ROOT=$HOME/openmpp_debian_20210304` into your `.bash_profile`
 ### Build cluster version of the model to run on multiple computers over network
 
 Make sure you have MPI installed and configured. 
-For example, on RedHat (CentOS) you may need to load MPI module: `module load mpi/openmpi-x86_64`
+For example, on RedHat you may need to load MPI module: `module load mpi/openmpi-x86_64`
 
 * download and unpack cluster version of openM++, i.e.:
 ```
