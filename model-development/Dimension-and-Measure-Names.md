@@ -11,6 +11,7 @@ These names are used in runs expoirted from OpenM++.
 * [Explicit names](#explicit-names)
 * [Heuristic names](#heuristic-names)
 * [Name restrictions](#name-restrictions)
+* [All generated names](#all-generated-names)
 
 ### Default names
 
@@ -137,4 +138,32 @@ If a name does not meet these restrictions, the OpenM++ compiler will emit a war
 If Default values for a parameter are provided using a `.csv` file, any names in the file must correspond to names in the model source code, possibly 'mangled' to meet naming requirements.
 
 [[back to topic contents]](#topic-contents)
+
+### All generated names
+
+Any short name generated or modified by the OpenM++ compiler is written to a file in the model source code directory named `GeneratedNames.ompp.tmp`, which looks like this:
+
+```cpp
+// Parameter: Age baseline for first union formation
+//NAME AgeBaselineForm1.Dim0 X_2_5_year_age_intervals
+
+// Parameter: Union Duration Baseline of Dissolution
+//NAME UnionDurationBaseline.Dim0 Union_order
+//NAME UnionDurationBaseline.Dim1 Duration_of_current_union
+
+// Table: Life Expectancy
+//NAME T01_LifeExpectancy.Expr0 Total_simulated_cases
+//NAME T01_LifeExpectancy.Expr1 Total_duration
+//NAME T01_LifeExpectancy.Expr2 Life_expectancy
+
+// Table: Life table
+//NAME T02_TotalPopulationByYear.Dim0 Curtate_age
+//NAME T02_TotalPopulationByYear.Expr0 Population_start_of_year
+//NAME T02_TotalPopulationByYear.Expr1 Average_population_in_year
+
+// Table: Fertility rates by age group
+//NAME T04_FertilityRatesByAgeGroup.Dim0 Age_interval
+//NAME T04_FertilityRatesByAgeGroup.Dim1 Union_Status
+//NAME T04_FertilityRatesByAgeGroup.Expr0 Fertility
+```
 
