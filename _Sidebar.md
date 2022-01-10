@@ -52,7 +52,7 @@
 
 * [Windows: Use Docker to get latest version of OpenM++](Windows-use-Docker)
 * [Linux: Use Docker to get latest version of OpenM++](Linux-use-Docker)
-* [CentOS 8: Use Docker to get latest version of OpenM++](CentOS-8-use-Docker)
+* [RedHat 8: Use Docker to get latest version of OpenM++](RedHat-8-use-Docker)
 
 #### OpenM++ Development
 
@@ -195,20 +195,23 @@
 * [POST a request to run the model](Oms-API-POST-run-the-model)
 * [GET state of current model run](Oms-API-GET-current-model-run-state)
 
+**Download model, model run results or input parameters**
+
+* [GET download log file](Oms-API-GET-download-log-file)
+* [GET model download log files](Oms-API-GET-download-log-model)
+* [GET all download log files](Oms-API-GET-download-log-all)
+* [GET download files tree](Oms-API-GET-download-file-tree)
+* [POST initiate entire model download](Oms-API-POST-download-model-initiate)
+* [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
+* [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
+* [DELETE download files](Oms-API-DELETE-download-files)
+* [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
+
 **User: manage user settings and data**
 
 * [GET user views for the model](Oms-API-GET-user-view)
 * [PUT user views for the model](Oms-API-PUT-user-view)
 * [DELETE user views for the model](Oms-API-DELETE-user-view)
-* [GET download log file](Oms-API-GET-download-log-file)
-* [GET model download log files](Oms-API-GET-download-log-model)
-* [GET all download log files](Oms-API-GET-download-log-all)
-* [GET download files tree](Oms-API-GET-download-file-tree)
-* [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
-* [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
-* [POST initiate entire model download](Oms-API-POST-download-model-initiate)
-* [DELETE download files](Oms-API-DELETE-download-files)
-* [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
 
 **Administrative: manage web-service state**
 	

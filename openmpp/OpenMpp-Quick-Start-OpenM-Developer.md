@@ -16,10 +16,10 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 ### Build on Linux
 
 Tested platforms:
-* Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat (CentOS) 8
+* Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat 8
 * g++ >= 8.3
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
-* (optional) OpenMPI >= 4.0 on RedHat (CentOS) >= 8.3 (OpenMPI was broken on CentOS 8.1)
+* (optional) OpenMPI >= 4.0 on RedHat >= 8.3 (OpenMPI was broken on RedHat 8.1)
 
 It is not supported, but may also work on older versions, for example Ubuntu 18.04.
 
@@ -28,7 +28,7 @@ Check your `g++ --version`:
 g++ (Debian 8.3.0-6) 8.3.0                 # Debian 10 and MX Linux 19
 g++ (Debian 10.2.1-6) 10.2.1 20210110      # Debian 11 and MX Linux 21
 g++ (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0   # Ubuntu 20.04
-g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8 and CentOS 8
+g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8, Rocky Linux, AlmaLinux
 ```
 
 To build **debug version** of openM++:
@@ -40,7 +40,7 @@ cd ../models/
 make
 ```
 
-**RedHat / CentOS 8**:
+**RedHat 8**:
 If want to rebuild omc (OpenM++ compiler) then you will need `bison` version 3.3+ and `flex` 2.6+ installed,
 see details at: [Setup Development Environment](OpenMpp-Setup-Development-Environment).
 It is optional and you can avoid it by rebuilding only openM++ run-time libararies:
@@ -58,7 +58,7 @@ To build **MPI version** of openM++: `make OM_MSG_USE=MPI`
 
 **Note:** openM++ binary downloads build as: `make RELEASE=1 OM_MSG_USE=MPI`
 
-**RedHat / CentOS:** to build and run MPI version of openM++:
+**RedHat 8:** to build and run MPI version of openM++:
 ```
 module load mpi/openmpi-x86_64
 ```

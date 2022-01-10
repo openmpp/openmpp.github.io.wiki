@@ -14,7 +14,7 @@ POST /api/model/:model/workset/:set/parameter/value-id
 ```
 For example:
 ```
-curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/workset/modelOne/parameter/value-id -d @test.json
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/workset/Default/parameter/value-id -d @test.json
 ```
 
 **Arguments:**

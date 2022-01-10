@@ -132,12 +132,12 @@ There are also non-aggregation functions available:
     CASE WHEN acc0 > 1.5 THEN acc0 ELSE 1.5 END
 ```
 
-* `OM_DENOM(...expr...)` - wrap expression to make it suitable for denominator:
+* `OM_DIV_BY(...expr...)` - wrap expression to make it suitable for denominator:
 ```
     CASE WHEN ABS(acc0) > 1.0e-37 THEN acc0 ELSE NULL END
 ```
 
-If your expression include divide by operator then it is strongly recommended to wrap a denominator into `OM_DENOM()` function to prevent an error when divisor is zero or very small value. For example, if your expression is `acc1 / acc0` then use do `acc1 / OM_DENOM(acc0)`.
+If your expression include divide by operator then it is strongly recommended to wrap a denominator into `OM_DIV_BY()` function to prevent an error when divisor is zero or very small value. For example, if your expression is `acc1 / acc0` then use do `acc1 / OM_DIV_BY(acc0)`.
 
 Aggregation expression can be more complex than a single function, for example:
 `OM_SUM(acc0) / OM_COUNT(acc0)` is equivalent of `OM_AVG(acc0)`. And `OM_SD(acc1)` can be written as:
@@ -156,9 +156,9 @@ For example, if sub-values of your model is parts of large population then your 
 ```
 OM_SUM(acc0) / OM_SUM(acc1)
 ```
-Also it is recommended to warp denominator part into `OM_DENOM()` function and result is:
+Also it is recommended to warp denominator part into `OM_DIV_BY()` function and result is:
 ```
-OM_SUM(acc0) / OM_DENOM( OM_SUM(acc1) )
+OM_SUM(acc0) / OM_DIV_BY( OM_SUM(acc1) )
 ```
 
 ### Examples of aggregation expressions

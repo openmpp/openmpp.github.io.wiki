@@ -91,7 +91,7 @@ output may vary depending on the stage where previous modelOne run failed, but s
 
 ### Run on multiple computers over network, in HPC cluster or cloud
 
-* make sure you have MPI run-time installed and ready to use. For example, on RedHat (CentOS) you may need to load it by following commands:
+* make sure you have MPI run-time installed and ready to use. For example, on RedHat you may need to load it by following commands:
 ```
 module load mpi/openmpi-x86_64
 ```

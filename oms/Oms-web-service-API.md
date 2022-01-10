@@ -326,16 +326,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/run/log/model/:model/stamp/:stamp/start/:start/count/:count
 
 
-### User: manage user settings and data
-
-#### [GET user views for the model](Oms-API-GET-user-view)
-    GET /api/user/view/model/:model
-
-#### [PUT user views for the model](Oms-API-PUT-user-view)
-    PUT /api/user/view/model/:model
-
-#### [DELETE user views for the model](Oms-API-DELETE-user-view)
-    DELETE /api/user/view/model/:model
+### Download model, model run results or input parameters
 
 #### [GET download log file](Oms-API-GET-download-log-file)
     GET /api/download/log/file/:name
@@ -349,20 +340,34 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET download files tree](Oms-API-GET-download-file-tree)
     GET /api/download/file-tree/:folder
 
+#### [POST initiate model download](Oms-API-POST-download-model-initiate)
+    POST /api/download/model/:model
+    POST /api/download/model/:model/no-acc
+
 #### [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
     POST /api/download/model/:model/run/:run
+    POST /api/download/model/:model/run/:run/no-acc
 
 #### [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
     POST /api/download/model/:model/workset/:set
-
-#### [POST initiate model download](Oms-API-POST-download-model-initiate)
-    POST /api/download/model/:model
 
 #### [DELETE download files](Oms-API-DELETE-download-files)
     DELETE /api/download/delete/:folder
 
 #### [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
     DELETE /api/download/start/delete/:folder
+
+
+### User: manage user settings and data
+
+#### [GET user views for the model](Oms-API-GET-user-view)
+    GET /api/user/view/model/:model
+
+#### [PUT user views for the model](Oms-API-PUT-user-view)
+    PUT /api/user/view/model/:model
+
+#### [DELETE user views for the model](Oms-API-DELETE-user-view)
+    DELETE /api/user/view/model/:model
 
 
 ### Administrative: manage web-service state

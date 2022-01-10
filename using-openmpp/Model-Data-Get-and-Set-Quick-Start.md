@@ -187,37 +187,40 @@ model.exe -Tables.Suppress ageSexIncome -Tables.Retain fullAgeSalary
 ```
 dbcopy -m modelOne
 dbcopy -m modelOne -dbcopy.Zip
+dbcopy -m modelOne -dbcopy.NoAccumulatorsCsv
 ```
 It will create modelOne directory and modelOne.Zip file with:
 * all model metadata (e.g. parameters, description, notes,...) in .json files
 * csv files with sets of model input parameters
 * csv files with model run results and input parameters
 
+For each model run output table openM++ store expression values (e.g. average, CV, SE) and also accumulators.
+Accumulators are sub-samples (a.k.a. sub-values or members or replicas, etc.) which used to produces output table aggregated expression value(s).
+By default `dbcopy` do output both: output table expressions and accumulators.
+If you are interestred only expression values then use `-dbcopy.NoAccumulatorsCsv` to suppress accumulators and get your results faster:
+```
+dbcopy -m modelOne -dbcopy.NoAccumulatorsCsv
+```
+
 ### Use dbcopy: Export entire model into csv files
 
 ```
 dbcopy -m modelOne -dbcopy.To csv
 dbcopy -m modelOne -dbcopy.To csv -dbcopy.Zip
+dbcopy -m modelOne -dbcopy.To csv -dbcopy.NoAccumulatorsCsv
 ```
 It will create modelOne directory and modelOne.Zip file with:
 * all model metadata (e.g. parameters, description, notes,...) in .csv files
 * csv files with sets of model input parameters
 * csv files with model run results and input parameters
 Each model run result and each input parameters set will be in separate sub-directory.
+Use `-dbcopy.NoAccumulatorsCsv` option to get your results faster by suppressing accumulators (a.k.a sub-sanples) output to CSV files.
 
 Other variation of csv output is:
 ```
 dbcopy -m modelOne -dbcopy.To csv-all
 ```
 In that case all model runs will be in "all_model_runs" sub-directory and all input sets are in "all_input_sets".
-
-For each model output table openM++ store expression values (e.g. average, CV, SE) and also accumulators.
-Accumulators are sub-samples (a.k.a. sub-values or members or replicas, etc.) which used to produces output table aggregated expression value(s).
-By default `dbcopy.To csv` do output both: output table expressions and accumulators.
-If you are interestred only expression values then use `-dbcopy.NoAccumulatorsCsv` to suppress accumulators and get your results faster:
-```
-dbcopy -m modelOne -dbcopy.To csv -dbcopy.NoAccumulatorsCsv
-```
 
 ### Use dbcopy: Export set of input parameters into text files
 
@@ -231,13 +234,16 @@ It will create `pDir` directory with:
 ### Use dbcopy: Export model run results into text files
 
 ```
+dbcopy -m modelOne -dbcopy.LastRun
 dbcopy -m modelOne -dbcopy.RunId 101
 dbcopy -m modelOne -dbcopy.RunName modelOne_2016_11_22_11_38_49_0945_101
+dbcopy -m modelOne -dbcopy.LastRun -dbcopy.NoAccumulatorsCsv
 ```
 It will create a directory with:
 * model run metadata (name, description, notes,...) in .json file
 * csv files with input parameters used to run the model
 * csv files with model output tables values
+Use `-dbcopy.NoAccumulatorsCsv` option to get your results faster by suppressing accumulators (a.k.a sub-sanples) output to CSV files.
 
 ### Use dbcopy: Import parameters from csv files into database
 
