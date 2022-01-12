@@ -135,9 +135,9 @@ theLog->logFormatted("Table has %d rows", rowCount);
 **Non-translatable strings.**
 Not every output in your model you want to translate For example, you may don't want to translate your model trace output:
 ```cpp
-WriteDebugLogEntry(NO_LT"------------");
-WriteDebugLogEntry(NO_LT"{1, 2, 3, 4}");
-WriteDebugLogEntry(NO_LT"------------");
+WriteDebugLogEntry(NO_LT("------------"));
+WriteDebugLogEntry(NO_LT("{1, 2, 3, 4}"));
+WriteDebugLogEntry(NO_LT("------------"));
 ```
 Please use `NO_LT` macro to disable unnecessary translation.
 
