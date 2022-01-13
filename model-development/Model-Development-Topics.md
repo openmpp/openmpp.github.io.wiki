@@ -4,6 +4,7 @@ This topic contains links to model development topics which have not yet been in
 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
 * [Dimension and Measure Names](dimension-and-measure-names): How to name a parameter dimension, a table dimension, or a table measure 
+* [Entity Attributes in C++](Entity-Attributes-in-C): Resolving C++ errors in statements using entity attributes
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Localization](Model-Localization): Translation of model messages
