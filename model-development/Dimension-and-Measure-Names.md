@@ -126,6 +126,8 @@ In this example, the OpenM++ compiler generated heuristic names using `//EN` lab
 
 ### Name restrictions
 
+*This subtopic is a WIP.*
+
 Dimension and measure names in exported files facilitate direct use in downstream analysis.  For example, a `.csv` could be opened in Excel and used as a pivot table, or imported into R or SAS, with meaningful column names.  There are many ways to do downstream analysis, each with its own name restrictions.  OpenM++ uses the following restrictions to dimension and measure names to reduce potential problems in downstream analysis:
 
 A name  
@@ -140,6 +142,8 @@ If Default values for a parameter are provided using a `.csv` file, any names in
 [[back to topic contents]](#topic-contents)
 
 ### All generated names
+
+*This subtopic is a WIP.*
 
 Any short name generated or modified by the OpenM++ compiler is written to a file in the model source code directory named `GeneratedNames.ompp.tmp`, which looks like this:
 
