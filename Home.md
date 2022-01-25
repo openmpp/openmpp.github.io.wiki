@@ -1,7 +1,7 @@
 This is the home of the OpenM++ wiki.
 It consists mostly of links to other topics, organized into sections.
 For a brief description of what OpenM++ can bring to a micro-simulation or agent-based modelling project please see the
-[Features](#features) section.  Our [Glossary](glossary) contains brief explanations of some of the terms used in this wiki.
+[Features](#features) section. Our [Glossary](glossary) contains brief explanations of some of the terms used in this wiki.
 
 #### Quick links
 * [Table of Contents](Table-of-Contents)
@@ -33,7 +33,10 @@ Click [here](#features) for an overview of OpenM++ features.
 
 ### Getting started
 
-This section describes how to get OpenM++ installed and working on Windows, Linux, or MacOS, for model users or for model developers.  The installation kits include a collection of simple illustrative models.  That same collection of models is also present in the cloud, where it can be accessed from any web browser, with no installation required.  For more information on the OpenM++ cloud collection, please [Contact us](#contact-us).
+This section describes how to get OpenM++ installed and working on Windows, Linux, or MacOS, for model users or for model developers.
+The installation kits include a collection of simple illustrative models.
+That same collection of models is also present in the cloud, where it can be accessed from any web browser, with no installation required.
+For more information on the OpenM++ cloud collection, please [Contact us](#contact-us).
 
 * [Download OpenM++ for Windows, Linux or MacOS&#8599;](https://github.com/openmpp/main/releases/latest)
 * **Windows**: [Quick Start for Model Users](Windows-Quick-Start-User)
@@ -78,7 +81,8 @@ This section describes how to use a model once built.
 * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
 * [OpenM++ ini-file format](Ini-File-Format)
 * [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
-* [Ompp-UI: how to start user interface](Ompp-UI-Start_User-Interface)
+* [Ompp-UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [Ompp-UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [Ompp-UI Localization: Translation of openM++ UI](Ompp-UI-Localization)
 
 *Modgen-specific* information:
@@ -89,7 +93,10 @@ This section describes how to use a model once built.
 
 ### Model API
 
-The model API provides programmatic access to scenario management, model inputs, model runs, and model outputs. It is implemented by the OpenM++ `oms` web service, which uses standard JSON to communicate with a controlling application.  The worked examples in [Model scripting](#model-scripting) provide practical illustrations of how to use the model API and the `oms` service to automate an analysis.  Incidentally, the browser-based [OpenM++ user interface](Ompp-UI-User-Interface) uses the model API and the `oms` service for all model-specific operations.
+The model API provides programmatic access to scenario management, model inputs, model runs, and model outputs.
+It is implemented by the OpenM++ `oms` web service, which uses standard JSON to communicate with a controlling application.
+The worked examples in [Model scripting](#model-scripting) provide practical illustrations of how to use the model API and the `oms` service to automate an analysis.
+Incidentally, the browser-based [OpenM++ user interface](Ompp-UI-User-Interface) uses the model API and the `oms` service for all model-specific operations.
 
 * [Oms: openM++ web-service](Oms-web-service)
 * [Oms: openM++ web-service API](Oms-web-service-API)
@@ -100,7 +107,8 @@ The model API provides programmatic access to scenario management, model inputs,
 
 ### Model scripting
 
-The topics in this section illustrate model-based analysis in two different scripting environments: Python and R.  The [Model API](#model-api) is used in these environments to create scenarios, run the model iteratively, and retrieve results for graphical presentation in the scripting environment.
+The topics in this section illustrate model-based analysis in two different scripting environments: Python and R.
+The [Model API](#model-api) is used in these environments to create scenarios, run the model iteratively, and retrieve results for graphical presentation in the scripting environment.
 
 * [Run model from Python: simple loop over model parameter](Run-Model-from-Python)
 * [Run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
@@ -155,19 +163,19 @@ Here is a summary of some OpenM++ features:
 
 *Analyst features*:
 * continuous time tabulation: Powerful but easy to use language constructs to tabulate time-in-state, empirical hazards, transitions counts, state changes, etc.
-* replicate support: All tables can have underlying replicate simulations to assess the uncertainty of any cell of any output table.  Statistical measures of uncertainty are computed for all cells of all tables.
+* replicate support: All tables can have underlying replicate simulations to assess the uncertainty of any cell of any output table. Statistical measures of uncertainty are computed for all cells of all tables.
 * automation: Models can be controlled by scripts, eg Python or R.
-* import/export: Models and runs can be moved between databases, or to standard formats for upstream  preparation of inputs or for downstream analysis of outputs.
+* import/export: Models and runs can be moved between databases, or to standard formats for upstream preparation of inputs or for downstream analysis of outputs.
 * dynamic run control: A computational grid can process runs dynamically to enable whole-model estimation or calibration, with a controlling script reading run results and preparing new runs for execution.
 
 The OpenM++ language is based on the 
-[Modgen&#8599;](http://www.statcan.gc.ca/microsimulation/modgen/modgen-eng.htm) language developed at Statistics Canada.  With minor modifications to model source code, existing Modgen models can work with either Modgen or OpenM++.
+[Modgen&#8599;](http://www.statcan.gc.ca/microsimulation/modgen/modgen-eng.htm) language developed at Statistics Canada. With minor modifications to model source code, existing Modgen models can work with either Modgen or OpenM++.
 
 [[back to contents]](#contents)
 
 ### OpenM++ development
 
-This section contains technical information for programmers interested in OpenM++ itself, as opposed to model developers or model users.  It describes how to set up a programming environment to build and modify OpenM++.
+This section contains technical information for programmers interested in OpenM++ itself, as opposed to model developers or model users. It describes how to set up a programming environment to build and modify OpenM++.
 
 * [Quick Start for OpenM++ Developers](OpenMpp-Quick-Start-OpenM-Developer)
 * [Setup Development Environment](OpenMpp-Setup-Development-Environment)
@@ -178,7 +186,9 @@ This section contains technical information for programmers interested in OpenM+
 
 ### OpenM++ design
 
-This section contains technical and project information of interest to programmers or system architects.  It dates from the inception and 'alpha' days of the OpenM++ project.  The road map diagram remains somewhat relevant and may be useful for a broad overview of the major components of OpenM++ from the perspective of a programmer or system architect.
+This section contains technical and project information of interest to programmers or system architects.
+It dates from the inception and 'alpha' days of the OpenM++ project.
+The road map diagram remains somewhat relevant and may be useful for a broad overview of the major components of OpenM++ from the perspective of a programmer or system architect.
 
 **Project Status: production stable since February 2016**
 
@@ -195,7 +205,8 @@ This section contains technical and project information of interest to programme
 
 ### OpenM++ source code
 
-This section contains technical information for programmers interested in OpenM++ itself, as opposed to model developers or model users.  It contains links to the OpenM++ source code and to the documentation of that source code.
+This section contains technical information for programmers interested in OpenM++ itself, as opposed to model developers or model users.
+It contains links to the OpenM++ source code and to the documentation of that source code.
 
 * [GitHub: Run-time and compiler c++ Source code&#8599;](https://github.com/openmpp/main)
 * [Source code documentation: Runtime library&#8599;](https://openmpp.org/libopenm_doxygen/html/index.html)

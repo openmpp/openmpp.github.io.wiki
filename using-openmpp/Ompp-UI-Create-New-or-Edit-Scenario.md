@@ -1,0 +1,101 @@
+[Home](home) > **Create new scenario or edit existing scenario**
+
+This topic shows functionality of the OpenM++ UI through annotated screenshots.
+The UI can also be explored by hovering over elements to display short descriptions.
+
+User can do:
+* edit parameter values using UI:
+  * enter parameter values by typing or selecting from classification
+  * copy-paste parameter values as TSV (tab separated values)
+  * download parameter values as CSV
+  * upload parameter values as CSV (under constaruction)
+* create new scenario:
+  * enter new scenario description and notes
+  * copy parameter or group of parameters from previous model run into the new scenario
+  * copy parameter or group of parameters from other scenario into the new scenario
+  * remove parameter or group of parameters from scenario
+* delete scenario
+* edit existing scenario:
+  * edit scenario description and notes
+  * copy parameter or group of parameters from previous model run into the scenario
+  * copy parameter or group of parameters from other scenario
+  * remove parameter or group of parameters from scenario
+
+It is recommended to use "partial" scenario to run the model.
+Partial scenarios contain only parameters which you want to modify for your analysis.
+For example, for `RiskPaths` model it can be only number of `Simulation Cases` and `Union Duration Baseline`.
+All other parameters, which you don't want to change, can come either from previous model run, or from Default model scenario.
+
+To create new scenario or to modify existing scenario click on Input Scenarios tab:
+
+![OpenM++ UI: Create new scenario or edit existing scenario](./images/ompp_ui/omppUI_2_1_edit_scenario_2022_01_24.png "OpenM++ UI: Create new scenario or edit existing scenario")
+
+To edit existing scenrio or to modify parameter(s) do:
+* select from the list scenario which you want to edit
+* if it is "locked" then click on "unlock button"
+**Imporatnt:**
+After editing done click on "lock" button to use that scenrio for model run.
+Scenario must be "locked" in order to be runnable. you can NOT run "unlocked" scenario.
+
+![OpenM++ UI: Select existing scenario to edit](./images/ompp_ui/omppUI_2_3_select_scenario_to_edit_parameter_2021_12_20.png "OpenM++ UI: Select existing scenario to edit")
+
+Select parameter from the list of scenrio parameters and edit the values.
+*Please keep in mind, in openM++ number of Simulation Cases is also a model parameter (it is a different from Modgen).*
+
+![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_2_4_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")
+
+To create new scenario click on new scenario button:
+
+![OpenM++ UI: Create new scenario button](./images/ompp_ui/omppUI_2_2_create_new_scenario_button_2022_01_24.png "OpenM++ UI: Create new scenario button")
+
+Create new scenario:
+* provide new scenario name. It must be a valid file name, for example you cannot use characters like `: \ /`
+* you cannot change scenario name later, there is no "rename" scenario;
+* (optional) provide scenario description and notes. you always can cahnge description nad notes later.
+* click on Save button to save scenario or on Cancel to discard your changes
+
+![OpenM++ UI: Create new scenario](./images/ompp_ui/omppUI_2_7_create_new_scenario_form_2022_01_24.png "OpenM++ UI: Create new scenario")
+
+After new scenrio created you can add parameters into it by copy it:
+* from previous model run
+* or from other scenario
+
+![OpenM++ UI: New empty scenario](./images/ompp_ui/omppUI_2_8_edit_scenario_empty_2022_01_24.png "OpenM++ UI: New empty scenario")
+
+In order to copy parameter(s) from previous model run:
+* click on "Copy from previous model run" button (see above)
+* select parameter from model parameters tree
+* click on plus button
+
+![OpenM++ UI: Copy Simulation Cases parameter from previous model run](./images/ompp_ui/omppUI_3_02_edit_scenario_add_cases_2022_01_24.png "OpenM++ UI: Copy Simulation Cases parameter from previous model run")
+
+![OpenM++ UI: Copy of Simulation Cases parameter completed](./images/ompp_ui/omppUI_3_03_edit_scenario_done_cases_2022_01_24.png "OpenM++ UI: Copy of Simulation Cases parameter completed")
+
+After you are done with copy parameters from previous model click on Close button:
+
+![OpenM++ UI: Close copy from previous model run panel](./images/ompp_ui/omppUI_3_04_edit_scenario_close_copy_run_2022_01_24.png "OpenM++ UI: Close copy from previous model run panel")
+
+In order to copy parameter(s) from other input scenario:
+* select source input scenrio from the list. Source scenario must be "locked" otherwise you would not be able to select it as a source of parameters
+* click on "Copy from other scenario" button (see below)
+
+![OpenM++ UI: Select other scenario to copy parametes from it](./images/ompp_ui/omppUI_3_05_edit_scenario_select_copy_from_2022_01_24.png "OpenM++ UI: Select other scenario to copy parametes from it")
+
+![OpenM++ UI: Close copy from previous model run panel](./images/ompp_ui/omppUI_3_06_edit_scenario_open_copy_from_2022_01_24.png "OpenM++ UI: Close copy from previous model run panel")
+
+To copy parameter or group of parameters click on plus button in the scenario parameters tree
+
+![OpenM++ UI: Copy group of parameters from other scenario](./images/ompp_ui/omppUI_3_07_edit_scenario_copy_group_2022_01_24.png "OpenM++ UI: Copy group of parameters from other scenario")
+
+In order to delete parameter from your current scenario:
+* click on minus button in the scenario parameters tree:
+* confirm "Yes" to remove parameter values from scenario.
+
+![OpenM++ UI: Delete parameter from scenario](./images/ompp_ui/omppUI_3_08_edit_scenario_remove_2022_01_24.png "OpenM++ UI: Delete parameter from scenario")
+
+![OpenM++ UI: Confirm parameter delete from scenario](./images/ompp_ui/omppUI_3_09_edit_scenario_confirm_remove_2022_01_24.png "OpenM++ UI: Confirm parameter delete from scenario")
+
+After you are done with copy parameters from other scenario click on Close button:
+
+![OpenM++ UI: Close copy from other scenario panel](./images/ompp_ui/omppUI_3_10_edit_scenario_close_copy_from_2022_01_24.png "OpenM++ UI: Close copy from other scenario panel")
+

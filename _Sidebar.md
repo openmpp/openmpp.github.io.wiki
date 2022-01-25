@@ -32,7 +32,8 @@
 * [OpenM++ Compiler (omc) Run Options](Omc-Run-Options)
 * [OpenM++ ini-file format](Ini-File-Format)
 * [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
-* [Ompp-UI: how to start user interface](Ompp-UI-Start_User-Interface)
+* [Ompp-UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [Ompp-UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [Ompp-UI Localization: Translation of openM++ UI](Ompp-UI-Localization)
 
 #### How to Use OpenM++ from other software: JSON web-service and Go

@@ -4,6 +4,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 
 #### Related topics
 * [Starting the UI](Ompp-UI-Start_User-Interface) How to start the UI
+* [Create new scenario or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background)
@@ -11,13 +12,12 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Screenshot: Chart](#screenshot-chart)
 * [Screenshot: Heat map](#screenshot-heat-map)
 * [Screenshot: Model runs](#screenshot-model-runs)
+* [Screenshot: create new scenario or edit existing scenario](#screenshot-create-new-scenario-or-edit-existing-scenario)
 * [Screenshot: Create new scenario](#screenshot-create-new-scenario)
-* [Screenshot: Edit or delete existing scenario](#screenshot-edit-or-delete-existing-scenario)
-* [Screenshot: Edit existing scenario](#screenshot-edit-existing-scenario)
-* [Screenshot: Select scenario to edit](#screenshot-select-scenario-to-edit)
-* [Screenshot: Select scenario parameter to view or edit](#screenshot-select-scenario-parameter-to-view-or-edit)
+* [Screenshot: Select existing scenario to edit](#screenshot-select-existing-scenario-to-edit)
 * [Screenshot: Edit parameter](#screenshot-edit-parameter)
 * [Screenshot: Run the model](#screenshot-run-the-model)
+* [Screenshot: Large model run on cluster](#screenshot-large-model-run-on-cluster)
 * [Screenshot: Compare model runs](#screenshot-compare-model-runs)
 * [Screenshot: Compare run parameters](#screenshot-compare-run-parameters)
 * [Screenshot: Download model data](#screenshot-download-model-data)
@@ -82,39 +82,34 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 ![OpenM++ UI: model runs](./images/ompp_ui/omppUI_1_model_runs_2021_08_04.png "OpenM++ UI: model runs")
 [[back to topic contents]](#topic-contents)
 
+### Screenshot: Create new scenario or edit existing scenario
+
+![OpenM++ UI: Create new scenario or edit existing scenario](./images/ompp_ui/omppUI_2_1_edit_scenario_2022_01_24.png "OpenM++ UI: Create new scenario or edit existing scenario")
+[[back to topic contents]](#topic-contents)
+
 ### Screenshot: Create new scenario
 
-![OpenM++ UI: create new scenario](./images/ompp_ui/omppUI_2_1_create_new_scenario_2021_11_01.png "OpenM++ UI: create new scenario")
+![OpenM++ UI: Create new scenario](./images/ompp_ui/omppUI_2_2_create_new_scenario_button_2022_01_24.png "OpenM++ UI: Create new scenario")
 [[back to topic contents]](#topic-contents)
 
-### Screenshot: Edit or delete existing scenario
+### Screenshot: Select existing scenario to edit
 
-![OpenM++ UI: edit or delete existing scenario](./images/ompp_ui/omppUI_2_2_edit_scenario_2021_11_01.png "OpenM++ UI: edit or delete existing scenario")
-[[back to topic contents]](#topic-contents)
-
-### Screenshot: Edit existing scenario
-
-![OpenM++ UI: edit scenario](./images/ompp_ui/omppUI_2_3_edit_scenario_2021_11_01.png "OpenM++ UI: edit scenario")
-[[back to topic contents]](#topic-contents)
-
-### Screenshot: Select scenario to edit
-
-![OpenM++ UI: select scenario to edit](./images/ompp_ui/omppUI_3_1_select_scenario_to_edit_parameter_2021_12_20.png "OpenM++ UI: select scenario to edit")
-[[back to topic contents]](#topic-contents)
-
-### Screenshot: Select scenario parameter to view or edit
-
-![OpenM++ UI: select scenario parameter to view or edit](./images/ompp_ui/omppUI_3_2_model_scenario_parameters_2021_11_01.png "OpenM++ UI: Select scenario parameter to view or edit")
+![OpenM++ UI: Select existing scenario to edit](./images/ompp_ui/omppUI_2_3_select_scenario_to_edit_parameter_2021_12_20.png "OpenM++ UI: Select existing scenario to edit")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Edit parameter
 
-![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_3_3_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")
+![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_2_4_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Run the model
 
 ![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_1_run_the_model_2021_11_01.png "OpenM++ UI: run the model")
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Large model run on cluster
+
+![OpenM++ UI: Large model run on cluster](./images/ompp_ui/omppUI_4_2_run_model_on_cluster_2022_01_18.png "OpenM++ UI: Large model run on cluster")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Compare model runs

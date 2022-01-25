@@ -32,7 +32,8 @@
     * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
     * [OpenM++ ini-file format](Ini-File-Format)
     * [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
-    * [Ompp-UI: how to start user interface](Ompp-UI-Start_User-Interface)
+    * [Ompp-UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+    * [Ompp-UI: How to start user interface](Ompp-UI-Start_User-Interface)
     * [Ompp-UI Localization: Translation of openM++ UI](Ompp-UI-Localization)
     * **Modgen**: [CsvToDat utility](CsvToDat-Utility): Command-line utility to convert CSV parameters to DAT format
 * [Common Topics](#Common-Topics)
