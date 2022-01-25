@@ -30,16 +30,16 @@ To create new scenario or to modify existing scenario click on Input Scenarios t
 
 ![OpenM++ UI: Create new scenario or edit existing scenario](./images/ompp_ui/omppUI_2_1_edit_scenario_2022_01_24.png "OpenM++ UI: Create new scenario or edit existing scenario")
 
-To edit existing scenrio or to modify parameter(s) do:
-* select from the list scenario which you want to edit
-* if it is "locked" then click on "unlock button"
+To edit existing scenarioor to modify parameter(s) do:
+* select scenario from the list
+* if scenario is "locked" then click on "unlock button"
 **Imporatnt:**
-After editing done click on "lock" button to use that scenrio for model run.
+After editing done click on "lock" button to use that scenario for model run.
 Scenario must be "locked" in order to be runnable. you can NOT run "unlocked" scenario.
 
 ![OpenM++ UI: Select existing scenario to edit](./images/ompp_ui/omppUI_2_3_select_scenario_to_edit_parameter_2021_12_20.png "OpenM++ UI: Select existing scenario to edit")
 
-Select parameter from the list of scenrio parameters and edit the values.
+Select parameter from the list of scenario parameters and edit the values.
 *Please keep in mind, in openM++ number of Simulation Cases is also a model parameter (it is a different from Modgen).*
 
 ![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_2_4_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")
@@ -51,12 +51,12 @@ To create new scenario click on new scenario button:
 Create new scenario:
 * provide new scenario name. It must be a valid file name, for example you cannot use characters like `: \ /`
 * you cannot change scenario name later, there is no "rename" scenario;
-* (optional) provide scenario description and notes. you always can cahnge description nad notes later.
+* (optional) provide scenario description and notes. you always can change description and notes later.
 * click on Save button to save scenario or on Cancel to discard your changes
 
 ![OpenM++ UI: Create new scenario](./images/ompp_ui/omppUI_2_7_create_new_scenario_form_2022_01_24.png "OpenM++ UI: Create new scenario")
 
-After new scenrio created you can add parameters into it by copy it:
+After new scenario created you can add parameters into it by copy it:
 * from previous model run
 * or from other scenario
 
@@ -76,10 +76,10 @@ After you are done with copy parameters from previous model click on Close butto
 ![OpenM++ UI: Close copy from previous model run panel](./images/ompp_ui/omppUI_3_04_edit_scenario_close_copy_run_2022_01_24.png "OpenM++ UI: Close copy from previous model run panel")
 
 In order to copy parameter(s) from other input scenario:
-* select source input scenrio from the list. Source scenario must be "locked" otherwise you would not be able to select it as a source of parameters
+* select source input scenario from the list. Source scenario must be "locked" otherwise you would not be able to select it as a source of parameters
 * click on "Copy from other scenario" button (see below)
 
-![OpenM++ UI: Select other scenario to copy parametes from it](./images/ompp_ui/omppUI_3_05_edit_scenario_select_copy_from_2022_01_24.png "OpenM++ UI: Select other scenario to copy parametes from it")
+![OpenM++ UI: Select other scenario to copy parameters from it](./images/ompp_ui/omppUI_3_05_edit_scenario_select_copy_from_2022_01_24.png "OpenM++ UI: Select other scenario to copy parameters from it")
 
 ![OpenM++ UI: Close copy from previous model run panel](./images/ompp_ui/omppUI_3_06_edit_scenario_open_copy_from_2022_01_24.png "OpenM++ UI: Close copy from previous model run panel")
 
