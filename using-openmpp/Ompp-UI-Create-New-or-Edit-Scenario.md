@@ -40,7 +40,9 @@ Scenario must be "locked" in order to be runnable, you can NOT run "unlocked" sc
 
 ![OpenM++ UI: Select existing scenario to edit](./images/ompp_ui/omppUI_2_3_select_scenario_to_edit_parameter_2021_12_20.png "OpenM++ UI: Select existing scenario to edit")
 
-Select parameter from the list of scenario parameters and edit the values.
+In order to open parameter values editor click on parameter name in the scenario parameters tree.
+For example, click on `UnionDurationBaseline` parameter of `RiskPaths` model.
+
 *Please keep in mind, in openM++ number of Simulation Cases is also a model parameter (it is a different from Modgen).*
 
 ![OpenM++ UI: edit parameter](./images/ompp_ui/omppUI_2_4_edit_parameter_2021_11_01.png "OpenM++ UI: edit parameter")
