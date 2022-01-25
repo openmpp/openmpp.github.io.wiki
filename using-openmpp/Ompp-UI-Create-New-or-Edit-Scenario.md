@@ -35,8 +35,8 @@ To edit existing scenarioor to modify parameter(s) do:
 * if scenario is "locked" then click on "unlock button"
 
 **Imporatnt:**
-After editing done click on "lock" button to use that scenario for model run.
-Scenario must be "locked" in order to be runnable. you can NOT run "unlocked" scenario.
+After scenario editing completed click on "lock" button to use that scenario for model run.
+Scenario must be "locked" in order to be runnable, you can NOT run "unlocked" scenario.
 
 ![OpenM++ UI: Select existing scenario to edit](./images/ompp_ui/omppUI_2_3_select_scenario_to_edit_parameter_2021_12_20.png "OpenM++ UI: Select existing scenario to edit")
 
