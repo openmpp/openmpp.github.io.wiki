@@ -51,8 +51,8 @@ To create new scenario click on new scenario button:
 
 Create new scenario:
 * provide new scenario name. It must be a valid file name, for example you cannot use characters like `: \ /`
-* you cannot change scenario name later, there is no "rename" scenario;
-* (optional) provide scenario description and notes. you always can change description and notes later.
+* you cannot change scenario name later, there is no "rename" scenario option;
+* (optional) provide scenario description and notes, you always can change description and notes later.
 * click on Save button to save scenario or on Cancel to discard your changes
 
 ![OpenM++ UI: Create new scenario](./images/ompp_ui/omppUI_2_7_create_new_scenario_form_2022_01_24.png "OpenM++ UI: Create new scenario")
