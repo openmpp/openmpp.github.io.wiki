@@ -33,6 +33,7 @@ To create new scenario or to modify existing scenario click on Input Scenarios t
 To edit existing scenarioor to modify parameter(s) do:
 * select scenario from the list
 * if scenario is "locked" then click on "unlock button"
+
 **Imporatnt:**
 After editing done click on "lock" button to use that scenario for model run.
 Scenario must be "locked" in order to be runnable. you can NOT run "unlocked" scenario.
