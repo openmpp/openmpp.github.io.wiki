@@ -27,6 +27,10 @@ For example, if you have back-end computational cluster then you may see "Large 
 
 ![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_1_run_model_2022_02_01.png "OpenM++ UI: run the model")
 
+#### Model run output tables selection:
+
 ![OpenM++ UI: model run output tables selection](./images/ompp_ui/omppUI_4_2_run_output_tables_2022_02_01.png "OpenM++ UI: model run output tables selection")
+
+#### Example of advanced options to run the model on back-end computational cluster:
 
 ![OpenM++ UI: Large model run on cluster](./images/ompp_ui/omppUI_4_3_run_on_cluster_2022_02_01.png "OpenM++ UI: Large model run on cluster")
