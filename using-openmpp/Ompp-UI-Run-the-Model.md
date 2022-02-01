@@ -6,7 +6,7 @@ The UI can also be explored by hovering over elements to display short descripti
 It is recommended to use "partial" scenario to run the model.
 Partial scenarios contain only parameters which you want to modify for your analysis.
 For example, for `RiskPaths` model it can be only number of `Simulation Cases` and `Union Duration Baseline`.
-All other parameters, which you don't want to change, can come either from previous model run (a.k.a. Base Run).
+All other parameters, which you don't want to change, can come from previous model run (a.k.a. Base Run).
 
 #### Sub-values: sub-samples, members, replicas
 
@@ -20,7 +20,7 @@ In order to run the the model please click on Run the Model tab or select it fro
 * enter number of sub-values (sub-samples) for your model run;
 * make sure you have your input scenario check box selected;
 * typically your scenario does not contain all model parameters, **make sure** proper base run is selected;
-* enter run decription and (optional) run notes, you can always edit it later;
+* enter run description and (optional) run notes, you can always edit it later;
 * select output tables which you want to retain in your model run results.
 
 Other (advanced) model run options can be pre-selected by clicking on suitable option button.
