@@ -8,10 +8,9 @@ Partial scenarios contain only parameters which you want to modify for your anal
 For example, for `RiskPaths` model it can be only number of `Simulation Cases` and `Union Duration Baseline`.
 All other parameters, which you don't want to change, can come from previous model run (a.k.a. Base Run).
 
-#### Sub-values: sub-samples, members, replicas
-
-Following terms: "simulation member", "replicate", "sub-sample" are often used in micro-simulation conversations interchangeably, depending on context.
-To avoid terminology discussion openM++ uses "sub-value" as equivalent of all above and it is the same as "sub-sample" in Modgen.
+**Sub-values: sub-samples, members, replicas:**
+*Following terms: "simulation member", "replicate", "sub-sample" are often used in micro-simulation conversations interchangeably, depending on context.
+To avoid terminology discussion openM++ uses "sub-value" as equivalent of all above and it is the same as "sub-sample" in Modgen.*
 
 In order to run the the model please click on Run the Model tab or select it from the menu and:
 
