@@ -23,7 +23,7 @@ In order to run the the model please click on **Run the Model** tab or select it
 * select output tables which you want to retain in your model run results.
 
 Other (advanced) model run options can be pre-selected by clicking on suitable option button.
-For example, if you have back-end computational cluster the you may see see "Large Run" button which does populate advanced Cluster Run Options.
+For example, if you have back-end computational cluster then you may see "Large Run" button, clicking on it sets advanced Cluster Run Options.
 
 ![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_1_run_model_2022_02_01.png "OpenM++ UI: run the model")
 
