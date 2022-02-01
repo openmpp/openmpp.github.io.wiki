@@ -12,7 +12,7 @@ All other parameters, which you don't want to change, can come from previous mod
 *Following terms: "simulation member", "replicate", "sub-sample" are often used in micro-simulation conversations interchangeably, depending on context.
 To avoid terminology discussion openM++ uses "sub-value" as equivalent of all above and it is the same as "sub-sample" in Modgen.*
 
-In order to run the the model please click on Run the Model tab or select it from the menu and:
+In order to run the the model please click on **Run the Model** tab or select it from the menu and do:
 
 * enter model run name, it must be a valid file name, and cannot contain any of: ``` " ' ` : * ? > < | @ # $ % ^ & ; , + = } { ] [ / \```
 * you cannot change run name later, there is no "rename" model run option;
