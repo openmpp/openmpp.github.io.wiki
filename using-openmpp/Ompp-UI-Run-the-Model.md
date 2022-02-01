@@ -17,7 +17,7 @@ In order to run the the model please click on **Run the Model** tab or select it
 * enter model run name, it must be a valid file name, and cannot contain any of: ``` " ' ` : * ? > < | @ # $ % ^ & ; , + = } { ] [ / \```
 * you cannot change run name later, there is no "rename" model run option;
 * enter number of sub-values (sub-samples) for your model run;
-* make sure you have your input scenario check box selected;
+* **make sure** you have your input scenario check box selected;
 * typically your scenario does not contain all model parameters, **make sure** proper base run is selected;
 * enter run description and (optional) run notes, you can always edit it later;
 * select output tables which you want to retain in your model run results.
