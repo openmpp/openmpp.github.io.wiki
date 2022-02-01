@@ -1,0 +1,33 @@
+[Home](home) > **Run the Model**
+
+This topic shows functionality of the OpenM++ UI through annotated screenshots.
+The UI can also be explored by hovering over elements to display short descriptions.
+
+It is recommended to use "partial" scenario to run the model.
+Partial scenarios contain only parameters which you want to modify for your analysis.
+For example, for `RiskPaths` model it can be only number of `Simulation Cases` and `Union Duration Baseline`.
+All other parameters, which you don't want to change, can come either from previous model run (a.k.a. Base Run).
+
+#### Sub-values: sub-samples, members, replicas
+
+Following terms: "simulation member", "replicate", "sub-sample" are often used in micro-simulation conversations interchangeably, depending on context.
+To avoid terminology discussion openM++ uses "sub-value" as equivalent of all above and it is the same as "sub-sample" in Modgen.
+
+In order to run the the model please click on Run the Model tab or select it from the menu and:
+
+* enter model run name, it must be a valid file name, and cannot contain any of: ``` " ' ` : * ? > < | @ # $ % ^ & ; , + = } { ] [ / \```
+* you cannot change run name later, there is no "rename" model run option;
+* enter number of sub-values (sub-samples) for your model run;
+* make sure you have your input scenario check box selected;
+* typically your scenario does not contain all model parameters, **make sure** proper base run is selected;
+* enter run decription and (optional) run notes, you can always edit it later;
+* select output tables which you want to retain in your model run results.
+
+Other (advanced) model run options can be pre-selected by clicking on suitable option button.
+For example, if you have back-end computational cluster the you may see see "Large Run" button which does populate advanced Cluster Run Options.
+
+![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_1_run_model_2022_02_01.png "OpenM++ UI: run the model")
+
+![OpenM++ UI: model run output tables selection](./images/ompp_ui/omppUI_4_2_run_output_tables_2022_02_01.png "OpenM++ UI: model run output tables selection")
+
+![OpenM++ UI: Large model run on cluster](./images/ompp_ui/omppUI_4_3_run_on_cluster_2022_02_01.png "OpenM++ UI: Large model run on cluster")

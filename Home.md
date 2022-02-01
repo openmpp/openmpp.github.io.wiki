@@ -82,6 +82,7 @@ This section describes how to use a model once built.
 * [OpenM++ ini-file format](Ini-File-Format)
 * [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
 * [Ompp-UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [Ompp-UI: Run the Model](Ompp-UI-Run-the-Model)
 * [Ompp-UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [Ompp-UI Localization: Translation of openM++ UI](Ompp-UI-Localization)
 

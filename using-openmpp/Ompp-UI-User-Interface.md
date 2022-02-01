@@ -5,6 +5,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 #### Related topics
 * [Starting the UI](Ompp-UI-Start_User-Interface) How to start the UI
 * [Create new scenario or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [Run the Model](Ompp-UI-Run-the-Model)
 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background)
@@ -17,7 +18,6 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Screenshot: Select existing scenario to edit](#screenshot-select-existing-scenario-to-edit)
 * [Screenshot: Edit parameter](#screenshot-edit-parameter)
 * [Screenshot: Run the model](#screenshot-run-the-model)
-* [Screenshot: Large model run on cluster](#screenshot-large-model-run-on-cluster)
 * [Screenshot: Compare model runs](#screenshot-compare-model-runs)
 * [Screenshot: Compare run parameters](#screenshot-compare-run-parameters)
 * [Screenshot: Download model data](#screenshot-download-model-data)
@@ -104,12 +104,7 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 
 ### Screenshot: Run the model
 
-![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_1_run_the_model_2021_11_01.png "OpenM++ UI: run the model")
-[[back to topic contents]](#topic-contents)
-
-### Screenshot: Large model run on cluster
-
-![OpenM++ UI: Large model run on cluster](./images/ompp_ui/omppUI_4_2_run_model_on_cluster_2022_01_18.png "OpenM++ UI: Large model run on cluster")
+![OpenM++ UI: run the model](./images/ompp_ui/omppUI_4_1_run_model_2022_02_01.png "OpenM++ UI: run the model")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Compare model runs
