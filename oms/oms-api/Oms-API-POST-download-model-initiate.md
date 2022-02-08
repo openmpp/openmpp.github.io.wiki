@@ -12,8 +12,13 @@ As result of this call `oms` service will create:
 **Method:**
 ```
 POST /api/download/model/:model
+POST /api/download/model/:model/csv-bom
 POST /api/download/model/:model/no-acc
+POST /api/download/model/:model/no-acc/csv-bom
 ```
+
+If `csv-bom` method is used then CSV files will contain UTF-8 byte order mark (BOM).
+Byte order mark may be neccessary for some programs (e.g. Microsoft Excel) to correctly process UTF-8 files.
 
 **Arguments:**
 ```
@@ -38,4 +43,5 @@ curl -v -X POST http://localhost:4040/api/download/model/modelOne
 curl -v -X POST http://localhost:4040/api/download/model/c87bd08cc86da61332336384a491203b
 
 curl -v -X POST http://localhost:4040/api/download/model/modelOne/no-acc
+curl -v -X POST http://localhost:4040/api/download/model/modelOne/no-acc/csv-bom
 ```

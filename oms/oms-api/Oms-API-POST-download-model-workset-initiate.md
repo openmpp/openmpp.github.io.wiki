@@ -8,13 +8,17 @@ Workset is a set of model input parameters (a.k.a. "scenario" input). Workset ca
 
 As result of this call `oms` service will create:
 * download archive, for example: `RiskPaths.set.Default.zip`
-* model run `.csv` files for parameters and output tables in `RiskPaths.set.Default` folder
-* model run `.json` metadata files
+* model workset `.csv` files for parameters and output tables in `RiskPaths.set.Default` folder
+* model workset `.json` metadata files
 
 **Method:**
 ```
 POST /api/download/model/:model/workset/:set
+POST /api/download/model/:model/workset/:set/csv-bom
 ```
+
+If `csv-bom` method is used then CSV files will contain UTF-8 byte order mark (BOM).
+Byte order mark may be neccessary for some programs (e.g. Microsoft Excel) to correctly process UTF-8 files.
 
 **Arguments:**
 ```
@@ -30,4 +34,6 @@ Workset is uniquely identified by name (inside the model). Different models can 
 ```
 curl -v -X POST http://localhost:4040/api/download/model/RiskPaths/workset/Default
 curl -v -X POST http://localhost:4040/api/download/model/c87bd08cc86da61332336384a491203b/workset/Default
+
+curl -v -X POST http://localhost:4040/api/download/model/RiskPaths/workset/Default/csv-bom
 ```

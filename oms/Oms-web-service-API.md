@@ -342,14 +342,19 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [POST initiate model download](Oms-API-POST-download-model-initiate)
     POST /api/download/model/:model
+    POST /api/download/model/:model/csv-bom
     POST /api/download/model/:model/no-acc
+    POST /api/download/model/:model/no-acc/csv-bom
 
 #### [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
     POST /api/download/model/:model/run/:run
+    POST /api/download/model/:model/run/:run/csv-bom
     POST /api/download/model/:model/run/:run/no-acc
+    POST /api/download/model/:model/run/:run/no-acc/csv-bom
 
 #### [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
     POST /api/download/model/:model/workset/:set
+    POST /api/download/model/:model/workset/:set/csv-bom
 
 #### [DELETE download files](Oms-API-DELETE-download-files)
     DELETE /api/download/delete/:folder
