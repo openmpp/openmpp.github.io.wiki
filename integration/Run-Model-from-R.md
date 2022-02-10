@@ -3,6 +3,12 @@
 It is a convenient to use [GNU R](http://www.r-project.org/) to prepare model parameters and analyze output values. 
 OpenM++ provides R package `openMpp` to simplify access to openM++ database for R developers.
 
+To find out more about openMpp R package please check:
+* [openMpp package documentation](https://openmpp.org/r/html/00Index.html)
+* [installation ReadMe and source code](https://github.com/openmpp/R)
+
+As it is today openMpp package tested only with R up to version 3.6.3 and R version 4 has not been tested yet.
+
 Following R example is running openM++ "NewCaseBased" test model with 16 subsamples using mortality hazard data:
 
 ```r
