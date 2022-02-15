@@ -14,7 +14,7 @@ To avoid terminology discussion openM++ uses "sub-value" as equivalent of all ab
 
 In order to run the the model please click on **Run the Model** tab or select it from the menu and do:
 
-* enter model run name, it must be a valid file name, and cannot contain any of: ``` " ' ` : * ? > < | @ # $ % ^ & ; , + = } { ] [ / \```
+* enter model run name, it must be a valid file name, and cannot contain any of: ``` " ' ` : * ? > < | $ } { @ & ^ ; / \ ```
 * you cannot change run name later, there is no "rename" model run option;
 * enter number of sub-values (sub-samples) for your model run;
 * **make sure** you have your input scenario check box selected;
