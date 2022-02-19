@@ -1,0 +1,105 @@
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Create Import Set**
+
+This topic contains detailed information about the OpenM++ `create_import_set` utility.  `create_import_set` creates a `zip` file suitable for upload to a downstream model.
+
+#### Topic contents
+* [Introduction and overview](#introduction-and-overview)
+* **Windows** [Quick start](#windows-quick-start)
+* **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
+* [Arguments and Options](#arguments-and-options)
+* [Example](#example): Creating an OncoSim parameter set from an HPVMM model run
+
+### Introduction and overview
+
+A *downstream* model can use, as input, the output from a different *upstream* model.
+By specializing functionality in two models rather than one, a two-model design can enable analyses which would be otherwise computationally infeasible.  For example, a time-based (interacting population) model can simulate a large population of simplified entities and feed statistical results downstream to a case-based model with more complex entities and events which simulate downstream consequences.  More concretely, an upstream model of an infectious disease can simulate the effects of vaccination and herd immunity using an interacting population of entities to project incidence of infection over time in response to a specific vaccination roll-out.  That upstream model can feed aggregate results on disease incidence to a highly detailed downstream model with a non-interacting population which simulates health consequences, treatment, and costs.
+
+In such a two-model design, the downstream model specifies parameters whose values can be supplied by the output tables of an upstream model.
+This is done using the `import` statement in the source code of the downstream model.  For example, the `import` statement
+
+```cpp
+import IncidenceRatesHPV (HPVMM.IM_Incidence) sample_dimension=on;
+
+```
+
+in the downstream OncoSim model specifies that the input parameter `IncidenceRatesHPV` can be provided by the output table named `IM_Incidence` produced by an upstream model HPVMM.
+
+Multiple output tables from an upstream model can supply values to multiple parameters in the downstream model, with each such linkage specified by an `import` statement in the downstream model.  For logical coherence, every such linked table from the *same run* of the upstream model needs to be used as input in the corresponding parameter in the downstream model.  For example, the upstream model HPVMM supplies 11 tables to 11 parameters in the downstream OncoSim model.  Each of those 11 output tables from a specific HPVMM run needs to be matched to the corresponding input parameter in OncoSim.
+
+OpenM++ contains built-in functionality to propagate output tables from a run of an upstream model to the matching input parameters of a downstream model.  However, that functionality may not be accessible to an analyst depending on the computational environment and mode of work.  The `create_import_set` utility assists such analysts by building a parameter input set for the downstream model from a run of the upstream model.
+
+[[back to topic contents]](#topic-contents)
+
+### Windows Quick Start
+
+#### Verify installation of `test_models` (Windows)
+
+A Windows executable version of `create_import_set` is distributed with OpenM++ at `OM_ROOT/bin/create_import_set.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.
+
+To test installation and operation of `create_import_set`, open a command prompt, change the current directory to `OM_ROOT/bin`, and type the command
+
+`create_import_set -v`
+
+Output should be similar to the following:
+
+`create_import_set version 1.0`
+
+`create_import_set` is written in the Perl language, and distributed with OpenM++ at `OM_ROOT/Perl/create_import_set.pl`.  Examples in this topic may invoke `test_models` using the Perl interpreter from the `OM_ROOT/Perl` directory, eg
+
+`perl create_import_set.pl -v`
+
+On Windows, unless you have Perl and the required Perl components installed, invoke the executable version of `create_import_set` from the `OM_ROOT/bin` directory with a command like
+
+`create_import_set -v`
+
+[[back to topic contents]](#topic-contents)
+
+### Linux or MacOS Quick Start
+
+#### Verify installation of `test_models` (Linux, MacOS)
+
+`create_import_set` is a Perl script distributed with OpenM++ at `OM_ROOT/Perl/create_import_set.pl`, where `OM_ROOT` stands for the OpenM++ installation directory.
+To test installation and operation of `create_import_set`, open a command prompt, change the current directory to `OM_ROOT\Perl`, and type the command
+
+`perl create_import_set.pl -v`
+
+Output should be similar to the following:
+
+`create_import_set version 1.0`
+
+Depending on your operating system version and installation history, Perl may ask you to install missing Perl modules required by `create_import_set.pl`.
+If so, it will name them explicitly when you invoke `create_import_set.pl`.
+We do recommend to use `cpanm` for Perl modules installation. Typical scenario is:
+```
+cpan App::cpanminus              # initialize cpanm, if not done before
+
+cpanm Getopt::Long::Descriptive
+cpanm Capture::Tiny
+cpanm Config::Tiny
+cpanm File::Copy::Recursive
+cpanm File::Which
+```
+Above list of modules can be different and depends on your current Perl configuration, and on the version of create_import_set.
+
+[[back to topic contents]](#topic-contents)
+
+### Arguments and Options
+
+This subtopic describes the command line options and arguments of `create_import_set`.
+
+A complete list of options is displayed by issuing the command
+
+`perl create_import_set.pl -h`
+
+```text
+TO FOLLOW
+```
+
+[[back to topic contents]](#topic-contents)
+
+### Example
+
+TO FOLLOW
+
+[[back to topic contents]](#topic-contents)
+

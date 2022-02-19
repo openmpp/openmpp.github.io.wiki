@@ -1,7 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Dimension and Measure Names**
 
 This topic describes how to name a parameter dimension, a table dimension, or a table measure in model code.
-These names are used in runs expoirted from OpenM++.
+These names are used in runs exported from OpenM++.
 
 #### Related topics
 * [Model Code](model-code)
@@ -149,8 +149,8 @@ If Default values for a parameter are provided using a `.csv` file, any names in
 
 ### All generated names
 
-Any short name generated or modified by the OpenM++ compiler is written to a file named `GeneratedNames.ompp` in the same directory as intermediate source files in the build process, e.g. ithe directory `MODEL/ompp/src` if building in Windows.
-The content of `GeneratedNames.ompp` uses the `//NAME' statements to make it suitable as a starting point to create one or more explicit names in model source file, e.g. a file named `code/ExplicitNames.ompp`.
+Any short name generated or modified by the OpenM++ compiler is written to a file named `GeneratedNames.ompp` in the same directory as intermediate source files in the build process, e.g. the directory `MODEL/ompp/src` if building in Windows.
+The content of `GeneratedNames.ompp` uses `//NAME' statements to make it suitable as a starting point to create one or more explicit names in a model source file, e.g. a file named `code/ExplicitNames.ompp`.
 Here is an example extract of `src/GeneratedNames.ompp`:
 
 ```cpp

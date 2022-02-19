@@ -3,6 +3,7 @@
 This topic contains links to model development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
+* [Create Import Set](create_import_set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
 * [Dimension and Measure Names](dimension-and-measure-names): How to name a parameter dimension, a table dimension, or a table measure 
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
 * [Event Trace](Event-Trace): Probe a model run at the micro level
