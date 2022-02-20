@@ -7,6 +7,7 @@ This topic contains detailed information about the OpenM++ `create_import_set` u
 * **Windows** [Quick start](#windows-quick-start)
 * **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Arguments and Options](#arguments-and-options)
+* [Restrictions](#restrictions)
 * [Example](#example): Creating an OncoSim parameter set from an HPVMM model run
 
 ### Introduction and overview
@@ -149,6 +150,70 @@ The tables from an upstream model run are in a zip file downloaded previously us
 The parameter set created by `create_import_set` is written to this file, which shouljd have a `.zip` extension.  The contents of the zip are similar to that used by the OpenM++ `dbcopy` utility for parameter sets.
 
 [[back to arguments and options]](#arguments-and-options)  
+[[back to topic contents]](#topic-contents)
+
+### Restrictions
+
+The following restrictions apply:
+
+The input run file must contain only a single run.
+
+The upstream table dimensions must be named `Dim0`, `Dim1`. ...
+Each imported table can contain only a single measure, with name `Value`.
+
+The downstream model target parameter dimensions must be named `Dim0`, `Dim1`. ...
+
+Specify explicit names to dimensions in the upstream and downstream models to respect the name requirements.  For example, the upstream model could include a source code module `ExplicitNames.ompp` with content like:
+
+```cpp
+// Table IM_ClearanceHazard: Inter-model: Clearance hazard
+//NAME IM_ClearanceHazard.Dim0 Dim0
+//NAME IM_ClearanceHazard.Dim1 Dim1
+//NAME IM_ClearanceHazard.VALUE Value
+
+// Table IM_PersistentProportion: Inter-model: Persistent proportion
+//NAME IM_PersistentProportion.Dim0 Dim0
+//NAME IM_PersistentProportion.VALUE Value
+
+// Table IM_Incidence: Inter-model: Incidence
+//NAME IM_Incidence.Dim0 Dim0
+//NAME IM_Incidence.Dim1 Dim1
+//NAME IM_Incidence.Dim2 Dim2
+//NAME IM_Incidence.Dim3 Dim3
+//NAME IM_Incidence.Dim4 Dim4
+//NAME IM_Incidence.Dim5 Dim5
+//NAME IM_Incidence.VALUE Value
+```
+
+and the downstream model contain a source code module named `ExplicitNames.ompp` with content like:
+
+```cpp
+// Parameter HpvClearanceHazard: HPV infection clearance rates
+//   from HPVMM Table IM_ClearanceHazard: Inter-model: Clearance hazard
+//   leading dimension Dim0 is parameter set
+//NAME HpvClearanceHazard.Dim0 Dim0
+//NAME HpvClearanceHazard.Dim1 Dim1
+//NAME HpvClearanceHazard.Dim2 Dim2
+
+// Parameter HpvPersistentProportion: Proportion who cannot naturally clear HPV infection
+//   from HPVMM Table IM_PersistentProportion: Inter-model: Persistent proportion
+//   leading dimension Dim0 is parameter set
+//NAME HpvPersistentProportion.Dim0 Dim0
+//NAME HpvPersistentProportion.Dim1 Dim1
+
+// Parameter IncidenceRatesHPV: Incidence rates of HPV
+//   from HPVMM Table IM_Incidence: Inter-model: Incidence
+//   leading dimension Dim0 is parameter set
+//NAME IncidenceRatesHPV.Dim0 Dim0
+//NAME IncidenceRatesHPV.Dim1 Dim1
+//NAME IncidenceRatesHPV.Dim2 Dim2
+//NAME IncidenceRatesHPV.Dim3 Dim3
+//NAME IncidenceRatesHPV.Dim4 Dim4
+//NAME IncidenceRatesHPV.Dim5 Dim5
+//NAME IncidenceRatesHPV.Dim6 Dim6
+```
+
+
 [[back to topic contents]](#topic-contents)
 
 ### Example
