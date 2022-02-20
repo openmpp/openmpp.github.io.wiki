@@ -132,28 +132,28 @@ IncidenceRatesHPV | 7 | IM_Incidence | HPVMM | TRUE
 
 #### -m Model name
 
-A downstream model can be linked to more than one upstream model.  The `-m` option specifies which upstream model is to be used by `create_import_set` to create the parameter set for the downstream model.  Valid model names are in a column of the model imports file and come from the source code of the downstream model.  Continuing the example above, a valid model name is `-m HPVMM`.
+A downstream model can be linked to more than one upstream model.  The `-m` option specifies which upstream model is to be used by `create_import_set` to create the parameter set for the downstream model.  Valid model names are in a column of the model imports file and come from the source code of the downstream model.  Continuing the example above, a valid model name for that import file would be `-m HPVMM`.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### -r Run file
 
-TO FOLLOW
+The tables from an upstream model run are in a zip file downloaded previously using the OpenM++ UI.  The contents of the zip are identical to what's produced by the OpenM++ `dbcopy` utility.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### -s Set file
 
-TO FOLLOW
+The parameter set created by `create_import_set` is written to this file, which shouljd have a `.zip` extension.  The contents of the zip are similar to that used by the OpenM++ `dbcopy` utility for parameter sets.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 ### Example
 
-TO FOLLOW
+
 
 [[back to topic contents]](#topic-contents)
 
