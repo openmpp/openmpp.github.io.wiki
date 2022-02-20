@@ -12,7 +12,7 @@ This topic contains detailed information about the OpenM++ `create_import_set` u
 ### Introduction and overview
 
 A *downstream* model can use, as input, the output from a different *upstream* model.
-By specializing functionality in two models rather than one, a two-model design can enable analyses which would be otherwise computationally infeasible.  For example, a time-based (interacting population) model can simulate a large population of simplified entities and feed statistical results downstream to a case-based model with more complex entities and events which simulate downstream consequences.  More concretely, an upstream model of an infectious disease can simulate the effects of vaccination and herd immunity using an interacting population of entities to project incidence of infection over time in response to a specific vaccination roll-out.  That upstream model can feed aggregate results on disease incidence to a highly detailed downstream model with a non-interacting population which simulates health consequences, treatment, and costs.
+By specializing functionality in two models rather than one, a two-model design can enable analyses which would be otherwise infeasible.  In particular, a time-based (interacting population) model can simulate a large population of simplified entities and feed statistical results downstream to a case-based model with more complex entities and events which simulate downstream consequences.  For example, an upstream model of an infectious disease can simulate the effects of vaccination and herd immunity using an interacting population of entities to project incidence of infection over time in response to a given vaccination roll-out.  That upstream model can feed aggregate results on incidence of infection to a more detailed downstream model with a non-interacting population which simulates health consequences, treatment, and costs.
 
 In such a two-model design, the downstream model specifies parameters whose values can be supplied by the output tables of an upstream model.
 This is done using the `import` statement in the source code of the downstream model.  For example, the `import` statement
@@ -22,11 +22,11 @@ import IncidenceRatesHPV (HPVMM.IM_Incidence) sample_dimension=on;
 
 ```
 
-in the downstream OncoSim model specifies that the input parameter `IncidenceRatesHPV` can be provided by the output table named `IM_Incidence` produced by an upstream model HPVMM.
+in a downstream model (OncoSim) specifies that the input parameter `IncidenceRatesHPV` can be provided by the output table `IM_Incidence` of the upstream model named HPVMM.
 
 Multiple output tables from an upstream model can supply values to multiple parameters in the downstream model, with each such linkage specified by an `import` statement in the downstream model.  For logical coherence, every such linked table from the *same run* of the upstream model needs to be used as input in the corresponding parameter in the downstream model.  For example, the upstream model HPVMM supplies 11 tables to 11 parameters in the downstream OncoSim model.  Each of those 11 output tables from a specific HPVMM run needs to be matched to the corresponding input parameter in OncoSim.
 
-OpenM++ contains built-in functionality to propagate output tables from a run of an upstream model to the matching input parameters of a downstream model.  However, that functionality may not be accessible to an analyst depending on the computational environment and mode of work.  The `create_import_set` utility assists such analysts by building a parameter input set for the downstream model from a run of the upstream model.
+OpenM++ contains built-in functionality to propagate output tables from a run of an upstream model to the matching input parameters of a downstream model.  However, that functionality may not be accessible to an analyst depending on the computational environment and mode of work.  The `create_import_set` utility assists such analysts by building a parameter input set for the downstream model using a run of the upstream model.
 
 [[back to topic contents]](#topic-contents)
 
