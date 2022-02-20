@@ -106,14 +106,16 @@ create_import_set [-himrsv] [long options...]
         --verbose               verbose log output
 ```
 
-A value must be specified for the 4 options `-i`,`-m`, `-r`, and `-s`.  Each of these 4 options si described in turn below.
+A value must be specified for the 4 options `-i`,`-m`, `-r`, and `-s`.
 
-* [-i imports file -i](#i-imports-file): The model imports csv file
-* [-m model name -m](#m-model-name): The name of the upstream model 
-* [-r input run file -r](#r-run-file): The input upstream model run (a zip file)
-* [-s output set file -s](#s-set-file): The output downstream model set (a zip file)
+* [-i imports file](#-i-imports-file): The model imports csv file
+* [-m model name](#-m-model-name): The name of the upstream model 
+* [-r input run file](#-r-run-file): The input upstream model run (a zip file)
+* [-s output set file](#-s-set-file): The output downstream model set (a zip file)
 
-####  -i imports file
+Each of these 4 options is described in turn below.
+  
+#### -i imports file
 
 The model imports `csv` file specified with `-i` contains information about each parameter in the downstream model which can be supplied by a table in an upstream model.  This file has a fixed structure.  The content is determined by the `import` statements in the downstream model.  This file is generated when the downstream model is built.  It is located in the `src` folder in the model build directory.  If you do not build the model yourself, ask the model developer for a copy of this file.  A example formatted extract follows:
 
@@ -127,7 +129,9 @@ IncidenceRatesHPV | 7 | IM_Incidence | HPVMM | TRUE
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
-####  -m Model name
+#### -m Model name
+
+TO FOLLOW
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
