@@ -32,7 +32,7 @@ OpenM++ contains built-in functionality to propagate output tables from a run of
 
 ### Windows Quick Start
 
-#### Verify installation of `test_models` (Windows)
+#### Verify installation of `create_import_set` (Windows)
 
 A Windows executable version of `create_import_set` is distributed with OpenM++ at `OM_ROOT/bin/create_import_set.exe`, where `OM_ROOT` stands for the OpenM++ installation directory.
 
@@ -56,7 +56,7 @@ On Windows, unless you have Perl and the required Perl components installed, inv
 
 ### Linux or MacOS Quick Start
 
-#### Verify installation of `test_models` (Linux, MacOS)
+#### Verify installation of `create_import_set` (Linux, MacOS)
 
 `create_import_set` is a Perl script distributed with OpenM++ at `OM_ROOT/Perl/create_import_set.pl`, where `OM_ROOT` stands for the OpenM++ installation directory.
 To test installation and operation of `create_import_set`, open a command prompt, change the current directory to `OM_ROOT\Perl`, and type the command
@@ -91,9 +91,48 @@ A complete list of options is displayed by issuing the command
 
 `perl create_import_set.pl -h`
 
+Output should be similar to the following:
+
 ```text
-TO FOLLOW
+create_import_set [-himrsv] [long options...]
+        -h --help               print usage message and exit
+        -v --version            print version and exit
+        -i STR --imports STR    path of model imports csv file of downstream
+                                model
+        -m STR --model STR      name of upstream model
+        -r STR --run STR        path of input zip of upstream model run
+        -s STR --set STR        path of output zip of downstream model
+                                parameter set
+        --verbose               verbose log output
 ```
+
+A value must be specified for the 4 options `-i`,`-m`, `-r`, and `-s`.  Each of these 4 options si described in turn below.
+
+* [-i imports file -i](#i-imports-file): The model imports csv file
+* [-m model name -m](#m-model-name): The name of the upstream model 
+* [-r input run file -r](#r-run-file): The input upstream model run (a zip file)
+* [-s output set file -s](#s-set-file): The output downstream model set (a zip file)
+
+####  -i imports file
+
+The model imports `csv` file specified with `-i` contains information about each parameter in the downstream model which can be supplied by a table in an upstream model.  This file has a fixed structure.  The content is determined by the `import` statements in the downstream model.  This file is generated when the downstream model is built.  It is located in the `src` folder in the model build directory.  If you do not build the model yourself, ask the model developer for a copy of this file.  A example formatted extract follows:
+
+parameter_name | parameter_rank | from_name | from_model_name |is_sample_dim
+---------------|----------------|-----------|-----------------|-------------
+HpvClearanceHazard | 3 |IM_ClearanceHazard | HPVMM | TRUE
+HpvPersistentProportion | 2 | IM_PersistentProportion | HPVMM|TRUE
+IncidenceRatesHPV | 7 | IM_Incidence | HPVMM | TRUE
+...||||
+
+[[back to arguments and options]](#arguments-and-options)  
+[[back to topic contents]](#topic-contents)
+
+####  -m Model name
+
+[[back to arguments and options]](#arguments-and-options)  
+[[back to topic contents]](#topic-contents)
+
+TO FOLLOW
 
 [[back to topic contents]](#topic-contents)
 
