@@ -95,22 +95,23 @@ A complete list of options is displayed by issuing the command
 Output should be similar to the following:
 
 ```text
-create_import_set [-himrsv] [long options...]
-        -h --help               print usage message and exit
-        -v --version            print version and exit
-        -i STR --imports STR    path of model imports csv file of downstream
-                                model
-        -m STR --model STR      name of upstream model
-        -r STR --run STR        path of input zip of upstream model run
-        -s STR --set STR        path of output zip of downstream model
-                                parameter set
-        --verbose               verbose log output
+create_import_set [-dhirsuv] [long options...]
+        -h --help                  print usage message and exit
+        -v --version               print version and exit
+        -i STR --imports STR       path of model imports csv file
+        -u STR --upstream STR      name of upstream model
+        -d STR --downstream STR    name of downstream model
+        -r STR --run STR           path of input zip of upstream model run
+        -s STR --set STR           path of output zip of downstream model
+                                   parameter set
+        --verbose                  verbose log output
 ```
 
-A value must be specified for the follwoing 4 arguments:
+A value must be specified for the following arguments:
 
 * [-i imports file](#-i-imports-file): The model imports csv file
-* [-m model name](#-m-model-name): The name of the upstream model 
+* [-u upstream model name](#-m-upstream-model-name): The name of the upstream model 
+* [-d downstream model name](#-m-downstream-model-name): The name of the downstream model 
 * [-r input run file](#-r-run-file): The input upstream model run (a zip file)
 * [-s output set file](#-s-set-file): The output downstream model set (a zip file)
 
@@ -131,9 +132,16 @@ IncidenceRatesHPV | 7 | IM_Incidence | HPVMM | TRUE
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
-#### -m Model name
+#### -u upstream model name
 
-A downstream model can be linked to more than one upstream model.  The `-m` option specifies which upstream model is to be used by `create_import_set` to create the parameter set for the downstream model.  Valid model names are in a column of the model imports file and come from the source code of the downstream model.  Continuing the example above, a valid model name for that import file would be `-m HPVMM`.
+A downstream model can be linked to more than one upstream model.  The `-u` option specifies which upstream model is to be used by `create_import_set` to create the parameter set for the downstream model.  Valid model names are in a column of the model imports file and come from the source code of the downstream model.  Continuing the example above, a valid upstream model name for that import file would be `-u HPVMM`.
+
+[[back to arguments and options]](#arguments-and-options)  
+[[back to topic contents]](#topic-contents)
+
+#### -d downstream model name
+
+The name of the downstream model is required and must match the name of a model in the target OpenM++ database.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
@@ -156,14 +164,15 @@ The parameter set created by `create_import_set` is written to this file, which 
 
 The following restrictions apply:
 
-The input run file must contain only a single run.
+The input run zip must contain only a single run.
 
-The upstream table dimensions must be named `Dim0`, `Dim1`. ...
-Each imported table can contain only a single measure, with name `Value`.
+The upstream table dimensions must be named `Dim0`, `Dim1`, ...
 
-The downstream model target parameter dimensions must be named `Dim0`, `Dim1`. ...
+Each imported table can contain only a single measure named `Value`.
 
-Specify explicit names to dimensions in the upstream and downstream models to respect the name requirements.  For example, the upstream model could include a source code module `ExplicitNames.ompp` with content like:
+The downstream target parameter dimensions must be named `Dim0`, `Dim1`, ...
+
+For robustness, provide explicit names to dimensions in the upstream and downstream models to respect the name requirements.  For example, the upstream model could have a source code module `ExplicitNames.ompp` with content like:
 
 ```cpp
 // Table IM_ClearanceHazard: Inter-model: Clearance hazard
@@ -185,7 +194,7 @@ Specify explicit names to dimensions in the upstream and downstream models to re
 //NAME IM_Incidence.VALUE Value
 ```
 
-and the downstream model contain a source code module named `ExplicitNames.ompp` with content like:
+and the downstream model could have a source code module named `ExplicitNames.ompp` with content like:
 
 ```cpp
 // Parameter HpvClearanceHazard: HPV infection clearance rates
