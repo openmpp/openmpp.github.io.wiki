@@ -110,10 +110,12 @@ create_import_set [-dhirsuv] [long options...]
 A value must be specified for the following arguments:
 
 * [-i imports file](#-i-imports-file): The model imports csv file
-* [-u upstream model name](#-m-upstream-model-name): The name of the upstream model 
-* [-d downstream model name](#-m-downstream-model-name): The name of the downstream model 
+* [-u upstream model name](#-u-upstream-model-name): The name of the upstream model 
+* [-d downstream model name](#-d-downstream-model-name): The name of the downstream model 
 * [-r input run file](#-r-run-file): The input upstream model run (a zip file)
 * [-s output set file](#-s-set-file): The output downstream model set (a zip file)
+
+https://github.com/openmpp/openmpp.github.io/wiki/create-import-set#-u-upstream-model-name
 
 Each of these 4 arguments is described below.
 Or jump to the [Worked Example](#example) for a concrete illustration.
