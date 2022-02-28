@@ -25,6 +25,7 @@ As result Mortality Hazard increases about eight times in the range of [0.014, 0
 
 ```r
 # use openMpp library for openM++ database access
+library(DBI)
 library("openMpp")
 library("RSQLite")
 
@@ -49,7 +50,8 @@ library("RSQLite")
 # For the following values to work, you must first set the R Working directory
 # to the directory containing the NewCaseBased executable and the SQLite database.
 # In RStudio Session > Set Working Directory > Choose Directory, 
-# then navigate to location, e.g.: /ompp_root/models/NewCaseBased/ompp/bin
+# then navigate to location, e.g.: /OM_ROOT/models/NewCaseBased/ompp/bin
+# Alternatively, one may use setwd(), e.g.: setwd("/OM_ROOT/models/NewCaseBased/ompp/bin")
 #
 model_exe = "./NewCaseBased"
 model_sqlite = "NewCaseBased.sqlite"
@@ -139,6 +141,7 @@ for (mortality in mortalityData$value)
       " -OpenM.SetId ", setId, 
       " -OpenM.LogToConsole false",
       " -OpenM.LogToFile true",
+      " -OpenM.ProgressPercent 100",
       sep = ""
     )
   )
@@ -146,7 +149,7 @@ for (mortality in mortalityData$value)
 
 #
 # read final results from database
-#   average duration of life: DurationOfLife.meas3
+#   average duration of life: DurationOfLife.Expr3
 #
 runIdRs <- getWorksetRunIds(theDb, setId)   # get result id's
 
@@ -155,7 +158,7 @@ for (runId in runIdRs$run_id)
 {
   lifeDurationData <- rbind(
     lifeDurationData,
-    selectRunOutputValue(theDb, defRs, runId, "DurationOfLife", "meas3")
+    selectRunOutputValue(theDb, defRs, runId, "DurationOfLife", "Expr3")
   )
 }
 
