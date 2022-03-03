@@ -1,33 +1,35 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Create Import Set**
 
-This topic contains detailed information about the OpenM++ `create_import_set` utility.  `create_import_set` creates a `zip` file suitable for upload to a downstream model.
+This topic contains detailed information on the OpenM++ `create_import_set` utility.  `create_import_set` creates a `zip` file suitable for upload to a downstream model, using results from an upstream model.
 
 #### Topic contents
 * [Introduction and overview](#introduction-and-overview)
 * **Windows** [Quick start](#windows-quick-start)
 * **Linux or MacOS** [Quick start](#linux-or-macos-quick-start)
 * [Arguments and Options](#arguments-and-options)
-* [Restrictions](#restrictions)
-* [Example](#example): Creating an OncoSim parameter set from an HPVMM model run
+* [Worked Example](#worked-example): Creating an OncoSim parameter set from an HPVMM model run
+* [Technical Requirements](#technical-requirements): Technical information for model developers
 
 ### Introduction and overview
+
+Users familiar with linked models may wish to jump directly to the [Worked Example](#worked-example) subtopic.
 
 A *downstream* model can use, as input, the output from a different *upstream* model.
 By specializing functionality in two models rather than one, a two-model design can enable analyses which would otherwise be infeasible.  In particular, a time-based (interacting population) model can simulate a large population of simplified entities and feed statistical results downstream to a case-based model with more complex entities and events to simulate downstream consequences.  For example, an upstream model of an infectious disease can simulate the effects of vaccination and herd immunity using an interacting population of entities to project incidence of infection over time in response to a given vaccination roll-out.  That upstream model can feed aggregate results on incidence of infection over time to a more detailed downstream model with a non-interacting population to simulate health consequences, treatment, and costs.
 
-In such a two-model design, the downstream model has input parameters whose values can be supplied by corresponding output tables of an upstream model.
-The pairing of output tables from the upstream model to the corresponding input parameters of a downstream model is given using the `import` statement in the source code of the downstream model.  For example, the `import` statement
+In such a two-model design, the downstream model has input parameters whose values can be supplied by corresponding output tables from an upstream model.
+The pairing of output tables from the upstream model to the corresponding input parameters of the downstream model is specified by `import` statements in the source code of the downstream model.  For example, the `import` statement
 
 ```cpp
 import IncidenceRatesHPV (HPVMM.IM_Incidence) sample_dimension=on;
 
 ```
 
-in a downstream model (in htis example, the OncoSim model) specifies that the input parameter `IncidenceRatesHPV` of OncoSim can be provided by the output table `IM_Incidence` of the upstream model HPVMM.
+in a downstream model (in this example, a model named OncoSim) specifies that the input parameter `IncidenceRatesHPV` of OncoSim can be provided by the output table `IM_Incidence` of the upstream model HPVMM.
 
 Multiple output tables from an upstream model can supply values to multiple parameters in the downstream model, with each such linkage specified by an `import` statement in the downstream model source code.  For logical coherence, every such linked table from the *same run* of the upstream model needs to be used as input in the corresponding parameter in the downstream model.  For example, the upstream model HPVMM supplies 11 output tables which match 11 input parameters in the downstream model OncoSim.  It is essential that each of the 11 output tables from the *same* HPVMM run be copied to the corresponding input parameter for an OncoSim run.
 
-The `create_import_set` utility supports the propagation of results from an upstream model to a downstream model by building a partial parameter set for the downstream model from a run of the upstream model.  A user 1) downloads a run from the upstream model to their workstation, 2) runs the `create_import_set` utility, and finally 3) uploads the resulting set to the downstream model.  The uploaded set can then be used to construct one or more scenarios for the downstream model.
+The `create_import_set` utility supports the propagation of results from an upstream model to a downstream model by building a partial parameter set for the downstream model from a run of the upstream model.  A user 1) downloads a run from the upstream model to their workstation, 2) runs the `create_import_set` utility, and finally 3) uploads the resulting set for use by the downstream model.  Once uploaded, the set can be used to construct one or more scenarios for the downstream model.
 
 [[back to topic contents]](#topic-contents)
 
@@ -108,55 +110,91 @@ create_import_set [-dhiruvw] [long options...]
         --verbose                  verbose log output
 ```
 
-A value must be specified for the following arguments:
+A value is required for the following arguments:
 
 * [-i imports file](#-i-imports-file): The model imports csv file
 * [-u upstream model name](#-u-upstream-model-name): The name of the upstream model 
-* [-r input run name](#-r-run-name): The input upstream model run (a zip file)
+* [-r upstream run name](#-r-upstream-run-name): The name of the upstream model run
 * [-d downstream model name](#-d-downstream-model-name): The name of the downstream model 
-* [-s output set file](#-s-set-file): The output downstream model set (a zip file)
-
-https://github.com/openmpp/openmpp.github.io/wiki/create-import-set#-u-upstream-model-name
 
 Each of these 4 arguments is described below.
-Or jump to the [Worked Example](#example) for a concrete illustration.
+Or jump to the [Worked Example](#worked-example) for a concrete illustration.
   
+The `-w` argument is optional.  It specifies the directory where the input zip downloaded from the upstream model run is found.  It is also the directory where the output zip for the downstream model will be constructed.  By default, the working directory is the current working directory of the terminal session in which `create_import_set` is invoked.
+
+The `--keep` option is an experimental option intended for linked models which use OpenM++ architecture for parameter uncertainty.  It is not compatible with linked models in Modgen.
+
+The `--verbose` option outputs detailed diagnostics of no interest to an end user.
+
 #### -i imports file
 
-The model imports `csv` file specified with `-i` contains information about each parameter in the downstream model which can be supplied by a table in an upstream model.  This file has a fixed structure.  The content is determined by the `import` statements in the source code of the downstream model.  A model imports file is generated by the OpenM++ compiler when the downstream model is built, with a path like `MODEL/ompp/src/MODEL.imports.csv` where `MODEL` is the model name.  If you do not build the model yourself, ask the model developer for a copy of this file.  An example extract of a generated `MODEL.imports.csv` file follows (formatted here as a table for readability):
-
-parameter_name | parameter_rank | from_name | from_model_name |is_sample_dim
----------------|----------------|-----------|-----------------|-------------
-HpvClearanceHazard | 3 |IM_ClearanceHazard | HPVMM | TRUE
-HpvPersistentProportion | 2 | IM_PersistentProportion | HPVMM|TRUE
-IncidenceRatesHPV | 7 | IM_Incidence | HPVMM | TRUE
-...||||
+The model imports `csv` file contains information about the pairing of tables in an upstream model with the parameters in a downstream model.  It has a name of the form `MODEL.imports.csv` where `MODEL` is the name of the downstream model.  The model developer can provide a copy of this file for the downstream model.  The file is generated by the OpenM++ compiler when the downstream model is built and is found in the output `src` directory in the build directory structure.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### -u upstream model name
 
-A downstream model can be linked to more than one upstream model.  The `-u` option specifies which upstream model is to be used by `create_import_set` to create the parameter set for the downstream model.  Valid model names are in a column of the model imports file and come from the source code of the downstream model.  Continuing the example above, a valid upstream model name for that import file would be `-u HPVMM`.
+A downstream model can be linked to more than one upstream model.  The `-u` option specifies which upstream model is to be used by `create_import_set` to create the parameter set for the downstream model.  Valid model names are in a column of the model imports file and come from the source code of the downstream model.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### -r upstream run name
 
-The tables from an upstream model run are in a zip file downloaded previously using the OpenM++ UI.  The name of that zip file is constructed automatically from the model name and run name when the run is downloaded.  The contents and name of the zip are identical to what's produced by the OpenM++ `dbcopy` utility.
+The tables from an upstream model run are in a zip file downloaded previously using the OpenM++ UI.  The name of that zip file is constructed automatically from the model name and run name when the run is downloaded, for example `HPVMM.run.DefaultVaccination.zip` for a run named `DefaultVaccination` of the `HPVMM` model.  The contents and name of the zip are identical to what's produced by the OpenM++ `dbcopy` utility.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
 #### -d downstream model name
 
-The name of the downstream model is required and must match the name of a model in the target OpenM++ database.
+The name of the downstream model is required and must match the name of a model in the target OpenM++ database.  `create_import_set` will construct a partial parameter set ready for upload using this name and the name of the upstream model run, for example `OncoSimX.set.DefaultVaccination.zip` for `-d OncoSimX`.  Note that the partial parameter set for the downstream has the same name as the upstream model run, `DefaultVaccination` in this example.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
 
-### Restrictions
+### Worked Example
+
+This worked example, in Windows, uses an upstream model named HPVMM and a downstream model named OncoSimX.  Note that these models are not distributed with OpenM++.
+
+Step 0a: Create a staging directory on your workstation to manage downloaded runs and construct parameter sets for upload.  In this example, the directory is named `C:\Analysis\HPVMM`.
+
+Step 0b: Get a copy of the `create_import_set` utility on your workstation.  For Windows users, a stand-alone executable version can be found in the OpenM++ distribution in the `bin` sub-folder.  The Perl version is located in the `perl` sub-folder.  If you use OpenM++ on your desktop for model development, you can invoke the utility using the environment variable `OM_ROOT`, e.g. `%OM_ROOT%\bin\create_import_set`.  If you do not use OpenM++ for development, you may find it more convenient to just copy it to your staging directory.  In this example, `create_import_set.exe` was copied to the staging directory.
+
+Step 0c: Copy the imports file for the downstream model to the staging directory. In this example, the imports file for OncoSimX is named `OncoSimX.imports.csv`.  The file was generated by the OpenM++ compiler in a model build folder named `OncoSimX\ompp\src`.  Ask the model developer for a copy of this file if you don't build the model yourself.
+
+Step 1: Do a run of the upstream model, and give it a short but meaningful name.  In this example, the run was named `DefaultVaccination`.
+
+Step 2: In the UI, make sure that the option `Full, compatible with desktop model` is checked in the `Model Downloads` section of the options panel.
+
+Step 3: In the UI, select the run and click the download button.  Wait for the server to construct the download zip for the run, then click it to download it to the downloads folder on your workstation.  In this example, the file is named `HPVMM.run.DefaultVaccination.zip`.  Copy or move the file to the staging directory.
+
+Step 4: Open a command prompt and navigate to the staging directory in the terminal window.
+
+Step 5: Issue the command
+
+```text
+create_import_set -i OncoSimX.imports.csv -u HPVMM -d OncoSimX -r DefaultVaccination
+```
+
+The arguments name the upstream model, the downstream model, and the name of the upstream run, as well as the fixed `OncoSimX.imports.csv` which `create_import_set` uses to transform upstream tables to corresponding downstream parameters.
+
+The utility may take 10 or more seconds to run.  When it completes, it will write something like the following to the terminal window to indicate success.
+
+```text
+11 downstream OncoSimX parameters created from upstream HPVMM tables
+```
+
+If you examine the staging directory, you'll notice a new file named `OncoSimX.set.DefaultVaccination.zip`.  It contains the 11 OncoSimX parameters with values from the 11 corresponding HPVMM tables in the downloaded run named `DefaultVaccination`.
+
+Step 6: Use the UI to upload the set to the server.
+
+The set is uploaded as a read-only partial scenario.  You can use the UI to combine it with a previous OncoSim run or scenario to incorporate the results of the HPVMM `DefaultVaccination` run.
+
+
+[[back to topic contents]](#topic-contents)
+### Technical Requirements
 
 The following restrictions apply:
 
@@ -220,12 +258,6 @@ and the downstream model could have a source code module named `ExplicitNames.om
 //NAME IncidenceRatesHPV.Dim6 Dim6
 ```
 
-
 [[back to topic contents]](#topic-contents)
 
-### Example
-
-
-
-[[back to topic contents]](#topic-contents)
 
