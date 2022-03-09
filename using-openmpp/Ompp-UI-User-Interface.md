@@ -5,6 +5,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 #### Related topics
 * [Starting the UI](Ompp-UI-Start_User-Interface) How to start the UI
 * [Create new scenario or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [Upload model parameter or input scenario](Ompp-UI-Upload-Parameter-or-Scenario)
 * [Run the Model](Ompp-UI-Run-the-Model)
 
 #### Topic contents
@@ -21,7 +22,9 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Screenshot: Compare model runs](#screenshot-compare-model-runs)
 * [Screenshot: Compare run parameters](#screenshot-compare-run-parameters)
 * [Screenshot: Download model data](#screenshot-download-model-data)
+* [Screenshot: Upload scenario](#screenshot-upload-scenario)
 * [Screenshot: Download parameter](#screenshot-download-parameter)
+* [Screenshot: Upload parameter](#screenshot-upload-parameter)
 * [Screenshot: Session state and settings](#screenshot-session-state-and-settings)
 
 ### Introduction and Background
@@ -122,9 +125,19 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 ![OpenM++ UI: download model data](./images/ompp_ui/omppUI_5_1_download_page_2021_08_04.png "OpenM++ UI: download model data")
 [[back to topic contents]](#topic-contents)
 
+### Screenshot: Upload scenario
+
+![OpenM++ UI: upload scenario](./images/ompp_ui/omppUI_upload_scenario_page_1_do_2022_03_08.png "OpenM++ UI: upload scenario")
+[[back to topic contents]](#topic-contents)
+
 ### Screenshot: Download parameter
 
 ![OpenM++ UI: download parameter](./images/ompp_ui/omppUI_5_2_download_parameter_to_csv_2021-11-30.png "OpenM++ UI: download parameter")
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Upload parameter
+
+![OpenM++ UI: upload parameter](./images/ompp_ui/omppUI_upload_parameter_csv_2_do_2022_03_08-11-30.png "OpenM++ UI: upload parameter")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Session state and settings

@@ -7,8 +7,8 @@ User can do:
 * edit parameter values using UI:
   * enter parameter values by typing or selecting from classification
   * copy-paste parameter values as TSV (tab separated values)
-  * download parameter values as CSV
-  * upload parameter values as CSV (under constaruction)
+  * download parameter values as CSV file
+  * [upload parameter values as CSV file](Ompp-UI-Upload-Parameter-or-Scenario)
 * create new scenario:
   * enter new scenario description and notes
   * copy parameter or group of parameters from previous model run into the new scenario
@@ -20,6 +20,7 @@ User can do:
   * copy parameter or group of parameters from previous model run into the scenario
   * copy parameter or group of parameters from other scenario
   * remove parameter or group of parameters from scenario
+* [upload new scenario or upload new data to existing sceanrio](Ompp-UI-Upload-Parameter-or-Scenario)
 
 It is recommended to use "partial" scenario to run the model.
 Partial scenarios contain only parameters which you want to modify for your analysis.
@@ -30,7 +31,7 @@ To create new scenario or to modify existing scenario click on Input Scenarios t
 
 ![OpenM++ UI: Create new scenario or edit existing scenario](./images/ompp_ui/omppUI_2_1_edit_scenario_2022_01_24.png "OpenM++ UI: Create new scenario or edit existing scenario")
 
-To edit existing scenarioor to modify parameter(s) do:
+To edit existing scenario or to modify parameter(s) do:
 * select scenario from the list
 * if scenario is "locked" then click on "unlock button"
 
