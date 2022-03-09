@@ -31,9 +31,9 @@ It is possible to supply multiple sub-values inside of parameter.csv file, in th
 * user must specify number of sub-values in the input CSV file
 * user can specify default sub-value ID for that parameter, if it is not a zero.
 
-![OpenM++ UI: upload parameter](./images/ompp_ui/omppUI_upload_parameter_csv_2_do_2022_03_08-11-30.png "OpenM++ UI: upload parameter")
+![OpenM++ UI: upload parameter](./images/ompp_ui/omppUI_upload_parameter_csv_2_do_2022_03_08.png "OpenM++ UI: upload parameter")
 
-User can upload scenario ZIP archive from input scenarios list page:
+**User can upload scenario ZIP archive from input scenarios list page:**
 
 ![OpenM++ UI: click to upload scenario](./images/ompp_ui/omppUI_upload_scenario_1_start_2022_03_08.png "OpenM++ UI: click to upload scenario")
 
