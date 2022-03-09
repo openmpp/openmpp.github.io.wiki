@@ -28,5 +28,5 @@ DELETE /api/download/delete/:folder
 
 **Call example:**
 ```
-curl -v -X DELETE http://localhost:4040/api/download/delete/modelOne.run.101
+curl -v -X DELETE http://localhost:4040/api/download/delete/RiskPaths.run.102
 ```

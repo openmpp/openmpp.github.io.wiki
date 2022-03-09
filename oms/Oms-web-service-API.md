@@ -363,6 +363,31 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     DELETE /api/download/start/delete/:folder
 
 
+### Upload worksets
+
+#### [GET upload log file](Oms-API-GET-upload-log-file)
+    GET /api/upload/log/file/:name
+
+#### [GET all upload log files for the model](Oms-API-GET-upload-log-model)
+    GET /api/upload/log/model/:model
+
+#### [GET all upload log files](Oms-API-GET-upload-log-all)
+    GET /api/upload/log/all
+
+#### [GET upload files tree](Oms-API-GET-upload-file-tree)
+    GET /api/upload/file-tree/:folder
+
+#### [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
+    POST /api/upload/model/:model/workset
+    POST /api/upload/model/:model/workset/:set
+
+#### [DELETE upload files](Oms-API-DELETE-upload-files)
+    DELETE /api/upload/delete/:folder
+
+#### [DELETE upload files asynchronously](Oms-API-DELETE-upload-files-asynchronous)
+    DELETE /api/upload/start/delete/:folder
+
+
 ### User: manage user settings and data
 
 #### [GET user views for the model](Oms-API-GET-user-view)

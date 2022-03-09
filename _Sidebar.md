@@ -210,6 +210,16 @@
 * [DELETE download files](Oms-API-DELETE-download-files)
 * [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
 
+**Upload worksets**
+
+* [GET upload log file](Oms-API-GET-upload-log-file)
+* [GET all upload log files for the model](Oms-API-GET-upload-log-model)
+* [GET all upload log files](Oms-API-GET-upload-log-all)
+* [GET upload files tree](Oms-API-GET-upload-file-tree)
+* [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
+* [DELETE upload files](Oms-API-DELETE-upload-files)
+* [DELETE upload files asynchronously](Oms-API-DELETE-upload-files-asynchronous)
+
 **User: manage user settings and data**
 
 * [GET user views for the model](Oms-API-GET-user-view)

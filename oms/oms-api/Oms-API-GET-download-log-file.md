@@ -7,7 +7,7 @@ This method only avaliable if server configured to create downloads for user.
 Download can be initiated through UI or by direct API call:
 * [POST initiate model download](Oms-API-POST-download-model-initiate)
 * [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
-* [POST initiate model download](Oms-API-POST-download-model-workset-initiate)
+* [POST initiate workset download](Oms-API-POST-download-model-workset-initiate)
 
 For each download `oms` service does create a download log file, for example:
 * `RiskPaths.run.102.ready.download.log` RiskPaths model run results, download ready for user
