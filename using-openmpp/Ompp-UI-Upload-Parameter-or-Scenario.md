@@ -4,7 +4,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.
 
 User can modify existing or create new input scenario by uploading `scenario.zip` archive.
-Such archive can be created by `dbcopy` utility or by UI download functionality or by [Create Import Set utility](create-import-set).
+Such archive can be created by `dbcopy` utility or through UI download or by [Create Import Set utility](create-import-set).
 In most simplest case such ZIP archive can include one or more CSV parameter file(s).
 
 User also can replace existing parameter values by uploading parameter CSV file.
