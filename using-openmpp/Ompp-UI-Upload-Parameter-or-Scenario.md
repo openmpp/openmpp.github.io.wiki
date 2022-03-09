@@ -29,7 +29,7 @@ Parameter.csv files described at:
 
 It is possible to supply multiple sub-values inside of parameter.csv file, in that case:
 * user must specify number of sub-values in the input CSV file
-* user can specify defult sub-value ID for that parameter, if it is not a zero.
+* user can specify default sub-value ID for that parameter, if it is not a zero.
 
 ![OpenM++ UI: upload parameter](./images/ompp_ui/omppUI_upload_parameter_csv_2_do_2022_03_08-11-30.png "OpenM++ UI: upload parameter")
 
