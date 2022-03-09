@@ -23,8 +23,11 @@ To replace existing parameter values by uploading parameter CSV file click on Up
 
 ![OpenM++ UI: Click to upload parameter CSV file](./images/ompp_ui/omppUI_upload_parameter_csv_1_start_2022_03_08.png "OpenM++ UI: Click to upload parameter CSV file")
 
-Parameter.csv files described at: (Model-Data-Get-and-Set-Quick-Start#parameters-csv-files) and (Model-Run-and-Parameters#how-model-finds-input-parameters-csv-file).
-It is possible to supply multiple sub-values using parameter.csv file and in that case:
+Parameter.csv files described at:
+* [How To Set Model Parameters](Model-Data-Get-and-Set-Quick-Start#parameters-csv-files)
+* [Model Run: How model finds input parameters](Model-Run-and-Parameters#how-model-finds-input-parameters-csv-file)
+
+It is possible to supply multiple sub-values inside of parameter.csv file, in that case:
 * user must specify number of sub-values in the input CSV file
 * user can specify defult sub-value ID for that parameter, if it is not a zero.
 
