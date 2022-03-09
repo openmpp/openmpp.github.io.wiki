@@ -77,6 +77,9 @@
 
 #### OpenM++ web-service API
 
+* [Oms: openM++ web-service](Oms-web-service)
+* [Oms: openM++ web-service API](Oms-web-service-API)
+
 **GET Model Metadata**
 
 * [GET model list](Oms-API-GET-model-list)

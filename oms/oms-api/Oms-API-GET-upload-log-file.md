@@ -5,7 +5,7 @@ This method only avaliable if server configured to create uploads for user.
 *This is a beta version and may change in the future.*
 
 Upload can be initiated through UI or by direct API call:
-* [POST initiate workset upload](Oms-API-POST-upload-model-workset-initiate)
+* [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
 
 For each upload `oms` service does create a upload log file, for example:
 * `RiskPaths.set.New-Data.ready.upload.log` RiskPaths New-Data workset, upload completed and ready to use
