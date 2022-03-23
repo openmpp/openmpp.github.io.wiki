@@ -137,7 +137,7 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 
 ### Screenshot: Upload parameter
 
-![OpenM++ UI: upload parameter](./images/ompp_ui/omppUI_upload_parameter_csv_2_do_2022_03_08-11-30.png "OpenM++ UI: upload parameter")
+![OpenM++ UI: upload parameter](./images/ompp_ui/omppUI_upload_parameter_csv_2_do_2022_03_08.png "OpenM++ UI: upload parameter")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Session state and settings
