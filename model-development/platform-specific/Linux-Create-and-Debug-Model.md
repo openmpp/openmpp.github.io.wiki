@@ -150,8 +150,6 @@ Start Visual Studio Code and go to: File -> Open Folder... -> ~/openmpp_debian_2
 Create build task for your model using menu: Terminal -> Configure Tasks...
 ```js
 {
-    // See https://go.microsoft.com/fwlink/?LinkId=733558
-    // for the documentation about the tasks.json format
     "version": "2.0.0",
     "tasks": [
         {
@@ -230,12 +228,25 @@ Create build task for your model using menu: Terminal -> Configure Tasks...
 }
 ```
 
+Some models may require special settings in order to run, for example, you may need to increase `ulimit` resources for OncSimX model:
+```js
+        {
+            "label": "start-ui-OncoSimX",
+            "type": "shell",
+            "command": "ulimit -S -s 65536 && ../start-ompp-ui-linux.sh",
+            "problemMatcher": []
+        },
+        {
+            "label": "start-ui-OncoSimX-release",
+            "type": "shell",
+            "command": "ulimit -S -s 65536 && RELEASE=1 ../start-ompp-ui-linux.sh",
+            "problemMatcher": []
+        },
+```
+
 Create model debug configuration using menu: Debug -> Add Configuration...:
 ```js
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
         {

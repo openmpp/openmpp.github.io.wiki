@@ -33,6 +33,7 @@
 * [OpenM++ ini-file format](Ini-File-Format)
 * [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
 * [Ompp-UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [Upload model parameter or input scenario](Ompp-UI-Upload-Parameter-or-Scenario)
 * [Ompp-UI: Run the Model](Ompp-UI-Run-the-Model)
 * [Ompp-UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [Ompp-UI Localization: Translation of openM++ UI](Ompp-UI-Localization)
@@ -75,6 +76,9 @@
 * [2017 January: Design Notes. Subsample As Parameter problem. Completed](2017-January-Design-Notes-Subsample-As-Parameter)
 
 #### OpenM++ web-service API
+
+* [Oms: openM++ web-service](Oms-web-service)
+* [Oms: openM++ web-service API](Oms-web-service-API)
 
 **GET Model Metadata**
 
@@ -208,6 +212,16 @@
 * [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
 * [DELETE download files](Oms-API-DELETE-download-files)
 * [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
+
+**Upload worksets**
+
+* [GET upload log file](Oms-API-GET-upload-log-file)
+* [GET all upload log files for the model](Oms-API-GET-upload-log-model)
+* [GET all upload log files](Oms-API-GET-upload-log-all)
+* [GET upload files tree](Oms-API-GET-upload-file-tree)
+* [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
+* [DELETE upload files](Oms-API-DELETE-upload-files)
+* [DELETE upload files asynchronously](Oms-API-DELETE-upload-files-asynchronous)
 
 **User: manage user settings and data**
 
