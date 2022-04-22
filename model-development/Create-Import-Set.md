@@ -142,7 +142,7 @@ A downstream model can be linked to more than one upstream model.  The `-u` opti
 
 #### -r upstream run name
 
-The tables from an upstream model run are in a zip file downloaded previously using the OpenM++ UI.  The name of that zip file is constructed automatically from the model name and run name when the run is downloaded, for example `HPVMM.run.DefaultVaccination.zip` for a run named `DefaultVaccination` of the `HPVMM` model.  The contents and name of the zip are identical to what's produced by the OpenM++ `dbcopy` utility.  The run name must contain only uppercase letter `A-Z`, lowercase letters `a-z`, digits `0-9`, and the underscore `_` character.
+The tables from an upstream model run are in a zip file downloaded previously using the OpenM++ UI.  The name of that zip file is constructed automatically from the model name and run name when the run is downloaded, for example `HPVMM.run.DefaultVaccination.zip` for a run named `DefaultVaccination` of the `HPVMM` model.
 
 [[back to arguments and options]](#arguments-and-options)  
 [[back to topic contents]](#topic-contents)
