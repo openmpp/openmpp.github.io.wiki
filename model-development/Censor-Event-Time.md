@@ -57,7 +57,7 @@ In this example, the right-censor time is set to the minimum of these two censor
 // and also activating the option censor_event_time in ompp_framework.ompp.
 // It is certain that Person will leave the simulation at age MaxLife, or at year MaxYear,
 // whichever comes first.
-set_censor_time(min(WAIT(MaxLife), MaxYear));
+set_censor_time(std::min(WAIT(MaxLife), MaxYear));
 ```
 The `censor_event_time` optimization is valid only if the guarantee promised by the call to `set_censor_time` is correct.  A model developer can probe the correctness of the guarantee by running the model with `censor_event_time` turned off, then on, and verifying that model outputs are identical in the two runs, perhaps by using the `test_models` utility.  Such a test can also measure the efficiency gain by examining the model run log files for the two runs.
 
