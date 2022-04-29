@@ -1,4 +1,4 @@
-POST model workset upload request: server will prepare model workset data for upload.
+POST model workset upload request: upload workset zip file on server and start copy it into database.
 
 This method only avaliable if server configured to create uploads for user.
 
@@ -17,6 +17,7 @@ If workset `.zip` created by `dbcopy` utility or as result of UI download then i
 ```
 {
   "ModelName": "RiskPaths",
+  "ModelDigest":"d90e1e9a49a06d972ecf1d50e684c62b",
   "Name": "New-Data",
   "IsReadonly": false,
   "Txt": [{
@@ -46,7 +47,14 @@ If workset `.zip` created by `dbcopy` utility or as result of UI download then i
 ```
 POST /api/upload/model/:model/workset
 POST /api/upload/model/:model/workset/:set
+POST /api/upload/model/:model/no-digest-check/workset
+POST /api/upload/model/:model/no-digest-check/workset/:set
 ```
+
+Methods with `/no-digest-check/` do call `dbcopy` with `-dbcopy.NoDigetCheck` option.
+You can use it to upload workset from different version of the model.
+By default `dcopy` do check `ModelDigest` from `json` metadata and do not allow to import worksetr if digest not identical.
+If you are using `/no-digest-check/` then dbcopy ignore digest and using model name only. 
 
 **Arguments:**
 ```
@@ -64,6 +72,7 @@ This argument is and can ommited if workset `.zip` archive contain `.json` file 
 
 **Call examples:**
 ```
-curl -v -X POST http://localhost:4040/api/upload/model/RiskPaths/workset/New-Data
-curl -v -X POST http://localhost:4040/api/upload/model/c87bd08cc86da61332336384a491203b/workset/New-Data
+curl -v -X POST -F "filename=@modelOne.set.New.zip" http://localhost:4040/api/upload/model/modelOne/workset/New
+curl -v -X POST -F "filename=@modelOne.set.Any.zip" http://localhost:4040/api/upload/model/modelOne/workset
+curl -v -X POST -F "@modelOne.set.5% rate.zip" http://localhost:4040/api/upload/model/modelOne/no-digest-check/workset
 ```

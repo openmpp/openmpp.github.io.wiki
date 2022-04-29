@@ -380,6 +380,8 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
     POST /api/upload/model/:model/workset
     POST /api/upload/model/:model/workset/:set
+    POST /api/upload/model/:model/no-digest-check/workset
+    POST /api/upload/model/:model/no-digest-check/workset/:set
 
 #### [DELETE upload files](Oms-API-DELETE-upload-files)
     DELETE /api/upload/delete/:folder
