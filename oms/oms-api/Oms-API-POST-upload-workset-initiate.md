@@ -53,8 +53,8 @@ POST /api/upload/model/:model/no-digest-check/workset/:set
 
 Methods with `/no-digest-check/` do call `dbcopy` with `-dbcopy.NoDigetCheck` option.
 You can use it to upload workset from different version of the model.
-By default `dcopy` do compare `ModelDigest` from `json` metadata and does not allow to import workset if destination model digest is different.
-If you are using `/no-digest-check/` then `dbcopy` ignore digest and rely on model name only. 
+By default `dbcopy` imports workset only if `ModelDigest` from source `json` metadata identical to destination model digest.
+If you are using `/no-digest-check/` then `dbcopy` do ignore source digest and rely on model name only.
 
 **Arguments:**
 ```
