@@ -47,14 +47,7 @@ If workset `.zip` created by `dbcopy` utility or as result of UI download then i
 ```
 POST /api/upload/model/:model/workset
 POST /api/upload/model/:model/workset/:set
-POST /api/upload/model/:model/no-digest-check/workset
-POST /api/upload/model/:model/no-digest-check/workset/:set
 ```
-
-Methods with `/no-digest-check/` do call `dbcopy` with `-dbcopy.NoDigetCheck` option.
-You can use it to upload workset from different version of the model.
-By default `dbcopy` imports workset only if `ModelDigest` from source `json` metadata identical to destination model digest.
-If you are using `/no-digest-check/` then `dbcopy` do ignore source digest and rely on model name only.
 
 **Arguments:**
 ```
@@ -70,9 +63,26 @@ Workset is uniquely identified by name (inside the model).
 Different models can have worksets with same name, i.e. each model can have workset with name "Default".
 This argument is and can ommited if workset `.zip` archive contain `.json` file with workset metadata, which must include name.
 
+**Multi-part form body**
+
+Posted multi-part form consists of two parts:
+* (optional) "workset-upload-options" part with JSON upload options;
+* (required) workset.zip file.
+
+JSON upload options are:
+````
+{
+  "NoDigestCheck": true
+}
+````
+If `NoDigestCheck` is `true` then method calls `dbcopy` with `-dbcopy.NoDigetCheck` option.
+By default `dbcopy` imports workset only if `ModelDigest` from source `json` metadata identical to destination model digest.
+If you are using `NoDigestCheck` then `dbcopy` do ignore source digest and rely on model name only.
+
 **Call examples:**
 ```
 curl -v -X POST -F "filename=@modelOne.set.New.zip" http://localhost:4040/api/upload/model/modelOne/workset/New
 curl -v -X POST -F "filename=@modelOne.set.Any.zip" http://localhost:4040/api/upload/model/modelOne/workset
-curl -v -X POST -F "@modelOne.set.5% rate.zip" http://localhost:4040/api/upload/model/modelOne/no-digest-check/workset
+
+curl -v -X POST -F "workset-upload-options=@options.json" -F "filename=@modelOne.set.Other.zip" http://localhost:4040/api/upload/model/zz_201208171604590148_/workset
 ```

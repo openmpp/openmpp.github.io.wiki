@@ -12,13 +12,7 @@ As result of this call `oms` service will create:
 **Method:**
 ```
 POST /api/download/model/:model/run/:run
-POST /api/download/model/:model/run/:run/csv-bom
-POST /api/download/model/:model/run/:run/no-acc
-POST /api/download/model/:model/run/:run/no-acc/csv-bom
 ```
-
-If `csv-bom` method is used then CSV files will contain UTF-8 byte order mark (BOM).
-Byte order mark may be neccessary for some programs (e.g. Microsoft Excel) to correctly process UTF-8 files.
 
 **Arguments:**
 ```
@@ -35,21 +29,34 @@ automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123.
 It is also possible to use name, which is more human readable than digest,
 but if there are multiple runs with same name in database than result is undefined.
 
-Use `no-acc` method option to produce download faster.
-By default this method create full Model-run.zip archive, which allow you to copy run results into desktop database
+**Form body**
+
+Posted form can include optional JSON body:
+````
+{
+  "NoAccumulatorsCsv": true,
+  "Utf8BomIntoCsv": true
+}
+
+````
+Use `"NoAccumulatorsCsv": true` option to produce download faster.
+By default this method create full ModelRun.zip archive, which allow you to copy model into desktop database
 by [using dbcopy utilty](Model-Data-Get-and-Set-Quick-Start#use-dbcopy-export-entire-model-into-csv-files)
 or even transfer it to the other server.
 
-If you want only to analyze run output CSV files then it maybe better to download run results without accumulators (a.k.a. sub-samples or sub-values)
-and include only output table expressions.
-For example, if you are only interested in output average value and don't want to analyze 32 sub-values (sub-samples) then use `no-acc` option.
+If you want only to analyze model run output CSV files then it maybe better to download run results without accumulators
+(a.k.a. sub-samples or sub-values) and include only output table expressions.
+For example, if you are only interested in output average value and don't want to analyze 32 sub-samples
+then use `"NoAccumulatorsCsv": true` option.
+
+Use `"Utf8BomIntoCsv": true` option to start CSV files with Byte Order Mark.
+Byte order mark may be neccessary for some programs (e.g. Microsoft Excel) to correctly process UTF-8 files.
 
 **Call examples:**
 ```
-curl -v -X POST http://localhost:4040/api/download/model/modelOne/run/Default
-curl -v -X POST http://localhost:4040/api/download/model/c87bd08cc86da61332336384a491203b/run/Default
-curl -v -X POST http://localhost:4040/api/download/model/c87bd08cc86da61332336384a491203b/run/3f26c4492bad08b9d6c8373719ff53e7
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/download/model/modelOne/run/Default
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/download/model/c87bd08cc86da61332336384a491203b/run/Default
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/download/model/c87bd08cc86da61332336384a491203b/run/D3f26c4492bad08b9d6c8373719ff53e7
 
-curl -v -X POST http://localhost:4040/api/download/model/modelOne/run/Default/no-acc
-curl -v -X POST http://localhost:4040/api/download/model/modelOne/run/Default/no-acc/csv-bom
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/download/model/modelOne/run/Default -d @options.json
 ```

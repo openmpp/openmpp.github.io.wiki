@@ -5,6 +5,7 @@ This method only avaliable if server configured to create uploads for user.
 *This is a beta version and may change in the future.*
 
 Upload can be initiated through UI or by direct API call:
+* [POST initiate model run upload](Oms-API-POST-upload-model-run-initiate)
 * [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
 
 As result of workset upload `oms` service does:

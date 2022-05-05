@@ -14,11 +14,7 @@ As result of this call `oms` service will create:
 **Method:**
 ```
 POST /api/download/model/:model/workset/:set
-POST /api/download/model/:model/workset/:set/csv-bom
 ```
-
-If `csv-bom` method is used then CSV files will contain UTF-8 byte order mark (BOM).
-Byte order mark may be neccessary for some programs (e.g. Microsoft Excel) to correctly process UTF-8 files.
 
 **Arguments:**
 ```
@@ -30,10 +26,22 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 Workset is uniquely identified by name (inside the model). Different models can have worksets with same name, i.e. each model can have workset with name "Default".
 
+**Form body**
+
+Posted form can include optional JSON body:
+````
+{
+  "Utf8BomIntoCsv": true
+}
+
+````
+Use `"Utf8BomIntoCsv": true` option to start CSV files with Byte Order Mark.
+Byte order mark may be neccessary for some programs (e.g. Microsoft Excel) to correctly process UTF-8 files.
+
 **Call examples:**
 ```
-curl -v -X POST http://localhost:4040/api/download/model/RiskPaths/workset/Default
-curl -v -X POST http://localhost:4040/api/download/model/c87bd08cc86da61332336384a491203b/workset/Default
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/download/model/RiskPaths/workset/Default
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/download/model/c87bd08cc86da61332336384a491203b/workset/Default
 
-curl -v -X POST http://localhost:4040/api/download/model/RiskPaths/workset/Default/csv-bom
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/download/model/RiskPaths/workset/Default -d @options.json
 ```

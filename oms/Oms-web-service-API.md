@@ -342,19 +342,12 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [POST initiate model download](Oms-API-POST-download-model-initiate)
     POST /api/download/model/:model
-    POST /api/download/model/:model/csv-bom
-    POST /api/download/model/:model/no-acc
-    POST /api/download/model/:model/no-acc/csv-bom
 
 #### [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
     POST /api/download/model/:model/run/:run
-    POST /api/download/model/:model/run/:run/csv-bom
-    POST /api/download/model/:model/run/:run/no-acc
-    POST /api/download/model/:model/run/:run/no-acc/csv-bom
 
 #### [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
     POST /api/download/model/:model/workset/:set
-    POST /api/download/model/:model/workset/:set/csv-bom
 
 #### [DELETE download files](Oms-API-DELETE-download-files)
     DELETE /api/download/delete/:folder
@@ -363,7 +356,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     DELETE /api/download/start/delete/:folder
 
 
-### Upload worksets
+### Upload model runs or worksets
 
 #### [GET upload log file](Oms-API-GET-upload-log-file)
     GET /api/upload/log/file/:name
@@ -377,11 +370,13 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET upload files tree](Oms-API-GET-upload-file-tree)
     GET /api/upload/file-tree/:folder
 
+#### [POST initiate model run upload](Oms-API-POST-upload-model-run-initiate)
+    POST /api/upload/model/:model/run
+    POST /api/upload/model/:model/run/:run
+
 #### [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
     POST /api/upload/model/:model/workset
     POST /api/upload/model/:model/workset/:set
-    POST /api/upload/model/:model/no-digest-check/workset
-    POST /api/upload/model/:model/no-digest-check/workset/:set
 
 #### [DELETE upload files](Oms-API-DELETE-upload-files)
     DELETE /api/upload/delete/:folder
