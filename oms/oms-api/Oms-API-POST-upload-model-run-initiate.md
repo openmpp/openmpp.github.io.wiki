@@ -6,13 +6,11 @@ This method only avaliable if server configured to create uploads for user.
 
 As result of model run upload `oms` service does:
 * upload archive, for example: `RiskPaths.run.New-Run.zip`
-* extract `.csv` files with all run parameters and output gables into `RiskPaths.run.New-Run` folder
+* extract `.csv` files with all run parameters and output tables into `RiskPaths.run.New-Run` folder
 * extract model run metadata file: `modelOne.run.New-Run.json`
 * create new or update existing "New-Run" model run in RiskPaths model database
 
-Model run `.zip` archive must contain `.json` metadata file model run file.
-Please use `dbcopy` to create model run `.zip` archive and examine contenty of model run metadata file.
-
+Model run `.zip` archive must contain `.json` metadata file, which is usually created by `dbcopy` utility.
 For example:
 ```
 {
@@ -102,7 +100,7 @@ Run stamp, if not explicitly specified as model run option,
 automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123.
 It is also possible to use name, which is more human readable than digest,
 but if there are multiple runs with same name in database than result is undefined.
-This argument is and can ommited because model run `.zip` archive must contain contain `.json` file with model run metadata.
+This argument can committed because model run `.zip` archive must contain contain `.json` metadata file.
 
 **Call examples:**
 ```
