@@ -1,4 +1,4 @@
-POST model model run upload request: upload model run zip file on server and start copy it into database.
+POST model run upload request: upload model run zip file on server and start copy it into database.
 
 This method only avaliable if server configured to create uploads for user.
 
