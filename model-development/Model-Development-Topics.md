@@ -6,12 +6,13 @@ This topic contains links to model development topics which have not yet been in
 * [Create Import Set](create-import-set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
 * [Dimension and Measure Names](dimension-and-measure-names): How to name a parameter dimension, a table dimension, or a table measure 
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
+* [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Localization](Model-Localization): Translation of model messages
+* [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
 * [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content): Control parameter and table presence and display
 * [Population Size and Scaling](Population-Size-and-Scaling): How a model specifies population size and population scaling
-* [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
 * [Runtime Memory Information](Runtime-Memory-Information): Runtime Memory Information
 * [Test Models](Test-Models): The test_models utility to build, run, and compare model results
 * [Time-like and Event-like Attributes](time-like-and-event-like-attributes): Definition of time-like and event-like attributes, and restrictions on use
