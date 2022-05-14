@@ -65,7 +65,7 @@ The OpenM++ compiler will raise an error if the body of a function contains no i
 
 For the model source code to be logically well-specified, the order of invocation of multiple hooks to the same function must be specified. 
 
-For example, if the `PersonCore.mpp` module contains
+For example, if the `TestEventMemory.mpp` module contains
 
 ```cpp
 actor Person
@@ -76,7 +76,7 @@ actor Person
 };
 ```
 
-and the `TestEventMemory.mpp` module contains
+and the `TestFixed.mpp` module contains
 
 ```cpp
 actor Person
@@ -95,11 +95,11 @@ TestFixed.mpp(48): warning : one or more functions hooking to 'Start' are ordere
 ```
 
 The warning is issued for each `hook` statement which has an order tied to another hook statement.
-In this example, the two `hook` statements did not specify hook order, so they both had implicit order `0`, causing ambiguity.
-The module and line of these warnings refer to the `hook` statements which are ambiguously ordered
-easing navigation to them in an IDE. 
+In this example, the two `hook` statements did not specify hook order, so they both had implicit order `0`, creating ambiguity.
+The module and line number of these warnings are the code locations of the `hook` statements responsible for the ambiguity.
+In an IDE, the warning can be clicked to navigate directly to the `hook` statements responsible for the ambiguity.
 
-To resolve the ambiguity, specify an explicit hook order by changing the hook statements to something like
+To resolve the ambiguity, supply an explicit order to the `hook` which does not conflict, for example 
 
 ```cpp
     hook StartCity, Start, 1;
