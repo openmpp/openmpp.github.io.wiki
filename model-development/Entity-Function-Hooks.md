@@ -9,7 +9,7 @@ It is used to chain the execution of one entity function to another entity funct
 #### Topic contents
 * [Introduction and Motivation](#introduction-and-motivation)
 * [Syntax and Use](#syntax-and-use) Syntax and example
-* [Disambiguating Hook Order](disambiguating-hook-order) When hooks collide
+* [Disambiguating Hook Order](#disambiguating-hook-order) When hooks collide
 
 ### Introduction and Motivation
 
