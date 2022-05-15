@@ -1,6 +1,6 @@
-[Home](home) > [Model Development Topics](Model-Development-Topics) > **Runtime Memory Information**
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Resource Use**
 
-This topic describes an option which reports some runtime memory use information to the model log.
+This topic describes now to activate and interpret information about model resource use in a run.
 
 #### Related topics
 * [Model Code](model-code)
@@ -18,10 +18,10 @@ Content to follow.
 
 ### Syntax and Use
 
-By default, gathering and reporting of runtime memory information is disabled.  To activate it, include the statement
+By default, gathering and reporting of runtime information is disabled.  To activate it, include the statement
 
 ```cpp
-options memory_information = on;
+options runtime_information = on;
 ```
 in the source code of a model.  A natural place to insert this statement is the module `ompp_framework.ompp`.
 

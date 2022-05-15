@@ -10,10 +10,10 @@ This topic contains links to model development topics which have not yet been in
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Localization](Model-Localization): Translation of model messages
+* [Model Resource Use](Model-Resource-Use): Activating and interpreting information about model resource use
 * [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
 * [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content): Control parameter and table presence and display
 * [Population Size and Scaling](Population-Size-and-Scaling): How a model specifies population size and population scaling
-* [Runtime Memory Information](Runtime-Memory-Information): Runtime Memory Information
 * [Test Models](Test-Models): The test_models utility to build, run, and compare model results
 * [Time-like and Event-like Attributes](time-like-and-event-like-attributes): Definition of time-like and event-like attributes, and restrictions on use
 * [Use Modules](Use-Modules): The `use` statement and supplied library of `use` framework modules
