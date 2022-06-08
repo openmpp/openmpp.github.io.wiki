@@ -1,6 +1,6 @@
 Stop model run by killing the process.
 
-This method allow to model model run by sending kill signal to the model process (or to the leading process in case of MPI model run).
+This method allow to stop model run by sending kill signal to the model process (or to the leading process in case of MPI model run).
 
 *This is a beta version and may change in the future.*
 
