@@ -54,7 +54,8 @@ If template file name not specified then by default it is: `etc/mpiModelRun.temp
 
 **IsFinal:** if true then model run failed to start.
 
-**RunStamp:** model run stamp, use it to [GET model run status and log](Oms-API-GET-current-model-run-state).
+**RunStamp:** model run stamp, use it to [GET model run status and log](Oms-API-GET-current-model-run-state)
+or to [PUT stop model run](Oms-API-PUT-stop-model-run).
 
 Model console output redirected to log file: `models/log/modelName.RunStamp.console.log`,
 for example: `modelOne.2019_01_29_21_02_14_452.console.log`.

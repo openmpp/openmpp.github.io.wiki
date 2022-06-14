@@ -200,6 +200,7 @@
 	
 * [POST a request to run the model](Oms-API-POST-run-the-model)
 * [GET state of current model run](Oms-API-GET-current-model-run-state)
+* [PUT stop model run](Oms-API-PUT-stop-model-run)
 
 **Download model, model run results or input parameters**
 

@@ -325,6 +325,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/run/log/model/:model/stamp/:stamp
     GET /api/run/log/model/:model/stamp/:stamp/start/:start/count/:count
 
+#### [PUT stop model run](Oms-API-PUT-stop-model-run)
+    PUT /api/run/stop/model/:model/stamp/:stamp
+
 
 ### Download model, model run results or input parameters
 
