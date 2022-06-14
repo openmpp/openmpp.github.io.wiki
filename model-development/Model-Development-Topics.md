@@ -7,6 +7,7 @@ This topic contains links to model development topics which have not yet been in
 * [Dimension and Measure Names](dimension-and-measure-names): How to name a parameter dimension, a table dimension, or a table measure 
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
 * [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
+* [Entity Member Packing](Entity-Member-Packing): How to pack entity members to reduce memory use
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Localization](Model-Localization): Translation of model messages
