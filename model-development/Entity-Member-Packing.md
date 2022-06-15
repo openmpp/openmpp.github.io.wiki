@@ -80,7 +80,7 @@ By default, the OpenM++ compiler orders entity members to facilitate debugging i
     all attributes declared in model code, ordered lexicographically 
     all other members, ordered lexicographically
 
-If `entity_member_packing` is `on`, this default order will be changed.  So, for debugging sessions, it may be worthwhile to have entity member packing turned off.  Note that by default `entity_member_packing` is `off`.
+If `entity_member_packing` is `on`, this default order is replaced by a non-intuitive order.  So, for debugging sessions, it may be worthwhile to have entity member packing turned off.  Note that by default `entity_member_packing` is `off`.
 
 [[back to topic contents]](#topic-contents)
 
