@@ -9,6 +9,7 @@ This topic is a compendium of information about memory use, from the general to 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background) 
 * [Trade-offs in model architecture](#trade-offs-in-model-architecture) Population size, interactions, and complexity
+* [Bag of Tricks](#bag-of-tricks) What it says
 
 ### Introduction and Background
 
@@ -22,3 +23,18 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
+### Bag of tricks
+
+Content to follow.
+
+bit packing 
+table suppression and table groups 
+table margins 
+entity packing 
+memory report 
+time_type 
+real_type 
+compute rather than store 
+
+
+[[back to topic contents]](#topic-contents)

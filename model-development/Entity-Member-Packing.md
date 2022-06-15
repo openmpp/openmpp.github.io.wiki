@@ -13,18 +13,18 @@ This topic describes how to pack entity members to reduce memory use.
 
 ### Introduction and Background
 
-Content to follow.
+Entities i
 
 [[back to topic contents]](#topic-contents)
 
 ### Syntax and Use
 
-By default, gathering and reporting of runtime information is disabled.  To activate it, include the statement
+By default, entity member packing is off.  To activate it, include the statement
 
 ```cpp
-options runtime_information = on;
+options entity_member_packing = on;
 ```
-in the source code of a model.  A natural place to insert this statement is the module `ompp_framework.ompp`.
+in the source code of a model.  A typical place to insert this statement is the module `ompp_framework.ompp`.
 
 [[back to topic contents]](#topic-contents)
 
