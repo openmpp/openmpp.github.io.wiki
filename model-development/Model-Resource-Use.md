@@ -71,12 +71,12 @@ This subtopic contains the following sections, each describing a table in the re
 * [Resource use summary](#resource-use-summary): MB of memory broken out by major categories
 * [Entity instances](#entity-instances): Entity counts and MB
 * [Entity members](#entity-members): Counts of members of the entity
-* [Entity multilink elements](#entity-multilink-elements): Size of multilinks and MB of the entity
+* [Entity multilinks](#entity-multilinks): Size of multilinks and MB of the entity
 * [Entity events](#entity-events): Event frequencies and presence in the event queue for the entity
 * [Entity sets](#entity-sets): Sets of the entity
 * [Entity tables](#entity-tables): Tables of the entity
 * [Entity member detail](#entity-member-detail): Information on all members of the entity
-* [Derived tables](#serived-tables): Size and MB of derived tables
+* [Derived tables](#derived-tables): Size and MB of derived tables
 
 [[back to topic contents]](#topic-contents)
 
