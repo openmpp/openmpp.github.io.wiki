@@ -8,17 +8,17 @@ This topic describes now to activate and interpret information about model run-t
 #### Topic contents
 * [Introduction and Background](#introduction-and-background) 
 * [Syntax and Use](#syntax-and-use) How to activate and use
-* [Report Overview](#report-overview) Report overview
+* [Report Reference](#report-reference) Detail on the components of the resource report
 
 ### Introduction and Background
 
 OpenM++ models can be demanding applications for processing and memory use.  The `resource_use` option collects and reports information which model developers can use to help identify where resource use is high.  The reports can also sometimes identify model anomalies through unusually high (or low) resource use.  For example, a model developer can use the reports to identify an event which is expected to occur but never does, or an an event with an anomalously high event frequency per entity.
 
-Memory use of a multilink, entity table, set, or event is partly within entities in data members and partly outside entities. The resource usage reports often reflect that distinction.
+The following subsections provide background on entities, multilinks, entity tables, sets, and events which may be helpful in understanding resource use reports.
 
 #### Entities
 
-An entity of a given type such as a `Person` in the RiskPaths model consists of a block of memory of which holds the values of its attributes and other data members.  Each type of entity has a fixed size.  For efficincy, entities which leave the simulation are placed in a pool for potehntial reuse.  As a result, the number of activated (entities which enter the simulation) can be larger than the number of entities allocated (consuming memory).
+An entity of a given type such as a `Person` in the RiskPaths model consists of a block of memory which holds the values of attributes and other data members.  Each type of entity has a fixed size.  For efficincy, entities which leave the simulation are placed in a pool for potential reuse.  As a result, the number of activated entities (entities which enter the simulation) can be larger than the number of allocated entities  (entity objects consuming memory).
 
 #### Multilink
 
@@ -26,15 +26,15 @@ A multilink is an attribute of an entity, but the linked entities in that multil
 
 #### Entity table
 
-The cells of an entity table are in memory outside of entities.  Each cell contains accumulators to which entity contributions (increments) are pushed during the simulation.  Each entity also contains an `Increment` member which manages the entity's current contribution to the table.  Additional members in the entity may be assoicated with a table. Examples are an identity attribute for the table filter, the lagged value of an attribute, or the value of an attribute at the start of the current table increment.  An entity table can also contain, for each cell, one or more collections of microdata used for the subsequent calculation of ordinal statistics (e.g. median, Gini coefficient, percentiles).
+The cells of an entity table are in memory outside of entities.  Each cell contains accumulators to which entity increments are pushed during the simulation.  Each entity contains an `Increment` member for each table which manages the entity's current contribution to the table.  Additional members in the entity may be associated with a table. Examples are an identity attribute for the table filter, the lagged value of an attribute, the value of an attribute at the start of the current table increment.  An entity table can also contain, for each cell, one or more collections of microdata used to calculate ordinal statistics such as median, Gini coefficient, and percentiles.
 
 #### Set
 
-The cells of an entity set are in memory outside of entities.  Each cell of a set contains a collection of entities which satisfy the conditions to be in the cell.  The entity contains a data member which contains the index of the entity in the set.  The entity might also contain an attribute for the filter of the entity set. 
+The cells of an entity set are in memory outside of entities.  Each cell of a set contains a collection of entities which satisfy the conditions to be in the cell.  The entity contains a data member for the index of the entity in each set.  If the entity set has a filter, the entity will contain an attribute for it. 
 
 #### Event
 
-Each event has an `Event` data member in the entity of the event.  Pointers to these events are held in an event queue. The event queue of a time-based (interacting population) model can be large because each event of each entity is in the queue. A next occurence time of an event is recalculated when, as a result of an event, the attributes used in the calculation of the event time change.  Not all events are in the event queue.  An event with next occurrence time of infinity is not in the queue, as are events whose future time is explicitly right-censored by model logic and the `censor_event_time` option.  This improves efficiency by eliminating queue operations with no effect and reducing the total size of the queue. Maintaining the event queue can be computationally intensive, and account for a significant fraction of model run time.  The computational cost of evcent queue maintenance depends on the number of queue operations and the size of the queue.
+Each event has an `Event` data member in the entity of the event.  Pointers to these events are held in an event queue. The event queue of a time-based (interacting population) model can be large because each event of each entity is in the queue. A next occurrence time of an event is recalculated when, as a result of an event, the attributes used in the calculation of the event time change.  Not all events are in the event queue.  An event with next occurrence time of infinity is not in the queue, as are events whose future time is explicitly right-censored by model logic using the `censor_event_time` option.  Maintaining the event queue can be computationally intensive and account for a significant fraction of model run time.  The computational cost of event queue maintenance depends on the number of queue operations and the size of the queue.
 
 [[back to topic contents]](#topic-contents)
 
@@ -47,25 +47,130 @@ options resource_use = on;
 ```
 in the source code of a model.  A natural place to insert this statement is the module `ompp_framework.ompp`.
 
-This option is intended for model developers, not end users or analysts.  With the option on, there might be a slight reduction in  run performance.  Perhaps more importantly, a voluminous report is written to the run log file for sub/replicate/member 0.
+The resource use report is produced only for sub/replicate/member 0.
+It is written to the run log when the sub completes.
 
-If enabled, the model will write the following warning to the log on every model run:
+It is recommended to run with a single sub when using `resource_use`.
+ If the run has multiple subs and they run concurrently the run log file may contain interleaved lines from multiple subs, which could fragment the resource report in the run log.
+
+The `resource_use` option is intended for model development, not model use.  With the option on, there might be a slight reduction in  run performance and a voluminous report is written to the run log.
+
+If `resource_use`  is enabled, the model will write a warning like the following to the log on every model run:
 
 ```
-Warning : possible performance impact - model built with resource_use = on
+Warning : Model built with resource_use = on
 ```
-
-It is advisable to run with a single sub when using `resource_use`.
-The resource report is written to the run log of the model, and is produced only for sub/replicate/member 0.  If the run has mutliple subs and they run concurrently (via multithreading or multiprocessing) the run log file may contain interleaved lines from different subs, which could break the report into disjointed pieces in the run log.
 
 [[back to topic contents]](#topic-contents)
 
-### Report Overview
+### Report Reference
 
-The resource use report consists of tables.
-The first table gives a high-level breakdown of memory use.  This is followed by detailed resource use by each type of entity (up to 6 such tables for each type of entity).  A final table reports on memory use in derived tables.
+This subtopic contains the following sections, each describing a table in the resource use report.
 
+* [General](#general): General information about the report
+* [Resource Use Summary](#resource-use-summary): MB of memory broken out by major categories
+* [Entity Instances](#entity-instances): Table 1/6 for an entity - entity counts and MB
+* [Entity Members](#entity-members): Table 2/6 for an entity - counts of entity members
 
+#### General
 
+The resource use report consists of a series of sections with one or more tables in each section.  Headers in the report demarcate the sections, e.g.
+
+```
+************************************
+*  Resource Use Detail for Person  *
+************************************
+```
+
+The first section contains a single table with a high-level summary of memory use.  This is followed by a section on resource use for each kind of entity in the model, e.g. `Person`.  These entity type sections can contain up to 6 tables on resource use for each kind of entity.  The final section reports on memory use of derived tables.
+
+Numbers in the MB column are estimates.  Actual memory use depends on implementation details of the C++ standard library and the host operating system.
+
+Each line of the resource report has a timestamp prefix, as do all lines in run logs.  These prefixes have been stripped in example outputs which follow.
+
+For brevity, "run" below means "sub/replicate/member 0 of the run".  If the run consists of a single sub as recommended above, the two are the same.
+
+The resource use examples below come from different runs of different models so cannot be compared to each other.
+
+[[back to report reference]](#report-reference) 
 [[back to topic contents]](#topic-contents)
+
+#### Resource Use Summary
+
+Here's an example of the Resource Use Summary report.
+
+```
++---------------------------+
+| Resource Use Summary      |
++-------------------+-------+
+| Category          |    MB |
++-------------------+-------+
+| Entities          |    55 |
+|   Person          |    16 |
+|   Ticker          |     0 |
+|   Virus           |    39 |
+| Multilinks        |     1 |
+| Events            |     2 |
+| Sets              |     8 |
+| Tables            |     0 |
++-------------------+-------+
+| All               |    68 |
++-------------------+-------+
+```
+
+The lines for entities report memory use of all allocated entities in the run.  Subsequent lines report memory use outside of entities.  This table contains no information not found in detailed resource use tables.
+
+[[back to report reference]](#report-reference) 
+[[back to topic contents]](#topic-contents)
+
+#### Entity Instances
+
+Here's an example of an Entity Instances table, which is table 1 of 6 in the Resource Use Detail section for the entity type.
+
++-------------------------------------+
+|     Person Instances                |
++--------------+--------------+-------+
+| Activations  | Allocations  |    MB |
++--------------+--------------+-------+
+|        94831 |        25042 |    16 |
++--------------+--------------+-------+
+
+The Activations column is the number of times a `Person` entity entered the simulation.  This is about 4x more than the number of Allocations, which is the number of `Person` entities in memory.  This is reasonable for this time-based model which simulates 3-4 generations.  When a `Person` dies and leaves the simulation the memory is recycled for a new `Person` born during the run.
+
+The MB column is the product of Allocations and the size in bytes of a `Person` entity.
+
+[[back to report reference]](#report-reference) 
+[[back to topic contents]](#topic-contents)
+
+#### Entity Members
+
+Here's an example of an Entity Members table, which is table 2 of 6 in the Resource Use Detail section for the entity type.
+
+```
++---------------------------+
+|     Person Members        |
++-------------------+-------+
+| Member            | Count |
++-------------------+-------+
+| Attributes        |   103 |
+|   Built-in        |     6 |
+|   Simple          |    25 |
+|   Maintained      |    71 |
+|   Link            |     1 |
+| Events            |     5 |
+| Increments        |     6 |
+| Multilink         |     1 |
+| Internal          |    52 |
+| Array             |     1 |
+| Foreign           |     0 |
++-------------------+-------+
+| All               |   168 |
++-------------------+-------+
+```
+
+[[back to report reference]](#report-reference) 
+[[back to topic contents]](#topic-contents)
+
+
+
 
