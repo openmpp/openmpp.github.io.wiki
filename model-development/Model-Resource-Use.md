@@ -67,15 +67,18 @@ Warning : Model built with resource_use = on
 
 This subtopic contains the following sections, each describing a table in the resource use report.
 
-* [general](#general): General information about the report
-* [resource use summary](#resource-use-summary): MB of memory broken out by major categories
-* [entity instances](#entity-instances): Table 1/6 - entity counts and MB
-* [entity members](#entity-members): Table 2/6 - counts of members of the entity
-* [entity multilink elements](#entity-multilink-elements): Table 3/6 - size of multilinks and MB of the entity
-* [entity events](#entity-events): Table 4/6 - event frequencies and presence in the event queue for the entity
-* [entity sets](#entity-sets): Table 5/6 - sets of the entity
-* [entity tables](#entity-tables): Table 6/6 - tables of the entity
-* [Derived Tables](#entity-members): Size and MB of derived tables
+* [General](#general): General information about the report
+* [Resource use summary](#resource-use-summary): MB of memory broken out by major categories
+* [Entity instances](#entity-instances): Table 1/7 - entity counts and MB
+* [Entity members](#entity-members): Table 2/7 - counts of members of the entity
+* [Entity multilink elements](#entity-multilink-elements): Table 3/7 - size of multilinks and MB of the entity
+* [Entity events](#entity-events): Table 4/7 - event frequencies and presence in the event queue for the entity
+* [Entity sets](#entity-sets): Table 5/7 - sets of the entity
+* [Entity tables](#entity-tables): Table 6/7 - tables of the entity
+* [Entity member detail](#entity-member-detail): Table 7/7 - Information on all members of the entity
+* [Derived tables](#serived-tables): Size and MB of derived tables
+
+[[back to topic contents]](#topic-contents)
 
 #### General
 
@@ -87,7 +90,7 @@ The resource use report consists of a series of sections with one or more tables
 ************************************
 ```
 
-The first section contains a single table with a high-level summary of memory use.  This is followed by a section on resource use for each kind of entity in the model, e.g. `Person`.  These entity type sections can contain up to 6 tables on resource use for each kind of entity.  The final section reports on memory use of derived tables.
+The first section contains a single table with a high-level summary of memory use.  This is followed by a section on resource use for each kind of entity in the model, e.g. `Person`.  These entity type sections can contain up to 7 tables on resource use for each kind of entity.  The final section reports on memory use of derived tables.
 
 Numbers in the MB column are estimates.  Actual memory use depends on implementation details of the C++ standard library and the host operating system.
 
@@ -100,7 +103,7 @@ The resource use examples below come from different runs of different models so 
 [[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
-#### Resource Use Summary
+#### Resource use summary
 
 Here's an example of the Resource Use Summary report.
 
@@ -128,9 +131,9 @@ The lines for entities report memory use of all allocated entities in the run.  
 [[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
-#### Entity Instances
+#### Entity instances
 
-Here's an example of the Entity Instances table, which is table 1 of 6 in the Resource Use Detail section for the entity type.
+Here's an example of the Entity Instances table, which is table 1 of 7 in the Resource Use Detail section for the entity type.
 
 ```
 +-------------------------------------+
@@ -149,9 +152,9 @@ The MB column is the product of Allocations and the size in bytes of a `Person` 
 [[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
-#### Entity Members
+#### Entity members
 
-Here's an example of the Entity Members table, which is table 2 of 6 in the Resource Use Detail section for the entity type.
+Here's an example of the Entity Members table, which is table 2 of 7 in the Resource Use Detail section for the entity type.
 
 ```
 +---------------------------+
@@ -178,6 +181,77 @@ Here's an example of the Entity Members table, which is table 2 of 6 in the Reso
 [[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
+#### Entity multilinks
+
+Here's an example of the Entity Sets table, which is table 3 of 7 in the Resource Use Detail section for the entity type.
+
+```
+```
+
+Verbiage.
+
+[[back to report reference]](#report-reference)  
+[[back to topic contents]](#topic-contents)
+
+#### Entity events
+
+Here's an example of the Entity Events table, which is table 4 of 7 in the Resource Use Detail section for the entity type.
+
+```
+```
+
+Verbiage.
+
+[[back to report reference]](#report-reference)  
+[[back to topic contents]](#topic-contents)
+
+#### Entity sets
+
+Here's an example of the Entity Sets table, which is table 5 of 7 in the Resource Use Detail section for the entity type.
+
+```
+```
+
+Verbiage.
+
+[[back to report reference]](#report-reference)  
+[[back to topic contents]](#topic-contents)
+
+#### Entity tables
+
+Here's an example of the Entity Tables reource use table, which is table 6 of 7 in the Resource Use Detail section for the entity type.
+
+```
+```
+
+Verbiage.
+
+[[back to report reference]](#report-reference)  
+[[back to topic contents]](#topic-contents)
+
+#### Entity member detail
+
+Here's an example of the Entity Member detail table, which is table 7 of 7 in the Resource Use Detail section for the entity type.
+
+```
+```
+
+Verbiage.
+
+[[back to report reference]](#report-reference)  
+[[back to topic contents]](#topic-contents)
+
+#### Derived tables
+
+Here's an example of the Derived Tables resource use table.
+
+```
+```
+
+Verbiage.
+
+[[back to report reference]](#report-reference)  
+[[back to topic contents]](#topic-contents)
 
 
 
