@@ -92,7 +92,7 @@ For brevity, "run" below means "sub/replicate/member 0 of the run".  If the run 
 
 The resource use examples below come from different runs of different models so cannot be compared to each other.
 
-[[back to report reference]](#report-reference) 
+[[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Resource Use Summary
@@ -120,13 +120,14 @@ Here's an example of the Resource Use Summary report.
 
 The lines for entities report memory use of all allocated entities in the run.  Subsequent lines report memory use outside of entities.  This table contains no information not found in detailed resource use tables.
 
-[[back to report reference]](#report-reference) 
+[[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity Instances
 
 Here's an example of an Entity Instances table, which is table 1 of 6 in the Resource Use Detail section for the entity type.
 
+```
 +-------------------------------------+
 |     Person Instances                |
 +--------------+--------------+-------+
@@ -134,12 +135,13 @@ Here's an example of an Entity Instances table, which is table 1 of 6 in the Res
 +--------------+--------------+-------+
 |        94831 |        25042 |    16 |
 +--------------+--------------+-------+
+```
 
 The Activations column is the number of times a `Person` entity entered the simulation.  This is about 4x more than the number of Allocations, which is the number of `Person` entities in memory.  This is reasonable for this time-based model which simulates 3-4 generations.  When a `Person` dies and leaves the simulation the memory is recycled for a new `Person` born during the run.
 
 The MB column is the product of Allocations and the size in bytes of a `Person` entity.
 
-[[back to report reference]](#report-reference) 
+[[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity Members
@@ -168,7 +170,7 @@ Here's an example of an Entity Members table, which is table 2 of 6 in the Resou
 +-------------------+-------+
 ```
 
-[[back to report reference]](#report-reference) 
+[[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
 
