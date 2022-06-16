@@ -67,10 +67,15 @@ Warning : Model built with resource_use = on
 
 This subtopic contains the following sections, each describing a table in the resource use report.
 
-* [General](#general): General information about the report
-* [Resource Use Summary](#resource-use-summary): MB of memory broken out by major categories
-* [Entity Instances](#entity-instances): Table 1/6 for an entity - entity counts and MB
-* [Entity Members](#entity-members): Table 2/6 for an entity - counts of entity members
+* [general](#general): General information about the report
+* [resource use summary](#resource-use-summary): MB of memory broken out by major categories
+* [entity instances](#entity-instances): Table 1/6 - entity counts and MB
+* [entity members](#entity-members): Table 2/6 - counts of members of the entity
+* [entity multilink elements](#entity-multilink-elements): Table 3/6 - size of multilinks and MB of the entity
+* [entity events](#entity-events): Table 4/6 - event frequencies and presence in the event queue for the entity
+* [entity sets](#entity-sets): Table 5/6 - sets of the entity
+* [entity tables](#entity-tables): Table 6/6 - tables of the entity
+* [Derived Tables](#entity-members): Size and MB of derived tables
 
 #### General
 
@@ -125,7 +130,7 @@ The lines for entities report memory use of all allocated entities in the run.  
 
 #### Entity Instances
 
-Here's an example of an Entity Instances table, which is table 1 of 6 in the Resource Use Detail section for the entity type.
+Here's an example of the Entity Instances table, which is table 1 of 6 in the Resource Use Detail section for the entity type.
 
 ```
 +-------------------------------------+
@@ -137,7 +142,7 @@ Here's an example of an Entity Instances table, which is table 1 of 6 in the Res
 +--------------+--------------+-------+
 ```
 
-The Activations column is the number of times a `Person` entity entered the simulation.  This is about 4x more than the number of Allocations, which is the number of `Person` entities in memory.  This is reasonable for this time-based model which simulates 3-4 generations.  When a `Person` dies and leaves the simulation the memory is recycled for a new `Person` born during the run.
+The Activations column is the number of times a `Person` entity entered the simulation.  In this example it is about 4x more than the number of Allocations, which is the number of `Person` entities in memory.  This is reasonable for this time-based model which simulates 3-4 generations.  When a `Person` dies and leaves the simulation the `Person` is placed into a pool and recycled when a new `Person` is born during the simulation.
 
 The MB column is the product of Allocations and the size in bytes of a `Person` entity.
 
@@ -146,7 +151,7 @@ The MB column is the product of Allocations and the size in bytes of a `Person` 
 
 #### Entity Members
 
-Here's an example of an Entity Members table, which is table 2 of 6 in the Resource Use Detail section for the entity type.
+Here's an example of the Entity Members table, which is table 2 of 6 in the Resource Use Detail section for the entity type.
 
 ```
 +---------------------------+
