@@ -9,7 +9,7 @@ This topic describes now to activate and interpret information about model run-t
 * [Introduction and Background](#introduction-and-background) 
 * [Syntax and Use](#syntax-and-use) How to activate and use
 * [Illustrated Reference](#illustrated-reference) Illustrated reference of each report use table
-* [Full Example](#full-example) The full report used as in the illustrations
+* [Appendix](#appendix) The complete report used in the illustrations (over 500 lines)
 
 ### Introduction and Background
 
@@ -287,9 +287,9 @@ Verbiage.
 [[back to topic contents]](#topic-contents)
 
 
-### Full report
+### Appendix
 
-For reference, here is the full report of the GMM run used in the illustrations.
+For reference, here is the complete report of the GMM run used in the illustrations.
 
 ```
 Resource Use Report - Begin (for sub/member/replicate 0)
