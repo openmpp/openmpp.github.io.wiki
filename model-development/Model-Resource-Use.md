@@ -141,7 +141,10 @@ In the example, total memory use was a bit over 2 GB.  The bulk of memory use wa
 
 #### Entity instances
 
-The entity detail section of the report Here's an example of the Entity Instances table, which is table 1 of 7 in the Resource Use Detail section for the entity type.
+This is table 1 of 7 in the Resource Use Detail section for the entity type.
+
+It is a one-row table about instances of the entity:
+Here it is for the `Person` entity: 
 
 ```
 +-------------------------------------+
@@ -153,9 +156,16 @@ The entity detail section of the report Here's an example of the Entity Instance
 +--------------+--------------+-------+
 ```
 
+Activations is the number of times a `Person` entity entered the simulation.
+Allocations is the number of times memory for a `Person` entity was allocated.
+MB is the product of Allocations and the size in bytes of a `Person` entity.
 
-The Activations column is the number of times a `Person` entity entered the simulation.  In this example it is about 4x more than the number of Allocations, which is the number of `Person` entities in memory.  This is reasonable for this time-based model which simulates 3-4 generations.  When a `Person` dies and leaves the simulation the `Person` is placed into a pool and recycled when a new `Person` is born during the simulation.
+Allocations differ from Activations because OpenM++ recycles an entity for reuse when it leaves the simulation.
+So when a `Person` dies and leaves the simulation in GMM the `Person` is placed into a pool and recycled when a new `Person` is born during the simulation.
 
+In the illustration, a bit over half of the `Person` entities were recycled during the run.
+
+Here is the same table for the `Doppleganger` entity: 
 
 ```
 +-------------------------------------+
@@ -167,17 +177,18 @@ The Activations column is the number of times a `Person` entity entered the simu
 +--------------+--------------+-------+
 ```
 
+Unlike for `Person` entities, the number of Allocations of `Doppleganger` entities is indetical to the number of Activations.
 
-
-
-The MB column is the product of Allocations and the size in bytes of a `Person` entity.
+In GMM, each `Person` entity has an associated `Doppleganger` entity which duplicates several attributes of the linked `Person` during the simulation.  The `Doppleganger` entity has no events or tables of its own and is considerably smaller than the `Person` entity. Unlike the `Person` entity, the `Doppleganger` entity persists after death.  That allows the construction of a multi-generational pedigree for the desendants of each `Person`, even if the ancestors of the `Person` are no longer present in the population.
 
 [[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity members
 
-Here's an example of the Entity Members table, which is table 2 of 7 in the Resource Use Detail section for the entity type.
+This is table 2 of 7 in the Resource Use Detail section for the entity type.
+
+Here it is for the `Person` entity: 
 
 ```
 +---------------------------+
@@ -185,21 +196,39 @@ Here's an example of the Entity Members table, which is table 2 of 7 in the Reso
 +-------------------+-------+
 | Member            | Count |
 +-------------------+-------+
-| Attributes        |   103 |
+| Attributes        |   201 |
 |   Built-in        |     6 |
-|   Simple          |    25 |
-|   Maintained      |    71 |
-|   Link            |     1 |
-| Events            |     5 |
-| Increments        |     6 |
-| Multilink         |     1 |
-| Internal          |    52 |
-| Array             |     1 |
-| Foreign           |     0 |
+|   Simple          |    57 |
+|   Maintained      |   136 |
+|   Link            |     2 |
+| Events            |    11 |
+| Increments        |     3 |
+| Multilink         |     0 |
+| Internal          |    60 |
+| Array             |     0 |
+| Foreign           |     1 |
 +-------------------+-------+
-| All               |   168 |
+| All               |   276 |
 +-------------------+-------+
 ```
+
+Row               | Description
+------------------|--------
+Attributes        | All attributes in the entity, including attributes added to the model by the OpenM++ compiler.
+  Built-in        | Pre-declared attributes such as `time`, `age`, and `entity_id`.
+  Simple          | Attributes declared in model code which can be assigned by model code
+  Maintained      | Automatically maintained attributes such as `duration()`, identity attributes, and operators on multilink, e.g. `sum_over`
+  Link            | Links to another entity declared in the model.
+Events            | Events declared in the model, and possibly the generated event om_ss_event which handles self-scheduling events.
+Increments        | Increments of entity tables, one for each accumulator in each entity table.
+Multilink         | Multilinks declared in model code.
+Internal          | Data members (not attributes) created by the OpenM++ compiler to implement the model.
+Array             | Arrays declared in the model code.
+Foreign           | Members with an developr-supplied type declared in model code.
+
+
+The `Person` entity has 276 data members.
+
 
 [[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
@@ -947,3 +976,4 @@ Resource Use Report - Begin (for sub/member/replicate 0)
 Resource Use Report - End
 ```
 
+[[back to topic contents]](#topic-contents)
