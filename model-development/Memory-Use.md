@@ -36,6 +36,7 @@ time_type
 real_type 
 compute rather than store 
 use value_out and flash tables
+use smaller c types, or range and classification
 
 
 [[back to topic contents]](#topic-contents)

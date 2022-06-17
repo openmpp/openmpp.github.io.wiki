@@ -8,7 +8,8 @@ This topic describes now to activate and interpret information about model run-t
 #### Topic contents
 * [Introduction and Background](#introduction-and-background) 
 * [Syntax and Use](#syntax-and-use) How to activate and use
-* [Report Reference](#report-reference) Detail on the components of the resource report
+* [Illustrated Reference](#illustrated-reference) Illustrated reference of each report use table
+* [Full Example](#full-example) The full report used as in the illustrations
 
 ### Introduction and Background
 
@@ -63,9 +64,11 @@ Warning : Model built with resource_use = on
 
 [[back to topic contents]](#topic-contents)
 
-### Report Reference
+### Illustrated Reference
 
-This subtopic contains the following sections, each describing a table in the resource use report.
+This subtopic describes each table of the resource use report, illustrated with  commentary using a run of a model named GMM (Genetic Mixing Model).  GMM simulates an interacting population over multiple generations, with genetic inheritance related to cancer. The GMM run for these examples used a starting population of 1 million.
+
+This subtopic contains the following sections, each describing a table in the resource use report, illustrated using GMM.
 
 * [General](#general): General information about the report
 * [Resource use summary](#resource-use-summary): MB of memory broken out by major categories
@@ -90,22 +93,24 @@ The resource use report consists of a series of sections with one or more tables
 ************************************
 ```
 
-The first section contains a single table with a high-level summary of memory use.  This is followed by a section on resource use for each kind of entity in the model, e.g. `Person`.  These entity type sections can contain up to 7 tables on resource use for each kind of entity.  The final section reports on memory use of derived tables.
+The report starts with a summary table of memory use.  This is followed by a section on resource use for each kind of entity in the model.  These entity sections can contain up to 7 tables on resource use for each kind of entity.
 
-Numbers in the MB column are estimates.  Actual memory use depends on implementation details of the C++ standard library and the host operating system.
+The illustration has three kinds of entities: `Person`, `Doppleganger`, and `Ticker`, so the report contains three sections with up to 7 tables each.
 
-Each line of the resource report has a timestamp prefix, as do all lines in run logs.  These prefixes have been stripped in example outputs which follow.
+The report concludes with a table on memory use of derived tables.
+
+Numbers in the MB column are lower bound estimates.  Actual memory use depends on implementation details of the C++ standard library and the host operating system.
+
+Each line of the resource report has a timestamp prefix, as do all lines in run logs.  These prefixes have been stripped in the examples.
 
 For brevity, "run" below means "sub/replicate/member 0 of the run".  If the run consists of a single sub as recommended above, the two are the same.
-
-The resource use examples below come from different runs of different models so cannot be compared to each other.
 
 [[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Resource use summary
 
-Here's an example of the Resource Use Summary report.
+The resource use report report begins with a summary of memory use:
 
 ```
 +---------------------------+
@@ -113,27 +118,30 @@ Here's an example of the Resource Use Summary report.
 +-------------------+-------+
 | Category          |    MB |
 +-------------------+-------+
-| Entities          |    55 |
-|   Person          |    16 |
+| Entities          |  1924 |
+|   Doppelganger    |   552 |
+|   Person          |  1372 |
 |   Ticker          |     0 |
-|   Virus           |    39 |
-| Multilinks        |     1 |
-| Events            |     2 |
-| Sets              |     8 |
+| Multilinks        |    10 |
+| Events            |    80 |
+| Sets              |   196 |
 | Tables            |     0 |
 +-------------------+-------+
-| All               |    68 |
+| All               |  2213 |
 +-------------------+-------+
 ```
 
-The lines for entities report memory use of all allocated entities in the run.  Subsequent lines report memory use outside of entities.  This table contains no information not found in detailed resource use tables.
+This table summarizes information found in detailed tables elsewhere in the report.
+The first lines report memory use for entities in the run by type of entity.  Subsequent lines report memory use outside of entities.
+
+In the example, total memory use was a bit over 2 GB.  The bulk of memory use was concentrated in the `Person` entity.  Memory use for the `Doppleganger` entity was nevertheless significant at around 0.5 GB.  The event queue consumed only 80 MB, and the entity sets used to implement union formation took around 200 MB.
 
 [[back to report reference]](#report-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity instances
 
-Here's an example of the Entity Instances table, which is table 1 of 7 in the Resource Use Detail section for the entity type.
+The entity detail section of the report Here's an example of the Entity Instances table, which is table 1 of 7 in the Resource Use Detail section for the entity type.
 
 ```
 +-------------------------------------+
@@ -141,11 +149,26 @@ Here's an example of the Entity Instances table, which is table 1 of 7 in the Re
 +--------------+--------------+-------+
 | Activations  | Allocations  |    MB |
 +--------------+--------------+-------+
-|        94831 |        25042 |    16 |
+|      2302315 |      1003104 |  1372 |
 +--------------+--------------+-------+
 ```
 
+
 The Activations column is the number of times a `Person` entity entered the simulation.  In this example it is about 4x more than the number of Allocations, which is the number of `Person` entities in memory.  This is reasonable for this time-based model which simulates 3-4 generations.  When a `Person` dies and leaves the simulation the `Person` is placed into a pool and recycled when a new `Person` is born during the simulation.
+
+
+```
++-------------------------------------+
+|     Doppelganger Instances          |
++--------------+--------------+-------+
+| Activations  | Allocations  |    MB |
++--------------+--------------+-------+
+|      2302315 |      2302315 |   552 |
++--------------+--------------+-------+
+```
+
+
+
 
 The MB column is the product of Allocations and the size in bytes of a `Person` entity.
 
@@ -186,6 +209,16 @@ Here's an example of the Entity Members table, which is table 2 of 7 in the Reso
 Here's an example of the Entity Sets table, which is table 3 of 7 in the Resource Use Detail section for the entity type.
 
 ```
++------------------------------------------------------------------------+
+|     Doppelganger Multilink elements                                    |
++-------------------+--------------+--------------+--------------+-------+
+| multilink         |     max size |    entity_id |     avg size |    MB |
++-------------------+--------------+--------------+--------------+-------+
+| mlFather_children |            8 |        84243 |       0.2938 |     0 |
+| mlMother_children |            7 |       102111 |       0.2938 |     0 |
++-------------------+--------------+--------------+--------------+-------+
+| All               |              |              |              |     0 |
++-------------------+--------------+--------------+--------------+-------+
 ```
 
 Verbiage.
@@ -254,4 +287,663 @@ Verbiage.
 [[back to topic contents]](#topic-contents)
 
 
+### Full report
+
+For reference, here is the full report of the GMM run used in the illustrations.
+
+```
+Resource Use Report - Begin (for sub/member/replicate 0)
+
+  **************************
+  *  Resource Use Summary  *
+  **************************
+  
+    +---------------------------+
+    | Resource Use Summary      |
+    +-------------------+-------+
+    | Category          |    MB |
+    +-------------------+-------+
+    | Entities          |  1924 |
+    |   Doppelganger    |   552 |
+    |   Person          |  1372 |
+    |   Ticker          |     0 |
+    | Multilinks        |    10 |
+    | Events            |    80 |
+    | Sets              |   196 |
+    | Tables            |     0 |
+    +-------------------+-------+
+    | All               |  2213 |
+    +-------------------+-------+
+
+  ******************************************
+  *  Resource Use Detail for Doppelganger  *
+  ******************************************
+  
+    +-------------------------------------+
+    |     Doppelganger Instances          |
+    +--------------+--------------+-------+
+    | Activations  | Allocations  |    MB |
+    +--------------+--------------+-------+
+    |      2302315 |      2302315 |   552 |
+    +--------------+--------------+-------+
+    Note: MB does not include storage of elements of multilinks
+
+    +---------------------------+
+    |     Doppelganger Members  |
+    +-------------------+-------+
+    | Member            | Count |
+    +-------------------+-------+
+    | Attributes        |    44 |
+    |   Built-in        |     6 |
+    |   Simple          |    28 |
+    |   Maintained      |     7 |
+    |   Link            |     3 |
+    | Events            |     0 |
+    | Increments        |     0 |
+    | Multilink         |     2 |
+    | Internal          |    10 |
+    | Array             |     0 |
+    | Foreign           |     0 |
+    +-------------------+-------+
+    | All               |    56 |
+    +-------------------+-------+
+
+    +------------------------------------------------------------------------+
+    |     Doppelganger Multilink elements                                    |
+    +-------------------+--------------+--------------+--------------+-------+
+    | multilink         |     max size |    entity_id |     avg size |    MB |
+    +-------------------+--------------+--------------+--------------+-------+
+    | mlFather_children |           11 |      3241001 |       0.2954 |     5 |
+    | mlMother_children |            7 |      2794375 |       0.2954 |     5 |
+    +-------------------+--------------+--------------+--------------+-------+
+    | All               |              |              |              |    10 |
+    +-------------------+--------------+--------------+--------------+-------+
+    Note: MB does not include entity members
+
+    +-----------------------------------------------------------------------------------+
+    |     Doppelganger Sets                                                             |
+    +-------------------+-------+----------+----------+--------------+----------+-------+
+    | set               |  rank |    cells |  inserts |   per entity |  max pop |    MB |
+    +-------------------+-------+----------+----------+--------------+----------+-------+
+    | asAllDoppelganger |     0 |        1 |  2302315 |       1.0000 |  2302315 |   110 |
+    +-------------------+-------+----------+----------+--------------+----------+-------+
+    | All               |       |          |          |              |          |   110 |
+    +-------------------+-------+----------+----------+--------------+----------+-------+
+    Note: MB does not include entity members
+
+    +------------------------------------------------+
+    |     Doppelganger Members (detail)              |
+    +----------------------------------------+-------+
+    | member                                 | bytes |
+    +----------------------------------------+-------+
+    | Attributes:                            |       |
+    |   Built-in:                            |       |
+    |     age                                |     8 |
+    |     case_seed                          |     8 |
+    |     censor_time                        |     8 |
+    |     entity_id                          |     4 |
+    |     events                             |     2 |
+    |     time                               |     8 |
+    |   Simple:                              |       |
+    |     boadicea_risk_factor_code          |     4 |
+    |     children                           |     4 |
+    |     endogenous_grandparent_count       |     1 |
+    |     enhanced_screening_reason          |     1 |
+    |     g1_atm_mutation                    |     1 |
+    |     g1_brca1_mutation                  |     1 |
+    |     g1_brca2_mutation                  |     1 |
+    |     g1_chek2_mutation                  |     1 |
+    |     g1_palb2_mutation                  |     1 |
+    |     g2_atm_mutation                    |     1 |
+    |     g2_brca1_mutation                  |     1 |
+    |     g2_brca2_mutation                  |     1 |
+    |     g2_chek2_mutation                  |     1 |
+    |     g2_palb2_mutation                  |     1 |
+    |     grandparent_count                  |     1 |
+    |     major_genotype                     |     1 |
+    |     one_column                         |     1 |
+    |     polygene_bin                       |     1 |
+    |     polygenic_known                    |     4 |
+    |     polygenic_unknown                  |     4 |
+    |     sex                                |     1 |
+    |     year_born                          |     2 |
+    |     year_cancer_breast                 |     2 |
+    |     year_cancer_ovary                  |     2 |
+    |     year_cancer_pancreas               |     2 |
+    |     year_cancer_prostate               |     2 |
+    |     year_died                          |     2 |
+    |     year_start_enhanced_screening      |     2 |
+    |   Maintained:                          |       |
+    |     any_mutation                       |     1 |
+    |     atm_mutation                       |     1 |
+    |     brca1_mutation                     |     1 |
+    |     brca2_mutation                     |     1 |
+    |     chek2_mutation                     |     1 |
+    |     palb2_mutation                     |     1 |
+    |     polygenic_total                    |     4 |
+    |   Link:                                |       |
+    |     lFather                            |     8 |
+    |     lMother                            |     8 |
+    |     lPerson                            |     8 |
+    | Events:                                |       |
+    | Increments:                            |       |
+    | Multilink:                             |       |
+    |     mlFather_children                  |    24 |
+    |     mlMother_children                  |    24 |
+    | Internal:                              |       |
+    |     MajorGenotype1 (in) any_mutation   |     1 |
+    |     MajorGenotype1 (in) atm_mutation   |     1 |
+    |     MajorGenotype1 (in) brca1_mutation |     1 |
+    |     MajorGenotype1 (in) brca2_mutation |     1 |
+    |     MajorGenotype1 (in) chek2_mutation |     1 |
+    |     MajorGenotype1 (in) palb2_mutation |     1 |
+    |     Polygene1 (in) polygenic_known     |     4 |
+    |     Polygene1 (in) polygenic_total     |     4 |
+    |     Polygene1 (in) polygenic_unknown   |     4 |
+    |     asAllDoppelganger (current cell)   |     4 |
+    | Array:                                 |       |
+    | Foreign:                               |       |
+    +----------------------------------------+-------+
+    | Sum of member bytes                    |   189 |
+    | Bytes per entity                       |   240 |
+    | Storage efficiency (%)                 |  78.8 |
+    +----------------------------------------+-------+
+
+  ************************************
+  *  Resource Use Detail for Person  *
+  ************************************
+  
+    +-------------------------------------+
+    |     Person Instances                |
+    +--------------+--------------+-------+
+    | Activations  | Allocations  |    MB |
+    +--------------+--------------+-------+
+    |      2302315 |      1003104 |  1372 |
+    +--------------+--------------+-------+
+    Note: MB does not include storage of elements of foreign objects
+
+    +---------------------------+
+    |     Person Members        |
+    +-------------------+-------+
+    | Member            | Count |
+    +-------------------+-------+
+    | Attributes        |   201 |
+    |   Built-in        |     6 |
+    |   Simple          |    57 |
+    |   Maintained      |   136 |
+    |   Link            |     2 |
+    | Events            |    11 |
+    | Increments        |     3 |
+    | Multilink         |     0 |
+    | Internal          |    60 |
+    | Array             |     0 |
+    | Foreign           |     1 |
+    +-------------------+-------+
+    | All               |   276 |
+    +-------------------+-------+
+
+    +----------------------------------------------------------------------------------------------------------+
+    |     Person Events                                                                                        |
+    +-----------------------+--------------+--------------+--------------+--------------+--------------+-------+
+    | event                 |   time calcs |     censored |  occurrences |   per entity | max in queue |    MB |
+    +-----------------------+--------------+--------------+--------------+--------------+--------------+-------+
+    | CancerBreastEvent     |    142141567 |    132678956 |       109264 |       0.0475 |        98068 |     3 |
+    | CancerOvaryEvent      |    142046175 |    140468459 |        13872 |       0.0060 |        16588 |     0 |
+    | CancerPancreasEvent   |    142059175 |    138987528 |        26872 |       0.0117 |        31477 |     1 |
+    | CancerProstateEvent   |    142183730 |    129790585 |       151427 |       0.0658 |       120050 |     3 |
+    | ConceptionEvent       |     66577109 |     48877013 |      1081390 |       0.4697 |       110508 |     3 |
+    | MortalityEvent        |    142032303 |     91704028 |      2074535 |       0.9011 |       396686 |    12 |
+    | PregnancyClockEvent   |      6624484 |      3383265 |      3240779 |       1.4076 |         8603 |     0 |
+    | SexualDebutEvent      |    143503691 |    132811541 |      1471388 |       0.6391 |        87064 |     2 |
+    | UnionDissolutionEvent |    187014898 |    144258340 |     10000504 |       4.3437 |       257025 |     8 |
+    | UnionFormationEvent   |     76657431 |     63401111 |     11722623 |       5.0917 |       389374 |    12 |
+    | om_ss_event           |    431081130 |       457311 |    288052240 |     125.1142 |      1003104 |    32 |
+    +-----------------------+--------------+--------------+--------------+--------------+--------------+-------+
+    | All                   |              |              |              |              |              |    80 |
+    +-----------------------+--------------+--------------+--------------+--------------+--------------+-------+
+    Note: MB does not include entity members
+
+    +---------------------------------------------------------------------------------+
+    |     Person Sets                                                                 |
+    +-----------------+-------+----------+----------+--------------+----------+-------+
+    | set             |  rank |    cells |  inserts |   per entity |  max pop |    MB |
+    +-----------------+-------+----------+----------+--------------+----------+-------+
+    | asAllPerson     |     0 |        1 |  2302315 |       1.0000 |  1003104 |    48 |
+    | asAvailableMen  |     2 |       48 | 14336309 |       6.2269 |   396653 |    19 |
+    | asAvailableMenV |     3 |       96 | 15484605 |       6.7257 |   396653 |    19 |
+    +-----------------+-------+----------+----------+--------------+----------+-------+
+    | All             |       |          |          |              |          |    86 |
+    +-----------------+-------+----------+----------+--------------+----------+-------+
+    Note: MB does not include entity members
+
+    +--------------------------------------------------------------------------------------------------------------------+
+    |     Person Tables                                                                                                  |
+    +---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+    | table                                 |  rank |    cells | accum | measr | colls | incrmnts |   per entity |    MB |
+    +---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+    | Boadicea_RR_cross                     |     2 |      256 |     3 |     3 |     0 |   154304 |       0.0670 |     0 |
+    | IM_RiskEvaluationDistributionDetailed |     2 |      150 |     1 |     1 |     0 |   154304 |       0.0670 |     0 |
+    | PersonEvents                          |     2 |     2222 |     1 |     1 |     0 | 168607252 |      73.2338 |     0 |
+    +---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+    | All                                   |       |          |       |       |       |          |              |     0 |
+    +---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+    Note: MB does not include entity members
+
+    +------------------------------------------------------------------------------------------+
+    |     Person Members (detail)                                                              |
+    +----------------------------------------------------------------------------------+-------+
+    | member                                                                           | bytes |
+    +----------------------------------------------------------------------------------+-------+
+    | Attributes:                                                                      |       |
+    |   Built-in:                                                                      |       |
+    |     age                                                                          |     8 |
+    |     case_seed                                                                    |     8 |
+    |     censor_time                                                                  |     8 |
+    |     entity_id                                                                    |     4 |
+    |     events                                                                       |     2 |
+    |     time                                                                         |     8 |
+    |   Simple:                                                                        |       |
+    |     PRS_top_5                                                                    |     1 |
+    |     activity_level                                                               |     1 |
+    |     actual_RR                                                                    |     8 |
+    |     actual_risk                                                                  |     8 |
+    |     alive                                                                        |     1 |
+    |     base_risk                                                                    |     8 |
+    |     boadicea_CPU                                                                 |     8 |
+    |     boadicea_RR                                                                  |     8 |
+    |     boadicea_evaluations                                                         |     4 |
+    |     boadicea_risk                                                                |     8 |
+    |     cancer_breast                                                                |     1 |
+    |     cancer_ovary                                                                 |     1 |
+    |     cancer_pancreas                                                              |     1 |
+    |     cancer_prostate                                                              |     1 |
+    |     children_born                                                                |     4 |
+    |     eligible_union                                                               |     1 |
+    |     endogenous_grandparent_count                                                 |     1 |
+    |     endogenous_parent_count                                                      |     1 |
+    |     enhanced_screening                                                           |     1 |
+    |     enhanced_screening_reason                                                    |     1 |
+    |     entry_year                                                                   |     1 |
+    |     event_count                                                                  |     4 |
+    |     event_type                                                                   |     1 |
+    |     generation                                                                   |     1 |
+    |     grandparent_count                                                            |     1 |
+    |     has_any_mutation                                                             |     1 |
+    |     in_union_ey                                                                  |     1 |
+    |     in_union_ybey                                                                |     1 |
+    |     is_in_starting_population                                                    |     1 |
+    |     major_genotype                                                               |     1 |
+    |     match_failures_forbidden                                                     |     4 |
+    |     match_failures_none                                                          |     4 |
+    |     match_successes                                                              |     4 |
+    |     mother_cancer                                                                |     1 |
+    |     one_column                                                                   |     1 |
+    |     parent_count                                                                 |     1 |
+    |     polygene_bin                                                                 |     1 |
+    |     post_partum                                                                  |     1 |
+    |     pregnant                                                                     |     1 |
+    |     ps                                                                           |     1 |
+    |     risk_assessments                                                             |     4 |
+    |     risk_factor_alcohol                                                          |     1 |
+    |     risk_factor_bmi                                                              |     1 |
+    |     risk_factor_first_b                                                          |     1 |
+    |     risk_factor_mammo_density                                                    |     1 |
+    |     risk_factor_menarche                                                         |     1 |
+    |     risk_factor_menopause                                                        |     1 |
+    |     risk_factor_mht                                                              |     1 |
+    |     risk_factor_oc                                                               |     1 |
+    |     risk_factor_parity                                                           |     1 |
+    |     sex                                                                          |     1 |
+    |     simulate_risk_factors                                                        |     1 |
+    |     time_pregnancy_clock                                                         |     8 |
+    |     twin_pregnancy                                                               |     1 |
+    |     undergone_debut                                                              |     1 |
+    |     union_status                                                                 |     1 |
+    |     year                                                                         |     1 |
+    |   Maintained:                                                                    |       |
+    |     age_group                                                                    |     1 |
+    |     age_group1                                                                   |     1 |
+    |     age_group_15                                                                 |     1 |
+    |     age_group_for_debut                                                          |     4 |
+    |     ar_er                                                                        |     8 |
+    |     boadicea_horizon                                                             |     4 |
+    |     can_conceive                                                                 |     1 |
+    |     children0                                                                    |     1 |
+    |     children1                                                                    |     1 |
+    |     children2                                                                    |     1 |
+    |     children3                                                                    |     1 |
+    |     children4                                                                    |     1 |
+    |     children4plus                                                                |     1 |
+    |     children5                                                                    |     1 |
+    |     children6                                                                    |     1 |
+    |     children7                                                                    |     1 |
+    |     children8plus                                                                |     1 |
+    |     delta_partners_ybey                                                          |     4 |
+    |     diff_RR                                                                      |     8 |
+    |     diff_RR_abs                                                                  |     8 |
+    |     dissolutions                                                                 |     4 |
+    |     ever_had_sex                                                                 |     1 |
+    |     fertile                                                                      |     1 |
+    |     fertile_age                                                                  |     1 |
+    |     genotype_group                                                               |     1 |
+    |     in_casual_union                                                              |     1 |
+    |     in_scope_fertility                                                           |     1 |
+    |     in_stable_union                                                              |     1 |
+    |     in_union                                                                     |     1 |
+    |     in_utero                                                                     |     1 |
+    |     incidenceRR50                                                                |     8 |
+    |     incidence_rr                                                                 |     8 |
+    |     integer_age                                                                  |     4 |
+    |     is_ey                                                                        |     1 |
+    |     multiple_fathers                                                             |     1 |
+    |     my_year                                                                      |     1 |
+    |     active_spell_delta(year_spell,true,partners)                                 |     2 |
+    |     om_aia_0                                                                     |     1 |
+    |     om_aia_1                                                                     |     1 |
+    |     om_aia_10                                                                    |     1 |
+    |     om_aia_11                                                                    |     1 |
+    |     om_aia_12                                                                    |     1 |
+    |     om_aia_13                                                                    |     1 |
+    |     om_aia_14                                                                    |     1 |
+    |     om_aia_15                                                                    |     1 |
+    |     om_aia_16                                                                    |     1 |
+    |     om_aia_17                                                                    |     1 |
+    |     om_aia_18                                                                    |     1 |
+    |     om_aia_19                                                                    |     1 |
+    |     om_aia_2                                                                     |     1 |
+    |     om_aia_20                                                                    |     1 |
+    |     om_aia_21                                                                    |     1 |
+    |     om_aia_22                                                                    |     1 |
+    |     om_aia_23                                                                    |     1 |
+    |     om_aia_24                                                                    |     1 |
+    |     om_aia_25                                                                    |     1 |
+    |     om_aia_26                                                                    |     1 |
+    |     om_aia_27                                                                    |     1 |
+    |     om_aia_28                                                                    |     1 |
+    |     om_aia_29                                                                    |     4 |
+    |     om_aia_3                                                                     |     1 |
+    |     om_aia_30                                                                    |     1 |
+    |     om_aia_31                                                                    |     1 |
+    |     om_aia_32                                                                    |     1 |
+    |     om_aia_4                                                                     |     1 |
+    |     om_aia_5                                                                     |     1 |
+    |     om_aia_6                                                                     |     1 |
+    |     om_aia_7                                                                     |     1 |
+    |     om_aia_8                                                                     |     1 |
+    |     om_aia_9                                                                     |     1 |
+    |     om_asAvailableMenV_filter                                                    |     1 |
+    |     om_asAvailableMen_filter                                                     |     1 |
+    |     completed_spell_delta(year_spell,true,partners)                              |     2 |
+    |     duration()                                                                   |     8 |
+    |     duration(activity_level,AL_0)                                                |     8 |
+    |     duration(activity_level,AL_1)                                                |     8 |
+    |     duration(activity_level,AL_2)                                                |     8 |
+    |     duration(activity_level,AL_3)                                                |     8 |
+    |     duration(boadicea_evaluations,1)                                             |     8 |
+    |     duration(can_conceive,true)                                                  |     8 |
+    |     duration(cancer_breast,true)                                                 |     8 |
+    |     duration(enhanced_screening,true)                                            |     8 |
+    |     duration(undergone_debut,true)                                               |     8 |
+    |     entrances(cancer_breast,true)                                                |     2 |
+    |     entrances(cancer_ovary,true)                                                 |     2 |
+    |     entrances(cancer_pancreas,true)                                              |     2 |
+    |     entrances(cancer_prostate,true)                                              |     2 |
+    |     entrances(in_stable_union,true)                                              |     2 |
+    |     entrances(union_status,US_CASUAL)                                            |     2 |
+    |     entrances(union_status,US_SINGLE)                                            |     2 |
+    |     entrances(union_status,US_STABLE)                                            |     2 |
+    |     self_scheduling_int(age)                                                     |     2 |
+    |     self_scheduling_int(duration(boadicea_evaluations,1))                        |     2 |
+    |     split(activity_level,ACTIVITY_3)                                             |     1 |
+    |     split(actual_RR,PARTITION_RR)                                                |     1 |
+    |     split(boadicea_RR,IM_PARTITION_RR)                                           |     1 |
+    |     split(boadicea_RR,PARTITION_RR)                                              |     1 |
+    |     split(diff_RR,DIFF_RR)                                                       |     1 |
+    |     split(integer_age,AGE_GROUP15_1549)                                          |     1 |
+    |     split(integer_age,AGE_GROUP5_1549)                                           |     1 |
+    |     split(integer_age,AGE_GROUP5_1559)                                           |     1 |
+    |     split(integer_age,GROUPE_AGE2_1070)                                          |     1 |
+    |     split(integer_age,P_AGE_FOR_SEXUAL_DEBUT)                                    |     1 |
+    |     split(partners_ybey,PARTNERS_5)                                              |     1 |
+    |     trigger_changes(boadicea_evaluations)                                        |     1 |
+    |     trigger_changes(cancer_breast)                                               |     1 |
+    |     trigger_changes(year)                                                        |     1 |
+    |     trigger_entrances(boadicea_evaluations,1)                                    |     1 |
+    |     trigger_entrances(integer_age,0)                                             |     1 |
+    |     trigger_exits(children_born,0)                                               |     1 |
+    |     trigger_exits(children_born,1)                                               |     1 |
+    |     trigger_exits(integer_age,39)                                                |     1 |
+    |     undergone_change(partners)                                                   |     1 |
+    |     undergone_change(union_status)                                               |     1 |
+    |     undergone_entrance(pregnant,true)                                            |     1 |
+    |     undergone_entrance(risk_assessments,1)                                       |     1 |
+    |     value_at_first_entrance(pregnant,true,union_number)                          |     4 |
+    |     value_at_first_entrance(risk_assessments,1,cancer_breast)                    |     1 |
+    |     value_at_latest_entrance(om_aia_17,true,partners)                            |     4 |
+    |     value_at_latest_entrance(pregnant,true,union_number)                         |     4 |
+    |     parity                                                                       |     1 |
+    |     partners                                                                     |     4 |
+    |     partners_casual                                                              |     4 |
+    |     partners_stable                                                              |     4 |
+    |     partners_ybey                                                                |     4 |
+    |     polygenic_total                                                              |     4 |
+    |     possible_proband                                                             |     1 |
+    |     range_age                                                                    |     1 |
+    |     range_age_80                                                                 |     1 |
+    |     stable_union                                                                 |     1 |
+    |     union_number                                                                 |     4 |
+    |     union_number_at_first_conception                                             |     4 |
+    |     union_number_at_latest_conception                                            |     4 |
+    |     virgin                                                                       |     1 |
+    |     year_flash                                                                   |     1 |
+    |     year_spell                                                                   |     1 |
+    |   Link:                                                                          |       |
+    |     lDoppelganger                                                                |     8 |
+    |     lPartner                                                                     |     8 |
+    | Events:                                                                          |       |
+    |     CancerBreastEvent                                                            |    24 |
+    |     CancerOvaryEvent                                                             |    24 |
+    |     CancerPancreasEvent                                                          |    24 |
+    |     CancerProstateEvent                                                          |    24 |
+    |     ConceptionEvent                                                              |    24 |
+    |     MortalityEvent                                                               |    24 |
+    |     PregnancyClockEvent                                                          |    24 |
+    |     SexualDebutEvent                                                             |    24 |
+    |     UnionDissolutionEvent                                                        |    24 |
+    |     UnionFormationEvent                                                          |    24 |
+    |     om_ss_event                                                                  |    24 |
+    | Increments:                                                                      |       |
+    |     Boadicea_RR_cross increment                                                  |    32 |
+    |     IM_RiskEvaluationDistributionDetailed increment                              |    32 |
+    |     PersonEvents increment                                                       |    32 |
+    | Multilink:                                                                       |       |
+    | Internal:                                                                        |       |
+    |     ALT_ActivityLevel (in) om_duration                                           |     8 |
+    |     ALT_ActivityLevel (in) om_duration_FOR_activity_level_X_AL_0                 |     8 |
+    |     ALT_ActivityLevel (in) om_duration_FOR_activity_level_X_AL_1                 |     8 |
+    |     ALT_ActivityLevel (in) om_duration_FOR_activity_level_X_AL_2                 |     8 |
+    |     ALT_ActivityLevel (in) om_duration_FOR_activity_level_X_AL_3                 |     8 |
+    |     BirthRate (in) children_born                                                 |     4 |
+    |     BirthRate (in) om_duration                                                   |     8 |
+    |     BreastCancerRates (in) om_duration                                           |     8 |
+    |     BreastCancerRates (in) om_duration_FOR_cancer_breast_X_true                  |     8 |
+    |     BreastCancerRates (in) om_entrances_FOR_cancer_breast_X_true                 |     2 |
+    |     CanConceive (in) om_duration                                                 |     8 |
+    |     CanConceive (in) om_duration_FOR_can_conceive_X_true                         |     8 |
+    |     CancerRates (in) om_duration                                                 |     8 |
+    |     CancerRates (in) om_duration_FOR_cancer_breast_X_true                        |     8 |
+    |     CancerRates (in) om_entrances_FOR_cancer_breast_X_true                       |     2 |
+    |     CancerRates (in) om_entrances_FOR_cancer_ovary_X_true                        |     2 |
+    |     CancerRates (in) om_entrances_FOR_cancer_pancreas_X_true                     |     2 |
+    |     CancerRates (in) om_entrances_FOR_cancer_prostate_X_true                     |     2 |
+    |     FertilityByAge (in) children_born                                            |     4 |
+    |     FertilityByAge (in) om_duration                                              |     8 |
+    |     InUtero (in) om_duration                                                     |     8 |
+    |     MatchReport (in) match_failures_forbidden                                    |     4 |
+    |     MatchReport (in) match_failures_none                                         |     4 |
+    |     MatchReport (in) match_successes                                             |     4 |
+    |     PYAgeZero (in) om_duration                                                   |     8 |
+    |     PersonEvents (inevent) event_count                                           |     4 |
+    |     Polygene1a (in) polygenic_total                                              |     4 |
+    |     PopulationByYear (in) om_duration                                            |     8 |
+    |     SDT_SexualDebut (in) om_duration                                             |     8 |
+    |     SDT_SexualDebut (in) om_duration_FOR_undergone_debut_X_true                  |     8 |
+    |     Screening1 (in) om_duration                                                  |     8 |
+    |     Screening1 (in) om_duration_FOR_enhanced_screening_X_true                    |     8 |
+    |     Screening1 (in) risk_assessments                                             |     4 |
+    |     Screening2 (in) cancer_breast                                                |     1 |
+    |     Screening2 (in) om_duration                                                  |     8 |
+    |     Screening3 (in) cancer_breast                                                |     1 |
+    |     Screening3 (in) om_duration                                                  |     8 |
+    |     Screening4 (in) cancer_breast                                                |     1 |
+    |     Screening5 (in) cancer_breast                                                |     1 |
+    |     SimulatedEverHadSex (in) ever_had_sex                                        |     1 |
+    |     SimulatedProportionStable (in) in_stable_union                               |     1 |
+    |     X4_Observed_RR (in) cancer_breast                                            |     1 |
+    |     X4_Observed_RR (in) om_duration                                              |     8 |
+    |     X5_Difference_RR (in) diff_RR_abs                                            |     8 |
+    |     X5_Difference_RR (in) entity_id                                              |     4 |
+    |     asAllPerson (current cell)                                                   |     4 |
+    |     asAvailableMenV (current cell)                                               |     4 |
+    |     asAvailableMen (current cell)                                                |     4 |
+    |     event_count (lagged)                                                         |     4 |
+    |     event_count (counter at lagged)                                              |     8 |
+    |     om_self_scheduling_int_FOR_age (scheduled time)                              |     8 |
+    |     om_self_scheduling_int_FOR_om_duration_FOR_boadicea_evaluations_X_1 (scheduled time) |     8 |
+    |     om_trigger_changes_FOR_boadicea_evaluations (scheduled time)                 |     8 |
+    |     om_trigger_changes_FOR_cancer_breast (scheduled time)                        |     8 |
+    |     om_trigger_changes_FOR_year (scheduled time)                                 |     8 |
+    |     om_trigger_entrances_FOR_boadicea_evaluations_X_1 (scheduled time)           |     8 |
+    |     om_trigger_entrances_FOR_integer_age_X_0 (scheduled time)                    |     8 |
+    |     om_trigger_exits_FOR_children_born_X_0 (scheduled time)                      |     8 |
+    |     om_trigger_exits_FOR_children_born_X_1 (scheduled time)                      |     8 |
+    |     om_trigger_exits_FOR_integer_age_X_39 (scheduled time)                       |     8 |
+    | Array:                                                                           |       |
+    | Foreign:                                                                         |       |
+    |     breast_cancer_hazard                                                         |    24 |
+    +----------------------------------------------------------------------------------+-------+
+    | Sum of member bytes                                                              |  1218 |
+    | Bytes per entity                                                                 |  1368 |
+    | Storage efficiency (%)                                                           |  89.0 |
+    +----------------------------------------------------------------------------------+-------+
+
+  ************************************
+  *  Resource Use Detail for Ticker  *
+  ************************************
+  
+    +-------------------------------------+
+    |     Ticker Instances                |
+    +--------------+--------------+-------+
+    | Activations  | Allocations  |    MB |
+    +--------------+--------------+-------+
+    |            1 |            1 |     0 |
+    +--------------+--------------+-------+
+
+    +---------------------------+
+    |     Ticker Members        |
+    +-------------------+-------+
+    | Member            | Count |
+    +-------------------+-------+
+    | Attributes        |    15 |
+    |   Built-in        |     6 |
+    |   Simple          |     8 |
+    |   Maintained      |     1 |
+    |   Link            |     0 |
+    | Events            |     2 |
+    | Increments        |     1 |
+    | Multilink         |     0 |
+    | Internal          |     3 |
+    | Array             |     0 |
+    | Foreign           |     0 |
+    +-------------------+-------+
+    | All               |    21 |
+    +-------------------+-------+
+
+    +----------------------------------------------------------------------------------------------+
+    |     Ticker Events                                                                            |
+    +-----------+--------------+--------------+--------------+--------------+--------------+-------+
+    | event     |   time calcs |     censored |  occurrences |   per entity | max in queue |    MB |
+    +-----------+--------------+--------------+--------------+--------------+--------------+-------+
+    | NewPerson |       622150 |            1 |       622149 |  622149.0000 |            1 |     0 |
+    | TickEvent |          202 |            0 |          201 |     201.0000 |            1 |     0 |
+    +-----------+--------------+--------------+--------------+--------------+--------------+-------+
+    | All       |              |              |              |              |              |     0 |
+    +-----------+--------------+--------------+--------------+--------------+--------------+-------+
+    Note: MB does not include entity members
+
+    +-------------------------------------------------------------------------------------------+
+    |     Ticker Tables                                                                         |
+    +--------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+    | table        |  rank |    cells | accum | measr | colls | incrmnts |   per entity |    MB |
+    +--------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+    | TickerEvents |     2 |      603 |     1 |     1 |     0 |      253 |     253.0000 |     0 |
+    +--------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+    | All          |       |          |       |       |       |          |              |     0 |
+    +--------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+    Note: MB does not include entity members
+
+    +------------------------------------------------+
+    |     Ticker Members (detail)                    |
+    +----------------------------------------+-------+
+    | member                                 | bytes |
+    +----------------------------------------+-------+
+    | Attributes:                            |       |
+    |   Built-in:                            |       |
+    |     age                                |     8 |
+    |     case_seed                          |     8 |
+    |     censor_time                        |     8 |
+    |     entity_id                          |     4 |
+    |     events                             |     2 |
+    |     time                               |     8 |
+    |   Simple:                              |       |
+    |     event_count                        |     4 |
+    |     event_type                         |     1 |
+    |     exogenous_births                   |     1 |
+    |     integer_year                       |     4 |
+    |     premier_tic                        |     1 |
+    |     prochain_tic                       |     8 |
+    |     ps                                 |     1 |
+    |     year                               |     1 |
+    |   Maintained:                          |       |
+    |     endogenous_conceptions             |     1 |
+    |   Link:                                |       |
+    | Events:                                |       |
+    |     NewPerson                          |    24 |
+    |     TickEvent                          |    24 |
+    | Increments:                            |       |
+    |     TickerEvents increment             |    32 |
+    | Multilink:                             |       |
+    | Internal:                              |       |
+    |     TickerEvents (inevent) event_count |     4 |
+    |     event_count (lagged)               |     4 |
+    |     event_count (counter at lagged)    |     8 |
+    | Array:                                 |       |
+    | Foreign:                               |       |
+    +----------------------------------------+-------+
+    | Sum of member bytes                    |   156 |
+    | Bytes per entity                       |   208 |
+    | Storage efficiency (%)                 |  75.0 |
+    +----------------------------------------+-------+
+
+  ********************************************
+  *  Resource Use Detail for Derived Tables  *
+  ********************************************
+  
+    +------------------------------------------------------------------+
+    |      Derived Tables                                              |
+    +-------------------------------+-------+----------+-------+-------+
+    | derived table                 |  rank |    cells | measr |    MB |
+    +-------------------------------+-------+----------+-------+-------+
+    | IM_GMM_KeyInputs              |     1 |        7 |     1 |     0 |
+    | IM_IncidenceRR                |     3 |    24480 |     1 |     0 |
+    | IM_MajorGeneBirthDistribution |     1 |        6 |     1 |     0 |
+    | IM_OncogenesisRR              |     3 |    24480 |     1 |     0 |
+    | IM_PolygeneBirthDistribution  |     1 |       51 |     1 |     0 |
+    | IM_RiskEvaluationAge          |     0 |        1 |     1 |     0 |
+    +-------------------------------+-------+----------+-------+-------+
+    | All                           |       |          |       |     0 |
+    +-------------------------------+-------+----------+-------+-------+
+
+Resource Use Report - End
+```
 
