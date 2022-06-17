@@ -66,9 +66,10 @@ Warning : Model built with resource_use = on
 
 ### Illustrated Reference
 
-This subtopic describes each table of the resource use report, illustrated with  commentary using a run of a model named GMM (Genetic Mixing Model).  GMM simulates an interacting population over multiple generations, with genetic inheritance related to cancer. The GMM run for these examples used a starting population of 1 million.
+This subtopic describes each table of the resource use report, illustrated using a run of the GMM model (Genetic Mixing Model).  The illustrations include commentary to illustrate table interpretation.  GMM simulates an interacting population over multiple generations, with genetic inheritance related to cancer. The GMM run for these examples used a starting population of 1 million.
 
-This subtopic contains the following sections, each describing a table in the resource use report, illustrated using GMM.
+This subtopic contains the following sections.
+Each section describes one of the tablea in the resource use report, and is illustrated with commentary using the GMM run.
 
 * [General](#general): General information about the report
 * [Resource use summary](#resource-use-summary): MB of memory broken out by major categories
@@ -285,15 +286,15 @@ The meaning of each column is given in the following table.
 Column            | Description
 ------------------|--------
 multilink         | The name of the multilink as declared in model code.
-max size          | The maximum over all entities of the multilink size.
-entity_id         | An entity_id for which that maximum was reached.
+max size          | The maximum of the multilink size over all entities in the run.
+entity_id         | An entity_id for which that maximum was attained.
 avg size          | The average over all entities of the maximum per-entity multilink size.
 
 When `resource_use` is turned on, the maximum multilink size is tracked and the associated `entity_id` recorded and reported in this table to help model developers probe extreme cases or anomalies.
 
-In the example, the maximum number of children of fathers was 11, which occurred for `entity_id` 3241001.  The maximum number of children of mothers was 7.  This assymetry is an expected consequence of the model design, which acounts for pregnancy, reduced fertility after childbirth, and age- and sex-specific union formation and dissolution patterns, and patterns of completed fertility for females.
+In the example, the maximum number of children of fathers was 11, which occurred for `entity_id` 3241001.  The maximum number of children of mothers was 7.  This assymetry is an expected consequence of the model design, which acounts for pregnancy, reduced fertility after childbirth, age- and sex-specific union formation and dissolution patterns, and patterns of completed fertility for females.
 
-The average size of the parent-children multilinks seems small at 0.2954, which is well below replacement fertility.  This is an expected consequence of the model architecture.  First, the starting population of the model is cross-sectional and and has no fertility history.  Second, fertility is exogenous during the model's burn-in period when coherent patterns of union formation and duration are being established.  Third, all entities exit the run when it ends at year 200, and for many that will occur before lifetime fertility is complete.
+At first glance the average size of the parent-children multilinks seems small at 0.2954, which is well below replacement fertility.  This is an expected consequence of the model architecture, for several reasons.  First, the starting population of `Person` entities is cross-sectional and those entities have no children.  Second, fertility is exogenous during the model's burn-in period when coherent patterns of union formation, union duration, and family structure are being established.  Third, all entities exit the run when it ends at year 200, and for many that will occur before lifetime fertility is complete.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
@@ -333,11 +334,11 @@ event             | The name of the event as given in model code.  The event `om
 time calcs        | The number of calculations of time-of-next occurrence of the event.
 censored          | The number of such calculations which were censored and not inserted into the event queue.  Events can be censored either because their next occurrence time is infinity, or by explicit model code in conjunction with the `censor_event_time` option.
 occurrences       | The number of occurrences of the event during the run.
-per entity        | The average number of occurrences per entity.  Calculated as the number of event occurrences divided by the number of activations of the entity type during the run.
+per entity        | The average number of occurrences per entity, calculated as the number of event occurrences divided by the number of activations of the entity type during the run.
 max in queue      | The maximum count of this event in the event queue during the run.
 MB                | The number of MB required to store that maximum count in the event queue, calculated as the product of the maximum count and the size in bytes of a queue element.
 
-In the illustrative GMM run, the average number of union formations is somewhat larger than the number of union dissolutions, which is expected.  The frequency of cancer events is as expected, taking account that the deonominator in the table is all `Person` entities (both male and female).  The number of self-scheduling events is high, due to the attribute `self_scheduling_int(age)`, which is listed in the [Entity member detail](#entity-member-detail) table for `Person` in the resource use report.
+In the illustrative GMM run, the average number of union formations is somewhat larger than the number of union dissolutions, which is expected.  The frequency of cancer events is as expected, taking into account that the denominator in the table is all `Person` entities (both male and female).  The average number of self-scheduling events is high, due to the attribute `self_scheduling_int(age)`, which is listed in [Entity member detail](#entity-member-detail) for `Person` in the resource use report.
 
 
 [[back to illustrated reference]](#illustrated-reference)  
@@ -345,12 +346,37 @@ In the illustrative GMM run, the average number of union formations is somewhat 
 
 #### Entity sets
 
-Here's an example of the Entity Sets table, which is table 5 of 7 in the Resource Use Detail section for the entity type.
+This is table 5 of 7 in the Resource Use Detail section for the entity type.
+
+Here it is for the `Person` entity in the example:
 
 ```
++---------------------------------------------------------------------------------+
+|     Person Sets                                                                 |
++-----------------+-------+----------+----------+--------------+----------+-------+
+| set             |  rank |    cells |  inserts |   per entity |  max pop |    MB |
++-----------------+-------+----------+----------+--------------+----------+-------+
+| asAllPerson     |     0 |        1 |  2302315 |       1.0000 |  1003104 |    48 |
+| asAvailableMen  |     2 |       48 | 14336309 |       6.2269 |   396653 |    19 |
+| asAvailableMenV |     3 |       96 | 15484605 |       6.7257 |   396653 |    19 |
++-----------------+-------+----------+----------+--------------+----------+-------+
+| All             |       |          |          |              |          |    86 |
++-----------------+-------+----------+----------+--------------+----------+-------+
 ```
 
-Verbiage.
+The meaning of each column is given in the following table. 
+
+Column      | Description
+------------|--------
+set         | The name of the entity set as given in model code.
+rank        | The number of dimensions in the entity set.
+cells       | The number of cells in the entity set, calculated as the product of the dimension sizes.
+inserts     | The number of insert operations on the set during the run, which counts entries to the set and movements from cell to cell within the set.
+per entity  | The number of inserts per entity, calculated as the number of event occurrences divided by the number of activations of the entity type during the run.
+max pop     | The maximum count of entities in the set during the run.
+MB          | The number of MB required to store that maximum count in the entity set, calculated as the product of the maximum count and the size in bytes of a set element.
+
+In the example, the set `asAllPerson` has a single cell and contains all `Person` entities.  This set is used to communicate the passage of integer time (year) from the single `Ticker` entity to all `Person` entities during the run.  The other two entity sets help implement a female choice model of union formation.  The churning in these sets is a consequence of changes in union status ('single' is a filter condition of these sets) and age group (a dimension of these sets).
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
