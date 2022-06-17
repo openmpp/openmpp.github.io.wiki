@@ -37,6 +37,10 @@ real_type
 compute rather than store 
 use value_out and flash tables
 use smaller c types, or range and classification
+hook to self-scheduling events, e.g. self_scheduling_int(age)
+be economical with events
+be encomical with tables (use tables_retain routinely, repeat a run to probe with detailed tables).
+use ordinal statistics very sparingly (or not at all)
 
 
 [[back to topic contents]](#topic-contents)

@@ -371,24 +371,54 @@ Column      | Description
 set         | The name of the entity set as given in model code.
 rank        | The number of dimensions in the entity set.
 cells       | The number of cells in the entity set, calculated as the product of the dimension sizes.
-inserts     | The number of insert operations on the set during the run, which counts entries to the set and movements from cell to cell within the set.
-per entity  | The number of inserts per entity, calculated as the number of event occurrences divided by the number of activations of the entity type during the run.
+inserts     | The number of insert operations on the set during the run, which counts entrances into the set and movements from cell to cell within the set.
+per entity  | The number of inserts per entity, calculated as the number of inserts divided by the number of activations of the entity type during the run.
 max pop     | The maximum count of entities in the set during the run.
 MB          | The number of MB required to store that maximum count in the entity set, calculated as the product of the maximum count and the size in bytes of a set element.
 
-In the example, the set `asAllPerson` has a single cell and contains all `Person` entities.  This set is used to communicate the passage of integer time (year) from the single `Ticker` entity to all `Person` entities during the run.  The other two entity sets help implement a female choice model of union formation.  The churning in these sets is a consequence of changes in union status ('single' is a filter condition of these sets) and age group (a dimension of these sets).
+In the example, the set `asAllPerson` has a single cell and contains all `Person` entities.  This set is used to communicate the passage of integer time (year) from the single `Ticker` entity to all `Person` entities during the run.  The maximum population in this set is slightly higher than the starting population of 1 million, perhaps due to Monte Carlo variation during the burn-in phase of the run.
+
+The other two entity sets help implement a female choice model of union formation.  The churning in these sets is a consequence of changes in union status ('single' is a filter condition of these sets) and age group (a dimension of these sets).
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity tables
 
-Here's an example of the Entity Tables reource use table, which is table 6 of 7 in the Resource Use Detail section for the entity type.
+This is table 6 of 7 in the Resource Use Detail section for the entity type.
 
+Here it is for the `Person` entity in the 
 ```
++--------------------------------------------------------------------------------------------------------------------+
+|     Person Tables                                                                                                  |
++---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+| table                                 |  rank |    cells | accum | measr | colls | incrmnts |   per entity |    MB |
++---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+| Boadicea_RR_cross                     |     2 |      256 |     3 |     3 |     0 |   154304 |       0.0670 |     0 |
+| IM_RiskEvaluationDistributionDetailed |     2 |      150 |     1 |     1 |     0 |   154304 |       0.0670 |     0 |
+| PersonEvents                          |     2 |     2222 |     1 |     1 |     0 | 168607252 |      73.2338 |     0 |
++---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
+| All                                   |       |          |       |       |       |          |              |     0 |
++---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
 ```
+Tables suppressed at run-time are not included in this report.  If there are any such, a message with the number of run-time suppressed tables follows immediately after the table.
 
-Verbiage.
+The meaning of each column is given in the following table. 
+
+Column      | Description
+------------|--------
+table       | The name of the entity table as given in model code.
+rank        | The number of dimensions in the table.
+cells       | The number of cells in the table, calculated as the product of the dimension sizes, including margins if present.
+accum       | The number of accumulators in the table.
+measr       | The number of measures in the table.
+colls       | The number of collections in the table.
+incrmnts    | The number of increments pushed to the table during the run.
+per entity  | The number of increments per entity, calculated as the number of increments divided by the number of activations of the entity type during the run.
+MB          | The number of MB required by the cells of the table, calculated as the product of the number of cells, the number of accumulators, and the size in bytes of `double`.
+
+
+GMM contains many tables, but most are suppressed in the production variant of the model using `tables_retain` statements.  The `PersonEvents` table was retained, but given the high volume of increments shown in the table above (168m) and its diagnostic nature it is a candidate for suppression in the production variant of GMM.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
