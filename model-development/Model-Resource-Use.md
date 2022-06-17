@@ -254,9 +254,9 @@ Here's the same table for the `Doppleganger` entity:
 +-------------------+-------+
 ```
 
-The `Doppleganger` entity has fewer members than the `Person` entity.  This is as designed.  A `Doppleganger` entities contains minimal information echoed from its corresponding `Person` entity.  `Doppleganger` entities persist after death, which continually increases memory use as simulation time advances, impacting memory use.
+The `Doppleganger` entity has fewer members than the `Person` entity.  This is a design goal of the model architecture.  A `Doppleganger` entity contains minimal information echoed from its corresponding `Person` entity.  `Doppleganger` entities are deliberately small because they persist after death, which increases memory use as simulation time advances. 
 
-From the table, the `Doppleganger` entity has 2 multilinks whereas the `Person` entity has none.  That's because the multilinks between parent and children need to persist beyond the lifetime of the parent in order to generate multi-generational family trees to assess the genetic component of cancer risk of descendants.
+From the table, the `Doppleganger` entity has 2 multilinks whereas the `Person` entity has none.  That's because the multilinks between parent and children need to persist beyond the lifetime of the parent in order to generate multi-generational family pedigrees to assess the genetic component of cancer risk of descendants.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
@@ -289,8 +289,11 @@ max size          | The maximum over all entities of the multilink size.
 entity_id         | An entity_id for which that maximum was reached.
 avg size          | The average over all entities of the maximum per-entity multilink size.
 
-Multilinks can dynamically grow and shrink during the simulation.  
+When `resource_use` is turned on, the maximum multilink size is tracked and the associated `entity_id` recorded and reported in this table to help model developers probe extreme cases or anomalies.
 
+In the example, the maximum number of children of fathers was 11, which occurred for `entity_id` 3241001.  The maximum number of children of mothers was 7.  This assymetry is an expected consequence of the model design, which acounts for pregnancy, reduced fertility after childbirth, and age- and sex-specific union formation and dissolution patterns, and patterns of completed fertility for females.
+
+The average size of the parent-children multilinks seems small at 0.2954, which is well below replacement fertility.  This is an expected consequence of the model architecture.  First, the starting population of the model is cross-sectional and and has no fertility history.  Second, fertility is exogenous during the model's burn-in period when coherent patterns of union formation and duration are being established.  Third, all entities exit the run when it ends at year 200, and for many that will occur before lifetime fertility is complete.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
