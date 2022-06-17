@@ -300,12 +300,45 @@ The average size of the parent-children multilinks seems small at 0.2954, which 
 
 #### Entity events
 
-Here's an example of the Entity Events table, which is table 4 of 7 in the Resource Use Detail section for the entity type.
+This is table 4 of 7 in the Resource Use Detail section for the entity type.
+
+Here it is for the `Person` entity in the illustrative GMM run:
 
 ```
++----------------------------------------------------------------------------------------------------------+
+|     Person Events                                                                                        |
++-----------------------+--------------+--------------+--------------+--------------+--------------+-------+
+| event                 |   time calcs |     censored |  occurrences |   per entity | max in queue |    MB |
++-----------------------+--------------+--------------+--------------+--------------+--------------+-------+
+| CancerBreastEvent     |    142141567 |    132678956 |       109264 |       0.0475 |        98068 |     3 |
+| CancerOvaryEvent      |    142046175 |    140468459 |        13872 |       0.0060 |        16588 |     0 |
+| CancerPancreasEvent   |    142059175 |    138987528 |        26872 |       0.0117 |        31477 |     1 |
+| CancerProstateEvent   |    142183730 |    129790585 |       151427 |       0.0658 |       120050 |     3 |
+| ConceptionEvent       |     66577109 |     48877013 |      1081390 |       0.4697 |       110508 |     3 |
+| MortalityEvent        |    142032303 |     91704028 |      2074535 |       0.9011 |       396686 |    12 |
+| PregnancyClockEvent   |      6624484 |      3383265 |      3240779 |       1.4076 |         8603 |     0 |
+| SexualDebutEvent      |    143503691 |    132811541 |      1471388 |       0.6391 |        87064 |     2 |
+| UnionDissolutionEvent |    187014898 |    144258340 |     10000504 |       4.3437 |       257025 |     8 |
+| UnionFormationEvent   |     76657431 |     63401111 |     11722623 |       5.0917 |       389374 |    12 |
+| om_ss_event           |    431081130 |       457311 |    288052240 |     125.1142 |      1003104 |    32 |
++-----------------------+--------------+--------------+--------------+--------------+--------------+-------+
+| All                   |              |              |              |              |              |    80 |
++-----------------------+--------------+--------------+--------------+--------------+--------------+-------+
 ```
+The meaning of each column is given in the following table. 
 
-Verbiage.
+Column            | Description
+------------------|--------
+event             | The name of the event as given in model code.  The event `om_ss_event`, if present, is a generated event which implements all self-scheduling attributes in the entity.
+time calcs        | The number of calculations of time-of-next occurrence of the event.
+censored          | The number of such calculations which were censored and not inserted into the event queue.  Events can be censored either because their next occurrence time is infinity, or by explicit model code in conjunction with the `censor_event_time` option.
+occurrences       | The number of occurrences of the event during the run.
+per entity        | The average number of occurrences per entity.  Calculated as the number of event occurrences divided by the number of activations of the entity type during the run.
+max in queue      | The maximum count of this event in the event queue during the run.
+MB                | The number of MB required to store that maximum count in the event queue, calculated as the product of the maximum count and the size in bytes of a queue element.
+
+In the illustrative GMM run, the average number of union formations is somewhat larger than the number of union dissolutions, which is expected.  The frequency of cancer events is as expected, taking account that the deonominator in the table is all `Person` entities (both male and female).  The number of self-scheduling events is high, due to the attribute `self_scheduling_int(age)`, which is listed in the [Entity member detail](#entity-member-detail) table for `Person` in the resource use report.
+
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
