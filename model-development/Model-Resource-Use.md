@@ -105,7 +105,7 @@ Each line of the resource report has a timestamp prefix, as do all lines in run 
 
 For brevity, "run" below means "sub/replicate/member 0 of the run".  If the run consists of a single sub as recommended above, the two are the same.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Resource use summary
@@ -136,7 +136,7 @@ The first lines report memory use for entities in the run by type of entity.  Su
 
 In the example, total memory use was a bit over 2 GB.  The bulk of memory use was concentrated in the `Person` entity.  Memory use for the `Doppleganger` entity was nevertheless significant at around 0.5 GB.  The event queue consumed only 80 MB, and the entity sets used to implement union formation took around 200 MB.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity instances
@@ -181,7 +181,7 @@ Unlike for `Person` entities, the number of Allocations of `Doppleganger` entiti
 
 In GMM, each `Person` entity has an associated `Doppleganger` entity which duplicates several attributes of the linked `Person` during the simulation.  The `Doppleganger` entity has no events or tables of its own and is considerably smaller than the `Person` entity. Unlike the `Person` entity, the `Doppleganger` entity persists after death.  That allows the construction of a multi-generational pedigree for the desendants of each `Person`, even if the ancestors of the `Person` are no longer present in the population.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity members
@@ -230,7 +230,7 @@ Foreign           | Members with an developr-supplied type declared in model cod
 The `Person` entity has 276 data members.
 
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity multilinks
@@ -252,7 +252,7 @@ Here's an example of the Entity Sets table, which is table 3 of 7 in the Resourc
 
 Verbiage.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity events
@@ -264,7 +264,7 @@ Here's an example of the Entity Events table, which is table 4 of 7 in the Resou
 
 Verbiage.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity sets
@@ -276,7 +276,7 @@ Here's an example of the Entity Sets table, which is table 5 of 7 in the Resourc
 
 Verbiage.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity tables
@@ -288,7 +288,7 @@ Here's an example of the Entity Tables reource use table, which is table 6 of 7 
 
 Verbiage.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Entity member detail
@@ -300,7 +300,7 @@ Here's an example of the Entity Member detail table, which is table 7 of 7 in th
 
 Verbiage.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 #### Derived tables
@@ -312,7 +312,7 @@ Here's an example of the Derived Tables resource use table.
 
 Verbiage.
 
-[[back to report reference]](#report-reference)  
+[[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
 
