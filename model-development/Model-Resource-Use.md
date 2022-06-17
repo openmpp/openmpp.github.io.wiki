@@ -73,7 +73,7 @@ This subtopic contains the following sections, each describing a table in the re
 * [General](#general): General information about the report
 * [Resource use summary](#resource-use-summary): MB of memory broken out by major categories
 * [Entity instances](#entity-instances): Entity counts and MB
-* [Entity members](#entity-members): Counts of members of the entity
+* [Entity members](#entity-members): Categorized counts of the data members of the entity
 * [Entity multilinks](#entity-multilinks): Size of multilinks and MB of the entity
 * [Entity events](#entity-events): Event frequencies and presence in the event queue for the entity
 * [Entity sets](#entity-sets): Sets of the entity
@@ -211,6 +211,7 @@ Here it is for the `Person` entity:
 | All               |   276 |
 +-------------------+-------+
 ```
+This table provides counts of all data members fo the entity, by category.  The meaning of each category is givn in the follosing table.  Detail on each data member of the entity is reported in the  [Entity member detail](#entity-member-detail) table, which can have many rows.
 
 Row               | Description
 ------------------|--------
@@ -219,15 +220,15 @@ Attributes        | All attributes in the entity, including attributes added to 
   Simple          | Attributes declared in model code which can be assigned by model code
   Maintained      | Automatically maintained attributes such as `duration()`, identity attributes, and operators on multilink, e.g. `sum_over`
   Link            | Links to another entity declared in the model.
-Events            | Events declared in the model, and possibly the generated event om_ss_event which handles self-scheduling events.
-Increments        | Increments of entity tables, one for each accumulator in each entity table.
+Events            | Events declared in the model, and possibly the generated event `om_ss_event` for self-scheduling events.
+Increments        | Increments for entity tables, one for each accumulator in each entity table.
 Multilink         | Multilinks declared in model code.
 Internal          | Data members (not attributes) created by the OpenM++ compiler to implement the model.
 Array             | Arrays declared in the model code.
-Foreign           | Members with an developr-supplied type declared in model code.
+Foreign           | Members with an developer-supplied type declared in model code.
 
 
-The `Person` entity has 276 data members.
+In GMM the `Person` entity has 276 data members.
 
 
 [[back to illustrated reference]](#illustrated-reference)  
