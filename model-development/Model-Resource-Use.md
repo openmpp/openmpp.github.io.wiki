@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Resource Use**
 
-This topic describes how to activate and interpret reports on run-time use of memory and processing.
+This topic describes how to activate and interpret reports on run-time use of memory and computation.
 
 #### Related topics
 * [Model Code](model-code)
