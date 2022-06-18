@@ -427,8 +427,8 @@ GMM contains many tables, but most are suppressed in the production variant of t
 
 This is table 7 of 7 in the Resource Use Detail section for the entity type.
 
-This table contains one row for each entity member and has many rows in the 
-Here is an extract of some selected rows for the `Person` entity:
+This table contains one row for each entity member, and so can have many rows.
+Here is an extract of selected rows for the `Person` entity for the GMM example.
 
 ```
 +------------------------------------------------+-------+
@@ -459,15 +459,16 @@ Here is an extract of some selected rows for the `Person` entity:
 +------------------------------------------------+-------+
 ```
 
-The rows of this table are grouped like the [Entity members](#entity-members) table.  Instead of counts of members, this table contains one row for each member with the the member name (or an identifying string) and its size in bytes. 
+The rows of this table are grouped like the [Entity members](#entity-members) table.  It contains one row for each member with the the member name (or an identifying string) followed by its size in bytes.
 
-t the end of the table there are three rows: the sum of member bytes, the actual size of the entity in bytes, and the implied storage efficiency.  For more on member packing and storage efficiency see [Entity Member Packing](Entity-Member-Packing).
+There are three summary rows at the end: the sum of member bytes, the actual size of the entity in bytes, and the implied storage efficiency.  For more on member packing and storage efficiency see [Entity Member Packing](Entity-Member-Packing).
 
 For GMM, this table has almmost 300 rows. For the full version see [Appendix](#appendix). 
 
 The following table extracts selected rows from the full table, and adds annotations.
 
  *member*                                       | *bytes* | *remarks*
+------------|--------|
  Attributes:                                    |       |
    Built-in:                                    |       |
      age                                        |     8 |
