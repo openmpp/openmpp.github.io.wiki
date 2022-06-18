@@ -467,8 +467,8 @@ For GMM, this table has almmost 300 rows. For the full version see [Appendix](#a
 
 The following table extracts selected rows from the full table, and adds annotations.
 
- *member*                                       | *bytes* | *remarks*
-------------|--------|
+ member                                       | bytes | remarks
+------------|--------|----
  Attributes:                                    |       |
    Built-in:                                    |       |
      age                                        |     8 |
