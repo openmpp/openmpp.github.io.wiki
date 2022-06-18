@@ -2,11 +2,11 @@
 
 It is a convenient to use [GNU R](http://www.r-project.org/) to prepare model parameters and analyze output values. 
 There are two different R APIs which we can use for openM++ models:
-* openMpp package: simple and convinient specially for desktop users, upstream and downstream analysis;
-* `oms` JSON web-service API: preferable choice to run models on computatinal clusters and in cloud.
+* openMpp package: simple and convenient specially for desktop users, upstream and downstream analysis;
+* `oms` JSON web-service API: preferable choice to run models on computational clusters and in cloud.
 
 Below is an example how to do advanced parameters analysis and run RiskPaths model on desktop using openMpp R package.
-There is an identical example how to [run RiskPaths on cloud computational grid](Run-RiskPaths-Model-from-R-in-cloud) uising of `oms` JSON web-service.
+There is an identical example how to [run RiskPaths on cloud computational grid](Run-RiskPaths-Model-from-R-in-cloud) using of `oms` JSON web-service.
 
 OpenM++ provides R package `openMpp` to simplify access to openM++ database for R developers. To find out more about openMpp R package please check:
 * [openMpp package documentation](https://openmpp.org/r/html/00Index.html)
