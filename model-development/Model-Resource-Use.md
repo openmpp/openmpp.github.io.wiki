@@ -480,14 +480,14 @@ Attributes:                          |       |
  &emsp;Simple:                       |       |
   &emsp;&emsp;`alive`                |     1 | Declared in model as type `bool`.  Note that a `bool` takes one byte of storage, not one bit.
   &emsp;&emsp;`union_status`         |     1 | An attribute of type `UNION_STATUS` declared in the model. `UNION_STATUS` is a classification with 3 levels, and is stored efficiently in a single byte.
-  &emsp;&emsp;`year`                 |     1 | Declared in model as type `YEAR`.  `YEAR` is a range declared in the model as `{0,200}`, and is stored efficienty in a single byte. The value of `year` is maintained by the `Ticker` entity which updates it for all `Person` entities by iterating the `asAllPersons` entity set.  
+  &emsp;&emsp;`year`                 |     1 | Declared in model as type `YEAR`, which is a range declared as `{0,200}`.  It is stored efficienty in a single byte. The value of `year` is maintained by the `Ticker` entity which updates it for all `Person` entities by iterating the `asAllPersons` entity set when the `TickEvent` occurs.
  &emsp;Maintained:                   |       |
   &emsp;&emsp;`can_conceive`         |     1 | An identity attribute declared in model code by `logical can_conceive = fertile && stable_union && eligible_union`
   &emsp;&emsp;`om_aia_0`             |     1 | An identity attribute created by the compiler to implement other attributes.
   &emsp;&emsp;`om_asAvailableMen_filter` |     1  | An identity attribute created by the compiler to implement the filter of the entity set `asAvailableMen`.
   &emsp;&emsp;`entrances(union_status,US_SINGLE)` |     2 | A maintained attribute declared implicitly in model code.
   &emsp;&emsp;`self_scheduling_int(age)` |     2  | A maintained attribute declared implicitly in model code.  This is a self-scheduling attribute, so the compiler will also create the special self-scheduling event `om_ss_event` to implement it and any other self-scheduling attributes in the entity.
-  &emsp;&emsp;`trigger_changes(year)`    |     1 | Another self-scheduling attribute declared implicitly in model code.
+  &emsp;&emsp;`trigger_changes(year)`    |     1 | A self-scheduling attribute declared implicitly in model code.  Used in table filters to create snapshot-style tables.
  &emsp;Link:                         |       |
   &emsp;&emsp;`lDoppelganger`        |     8 | A `link` attribute declared in model code.
   &emsp;&emsp;`lPartner`             |     8 | Another `link` attribute.
@@ -497,17 +497,17 @@ Attributes:                          |       |
   &emsp;&emsp;`om_ss_event`          |    24 | The generated event which schedules and implements all self-scheduling attributes in the entity.  This event is not present if the entity has no self-scheduling attributes.
  &emsp;Increments:                   |       |
   &emsp;&emsp;`Boadicea_RR_cross increment` |    32 | The member managing the current increment of the `Person` for the table `Boadicea_RR_cross`.
-  &emsp;&emsp;`PersonEvents increment`      |    32 | Another increment.
- &emsp;Multilink:                    |       |
- &emsp;Internal:                     |       |
-  &emsp;&emsp;`PersonEvents (inevent) event_count` |     4 | Supports tabulation of `event_count` using hte `event` keyword in the `PersonEvents` table.
+  &emsp;&emsp;`PersonEvents increment`      |    32 | Another increment, this one for the `PersonEvents` table.
+ &emsp;Multilink:                    |       | The `Person` entity has no multilinks.  Multilinks for children are held in the parallel `Doppleganger` entity.
+ &emsp;Internal:                     |       | 
+  &emsp;&emsp;`PersonEvents (inevent) event_count` |     4 | Supports tabulation of `event_count` using the `event` keyword in the `PersonEvents` table.
   &emsp;&emsp;`asAvailableMen (current cell)`      |     4 | The cell in the entity set `asAvailableMen` currently occupied by the `Person`, provided it meets the filter condition of `asAvailableMen`.
   &emsp;&emsp;`event_count (lagged)`               |     4 | Holds the lagged value of the attribute `event_count`.  Lagged values are required by some table operators.
   &emsp;&emsp;`event_count (counter at lagged)`    |     8 | Used to detect changes in the lagged value of `event_count`.
   &emsp;&emsp;`om_self_scheduling_int_FOR_age (next time)` | 8 | Contains the next scheduled time of the self-scheduling attribute `self_scheduling_int(age)`.                           |     8 |
  &emsp;Array:                                      |       | There are no array members of `Person` in the GMM model.
  &emsp;Foreign:                                    |       |
-  &emsp;&emsp;`breast_cancer_hazard`               |    24 | Declared in model code as type `std::vector<double>` for reasons best known by the model developer.
+  &emsp;&emsp;`breast_cancer_hazard`               |    24 | Declared in model code as type `std::vector<double>` for reasons explained by the model developer in model source code comments.
 
 
 [[back to illustrated reference]](#illustrated-reference)  
