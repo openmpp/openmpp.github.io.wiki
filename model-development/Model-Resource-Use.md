@@ -472,15 +472,15 @@ The following table extracts selected rows from the full table and adds some rem
 Attributes:                          |       |
  &emsp;Built-in:                     |       |
   &emsp;&emsp;`age`                  |     8 | Automatically maintained age of the entity, of type `Time`.
-  &emsp;&emsp;`case_seed`            |     8 | No sure why this member is present in a time-based model like GMM.
-  &emsp;&emsp;`censor_time`          |     8 | Created and assigned if the `censor_event_time` option is activated.
+  &emsp;&emsp;`case_seed`            |     8 | Not sure why this member is present in a time-based model like GMM.
+  &emsp;&emsp;`censor_time`          |     8 | Created and maintained if the `censor_event_time` option is activated.
   &emsp;&emsp;`entity_id`            |     4 | Automatically assigned unique numeric identifier of the entity.
   &emsp;&emsp;`events`               |     2 | An automatically maintained counter of events undergone by the entity. 
   &emsp;&emsp;`time`                 |     8 | Automatically maintained time for the entity, of type `Time`.
  &emsp;Simple:                       |       |
   &emsp;&emsp;`alive`                |     1 | Declared in model as type `bool`.  Note that a `bool` takes one byte of storage, not one bit.
-  &emsp;&emsp;`union_status`         |     1 | An attribute of type `UNION_STATUS` declared in the model. `UNION_STATUS` is a classification with 3 levels, and OpenM++ stores the value efficiently in a single byte.
-  &emsp;&emsp;`year`                 |     1 | Declared in model.  The value is maintained by the `Ticker` entity which updates it for all `Person` entities by iterating the `asAllPersons` entity set.  
+  &emsp;&emsp;`union_status`         |     1 | An attribute of type `UNION_STATUS` declared in the model. `UNION_STATUS` is a classification with 3 levels, and is stored efficiently in a single byte.
+  &emsp;&emsp;`year`                 |     1 | Declared in model as type `YEAR`.  `YEAR` is a range declared in the model as `{0,200}`, and is stored efficienty in a single byte. The value of `year` is maintained by the `Ticker` entity which updates it for all `Person` entities by iterating the `asAllPersons` entity set.  
  &emsp;Maintained:                   |       |
   &emsp;&emsp;`can_conceive`         |     1 | An identity attribute declared in model code by `logical can_conceive = fertile && stable_union && eligible_union`
   &emsp;&emsp;`om_aia_0`             |     1 | An identity attribute created by the compiler to implement other attributes.
