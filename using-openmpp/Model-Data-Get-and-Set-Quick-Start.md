@@ -4,7 +4,9 @@ There multiple examples how to set input parameters, run the model and get resul
 * [run model from Python: simple loop over model parameter](Run-Model-from-Python)
 * [run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
 * [run model from R: simple loop over model parameter](Run-Model-from-R)
+* [run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
 * [run RiskPaths model: advanced parameters scaling](Run-RiskPaths-Model-from-R)
+* [run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
 * [oms web-service: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
 
 Also openM++ support following APIs:

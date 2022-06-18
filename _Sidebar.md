@@ -49,7 +49,9 @@
 * [Run model from Python: simple loop over model parameter](Run-Model-from-Python)
 * [Run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
 * [Run model from R: simple loop over model parameter](Run-Model-from-R)
+* [Run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
 * [Run RiskPaths model from R: advanced parameters scaling](Run-RiskPaths-Model-from-R)
+* [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
 
 #### OpenM++ Docker images
 
