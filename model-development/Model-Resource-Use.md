@@ -66,7 +66,7 @@ Warning : Model built with resource_use = on
 
 ### Illustrated Reference
 
-This subtopic describes each table of the resource use report, illustrated using a run of the GMM model (Genetic Mixing Model).  The illustrations include commentary to illustrate table interpretation.  GMM simulates an interacting population over multiple generations, with genetic inheritance related to cancer. The GMM run for these examples used a starting population of 1 million.
+This subtopic describes each table of the resource use report, using for illustration a run of the GMM model (Genetic Mixing Model).  Some model-specific is included to illustrate table interpretation.  For context, GMM simulates an interacting population over multiple generations, with genetic inheritance related to cancer. The GMM run for these examples used a starting population of 1 million.
 
 This subtopic contains the following sections.
 Each section describes one of the tablea in the resource use report, and is illustrated with commentary using the GMM run.
@@ -387,7 +387,7 @@ The other two entity sets help implement a female choice model of union formatio
 
 This is table 6 of 7 in the Resource Use Detail section for the entity type.
 
-Here it is for the `Person` entity in the 
+Here it is for the `Person` entity in the GMM run:
 ```
 +--------------------------------------------------------------------------------------------------------------------+
 |     Person Tables                                                                                                  |
@@ -401,7 +401,7 @@ Here it is for the `Person` entity in the
 | All                                   |       |          |       |       |       |          |              |     0 |
 +---------------------------------------+-------+----------+-------+-------+-------+----------+--------------+-------+
 ```
-Tables suppressed at run-time are not included in this report.  If there are any such, a message with the number of run-time suppressed tables follows immediately after the table.
+Entity tables suppressed at run-time are not included in this report.  If there are any such, a message with the number of run-time suppressed tables follows immediately after the table.
 
 The meaning of each column is given in the following table. 
 
@@ -516,10 +516,39 @@ Attributes:                          |       |
 
 #### Derived tables
 
-Here's an example of the Derived Tables resource use table.
+This is the final table of the resource use report is on derived tables, if the model contains any, and if any were selected at run time.
 
+Here it is for the GMM run:
 ```
+ +------------------------------------------------------------------+
+ |      Derived Tables                                              |
+ +-------------------------------+-------+----------+-------+-------+
+ | derived table                 |  rank |    cells | measr |    MB |
+ +-------------------------------+-------+----------+-------+-------+
+ | IM_GMM_KeyInputs              |     1 |        7 |     1 |     0 |
+ | IM_IncidenceRR                |     3 |    24480 |     1 |     0 |
+ | IM_MajorGeneBirthDistribution |     1 |        6 |     1 |     0 |
+ | IM_OncogenesisRR              |     3 |    24480 |     1 |     0 |
+ | IM_PolygeneBirthDistribution  |     1 |       51 |     1 |     0 |
+ | IM_RiskEvaluationAge          |     0 |        1 |     1 |     0 |
+ +-------------------------------+-------+----------+-------+-------+
+ | All                           |       |          |       |     0 |
+ +-------------------------------+-------+----------+-------+-------+
 ```
+Derived tables suppressed at run-time are not included in this report.  If there are any such, a message with the number of run-time suppressed tables follows immediately after the table.
+
+The meaning of each column is given in the following table. 
+
+Column      | Description
+------------|--------
+table       | The name of the derived table as given in model code.
+rank        | The number of dimensions in the table.
+cells       | The number of cells in the table, calculated as the product of the dimension sizes, including margins if present.
+measr       | The number of measures in the table.
+MB          | The number of MB required by the cells of the table, calculated as the product of the number of cells, the number of measures, and the size in bytes of a `double`.
+
+GMM contains other derived tables which are suppressed in the production variant of the model using `tables_retain` statements.  Retained tables include those required to feed the downstream `OncoSim` model to simulate the effects of genetic risk-based screening simulated in GMM.  The model code uses the prefix  `IM_` to distinguish those tables. 
+
 
 Verbiage.
 
