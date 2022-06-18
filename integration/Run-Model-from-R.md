@@ -1,9 +1,14 @@
 ### OpenM++ integration with R
 
 It is a convenient to use [GNU R](http://www.r-project.org/) to prepare model parameters and analyze output values. 
-OpenM++ provides R package `openMpp` to simplify access to openM++ database for R developers.
+There are two different R APIs which we can use for openM++ models:
+* openMpp package: simple and convinient specially for desktop users, upstream and downstream analysis;
+* `oms` JSON web-service API: preferable choice to run models on computatinal clusters and in cloud.
 
-To find out more about openMpp R package please check:
+Below is a simple loop example over to run NewCaseBased model on desktop using openMpp R package.
+There is similar example how to [run model in cloud and save results in CSV file](Run-Model-from-R-in-cloud) uising of `oms` JSON web-service.
+
+OpenM++ provides R package `openMpp` to simplify access to openM++ database for R developers. To find out more about openMpp R package please check:
 * [openMpp package documentation](https://openmpp.org/r/html/00Index.html)
 * [installation ReadMe and source code](https://github.com/openmpp/R)
 
