@@ -471,7 +471,7 @@ The following table extracts selected rows from the full table, and adds annotat
 ------------|--------|----
 Attributes:                                    |       |
  Built-in:                                    |       |
-  &nbps;age                                        |     8 |
+  &emsp;age                                        |     8 |
   case_seed                                  |     8 |
   censor_time                                |     8 | Created by the compiler if the `censor_event_time` option is activated
   entity_id                                  |     4 | 
