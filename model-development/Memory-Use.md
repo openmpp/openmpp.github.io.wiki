@@ -41,6 +41,7 @@ hook to self-scheduling events, e.g. self_scheduling_int(age)
 be economical with events
 be encomical with tables (use tables_retain routinely, repeat a run to probe with detailed tables).
 use ordinal statistics very sparingly (or not at all)
+use a unitary Ticker actor to push common characteristics to the population, e.g. year
 
 
 [[back to topic contents]](#topic-contents)
