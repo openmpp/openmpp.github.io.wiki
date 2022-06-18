@@ -6,7 +6,7 @@ There are two different R APIs which we can use for openM++ models:
 * `oms` JSON web-service API: preferable choice to run models on computational clusters and in cloud.
 
 Below is a simple loop example to run NewCaseBased model on desktop using openMpp R package.
-There is similar example how to [run model in cloud and save results in CSV file](Run-Model-from-R-in-cloud) using of `oms` JSON web-service.
+There is similar example how to [run model in cloud and save results in CSV file](Run-Model-from-R-in-cloud) using `oms` JSON web-service.
 
 OpenM++ provides R package `openMpp` to simplify access to openM++ database for R developers. To find out more about openMpp R package please check:
 * [openMpp package documentation](https://openmpp.org/r/html/00Index.html)
