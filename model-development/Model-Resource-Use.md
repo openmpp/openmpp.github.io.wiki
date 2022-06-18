@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Resource Use**
 
-This topic describes now to activate and interpret information about model run-time resource use.
+This topic describes how to activate and interpret reports on run-time use of memory and processing.
 
 #### Related topics
 * [Model Code](model-code)
@@ -13,21 +13,21 @@ This topic describes now to activate and interpret information about model run-t
 
 ### Introduction and Background
 
-OpenM++ models can be demanding applications for processing and memory use.  The `resource_use` option collects and reports information which model developers can use to help identify where resource use is high.  The reports can also sometimes identify model anomalies through unusually high (or low) resource use.  For example, a model developer can use the reports to identify an event which is expected to occur but never does, or an an event with an anomalously high event frequency per entity.
+OpenM++ models can be demanding applications for processing and memory use.  The `resource_use` option collects and reports information which can help model developers identify areas where efficiency can be improved.  The reports can also sometimes identify model anomalies revelaed by unusually high (or low) resource use.  For example, the reports can identify an event never occurs, or an an event with an anomalously high event frequency per entity.
 
 The following subsections provide background on entities, multilinks, entity tables, sets, and events which may be helpful in understanding resource use reports.
 
 #### Entities
 
-An entity of a given type such as a `Person` in the RiskPaths model consists of a block of memory which holds the values of attributes and other data members.  Each type of entity has a fixed size.  For efficincy, entities which leave the simulation are placed in a pool for potential reuse.  As a result, the number of activated entities (entities which enter the simulation) can be larger than the number of allocated entities  (entity objects consuming memory).
+An entity of a given type such as a `Person` in the RiskPaths model consists of a block of memory which holds the values of attributes and other data members.  Each type of entity has a fixed size.  For efficiency, entities which leave the simulation are placed in a pool for potential reuse.  As a result, the number of activated entities (entities which enter the simulation) can be larger than the number of allocated entities  (entity objects consuming memory).
 
 #### Multilink
 
-A multilink is an attribute of an entity, but the linked entities in that multilink are stored outside the entity.  The number of entities in a multilink is variable.  The current value of an operation on a multilink (such as `sum_over`) is held in an attribute of the entity.
+A multilink is an attribute of an entity, but the linked entities in that multilink are stored outside the entity.  The number of entities in a multilink is variable.  The value of an operation on a multilink (such as `sum_over`) is held in an attribute of the entity.
 
 #### Entity table
 
-The cells of an entity table are in memory outside of entities.  Each cell contains accumulators to which entity increments are pushed during the simulation.  Each entity contains an `Increment` member for each table which manages the entity's current contribution to the table.  Additional members in the entity may be associated with a table. Examples are an identity attribute for the table filter, the lagged value of an attribute, the value of an attribute at the start of the current table increment.  An entity table can also contain, for each cell, one or more collections of microdata used to calculate ordinal statistics such as median, Gini coefficient, and percentiles.
+The cells of an entity table are in memory outside of entities.  Each cell contains accumulators to which entity increments are pushed during the simulation.  Each entity contains an `Increment` member for each table which manages the entity's current contribution to the table.  Additional members in the entity may be required by a table, for example an identity attribute for the table filter, the lagged value of an attribute, the value of an attribute at the start of the current table increment.  An entity table can also contain, for each cell, one or more collections of microdata used to calculate ordinal statistics such as median, Gini coefficient, and percentiles.
 
 #### Set
 
@@ -35,7 +35,7 @@ The cells of an entity set are in memory outside of entities.  Each cell of a se
 
 #### Event
 
-Each event has an `Event` data member in the entity of the event.  Pointers to these events are held in an event queue. The event queue of a time-based (interacting population) model can be large because each event of each entity is in the queue. A next occurrence time of an event is recalculated when, as a result of an event, the attributes used in the calculation of the event time change.  Not all events are in the event queue.  An event with next occurrence time of infinity is not in the queue, as are events whose future time is explicitly right-censored by model logic using the `censor_event_time` option.  Maintaining the event queue can be computationally intensive and account for a significant fraction of model run time.  The computational cost of event queue maintenance depends on the number of queue operations and the size of the queue.
+Each event has an `Event` data member in the associated entity.  Pointers to these events are held in an event queue. The event queue of a time-based (interacting population) model can be large because each event of each entity is in the queue. The next occurrence time for an event is recalculated when, as a result of an event, the attributes used in the calculation of the event occurrence time change.  Not all events are in the event queue.  An event with next occurrence time of infinity is not in the queue, as are events whose future time is explicitly right-censored by model logic using the `censor_event_time` option.  Maintaining the event queue can be computationally intensive and account for a significant fraction of model run time.  The computational cost of event queue maintenance depends on the number of queue operations and the size of the queue.
 
 [[back to topic contents]](#topic-contents)
 
@@ -66,10 +66,10 @@ Warning : Model built with resource_use = on
 
 ### Illustrated Reference
 
-This subtopic describes each table of the resource use report, using for illustration a run of the GMM model (Genetic Mixing Model).  Some model-specific is included to illustrate table interpretation.  For context, GMM simulates an interacting population over multiple generations, with genetic inheritance related to cancer. The GMM run for these examples used a starting population of 1 million.
+This subtopic describes each table of the resource use report, using for illustration a run of the GMM model (Genetic Mixing Model).  Some model-specific commentary is included to illustrate interpretation of the reports.  For context, GMM simulates an interacting population over multiple generations, with genetic inheritance related to cancer. The GMM run for these examples used a starting population of 1 million.
 
 This subtopic contains the following sections.
-Each section describes one of the tablea in the resource use report, and is illustrated with commentary using the GMM run.
+Each section describes one of the tables in the resource use report, and is illustrated with commentary using the GMM run.
 
 * [General](#general): General information about the report
 * [Resource use summary](#resource-use-summary): MB of memory broken out by major categories
@@ -96,13 +96,13 @@ The resource use report consists of a series of sections with one or more tables
 
 The report starts with a summary table of memory use.  This is followed by a section on resource use for each kind of entity in the model.  These entity sections can contain up to 7 tables on resource use for each kind of entity.
 
-The illustration has three kinds of entities: `Person`, `Doppleganger`, and `Ticker`, so the report contains three sections with up to 7 tables each.
+GMM has three kinds of entities: `Person`, `Doppleganger`, and `Ticker`, so the GMM report contains three sections with up to 7 tables each.  Inapplicable tables are suppressed.
 
 The report concludes with a table on memory use of derived tables.
 
-Numbers in the MB column are lower bound estimates.  Actual memory use depends on implementation details of the C++ standard library and the host operating system.
+Memory use in MB are lower bound estimates.  Actual memory use depends on implementation details of the C++ standard library and the host operating system.
 
-Each line of the resource report has a timestamp prefix, as do all lines in run logs.  These prefixes have been stripped in the examples.
+Each line of the resource report has a timestamp prefix, as do all lines in run logs.  These prefixes have been stripped in the example.
 
 For brevity, "run" below means "sub/replicate/member 0 of the run".  If the run consists of a single sub as recommended above, the two are the same.
 
@@ -144,7 +144,8 @@ In the example, total memory use was a bit over 2 GB.  The bulk of memory use wa
 
 This is table 1 of 7 in the Resource Use Detail section for the entity type.
 
-It is a one-row table about instances of the entity:
+It is a one-row table about instances of the entity.
+
 Here it is for the `Person` entity: 
 
 ```
@@ -159,9 +160,9 @@ Here it is for the `Person` entity:
 
 Activations is the number of times a `Person` entity entered the simulation.
 Allocations is the number of times memory for a `Person` entity was allocated.
-MB is the product of Allocations and the size in bytes of a `Person` entity.
+MB is the product of allocations and the size in bytes of a `Person` entity.
 
-Allocations differ from Activations because OpenM++ recycles an entity for reuse when it leaves the simulation.
+Allocations differ from activations because OpenM++ recycles an entity for reuse when it leaves the simulation.
 So when a `Person` dies and leaves the simulation in GMM the `Person` is placed into a pool and recycled when a new `Person` is born during the simulation.
 
 In the illustration, a bit over half of the `Person` entities were recycled during the run.
@@ -178,9 +179,9 @@ Here is the same table for the `Doppleganger` entity:
 +--------------+--------------+-------+
 ```
 
-Unlike for `Person` entities, the number of Allocations of `Doppleganger` entities is indetical to the number of Activations.
+Unlike for `Person` entities, the number of Allocations of `Doppleganger` entities is identical to the number of Activations.
 
-In GMM, each `Person` entity has an associated `Doppleganger` entity which duplicates several attributes of the linked `Person` during the simulation.  The `Doppleganger` entity has no events or tables of its own and is considerably smaller than the `Person` entity. Unlike the `Person` entity, the `Doppleganger` entity persists after death.  That allows the construction of a multi-generational pedigree for the desendants of each `Person`, even if the ancestors of the `Person` are no longer present in the population.
+In GMM, each `Person` entity has an associated `Doppleganger` entity which duplicates several attributes of the linked `Person` during the simulation.  The `Doppleganger` entity has no events or tables of its own and is considerably smaller than the `Person` entity. Unlike the `Person` entity, the `Doppleganger` entity persists after death.  That allows the construction of a multi-generational pedigree for the desendants of each `Person`, even if the ancestors of the `Person` are no longer present in the simulation.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
@@ -221,12 +222,12 @@ Attributes        | All attributes in the entity, including attributes generated
   Simple          | Attributes declared in model code with values set explicitly by model code.
   Maintained      | Automatically maintained attributes such as `duration()`, identity attributes, and operators on multilinks such as `sum_over`.
   Link            | Links to another entity declared in the model.
-Events            | Events declared in the model, and possibly the generated event `om_ss_event` for self-scheduling events.
+Events            | Events declared in the model, and possibly the generated event `om_ss_event` for self-scheduling attributes.
 Increments        | Increments for entity tables, one for each accumulator in each entity table.
 Multilink         | Multilinks declared in model code.
 Internal          | Data members (not attributes) created by the OpenM++ compiler to implement the model.
 Array             | Arrays declared in the model code.
-Foreign           | Members with an developer-supplied type declared in model code.
+Foreign           | Members with a developer-supplied type declared in model code.
 
 
 In GMM the `Person` entity has 276 data members.
@@ -255,9 +256,9 @@ Here's the same table for the `Doppleganger` entity:
 +-------------------+-------+
 ```
 
-The `Doppleganger` entity has fewer members than the `Person` entity.  This is a design goal of the model architecture.  A `Doppleganger` entity contains minimal information echoed from its corresponding `Person` entity.  `Doppleganger` entities are deliberately small because they persist after death, which increases memory use as simulation time advances. 
+The `Doppleganger` entity has fewer members than the `Person` entity.  This was a design goal of the GMM architecture.  A `Doppleganger` entity contains minimal information echoed from its corresponding `Person` entity.  `Doppleganger` entities are deliberately small because they persist after death, which increases memory use as simulation time advances. 
 
-From the table, the `Doppleganger` entity has 2 multilinks whereas the `Person` entity has none.  That's because the multilinks between parent and children need to persist beyond the lifetime of the parent in order to generate multi-generational family pedigrees to assess the genetic component of cancer risk of descendants.
+From the table, the `Doppleganger` entity has 2 multilinks whereas the `Person` entity has none.  That's because the multilinks between parent and children need to persist beyond the lifetime of the parent to generate multi-generational family pedigrees which assess the genetic component of cancer risk of descendants.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
@@ -294,7 +295,7 @@ When `resource_use` is turned on, the maximum multilink size is tracked and the 
 
 In the example, the maximum number of children of fathers was 11, which occurred for `entity_id` 3241001.  The maximum number of children of mothers was 7.  This assymetry is an expected consequence of the model design, which acounts for pregnancy, reduced fertility after childbirth, age- and sex-specific union formation and dissolution patterns, and patterns of completed fertility for females.
 
-At first glance the average size of the parent-children multilinks seems small at 0.2954, which is well below replacement fertility.  This is an expected consequence of the model architecture, for several reasons.  First, the starting population of `Person` entities is cross-sectional and those entities have no children.  Second, fertility is exogenous during the model's burn-in period when coherent patterns of union formation, union duration, and family structure are being established.  Third, all entities exit the run when it ends at year 200, and for many that will occur before lifetime fertility is complete.
+At first glance the average size of the parent-children multilinks seems small at 0.2954, which is well below replacement fertility.  This is an expected consequence of the GMM design for several reasons.  First, the starting population of `Person` entities is cross-sectional and those entities have no children.  Second, fertility is exogenous during the model's burn-in period when coherent patterns of union formation, union duration, and family structure are being established.  Third, all entities exit the run when it ends at year 200, and for many that will occur before lifetime fertility is complete.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
@@ -335,10 +336,10 @@ time calcs        | The number of calculations of time-of-next occurrence of the
 censored          | The number of such calculations which were censored and not inserted into the event queue.  Events can be censored either because their next occurrence time is infinity, or by explicit model code in conjunction with the `censor_event_time` option.
 occurrences       | The number of occurrences of the event during the run.
 per entity        | The average number of occurrences per entity, calculated as the number of event occurrences divided by the number of activations of the entity type during the run.
-max in queue      | The maximum count of this event in the event queue during the run.
-MB                | The number of MB required to store that maximum count in the event queue, calculated as the product of the maximum count and the size in bytes of a queue element.
+max in queue      | The maximum number of entities awaiting this event in the event queue during the run.
+MB                | The number of MB required to store that maximum in the event queue, calculated as the product of the maximum and the size in bytes of an element of the queue datastructure.
 
-In the illustrative GMM run, the average number of union formations is somewhat larger than the number of union dissolutions, which is expected.  The frequency of cancer events is as expected, taking into account that the denominator in the table is all `Person` entities (both male and female).  The average number of self-scheduling events is high, due to the attribute `self_scheduling_int(age)`, which is listed in [Entity member detail](#entity-member-detail) for `Person` in the resource use report.
+In the illustrative GMM run, the average number of union formations is somewhat larger than the number of union dissolutions, which is expected.  The frequency of cancer events is as expected, taking into account that the denominator in the table is all `Person` entities, both male and female.  The average number of self-scheduling events is high at 288 million.  This is probably due to the attribute `self_scheduling_int(age)`, which is listed along with all self-scheduling attributes in the [Entity member detail](#entity-member-detail) report for `Person`.
 
 
 [[back to illustrated reference]](#illustrated-reference)  
