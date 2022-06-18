@@ -469,19 +469,19 @@ The following table extracts selected rows from the full table, and adds annotat
 
  member                                       | bytes | remarks
 ------------|--------|----
- Attributes:                                    |       |
-   Built-in:                                    |       |
+ Attributes                                    |       |
+   Built-in                                    |       |
      age                                        |     8 |
      case_seed                                  |     8 |
      censor_time                                |     8 | Created by the compiler if the `censor_event_time` option is activated
      entity_id                                  |     4 | 
      events                                     |     2 |
      time                                       |     8 |
-   Simple:                                      |       |
+   Simple                                      |       |
      alive                                      |     1 | Declared in model as type `bool`.  Note a `bool` takes one byte of storage, not one bit.
      union_status                               |     1 |
      year                                       |     1 | Declared in model.  The value is maintained by the `Ticker` actor which updates the value for all `Person` entities by iterating the `asAllPersons` entity set.  
-   Maintained:                                  |       |
+   Maintained                                  |       |
      can_conceive                               |     1 | An identity attribute declared in model code. identity attribute.
      om_aia_0                                   |     1 | An identity attribute created by the compiler to implement other attributes.
      om_asAvailableMen_filter                   |     1 | An identity attribute created by the compiler to implement the filter of the entity set `asAvailableMen`.
@@ -489,25 +489,25 @@ The following table extracts selected rows from the full table, and adds annotat
      entrances(union_status,US_SINGLE)          |     2 |
      self_scheduling_int(age)                   |     2 |
      trigger_changes(year)                      |     1 |
-   Link:                                        |       |
+   Link                                        |       |
      lDoppelganger                              |     8 |
      lPartner                                   |     8 |
- Events:                                        |       |
+ Events                                        |       |
      ConceptionEvent                            |    24 |
      MortalityEvent                             |    24 |
      om_ss_event                                |    24 |
- Increments:                                    |       |
+ Increments                                    |       |
      Boadicea_RR_cross increment                |    32 |
      PersonEvents increment                     |    32 |
- Multilink:                                     |       |
- Internal:                                      |       |
+ Multilink                                     |       |
+ Internal                                      |       |
      PersonEvents (inevent) event_count         |     4 |
      asAvailableMen (current cell)              |     4 |
      event_count (lagged)                       |     4 |
      event_count (counter at lagged)            |     8 |
      om_self_scheduling_int_FOR_age (scheduled time) | 8 |                             |     8 |
- Array:                                         |       |
- Foreign:                                       |       |
+ Array                                         |       |
+ Foreign                                       |       |
      breast_cancer_hazard                       |    24 |
 
 
