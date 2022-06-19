@@ -216,7 +216,7 @@ ptCareGiver->was_primary_caregiver[ym_index(nEarningIndex,nM)] = true;
 
 In this example, replacing the array of `bool` by a `std::bitset` reduces storage requirements from 672 bytes to 84 bytes, a significant saving for each `Person` entity.
 
-If the `bool` array was 1-dimensional rather than 2-dimensional as in the example above, the code would be simpler.
+If the `bool` array was 1-dimensional rather than 2-dimensional, the code would be simpler.
 
 Possibly, a general wrapper class bitset2D could be added to OpenM++ runtime support to avoid changing model code at all, e.g. 
 
@@ -233,7 +233,7 @@ entity Person {
 Then existing model code like 
 
 ```cpp
-ptCareGiver->was_primary_caregiver[ym_index(nEarningIndex,nM)] = true;
+ptCareGiver->was_primary_caregiver[nEarningIndex][nM] = true;
 ```
 
 would require no changes.
