@@ -29,12 +29,12 @@ This subtopic contains links to sections which describe techniques which can red
 
 * [Exploit the resource use report](#exploit-the-resource-use-report) Use the report to focus efforts fruitfully
 * [Suppress table groups](#suppress-table-groups): Use and suppress table groups
-* [Change time type to float](#change-time-type-to-float): Use `time-type` to halve time storage
+* [Change time type to float](#change-time-type-to-float): Use `time_type` to halve time storage
 * [Use value_out with flash tables](#use-value_out-with-flash-tables): Use `value_out` instead of `value_in`, especially with flash tables
 * [Enable entity packing](#enable-entity-packing): Enable the `entity_member_packing` option
 * [Use mutable real type](#use-mutable-real-type): Use `real` for floating point values
 * [Prefer range and classification to int](Prefer-range-and-classification-to-int)
-* [Use bit packing collections](#use-bit-packing-collections): Store large arrays of `bool` in entities efficiently
+* [Use bit packing collections](#use-bit-packing-collections): Store large arrays of `bool` efficiently
 * [Purge available entity list](#purge-available-entity-list): Purge the available list after all entities of a given type are gone
 
 Candidates for the BoT:
@@ -171,7 +171,45 @@ a value of type `YEAR` will be stored efficiently in a single byte.  In contrast
 
 #### Use bit packing collections
 
-Content to follow.
+The `bool` type takes one byte of storage, even though a byte contains room for 8 bits.  Some models use large arrays of `bool` in entity members, e.g.
+
+```
+entity Person {
+    bool was_primary_caregiver[56][12];
+}
+```
+
+which records whether a `Person` was a primary caregiver in each month of 56 possible working years during the lifetime.  The [Model Resource Use](Model-Resource-Use) shows that the `was_primary_caregiver` array member of `Person` consumes 672 bytes of memory in each `Person`, a significant amount for a time-based model with a large population.
+
+The same information could be stored in a foreign member using the C++ standard type `std::bitset` with code like the following sketch:
+
+```cpp
+typedef std::bitset<56*12> ym_bools; // flattened bit array of 56 years and 12 months
+...
+entity Person {
+    ym_bools was_primary_caregiver;
+}
+
+size_t ym_index(std::size_t year, std::size_t month) {
+    return 12 * year + month;
+}
+```
+
+Then model code like
+
+```
+ptCareGiver->was_primary_caregiver[nEarningIndex][nM] = true;
+```
+
+could be replaced by functionally equivalent code
+
+```
+ptCareGiver->was_primary_caregiver[ym_index(nEarningIndex,nM)] = true;
+```
+
+In this example, replacing the array of `bool` by a `std::bitset` reduces storage requirements from 672 bytes to 84 bytes, a significant saving for each `Person` entity.
+
+The code sketch above would be simpler if the `bool` array was 1-dimensional rather than 2-dimensional.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
