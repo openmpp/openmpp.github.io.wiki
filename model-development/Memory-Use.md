@@ -23,14 +23,18 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-### Bag of tricks
+### Bag of Tricks
 
-Content to follow.
+Under construction.
+
+* [Use bit packing collections](#use-bit-packing-collections): Store large arrays of `bool` in entities efficiently
+* [Suppress table groups](#suppress-table-groups): Use and suppress table groups
 
 bit packing 
 table suppression and table groups 
 table margins 
-entity packing 
+
+Entity packing 
 memory report 
 time_type 
 real_type 
@@ -42,6 +46,22 @@ be economical with events
 be encomical with tables (use tables_retain routinely, repeat a run to probe with detailed tables).
 use ordinal statistics very sparingly (or not at all)
 use a unitary Ticker actor to push common characteristics to the population, e.g. year
+purge available entity list 
 
 
+[[back to topic contents]](#topic-contents)
+
+#### Use bit packing collections
+
+Content to follow.
+
+[[back to BoT]](#bag-of-tricks)  
+[[back to topic contents]](#topic-contents)
+
+
+#### Suppress table groups
+
+Content to follow.
+
+[[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)

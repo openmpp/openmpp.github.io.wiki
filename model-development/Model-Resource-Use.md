@@ -332,7 +332,7 @@ The meaning of each column is given in the following table.
 Column            | Description
 ------------------|--------
 event             | The name of the event as given in model code.  The event `om_ss_event`, if present, is a generated event which implements all self-scheduling attributes in the entity.
-time calcs        | The number of calculations of time-of-next occurrence of the event.
+time calcs        | The number of calculations of the time of next occurrence of the event.
 censored          | The number of such calculations which were censored and not inserted into the event queue.  Events can be censored either because their next occurrence time is infinity, or by explicit model code in conjunction with the `censor_event_time` option.
 occurrences       | The number of occurrences of the event during the run.
 per entity        | The average number of occurrences per entity, calculated as the number of event occurrences divided by the number of activations of the entity type during the run.
