@@ -27,28 +27,61 @@ Content to follow.
 
 Under construction.
 
-* [Use bit packing collections](#use-bit-packing-collections): Store large arrays of `bool` in entities efficiently
+* [Exploit the resource use report](#exploit-the-resource-use-report) Use the report to focus efforts fruitfully
 * [Suppress table groups](#suppress-table-groups): Use and suppress table groups
+* [Change mutable time type](#change-mutable-time-type): Use `time-type` to halve time storage
+* [Enable entity packing](#enable-entity-packing): Enable the `entity_member_packing` option
+* [Use mutable real type](#use-mutable-real-type): Use `real` for floating-point values
+* [Use bit packing collections](#use-bit-packing-collections): Store large arrays of `bool` in entities efficiently
 
-bit packing 
-table suppression and table groups 
 table margins 
 
-Entity packing 
-memory report 
-time_type 
-real_type 
+
 compute rather than store 
 use value_out and flash tables
 use smaller c types, or range and classification
 hook to self-scheduling events, e.g. self_scheduling_int(age)
 be economical with events
-be encomical with tables (use tables_retain routinely, repeat a run to probe with detailed tables).
+be economical with tables (use tables_retain routinely, repeat a run to probe with detailed tables).
 use ordinal statistics very sparingly (or not at all)
 use a unitary Ticker actor to push common characteristics to the population, e.g. year
 purge available entity list 
 
+[[back to topic contents]](#topic-contents)
 
+#### Exploit the resource use report
+
+Content to follow.
+
+[[back to BoT]](#bag-of-tricks)  
+[[back to topic contents]](#topic-contents)
+
+#### Suppress table groups
+
+Content to follow.
+
+[[back to BoT]](#bag-of-tricks)  
+[[back to topic contents]](#topic-contents)
+
+#### Change mutable time type
+
+Content to follow.
+
+[[back to BoT]](#bag-of-tricks)  
+[[back to topic contents]](#topic-contents)
+
+#### Enable entity packing
+
+Content to follow.
+
+[[back to BoT]](#bag-of-tricks)  
+[[back to topic contents]](#topic-contents)
+
+#### Use mutable real type
+
+Content to follow.
+
+[[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Use bit packing collections
@@ -58,10 +91,3 @@ Content to follow.
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
-
-#### Suppress table groups
-
-Content to follow.
-
-[[back to BoT]](#bag-of-tricks)  
-[[back to topic contents]](#topic-contents)
