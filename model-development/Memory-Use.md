@@ -155,16 +155,23 @@ Because a single `real_type` statement changes the meaning of `real` throughout,
 
 #### Prefer range and classification to int
 
-Values of type Range or Classification are automatically stored in the smallest C type which can represent all possible values.  This can reduce memory use.  For example, if `YEAR` is declared as 
+Values of type Range or Classification are automatically stored in the smallest C type which can represent all valid values.  This can reduce memory use.  For example, if `YEAR` is declared as 
 
-```
+```cpp
 range YEAR  //EN Year
 {
-	0, 200
+    0, 200
 };
 ```
 
-a value of type `YEAR` will be stored efficiently in a single byte.  In contrast, a value declared as `int` requires 4 bytes.
+a member `year`
+
+```cpp
+entity Person {
+    YEAR year;
+};
+```
+declared with type `YEAR` will be stored efficiently in a single byte.  In contrast, of `year` was declared as `int` it would require 4 bytes.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
@@ -173,7 +180,7 @@ a value of type `YEAR` will be stored efficiently in a single byte.  In contrast
 
 The `bool` type takes one byte of storage, even though a byte contains 8 bits.  Some models use large arrays of `bool` in entity members, e.g.
 
-```
+```cpp
 entity Person {
     bool was_primary_caregiver[56][12];
 }
@@ -197,22 +204,39 @@ size_t ym_index(std::size_t year, std::size_t month) {
 
 Then model code like
 
-```
+```cpp
 ptCareGiver->was_primary_caregiver[nEarningIndex][nM] = true;
 ```
 
 could be replaced by functionally equivalent code
 
-```
+```cpp
 ptCareGiver->was_primary_caregiver[ym_index(nEarningIndex,nM)] = true;
 ```
 
 In this example, replacing the array of `bool` by a `std::bitset` reduces storage requirements from 672 bytes to 84 bytes, a significant saving for each `Person` entity.
 
-If the `bool` array was 1-dimensional rather than 2-dimensional as in the example above, the code is simpler because there is no need to flatten the array to one dimension and transform the pair of dimension indices into a single flattened index to to access an element.
+If the `bool` array was 1-dimensional rather than 2-dimensional as in the example above, the code would be simpler.
 
+Possibly, a general wrapper class bitset2D could be added to OpenM++ runtime support to avoid changing model code at all, e.g. 
+
+```cpp
+#include "bitset2D.h"
+...
+typedef bitset2D<56,12> ym_bools; // 2-D bit array of 56 years and 12 months
+...
+entity Person {
+    ym_bools was_primary_caregiver;
+}
 ```
+
+Then existing model code like 
+
+```cpp
+ptCareGiver->was_primary_caregiver[ym_index(nEarningIndex,nM)] = true;
 ```
+
+would require no changes.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
