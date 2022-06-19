@@ -66,9 +66,13 @@ Content to follow.
 
 #### Change time type to float
 
-Under construction.
+The `Time` type of a model can be changed from the default `double` to `float` by inserting the following statement in model code:
 
-The `Time` type is ubiquitous in models.  It is used in attributes, events, and internal entity members.  By default, `Time` wraps the C++ type `double`, which is a double-precision floating point number stored in 8 bytes.  The `time_type` statement allows changing the wrapped type to `float`, which is stored in 4 bytes.  This can have a significant effect on memory use.  For example, here is the summary report for the 1 million GMM run used to illustrate the [Model Resource Use](model-resource-use) topic where `time_type` is `double` (the default settings):
+```
+time_type float;
+```
+
+The `Time` type is ubiquitous in models.  It is used in attributes, events, and internal entity members.  By default, `Time` wraps the C++ type `double`, which is a double-precision floating point number stored in 8 bytes.  The `time_type` statement allows changing the wrapped type to `float`, which is stored in 4 bytes.  This can reduce memory use.  For example, here is the summary report for the 1 million GMM run used to illustrate the [Model Resource Use](model-resource-use) topic where `time_type` is `double` (the default value):
 
 ```
 +---------------------------+
@@ -112,37 +116,56 @@ Here is the report for the same 1 million run with `time_type` set to `float`:
 
 Memory usage of the `Person` entity was 17% smaller.
 
-Discussion of maximum precision of float, e.g. for $ quantities with exact cents to follow.
+A `float` has a precision of about 7 digits.  That means that 2025.123 will be different from 2025.124, a precision of ~8 hours.
 
-Discussion of maximum precision of time with float vs. double to follow.
+Changing `time_type` to `float` may affect model results due to the reduced precision of `Time` values.  However, such differences may be purely statistical.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Use value_out with flash tables
 
-Content to follow.
+Flash tables are entity tables which tabulate at instantaneous points in time.  They do that using an attribute like `trigger_changes(year)` in the table filter which becomes instantaneously true and then immediately false in a subsequent synthetic event.  Because an increment to a flash table is instantaneous it has identical 'in' and 'out' values.  That means that a flash table using 'value_in' will produce the same values as 'value_out'.  However, `value_in` in a table causes the compiler to create an additional member in the entity to hold the 'in' value of an increment.  For flash tables, this memory cost can be avoided by using 'value_out' instead of 'value_in'.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Enable entity packing
 
-Content to follow.
+Members of entities can be packed more efficiently by turning on the `entity_member_packing` option, but there is a trade-off.  For mode information see [Entity Member Packing](Entity-Member-Packing).
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Use mutable real type
 
-Content to follow.
+Floating point values can be declared in model code using the `real` type.  By default, `real` is the same as the C++ type `double`, but it can be changed to the C++ type `float` by inserting the following statement in model code:
+
+```
+real_type float;
+```
+
+This single statement will change all uses of `real` from `double` to `float`, which will halve the storage requirements of `real' values.
+
+A `float` has a precision of around 7 digits, so is sufficient to represent a dollar amount of 12345.67 to an accuracy of 1 cent.
+
+Because a single `real_type` statement changes the meaning of `real` throughout, it is easy to assess to what extent changing `real` from `double` to `float` affects results.  This provides more flexibility than changing (say) `double` to `float` in code.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Prefer range and classification to int
 
-Content to follow.
+Values of type Range or Classification are automatically stored in the smallest C type which can represent all possible values.  This can reduce memory use.  For example, if `YEAR` is declared as 
+
+```
+range YEAR  //EN Year
+{
+	0, 200
+};
+```
+
+a value of type `YEAR` will be stored efficiently in a single byte.  In contrast, a value declared as `int` requires 4 bytes.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
@@ -156,7 +179,12 @@ Content to follow.
 
 #### Purge available entity list
 
-Content to follow.
+Depending on the model design, an entity type might be used only at a particular phase of the simulation.  For example, an `Observation` entity might only be used during the creation of the starting population.  OpenM++ maintains pools of entities which have exited the simulation which are available for potential reuse.  If there will be no reuse of an entity type, the corresponding pool can be emptied and the memory reclaimed by a function call like
+
+```
+Observation::free_available();
+```
+
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
