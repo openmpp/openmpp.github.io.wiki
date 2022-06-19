@@ -25,7 +25,7 @@ Content to follow.
 
 ### Bag of Tricks
 
-Under construction.
+This subtopic contains links to sections which describe techniques which can reduce memory use.  It is not alwyas appropriate to apply these techniques. It may not be worth the effort or additional model complecxity, or there may be a trade-off which is not worth making.  The [Entity Member Packing](Entity-Member-Packing) report can help identify which techniques will be fruitful.
 
 * [Exploit the resource use report](#exploit-the-resource-use-report) Use the report to focus efforts fruitfully
 * [Suppress table groups](#suppress-table-groups): Use and suppress table groups
@@ -35,18 +35,17 @@ Under construction.
 * [Use mutable real type](#use-mutable-real-type): Use `real` for floating point values
 * [Prefer range and classification to int](Prefer-range-and-classification-to-int)
 * [Use bit packing collections](#use-bit-packing-collections): Store large arrays of `bool` in entities efficiently
-* [Purge available entity list](#purge-available-entity-list): Purge the available list after all entities of a given type have left
+* [Purge available entity list](#purge-available-entity-list): Purge the available list after all entities of a given type are gone
 
-table margins 
+Candidates for the BoT:
 
-
-compute rather than store 
-use smaller c types, or range and classification
-hook to self-scheduling events, e.g. self_scheduling_int(age)
-be economical with events
-be economical with tables (use tables_retain routinely, repeat a run to probe with detailed tables).
-avoid ordinal statistics
-use a unitary Ticker actor to push common characteristics to the population, e.g. year
+* compute rather than store 
+* use smaller c types, or range and classification
+* hook to self-scheduling events, e.g. self_scheduling_int(age)
+* be economical with events
+* be economical with tables (use tables_retain routinely, repeat a run to probe with detailed tables).
+* avoid ordinal statistics
+* use a unitary Ticker actor to push common characteristics to the population, e.g. year
 
 [[back to topic contents]](#topic-contents)
 
@@ -147,7 +146,7 @@ real_type float;
 
 This single statement will change all uses of `real` from `double` to `float`, which will halve the storage requirements of `real' values.
 
-A `float` has a precision of around 7 digits, so is sufficient to represent a dollar amount of 12345.67 to an accuracy of 1 cent.
+A `float` has a precision of around 7 digits, so can represent a dollar amount of 12345.67 to an accuracy of 1 cent.
 
 Because a single `real_type` statement changes the meaning of `real` throughout, it is easy to assess to what extent changing `real` from `double` to `float` affects results.  This provides more flexibility than changing (say) `double` to `float` in code.
 
