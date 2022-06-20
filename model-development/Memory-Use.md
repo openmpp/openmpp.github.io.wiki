@@ -34,7 +34,7 @@ This subtopic contains links to sections which describe techniques which can red
 * [Enable entity packing](#enable-entity-packing): Enable the `entity_member_packing` option
 * [Use mutable real type](#use-mutable-real-type): Use `real` for floating point values
 * [Prefer range and classification to int](Prefer-range-and-classification-to-int)
-* [Use bitset instead of bool array](#use-bitset-instead-of-bool=array): Store large arrays of `bool` efficiently
+* [Use bitset instead of bool array](#use-bitset-instead-of-bool-array): Store large arrays of `bool` efficiently
 * [Purge available entity list](#purge-available-entity-list): Purge the available list after all entities of a given type are gone
 
 Candidates for the BoT:
@@ -186,7 +186,7 @@ entity Person {
 }
 ```
 
-which records whether a `Person` was a primary caregiver in each month of 56 possible working years during the lifetime.  The [Model Resource Use](Model-Resource-Use) report would show that the `was_primary_caregiver` array member of `Person` consumed 672 bytes of memory in each `Person`, a significant amount for a time-based model with a large population.
+which records whether a `Person` was a primary caregiver in each month of 56 possible working years during the lifetime.  The [Model Resource Use](Model-Resource-Use) report would show that the `was_primary_caregiver` array member of `Person` consumes 672 bytes of memory in each `Person`, a significant amount for a time-based model with a large population.
 
 The same information could be stored in a foreign member of `Person` using the C++ standard type `std::bitset`.  A code sketch follows:
 
@@ -218,7 +218,7 @@ In this example, replacing the array of `bool` by a `std::bitset` reduces storag
 
 If the `bool` array was 1-dimensional rather than 2-dimensional, the code would be simpler.
 
-Possibly, a general wrapper class bitset2D could be added to OpenM++ runtime support to avoid changing model code at all, e.g. 
+Possibly, a general wrapper class `bitset2D` could be added to OpenM++ runtime support to avoid changing model code at all, e.g. 
 
 ```cpp
 #include "bitset2D.h"
