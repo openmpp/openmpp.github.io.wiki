@@ -8,25 +8,19 @@ This topic is a compendium of information about memory use, from the general to 
 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background) 
-* [Trade-offs in model architecture](#trade-offs-in-model-architecture) Population size, interactions, and complexity
-* [Bag of Tricks](#bag-of-tricks) What it says
+* [Bag of Tricks](#bag-of-tricks) Techniques to economize memory
 
 ### Introduction and Background
 
+This topic describes techniques to simulate large populations of entities in time-based models by reducing per-entity memory requirements.  It is not applicable to case-based models which by design can simulate populations of unlimited size in a fixed amount of memory.
+
 A computer's physical memory is a limited fixed resource, whether the computer is a desktop, a server, or a component of a cloud service.  If memory requested by an application exceeds the computer's available physical memory, the request may be denied, causing the application to fail.  More typically the computer will attempt to ration physical memory by swapping less-used portions of application memory to disk and bringing them back on demand, a process called 'paging'.  Paging is very slow relative to the speed of physical memory, but can work well if memory demands over time are concentrated in some regions of memory and are sparse in others.
 
-Models can request large amounts of memory, and use that memory frequently and intensively.  For example, a model with multiple multidimensional tables with many cells updates those cells frequently during a run over a large region of memory.  A time-based model with a large interacting population of entities will access and update those entities frequently during a run over a large region of memory. Because the model accesses large regions of memory in a scattered rather than a concentrated way, models respond poorly to paging.  When models are starved for memory and start to page, they may slow down by orders of magnitude and become unusable.
+Models can request large amounts of memory, and use that memory frequently and intensively.  A time-based model with a large interacting population of entities will access and update those entities frequently during a run over large regions of memory. Because the model accesses large regions of memory in a scattered rather than a concentrated way, models respond poorly to paging.  When models are starved for memory and start paging, they may slow down by orders of magnitude and become unusable.  So in practice the entities in the population need to all fit into the physical memory of the target computer.
 
-Memory use is particulary important for time-based models using large numbers of entities active simultaneously.  It is less important for case-based models which simulate entities sequentially.  A case-based model can simulate a population of any size in a fixed amount of memory (the memory required to simulate a single case), whereas a time-based model needs more memory to simulate a larger population.
+Reducing per-entity memory use increases the number of entities which can be in memory simultaneously.  The techniques in this topic can help realize that goal without changing model logic.
 
-This topic contains information an how to reduce memory use and allow the simualton of larger popualtions for time-based models.
-
-
-[[back to topic contents]](#topic-contents)
-
-### Trade-offs in model architecture
-
-Content to follow.
+Time-based models have an inherent tradeoff between population size and model complexity, because the size of an entity increases with model complexity.  Case-based models have no tradeoff between population size and complexity, but they can't represent large interacting populations.  When the modelling problem to be solved requires both large population size and high complexity, it may be possible to factor it into two models which are run sequentially: an upstream time-based model which simulates an interacting population with limited complexity and a downstream case-based model with no population interactions but unlimited complexity.  An example is the combination HPVMM+OncoSim, where the upstream time-based HPVMM model simulates infectious disease dynamics and the downstream case-based OncoSim model simulates disease screening, diagnosis, treatment, health consequences, and health system resouces and costs.  In the HPVMM-OncoSim pairing, HPVMM results on disease incidence (rates of infection) are communicated as inputs to the downstream OncoSim model.
 
 [[back to topic contents]](#topic-contents)
 
@@ -68,9 +62,9 @@ The [Model Resource Use](Model-Resource-Use) report was designed for that purpos
 #### Suppress table groups
 
 Organize tables into functional groups using `table_group` statements.
-Then, use `retain_tables` to keep only the tables needed for the current purpose.
-When tables are suppressed at build time, the memory they would normally take, including memory in entity members, is recovered.  This approach allows a model to have many tables without paying a high memory cost.  If a diagnostic table is required for a run, a variant of the model can be built with that table retained, and the run resubmitted.
+Then, use `retain_tables` to keep only the tables needed for the current purpose when the model is built.  When a table is suppressed when a model is built, memory savings accure both from the memory for the table cells and for entity members associated with the table.
 
+Organizing tables into groups and retaining only those required for immediate needs allows a model to have many tables without paying a high memory cost.  If a diagnostic table is required after exploring run results, a variant of the model can be built with that table retained and the simulation re-run.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
