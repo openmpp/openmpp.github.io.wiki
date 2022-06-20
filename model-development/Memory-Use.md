@@ -13,7 +13,11 @@ This topic is a compendium of information about memory use, from the general to 
 
 ### Introduction and Background
 
-Content to follow.
+A computer's physical memory is a limited fixed resource, whether the computer is a desktop, a server, or a cloud service.  If memory requested by an application exceeds the computer's available physical memory, the request may be denied, causing the application to fail.  More typically the computer will attempt to ration physical memory by swapping less-used portions of memory to disk, and bringing them back if needed, a process called paging.  Paging is very slow relative to the speed of physical memory, but can work well if some memory is 
+
+Models can make high demands on computer memory.  
+
+Time-based models can make high demands on computer memory when population sizes are high.
 
 [[back to topic contents]](#topic-contents)
 
@@ -25,7 +29,7 @@ Content to follow.
 
 ### Bag of Tricks
 
-This subtopic contains links to sections which describe techniques which can reduce memory use.  It is not alwyas appropriate to apply these techniques. It may not be worth the effort or additional model complecxity, or there may be a trade-off which is not worth making.  The [Entity Member Packing](Entity-Member-Packing) report can help identify which techniques will be fruitful.
+This subtopic contains links to sections which describe techniques to manage memory use.  It is not always appropriate to apply one of these techniques. It may not be worth the effort or additional model complexity, or there may be a functionality trade-off which is not worth making.  The [Entity Member Packing](Entity-Member-Packing) report can help identify which techniques will be most fruitful.  The list of links is followed by another list of BoT candidates.
 
 * [Exploit the resource use report](#exploit-the-resource-use-report) Use the report to focus efforts fruitfully
 * [Suppress table groups](#suppress-table-groups): Use and suppress table groups
@@ -33,17 +37,17 @@ This subtopic contains links to sections which describe techniques which can red
 * [Use value_out with flash tables](#use-value_out-with-flash-tables): Use `value_out` instead of `value_in`, especially with flash tables
 * [Enable entity packing](#enable-entity-packing): Enable the `entity_member_packing` option
 * [Use mutable real type](#use-mutable-real-type): Use `real` for floating point values
-* [Prefer range and classification to int](Prefer-range-and-classification-to-int)
+* [Prefer range and classification to int](Prefer-range-and-classification-to-int): They take fewer bytes of storage
 * [Use bitset instead of bool array](#use-bitset-instead-of-bool-array): Store large arrays of `bool` efficiently
 * [Purge available entity list](#purge-available-entity-list): Purge the available list after all entities of a given type are gone
 
-Candidates for the BoT:
+BoT candidates:
 
 * compute rather than store 
-* use smaller c types, or range and classification
+* use smaller C types
 * hook to self-scheduling events, e.g. self_scheduling_int(age)
 * be economical with events
-* be economical with tables (use tables_retain routinely, repeat a run to probe with detailed tables).
+* be economical with tables
 * avoid ordinal statistics
 * use a unitary Ticker actor to push common characteristics to the population, e.g. year
 
@@ -51,14 +55,19 @@ Candidates for the BoT:
 
 #### Exploit the resource use report
 
-Content to follow.
+Software developers often guess wrong about the causes of high resource use.
+It is best to gather data before embarking on efforts to improve efficiency.
+The [Model Resource Use](Model-Resource-Use) report was designed for that purpose. 
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Suppress table groups
 
-Content to follow.
+Organize tables into functional groups using `table_group` statements.
+Then, use `retain_tables` to keep only the tables needed for the current purpose.
+When tables are suppressed at build time, the memory they would normally take, including memory in entity members, is recovered.  This approach allows a model to have many tables without paying a high memory cost.  If a diagnostic table is required for a run, a variant of the model can be built with that table retained, and the run resubmitted.
+
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
@@ -188,7 +197,7 @@ entity Person {
 
 which records whether a `Person` was a primary caregiver in each month of 56 possible working years during the lifetime.  The [Model Resource Use](Model-Resource-Use) report would show that the `was_primary_caregiver` array member of `Person` consumes 672 bytes of memory in each `Person`, a significant amount for a time-based model with a large population.
 
-The same information could be stored in a foreign member of `Person` using the C++ standard type `std::bitset`.  A code sketch follows:
+The same information could be stored in a foreign member of `Person` using the a C++ `std::bitset`.  A code sketch follows:
 
 ```cpp
 typedef std::bitset<56*12> ym_bools; // flattened bit array of 56 years and 12 months
@@ -197,7 +206,7 @@ entity Person {
     ym_bools was_primary_caregiver;
 }
 
-size_t ym_index(std::size_t year, std::size_t month) {
+std::size_t ym_index(std::size_t year, std::size_t month) {
     return 12 * year + month;
 }
 ```
@@ -208,7 +217,7 @@ Then model code like
 ptCareGiver->was_primary_caregiver[nEarningIndex][nM] = true;
 ```
 
-could be replaced by functionally equivalent code
+could be replaced by similar functionally equivalent code
 
 ```cpp
 ptCareGiver->was_primary_caregiver[ym_index(nEarningIndex,nM)] = true;
