@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Memory Use**
 
-This topic is a compendium of information about memory use, from the general to the specific.
+This topic starts with a general discussion on memory issues in models.  That is followed by a compendium of techniques to optimize memory use in time-based models.
 
 #### Related topics
 * [Model Code](model-code)
