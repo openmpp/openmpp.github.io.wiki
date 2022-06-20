@@ -13,11 +13,14 @@ This topic is a compendium of information about memory use, from the general to 
 
 ### Introduction and Background
 
-A computer's physical memory is a limited fixed resource, whether the computer is a desktop, a server, or a cloud service.  If memory requested by an application exceeds the computer's available physical memory, the request may be denied, causing the application to fail.  More typically the computer will attempt to ration physical memory by swapping less-used portions of memory to disk, and bringing them back if needed, a process called paging.  Paging is very slow relative to the speed of physical memory, but can work well if some memory is 
+A computer's physical memory is a limited fixed resource, whether the computer is a desktop, a server, or a component of a cloud service.  If memory requested by an application exceeds the computer's available physical memory, the request may be denied, causing the application to fail.  More typically the computer will attempt to ration physical memory by swapping less-used portions of application memory to disk and bringing them back on demand, a process called 'paging'.  Paging is very slow relative to the speed of physical memory, but can work well if memory demands over time are concentrated in some regions of memory and are sparse in others.
 
-Models can make high demands on computer memory.  
+Models can request large amounts of memory, and use that memory frequently and intensively.  For example, a model with multiple multidimensional tables with many cells updates those cells frequently during a run over a large region of memory.  A time-based model with a large interacting population of entities will access and update those entities frequently during a run over a large region of memory. Because the model accesses large regions of memory in a scattered rather than a concentrated way, models respond poorly to paging.  When models are starved for memory and start to page, they may slow down by orders of magnitude and become unusable.
 
-Time-based models can make high demands on computer memory when population sizes are high.
+Memory use is particulary important for time-based models using large numbers of entities active simultaneously.  It is less important for case-based models which simulate entities sequentially.  A case-based model can simulate a population of any size in a fixed amount of memory (the memory required to simulate a single case), whereas a time-based model needs more memory to simulate a larger population.
+
+This topic contains information an how to reduce memory use and allow the simualton of larger popualtions for time-based models.
+
 
 [[back to topic contents]](#topic-contents)
 
