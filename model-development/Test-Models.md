@@ -1356,7 +1356,7 @@ Seed:       170881636 Sample:  0 Checksum: 1.4320257000e+02
 
 This file is noticed by test_models and will participate in test_models comparisons.  Test_models saves the trace file under the name `trace.txt` in the same folder where it places csv versions of tables.
 
-If `test_models` reports that the file `trace.txt` differs between the ompp and modgen versions, then there is at least one csae which differs.  Use a tool or text editor to compare the two versions of `trace.txt` to determine the seed of the first case which differs.
+If `test_models` reports that the file `trace.txt` differs between the ompp and modgen versions, then one or more cases differ in the two flavours.  Use a tool or text editor to compare the two versions of `trace.txt` to determine the seed of the first case which has a differing checksum in the two variants.
 
 More to follow...
 
