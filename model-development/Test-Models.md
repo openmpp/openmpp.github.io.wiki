@@ -1312,13 +1312,15 @@ Conveniently, this line in the OpenM++ model log reports the elapsed time of the
 
 *=== under construction ===*
 
-If test_models detects unexpected output differences which are not immediately explained by recent model code changes or by perusing differences in specific tables, it can be useful to determine whether the differences are due to tabulation or numeric precision, or to specific cases which differ (in a case-based model).
+The following applies to a case-based model.
 
-To find out, turn on the case checksum option, by adding the statement 
+If test_models detects unexpected output differences which are not immediately explained by recent model code changes or by perusing differences in specific tables, it can be useful to determine whether the differences are due to a handful of different cases in the run, or to some other cause.
+
+To find out, turn on the case checksum option by adding the statement 
 
 options case_checksum = on;
 
-In the RiskPaths model, this is done in a dedicated model source file named `TraceOptions.mpp`, whose contents are normally
+to model code.  In the RiskPaths example model, this is done in a dedicated model source file named `TraceOptions.mpp` whcih is normally:
 
 ```cpp
 //LABEL(TraceOptions, EN) Control options for trace output
@@ -1332,7 +1334,7 @@ options event_trace = off;
 options case_checksum = off;
 ```
 
-Turning `case_checksum` on will cause a trace file to be generated when test_models runs the model, which contains one line for each case.  For RiskPaths, the first lines of the trace file look like this:
+Turning `case_checksum` on will cause a trace file to be generated when test_models runs the model which contains one line for each case.  For RiskPaths, the first lines of the trace file look like this:
 
 ```
 Seed:               1 Sample:  0 Checksum: 4.4094661700e+02
