@@ -17,7 +17,7 @@ This topic contains detailed information about the OpenM++ `test_models` utility
 * [Example 4](#example-4-when-results-differ): When results differ (*under construction*)
 * [Example 5](#example-5-exercising-a-model-in-debug): Exercising a model in Debug (*under construction*)
 * [Example 6](#example-6-a-performance-comparison): A performance comparison
-* [Example 7](#example-7-using-event-trace-output): Using event trace output (*under construction*)
+* [Example 7](#example-7-using-event-trace-output): Using event trace output (*under construction, some content present*)
 
 ### Introduction and overview
 
@@ -1312,13 +1312,13 @@ Conveniently, this line in the OpenM++ model log reports the elapsed time of the
 
 *=== under construction ===*
 
-If test_models detects unexpected output differences which are not immediately explained by recent code changes or by perusing differences in specufc tables, it can be useful to determine whether the differences are due to tabulation or numeric precision, or to specific cases which differ (in a case-based model).
+If test_models detects unexpected output differences which are not immediately explained by recent model code changes or by perusing differences in specific tables, it can be useful to determine whether the differences are due to tabulation or numeric precision, or to specific cases which differ (in a case-based model).
 
 To find out, turn on the case checksum option, by adding the statement 
 
 options case_checksum = on;
 
-In the RiskPaths model, this is done in a dedicated model source file named `TraceOptions.mpp`, whose contents are normally:
+In the RiskPaths model, this is done in a dedicated model source file named `TraceOptions.mpp`, whose contents are normally
 
 ```cpp
 //LABEL(TraceOptions, EN) Control options for trace output
