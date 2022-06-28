@@ -166,7 +166,8 @@ If Default values for a parameter are provided using a `.csv` file, any names in
 
 ### All generated names
 
-Any short name generated or modified by the OpenM++ compiler is written to a file named `GeneratedNames.ompp` in the same directory as intermediate source files in the build process, e.g. the directory `MODEL/ompp/src` if building in Windows.
+Any short name generated or modified by the OpenM++ compiler is written to a file named `GeneratedNames.ompp` in the same directory as intermediate source files in the build process, e.g. the directory `MODEL/ompp/src` if building in Windows.  `GeneratedNames.ompp` does not contain unmodified explicit names given in model source code.
+
 The content of `GeneratedNames.ompp` uses `//NAME` statements to make it suitable as a starting point to create one or more explicit names in a model source file, e.g. a separate source code module named `code/ExplicitNames.ompp`, or perhaps immediately following a parameter or table declaration.
 Here is an example extract of `src/GeneratedNames.ompp`:
 
