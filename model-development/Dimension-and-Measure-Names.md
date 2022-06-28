@@ -121,7 +121,7 @@ Average_population_in_year|2|5000
 ...||
 
 In this example, the OpenM++ compiler generated heuristic names using `//EN` labels found in the model source code (`EN` is the default language of this model).
-However, the OpenM++ compiler may, particularly if a label exceeds the name length limit, create a heuristic name based on other information, such as the name of the classification underlying the dimension of a table.  To respect name length limits, a heuristic name may be based on a label with an interior portion snipped out and replaced by `_x_`, or prefixed by `X_` so that the name starts with an alphabetic character.
+However, the OpenM++ compiler may, particularly if a label exceeds the name length limit, create a heuristic name based on other information, such as the name of the classification underlying the dimension of a table.  To respect name length limits, a heuristic name may be based on a label with an interior portion snipped out and replaced by `_X_`, or prefixed by `X_` so that the name starts with an alphabetic character.
 
 If a heuristic name clashes with the name of a previous dimension or measure, a disambiguating suffix will be appended to the heuristic name.
 For example the parameter `k_year` declared as
@@ -141,7 +141,7 @@ The heuristic name for the second repeated dimension of `k_year` will be disambi
 //NAME k_year.Dim1 RegionDim1
 ```
 
-The generation of heuristic names can be controlled by the following options:
+The maximum length of heuristic names can be controlled by the following option:
 
 ```cpp
 options short_name_max_length = 32;
@@ -150,8 +150,6 @@ options short_name_max_length = 32;
 [[back to topic contents]](#topic-contents)
 
 ### Name restrictions
-
-*This subtopic is a WIP, and portions may be out of date.*
 
 Dimension and measure names in exported files facilitate direct use in downstream analysis.  For example, a `.csv` could be opened in Excel and used as a pivot table, or imported into R or SAS, with meaningful column names.  There are many ways to do downstream analysis, each with its own name restrictions.  OpenM++ uses the following restrictions to dimension and measure names to reduce potential problems in downstream analysis:
 
@@ -169,7 +167,7 @@ If Default values for a parameter are provided using a `.csv` file, any names in
 ### All generated names
 
 Any short name generated or modified by the OpenM++ compiler is written to a file named `GeneratedNames.ompp` in the same directory as intermediate source files in the build process, e.g. the directory `MODEL/ompp/src` if building in Windows.
-The content of `GeneratedNames.ompp` uses `//NAME' statements to make it suitable as a starting point to create one or more explicit names in a model source file, e.g. a file named `code/ExplicitNames.ompp`, or perhaps immediately after a parameter or table declaration.
+The content of `GeneratedNames.ompp` uses `//NAME` statements to make it suitable as a starting point to create one or more explicit names in a model source file, e.g. a separate source code module named `code/ExplicitNames.ompp`, or perhaps immediately following a parameter or table declaration.
 Here is an example extract of `src/GeneratedNames.ompp`:
 
 ```cpp
