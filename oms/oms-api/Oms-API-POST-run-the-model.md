@@ -21,6 +21,7 @@ curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/ru
 "Dir":         string        // working directory to run the model, if relative then must be relative to oms root directory
 "Opts":        key-value map // model run options
 "Env":         key-value map // environment variables to set
+"Threads":     int           // number of modelling threads
 "Mpi": {
     "Np":   int    // if non-zero then number of MPI processes
   }
@@ -161,9 +162,9 @@ Run RiskPaths_mpi model executable on two nodes of small MPI cluster, 4 threads 
 {
   "ModelName": "RiskPaths",
   "Opts": {
-    "OpenM.Threads": "4",
     "OpenM.SubValues": "16"
   },
+  "Threads": 4,
   "Mpi": {
     "Np": 2
   },
