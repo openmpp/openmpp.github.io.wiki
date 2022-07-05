@@ -49,7 +49,6 @@ In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-
 #### 2. Create a model `ini` file
 
 In the same folder as the RiskPaths executable, create a file named `Example.ini` with contents as follows:
@@ -61,6 +60,9 @@ TraceToFile = true
 [Parameter]
 SimulationCases = 5
 ```
+
+[[back to quick start]](#quick-start)  
+[[back to topic contents]](#topic-contents)
 
 #### 3. Run with default report style
 
@@ -91,6 +93,9 @@ Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 ...
 ```
+
+[[back to quick start]](#quick-start)  
+[[back to topic contents]](#topic-contents)
 
 #### 4. Run with readable report style
 
@@ -137,12 +142,14 @@ The trace file `RiskPaths.trace.txt` should now look like this:
 ...
 ```
 
+[[back to quick start]](#quick-start)  
+[[back to topic contents]](#topic-contents)
+
 #### 5. Run with EventTrace options
 
 Change `Example.ini` 
 
-
-
+[[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
 ### Trace Output
