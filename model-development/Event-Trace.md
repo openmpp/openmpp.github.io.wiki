@@ -15,7 +15,9 @@ This topic describes a model developer feature which reports on the evolution of
 
 ### Introduction
 
-The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.  The quick start is continued in a [worked example](#worked-example) which illustrates how to use EventTrace options to probe a simulation.
+The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.
+
+The quick start is continued in a [worked example](#worked-example) which illustrates how to use EventTrace options to probe a simulation.
 
 WIP:
 
@@ -27,20 +29,20 @@ Mention and link to model run options wiki topic.
 
 This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution.
 
-This subtopic contains the following sections:
+This subtopic contains the following sections.
 
-* [1. Enable event trace](#1-enable-event-trace) 
-* [2. Create a model `ini` file](#2-create-a-model-ini-file) 
+* [1. Build model with event trace capability](#1-enable-event-trace) 
+* [2. Create model `ini` file with event trace options](#2-create-a-model-ini-file) 
 * [3. Run with default report style](#3-run-with-default-report-style) 
 * [4. Run with readable report style](#4-run-with-readable-report-style) 
 * [5. Run with all EventTrace options](#5-run-with-all-eventtrace-options) 
 
-[[continue to worked example]](#worked-example)
+[[continue to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
 
-#### 1. Enable event trace
+#### 1. Build model with event trace capability
 
-Edit the file `RiskPaths/code/TraceOptions.mpp`, and change the `event_trace` option to `on`:
+Open the model source code file `RiskPaths/code/TraceOptions.mpp` and change the `event_trace` option to `on`:
 
 ```
 options event_trace = on;
@@ -50,12 +52,18 @@ Rebuild the Release version of RiskPaths.
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
 
-Once a model is built with event trace enabled, it can be run repeatedly with different trace options with no need to rebuild.
+A model  built with event trace capability can be run repeatedly with different trace options with no need to rebuild.
+
+A model with event trace is intended for model development, not production.  It will emit the following warning whenever it is run:
+
+```
+Warning : possible performance impact - model built with event_trace = on
+```
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-#### 2. Create a model `ini` file
+#### 2. Create model `ini` file with event trace options
 
 In the same folder as the RiskPaths executable, create a file named `Example.ini` with contents as follows:
 
@@ -81,14 +89,16 @@ From a command prompt, change the current directory to the directory of the Risk
 RiskPaths -ini Example.ini
 ```
 
-In Windows, you can launch RiskPaths from inside Visual Studio by setting  
-Project Properties > Configuration Properties > Debugging > Working Directory  
-to `-ini Example.ini` and  
-Project Properties > Configuration Properties > Debugging > Working Directory  
-to `$(TargetDir)`  
-Then, do `Debug > Start without debugging` or Press Ctrl-F5 to launch the model.
+In Windows, you can run the Release version of RiskPaths from inside Visual Studio with the following settings:  
+`Solution Configurations` to `Release`  
+`Solution Platforms` to `x64`   
+`Project Properties > Configuration Properties > Debugging > Working Directory`  
+     to `-ini Example.ini`  
+`Project Properties > Configuration Properties > Debugging > Working Directory`  
+     to `$(TargetDir)`  
+Then to run the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-The run trace file `RiskPaths.trace.txt` should now be present, in the default model report style:
+The run trace file `RiskPaths.trace.txt` should now be present, in the `modgen` trace report style:
 ```
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
@@ -103,17 +113,15 @@ Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 ...
 
-The modgen report style is produced by default to be consistent with the Modgen version of x-compatible models.
-The [Test Models](test-models) utility normalizes and transforms this style of output to probe changes in the simulation of individual if event trace is enabled.
-
-```
+The default report style is `modgen` for consistency with the Modgen version of x-compatible models.
+The [Test Models](#test-models) utility normalizes and transforms this style of event trace output to probe changes in the simulation at a micro level if a trace file is output by a model.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
 #### 4. Run with readable report style
 
-Add a new section `[EventTrace]` to `TraceOptions.ini` as follows:
+Add a new section `[EventTrace]` to `Example.ini` as follows:
 
 ```
 [OpenM]
