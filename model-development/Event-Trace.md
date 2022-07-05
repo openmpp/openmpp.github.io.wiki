@@ -29,6 +29,8 @@ Mention and link to model run options wiki topic.
 
 This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution.
 
+It also documents some event trace features.
+
 This subtopic contains the following sections.
 
 * [1. Build model with event trace capability](#1-build-model-with-event-trace-capability) 
@@ -92,7 +94,7 @@ RiskPaths -ini Example.ini
 In Windows, you can run the Release version of RiskPaths from inside Visual Studio with the following settings:  
 `Solution Configurations` to `Release`  
 `Solution Platforms` to `x64`   
-`Project Properties > Configuration Properties > Debugging > Working Directory` to `-ini Example.ini`  
+`Project Properties > Configuration Properties > Debugging > Command Arguments` to `-ini Example.ini`  
 `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 Then to run the model, do  
 `Debug > Start without debugging` or Press `Ctrl-F5`.
@@ -136,8 +138,12 @@ ReportStyle = readable
 
 Re-run RiskPaths specifying turning on the `OpenM.IniAnyKey` option:
 ```
-RiskPaths -ini EventTrace.ini -OpenM.IniAnyKey true 
+RiskPaths -ini Example.ini -OpenM.IniAnyKey true 
 ```
+
+If running in Windows from inside Visual Studio, change 
+`Project Properties > Configuration Properties > Debugging > Command Arguments` to `-ini Example.ini -OpenM.IniAnyKey true`  
+
 
 The trace file `RiskPaths.trace.txt` should now look like this:
 ```
@@ -163,6 +169,13 @@ The trace file `RiskPaths.trace.txt` should now look like this:
      2.000000        100.000000 00000001     Person.timeDeathEvent
 ...
 ```
+
+The `readable` report style has 4 columns formatted for readability and for scanning voluminous output.
+
+* Column 1 is the global time, which increases continuously (within each case, if a case-based model).
+* Column 2 is  either a calculated future time, or text indicating that the line is an event occurence or entity entry/exit.  Left indented and padded on the right with `*` to stand out from other lines.
+* Column 3 is the `entity_id` for the line.  It is left-padded with `0` to reduce visual significance.
+* Column 4 is the name of the event and entity age for event occurrence lines, or time for entity entry/exit.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
