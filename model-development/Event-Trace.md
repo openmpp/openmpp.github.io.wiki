@@ -1,15 +1,17 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Event Trace**
 
-This topic describes a model developer feature which reports the detailed evolution of individual entities in a simulation.
+This topic describes a model developer feature which reports on the evolution of individual entities during a simulation.
  
 #### Related topics
 * [Model Code](model-code)
+* [Test Models](test-models)
 
 #### Topic contents
 * [Introduction](#introduction) 
 * [Quick start](#quick-start) How to build and run a model with event trace capability
-* [Worked example](#worked-example) How to use EventTrace filters to probe a model
-* [Trace Output](#trace-output) The different kinds of trace output
+* [Worked example](#worked-example) The quick start is continued to probe model entities
+* [EventTrace filters](#trace-output) EventTrace filters
+* [Trace file options](#trace-file-options) Trace file options
 
 ### Introduction
 
@@ -29,8 +31,8 @@ This subtopic contains the following sections:
 
 * [1. Enable event trace](#1-enable-event-trace) 
 * [2. Create a model `ini` file](#2-create-a-model-ini-file) 
-* [3. Run with default report style](#1-enable-event-trace) 
-* [4. Run with readable report style](#1-enable-event-trace) 
+* [3. Run with default report style](#3-run-with-default-report-style) 
+* [4. Run with readable report style](#4-run-with-readable-report-style) 
 
 [[back to topic contents]](#topic-contents)
 
@@ -45,6 +47,8 @@ options event_trace = on;
 Rebuild the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
+
+Once a model is built with event trace enabled, it can be run repeatedly with different trace options with no need to rebuild.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -61,24 +65,28 @@ TraceToFile = true
 SimulationCases = 5
 ```
 
+Setting `TraceToFile` to `true` enables creation and output to the run's trace file (it is disabled by default).  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
+
+Event trace output can be voluminous with default settings, so the number of cases in the run is reduced from 5,000 to 5.
+
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
 #### 3. Run with default report style
 
-From a command prompt, change the current directory to the directory of the RiskPaths executable, then type
+From a command prompt, change the current directory to the directory of the RiskPaths executable, then run the model using the `ini` file created in the previous step:
 ```
-RiskPaths -ini EventTrace.ini
+RiskPaths -ini Example.ini
 ```
 
-In Windows, you can launch RiskPaths from inside Visual Studio by setting 
+In Windows, you can launch RiskPaths from inside Visual Studio by setting  
 Project Properties > Configuration Properties > Debugging > Working Directory  
-to `-ini EventTrace.ini` and  
+to `-ini Example.ini` and  
 Project Properties > Configuration Properties > Debugging > Working Directory  
 to `$(TargetDir)`  
-Then, do `Debug > Start without debugging` or Press Ctrl-F5.
+Then, do `Debug > Start without debugging` or Press Ctrl-F5 to launch the model.
 
-A file named `RiskPaths.trace.txt` should be present in the directory, and the first few lines (in the default modgen-style trace output) should look like this:
+The run trace file `RiskPaths.trace.txt` should now be present, in the default model report style:
 ```
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
@@ -92,6 +100,10 @@ Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000
 Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 ...
+
+The modgen report style is produced by default to be consistent with the Modgen version of x-compatible models.
+The [Test Models](test-models) utility normalizes and transforms this style of output to probe changes in the simulation of individual if event trace is enabled.
+
 ```
 
 [[back to quick start]](#quick-start)  
@@ -106,7 +118,7 @@ Add a new section `[EventTrace]` to `TraceOptions.ini` as follows:
 TraceToFile = true
 
 [Parameter]
-SimulationCases = 1
+SimulationCases = 5
 
 [EventTrace]
 ReportStyle = readable
@@ -152,11 +164,54 @@ Change `Example.ini`
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-### Trace Output
+### Worked example
 
-Content to follow.
+This section continues the [quick start](#quick-start) example to explore using EventTrace filters to find and probe entities in the simulation.
 
+This subtopic contains the following sections:
+
+* [5. Finding entities having an event](#1-enable-event-trace) 
+* [6. Probing conditional event times](#2-create-a-model-ini-file) 
+* [7. ](#3-run-with-default-report-style) 
+* [8. ](#4-run-with-readable-report-style) 
+
+[[back to topic contents]](#topic-contents)
+
+#### 5. Finding entities with an event
+
+RiskPaths was designed to probe how fertility and first unions can affect second unions.  To verify how the model is working, EventTrace filters will be set to probe only the 
+
+[[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
 
 
 
+### Trace file options
+
+There are a number of `OpenM` options which control the trace file.
+The following is extracted from the file `OM_ROOT/props/model/Model-example.ini`.
+
+```
+;# trace settings:
+;# trace can be enabled/disabled for 3 independent streams:
+;#   console         - cout stream
+;#   "last run" file - trace file with specified name, overwritten on every model run
+;#   "stamped" file  - trace file with unique name, created for every model run
+;#
+;# "stamped" name produced from "last run" name by adding time-stamp and/or pid-stamp, i.e.:
+;#   trace.txt => trace.2012_08_17_16_04_59_148.987654.txt
+;#
+;# If trace to file is enabled
+;# then existing "last run" trace file is overwritten even if model does not write anything to trace output
+;
+; TraceToConsole     = false      ; trace to console, default false
+; TraceToFile        = false      ; trace to file
+; TraceToStampedFile = false      ; trace to "stamped" file
+; TraceFilePath      = trace.txt  ; trace file path, default: current/dir/modelExeName.trace.txt
+; TraceUseTimeStamp  = false      ; use time-stamp in trace "stamped" file name
+; TraceUsePidStamp   = false      ; use pid-stamp in trace "stamped" file name
+; TraceNoMsgTime     = true       ; if true then do not prefix trace messages with date-time
+; TraceRank          = false      ; if true then prefix trace messages with MPI process rank
+```
+
+[[back to topic contents]](#topic-contents)
