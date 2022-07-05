@@ -219,7 +219,7 @@ This subtopic contains the following sections:
 * [6. Find entities with a specific event](#6-find-entities-with-a-specific-event) 
 * [7. Report on specific entities](#7-report-on-specific-entities) 
 * [8. Report the complete history of a given entity](#8-report-the-complete-history-of-a-given-entity) 
-* [9. Probe a time window](#9-rpobe-a-time-window) 
+* [9. Probe a time window](#9-probe-a-time-window) 
 
 [[back to topic contents]](#topic-contents)
 
@@ -490,7 +490,7 @@ The trace report looks like this:
 ```
 
 The missing event is revealed to be the self-scheduling attribute `self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)`.  
-Perusing the RiskPaths code reveals that this self-scheduling attribute is assigned to the identity attribute `union_duration`, which is in turn used in the computation of the time of the `Union1DissolutionEvent` event.  Tha model code logic in `timeUnion1DissolutionEvent` leaves the event time at `inf`, as intended.
+Perusing the RiskPaths code reveals that this self-scheduling attribute is assigned to the identity attribute `union_duration`, which is in turn used in the computation of the time of the `Union1DissolutionEvent` event.  The model code logic in `timeUnion1DissolutionEvent` leaves the event time at `inf`, as intended in the model design.
 
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
