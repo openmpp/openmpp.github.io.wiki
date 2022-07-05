@@ -33,7 +33,7 @@ This subtopic contains the following sections:
 * [2. Create a model `ini` file](#2-create-a-model-ini-file) 
 * [3. Run with default report style](#3-run-with-default-report-style) 
 * [4. Run with readable report style](#4-run-with-readable-report-style) 
-* [5. Run with all EventTrace options](#5-run-with-readable-report-style) 
+* [5. Run with all EventTrace options](#5-run-with-all-eventtrace-options) 
 
 [[continue to worked example]](#worked-example)
 [[back to topic contents]](#topic-contents)
@@ -216,10 +216,10 @@ This section continues the [quick start](#quick-start) example to explore using 
 
 This subtopic contains the following sections:
 
-* [6. Find entities with a specific event](#1-enable-event-trace) 
-* [7. Probing conditional event times](#2-create-a-model-ini-file) 
-* [8. ](#3-run-with-default-report-style) 
-* [9. ](#4-run-with-readable-report-style) 
+* [6. Find entities with a specific event](#6-find-entities-with-a-specific-event) 
+* [7. Report on specific entities](#7-report-on-specific-entities) 
+* [8. Report the complete history of a given entity](#8-report-the-complete-history-of-a-given-entity) 
+* [9. Probe a time window](#9-rpobe-a-time-window) 
 
 [[back to topic contents]](#topic-contents)
 
@@ -348,7 +348,7 @@ The evolution of `entity_id` 222 looks a bit odd.  RiskPaths documents `UnionPer
 */
 ```
 
-The event trace shows that for `entity_id` 222 a second union occurred at time=20.010964 and `UnionPeriod2Event` occurred later at time=21.198452.  It would be incoherent for `union_status`, which affects fertility, to change 3 years after the start of a first union if the Person is already in a second union.
+The event trace shows that for `entity_id` 222 a second union occurred at time=20.010964 and `UnionPeriod2Event` occurred later at time=21.198452 (exactly 3 years after the `Union1FormationEvent` event).  It would be incoherent for `union_status`, which affects fertility, to change 3 years after the start of a first union if the Person is already in a second union.  It might be good to investigate the model logic to confirm that the `UnionPeriod2Event` event has no effect if a second union has already formed.
 
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
@@ -458,8 +458,39 @@ The trace report looks like this:
     40.000000               inf 00000222     Person.timeUnion1FormationEvent
 ```
 
+No events of interest occurred in `entity_id` 222 after `UnionPeriod2Event`.  On the other hand, this entity does not probe what might happen if a first birth had not already occurred prior to `UnionPeriod2Event`.
 
+In this trace report, we see the recomputation of future events being triggered by other events.  Recomputations are triggered by changes in an entity's attributes, and that only happens at events.  The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=21.010964 with no associated event.  This must be due to a self-scheduling event absent from the report.  It is also a little odd to see the time for event `Union1DissolutionEvent` occurring long after the end of the first union.
 
+[[back to worked example]](#worked-example)  
+[[back to topic contents]](#topic-contents)
+
+#### 9. Probe a time window
+
+To probe in detail what's happening in `entity_id` 222 around the time of the event missing from the report,  turn on `ShowSelfSchedulingEvents`, and set up a time restriction window to limit output by setting  
+`MinimumTime=20.212817` and `MaximumTime=21.198453`.
+
+The trace report looks like this:
+
+```
+    20.212818   EVENT ********* 00000222 Person.FirstPregEvent (age=20.212818)
+    20.212818               inf 00000222     Person.timeFirstPregEvent
+    20.212818               inf 00000222     Person.timeUnion1DissolutionEvent
+    20.212818               inf 00000222     Person.timeUnion1FormationEvent
+    20.212818               inf 00000222     Person.timeUnion2DissolutionEvent
+    20.212818               inf 00000222     Person.timeUnion2FormationEvent
+    20.212818   EVENT(SS) ***** 00000222 Person.trigger_entrances(parity_status,PS_PREGNANT) (age=20.212818)
+    21.000000   EVENT(SS) ***** 00000222 Person.self_scheduling_int(age) (age=21.000000)
+    21.000000   EVENT(SS) ***** 00000222 Person.self_scheduling_split(age,AGE_FERTILEYEARS) (age=21.000000)
+    21.010964   EVENT(SS) ***** 00000222 Person.self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION) (age=21.010964)
+    21.010964               inf 00000222     Person.timeUnion1DissolutionEvent
+    21.010964               inf 00000222     Person.timeUnion2DissolutionEvent
+    21.198452   EVENT ********* 00000222 Person.UnionPeriod2Event (age=21.198452)
+    21.198452               inf 00000222     Person.timeUnionPeriod2Event
+```
+
+The missing event is revealed to be the self-scheduling attribute `self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)`.  
+Perusing the RiskPaths code reveals that this self-scheduling attribute is assigned to the identity attribute `union_duration`, which is in turn used in the computation of the time of the `Union1DissolutionEvent` event.  Tha model code logic in `timeUnion1DissolutionEvent` leaves the event time at `inf`, as intended.
 
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
