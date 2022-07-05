@@ -27,11 +27,12 @@ This quick start example uses the `RiskPaths` model found in the OpenM++ distrib
 
 This subtopic contains the following sections:
 
-* [1. Enable event trace](#1-enable-event-trace)
-* [2. Create a model `ini` file](#2-create-a-model-ini-file)
-* [3. Run with default report style](#1-enable-event-trace)
-* [4. Run with readable report style](#1-enable-event-trace)
+* [1. Enable event trace](#1-enable-event-trace) 
+* [2. Create a model `ini` file](#2-create-a-model-ini-file) 
+* [3. Run with default report style](#1-enable-event-trace) 
+* [4. Run with readable report style](#1-enable-event-trace) 
 
+[[back to topic contents]](#topic-contents)
 
 #### 1. Enable event trace
 
@@ -44,6 +45,10 @@ options event_trace = on;
 Rebuild the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
+
+[[back to quick start]](#quick-start)  
+[[back to topic contents]](#topic-contents)
+
 
 #### 2. Create a model `ini` file
 
