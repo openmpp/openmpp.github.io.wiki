@@ -28,10 +28,9 @@ Mention and link to model run options wiki topic.
 ### Quick start
 
 This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution.
+This quick start section also documents some event trace features.
 
-It also documents some event trace features.
-
-This subtopic contains the following sections.
+The subtopic contains the following sections.
 
 * [1. Build model with event trace capability](#1-build-model-with-event-trace-capability) 
 * [2. Create model `ini` file with event trace options](#2-create-model-ini-file-with-event-trace-options) 
@@ -67,7 +66,7 @@ Warning : possible performance impact - model built with event_trace = on
 
 #### 2. Create model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable, create a file named `Example.ini` with content as follows:
+In the same folder as the RiskPaths executable, create a file named `Example.ini` with thye following content:
 
 ```
 [OpenM]
@@ -77,7 +76,7 @@ TraceToFile = true
 SimulationCases = 5
 ```
 
-Setting `TraceToFile` to `true` enables creation and output to the run's trace file (it is disabled by default).  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
+Setting `TraceToFile` to `true` enables output to the run's trace file, which is disabled by default with no trace file produced.  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
 
 Event trace output can be voluminous with default settings, so the number of cases in the run was reduced in this example by setting `SimulationCases` to 5.
 
@@ -173,9 +172,9 @@ The trace file `RiskPaths.trace.txt` should now look like this:
 The `readable` report style has 4 columns formatted for readability and for scanning voluminous output.
 
 * Column 1 is the global time, which increases continuously (within each case, if a case-based model).
-* Column 2 is  either a calculated future time, or text indicating that the line is an event occurence or entity entry/exit.  Left indented and padded on the right with `*` to stand out from other lines.
-* Column 3 is the `entity_id` for the line.  It is left-padded with `0` to reduce visual significance.
-* Column 4 is the name of the event and entity age for event occurrence lines, or time for entity entry/exit.
+* Column 2 is  either a calculated future time, or text indicating that the line is an event occurence or entity entry/exit.  It is left indented and padded on the right with `*` to stand out from other lines.
+* Column 3 is the `entity_id` for the line.  It is left-padded with `0` to align the column visually as a unit.
+* Column 4 is the name of the event and entity age in parentheses for event occurrence, or time in parentheses for entity entry/exit.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -227,6 +226,7 @@ SelectedEvents =
 ```
 
 These settings display all model events in all entities in the run, except for self-scheduling events.
+Queued times of future events are not displayed.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -488,22 +488,54 @@ In this trace report, we see the recomputation of future events being triggered 
 
 #### 9. Probe a time window
 
-To probe in detail what's happening in `entity_id` 222 around the time of the event missing from the report,  turn on `ShowSelfSchedulingEvents`, and set up a time restriction window to limit output by setting  
+To probe in detail what's happening in `entity_id` 222 around the time of the event ommitted from the report, turn on `ShowSelfSchedulingEvents` and `ShowQueuedSelfSchedulingEvents`, and set up a time restriction window by setting  
 `MinimumTime=20.212817` and `MaximumTime=21.198453`.
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+ReportStyle = readable
+MaximumLines = 10000
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowSelfSchedulingEvents = yes
+ShowQueuedEvents = yes
+ShowQueuedSelfSchedulingEvents = yes
+MinimumTime = 20.212817
+MaximumTime = 21.198453
+SelectedEntities = 222
+SelectedEvents = \
+    FirstPregEvent, \
+    Union1FormationEvent, \
+    Union1DissolutionEvent, \
+    Union2FormationEvent, \
+    Union2DissolutionEvent, \
+    UnionPeriod2Event
+```
 
 The trace report looks like this:
 
 ```
     20.212818   EVENT ********* 00000222 Person.FirstPregEvent (age=20.212818)
+    20.212818         20.212818 00000222     Person.trigger_entrances(parity_status,PS_PREGNANT)
     20.212818               inf 00000222     Person.timeFirstPregEvent
     20.212818               inf 00000222     Person.timeUnion1DissolutionEvent
     20.212818               inf 00000222     Person.timeUnion1FormationEvent
     20.212818               inf 00000222     Person.timeUnion2DissolutionEvent
     20.212818               inf 00000222     Person.timeUnion2FormationEvent
     20.212818   EVENT(SS) ***** 00000222 Person.trigger_entrances(parity_status,PS_PREGNANT) (age=20.212818)
+    20.212818               inf 00000222     Person.trigger_entrances(parity_status,PS_PREGNANT)
     21.000000   EVENT(SS) ***** 00000222 Person.self_scheduling_int(age) (age=21.000000)
+    21.000000         22.000000 00000222     Person.self_scheduling_int(age)
     21.000000   EVENT(SS) ***** 00000222 Person.self_scheduling_split(age,AGE_FERTILEYEARS) (age=21.000000)
+    21.000000         22.000000 00000222     Person.self_scheduling_split(age,AGE_FERTILEYEARS)
     21.010964   EVENT(SS) ***** 00000222 Person.self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION) (age=21.010964)
+    21.010964         23.010964 00000222     Person.self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)
     21.010964               inf 00000222     Person.timeUnion1DissolutionEvent
     21.010964               inf 00000222     Person.timeUnion2DissolutionEvent
     21.198452   EVENT ********* 00000222 Person.UnionPeriod2Event (age=21.198452)
