@@ -19,23 +19,23 @@ Mention and link to model run options wiki topic.
 
 ### Quick start example
 
-This example uses the `RiskPaths` example model, found in the OpenM++ distribuiton at OM_ROOT/models/RiskPaths.
+This example uses the `RiskPaths` example model, found in the OpenM++ distribuiton at `OM_ROOT/models/RiskPaths`.
 
-Step 1: Enable event_trace in RiskPaths model code.
+Step 1: Enable event trace in RiskPaths model code.
 
-Edit the file `code/TraceOptions.mpp`, and change the `event_trace` option to `on`:
+Edit the file `RiskPaths/code/TraceOptions.mpp`, and change the `event_trace` option to `on`:
 
 ```
 options event_trace = on;
 ```
 
-Rebuild the Release version of RiskPaths.
-In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.
-In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.
+Rebuild the Release version of RiskPaths.  
+In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
+In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
 
-Step 2: Create an model `ini` file for testing.
+Step 2: Create a model `ini` file for testing.
 
-In the same folder as the RiskPaths executable, create a file named `EventTrace.ini` with contents as follows:
+In the same folder as the RiskPaths executable, create a file named `Example.ini` with contents as follows:
 
 ```
 [OpenM]
@@ -45,7 +45,7 @@ TraceToFile = true
 SimulationCases = 1
 ```
 
-Step 3: Run RiskPaths with modgen-style trace output
+Step 3: Run RiskPaths with the default modgen report style.
 
 From a command prompt, change the current directory to the directory of the RiskPaths executable, then type
 ```
@@ -58,7 +58,7 @@ to `-ini EventTrace.ini` and
 Project Properties > Configuration Properties > Debugging > Working Directory  
 to $(TargetDir)
 
-Then, do `Debug > Start wihtout debugging` or Press Ctrl-F5.
+Then, do `Debug > Start without debugging` or Press Ctrl-F5.
 
 A file named `RiskPaths.trace.txt` should be present in the directory, and the first few lines (in the default modgen-style trace output) should look like this:
 ```
