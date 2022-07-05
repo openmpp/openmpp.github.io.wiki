@@ -31,8 +31,8 @@ This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths
 
 This subtopic contains the following sections.
 
-* [1. Build model with event trace capability](#1-enable-event-trace) 
-* [2. Create model `ini` file with event trace options](#2-create-a-model-ini-file) 
+* [1. Build model with event trace capability](#1-build-model-with-event-trace-capability) 
+* [2. Create model `ini` file with event trace options](#2-create-model-ini-file-with-event-trace-options) 
 * [3. Run with default report style](#3-run-with-default-report-style) 
 * [4. Run with readable report style](#4-run-with-readable-report-style) 
 * [5. Run with all EventTrace options](#5-run-with-all-eventtrace-options) 
@@ -65,7 +65,7 @@ Warning : possible performance impact - model built with event_trace = on
 
 #### 2. Create model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable, create a file named `Example.ini` with contents as follows:
+In the same folder as the RiskPaths executable, create a file named `Example.ini` with content as follows:
 
 ```
 [OpenM]
@@ -77,7 +77,7 @@ SimulationCases = 5
 
 Setting `TraceToFile` to `true` enables creation and output to the run's trace file (it is disabled by default).  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
 
-Event trace output can be voluminous with default settings, so the number of cases in the run is reduced from 5,000 to 5.
+Event trace output can be voluminous with default settings, so the number of cases in the run was reduced in this example by setting `SimulationCases` to 5.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -92,13 +92,12 @@ RiskPaths -ini Example.ini
 In Windows, you can run the Release version of RiskPaths from inside Visual Studio with the following settings:  
 `Solution Configurations` to `Release`  
 `Solution Platforms` to `x64`   
-`Project Properties > Configuration Properties > Debugging > Working Directory`  
-     to `-ini Example.ini`  
-`Project Properties > Configuration Properties > Debugging > Working Directory`  
-     to `$(TargetDir)`  
-Then to run the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
+`Project Properties > Configuration Properties > Debugging > Working Directory` to `-ini Example.ini`  
+`Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
+Then to run the model, do  
+`Debug > Start without debugging` or Press `Ctrl-F5`.
 
-The run trace file `RiskPaths.trace.txt` should now be present, in the `modgen` trace report style:
+The run trace file `RiskPaths.trace.txt` should now be present in the same directory as the executable.  It is in the `modgen` trace report style and looks like this:
 ```
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
@@ -112,6 +111,7 @@ Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000
 Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 ...
+```
 
 The default report style is `modgen` for consistency with the Modgen version of x-compatible models.
 The [Test Models](#test-models) utility normalizes and transforms this style of event trace output to probe changes in the simulation at a micro level if a trace file is output by a model.
