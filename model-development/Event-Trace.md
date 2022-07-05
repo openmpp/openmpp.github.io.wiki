@@ -15,9 +15,9 @@ This topic describes a model developer feature which reports on the evolution of
 
 ### Introduction
 
-The [Quick Start]](#quick-start) section contains important information on how to build a model capable of doing event trace, and how to enable that capability in a model run.  The 
-is topic relies on a worked example using the RiskPaths model.
-Model developers are encouraged to work through the Quick start and Worked example 
+The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.  The quick start is continued in a [worked example](#worked-example) which illustrates how to use EventTrace options to probe a simulation.
+
+WIP:
 
 Mention and link to model run options wiki topic.
 
@@ -25,7 +25,7 @@ Mention and link to model run options wiki topic.
 
 ### Quick start
 
-This quick start example uses the `RiskPaths` model found in the OpenM++ distribution at `OM_ROOT/models/RiskPaths`.
+This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution.
 
 This subtopic contains the following sections:
 
@@ -33,7 +33,9 @@ This subtopic contains the following sections:
 * [2. Create a model `ini` file](#2-create-a-model-ini-file) 
 * [3. Run with default report style](#3-run-with-default-report-style) 
 * [4. Run with readable report style](#4-run-with-readable-report-style) 
+* [5. Run with all EventTrace options](#5-run-with-readable-report-style) 
 
+[[continue to worked example]](#worked-example)
 [[back to topic contents]](#topic-contents)
 
 #### 1. Enable event trace
@@ -157,9 +159,53 @@ The trace file `RiskPaths.trace.txt` should now look like this:
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-#### 5. Run with EventTrace options
+#### 5. Run with all EventTrace options
 
-Change `Example.ini` 
+Modify the EventTrace section of `Example.ini` as follows
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 5
+
+[EventTrace]
+ReportStyle = readable
+MaximumLines = 20000
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowSelfSchedulingEvents = no
+ShowQueuedEvents = no
+ShowQueuedSelfSchedulingEvents = no
+MinimumTime = -inf
+MaximumTime = inf
+SelectedEntities = 
+SelectedEvents = 
+```
+ and re-run the model.
+ The trace file `RiskPaths.trace.txt` now looks like this:
+
+```
+    24.260999   EVENT ********* 00000001 Person.Union1FormationEvent (age=24.260999)
+    26.537813   EVENT ********* 00000001 Person.FirstPregEvent (age=26.537813)
+    27.260999   EVENT ********* 00000001 Person.UnionPeriod2Event (age=27.260999)
+   100.000000   EVENT ********* 00000001 Person.DeathEvent (age=100.000000)
+    22.052373   EVENT ********* 00000002 Person.Union1FormationEvent (age=22.052373)
+    24.678078   EVENT ********* 00000002 Person.FirstPregEvent (age=24.678078)
+    25.052373   EVENT ********* 00000002 Person.UnionPeriod2Event (age=25.052373)
+   100.000000   EVENT ********* 00000002 Person.DeathEvent (age=100.000000)
+    17.050111   EVENT ********* 00000003 Person.Union1FormationEvent (age=17.050111)
+    20.024665   EVENT ********* 00000003 Person.FirstPregEvent (age=20.024665)
+    20.050111   EVENT ********* 00000003 Person.UnionPeriod2Event (age=20.050111)
+   100.000000   EVENT ********* 00000003 Person.DeathEvent (age=100.000000)
+    17.410717   EVENT ********* 00000004 Person.FirstPregEvent (age=17.410717)
+   100.000000   EVENT ********* 00000004 Person.DeathEvent (age=100.000000)
+    24.157739   EVENT ********* 00000005 Person.FirstPregEvent (age=24.157739)
+   100.000000   EVENT ********* 00000005 Person.DeathEvent (age=100.000000)
+```
+
+These settings display all model events in all entities in the run, except for self-scheduling events.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -170,26 +216,258 @@ This section continues the [quick start](#quick-start) example to explore using 
 
 This subtopic contains the following sections:
 
-* [5. Finding entities having an event](#1-enable-event-trace) 
-* [6. Probing conditional event times](#2-create-a-model-ini-file) 
-* [7. ](#3-run-with-default-report-style) 
-* [8. ](#4-run-with-readable-report-style) 
+* [6. Find entities with a specific event](#1-enable-event-trace) 
+* [7. Probing conditional event times](#2-create-a-model-ini-file) 
+* [8. ](#3-run-with-default-report-style) 
+* [9. ](#4-run-with-readable-report-style) 
 
 [[back to topic contents]](#topic-contents)
 
-#### 5. Finding entities with an event
+#### 6. Find entities with a specific event
 
-RiskPaths was designed to probe how fertility and first unions can affect second unions.  To verify how the model is working, EventTrace filters will be set to probe only the 
+RiskPaths simulates how first and second unions affects first birth frequency.  To probe entities which experience a second union, change `SelectedEvents` to only show the `Union2FormationEvent` event:
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 5
+
+[EventTrace]
+ReportStyle = readable
+MaximumLines = 20000
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowSelfSchedulingEvents = no
+ShowQueuedEvents = no
+ShowQueuedSelfSchedulingEvents = no
+MinimumTime = -inf
+MaximumTime = inf
+SelectedEntities = 
+SelectedEvents = Union2FormationEvent
+``` 
+
+The trace file `RiskPaths.trace.txt` now looks like this:
+
+```
+```
+
+That's right, it's empty.  That's because the run had only 5 cases and in those 5 cases the `Union2FormationEvent` never occurred.
+Expand the run to 10,000 cases by changing `SimulationCases` and set `MaximumLines` to report only the first 10.
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 10000
+
+[EventTrace]
+ReportStyle = readable
+MaximumLines = 10
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowSelfSchedulingEvents = no
+ShowQueuedEvents = no
+ShowQueuedSelfSchedulingEvents = no
+MinimumTime = -inf
+MaximumTime = inf
+SelectedEntities = 
+SelectedEvents = Union2FormationEvent
+```
+
+and run again. The trace file looks like this:
+
+```
+    85.748654   EVENT ********* 00000011 Person.Union2FormationEvent (age=85.748654)
+    46.987741   EVENT ********* 00000013 Person.Union2FormationEvent (age=46.987741)
+    24.942941   EVENT ********* 00000065 Person.Union2FormationEvent (age=24.942941)
+    26.208783   EVENT ********* 00000094 Person.Union2FormationEvent (age=26.208783)
+    67.733676   EVENT ********* 00000101 Person.Union2FormationEvent (age=67.733676)
+    36.152105   EVENT ********* 00000135 Person.Union2FormationEvent (age=36.152105)
+    22.466353   EVENT ********* 00000211 Person.Union2FormationEvent (age=22.466353)
+    20.010964   EVENT ********* 00000222 Person.Union2FormationEvent (age=20.010964)
+    60.116048   EVENT ********* 00000262 Person.Union2FormationEvent (age=60.116048)
+    87.325967   EVENT ********* 00000266 Person.Union2FormationEvent (age=87.325967)
+Maximum lines exceeded, increase using EventTrace.MaximumLines
+```
 
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
 
 
+#### 7. Report on specific entities
+
+In the previous step, the `entity_id` of the youngest of the 10 is 222 and the oldest is 266.  To probe those two entities in more detail, set `MaximumLines` to 1000, set `SelectedEvents` to empty to report on all events, and set `SelectedEntities` to report only on those two entities.  Also, set `SimulationCases` to 500 to increase run speed (RiskPaths has only one entity in each case, so this is sufficient to simulate the two cases we're after).
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+ReportStyle = readable
+MaximumLines = 10000
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowSelfSchedulingEvents = no
+ShowQueuedEvents = no
+ShowQueuedSelfSchedulingEvents = no
+MinimumTime = -inf
+MaximumTime = inf
+SelectedEntities = 222,266
+SelectedEvents = 
+```
+
+Re-run RiskPaths. The trace file now looks like this:
+
+```
+    18.198452   EVENT ********* 00000222 Person.Union1FormationEvent (age=18.198452)
+    19.944885   EVENT ********* 00000222 Person.Union1DissolutionEvent (age=19.944885)
+    20.010964   EVENT ********* 00000222 Person.Union2FormationEvent (age=20.010964)
+    20.212818   EVENT ********* 00000222 Person.FirstPregEvent (age=20.212818)
+    21.198452   EVENT ********* 00000222 Person.UnionPeriod2Event (age=21.198452)
+   100.000000   EVENT ********* 00000222 Person.DeathEvent (age=100.000000)
+    39.395331   EVENT ********* 00000266 Person.Union1FormationEvent (age=39.395331)
+    42.395331   EVENT ********* 00000266 Person.UnionPeriod2Event (age=42.395331)
+    65.159506   EVENT ********* 00000266 Person.Union1DissolutionEvent (age=65.159506)
+    87.325967   EVENT ********* 00000266 Person.Union2FormationEvent (age=87.325967)
+   100.000000   EVENT ********* 00000266 Person.DeathEvent (age=100.000000)
+```
+
+The evolution of `entity_id` 222 looks a bit odd.  RiskPaths documents `UnionPeriod2Event` as a 3-year period after first union formation which can affect fertility:
+
+```cpp
+/*NOTE(Person.UnionPeriod2Event, EN)
+	Clock event which changes the union duration state union_status from
+	US_FIRST_UNION_PERIOD1 to US_FIRST_UNION_PERIOD2. This event occurs 
+	after 3 years in 1st union. The clock is set at first union formation.
+*/
+```
+
+The event trace shows that for `entity_id` 222 a second union occurred at time=20.010964 and `UnionPeriod2Event` occurred later at time=21.198452.  It would be incoherent for `union_status`, which affects fertility, to change 3 years after the start of a first union if the Person is already in a second union.
+
+[[back to worked example]](#worked-example)  
+[[back to topic contents]](#topic-contents)
+
+#### 8. Report the complete history of a given entity
+
+Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and observing future event times by turning on `ShowQueuedEvents`:.  All model events except for `DeathEvent` are listed in `SelectedEvents` to remove lines for `DeathEvent` from the report.  Otherwise, the report would be cluttered with lines showing the recomputation of time of death as mortlaity rates change at each birthday.
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+ReportStyle = readable
+MaximumLines = 10000
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowSelfSchedulingEvents = no
+ShowQueuedEvents = yes
+ShowQueuedSelfSchedulingEvents = no
+MinimumTime = -inf
+MaximumTime = inf
+SelectedEntities = 222
+SelectedEvents = \
+    FirstPregEvent, \
+    Union1FormationEvent, \
+    Union1DissolutionEvent, \
+    Union2FormationEvent, \
+    Union2DissolutionEvent, \
+    UnionPeriod2Event
+```
+
+The line continuation character `\` is used to split the list of entity names into multiple lines for readbility and ease of editing.  It could have been specified on a single line.
+
+The trace report looks like this:
+
+```
+         -inf               inf 00000222     Person.timeFirstPregEvent
+         -inf               inf 00000222     Person.timeUnion1DissolutionEvent
+         -inf               inf 00000222     Person.timeUnion1FormationEvent
+         -inf               inf 00000222     Person.timeUnion2DissolutionEvent
+         -inf               inf 00000222     Person.timeUnion2FormationEvent
+         -inf               inf 00000222     Person.timeUnionPeriod2Event
+    15.000000         81.828627 00000222     Person.timeFirstPregEvent
+    15.000000         58.463729 00000222     Person.timeUnion1FormationEvent
+    17.500000         18.987406 00000222     Person.timeFirstPregEvent
+    17.500000         18.198452 00000222     Person.timeUnion1FormationEvent
+    18.198452   EVENT ********* 00000222 Person.Union1FormationEvent (age=18.198452)
+    18.198452         20.173365 00000222     Person.timeFirstPregEvent
+    18.198452         53.059542 00000222     Person.timeUnion1DissolutionEvent
+    18.198452               inf 00000222     Person.timeUnion1FormationEvent
+    18.198452               inf 00000222     Person.timeUnion2DissolutionEvent
+    18.198452               inf 00000222     Person.timeUnion2FormationEvent
+    18.198452         21.198452 00000222     Person.timeUnionPeriod2Event
+    19.198452         19.944885 00000222     Person.timeUnion1DissolutionEvent
+    19.198452               inf 00000222     Person.timeUnion2DissolutionEvent
+    19.944885   EVENT ********* 00000222 Person.Union1DissolutionEvent (age=19.944885)
+    19.944885         43.387166 00000222     Person.timeFirstPregEvent
+    19.944885               inf 00000222     Person.timeUnion1DissolutionEvent
+    19.944885               inf 00000222     Person.timeUnion1FormationEvent
+    19.944885               inf 00000222     Person.timeUnion2DissolutionEvent
+    19.944885         20.010964 00000222     Person.timeUnion2FormationEvent
+    20.000000         55.173852 00000222     Person.timeFirstPregEvent
+    20.000000               inf 00000222     Person.timeUnion1FormationEvent
+    20.010964   EVENT ********* 00000222 Person.Union2FormationEvent (age=20.010964)
+    20.010964         20.212818 00000222     Person.timeFirstPregEvent
+    20.010964               inf 00000222     Person.timeUnion1DissolutionEvent
+    20.010964               inf 00000222     Person.timeUnion1FormationEvent
+    20.010964         59.958810 00000222     Person.timeUnion2DissolutionEvent
+    20.010964               inf 00000222     Person.timeUnion2FormationEvent
+    20.212818   EVENT ********* 00000222 Person.FirstPregEvent (age=20.212818)
+    20.212818               inf 00000222     Person.timeFirstPregEvent
+    20.212818               inf 00000222     Person.timeUnion1DissolutionEvent
+    20.212818               inf 00000222     Person.timeUnion1FormationEvent
+    20.212818               inf 00000222     Person.timeUnion2DissolutionEvent
+    20.212818               inf 00000222     Person.timeUnion2FormationEvent
+    21.010964               inf 00000222     Person.timeUnion1DissolutionEvent
+    21.010964               inf 00000222     Person.timeUnion2DissolutionEvent
+    21.198452   EVENT ********* 00000222 Person.UnionPeriod2Event (age=21.198452)
+    21.198452               inf 00000222     Person.timeUnionPeriod2Event
+    22.500000               inf 00000222     Person.timeFirstPregEvent
+    22.500000               inf 00000222     Person.timeUnion1FormationEvent
+    23.010964               inf 00000222     Person.timeUnion1DissolutionEvent
+    23.010964               inf 00000222     Person.timeUnion2DissolutionEvent
+    25.000000               inf 00000222     Person.timeFirstPregEvent
+    25.000000               inf 00000222     Person.timeUnion1FormationEvent
+    25.010964               inf 00000222     Person.timeUnion1DissolutionEvent
+    25.010964               inf 00000222     Person.timeUnion2DissolutionEvent
+    27.500000               inf 00000222     Person.timeFirstPregEvent
+    27.500000               inf 00000222     Person.timeUnion1FormationEvent
+    29.010964               inf 00000222     Person.timeUnion1DissolutionEvent
+    29.010964               inf 00000222     Person.timeUnion2DissolutionEvent
+    30.000000               inf 00000222     Person.timeFirstPregEvent
+    30.000000               inf 00000222     Person.timeUnion1FormationEvent
+    32.500000               inf 00000222     Person.timeFirstPregEvent
+    32.500000               inf 00000222     Person.timeUnion1FormationEvent
+    33.010964               inf 00000222     Person.timeUnion1DissolutionEvent
+    33.010964               inf 00000222     Person.timeUnion2DissolutionEvent
+    35.000000               inf 00000222     Person.timeFirstPregEvent
+    35.000000               inf 00000222     Person.timeUnion1FormationEvent
+    37.500000               inf 00000222     Person.timeFirstPregEvent
+    37.500000               inf 00000222     Person.timeUnion1FormationEvent
+    40.000000               inf 00000222     Person.timeFirstPregEvent
+    40.000000               inf 00000222     Person.timeUnion1FormationEvent
+```
+
+
+
+
+[[back to worked example]](#worked-example)  
+[[back to topic contents]](#topic-contents)
 
 ### Trace file options
 
-There are a number of `OpenM` options which control the trace file.
-The following is extracted from the file `OM_ROOT/props/model/Model-example.ini`.
+A number of `OpenM` options control if, how, and where the trace file is produced.
+The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
 
 ```
 ;# trace settings:
