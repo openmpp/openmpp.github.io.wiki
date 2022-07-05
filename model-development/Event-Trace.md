@@ -27,7 +27,10 @@ This quick start example uses the `RiskPaths` model found in the OpenM++ distrib
 
 This subtopic contains the following sections:
 
-* [1. Enable event trace](#1. Enable event trace)
+* [1. Enable event trace](#1-enable-event-trace)
+* [2. Create a model `ini` file](#2-create-a-model-ini-file)
+* [3. Run with default report style](#1-enable-event-trace)
+* [4. Run with readable report style](#1-enable-event-trace)
 
 
 #### 1. Enable event trace
@@ -42,7 +45,7 @@ Rebuild the Release version of RiskPaths.
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
 
-#### Step 2: Create a model `ini` file.
+#### 2. Create a model `ini` file
 
 In the same folder as the RiskPaths executable, create a file named `Example.ini` with contents as follows:
 
@@ -54,7 +57,7 @@ TraceToFile = true
 SimulationCases = 5
 ```
 
-#### Step 3: Run with default report style (modgen).
+#### 3. Run with default report style
 
 From a command prompt, change the current directory to the directory of the RiskPaths executable, then type
 ```
@@ -81,9 +84,10 @@ Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=1.000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
+...
 ```
 
-#### Step 4: Run with readable report style
+#### 4. Run with readable report style
 
 Add a new section `[EventTrace]` to `TraceOptions.ini` as follows:
 
@@ -125,9 +129,10 @@ The trace file `RiskPaths.trace.txt` should now look like this:
      2.000000   EVENT(SS) ***** 00000001 Person.self_scheduling_int(age) (age=2.000000)
      2.000000          3.000000 00000001     Person.self_scheduling_int(age)
      2.000000        100.000000 00000001     Person.timeDeathEvent
+...
 ```
 
-#### Step 5: Run RiskPaths with EventTrace filters
+#### 5. Run with EventTrace options
 
 Change `Example.ini` 
 
