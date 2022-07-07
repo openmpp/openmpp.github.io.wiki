@@ -18,6 +18,7 @@ http://localhost:4040/api/service/state
 ```
 {
   "IsJobControl": true,
+  "UpdateDateTime": "2022-07-05 22:12:31.408",
   "Queue": [],
   "Active": [
     {
