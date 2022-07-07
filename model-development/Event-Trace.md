@@ -7,21 +7,19 @@ This topic describes a model developer feature which reports on the evolution of
 * [Test Models](test-models)
 
 #### Topic contents
-* [Introduction](#introduction) 
+* [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with event trace capability
-* [Worked example](#worked-example) The quick start is continued to probe model entities
-* [EventTrace filters](#trace-output) EventTrace filters
-* [Trace file options](#trace-file-options) Trace file options
+* [Worked example](#worked-example) The quick start is continued with illustrations of filters
+* [Trace file control options](#trace-file-control-options) `OpenM` options to specify trace file name, etc.
+* [Toggle event trace globally in model code](#control-event-trace-in-model-code) An advanced topic 
 
-### Introduction
+### Introduction and outline
+
+
 
 The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.
 
-The quick start is continued in a [worked example](#worked-example) which illustrates how to use EventTrace options to probe a simulation.
-
-WIP:
-
-Mention and link to model run options wiki topic.
+The quick start is continued in a [worked example](#worked-example) which illustrates how to use `EventTrace` options to probe a simulation.  All avaiable options are described and illustrated.
 
 [[back to topic contents]](#topic-contents)
 
@@ -548,7 +546,7 @@ Perusing the RiskPaths code reveals that this self-scheduling attribute is assig
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
 
-### Trace file options
+### Trace file control options
 
 A number of `OpenM` options control if, how, and where the trace file is produced.
 The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
@@ -575,5 +573,23 @@ The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
 ; TraceNoMsgTime     = true       ; if true then do not prefix trace messages with date-time
 ; TraceRank          = false      ; if true then prefix trace messages with MPI process rank
 ```
+
+[[back to topic contents]](#topic-contents)
+
+### Toggle event trace globally in model code
+
+Event trace can be toggled off or on globally from model code provided the model was built with event trace capability.
+The API consists of the two functions
+
+```cpp
+void StartEventTrace(void);
+void StopEventTrace(void);
+```
+
+These functions toggle on/off an additional restriction to the filters described in this topic. 
+
+This can be useful in situations where the filtering functionality described in this topic is insufficient.
+For example, a rare condition in model code can toggle event trace on to identify `event_id` subject to the condition, for subsequent probes.
+Event trace is globally on at the beginning of a run, so an initial call to `StopEventTrace` at the beginning of a run (or case) is required for a subsequent call to `StartEventTrace` to have any effect.
 
 [[back to topic contents]](#topic-contents)
