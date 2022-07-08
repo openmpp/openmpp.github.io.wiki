@@ -55,7 +55,7 @@ http://localhost:4040/api/service/state
       "ModelName": "OncoSimX-allcancers",
       "ModelDigest": "30ae376378c9c59913c7f81fdf9182d6",
       "RunStamp": "2022_06_30_23_25_59_458",
-      "Status": "success"
+      "JobStatus": "success"
     }
   ]
 }
