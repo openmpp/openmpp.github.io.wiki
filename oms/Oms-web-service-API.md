@@ -408,6 +408,15 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET web-service state](Oms-API-GET-service-state)
     GET /api/service/state
 
+#### [GET state of active model run job](Oms-API-GET-job-active-state)
+    GET /api/service/job/active/:job
+
+#### [GET state of model run job from queue](Oms-API-GET-job-queue-state)
+    GET /api/service/job/queue/:job
+
+#### [GET state of model run job from history](Oms-API-GET-job-history-state)
+    GET /api/service/job/history/:job
+
 #### [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
     POST /api/admin/all-models/refresh
 
