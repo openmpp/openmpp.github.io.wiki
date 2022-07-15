@@ -14,21 +14,21 @@ GET /api/service/job/history/:job
 
 **Arguments:**
 ```
-:job - (required) model run job key
+:job - (required) model run submission time stamp or job key
 ```
-Job key consist is a concatenation of job submission timestamp and oms web-service instanstance name enclosed into curly brackets.
+Job key consist of job submission timestamp and optional oms web-service instantance name concatenated by `-#-`.
 
 
 Call examples:
 ```
-http://localhost:4040/api/service/job/history/2022_07_05_19_55_38_626{_4040}
-http://localhost:4040/api/service/job/history/2022_07_05_19_55_38_626%7B_4040%7D
+http://localhost:4040/api/service/job/history/2022_07_05_19_55_38_626
+http://localhost:4040/api/service/job/history/2022_07_05_19_55_38_626-%23-_4040
 ```
 
 **Example:**
 ```
 {
-  "JobKey": "2022_07_07_15_01_04_557{_4040}",
+  "JobKey": "2022_07_07_15_01_04_557-#-_4040",
   "JobStatus": "success",
   "SubmitStamp": "2022_07_07_15_01_04_557",
   "ModelName": "RiskPaths",
@@ -122,7 +122,7 @@ http://localhost:4040/api/service/job/history/2022_07_05_19_55_38_626%7B_4040%7D
 **Example: empty response if model run job not found on server**
 ```
 {
-  "JobKey": "2022_07_08_22_36_46_123{_4040}",
+  "JobKey": "2022_07_08_22_36_46_123-#-_4040",
   "JobStatus": "",
   "SubmitStamp": "",
   "ModelName": "",
