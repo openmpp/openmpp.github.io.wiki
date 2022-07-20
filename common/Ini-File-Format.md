@@ -4,7 +4,7 @@ OpenM++ components can use ini files to specify options.
 This topic describes how these ini files are structured.
 
 #### Related topics
-* [model run ini file](model-run-ini-file) options](Model-Run-Options-and-ini-file#openm-ini-file-run-options)
+* [model run ini file options](Model-Run-Options-and-ini-file#openm-ini-file-run-options)
 * [omc ini file options](Omc-Run-Options#omc-ini-file-options)
 
 
