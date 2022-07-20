@@ -417,6 +417,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET state of model run job from history](Oms-API-GET-job-history-state)
     GET /api/service/job/history/:job
 
+#### [PUT model run job into other queue position](Oms-API-PUT-job-queue-position)
+    PUT /api/service/job/move/:pos/:job
+
 #### [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
     POST /api/admin/all-models/refresh
 
