@@ -9,7 +9,7 @@ This method return web-service state, including model run state.
 GET /api/service/state
 ```
 
-Call examples:
+**Call examples:**
 ```
 http://localhost:4040/api/service/state
 ```
@@ -19,6 +19,7 @@ http://localhost:4040/api/service/state
 {
   "IsJobControl": true,
   "UpdateDateTime": "2022-07-05 22:12:31.408",
+  "IsPaused": false,
   "Queue": [],
   "Active": [
     {

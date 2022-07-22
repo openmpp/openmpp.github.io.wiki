@@ -18,8 +18,7 @@ GET /api/service/job/history/:job
 ```
 Job key consist of job submission timestamp and optional oms web-service instantance name concatenated by `-#-`.
 
-
-Call examples:
+**Call examples:**
 ```
 http://localhost:4040/api/service/job/history/2022_07_05_19_55_38_626
 http://localhost:4040/api/service/job/history/2022_07_05_19_55_38_626-%23-_4040

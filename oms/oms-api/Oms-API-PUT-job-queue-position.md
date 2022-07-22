@@ -18,10 +18,9 @@ Zero position is a top of the queue, if `pos` is negative it is treated as zero.
 :job - (required) model run submission time stamp or job key
 ```
 Job key consist of job submission timestamp and optional oms web-service instantance name concatenated by `-#-`.
-If 
 
 
-Call examples:
+**Call examples:**
 ```
 curl -v -X PUT http://localhost:4040/api/service/job/move/99/2022_07_05_19_55_38_111
 curl -v -X PUT http://localhost:4040/api/service/job/move/0/2022_07_05_19_55_38_444-%23-_4040

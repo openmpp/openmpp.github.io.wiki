@@ -9,7 +9,7 @@ This method return web-service configuration and environment variables which nam
 GET /api/service/config
 ```
 
-Call examples:
+**Call examples:**
 ```
 http://localhost:4040/api/service/config
 ```
