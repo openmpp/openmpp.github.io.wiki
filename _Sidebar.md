@@ -237,6 +237,11 @@
 	
 * [GET web-service configuration](Oms-API-GET-service-config)
 * [GET web-service state](Oms-API-GET-service-state)
+* [GET state of active model run job](Oms-API-GET-job-active-state)
+* [GET state of model run job from queue](Oms-API-GET-job-queue-state)
+* [GET state of model run job from history](Oms-API-GET-job-history-state)
+* [PUT model run job into other queue position](Oms-API-PUT-job-queue-position)
 * [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 * [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
+* [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
 * [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)

@@ -9,7 +9,7 @@ This method return web-service state, including model run state.
 GET /api/service/state
 ```
 
-Call examples:
+**Call examples:**
 ```
 http://localhost:4040/api/service/state
 ```
@@ -19,10 +19,11 @@ http://localhost:4040/api/service/state
 {
   "IsJobControl": true,
   "UpdateDateTime": "2022-07-05 22:12:31.408",
+  "IsPaused": false,
   "Queue": [],
   "Active": [
     {
-      "JobKey": "2022_07_01_20_54_38_244{_4040}",
+      "JobKey": "2022_07_01_20_54_38_244-#-_4040",
       "SubmitStamp": "2022_07_01_20_54_38_244",
       "Pid": 0,
       "CmdPath": "",
@@ -50,12 +51,12 @@ http://localhost:4040/api/service/state
   ],
   "History": [
     {
-      "JobKey": "2022_06_30_23_25_59_448{_4040}",
+      "JobKey": "2022_06_30_23_25_59_448-#-_4040",
       "SubmitStamp": "2022_06_30_23_25_59_448",
       "ModelName": "OncoSimX-allcancers",
       "ModelDigest": "30ae376378c9c59913c7f81fdf9182d6",
       "RunStamp": "2022_06_30_23_25_59_458",
-      "Status": "success"
+      "JobStatus": "success"
     }
   ]
 }
