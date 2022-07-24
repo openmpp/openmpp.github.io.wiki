@@ -5,6 +5,7 @@ This topic describes a model developer feature which reports on the evolution of
 #### Related topics
 * [Model Code](model-code)
 * [Test Models](test-models)
+* [Event Trace (new)](event-trace-new)
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
