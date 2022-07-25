@@ -622,14 +622,14 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 
   | Column  | Description
 --|---------|------------
-1 |Time     | The global time.
-2 |Entity   | The type of entity which produced the entry.
-3 |Age      | The age of the entity when it generated output the entry.
-4 |Id       | The `entity_id` of the entity which output the entry.
-5 |Trace    | The kind of entry, e.g. `EVENT` signifies a line reporting an event occurrence
-6 |Value    | A value associated with the entry, e.g. the current value of an attribute.
-7 |Name     | A name asoicated with the entry, e.g. the name of an event.
-8 |Remarks  | Additional information on the entry, e.g. the initial age and time of an entity which has entered the simulation.
+1 |Time     | The global time when the message was produced.
+2 |Entity   | The type of entity which produced the message, e.g. `Person`.
+3 |Age      | The age of the entity when it generated the message.
+4 |Id       | The `entity_id` of the entity which generated the message.
+5 |Trace    | The message kind, e.g. `EVENT` signifies a message for an event occurrence.
+6 |Value    | A value associated with the message, e.g. the current value of an attribute.
+7 |Name     | A name associated with the message, e.g. the name of an event or an attribute.
+8 |Remarks  | Additional information about the message, e.g. the value of the attribute before it changed.
 
 
 [[back to topic contents]](#topic-contents)
@@ -638,19 +638,19 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 
 An event trace message
 
-Kind of message           | Trace   | Value column | Name column | Remarks column
+Kind of message           | Trace column   | Value column | Name column | Remarks column
 --------------------------|---------|----------------|-------------|---------------
 Event occurrence          | EVENT   |                | Event name  | 
 Event future time         | queued  | future time | Event time function |  
 Entity enters simulation  | ENTER   |             |             | Initial values of time and age when the entity enters the simulation.
 Entity exits simulation   | EXIT    |             |             |
-Attribute (initial value) | attr    | initial value | attribute name |
-Attribute (changed value) | attr    | current value | attribute name | Value of the attribute before the change
-Link (initial value)      | link    | `entity_id` or `nullptr` | link name | Initial value of link when the entity enters the simulation
-link (change)             | link    | `entity_id` or `nullptr` | link name | Value of link before the change
-multilink (initial)       | multi   |             | multilink name | List of all `entity_id` in the multilink when the entity enters the simulation
-multilink (add)           | multi++ | `entity_id` of added entity |  List of all `entity_id` in the multilink
-multilink (remove)        | multi-- | `entity_id` of removed entity | List of all `entity_id` in the multilink
+Attribute - initial       | attr    | initial value | attribute name |
+Attribute - change        | attr    | current value | attribute name | Value of the attribute before the change
+Link - initial            | link    | `entity_id` or `nullptr` | link name | Initial value of link when the entity enters the simulation
+link - change             | link    | `entity_id` or `nullptr` | link name | Value of link before the change
+multilink - initial       | multi   |             | multilink name | List of `entity_id` currenlty in the multilink
+multilink - add           | multi++ | `entity_id` of added entity | multilink name |  List of `entity_id` currently in the multilink
+multilink - remove        | multi-- | `entity_id` of removed entity | multilink name | List of `entity_id` currenlty in the multilink
 
 [[back to topic contents]](#topic-contents)
 
@@ -658,11 +658,11 @@ multilink (remove)        | multi-- | `entity_id` of removed entity | List of al
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
-ReportStyle                    | string | modgen | Must be either `readable` or `modgen`.
-ShowEvents                     | yes/no | yes | Shows message when a normal event occurs
-ShowQueuedEvents               | yes/no | no | Shows message for the scheduled time of a future event
-ShowQueuedSelfSchedulingEvents | yes/no | no | Shows message for the scheduled time of a future self-scheduling event
-ShowQueuedJustChanges          | yes/no | yes | Suppress message for a future event if the time did not change
+ReportStyle                    | string | `modgen` | Must be either `readable` or `modgen`.
+ShowEvents                     | yes/no | yes | Passes/blocks event occurrence message
+ShowQueuedEvents               | yes/no | no | Passes/blocks future normal event time message
+ShowQueuedSelfSchedulingEvents | yes/no | no | Passes/blocks future self-scheduling event time message
+ShowQueuedUnchanged            | yes/no | no | Passes/blocks future event time message if time did not change
 ShowEnterSimulation            | yes/no | yes | Show messages when an entity enters the simulation.  The remarks column shows the initial value of age and time when the entity enters the simulation.
 ShowExitSimulation             | yes/no | yes | Show messages when an entity leaves the simulation
 ShowSelfSchedulingEvents       | yes/no | no | Show events related to self-scheduling attributes such as `self_scheduling_int(age)`
