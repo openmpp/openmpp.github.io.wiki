@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Event Trace**
 
-This topic describes a model developer feature which reports on the evolution of individual entities during a simulation.
+This topic describes a model developer feature which reports the evolution of individual entities during a simulation.
  
 #### Related topics
 * [Model Code](model-code)
@@ -9,12 +9,14 @@ This topic describes a model developer feature which reports on the evolution of
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with event trace capability
-* [Worked example 1](#worked-example-1) Illustrations of filters
+* [Worked example 1](#worked-example-1) Filter illustrations
 * [Worked example 2](#worked-example-2) Tracing attributes
 * [Worked example 3](#worked-example-3) Tracing links and multilinks
+* [General information](#general-information) General information
 * [Event trace style](#event-trace-style) The `modgen` and `readable` report styles
 * [Event trace columns](#event-trace-columns) The seven columns of event trace output
-* [Event trace entries](#event-trace-entries) The entries (rows) of event trace output
+* [Event trace messages](#event-trace-messages) The different kinds of messages in event trace output
+* [Event trace options](#event-trace-options) Reference to all event trace options
 * [Trace file options](#trace-file-options) Run options to specify trace file name, etc.
 * [Trace file API](#trace-file-api) How to toggle trace output from model code
 
@@ -23,7 +25,7 @@ This topic describes a model developer feature which reports on the evolution of
 Event trace functionality allows a model developer to probe the simulation of individual entities or groups of entities in detail.
 This can help to understand a model, to verify that it is working as intended, and to probe anomalies.
 
-The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.
+[Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
 The quick start is continued in a [worked example](#worked-example) which illustrates how to use `EventTrace` options to probe results.  All available options are described and illustrated.
 
@@ -36,8 +38,8 @@ This can sometimes be useful to filter event trace output in situations where ev
 
 ### Quick start
 
-This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution. It also documents some event trace features.
-Note that by default a model is not built with event trace functionality, and without the functionality enabled the examples in this topic will not work.
+This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution. 
+By default a model is not built with event trace functionality, and without the functionality enabled the examples in this topic will not work.
 
 The subtopic contains the following sections.
 
@@ -52,7 +54,7 @@ The subtopic contains the following sections.
 
 #### 1. Build model with event trace capability
 
-Open the model source code file `RiskPaths/code/TraceOptions.mpp` and change the `event_trace` option to `on`:
+Edit the model source code file `RiskPaths/code/TraceOptions.mpp` to change the `event_trace` option from `off` to `on`:
 
 ```
 options event_trace = on;
@@ -61,14 +63,6 @@ options event_trace = on;
 Build the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
-
-A model  built with event trace capability can be run repeatedly with different trace options with no need to rebuild.
-
-A model with event trace is intended for model development, not production.  It will emit the following warning whenever it is run:
-
-```
-Warning : possible performance impact - model built with event_trace = on
-```
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -83,11 +77,11 @@ TraceToFile = true
 
 [Parameter]
 SimulationCases = 5
+
+[EventTrace]
+ReportStyle = readable
 ```
 
-Setting `TraceToFile` to `true` enables output to the run's trace file, which is disabled by default.  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
-
-Event trace output can be voluminous with default settings, so the number of cases in the run was reduced in this example by setting the parameter `SimulationCases` to 5.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -107,7 +101,7 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 Then to run the model, do  
 `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-After the model runs the run trace file `RiskPaths.trace.txt` should be present in the same directory as the executable.  It looks like this:
+After the model runs the trace file `RiskPaths.trace.txt` should be present in the same directory as the executable.  It looks like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
@@ -570,6 +564,33 @@ Perusing the RiskPaths code reveals that this self-scheduling attribute is assig
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
 
+### General information
+
+A model  built with event trace capability can be run repeatedly with different trace options with no need to rebuild.
+
+A model with event trace is intended for model development, not production.  It will output the following warning to the log whenever it is run:
+
+```
+Warning : possible performance impact - model built with event_trace = on
+```
+
+Trace output is disabled by default when a model is run.
+Use `OpenM.TraceToFile` to enable it.
+
+```
+[OpenM]
+TraceToFile = true
+```
+
+Setting `TraceToFile` to `true` enables output to the run's trace file, which is disabled by default.  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
+
+Event trace output can be voluminous with default settings.
+
+Event trace messages are produced by active entities only occur when an event occurs and 
+
+
+[[back to topic contents]](#topic-contents)
+
 ### Event trace style
 
 
@@ -597,10 +618,66 @@ The [Test Models](#test-models) utility normalizes and transforms this style of 
 
 ### Event trace columns
 
+Each event trace message has 8 columns.  Columns 1 to 5 are always present, and columsn 6-8 may be empty, dependeing on the message.
+
+# | Column  | Description
+--|---------|------------
+1 |Time     | The global time.
+2 |Entity   | The type of entity which produced the entry.
+3 |Age      | The age of the entity when it generated output the entry.
+4 |Id       | The `entity_id` of the entity which output the entry.
+5 |Trace    | The kind of entry, e.g. `EVENT` signifies a line reporting an event occurrence
+6 |Value    | A value associated with the entry, e.g. the current value of an attribute.
+7 |Name     | A name asoicated with the entry, e.g. the name of an event.
+8 |Remarks  | Additional information on the entry, e.g. the initial age and time of an entity which has entered the simulation.
+
 
 [[back to topic contents]](#topic-contents)
 
-### Event trace entries
+### Event trace messages
+
+An event trace message
+
+Kind of message | Trace column | 
+----------------|--------------|
+Event occurrence | EVENT       |
+Event future time | queued |
+Entity enters simulation | ENTER |
+Entity exits simulation | EXIT
+Attribute (initial value) | attr |
+Attribute (changed value) | attr |
+Link attribute (initial value) | link |
+link attribute (change) | link |
+multilink (initial) | multi |
+multilink (add)     | multi++ |
+multilink (remove)  | multi-- |
+
+[[back to topic contents]](#topic-contents)
+
+### Event trace options
+
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+ReportStyle                    | `modgen` or `readable` | `modgen` | 
+ShowEvents                     | yes/no | yes | Shows message when a normal event occurs
+ShowQueuedEvents               | yes/no | no | Shows message for the scheduled time of a future event
+ShowQueuedSelfSchedulingEvents | yes/no | no | Shows message for the scheduled time of a future self-scheduling event
+ShowQueuedJustChanges          | yes/no | yes | Suppress message for a future event if the time did not change
+ShowEnterSimulation            | yes/no | yes | Show messages when an entity enters the simulation.  The remarks column shows the initial value of age and time when the entity enters the simulation.
+ShowExitSimulation             | yes/no | yes | Show messages when an entity leaves the simulation
+ShowSelfSchedulingEvents       | yes/no | no | Show events related to self-scheduling attributes such as `self_scheduling_int(age)`
+ShowAttributes                 | yes/no | no | Set to `yes` to enable messages about initial values and changes to attributes, links, and multilinks
+MinimumTime                    | floating point number | -inf | Only messages with global time >= this value will be shown.
+MaximumTime                    | floating point number | +inf | Only messages with global time <= this value will be shown.
+MinimumAge                     | floating point number | -inf | Only messages with entity age >= this value will be shown.
+MaximumAge                     | floating point number | +inf | Only messages with entity age <= this value will be shown.
+SelectedEntities               | comma separated list | empty | Each list element is an `entity_id`.  If the list is empty, messages are not restricted by `entity_id`.  Any final trailing comma is ignored.
+ShowLinkedEntities             | yes/no | no | Any entity with a link to a currently traced entity will be traced.
+SelectedEvents                 | comma separated list | empty | Each list element is an event name.  If the list is empty, messages are not restricted by event name.
+SelectedAttributes             | comma separated list | empty | If empty, no attribute messagtes are shown.  Ignored if `ShowAttributes` is `no`, or is `SelectAllAttributes` is `yes`.
+SelectAllAttributes            | yes/no  | no | If `yes`, ignores `SelectedAttributes` and outputs messages for all attributes.  Ignored if `ShowAttributes` is `no`.
+NameColumnWidth                | integer | 40 | The width of the name column (column 7)
+MaximumLines                   | integer | 100000 | A message is written to the trace saying that the line limit was exceeded.
 
 
 [[back to topic contents]](#topic-contents)
@@ -637,7 +714,7 @@ The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
 
 ### Trace file API
 
-Event trace can be toggled off or on globally from model code provided the model was built with event trace capability.
+Trace output can be toggled off or on globally from model code if the model was built with event trace capability.
 The API consists of the two functions
 
 ```cpp
