@@ -14,9 +14,8 @@ GET /api/service/job/active/:job
 
 **Arguments:**
 ```
-:job - (required) model run submission time stamp or job key
+:job - (required) model run submission time stamp
 ```
-Job key consist of job submission timestamp and optional oms web-service instantance name concatenated by `-#-`.
 
 **Call examples:**
 ```
@@ -27,9 +26,8 @@ http://localhost:4040/api/service/job/active/2022_07_08_22_36_46_203-%23-_4040
 **Example:**
 ```
 {
-  "JobKey": "2022_07_08_22_36_46_203-#-_4040",
-  "JobStatus": "",
   "SubmitStamp": "2022_07_08_22_36_46_203",
+  "JobStatus": "",
   "ModelName": "RiskPaths",
   "ModelDigest": "d90e1e9a49a06d972ecf1d50e684c62b",
   "RunStamp": "2022_07_08_22_36_46_214",
@@ -110,9 +108,8 @@ http://localhost:4040/api/service/job/active/2022_07_08_22_36_46_203-%23-_4040
 **Example: empty response if model run job not found on server**
 ```
 {
-  "JobKey": "2022_07_08_22_36_46_123-#-_4040",
+  "SubmitStamp": "2022_07_08_22_36_46_123",
   "JobStatus": "",
-  "SubmitStamp": "",
   "ModelName": "",
   "ModelDigest": "",
   "RunStamp": "",
