@@ -9,17 +9,21 @@ This topic describes a model developer feature which reports on the evolution of
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with event trace capability
-* [Worked example](#worked-example) The quick start is continued with illustrations of filters
-* [Trace file control options](#trace-file-control-options) `OpenM` options to specify trace file name, etc.
-* [Toggle event trace globally in model code](#control-event-trace-in-model-code) An advanced topic 
+* [Worked example 1](#worked-example-1) Illustrations of filters
+* [Worked example 2](#worked-example-2) Tracing attributes
+* [Worked example 3](#worked-example-3) Tracing links and multilinks
+* [Event trace style](#event-trace-style) The `modgen` and `readable` report styles
+* [Event trace columns](#event-trace-columns) The seven columns of event trace output
+* [Event trace entries](#event-trace-entries) The entries (rows) of event trace output
+* [Trace file options](#trace-file-options) Run options to specify trace file name, etc.
+* [Trace file API](#trace-file-api) How to toggle trace output from model code
 
 ### Introduction and outline
 
 Event trace functionality allows a model developer to probe the simulation of individual entities or groups of entities in detail.
-This can be useful to verify that the model is working as intended, or to probe anomalies.
+This can help to understand a model, to verify that it is working as intended, and to probe anomalies.
 
-
-The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.  It is illustrated with worked examples.
+The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.
 
 The quick start is continued in a [worked example](#worked-example) which illustrates how to use `EventTrace` options to probe results.  All available options are described and illustrated.
 
@@ -54,7 +58,7 @@ Open the model source code file `RiskPaths/code/TraceOptions.mpp` and change the
 options event_trace = on;
 ```
 
-Rebuild the Release version of RiskPaths.  
+Build the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
 
@@ -71,7 +75,7 @@ Warning : possible performance impact - model built with event_trace = on
 
 #### 2. Create model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable, create a file named `Example.ini` with thye following content:
+In the same folder as the RiskPaths executable, create a file named `Example.ini` with the following content:
 
 ```
 [OpenM]
@@ -81,9 +85,9 @@ TraceToFile = true
 SimulationCases = 5
 ```
 
-Setting `TraceToFile` to `true` enables output to the run's trace file, which is disabled by default with no trace file produced.  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
+Setting `TraceToFile` to `true` enables output to the run's trace file, which is disabled by default.  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
 
-Event trace output can be voluminous with default settings, so the number of cases in the run was reduced in this example by setting `SimulationCases` to 5.
+Event trace output can be voluminous with default settings, so the number of cases in the run was reduced in this example by setting the parameter `SimulationCases` to 5.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -95,7 +99,7 @@ From a command prompt, change the current directory to the directory of the Risk
 RiskPaths -ini Example.ini
 ```
 
-In Windows, you can run the Release version of RiskPaths from inside Visual Studio with the following settings:  
+In Windows you can run the Release version of RiskPaths from inside Visual Studio with the following settings:  
 `Solution Configurations` to `Release`  
 `Solution Platforms` to `x64`   
 `Project Properties > Configuration Properties > Debugging > Command Arguments` to `-ini Example.ini`  
@@ -103,24 +107,37 @@ In Windows, you can run the Release version of RiskPaths from inside Visual Stud
 Then to run the model, do  
 `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-The run trace file `RiskPaths.trace.txt` should now be present in the same directory as the executable.  It is in the `modgen` trace report style and looks like this:
-```
-Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
-Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnion1DissolutionEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnion1FormationEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnion2DissolutionEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnion2FormationEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnionPeriod2Event - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=1.000000000000000
-Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
-Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000000
-Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
-...
-```
+After the model runs the run trace file `RiskPaths.trace.txt` should be present in the same directory as the executable.  It looks like this:
 
-The default report style is `modgen` for consistency with the Modgen version of x-compatible models.
-The [Test Models](#test-models) utility normalizes and transforms this style of event trace output to probe changes in the simulation at a micro level if a trace file is output by a model.
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1 ENTER          ========== ==========               initial time=0.000000,age=0.000000
+    24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent
+    26.537813   Person  26.537813        1   EVENT                   FirstPregEvent      
+    27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000        1   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        1 EXIT           ========== ==========          
+         -inf   Person   0.000000        2 ENTER          ========== ==========               initial time=0.000000,age=0.000000
+    22.052373   Person  22.052373        2   EVENT                   Union1FormationEvent
+    24.678078   Person  24.678078        2   EVENT                   FirstPregEvent      
+    25.052373   Person  25.052373        2   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000        2   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        2 EXIT           ========== ==========          
+         -inf   Person   0.000000        3 ENTER          ========== ==========               initial time=0.000000,age=0.000000
+    17.050111   Person  17.050111        3   EVENT                   Union1FormationEvent
+    20.024665   Person  20.024665        3   EVENT                   FirstPregEvent      
+    20.050111   Person  20.050111        3   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000        3   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        3 EXIT           ========== ==========          
+         -inf   Person   0.000000        4 ENTER          ========== ==========               initial time=0.000000,age=0.000000
+    17.410717   Person  17.410717        4   EVENT                   FirstPregEvent      
+   100.000000   Person 100.000000        4   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        4 EXIT           ========== ==========          
+         -inf   Person   0.000000        5 ENTER          ========== ==========               initial time=0.000000,age=0.000000
+    24.157739   Person  24.157739        5   EVENT                   FirstPregEvent      
+   100.000000   Person 100.000000        5   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        5 EXIT           ========== ==========          
+```
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -553,7 +570,42 @@ Perusing the RiskPaths code reveals that this self-scheduling attribute is assig
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
 
-### Trace file control options
+### Event trace style
+
+
+It is in the `modgen` trace report style and looks like this:
+```
+Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
+Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnion1DissolutionEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnion1FormationEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnion2DissolutionEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnion2FormationEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnionPeriod2Event - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=1.000000000000000
+Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
+Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000000
+Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
+...
+```
+
+The default report style is `modgen` for consistency with the Modgen version of x-compatible models.
+The [Test Models](#test-models) utility normalizes and transforms this style of event trace output to probe changes in the simulation at a micro level if a trace file is output by a model.
+
+
+[[back to topic contents]](#topic-contents)
+
+### Event trace columns
+
+
+[[back to topic contents]](#topic-contents)
+
+### Event trace entries
+
+
+[[back to topic contents]](#topic-contents)
+
+### Trace file options
 
 A number of `OpenM` options control if, how, and where the trace file is produced.
 The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
@@ -583,7 +635,7 @@ The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
 
 [[back to topic contents]](#topic-contents)
 
-### Toggle event trace globally in model code
+### Trace file API
 
 Event trace can be toggled off or on globally from model code provided the model was built with event trace capability.
 The API consists of the two functions
