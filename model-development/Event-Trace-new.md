@@ -15,18 +15,25 @@ This topic describes a model developer feature which reports on the evolution of
 
 ### Introduction and outline
 
+Event trace functionality allows a model developer to probe the simulation of individual entities or groups of entities in detail.
+This can be useful to verify that the model is working as intended, or to probe anomalies.
 
 
-The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.
+The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.  It is illustrated with worked examples.
 
-The quick start is continued in a [worked example](#worked-example) which illustrates how to use `EventTrace` options to probe a simulation.  All avaiable options are described and illustrated.
+The quick start is continued in a [worked example](#worked-example) which illustrates how to use `EventTrace` options to probe results.  All available options are described and illustrated.
+
+Event trace output uses the trace file, a file which can be used for text-based model output.  For convenience, options which enable and control the trace file are reprduced in the subtopic [Trace file control options](#trace-file-control-options).
+
+The subtopic [Toggle event trace globally in model code](#control-event-trace-in-model-code) describes an API which enables fine code-based control on event trace output from model code.
+This can sometimes be useful to filter event trace output in situations where event trace  filtering capability is insufficient.
 
 [[back to topic contents]](#topic-contents)
 
 ### Quick start
 
-This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution.
-This quick start section also documents some event trace features.
+This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution. It also documents some event trace features.
+Note that by default a model is not built with event trace functionality, and without the functionality enabled the examples in this topic will not work.
 
 The subtopic contains the following sections.
 
