@@ -626,10 +626,10 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 2 |Entity   | The type of entity which produced the message, e.g. `Person`.
 3 |Age      | The age of the entity when it produced the message.
 4 |Id       | The `entity_id` of the entity which produced the message.
-5 |Trace    | The message kind, e.g. `EVENT` is a message for event occurrence.
+5 |Trace    | Indicates the kind of message, e.g. `EVENT` is a message for event occurrence.
 6 |Value    | A value associated with the message, e.g. the current value of the attribute.
 7 |Name     | A name associated with the message, e.g. the name of the event or attribute.
-8 |Remarks  | Additional information for the message, e.g. the value of the attribute before it changed.
+8 |Remarks  | Additional information, e.g. the value of the attribute before it changed.
 
 
 [[back to topic contents]](#topic-contents)
@@ -638,19 +638,19 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 
 An event trace message
 
-Kind of message           | Trace column   | Value column | Name column | Remarks column
+Kind of message           | Trace (column 5) | Value (column 6) | Name (column 7) | Remarks (column 8)
 --------------------------|---------|----------------|-------------|---------------
 Event occurrence          | `EVENT`   |                | Event name  | 
 Event future time         | `queued`  | future time | Event time function |  
 Entity enters simulation  | `ENTER`   |             |             | Initial values of time and age.
 Entity exits simulation   | `EXIT`    |             |             |
-Attribute - initial       | `attr`    | initial value | attribute name |
+Attribute - initial       | `attr`    | initial value | attribute name | 
 Attribute - change        | `attr`    | current value | attribute name | Value of the attribute before the change
-Link - initial            | `link`    | `entity_id` or `nullptr` | link name | Initial value of link when the entity enters the simulation
-link - change             | `link`    | `entity_id` or `nullptr` | link name | Value of link before the change
-multilink - initial       | `multi`   |             | multilink name | List of all `entity_id` in the multilink
-multilink - add           | `multi++` | `entity_id` of added entity | multilink name |  List of all `entity_id` in the multilink
-multilink - remove        | `multi--` | `entity_id` of removed entity | multilink name | List of all `entity_id` in the multilink
+Link - initial            | `link`    | `entity_id` or `nullptr` | link name | 
+Link - change             | `link`    | `entity_id` or `nullptr` | link name | Value of link before the change
+Multilink - initial       | `multi`   |             | multilink name | List of all `entity_id` in the multilink
+Multilink - add           | `multi++` | `entity_id` of added entity | multilink name |  List of all `entity_id` in the multilink
+Multilink - remove        | `multi--` | `entity_id` of removed entity | multilink name | List of all `entity_id` in the multilink
 
 [[back to topic contents]](#topic-contents)
 
