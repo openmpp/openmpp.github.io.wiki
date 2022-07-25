@@ -620,7 +620,7 @@ The [Test Models](#test-models) utility normalizes and transforms this style of 
 
 Each event trace message has 8 columns.  Columns 1 to 5 are always present, and columsn 6-8 may be empty, dependeing on the message.
 
-# | Column  | Description
+  | Column  | Description
 --|---------|------------
 1 |Time     | The global time.
 2 |Entity   | The type of entity which produced the entry.
@@ -658,7 +658,7 @@ multilink (remove)  | multi-- |
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
-ReportStyle                    | `modgen` or `readable` | `modgen` | 
+ReportStyle                    | string | modgen | Must be either `readable` or `modgen`.
 ShowEvents                     | yes/no | yes | Shows message when a normal event occurs
 ShowQueuedEvents               | yes/no | no | Shows message for the scheduled time of a future event
 ShowQueuedSelfSchedulingEvents | yes/no | no | Shows message for the scheduled time of a future self-scheduling event
@@ -673,8 +673,8 @@ MinimumAge                     | floating point number | -inf | Only messages wi
 MaximumAge                     | floating point number | +inf | Only messages with entity age <= this value will be shown.
 SelectedEntities               | comma separated list | empty | Each list element is an `entity_id`.  If the list is empty, messages are not restricted by `entity_id`.  Any final trailing comma is ignored.
 ShowLinkedEntities             | yes/no | no | Any entity with a link to a currently traced entity will be traced.
-SelectedEvents                 | comma separated list | empty | Each list element is an event name.  If the list is empty, messages are not restricted by event name.
-SelectedAttributes             | comma separated list | empty | If empty, no attribute messagtes are shown.  Ignored if `ShowAttributes` is `no`, or is `SelectAllAttributes` is `yes`.
+SelectedEvents                 | comma separated list | empty | Restrict event messages to event names in this list. If the list is empty, messages are not restricted by event name.
+SelectedAttributes             | comma separated list | empty | If empty, attribute messages are not shown.  Ignored if `ShowAttributes` is `no`, or if `SelectAllAttributes` is `yes`.
 SelectAllAttributes            | yes/no  | no | If `yes`, ignores `SelectedAttributes` and outputs messages for all attributes.  Ignored if `ShowAttributes` is `no`.
 NameColumnWidth                | integer | 40 | The width of the name column (column 7)
 MaximumLines                   | integer | 100000 | A message is written to the trace saying that the line limit was exceeded.
