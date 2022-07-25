@@ -638,19 +638,19 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 
 An event trace message
 
-Kind of message | Trace column | 
-----------------|--------------|
-Event occurrence | EVENT       |
-Event future time | queued |
-Entity enters simulation | ENTER |
-Entity exits simulation | EXIT
-Attribute (initial value) | attr |
-Attribute (changed value) | attr |
-Link attribute (initial value) | link |
-link attribute (change) | link |
-multilink (initial) | multi |
-multilink (add)     | multi++ |
-multilink (remove)  | multi-- |
+Kind of message           | Trace   | Value column | Name column | Remarks column
+--------------------------|---------|----------------|-------------|---------------
+Event occurrence          | EVENT   |                | Event name  | 
+Event future time         | queued  | future time | Event time function |  
+Entity enters simulation  | ENTER   |             |             | Initial values of time and age when the entity enters the simulation.
+Entity exits simulation   | EXIT    |             |             |
+Attribute (initial value) | attr    | initial value | attribute name |
+Attribute (changed value) | attr    | current value | attribute name | Value of the attribute before the change
+Link (initial value)      | link    | `entity_id` or `nullptr` | link name | Initial value of link when the entity enters the simulation
+link (change)             | link    | `entity_id` or `nullptr` | link name | Value of link before the change
+multilink (initial)       | multi   |             | multilink name | List of all `entity_id` in the multilink when the entity enters the simulation
+multilink (add)           | multi++ | `entity_id` of added entity |  List of all `entity_id` in the multilink
+multilink (remove)        | multi-- | `entity_id` of removed entity | List of all `entity_id` in the multilink
 
 [[back to topic contents]](#topic-contents)
 
