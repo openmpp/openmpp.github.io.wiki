@@ -618,9 +618,9 @@ The [Test Models](#test-models) utility normalizes and transforms this style of 
 
 ### Event trace columns
 
-Each event trace message has 8 columns.  Columns 1 to 5 are always present, and columsn 6-8 may be empty, dependeing on the message.
+Each event trace message has 8 columns.  Columns 1 to 5 are always present, and columns 6-8 may be empty, depending on the message.
 
-  | Column  | Description
+ Column number | Column header | Description
 --|---------|------------
 1 |Time     | The global time when the message was produced.
 2 |Entity   | The type of entity which produced the message, e.g. `Person`.
@@ -640,17 +640,17 @@ An event trace message
 
 Kind of message           | Trace column   | Value column | Name column | Remarks column
 --------------------------|---------|----------------|-------------|---------------
-Event occurrence          | EVENT   |                | Event name  | 
-Event future time         | queued  | future time | Event time function |  
-Entity enters simulation  | ENTER   |             |             | Initial values of time and age when the entity enters the simulation.
-Entity exits simulation   | EXIT    |             |             |
-Attribute - initial       | attr    | initial value | attribute name |
-Attribute - change        | attr    | current value | attribute name | Value of the attribute before the change
-Link - initial            | link    | `entity_id` or `nullptr` | link name | Initial value of link when the entity enters the simulation
-link - change             | link    | `entity_id` or `nullptr` | link name | Value of link before the change
-multilink - initial       | multi   |             | multilink name | List of `entity_id` currenlty in the multilink
-multilink - add           | multi++ | `entity_id` of added entity | multilink name |  List of `entity_id` currently in the multilink
-multilink - remove        | multi-- | `entity_id` of removed entity | multilink name | List of `entity_id` currenlty in the multilink
+Event occurrence          | `EVENT`   |                | Event name  | 
+Event future time         | `queued`  | future time | Event time function |  
+Entity enters simulation  | `ENTER`   |             |             | Initial values of time and age.
+Entity exits simulation   | `EXIT`    |             |             |
+Attribute - initial       | `attr`    | initial value | attribute name |
+Attribute - change        | `attr`    | current value | attribute name | Value of the attribute before the change
+Link - initial            | `link`    | `entity_id` or `nullptr` | link name | Initial value of link when the entity enters the simulation
+link - change             | `link`    | `entity_id` or `nullptr` | link name | Value of link before the change
+multilink - initial       | `multi`   |             | multilink name | List of all `entity_id` in the multilink
+multilink - add           | `multi++` | `entity_id` of added entity | multilink name |  List of all `entity_id` in the multilink
+multilink - remove        | `multi--` | `entity_id` of removed entity | multilink name | List of all `entity_id` in the multilink
 
 [[back to topic contents]](#topic-contents)
 
