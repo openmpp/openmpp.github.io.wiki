@@ -624,12 +624,12 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 --|---------|------------
 1 |Time     | The global time when the message was produced.
 2 |Entity   | The type of entity which produced the message, e.g. `Person`.
-3 |Age      | The age of the entity when it generated the message.
-4 |Id       | The `entity_id` of the entity which generated the message.
-5 |Trace    | The message kind, e.g. `EVENT` signifies a message for an event occurrence.
-6 |Value    | A value associated with the message, e.g. the current value of an attribute.
-7 |Name     | A name associated with the message, e.g. the name of an event or an attribute.
-8 |Remarks  | Additional information about the message, e.g. the value of the attribute before it changed.
+3 |Age      | The age of the entity when it produced the message.
+4 |Id       | The `entity_id` of the entity which produced the message.
+5 |Trace    | The message kind, e.g. `EVENT` is a message for event occurrence.
+6 |Value    | A value associated with the message, e.g. the current value of the attribute.
+7 |Name     | A name associated with the message, e.g. the name of the event or attribute.
+8 |Remarks  | Additional information for the message, e.g. the value of the attribute before it changed.
 
 
 [[back to topic contents]](#topic-contents)
@@ -677,7 +677,7 @@ SelectedEvents                 | comma separated list | empty | Restrict event m
 SelectedAttributes             | comma separated list | empty | If empty, attribute messages are not shown.  Ignored if `ShowAttributes` is `no`, or if `SelectAllAttributes` is `yes`.
 SelectAllAttributes            | yes/no  | no | If `yes`, ignores `SelectedAttributes` and outputs messages for all attributes.  Ignored if `ShowAttributes` is `no`.
 NameColumnWidth                | integer | 40 | The width of the name column (column 7)
-MaximumLines                   | integer | 100000 | A message is written to the trace saying that the line limit was exceeded.
+MaximumLines                   | integer | 20000 | A message is written to the trace saying that the line limit was exceeded.
 
 
 [[back to topic contents]](#topic-contents)
