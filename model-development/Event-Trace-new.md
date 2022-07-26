@@ -192,7 +192,7 @@ ShowExitSimulation = no
 SelectedEvents = Union2FormationEvent
 ```
 
-and run again. The trace file looks like this:
+The trace file looks like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
@@ -214,7 +214,7 @@ Maximum lines exceeded, increase using EventTrace.MaximumLines
 
 #### Report on specific entities
 
-In the previous step, the `entity_id` of the youngest of the 10 is 222 and the oldest is 266.
+In the previous section, the `entity_id` of the youngest of the 10 is 222 and the oldest is 266.
 To probe those two entities in more detail, set `MaximumLines` to 1000, set `SelectedEvents` to empty to report on all events, and set `SelectedEntities` to report only on those two entities.  Also, set `SimulationCases` to 500 to increase run speed (RiskPaths has only one entity in each case, so this is sufficient to simulate the two cases we're after).
 
 ```
@@ -296,9 +296,9 @@ SelectedEvents = \
     UnionPeriod2Event
 ```
 
-The line continuation character `\` is used to split the list of entity names into multiple lines for readbility and ease of editing.  It could have been specified on a single line.
+The line continuation character `\` is used to split the list of entity names into multiple lines for readability and ease of editing.  It could have been specified on a single line.
 
-The trace report looks like this:
+The resulting trace report looks like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                               Remarks
@@ -333,14 +333,16 @@ On the other hand, this entity does not probe what might happen if a first birth
 
 In this trace report, we see recalculation of future events triggered by other events.
 Recalculations are triggered by changes in an entity's attributes, and that only happens at events.
-The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=21.010964 with no associated event.  This must be due to a self-scheduling event absent from the report.  It is also a little odd to see the time for event `Union1DissolutionEvent` occurring long after the end of the first union.
+The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=21.010964 with no associated event.
+This must be due to a self-scheduling event absent from the output.
+It is also a little odd to see the time for event `Union1DissolutionEvent` occurring long after the end of the first union.
 
 [[back to worked example 1]](#worked-example-1)  
 [[back to topic contents]](#topic-contents)
 
 #### Probe a time window
 
-To probe in detail what's happening in `entity_id` 222 around the time of the event ommitted from the report, turn on `ShowSelfSchedulingEvents` and `ShowQueuedSelfSchedulingEvents`, and set up a time restriction window by setting  
+To probe in detail what's happening in `entity_id` 222 around the time of the event absent from the report, turn on `ShowSelfSchedulingEvents` and `ShowQueuedSelfSchedulingEvents`, and set up a time restriction window by setting  
 `MinimumTime=20.212817` and `MaximumTime=21.198453`.
 
 ```
@@ -401,7 +403,185 @@ The model code logic in `timeUnion1DissolutionEvent` leaves the event time at `i
 ### Worked example 2
 
 This subtopic illustrates tracing attributes.
+It contains the following sections:
 
+* [Attributes with event context](#attributes-with-event-context) 
+* [Attributes without ecent context](#attributes-without-event-context) 
+* [Using the `case_seed` attribute](#using-the-case_seed-attribute) 
+
+[[back to topic contents]](#topic-contents)
+
+#### Attributes with event context
+
+[Worked example 1](#worked-example-1) suggested that the derived attribute `union_duration` played a role in explaining the recomputation of an event time.
+Trace that attribute as well as `in_union` by turning on attribute tracing with `ShowAttributes`, and specifying the attributes to be traced with `SelectedAttributes`.
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+SelectedEntities = 222
+ShowAttributes = yes
+SelectedAttributes = \
+	in_union, \
+	union_duration
+```
+
+The trace output looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000      222 ENTER                                              initial time=0.000000,age=0.000000
+         -inf   Person   0.000000      222     attr                0   in_union               initial
+         -inf   Person   0.000000      222     attr                0   union_duration         initial
+    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent
+    18.198452   Person  18.198452      222     attr                1   in_union               was 0
+    19.198452   Person  19.198452      222     attr                1   union_duration         was 0
+    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent
+    19.944885   Person  19.944885      222     attr                0   in_union               was 1
+    19.944885   Person  19.944885      222     attr                0   union_duration         was 1
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent
+    20.010964   Person  20.010964      222     attr                1   in_union               was 0
+    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent      
+    21.010964   Person  21.010964      222     attr                1   union_duration         was 0
+    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event   
+    23.010964   Person  23.010964      222     attr                2   union_duration         was 1
+    25.010964   Person  25.010964      222     attr                3   union_duration         was 2
+    29.010964   Person  29.010964      222     attr                4   union_duration         was 3
+    33.010964   Person  33.010964      222     attr                5   union_duration         was 4
+   100.000000   Person 100.000000      222   EVENT                   DeathEvent          
+   100.000000   Person 100.000000      222 EXIT                                          
+```
+
+The output shows the the initial values of the attributes when the entity enters the simulation and changes in attributes as the simulation progresses.
+The attribute `in_union` changes in response to union formation events as expected.
+The attribute `union_duration` changes with no preceding event becuase self-shceduling events are not displayed with these `EventTrace` settings.
+
+[[back to worked example 2]](#worked-example-2)  
+[[back to topic contents]](#topic-contents)
+
+#### Attributes without event context
+
+Event messages can be be removed from the output by setting `ShowEvents` to `off'.
+The following settings trace some key attributes of `RiskPaths` for a single case.
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+ShowEvents = no
+ShowEnterSimulation = no
+ShowExitSimulation = no
+SelectedEntities = 222
+ShowAttributes = yes
+SelectedAttributes = \
+	case_seed, \
+	union_status, \
+	parity_status, \
+	union_duration, \
+	dissolution_duration
+```
+
+The trace output looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000      222     attr       1214330268   case_seed              initial
+         -inf   Person   0.000000      222     attr                0   dissolution_duration   initial
+         -inf   Person   0.000000      222     attr                0   parity_status          initial
+         -inf   Person   0.000000      222     attr                0   union_duration         initial
+         -inf   Person   0.000000      222     attr                0   union_status           initial
+    18.198452   Person  18.198452      222     attr                1   union_status           was 0
+    19.198452   Person  19.198452      222     attr                1   union_duration         was 0
+    19.944885   Person  19.944885      222     attr                0   union_duration         was 1
+    19.944885   Person  19.944885      222     attr                3   union_status           was 1
+    20.010964   Person  20.010964      222     attr                4   union_status           was 3
+    20.212818   Person  20.212818      222     attr                1   parity_status          was 0
+    21.010964   Person  21.010964      222     attr                1   union_duration         was 0
+    23.010964   Person  23.010964      222     attr                2   union_duration         was 1
+    25.010964   Person  25.010964      222     attr                3   union_duration         was 2
+    29.010964   Person  29.010964      222     attr                4   union_duration         was 3
+    33.010964   Person  33.010964      222     attr                5   union_duration         was 4
+```
+
+[[back to worked example 2]](#worked-example-2)  
+[[back to topic contents]](#topic-contents)
+
+#### Using the `case_seed` attribute
+
+The previous example traced `case_seed`, which is a built-in attribute of a case-based model.
+`case_seed` can be useful to speed exploration of a specific case in a case-based model by arranging that a run simulates only that single case.
+The following settings set the parameter `SimulationSeed` to 1214330268 which is the value output in the preceding section,
+and the number of cases is reduced from 500 to 1.
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 1
+SimulationSeed = 1214330268
+
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+ShowEvents = no
+ShowEnterSimulation = no
+ShowExitSimulation = no
+SelectedEntities = 222
+ShowAttributes = yes
+SelectedAttributes = \
+	case_seed, \
+	union_status, \
+	parity_status, \
+	union_duration, \
+	dissolution_duration
+```
+
+With these settings, the trace file looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1     attr       1214330268   case_seed              initial
+         -inf   Person   0.000000        1     attr                0   dissolution_duration   initial
+         -inf   Person   0.000000        1     attr                0   parity_status          initial
+         -inf   Person   0.000000        1     attr                0   union_duration         initial
+         -inf   Person   0.000000        1     attr                0   union_status           initial
+    18.198452   Person  18.198452        1     attr                1   union_status           was 0
+    19.198452   Person  19.198452        1     attr                1   union_duration         was 0
+    19.944885   Person  19.944885        1     attr                0   union_duration         was 1
+    19.944885   Person  19.944885        1     attr                3   union_status           was 1
+    20.010964   Person  20.010964        1     attr                4   union_status           was 3
+    20.212818   Person  20.212818        1     attr                1   parity_status          was 0
+    21.010964   Person  21.010964        1     attr                1   union_duration         was 0
+    23.010964   Person  23.010964        1     attr                2   union_duration         was 1
+    25.010964   Person  25.010964        1     attr                3   union_duration         was 2
+    29.010964   Person  29.010964        1     attr                4   union_duration         was 3
+    33.010964   Person  33.010964        1     attr                5   union_duration         was 4
+```
+
+Note that the simulation is identical to the previous section excpet for the `Id` column, which changed from 222 to 1.
+The `Id` column shows the `entity_id` of the entity which created the message.
+In a case-based model, `entity_id` is a sequentially increasing counter for entities in the run.
+
+[[back to worked example 2]](#worked-example-2)  
 [[back to topic contents]](#topic-contents)
 
 ### Worked example 3
