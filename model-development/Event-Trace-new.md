@@ -99,7 +99,7 @@ Then to run the model, do
 `Debug > Start without debugging` or Press `Ctrl-F5`.
 
 After the model runs the trace file `RiskPaths.trace.txt` should be present in the same directory as the executable.
-It should be look like this:
+It should look like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                                         Remarks
@@ -142,14 +142,15 @@ This subtopic contains the following sections:
 
 * [Find entities with a specific event](#6-find-entities-with-a-specific-event) 
 * [Report on specific entities](#7-report-on-specific-entities) 
-* [Report the complete history of a given entity](#8-report-the-complete-history-of-a-given-entity) 
+* [Report the detailed history of a given entity](#8-report-the-detailed-history-of-a-given-entity) 
 * [Probe a time window](#9-probe-a-time-window) 
 
 [[back to topic contents]](#topic-contents)
 
 #### Find entities with a specific event
 
-RiskPaths simulates how first and second unions affects first birth frequency.  To probe entities which experience a second union, change `SelectedEvents` to only show the `Union2FormationEvent` event:
+RiskPaths simulates how first and second unions affects first birth frequency.
+To probe entities which experience a second union, change `SelectedEvents` to only show the `Union2FormationEvent` event.
 
 ```
 [OpenM]
@@ -160,15 +161,9 @@ SimulationCases = 5
 
 [EventTrace]
 ReportStyle = readable
-MaximumLines = 20000
+NameColumnWidth = 20
 ShowEnterSimulation = no
 ShowExitSimulation = no
-ShowSelfSchedulingEvents = no
-ShowQueuedEvents = no
-ShowQueuedSelfSchedulingEvents = no
-MinimumTime = -inf
-MaximumTime = inf
-SelectedEntities = 
 SelectedEvents = Union2FormationEvent
 ``` 
 
@@ -179,6 +174,7 @@ The trace file `RiskPaths.trace.txt` now looks like this:
 
 That's right, it's empty.  That's because the run had only 5 cases and in those 5 cases the `Union2FormationEvent` never occurred.
 Expand the run to 10,000 cases by changing `SimulationCases` and set `MaximumLines` to report only the first 10.
+The width of the name column has been shortened to 20 from the default of 40 for more compact output.
 
 ```
 [OpenM]
@@ -189,6 +185,7 @@ SimulationCases = 10000
 
 [EventTrace]
 ReportStyle = readable
+NameColumnWidth = 20
 MaximumLines = 10
 ShowEnterSimulation = no
 ShowExitSimulation = no
@@ -198,16 +195,16 @@ SelectedEvents = Union2FormationEvent
 and run again. The trace file looks like this:
 
 ```
-         Time   Entity        Age       Id Trace               Value Name                                         Remarks
-    85.748654   Person  85.748654       11   EVENT                   Union2FormationEvent                    
-    46.987741   Person  46.987741       13   EVENT                   Union2FormationEvent                    
-    24.942941   Person  24.942941       65   EVENT                   Union2FormationEvent                    
-    26.208783   Person  26.208783       94   EVENT                   Union2FormationEvent                    
-    67.733676   Person  67.733676      101   EVENT                   Union2FormationEvent                    
-    36.152105   Person  36.152105      135   EVENT                   Union2FormationEvent                    
-    22.466353   Person  22.466353      211   EVENT                   Union2FormationEvent                    
-    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent                    
-    60.116048   Person  60.116048      262   EVENT                   Union2FormationEvent                    
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+    85.748654   Person  85.748654       11   EVENT                   Union2FormationEvent
+    46.987741   Person  46.987741       13   EVENT                   Union2FormationEvent
+    24.942941   Person  24.942941       65   EVENT                   Union2FormationEvent
+    26.208783   Person  26.208783       94   EVENT                   Union2FormationEvent
+    67.733676   Person  67.733676      101   EVENT                   Union2FormationEvent
+    36.152105   Person  36.152105      135   EVENT                   Union2FormationEvent
+    22.466353   Person  22.466353      211   EVENT                   Union2FormationEvent
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent
+    60.116048   Person  60.116048      262   EVENT                   Union2FormationEvent
 Maximum lines exceeded, increase using EventTrace.MaximumLines
 ```
 
@@ -229,7 +226,8 @@ SimulationCases = 500
 
 [EventTrace]
 ReportStyle = readable
-MaximumLines = 10000
+NameColumnWidth = 20
+MaximumLines = 1000
 ShowEnterSimulation = no
 ShowExitSimulation = no
 SelectedEntities = 222,266
@@ -239,18 +237,18 @@ SelectedEvents =
 Re-run RiskPaths. The trace file now looks like this:
 
 ```
-         Time   Entity        Age       Id Trace               Value Name                                         Remarks
-    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent                    
-    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent                  
-    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent                    
-    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent                          
-    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event                       
-   100.000000   Person 100.000000      222   EVENT                   DeathEvent                              
-    39.395331   Person  39.395331      266   EVENT                   Union1FormationEvent                    
-    42.395331   Person  42.395331      266   EVENT                   UnionPeriod2Event                       
-    65.159506   Person  65.159506      266   EVENT                   Union1DissolutionEvent                  
-    87.325967   Person  87.325967      266   EVENT                   Union2FormationEvent                    
-   100.000000   Person 100.000000      266   EVENT                   DeathEvent                              
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent
+    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent
+    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent      
+    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000      222   EVENT                   DeathEvent          
+    39.395331   Person  39.395331      266   EVENT                   Union1FormationEvent
+    42.395331   Person  42.395331      266   EVENT                   UnionPeriod2Event   
+    65.159506   Person  65.159506      266   EVENT                   Union1DissolutionEvent
+    87.325967   Person  87.325967      266   EVENT                   Union2FormationEvent
+   100.000000   Person 100.000000      266   EVENT                   DeathEvent          
 ```
 
 The evolution of `entity_id` 222 looks a bit odd.
@@ -269,7 +267,7 @@ The event trace shows that for `entity_id` 222 a second union occurred at time=2
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
 
-#### Report the complete history of a given entity
+#### Report the detailed history of a given entity
 
 Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and observing future event times by turning on `ShowQueuedEvents`.
 All model events except for `DeathEvent` are listed in `SelectedEvents` to remove lines for `DeathEvent` from the report.  Otherwise, the report would be cluttered with lines showing the recomputation of time of death because the mortality rate changes at each birthday.
@@ -283,6 +281,7 @@ SimulationCases = 500
 
 [EventTrace]
 ReportStyle = readable
+NameColumnWidth = 30
 MaximumLines = 10000
 ShowEnterSimulation = no
 ShowExitSimulation = no
@@ -302,38 +301,38 @@ The line continuation character `\` is used to split the list of entity names in
 The trace report looks like this:
 
 ```
-         Time   Entity        Age       Id Trace               Value Name                                         Remarks
-    15.000000   Person  15.000000      222     queued      81.828627     timeFirstPregEvent                       was inf
-    15.000000   Person  15.000000      222     queued      58.463729     timeUnion1FormationEvent                 was inf
-    17.500000   Person  17.500000      222     queued      18.987406     timeFirstPregEvent                       was 81.828627
-    17.500000   Person  17.500000      222     queued      18.198452     timeUnion1FormationEvent                 was 58.463729
-    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent                    
-    18.198452   Person  18.198452      222     queued      20.173365     timeFirstPregEvent                       was 18.987406
-    18.198452   Person  18.198452      222     queued      53.059542     timeUnion1DissolutionEvent               was inf
-    18.198452   Person  18.198452      222     queued            inf     timeUnion1FormationEvent                 was 18.198452
-    18.198452   Person  18.198452      222     queued      21.198452     timeUnionPeriod2Event                    was inf
-    19.198452   Person  19.198452      222     queued      19.944885     timeUnion1DissolutionEvent               was 53.059542
-    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent                  
-    19.944885   Person  19.944885      222     queued      43.387166     timeFirstPregEvent                       was 20.173365
-    19.944885   Person  19.944885      222     queued            inf     timeUnion1DissolutionEvent               was 19.944885
-    19.944885   Person  19.944885      222     queued      20.010964     timeUnion2FormationEvent                 was inf
-    20.000000   Person  20.000000      222     queued      55.173852     timeFirstPregEvent                       was 43.387166
-    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent                    
-    20.010964   Person  20.010964      222     queued      20.212818     timeFirstPregEvent                       was 55.173852
-    20.010964   Person  20.010964      222     queued      59.958810     timeUnion2DissolutionEvent               was inf
-    20.010964   Person  20.010964      222     queued            inf     timeUnion2FormationEvent                 was 20.010964
-    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent                          
-    20.212818   Person  20.212818      222     queued            inf     timeFirstPregEvent                       was 20.212818
-    20.212818   Person  20.212818      222     queued            inf     timeUnion2DissolutionEvent               was 59.958810
-    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event                       
-    21.198452   Person  21.198452      222     queued            inf     timeUnionPeriod2Event                    was 21.198452
+         Time   Entity        Age       Id Trace               Value Name                               Remarks
+    15.000000   Person  15.000000      222     queued      81.828627     timeFirstPregEvent             was inf
+    15.000000   Person  15.000000      222     queued      58.463729     timeUnion1FormationEvent       was inf
+    17.500000   Person  17.500000      222     queued      18.987406     timeFirstPregEvent             was 81.828627
+    17.500000   Person  17.500000      222     queued      18.198452     timeUnion1FormationEvent       was 58.463729
+    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent          
+    18.198452   Person  18.198452      222     queued      20.173365     timeFirstPregEvent             was 18.987406
+    18.198452   Person  18.198452      222     queued      53.059542     timeUnion1DissolutionEvent     was inf
+    18.198452   Person  18.198452      222     queued            inf     timeUnion1FormationEvent       was 18.198452
+    18.198452   Person  18.198452      222     queued      21.198452     timeUnionPeriod2Event          was inf
+    19.198452   Person  19.198452      222     queued      19.944885     timeUnion1DissolutionEvent     was 53.059542
+    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent        
+    19.944885   Person  19.944885      222     queued      43.387166     timeFirstPregEvent             was 20.173365
+    19.944885   Person  19.944885      222     queued            inf     timeUnion1DissolutionEvent     was 19.944885
+    19.944885   Person  19.944885      222     queued      20.010964     timeUnion2FormationEvent       was inf
+    20.000000   Person  20.000000      222     queued      55.173852     timeFirstPregEvent             was 43.387166
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent          
+    20.010964   Person  20.010964      222     queued      20.212818     timeFirstPregEvent             was 55.173852
+    20.010964   Person  20.010964      222     queued      59.958810     timeUnion2DissolutionEvent     was inf
+    20.010964   Person  20.010964      222     queued            inf     timeUnion2FormationEvent       was 20.010964
+    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent                
+    20.212818   Person  20.212818      222     queued            inf     timeFirstPregEvent             was 20.212818
+    20.212818   Person  20.212818      222     queued            inf     timeUnion2DissolutionEvent     was 59.958810
+    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event             
+    21.198452   Person  21.198452      222     queued            inf     timeUnionPeriod2Event          was 21.198452
 ```
 
 No events of interest occurred in `entity_id` 222 after `UnionPeriod2Event`.
 On the other hand, this entity does not probe what might happen if a first birth had not already occurred prior to `UnionPeriod2Event`.
 
-In this trace report, we see the recomputation of future events being triggered by other events.
-Recomputations are triggered by changes in an entity's attributes, and that only happens at events.
+In this trace report, we see recalculation of future events triggered by other events.
+Recalculations are triggered by changes in an entity's attributes, and that only happens at events.
 The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=21.010964 with no associated event.  This must be due to a self-scheduling event absent from the report.  It is also a little odd to see the time for event `Union1DissolutionEvent` occurring long after the end of the first union.
 
 [[back to worked example]](#worked-example)  
@@ -353,6 +352,7 @@ SimulationCases = 500
 
 [EventTrace]
 ReportStyle = readable
+NameColumnWidth = 45
 MaximumLines = 10000
 ShowEnterSimulation = no
 ShowExitSimulation = no
@@ -374,21 +374,21 @@ SelectedEvents = \
 The trace report looks like this:
 
 ```
-         Time   Entity        Age       Id Trace               Value Name                                         Remarks
-    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent                          
-    20.212818   Person  20.212818      222     queued      20.212818     trigger_entrances(parity_status,PS_PREGNANT)
-    20.212818   Person  20.212818      222     queued            inf     timeFirstPregEvent                       was 20.212818
-    20.212818   Person  20.212818      222     queued            inf     timeUnion2DissolutionEvent               was 59.958810
-    20.212818   Person  20.212818      222   EVENT                   trigger_entrances(parity_status,PS_PREGNANT)
-    20.212818   Person  20.212818      222     queued            inf     trigger_entrances(parity_status,PS_PREGNANT)
-    21.000000   Person  21.000000      222   EVENT                   self_scheduling_int(age)                
-    21.000000   Person  21.000000      222     queued      22.000000     self_scheduling_int(age)                
-    21.000000   Person  21.000000      222   EVENT                   self_scheduling_split(age,AGE_FERTILEYEARS)
-    21.000000   Person  21.000000      222     queued      22.000000     self_scheduling_split(age,AGE_FERTILEYEARS)
+         Time   Entity        Age       Id Trace               Value Name                                              Remarks
+    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent                               
+    20.212818   Person  20.212818      222     queued      20.212818     trigger_entrances(parity_status,PS_PREGNANT) 
+    20.212818   Person  20.212818      222     queued            inf     timeFirstPregEvent                            was 20.212818
+    20.212818   Person  20.212818      222     queued            inf     timeUnion2DissolutionEvent                    was 59.958810
+    20.212818   Person  20.212818      222   EVENT                   trigger_entrances(parity_status,PS_PREGNANT) 
+    20.212818   Person  20.212818      222     queued            inf     trigger_entrances(parity_status,PS_PREGNANT) 
+    21.000000   Person  21.000000      222   EVENT                   self_scheduling_int(age)                     
+    21.000000   Person  21.000000      222     queued      22.000000     self_scheduling_int(age)                     
+    21.000000   Person  21.000000      222   EVENT                   self_scheduling_split(age,AGE_FERTILEYEARS)  
+    21.000000   Person  21.000000      222     queued      22.000000     self_scheduling_split(age,AGE_FERTILEYEARS)  
     21.010964   Person  21.010964      222   EVENT                   self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)
     21.010964   Person  21.010964      222     queued      23.010964     self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)
-    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event                       
-    21.198452   Person  21.198452      222     queued            inf     timeUnionPeriod2Event                    was 21.198452
+    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event                            
+    21.198452   Person  21.198452      222     queued            inf     timeUnionPeriod2Event                         was 21.198452
 ```
 
 The missing event is revealed to be the self-scheduling attribute `self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)`.  
