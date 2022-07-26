@@ -406,7 +406,7 @@ This subtopic illustrates tracing attributes.
 It contains the following sections:
 
 * [Attributes with event context](#attributes-with-event-context) 
-* [Attributes without ecent context](#attributes-without-event-context) 
+* [Attributes without event context](#attributes-without-event-context) 
 * [Using the `case_seed` attribute](#using-the-case_seed-attribute) 
 
 [[back to topic contents]](#topic-contents)
@@ -464,14 +464,14 @@ The trace output looks like this:
 
 The output shows the the initial values of the attributes when the entity enters the simulation and changes in attributes as the simulation progresses.
 The attribute `in_union` changes in response to union formation events as expected.
-The attribute `union_duration` changes with no preceding event becuase self-shceduling events are not displayed with these `EventTrace` settings.
+The attribute `union_duration` changes with no preceding event because self-scheduling events are not displayed with these `EventTrace` settings.
 
 [[back to worked example 2]](#worked-example-2)  
 [[back to topic contents]](#topic-contents)
 
 #### Attributes without event context
 
-Event messages can be be removed from the output by setting `ShowEvents` to `off'.
+Event messages can be be removed from the output by setting `ShowEvents` to `off`.
 The following settings trace some key attributes of `RiskPaths` for a single case.
 
 ```
@@ -577,8 +577,8 @@ With these settings, the trace file looks like this:
     33.010964   Person  33.010964        1     attr                5   union_duration         was 4
 ```
 
-Note that the simulation is identical to the previous section excpet for the `Id` column, which changed from 222 to 1.
-The `Id` column shows the `entity_id` of the entity which created the message.
+The simulation is identical to the previous section except for the `Id` column, which changed from 222 to 1.
+The `Id` column shows the `entity_id` of the entity which produced the message.
 In a case-based model, `entity_id` is a sequentially increasing counter for entities in the run.
 
 [[back to worked example 2]](#worked-example-2)  
@@ -586,9 +586,97 @@ In a case-based model, `entity_id` is a sequentially increasing counter for enti
 
 ### Worked example 3
 
-This subtopic illustrates tracing links and multilinks.
+This subtopic illustrates tracing link attributes and multilinks.
+It contains the following sections:
+
+* [Links and multiple entity types](#links-and-multiple_entity_types) 
+* [Multilinks](#multilinks)
+* [Expanding the selected entities](#expanding-the-selected-entities) 
 
 [[back to topic contents]](#topic-contents)
+
+#### Links and multiple entity types
+
+This section uses the `Alpha2` model, which is part of the OpenM++ distribution.
+
+To make `Alpha2` capable of event trace, the statement 
+
+```
+options event_trace = on;
+```
+
+was added to the model source module `ompp_framework.ompp`, and a file `Example.ini` created in the model `bin` folder, as described in [Quick start](#quick-start).
+
+`Alpha2` has several different kinds of entities, two of which are `Person` and `Thing`.
+A link between a `Person` and a `Thing` is specified in the model source statement
+
+```cpp
+link Person.my_thing1 Thing.my_person1;
+```
+
+which declares the link attribute `my_thing1` in `Person` and the reciprocal link `my_person1` in `Thing`.
+
+Both `Person` and `Thing` have an event named `MortalityEvent`, and `Person` has a `SpawnEvent` which occurs immediately after a `Person` enters the simulation.
+
+The following run settings in `Example.ini` trace selected events and attributes for entities 1 and 2.
+
+```
+[OpenM]
+TraceToFile = true
+ProgressPercent = 25
+
+[Parameter]
+SimulationCases = 1
+
+[EventTrace]
+ReportStyle = readable
+MaximumLines = 10000
+NameColumnWidth = 20
+ShowAttributes = yes
+SelectedEntities = 1,2
+
+SelectedEvents = \
+    SpawnEvent, \
+    MortalityEvent
+
+SelectedAttributes = \
+    my_thing1, \
+    my_person1
+```
+
+The resulting trace output looks like this:
+
+```
+The answer is  42!
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+         -inf   Person   0.000000        1     link          nullptr   my_thing1              initial
+     0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
+     0.000000    Thing   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000        2     link          nullptr   my_person1             initial
+     0.000000   Person   0.000000        1     link                2   my_thing1              was nullptr
+     0.000000    Thing   0.000000        2     link                1   my_person1             was nullptr
+    48.288955   Person  48.288955        1   EVENT                   MortalityEvent      
+    48.288955   Person  48.288955        1 EXIT                                          
+    48.288955    Thing  48.288955        2     link          nullptr   my_person1             was 1
+   117.760965    Thing 117.760965        2   EVENT                   MortalityEvent      
+   117.760965    Thing 117.760965        2 EXIT                                          
+```
+
+The kind of entity is in column 2 and the `entity_id` which produced the message is in column 4.
+`MortalityEvent` is actually two different events with the same name, one in `Person` and one in `Thing`.
+`SpawnEvent` in `Person` 1 creates a `Thing` with `entity_id` 2, and links to it by changing `my_thing1` from `nullptr` to 2.
+When `MortalityEvent` causes `Person` 1 to exit the simulation, all its links are automatically emptied, which causes the reciprocal link `my_person` to change from 1 to `nullptr`.
+
+[[back to worked example 3]](#worked-example-3)  
+[[back to topic contents]](#topic-contents)
+
+#### Expanding the selected entities
+
+
+[[back to worked example 3]](#worked-example-3)  
+[[back to topic contents]](#topic-contents)
+
 
 ### General information
 
@@ -602,6 +690,8 @@ Warning : possible performance impact - model built with event_trace = on
 
 Trace output is disabled by default when a model is run.
 Use `OpenM.TraceToFile` to enable it.
+
+
 
 ```
 [OpenM]
