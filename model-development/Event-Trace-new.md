@@ -638,7 +638,7 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 
 An event trace message
 
-Kind of message           | Trace (column 5) | Value (column 6) | Name (column 7) | Remarks (column 8)
+Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
 --------------------------|---------|----------------|-------------|---------------
 Event occurrence          | `EVENT`   |                | Event name  | 
 Event future time         | `queued`  | future time | Event time function |  
@@ -651,6 +651,7 @@ Link - change             | `link`    | `entity_id` or `nullptr` | link name | V
 Multilink - initial       | `multi`   |             | multilink name | List of all `entity_id` in the multilink
 Multilink - add           | `multi++` | `entity_id` of added entity | multilink name |  List of all `entity_id` in the multilink
 Multilink - remove        | `multi--` | `entity_id` of removed entity | multilink name | List of all `entity_id` in the multilink
+New linked entity selected| `selected++` | `entity_id` of added entity | link or multilink name |
 
 [[back to topic contents]](#topic-contents)
 
@@ -662,17 +663,17 @@ ReportStyle                    | string | `modgen` | Must be either `readable` o
 ShowEvents                     | yes/no | yes | Passes/blocks event occurrence message
 ShowQueuedEvents               | yes/no | no | Passes/blocks future normal event time message
 ShowQueuedSelfSchedulingEvents | yes/no | no | Passes/blocks future self-scheduling event time message
-ShowQueuedUnchanged            | yes/no | no | Passes/blocks future event time message if time did not change
-ShowEnterSimulation            | yes/no | yes | Show messages when an entity enters the simulation.  The remarks column shows the initial value of age and time when the entity enters the simulation.
-ShowExitSimulation             | yes/no | yes | Show messages when an entity leaves the simulation
-ShowSelfSchedulingEvents       | yes/no | no | Show events related to self-scheduling attributes such as `self_scheduling_int(age)`
-ShowAttributes                 | yes/no | no | Set to `yes` to enable messages about initial values and changes to attributes, links, and multilinks
-MinimumTime                    | floating point number | -inf | Only messages with global time >= this value will be shown.
-MaximumTime                    | floating point number | +inf | Only messages with global time <= this value will be shown.
-MinimumAge                     | floating point number | -inf | Only messages with entity age >= this value will be shown.
-MaximumAge                     | floating point number | +inf | Only messages with entity age <= this value will be shown.
-SelectedEntities               | comma separated list | empty | Each list element is an `entity_id`.  If the list is empty, messages are not restricted by `entity_id`.  Any final trailing comma is ignored.
-ShowLinkedEntities             | yes/no | no | Any entity with a link to a currently traced entity will be traced.
+ShowQueuedUnchanged            | yes/no | no | Passes/blocks future event time message where time did not change
+ShowEnterSimulation            | yes/no | yes | Passes/blocks message for entity entry to the simulation.
+ShowExitSimulation             | yes/no | yes | Passes/blocks message for entity exit from the simulation
+ShowSelfSchedulingEvents       | yes/no | no | Passes/blocks self-scheduling event occurrence message
+ShowAttributes                 | yes/no | no | Passes/blocks message for attribute, link, or multilink
+MinimumTime                    | floating point number | -inf | Blocks message with global time < this value.
+MaximumTime                    | floating point number | +inf | Blocks message with global time > this value.
+MinimumAge                     | floating point number | -inf | Blocks message with entity age < this value.
+MaximumAge                     | floating point number | +inf | Blocks message with entity age > this value.
+SelectedEntities               | comma separated list | empty | Blocks message for `entity_id` not in list.  If empty, messages not blocked by `entity_id`.  A final trailing comma is permitted in the list.
+ShowLinkedEntities             | yes/no | no | An entity with a link to an currently traced entity 
 SelectedEvents                 | comma separated list | empty | Restrict event messages to event names in this list. If the list is empty, messages are not restricted by event name.
 SelectedAttributes             | comma separated list | empty | If empty, attribute messages are not shown.  Ignored if `ShowAttributes` is `no`, or if `SelectAllAttributes` is `yes`.
 SelectAllAttributes            | yes/no  | no | If `yes`, ignores `SelectedAttributes` and outputs messages for all attributes.  Ignored if `ShowAttributes` is `no`.
