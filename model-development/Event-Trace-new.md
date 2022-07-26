@@ -664,9 +664,115 @@ The answer is  42!
 
 The kind of entity is shown in the `Entity` column and the `entity_id` which produced the message is shown in the `Id` column.
 `MortalityEvent` is actually two different events with the same name, one in `Person` and one in `Thing`.
-`SpawnEvent` in `Person` 1 creates a `Thing` having `entity_id` 2, and links to it by assigning the link attribute `my_thing1` to the `Thing` entity it previously created.
+`SpawnEvent` in `Person` 1 creates a `Thing` having `entity_id` 2 and then links to it by assigning the link attribute `my_thing1` to the `Thing` entity it previously created, as in the following model code extract:
+
+```cpp
+void Person::SpawnEvent()
+{
+	// Create things and add to simulation
+	Thing *thing1 = new Thing;
+	thing1->Start();
+
+	// Link Person to thing1
+	my_thing1 = thing1;
+...
+```
+
 When `MortalityEvent` causes `Person` 1 to exit the simulation, all its links are automatically emptied.
-That causes the link `my_person1` in `Thing` 2 to become `nullptr`.
+That causes the link `my_person1` in `Thing` 2 to become `nullptr` as shown in the trace output above.
+
+[[back to worked example 3]](#worked-example-3)  
+[[back to topic contents]](#topic-contents)
+
+#### Multilinks
+
+In `Alpha2` each `Person` can have more than one `Thing`.
+This is declared in the one-to-many `link` statement in model code
+
+```
+link Thing.spawner Person.things[];
+```
+
+which associates the link attribute `spawner` in `Thing` to the `Person` that spawned the `Thing`.
+A `Person` has a reciprocal multilink `things` which contains all the `Thing` entities it spawned.
+The following model code extract adds two `Thing` entities to the `things` multilink:
+
+```cpp
+void Person::SpawnEvent()
+{
+	// Create things and add to simulation
+	Thing *thing1 = new Thing;
+	thing1->Start();
+
+	Thing *thing2 = new Thing;
+	thing2->Start();
+
+	// populate multi-link of things
+	things->Add(thing1);
+	things->Add(thing2);
+...  
+}
+```
+
+The statement `things->Add(thing1);` automatically assigns the reciprocal `spawner` attribute in `Thing` to the `Person` entity.
+Some subsequent lines of testing code in `Person::SpawnEvent` were commented to keep this example simple.
+
+The following run settings explore the multilink `things` and the reciprocal `spawner` link attribute.
+
+```
+[OpenM]
+TraceToFile = true
+ProgressPercent = 25
+
+[Parameter]
+SimulationCases = 1
+
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 20
+ShowAttributes = yes
+SelectedEntities = 1,2,13
+
+SelectedEvents = \
+    SpawnEvent, \
+    MortalityEvent
+
+SelectedAttributes = \
+    spawner, \
+    things
+```
+
+The resulting trace output is:
+
+```
+The answer is  42!
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+         -inf   Person   0.000000        1     multi                   things                 initial {}
+     0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
+     0.000000    Thing   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000        2     link          nullptr   spawner                initial
+     0.000000    Thing   0.000000       13 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000       13     link          nullptr   spawner                initial
+     0.000000   Person   0.000000        1     multi++             2   things                 is {2}
+     0.000000    Thing   0.000000        2     link                1   spawner                was nullptr
+     0.000000   Person   0.000000        1     multi++            13   things                 is {2,13}
+     0.000000    Thing   0.000000       13     link                1   spawner                was nullptr
+    48.288955   Person  48.288955        1   EVENT                   MortalityEvent      
+    48.288955   Person  48.288955        1 EXIT                                          
+    48.288955    Thing  48.288955        2     link          nullptr   spawner                was 1
+    48.288955    Thing  48.288955       13     link          nullptr   spawner                was 1
+   117.760965    Thing 117.760965        2   EVENT                   MortalityEvent      
+   117.760965    Thing 117.760965        2 EXIT                                          
+   144.675208    Thing 144.675208       13   EVENT                   MortalityEvent      
+   144.675208    Thing 144.675208       13 EXIT                                          
+```
+
+Each trace message for the `things` multilink shows the current contents of the multilink in the `Remarks` column.
+The initial value of `things` is empty, and `multi++` in the `Trace` column notes when an entity is added to the multilink.
+There are no `multi--` messages, because the two `Thing` entities happened to outlive the `Person` entity.
+
+Incidentally, the second `Thing` has `entity_id` 13 because each `Thing` spawns 10 `Toy` entities, but that's another story!
 
 [[back to worked example 3]](#worked-example-3)  
 [[back to topic contents]](#topic-contents)
