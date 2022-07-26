@@ -15,9 +15,8 @@ PUT /api/service/job/move/:pos/:job
 ```
 Zero position is a top of the queue, if `pos` is negative it is treated as zero. If `pos` is greater then queue length it is terated as last position.
 ```
-:job - (required) model run submission time stamp or job key
+:job - (required) model run submission time stamp
 ```
-Job key consist of job submission timestamp and optional oms web-service instantance name concatenated by `-#-`.
 
 
 **Call examples:**
@@ -73,9 +72,8 @@ curl -v -X PUT http://localhost:4040/api/service/job/move/99999999/2022_07_05_19
 **Example 2:**
 ```
 {
-  "JobKey": "2022_07_08_22_36_46_123-#-_4040",
+  "SubmitStamp": "2022_07_08_22_36_46_123",
   "JobStatus": "",
-  "SubmitStamp": "",
   "ModelName": "",
   "ModelDigest": "",
   "RunStamp": "",

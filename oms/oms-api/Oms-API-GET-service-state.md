@@ -23,7 +23,6 @@ http://localhost:4040/api/service/state
   "Queue": [],
   "Active": [
     {
-      "JobKey": "2022_07_01_20_54_38_244-#-_4040",
       "SubmitStamp": "2022_07_01_20_54_38_244",
       "Pid": 0,
       "CmdPath": "",
@@ -51,7 +50,6 @@ http://localhost:4040/api/service/state
   ],
   "History": [
     {
-      "JobKey": "2022_06_30_23_25_59_448-#-_4040",
       "SubmitStamp": "2022_06_30_23_25_59_448",
       "ModelName": "OncoSimX-allcancers",
       "ModelDigest": "30ae376378c9c59913c7f81fdf9182d6",
