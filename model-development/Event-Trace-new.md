@@ -9,7 +9,7 @@ This topic describes a model developer feature which reports the evolution of in
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with event trace capability
-* [Worked example 1](#worked-example-1) Filter illustrations
+* [Worked example 1](#worked-example-1) Using filters
 * [Worked example 2](#worked-example-2) Tracing attributes
 * [Worked example 3](#worked-example-3) Tracing links and multilinks
 * [General information](#general-information) General information
@@ -41,7 +41,7 @@ This can sometimes be useful to filter event trace output in situations where ev
 This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution. 
 By default a model is not built with event trace functionality, and without the functionality enabled the examples in this topic will not work.
 
-The subtopic contains the following sections.
+This subtopic contains the following sections.
 
 * [1. Build model with event trace capability](#1-build-model-with-event-trace-capability) 
 * [2. Create model `ini` file with event trace options](#2-create-model-ini-file-with-event-trace-options) 
@@ -140,10 +140,10 @@ This section continues the [quick start](#quick-start) example to explore using 
 
 This subtopic contains the following sections:
 
-* [Find entities with a specific event](#6-find-entities-with-a-specific-event) 
-* [Report on specific entities](#7-report-on-specific-entities) 
-* [Report the detailed history of a given entity](#8-report-the-detailed-history-of-a-given-entity) 
-* [Probe a time window](#9-probe-a-time-window) 
+* [Find entities with a specific event](find-entities-with-a-specific-event) 
+* [Report on specific entities](report-on-specific-entities) 
+* [Report detailed history for a given entity](report-detailed-history-for-a-given-entity) 
+* [Probe a time window](probe-a-time-window) 
 
 [[back to topic contents]](#topic-contents)
 
@@ -172,7 +172,7 @@ The trace file `RiskPaths.trace.txt` now looks like this:
 ```
 ```
 
-That's right, it's empty.  That's because the run had only 5 cases and in those 5 cases the `Union2FormationEvent` never occurred.
+That's right, it's empty!  That's because the run had only 5 cases and in those 5 cases the `Union2FormationEvent` never occurred.
 Expand the run to 10,000 cases by changing `SimulationCases` and set `MaximumLines` to report only the first 10.
 The width of the name column has been shortened to 20 from the default of 40 for more compact output.
 
@@ -267,7 +267,7 @@ The event trace shows that for `entity_id` 222 a second union occurred at time=2
 [[back to worked example]](#worked-example)  
 [[back to topic contents]](#topic-contents)
 
-#### Report the detailed history of a given entity
+#### Report detailed history for a given entity
 
 Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and observing future event times by turning on `ShowQueuedEvents`.
 All model events except for `DeathEvent` are listed in `SelectedEvents` to remove lines for `DeathEvent` from the report.  Otherwise, the report would be cluttered with lines showing the recomputation of time of death because the mortality rate changes at each birthday.
@@ -396,6 +396,18 @@ Perusing the RiskPaths code reveals that this self-scheduling attribute is assig
 The model code logic in `timeUnion1DissolutionEvent` leaves the event time at `inf`, as intended in the model design.
 
 [[back to worked example]](#worked-example)  
+[[back to topic contents]](#topic-contents)
+
+### Worked example 2
+
+This subtopic illustrates tracing attributes.
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 3
+
+This subtopic illustrates tracing links and multilinks.
+
 [[back to topic contents]](#topic-contents)
 
 ### General information
