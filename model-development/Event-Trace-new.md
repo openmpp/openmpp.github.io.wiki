@@ -140,10 +140,10 @@ This section continues the [quick start](#quick-start) example to explore using 
 
 This subtopic contains the following sections:
 
-* [Find entities with a specific event](find-entities-with-a-specific-event) 
-* [Report on specific entities](report-on-specific-entities) 
-* [Report detailed history for a given entity](report-detailed-history-for-a-given-entity) 
-* [Probe a time window](probe-a-time-window) 
+* [Find entities with a specific event](#find-entities-with-a-specific-event) 
+* [Report on specific entities](#report-on-specific-entities) 
+* [Report detailed history for a given entity](#report-detailed-history-for-a-given-entity) 
+* [Probe a time window](#probe-a-time-window) 
 
 [[back to topic contents]](#topic-contents)
 
@@ -208,7 +208,7 @@ and run again. The trace file looks like this:
 Maximum lines exceeded, increase using EventTrace.MaximumLines
 ```
 
-[[back to worked example]](#worked-example)  
+[[back to worked example 1]](#worked-example-1)  
 [[back to topic contents]](#topic-contents)
 
 
@@ -264,7 +264,7 @@ RiskPaths documents `UnionPeriod2Event` as a 3-year period after first union for
 
 The event trace shows that for `entity_id` 222 a second union occurred at time=20.010964 and `UnionPeriod2Event` occurred later at time=21.198452 (exactly 3 years after the `Union1FormationEvent` event).  It would be incoherent for `union_status`, which affects fertility, to change 3 years after the start of a first union if the Person is already in a second union.  It might be good to investigate the model logic to confirm that the `UnionPeriod2Event` event has no effect if a second union has already formed.
 
-[[back to worked example]](#worked-example)  
+[[back to worked example 1]](#worked-example-1)  
 [[back to topic contents]](#topic-contents)
 
 #### Report detailed history for a given entity
@@ -335,7 +335,7 @@ In this trace report, we see recalculation of future events triggered by other e
 Recalculations are triggered by changes in an entity's attributes, and that only happens at events.
 The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=21.010964 with no associated event.  This must be due to a self-scheduling event absent from the report.  It is also a little odd to see the time for event `Union1DissolutionEvent` occurring long after the end of the first union.
 
-[[back to worked example]](#worked-example)  
+[[back to worked example 1]](#worked-example-1)  
 [[back to topic contents]](#topic-contents)
 
 #### Probe a time window
@@ -395,7 +395,7 @@ The missing event is revealed to be the self-scheduling attribute `self_scheduli
 Perusing the RiskPaths code reveals that this self-scheduling attribute is assigned to the identity attribute `union_duration`, which is in turn used in the computation of the time of the `Union1DissolutionEvent` event.
 The model code logic in `timeUnion1DissolutionEvent` leaves the event time at `inf`, as intended in the model design.
 
-[[back to worked example]](#worked-example)  
+[[back to worked example 1]](#worked-example-1)  
 [[back to topic contents]](#topic-contents)
 
 ### Worked example 2
