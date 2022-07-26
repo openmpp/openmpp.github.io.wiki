@@ -47,7 +47,7 @@ This subtopic contains the following sections.
 * [2. Create model `ini` file with event trace options](#2-create-model-ini-file-with-event-trace-options) 
 * [3. Run model using event trace](#3-run-model-using-event-trace) 
 
-[[continue to worked example]](#worked-example)  
+[[continue to worked example 1]](#worked-example-1)  
 [[back to topic contents]](#topic-contents)
 
 #### 1. Build model with event trace capability
@@ -589,7 +589,7 @@ In a case-based model, `entity_id` is a sequentially increasing counter for enti
 This subtopic illustrates tracing link attributes and multilinks.
 It contains the following sections:
 
-* [Links and multiple entity types](#links-and-multiple_entity_types) 
+* [Links and multiple entity types](#links-and-multiple-entity-types) 
 * [Multilinks](#multilinks)
 * [Expanding the selected entities](#expanding-the-selected-entities) 
 
@@ -598,7 +598,6 @@ It contains the following sections:
 #### Links and multiple entity types
 
 This section uses the `Alpha2` model, which is part of the OpenM++ distribution.
-
 To make `Alpha2` capable of event trace, the statement 
 
 ```
@@ -608,7 +607,7 @@ options event_trace = on;
 was added to the model source module `ompp_framework.ompp`, and a file `Example.ini` created in the model `bin` folder, as described in [Quick start](#quick-start).
 
 `Alpha2` has several different kinds of entities, two of which are `Person` and `Thing`.
-A link between a `Person` and a `Thing` is specified in the model source statement
+A link between a `Person` and a `Thing` is declared in the model source statement
 
 ```cpp
 link Person.my_thing1 Thing.my_person1;
@@ -616,7 +615,8 @@ link Person.my_thing1 Thing.my_person1;
 
 which declares the link attribute `my_thing1` in `Person` and the reciprocal link `my_person1` in `Thing`.
 
-Both `Person` and `Thing` have an event named `MortalityEvent`, and `Person` has a `SpawnEvent` which occurs immediately after a `Person` enters the simulation.
+Both `Person` and `Thing` have an event named `MortalityEvent`.
+`Person` has a `SpawnEvent` which occurs immediately after a `Person` enters the simulation and creates other entities.
 
 The following run settings in `Example.ini` trace selected events and attributes for entities 1 and 2.
 
@@ -630,7 +630,6 @@ SimulationCases = 1
 
 [EventTrace]
 ReportStyle = readable
-MaximumLines = 10000
 NameColumnWidth = 20
 ShowAttributes = yes
 SelectedEntities = 1,2
@@ -663,10 +662,11 @@ The answer is  42!
    117.760965    Thing 117.760965        2 EXIT                                          
 ```
 
-The kind of entity is in column 2 and the `entity_id` which produced the message is in column 4.
+The kind of entity is shown in the `Entity` column and the `entity_id` which produced the message is shown in the `Id` column.
 `MortalityEvent` is actually two different events with the same name, one in `Person` and one in `Thing`.
-`SpawnEvent` in `Person` 1 creates a `Thing` with `entity_id` 2, and links to it by changing `my_thing1` from `nullptr` to 2.
-When `MortalityEvent` causes `Person` 1 to exit the simulation, all its links are automatically emptied, which causes the reciprocal link `my_person` to change from 1 to `nullptr`.
+`SpawnEvent` in `Person` 1 creates a `Thing` having `entity_id` 2, and links to it by assigning the link attribute `my_thing1` to the `Thing` entity it previously created.
+When `MortalityEvent` causes `Person` 1 to exit the simulation, all its links are automatically emptied.
+That causes the link `my_person1` in `Thing` 2 to become `nullptr`.
 
 [[back to worked example 3]](#worked-example-3)  
 [[back to topic contents]](#topic-contents)
