@@ -783,7 +783,7 @@ Incidentally, the second `Thing` has `entity_id` 13 because each `Thing` spawns 
 #### Expanding the selected entities
 
 This example uses the option `ShowLinkedEntities` to automatically select entities added through a link or multilink to an active selected entity.
-The following settings start selected entities with the `Person` with `entity_id` 1.
+The following settings start selected entities with the single entity with 'entity_id' 1.
 
 ```
 [OpenM]
@@ -820,7 +820,7 @@ The answer is  42!
    144.675208    Thing 144.675208       13 EXIT                                          
 ```
 
-The messages with `Trace` column `selected++` show two entities 2 and 13 added to the set of selected entities.
+The messages with `selected++` in the `Trace` column show two entities 2 and 13 added to the set of selected entities.
 Subsequent messages include contributions from the three entities 1,2, and 13.
 
 [[back to worked example 3]](#worked-example-3)  
