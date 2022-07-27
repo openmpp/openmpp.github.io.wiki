@@ -900,7 +900,7 @@ Each event trace message has up to 8 columns of information.
 The columns `Time`, `Entity`, `Age`, `Id`, and `Trace` are always provided.
 The columns `Value`, `Name`, and `Remarks` may or may not be provided, depending on the nature of the message.
 
-The order, justification, and indentation of columns varies to aid persuing voluminous output for salient features.
+The order, justification, capitalization, and indentation of columns varies to aid persuing voluminous output for salient features.
 
  Column | Column header | Description
 --|-----------|----------------------
@@ -923,18 +923,18 @@ The initial value of time does not necessarily correspond to the global time whe
 
 Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
 --------------------------|---------|----------------|-------------|---------------
-Entity enters simulation  | `ENTER`   |             |             | The initial values of time and age.
+Entity enters simulation  | `ENTER`   |             |             | The initial values of time and age are shown.
 Entity exits simulation   | `EXIT`    |             |             |
 Event occurrence          | `EVENT`   |                | event name  | 
-Event future time         | `queued`  | the future time | event time function |  
-Attribute - initial       | `attr`    | the initial value | attribute name | 
-Attribute - change        | `attr`    | the current value | attribute name | The previous value of the attribute.
-Link - initial            | `link`    | the `entity_id` or `nullptr` | link name | 
-Link - change             | `link`    | the `entity_id` or `nullptr` | link name | The previous value of the link.
+Event future time         | `queued`  | The future time | event time function |  
+Attribute - initial       | `attr`    | The initial value | attribute name | 
+Attribute - change        | `attr`    | The current value | attribute name | The previous value of the attribute.
+Link - initial            | `link`    | The `entity_id` or `nullptr` | link name | 
+Link - change             | `link`    | The `entity_id` or `nullptr` | link name | The previous value of the link.
 Multilink - initial       | `multi`   |             | multilink name | A list of all entities in the multilink.
-Multilink - add           | `multi++` | the `entity_id` of the added entity | multilink name |  A list of all entities in the multilink.
-Multilink - remove        | `multi--` | the `entity_id` of the removed entity | multilink name | A list of all entities in the multilink.
-Addition of entity to selected list| `selected++` | the `entity_id` of the added entity | link or multilink name |
+Multilink - add           | `multi++` | The `entity_id` of the added entity | multilink name |  A list of all entities in the multilink.
+Multilink - remove        | `multi--` | The `entity_id` of the removed entity | multilink name | A list of all entities in the multilink.
+Addition of entity to selected list| `selected++` | The `entity_id` of the added entity | link or multilink name |
 
 
 
@@ -942,29 +942,30 @@ Addition of entity to selected list| `selected++` | the `entity_id` of the added
 
 ### Event trace options
 
+The following table lists and describes all event trace options.
+
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
-ReportStyle                    | string | `modgen` | Must be either `readable` or `modgen`.
-ShowEvents                     | yes/no | yes | Passes/blocks event occurrence message
-ShowQueuedEvents               | yes/no | no | Passes/blocks future normal event time message
-ShowQueuedSelfSchedulingEvents | yes/no | no | Passes/blocks future self-scheduling event time message
-ShowQueuedUnchanged            | yes/no | no | Passes/blocks future event time message where time did not change
-ShowEnterSimulation            | yes/no | yes | Passes/blocks message for entity entry to the simulation.
-ShowExitSimulation             | yes/no | yes | Passes/blocks message for entity exit from the simulation
-ShowSelfSchedulingEvents       | yes/no | no | Passes/blocks self-scheduling event occurrence message
-ShowAttributes                 | yes/no | no | Passes/blocks message for attribute, link, or multilink
-MinimumTime                    | floating point number | -inf | Blocks message with global time < this value.
-MaximumTime                    | floating point number | +inf | Blocks message with global time > this value.
-MinimumAge                     | floating point number | -inf | Blocks message with entity age < this value.
-MaximumAge                     | floating point number | +inf | Blocks message with entity age > this value.
-SelectedEntities               | comma separated list | empty | Blocks message for `entity_id` not in list.  If empty, messages not blocked by `entity_id`.  A final trailing comma is permitted in the list.
-ShowLinkedEntities             | yes/no | no | An entity with a link to an currently traced entity 
-SelectedEvents                 | comma separated list | empty | Restrict event messages to event names in this list. If the list is empty, messages are not restricted by event name.
-SelectedAttributes             | comma separated list | empty | If empty, attribute messages are not shown.  Ignored if `ShowAttributes` is `no`, or if `SelectAllAttributes` is `yes`.
-SelectAllAttributes            | yes/no  | no | If `yes`, ignores `SelectedAttributes` and outputs messages for all attributes.  Ignored if `ShowAttributes` is `no`.
-NameColumnWidth                | integer | 40 | The width of the name column (column 7)
+ReportStyle                    | string | `modgen` | Either `readable` or `modgen`.
+ShowEnterSimulation            | yes/no | yes | Pass/block entity entrance message.
+ShowExitSimulation             | yes/no | yes | Pass/block entity exit message.
+ShowEvents                     | yes/no | yes | Pass/block event occurrence message.
+ShowSelfSchedulingEvents       | yes/no | no | Pass/block self-scheduling event occurrence message.
+SelectedEvents                 | comma separated list | empty | Block message from events not in this list (unless list is empty).
+ShowQueuedEvents               | yes/no | no | Pass/block normal event time message.
+ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event time message.
+ShowQueuedUnchanged            | yes/no | no | Pass/block event time message with unchanged future time.
+MinimumTime                    | floating point number | -inf | Block message with global time < this value.
+MaximumTime                    | floating point number | +inf | Block message with global time > this value.
+MinimumAge                     | floating point number | -inf | Block message with entity age < this value.
+MaximumAge                     | floating point number | +inf | Block message with entity age > this value.
+SelectedEntities               | comma separated list | empty | Block message from entity not in this list (unless list is empty).
+ShowAttributes                 | yes/no | no | Passes/blocks message for an attribute, link, or multilink
+SelectedAttributes             | comma separated list | empty | Block message with attribute not in the list.  If empty, block all attribute messages (unless `SelectAllAttributes` is `yes`).  Ignored if `ShowAttributes` is `no`.
+SelectAllAttributes            | yes/no  | no | If `yes`, ignores `SelectedAttributes` and passes all attribute messages.  Ignored if `ShowAttributes` is `no`.
+ShowLinkedEntities             | yes/no | no | An active entity in `SelectedEntities` will add new linked entities to `SelectedEntities`. 
+NameColumnWidth                | integer | 40 | The width of the Name column (column 7)
 MaximumLines                   | integer | 20000 | A message is written to the trace saying that the line limit was exceeded.
-
 
 [[back to topic contents]](#topic-contents)
 
@@ -1000,7 +1001,7 @@ The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
 
 ### Trace file API
 
-Trace output can be toggled off or on globally from model code if the model was built with event trace capability.
+Trace output can be toggled off or on from model code provided the model was built with event trace capability.
 The API consists of the two functions
 
 ```cpp
@@ -1008,10 +1009,8 @@ void StartEventTrace(void);
 void StopEventTrace(void);
 ```
 
-These functions toggle on/off an additional restriction to the filters described in this topic. 
-
-This can be useful in situations where the filtering functionality described in this topic is insufficient.
-For example, a rare condition in model code can toggle event trace on to identify `event_id` subject to the condition, for subsequent probes.
-Event trace is globally on at the beginning of a run, so an initial call to `StopEventTrace` at the beginning of a run (or case) is required for a subsequent call to `StartEventTrace` to have any effect.
+This can be helpful in situations where the filtering functionality described in this topic is insufficient.
+For example, a rare condition in model code can be used to toggle event trace on to identify entities which experienced the condition for further exploration.
+Event trace is on at the beginning of a run, so an initial call to `StopEventTrace` at the beginning of a run (or case) is required for a subsequent call to `StartEventTrace` to have an effect.
 
 [[back to topic contents]](#topic-contents)
