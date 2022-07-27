@@ -831,12 +831,22 @@ Had entity 2 or 3 added links to other entities during the simulation, the set o
 
 A model built with event trace capability can be run repeatedly with different trace options with no need to rebuild.
 
+Event trace works with Release versions of models, so can be used to probe details in large simulations.
+
 Event trace is intended for model development, not production.
 A model built with event trace will output the following warning to the log whenever it is run:
 
 ```
 Warning : possible performance impact - model built with event_trace = on
 ```
+
+An event trace message can only be produced by an active entity.
+Event trace messages are not produced before the entity enters the simulation or after the entity exits the simulation.
+
+Event trace messages are produced directly as model code executes.
+The messages are output to the trace file if `EventTrace` filter conditions are met.
+For example, if an attribue is selected, an event trace message will be produced immediately whenever the valus changes.
+If the attribute is changed more than once during the implementation of an event, each change will produce a separate message.
 
 Trace output is disabled by default when a model is run.
 Use `OpenM.TraceToFile` to enable it, e.g.
@@ -859,9 +869,10 @@ A model can write lines to the trace file directly, in which case those lines wi
 
 ### Event trace style
 
-The option `EventTrace.ReportStyle` specifies the content and format of trace output, either `modgen` or `readable`.
+The option `EventTrace.ReportStyle` specifies the content and format of trace output.
+It can be either `modgen` or `readable`.
 For compatibility for x-compatible models, the default value is `modgen`.
-`modgen` output style looks like this:
+The `modgen` output style looks like this:
 
 ```
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
@@ -878,9 +889,8 @@ Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000
 ...
 ```
 
-OpenM++ models can produce this style of event trace output to enable detailed comparisons of modgen and ompp versions of a x-compatible model.
-The [Test Models](#test-models) utility normalizes the `modgen` style of event trace output to help identify and understand differences in the simulation of individual entities.
-
+OpenM++ can produce this style of event trace output to enable detailed comparisons of modgen and ompp versions of a x-compatible model.
+The [Test Models](#test-models) utility rearranges, reformats, and normalizes the `modgen` style of event trace output of both modgen and Openm++ versions of a model to improve comparability and help understand differences.
 
 [[back to topic contents]](#topic-contents)
 
@@ -888,14 +898,14 @@ The [Test Models](#test-models) utility normalizes the `modgen` style of event t
 
 Each event trace message has 8 columns.  Columns 1 to 5 are always present, and columns 6-8 may be empty, depending on the message.
 
- Column number | Column header | Description
+ Column     | Column header | Description
 --|---------|------------
 1 |Time     | The global time when the message was produced.
 2 |Entity   | The type of entity which produced the message, e.g. `Person`.
 3 |Age      | The age of the entity when it produced the message.
 4 |Id       | The `entity_id` of the entity which produced the message.
-5 |Trace    | Indicates the kind of message, e.g. `EVENT` is a message for event occurrence.
-6 |Value    | A value associated with the message, e.g. the current value of the attribute.
+5 |Trace    | The kind of message, e.g. `EVENT` is a message for event occurrence.  See [Event trace messages](#event-trace-messages) for possible values.
+6 |Value    | A value associated with the message, e.g. the current value of an attribute.
 7 |Name     | A name associated with the message, e.g. the name of the event or attribute.
 8 |Remarks  | Additional information, e.g. the value of the attribute before it changed.
 
@@ -908,8 +918,8 @@ An event trace message
 
 Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
 --------------------------|---------|----------------|-------------|---------------
-Event occurrence          | `EVENT`   |                | Event name  | 
-Event future time         | `queued`  | future time | Event time function |  
+Event occurrence          | `EVENT`   |                | event name  | 
+Event future time         | `queued`  | future time | event time function |  
 Entity enters simulation  | `ENTER`   |             |             | Initial values of time and age.
 Entity exits simulation   | `EXIT`    |             |             |
 Attribute - initial       | `attr`    | initial value | attribute name | 
