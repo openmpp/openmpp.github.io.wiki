@@ -917,22 +917,23 @@ The order, justification, and indentation of columns varies to aid persuing volu
 
 ### Event trace messages
 
-The following table lists the various kinds of event trace message.
-Values noted as 'initial' are those when an entity first enters the simulation, before it experiences any events.
+The following table lists all possible kinds of event trace message.
+Values noted as 'initial' are those when the entity first enters the simulation, before it experiences any events.
+The initial value of time does not necessarily correspond to the global time when the message was produced.
 
 Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
 --------------------------|---------|----------------|-------------|---------------
+Entity enters simulation  | `ENTER`   |             |             | The initial values of time and age.
+Entity exits simulation   | `EXIT`    |             |             |
 Event occurrence          | `EVENT`   |                | event name  | 
 Event future time         | `queued`  | the future time | event time function |  
-Entity enters simulation  | `ENTER`   |             |             | Initial values of time and age.
-Entity exits simulation   | `EXIT`    |             |             |
 Attribute - initial       | `attr`    | the initial value | attribute name | 
-Attribute - change        | `attr`    | the current value | attribute name | Value of the attribute before the change
+Attribute - change        | `attr`    | the current value | attribute name | The previous value of the attribute.
 Link - initial            | `link`    | the `entity_id` or `nullptr` | link name | 
-Link - change             | `link`    | the `entity_id` or `nullptr` | link name | Value of link before the change
-Multilink - initial       | `multi`   |             | multilink name | List of all `entity_id` in the multilink
-Multilink - add           | `multi++` | the `entity_id` of the added entity | multilink name |  List of all `entity_id` in the multilink
-Multilink - remove        | `multi--` | the `entity_id` of the removed entity | multilink name | List of all `entity_id` in the multilink
+Link - change             | `link`    | the `entity_id` or `nullptr` | link name | The previous value of the link.
+Multilink - initial       | `multi`   |             | multilink name | A list of all entities in the multilink.
+Multilink - add           | `multi++` | the `entity_id` of the added entity | multilink name |  A list of all entities in the multilink.
+Multilink - remove        | `multi--` | the `entity_id` of the removed entity | multilink name | A list of all entities in the multilink.
 Addition of entity to selected list| `selected++` | the `entity_id` of the added entity | link or multilink name |
 
 
