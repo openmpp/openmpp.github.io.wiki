@@ -900,21 +900,21 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 
  Column     | Column header | Description
 --|---------|------------
-1 |Time     | The global time when the message was produced.
+1 |Time     | The global time when the message was produced.  Global time is `-inf` before the first entity enters the simulation.  For case-based models, global time resets to `-inf` at the beginning of each case.
 2 |Entity   | The type of entity which produced the message, e.g. `Person`.
 3 |Age      | The age of the entity when it produced the message.
 4 |Id       | The `entity_id` of the entity which produced the message.
-5 |Trace    | The kind of message, e.g. `EVENT` is a message for event occurrence.  See [Event trace messages](#event-trace-messages) for possible values.
+5 |Trace    | The kind of message, e.g. `EVENT` is a message for event occurrence.  See [Event trace messages](#event-trace-messages) for all possible values.
 6 |Value    | A value associated with the message, e.g. the current value of an attribute.
 7 |Name     | A name associated with the message, e.g. the name of the event or attribute.
-8 |Remarks  | Additional information, e.g. the value of the attribute before it changed.
+8 |Remarks  | Supplementary information, e.g. the value of the attribute before it changed.
 
 
 [[back to topic contents]](#topic-contents)
 
 ### Event trace messages
 
-An event trace message
+An event trace message is produced by an entity when particular things transpire.
 
 Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
 --------------------------|---------|----------------|-------------|---------------
@@ -930,6 +930,9 @@ Multilink - initial       | `multi`   |             | multilink name | List of a
 Multilink - add           | `multi++` | `entity_id` of added entity | multilink name |  List of all `entity_id` in the multilink
 Multilink - remove        | `multi--` | `entity_id` of removed entity | multilink name | List of all `entity_id` in the multilink
 New linked entity selected| `selected++` | `entity_id` of added entity | link or multilink name |
+
+
+
 
 [[back to topic contents]](#topic-contents)
 
