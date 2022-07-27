@@ -607,7 +607,7 @@ options event_trace = on;
 was added to the model source module `ompp_framework.ompp`, and a file `Example.ini` created in the model `bin` folder, as described in [Quick start](#quick-start).
 
 `Alpha2` has several different kinds of entities, two of which are `Person` and `Thing`.
-A link between a `Person` and a `Thing` is declared in the model source statement
+A one-to-one link between a `Person` and a `Thing` is declared in the model source statement
 
 ```cpp
 link Person.my_thing1 Thing.my_person1;
@@ -616,7 +616,7 @@ link Person.my_thing1 Thing.my_person1;
 which declares the link attribute `my_thing1` in `Person` and the reciprocal link `my_person1` in `Thing`.
 
 Both `Person` and `Thing` have an event named `MortalityEvent`.
-`Person` has a `SpawnEvent` which occurs immediately after a `Person` enters the simulation and creates other entities.
+`Person` has a `SpawnEvent` which occurs immediately after a `Person` enters the simulation and which creates other entities.
 
 The following run settings in `Example.ini` trace selected events and attributes for entities 1 and 2.
 
@@ -661,10 +661,12 @@ The answer is  42!
    117.760965    Thing 117.760965        2   EVENT                   MortalityEvent      
    117.760965    Thing 117.760965        2 EXIT                                          
 ```
+The first line in the trace output is produced by code in `Alpha2` which tests the API to write output to the trace file from model code.
 
-The kind of entity is shown in the `Entity` column and the `entity_id` which produced the message is shown in the `Id` column.
+The kind of entity (`Person` or `Thing`) is shown in the `Entity` column and the `entity_id` which produced the message is shown in the `Id` column.
 `MortalityEvent` is actually two different events with the same name, one in `Person` and one in `Thing`.
-`SpawnEvent` in `Person` 1 creates a `Thing` having `entity_id` 2 and then links to it by assigning the link attribute `my_thing1` to the `Thing` entity it previously created, as in the following model code extract:
+`SpawnEvent` in `Person` 1 creates a `Thing` (`entity_id` 2) and links to it through the link attribute `my_thing1`.
+Here's the corresponding mode code extract:
 
 ```cpp
 void Person::SpawnEvent()
@@ -687,7 +689,7 @@ That causes the link `my_person1` in `Thing` 2 to become `nullptr` as shown in t
 #### Multilinks
 
 In `Alpha2` each `Person` can have more than one `Thing`.
-This is declared in the one-to-many `link` statement in model code
+The relationship is declared in the one-to-many `link` statement in model code
 
 ```
 link Thing.spawner Person.things[];
@@ -715,9 +717,9 @@ void Person::SpawnEvent()
 ```
 
 The statement `things->Add(thing1);` automatically assigns the reciprocal `spawner` attribute in `Thing` to the `Person` entity.
-Some subsequent lines of testing code in `Person::SpawnEvent` were commented to keep this example simple.
 
 The following run settings explore the multilink `things` and the reciprocal `spawner` link attribute.
+Some lines of testing code in `Person::SpawnEvent` were commented before running to simplify this example.
 
 ```
 [OpenM]
@@ -770,7 +772,8 @@ The answer is  42!
 
 Each trace message for the `things` multilink shows the current contents of the multilink in the `Remarks` column.
 The initial value of `things` is empty, and `multi++` in the `Trace` column notes when an entity is added to the multilink.
-There are no `multi--` messages, because the two `Thing` entities happened to outlive the `Person` entity.
+There are no `multi--` messages in this example, because the two `Thing` entities happened to outlive the `Person` entity.
+The `spawner` link attribute in each `Thing` was set automatically to `nullptr` when the `Person` exited the simulation during age 48.
 
 Incidentally, the second `Thing` has `entity_id` 13 because each `Thing` spawns 10 `Toy` entities, but that's another story!
 
@@ -779,10 +782,49 @@ Incidentally, the second `Thing` has `entity_id` 13 because each `Thing` spawns 
 
 #### Expanding the selected entities
 
+This example uses the option `ShowLinkedEntities` to automatically select entities added through a link or multilink to an active selected entity.
+The following settings start selected entities with the `Person` with `entity_id` 1.
+
+```
+[OpenM]
+TraceToFile = true
+ProgressPercent = 25
+
+[Parameter]
+SimulationCases = 1
+
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 20
+SelectedEntities = 1
+SelectedEvents = \
+    SpawnEvent, \
+    MortalityEvent
+ShowLinkedEntities = yes
+```
+
+The trace output is
+
+```
+The answer is  42!
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
+     0.000000   Person   0.000000        1  selected++             2   my_thing1           
+     0.000000   Person   0.000000        1  selected++            13   my_thing2           
+    48.288955   Person  48.288955        1   EVENT                   MortalityEvent      
+    48.288955   Person  48.288955        1 EXIT                                          
+   117.760965    Thing 117.760965        2   EVENT                   MortalityEvent      
+   117.760965    Thing 117.760965        2 EXIT                                          
+   144.675208    Thing 144.675208       13   EVENT                   MortalityEvent      
+   144.675208    Thing 144.675208       13 EXIT                                          
+```
+
+The messages with `Trace` column `selected++` show two entities 2 and 13 added to the set of selected entities.
+Subsequent messages include contributions from the three entities 1,2, and 13.
 
 [[back to worked example 3]](#worked-example-3)  
 [[back to topic contents]](#topic-contents)
-
 
 ### General information
 
