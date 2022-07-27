@@ -902,8 +902,8 @@ The columns `Value`, `Name`, and `Remarks` may or may not be provided, depending
 
 The order, justification, and indentation of columns varies to aid persuing voluminous output for salient features.
 
- Column     | Column header | Description
---|---------|------------
+ Column | Column header | Description
+--|-----------|----------------------
 1 |Time     | The global time when the message was produced.  Global time is `-inf` before the first entity enters the simulation.  For case-based models, global time resets to `-inf` at the beginning of each case.
 2 |Entity   | The type of entity which produced the message, e.g. `Person`.
 3 |Age      | The age of the entity when it produced the message.
@@ -911,29 +911,29 @@ The order, justification, and indentation of columns varies to aid persuing volu
 5 |Trace    | The kind of message, e.g. `EVENT` is a message for event occurrence.  See [Event trace messages](#event-trace-messages) for all possible values.
 6 |Value    | A value associated with the message, e.g. the current value of an attribute.
 7 |Name     | A name associated with the message, e.g. the name of the event or attribute.
-8 |Remarks  | Supplementary information, e.g. the value of the attribute before it changed.
+8 |Remarks  | Supplementary information, e.g. the value of the attribute before it changed, or the contents of a multilink
 
 [[back to topic contents]](#topic-contents)
 
 ### Event trace messages
 
-This subtopic lists the different kinds of event trace messages which can be produced by an entity.
+The following table lists the various kinds of event trace message.
 Values noted as 'initial' are those when an entity first enters the simulation, before it experiences any events.
 
-Kind of message           | `Trace` (5) | `Value` (6) | `Name` (7) | `Remarks` (8)
+Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
 --------------------------|---------|----------------|-------------|---------------
 Event occurrence          | `EVENT`   |                | event name  | 
-Event future time         | `queued`  | future time | event time function |  
+Event future time         | `queued`  | the future time | event time function |  
 Entity enters simulation  | `ENTER`   |             |             | Initial values of time and age.
 Entity exits simulation   | `EXIT`    |             |             |
-Attribute - initial       | `attr`    | initial value | attribute name | 
-Attribute - change        | `attr`    | current value | attribute name | Value of the attribute before the change
-Link - initial            | `link`    | `entity_id` or `nullptr` | link name | 
-Link - change             | `link`    | `entity_id` or `nullptr` | link name | Value of link before the change
+Attribute - initial       | `attr`    | the initial value | attribute name | 
+Attribute - change        | `attr`    | the current value | attribute name | Value of the attribute before the change
+Link - initial            | `link`    | the `entity_id` or `nullptr` | link name | 
+Link - change             | `link`    | the `entity_id` or `nullptr` | link name | Value of link before the change
 Multilink - initial       | `multi`   |             | multilink name | List of all `entity_id` in the multilink
-Multilink - add           | `multi++` | `entity_id` of added entity | multilink name |  List of all `entity_id` in the multilink
-Multilink - remove        | `multi--` | `entity_id` of removed entity | multilink name | List of all `entity_id` in the multilink
-New linked entity selected| `selected++` | `entity_id` of added entity | link or multilink name |
+Multilink - add           | `multi++` | the `entity_id` of the added entity | multilink name |  List of all `entity_id` in the multilink
+Multilink - remove        | `multi--` | the `entity_id` of the removed entity | multilink name | List of all `entity_id` in the multilink
+Addition of entity to selected list| `selected++` | the `entity_id` of the added entity | link or multilink name |
 
 
 
