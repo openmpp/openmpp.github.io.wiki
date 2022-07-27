@@ -896,7 +896,11 @@ The [Test Models](#test-models) utility rearranges, reformats, and normalizes th
 
 ### Event trace columns
 
-Each event trace message has 8 columns.  Columns 1 to 5 are always present, and columns 6-8 may be empty, depending on the message.
+Each event trace message has up to 8 columns of information.
+The columns `Time`, `Entity`, `Age`, `Id`, and `Trace` are always provided.
+The columns `Value`, `Name`, and `Remarks` may or may not be provided, depending on the nature of the message.
+
+The order, justification, and indentation of columns varies to aid persuing voluminous output for salient features.
 
  Column     | Column header | Description
 --|---------|------------
@@ -909,14 +913,14 @@ Each event trace message has 8 columns.  Columns 1 to 5 are always present, and 
 7 |Name     | A name associated with the message, e.g. the name of the event or attribute.
 8 |Remarks  | Supplementary information, e.g. the value of the attribute before it changed.
 
-
 [[back to topic contents]](#topic-contents)
 
 ### Event trace messages
 
-An event trace message is produced by an entity when particular things transpire.
+This subtopic lists the different kinds of event trace messages which can be produced by an entity.
+Values noted as 'initial' are those when an entity first enters the simulation, before it experiences any events.
 
-Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
+Kind of message           | `Trace` (5) | `Value` (6) | `Name` (7) | `Remarks` (8)
 --------------------------|---------|----------------|-------------|---------------
 Event occurrence          | `EVENT`   |                | event name  | 
 Event future time         | `queued`  | future time | event time function |  
@@ -930,7 +934,6 @@ Multilink - initial       | `multi`   |             | multilink name | List of a
 Multilink - add           | `multi++` | `entity_id` of added entity | multilink name |  List of all `entity_id` in the multilink
 Multilink - remove        | `multi--` | `entity_id` of removed entity | multilink name | List of all `entity_id` in the multilink
 New linked entity selected| `selected++` | `entity_id` of added entity | link or multilink name |
-
 
 
 
