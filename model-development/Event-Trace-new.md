@@ -783,7 +783,7 @@ Incidentally, the second `Thing` has `entity_id` 13 because each `Thing` spawns 
 #### Expanding the selected entities
 
 This example uses the option `ShowLinkedEntities` to automatically select entities added through a link or multilink to an active selected entity.
-The following settings start selected entities with the single entity with 'entity_id' 1.
+The following settings set selected entities to the single entity with 'entity_id' 1.
 
 ```
 [OpenM]
@@ -822,6 +822,7 @@ The answer is  42!
 
 The messages with `selected++` in the `Trace` column show two entities 2 and 13 added to the set of selected entities.
 Subsequent messages include contributions from the three entities 1,2, and 13.
+Had entity 2 or 3 added links to other entities during the simulation, the set of selected entities would have been expanded to include them.
 
 [[back to worked example 3]](#worked-example-3)  
 [[back to topic contents]](#topic-contents)
@@ -830,35 +831,38 @@ Subsequent messages include contributions from the three entities 1,2, and 13.
 
 A model built with event trace capability can be run repeatedly with different trace options with no need to rebuild.
 
-A model with event trace is intended for model development, not production.  It will output the following warning to the log whenever it is run:
+Event trace is intended for model development, not production.
+A model built with event trace will output the following warning to the log whenever it is run:
 
 ```
 Warning : possible performance impact - model built with event_trace = on
 ```
 
 Trace output is disabled by default when a model is run.
-Use `OpenM.TraceToFile` to enable it.
-
-
+Use `OpenM.TraceToFile` to enable it, e.g.
 
 ```
 [OpenM]
 TraceToFile = true
 ```
 
-Setting `TraceToFile` to `true` enables output to the run's trace file, which is disabled by default.  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
+See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
 
-Event trace output can be voluminous with default settings.
+Event trace options are processed only if the model is run with the command line option `-OpenM.IniAnyKey true`.
+Unlike other options, `OpenM.IniAnyKey` must be specified on the command line, not in an `ini` file.
 
-Event trace messages are produced by active entities only occur when an event occurs and 
+To avoid confusing output, event trace should be used with a single sub/replicate/member.
 
+A model can write lines to the trace file directly, in which case those lines will be interleaved with any event trace messages.
 
 [[back to topic contents]](#topic-contents)
 
 ### Event trace style
 
+The option `EventTrace.ReportStyle` specifies the content and format of trace output, either `modgen` or `readable`.
+For compatibility for x-compatible models, the default value is `modgen`.
+`modgen` output style looks like this:
 
-It is in the `modgen` trace report style and looks like this:
 ```
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
@@ -874,8 +878,8 @@ Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000
 ...
 ```
 
-The default report style is `modgen` for consistency with the Modgen version of x-compatible models.
-The [Test Models](#test-models) utility normalizes and transforms this style of event trace output to probe changes in the simulation at a micro level if a trace file is output by a model.
+OpenM++ models can produce this style of event trace output to enable detailed comparisons of modgen and ompp versions of a x-compatible model.
+The [Test Models](#test-models) utility normalizes the `modgen` style of event trace output to help identify and understand differences in the simulation of individual entities.
 
 
 [[back to topic contents]](#topic-contents)
