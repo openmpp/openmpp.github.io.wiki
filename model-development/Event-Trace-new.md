@@ -281,7 +281,7 @@ SimulationCases = 500
 
 [EventTrace]
 ReportStyle = readable
-NameColumnWidth = 30
+NameColumnWidth = 25
 MaximumLines = 10000
 ShowEnterSimulation = no
 ShowExitSimulation = no
@@ -301,31 +301,31 @@ The line continuation character `\` is used to split the list of entity names in
 The resulting trace report looks like this:
 
 ```
-         Time   Entity        Age       Id Trace               Value Name                               Remarks
-    15.000000   Person  15.000000      222     queued      81.828627     FirstPregEvent                 was inf
-    15.000000   Person  15.000000      222     queued      58.463729     Union1FormationEvent           was inf
-    17.500000   Person  17.500000      222     queued      18.987406     FirstPregEvent                 was 81.828627
-    17.500000   Person  17.500000      222     queued      18.198452     Union1FormationEvent           was 58.463729
-    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent          
-    18.198452   Person  18.198452      222     queued      20.173365     FirstPregEvent                 was 18.987406
-    18.198452   Person  18.198452      222     queued      53.059542     Union1DissolutionEvent         was inf
-    18.198452   Person  18.198452      222     queued            inf     Union1FormationEvent           was 18.198452
-    18.198452   Person  18.198452      222     queued      21.198452     UnionPeriod2Event              was inf
-    19.198452   Person  19.198452      222     queued      19.944885     Union1DissolutionEvent         was 53.059542
-    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent        
-    19.944885   Person  19.944885      222     queued      43.387166     FirstPregEvent                 was 20.173365
-    19.944885   Person  19.944885      222     queued            inf     Union1DissolutionEvent         was 19.944885
-    19.944885   Person  19.944885      222     queued      20.010964     Union2FormationEvent           was inf
-    20.000000   Person  20.000000      222     queued      55.173852     FirstPregEvent                 was 43.387166
-    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent          
-    20.010964   Person  20.010964      222     queued      20.212818     FirstPregEvent                 was 55.173852
-    20.010964   Person  20.010964      222     queued      59.958810     Union2DissolutionEvent         was inf
-    20.010964   Person  20.010964      222     queued            inf     Union2FormationEvent           was 20.010964
-    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent                
-    20.212818   Person  20.212818      222     queued            inf     FirstPregEvent                 was 20.212818
-    20.212818   Person  20.212818      222     queued            inf     Union2DissolutionEvent         was 59.958810
-    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event             
-    21.198452   Person  21.198452      222     queued            inf     UnionPeriod2Event              was 21.198452
+         Time   Entity        Age       Id Trace               Value Name                          Remarks
+    15.000000   Person  15.000000      222     queued      81.828627     FirstPregEvent            was inf
+    15.000000   Person  15.000000      222     queued      58.463729     Union1FormationEvent      was inf
+    17.500000   Person  17.500000      222     queued      18.987406     FirstPregEvent            was 81.828627
+    17.500000   Person  17.500000      222     queued      18.198452     Union1FormationEvent      was 58.463729
+    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent     
+    18.198452   Person  18.198452      222     queued      20.173365     FirstPregEvent            was 18.987406
+    18.198452   Person  18.198452      222     queued      53.059542     Union1DissolutionEvent    was inf
+    18.198452   Person  18.198452      222     queued            inf     Union1FormationEvent      was 18.198452
+    18.198452   Person  18.198452      222     queued      21.198452     UnionPeriod2Event         was inf
+    19.198452   Person  19.198452      222     queued      19.944885     Union1DissolutionEvent    was 53.059542
+    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent   
+    19.944885   Person  19.944885      222     queued      43.387166     FirstPregEvent            was 20.173365
+    19.944885   Person  19.944885      222     queued            inf     Union1DissolutionEvent    was 19.944885
+    19.944885   Person  19.944885      222     queued      20.010964     Union2FormationEvent      was inf
+    20.000000   Person  20.000000      222     queued      55.173852     FirstPregEvent            was 43.387166
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent     
+    20.010964   Person  20.010964      222     queued      20.212818     FirstPregEvent            was 55.173852
+    20.010964   Person  20.010964      222     queued      59.958810     Union2DissolutionEvent    was inf
+    20.010964   Person  20.010964      222     queued            inf     Union2FormationEvent      was 20.010964
+    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent           
+    20.212818   Person  20.212818      222     queued            inf     FirstPregEvent            was 20.212818
+    20.212818   Person  20.212818      222     queued            inf     Union2DissolutionEvent    was 59.958810
+    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event        
+    21.198452   Person  21.198452      222     queued            inf     UnionPeriod2Event         was 21.198452
 ```
 
 No events of interest occurred in `entity_id` 222 after `UnionPeriod2Event`.
@@ -913,7 +913,7 @@ Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
 Entity enters simulation  | `ENTER`   |             |             | The initial values of time and age are shown.
 Entity exits simulation   | `EXIT`    |             |             |
 Event occurrence          | `EVENT`   |                | event name  | 
-Event future time         | `queued`  | The future time | event time function |  
+Event future time         | `queued`  | The future time | event name |  
 Attribute - initial       | `attr`    | The initial value | attribute name | 
 Attribute - change        | `attr`    | The current value | attribute name | The previous value of the attribute.
 Link - initial            | `link`    | The `entity_id` or `nullptr` | link name | 
