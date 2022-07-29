@@ -30,16 +30,16 @@ Changes in attributes can in turn condition the time of future events.
 An entity in a model with event trace capability generates event trace messages when it enters the simulation and during events.
 [Event trace messages](#event-trace-messages) include simulation entry, event occurrence, conditional times of future events, and changes in attributes, links, or multilinks.
 Event trace messages are blocked or passed depending on run-time [event trace options](#event-trace-options).
-For example, event trace options could be set to show only changes to the attribute `overall_health_utility` during the simulation of the single entity with `entity_id` 123456.
 Unblocked messages are written to the run trace file in a [columnar form ](#event-trace-columns) designed for visual scanning.
  
 [Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
-The quick start is followed by a series of worked examples which use `EventTrace` options to probe results.
+The quick start is followed by a worked examples [1](#worked-example-1), [2](#worked-example-2)and [3](#worked-example-3) which use `EventTrace` options to probe results.
+The worked examples contain examples of event trace outputs.
 
-The worked examples are followed by detailed subtopics on event trace features and options.
+The worked examples are followed by detailed subtopics on event trace [format](#event-trace-columns), [messages](#event-trace-messages), and [options](#event-trace-options).
 
-This topic concludes with two technical subtopics.
+The topic concludes with two technical subtopics.
 
 [[back to topic contents]](#topic-contents)
 
