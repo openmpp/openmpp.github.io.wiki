@@ -35,18 +35,18 @@ Unblocked messages are written to the run trace file in a [columnar form ](#even
 [Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
 The quick start is followed by worked examples [1](#worked-example-1), [2](#worked-example-2), and [3](#worked-example-3)
-wit illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models.
+with illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models.
 
 The worked examples are followed by detailed subtopics on event trace [format](#event-trace-columns), [messages](#event-trace-messages), and [options](#event-trace-options).
 
-The topic concludes with two technical subtopics.
+The topic concludes with two specialized technical subtopics.
 
 [[back to topic contents]](#topic-contents)
 
 ### Quick start
 
 This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution. 
-By default a model is not built with event trace functionality, and without the functionality enabled the examples in this topic will not work.
+By default a model is not built with event trace functionality, and without it the examples in this topic will not work.
 
 This subtopic contains the following sections.
 
@@ -92,21 +92,20 @@ ReportStyle = readable
 
 #### 3. Run model using event trace
 
-From a command prompt, change the current directory to the directory of the RiskPaths executable, then run the model using the `ini` file created in the previous step:
+Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option:
+
 ```
 RiskPaths -ini Example.ini -OpenM.IniAnyKey true
 ```
 
-In Windows you can run the Release version of RiskPaths from inside Visual Studio with the following settings:  
-`Solution Configurations` to `Release`  
-`Solution Platforms` to `x64`   
-`Project Properties > Configuration Properties > Debugging > Command Arguments` to `-ini Example.ini -OpenM.IniAnyKey true`  
-`Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
-Then to run the model, do  
-`Debug > Start without debugging` or Press `Ctrl-F5`.
+In Windows you can run the Release version of RiskPaths from inside Visual Studio as follows:  
+* `Solution Configurations` to `Release`  and `Solution Platforms` to `x64`   
+* `Project Properties > Configuration Properties > Debugging > Command Arguments` to  
+`-ini Example.ini -OpenM.IniAnyKey true`  
+* `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
+* To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-After the model runs the trace file `RiskPaths.trace.txt` should be present in the same directory as the executable.
-It should look like this:
+After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and should look like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                                         Remarks
