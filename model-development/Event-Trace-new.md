@@ -27,17 +27,19 @@ This can help to understand a model, to verify that it is working as intended, o
 
 After an entity enters the simulation it undergoes a series of events which change attributes, either its own or those of linked entities.
 Changes in attributes can in turn condition the time of future events.
-An entity in a model with event trace capability generates event trace messages when it enters the simulation and during subsequent events.
-Event occurrence, conditional times of future events, and values of attributes, links, and multilinks can all be output using event trace.
-These messages are blocked or passed depending on event trace settings.
-Unblocked messages are formatted and output.
-For example, event trace settings could be set to only show changes to the attribute `overall_health_utility` for the single entity with `entity_id` 123456.
+An entity in a model with event trace capability generates event trace messages when it enters the simulation and during events.
+[Event trace messages](#event-trace-messages) include simulation entry, event occurrence, conditional times of future events, and changes in attributes, links, or multilinks.
+Event trace messages are blocked or passed depending on run-time [event trace options](#event-trace-options).
+For example, event trace options could be set to show only changes to the attribute `overall_health_utility` during the simulation of the single entity with `entity_id` 123456.
+Unblocked messages are written to the run trace file in a [columnar form ](#event-trace-columns) designed for visual scanning.
  
 [Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
-The quick start is followed by a series of worked examples which illustrate ways to use `EventTrace` options to probe results.
+The quick start is followed by a series of worked examples which use `EventTrace` options to probe results.
 
-This is followed by detailed subtopics on event trace features and options.
+The worked examples are followed by detailed subtopics on event trace features and options.
+
+This topic concludes with two technical subtopics.
 
 [[back to topic contents]](#topic-contents)
 
