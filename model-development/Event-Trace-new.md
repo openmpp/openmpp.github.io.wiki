@@ -85,7 +85,6 @@ SimulationCases = 5
 
 [EventTrace]
 ReportStyle = readable
-NameColumnWidth = 20
 ```
 
 [[back to quick start]](#quick-start)  
@@ -157,7 +156,7 @@ This subtopic contains the following sections:
 #### Find entities with a specific event
 
 RiskPaths simulates how first and second unions affect first birth frequency.
-To probe entities which experience a second union, change `SelectedEvents` to only show the `Union2FormationEvent` event.
+To probe entities which experience a second union, change `SelectedEvents` to only show the event `Union2FormationEvent`.
 
 ```
 [OpenM]
@@ -277,7 +276,7 @@ The event trace shows that for `entity_id` 222 a second union occurred at time=2
 #### Report detailed history for a given entity
 
 Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and observing scheduled future event times by turning on `ShowQueuedEvents`.
-All model events except for `DeathEvent` are listed in `SelectedEvents` to remove lines for `DeathEvent` from the report.
+All model events except for `DeathEvent` are listed in `SelectedEvents` to remove `DeathEvent` messages from the report.
 Otherwise, the report would be cluttered with lines showing the recomputation of time of death because the mortality rate changes at each birthday.
 
 ```
@@ -459,7 +458,7 @@ The trace output looks like this:
 
 The output shows the the initial values of the attributes when the entity enters the simulation and changes in attributes as the simulation progresses.
 The attribute `in_union` changes in response to union formation events as expected.
-The attribute `union_duration` changes with no preceding event because self-scheduling events are not displayed with these `EventTrace` settings.
+The attribute `union_duration` changes with no preceding event message because self-scheduling event messages are blocked with these `EventTrace` settings.
 
 [[back to worked example 2]](#worked-example-2)  
 [[back to topic contents]](#topic-contents)
@@ -523,7 +522,7 @@ The trace output looks like this:
 The previous example traced `case_seed`, which is a built-in attribute of a case-based model.
 `case_seed` can be useful to speed exploration of a specific case in a case-based model by arranging that a run simulate only that single case.
 The following settings set the parameter `SimulationSeed` to 1214330268 from the previous trace output.
-The number of cases is also reduced from 500 to just 1.
+The number of cases is also reduced from 500 to just 1.  The `SelectedEntities` option was also removed.
 
 ```
 [OpenM]
@@ -540,7 +539,6 @@ MaximumLines = 10000
 ShowEvents = no
 ShowEnterSimulation = no
 ShowExitSimulation = no
-SelectedEntities = 222
 ShowAttributes = yes
 SelectedAttributes = \
 	case_seed, \
@@ -575,6 +573,56 @@ With these settings, the trace file looks like this:
 The trace output (and simulation) is identical to the previous output except for the `Id` column, which changed from 222 to 1.
 The `Id` column shows the `entity_id` of the entity which produced the message.
 In a case-based model, `entity_id` is a unique sequentially increasing counter for entities in the run.
+
+Case-based models which construct cases by reading a file of microdata may not be able to reproduce a case of interest using this technique.
+ `OzProj` in the OpenM++ distribution is an example.
+Such models can filter on a case seed directly using the option `SelectedCaseSeed`, as in the following example.
+
+```
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+ShowEvents = no
+ShowEnterSimulation = no
+ShowExitSimulation = no
+SelectedCaseSeed = 1214330268
+ShowAttributes = yes
+SelectedAttributes = \
+	case_seed, \
+	union_status, \
+	parity_status, \
+	union_duration, \
+	dissolution_duration
+```
+
+With these options, the output is as before.
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000      222     attr       1214330268   case_seed              initial
+         -inf   Person   0.000000      222     attr                0   dissolution_duration   initial
+         -inf   Person   0.000000      222     attr                0   parity_status          initial
+         -inf   Person   0.000000      222     attr                0   union_duration         initial
+         -inf   Person   0.000000      222     attr                0   union_status           initial
+    18.198452   Person  18.198452      222     attr                1   union_status           was 0
+    19.198452   Person  19.198452      222     attr                1   union_duration         was 0
+    19.944885   Person  19.944885      222     attr                0   union_duration         was 1
+    19.944885   Person  19.944885      222     attr                3   union_status           was 1
+    20.010964   Person  20.010964      222     attr                4   union_status           was 3
+    20.212818   Person  20.212818      222     attr                1   parity_status          was 0
+    21.010964   Person  21.010964      222     attr                1   union_duration         was 0
+    23.010964   Person  23.010964      222     attr                2   union_duration         was 1
+    25.010964   Person  25.010964      222     attr                3   union_duration         was 2
+    29.010964   Person  29.010964      222     attr                4   union_duration         was 3
+    33.010964   Person  33.010964      222     attr                5   union_duration         was 4
+```
 
 [[back to worked example 2]](#worked-example-2)  
 [[back to topic contents]](#topic-contents)
