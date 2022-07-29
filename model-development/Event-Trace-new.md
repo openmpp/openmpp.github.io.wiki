@@ -22,17 +22,22 @@ This topic describes a model developer feature which reports the evolution of in
 
 ### Introduction and outline
 
-Event trace functionality allows a model developer to probe the simulation of individual entities or groups of entities in detail.
-This can help to understand a model, to verify that it is working as intended, and to probe anomalies.
+Event trace allows a model developer to probe the simulation of individual entities or groups of entities in detail.
+This can help to understand a model, to verify that it is working as intended, or to probe anomalies.
 
+After an entity enters the simulation it undergoes a series of events which change attributes, either its own or those of linked entities.
+Changes in attributes can in turn condition the time of future events.
+An entity in a model with event trace capability generates event trace messages when it enters the simulation and during subsequent events.
+Event occurrence, conditional times of future events, and values of attributes, links, and multilinks can all be output using event trace.
+These messages are blocked or passed depending on event trace settings.
+Unblocked messages are formatted and output.
+For example, event trace settings could be set to only show changes to the attribute `overall_health_utility` for the single entity with `entity_id` 123456.
+ 
 [Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
-The quick start is continued in a [worked example](#worked-example) which illustrates how to use `EventTrace` options to probe results.  All available options are described and illustrated.
+The quick start is followed by a series of worked examples which illustrate ways to use `EventTrace` options to probe results.
 
-Event trace output uses the trace file, a file which can be used for text-based model output.  For convenience, options which enable and control the trace file are reprduced in the subtopic [Trace file control options](#trace-file-control-options).
-
-The subtopic [Toggle event trace globally in model code](#control-event-trace-in-model-code) describes an API which enables fine code-based control on event trace output from model code.
-This can sometimes be useful to filter event trace output in situations where event trace  filtering capability is insufficient.
+This is followed by detailed subtopics on event trace features and options.
 
 [[back to topic contents]](#topic-contents)
 
@@ -269,8 +274,9 @@ The event trace shows that for `entity_id` 222 a second union occurred at time=2
 
 #### Report detailed history for a given entity
 
-Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and observing future event times by turning on `ShowQueuedEvents`.
-All model events except for `DeathEvent` are listed in `SelectedEvents` to remove lines for `DeathEvent` from the report.  Otherwise, the report would be cluttered with lines showing the recomputation of time of death because the mortality rate changes at each birthday.
+Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and observing scheduled future event times by turning on `ShowQueuedEvents`.
+All model events except for `DeathEvent` are listed in `SelectedEvents` to remove lines for `DeathEvent` from the report.
+Otherwise, the report would be cluttered with lines showing the recomputation of time of death because the mortality rate changes at each birthday.
 
 ```
 [OpenM]
@@ -296,7 +302,7 @@ SelectedEvents = \
     UnionPeriod2Event
 ```
 
-The line continuation character `\` is used to split the list of entity names into multiple lines for readability and ease of editing.  It could have been specified on a single line.
+The line continuation character `\` is used to split the list of event names into multiple lines for readability and ease of editing.
 
 The resulting trace report looks like this:
 
@@ -333,8 +339,8 @@ On the other hand, this entity does not probe what might happen if a first birth
 
 In this trace report, we see recalculation of future events triggered by other events.
 Recalculations are triggered by changes in an entity's attributes, and that only happens at events.
-The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=19.198452 with no associated event.
-This must be due to a self-scheduling event absent from the output.
+The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=19.198452, exactly one year after `Union1FormationEvent` occurs, with no associated event.
+This must be due to a self-scheduling event which is not shown in the output.
 
 [[back to worked example 1]](#worked-example-1)  
 [[back to topic contents]](#topic-contents)
@@ -515,7 +521,7 @@ The trace output looks like this:
 The previous example traced `case_seed`, which is a built-in attribute of a case-based model.
 `case_seed` can be useful to speed exploration of a specific case in a case-based model by arranging that a run simulate only that single case.
 The following settings set the parameter `SimulationSeed` to 1214330268 from the previous trace output.
-The number of cases is reduced from 500 to 1.
+The number of cases is also reduced from 500 to just 1.
 
 ```
 [OpenM]
@@ -564,7 +570,7 @@ With these settings, the trace file looks like this:
     33.010964   Person  33.010964        1     attr                5   union_duration         was 4
 ```
 
-The trace output (and simulation) is identical to the previous section except for the `Id` column, which changed from 222 to 1.
+The trace output (and simulation) is identical to the previous output except for the `Id` column, which changed from 222 to 1.
 The `Id` column shows the `entity_id` of the entity which produced the message.
 In a case-based model, `entity_id` is a unique sequentially increasing counter for entities in the run.
 
@@ -649,6 +655,7 @@ The answer is  42!
    117.760965    Thing 117.760965        2 EXIT                                          
 ```
 The first line in the trace output is produced by model code in `Alpha2` which tests the trace file API.
+It is irrelevant to this example, but does illustrate that the trace file can contain output from model code, not just from event Trace.
 
 The kind of entity (`Person` or `Thing`) is shown in the `Entity` column and the `entity_id` which produced the message is shown in the `Id` column.
 `MortalityEvent` is actually two different events with the same name, one in `Person` and one in `Thing`.
