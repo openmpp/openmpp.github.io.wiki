@@ -651,7 +651,8 @@ Case seeds of interest can also be obtained from aggregate output tables using a
 
 `case_seed` can be useful to speed exploration of a specific case in a case-based model by arranging that a run simulate only that single case.
 The following settings set the parameter `SimulationSeed` to 1214330268 from the previous trace output.
-The number of cases is also reduced from 500 to just 1.  The `SelectedEntities` option was also removed.
+The number of cases is also reduced from 500 to 1, for a very fast run.
+The `SelectedEntities` filter was removed.
 
 ```ini
 [OpenM]
@@ -709,7 +710,7 @@ In a case-based model, `entity_id` is a unique sequentially increasing counter f
 
 Case-based models which construct cases by reading a file of microdata may not be able to reproduce a case of interest using this technique.
  `OzProj` in the OpenM++ distribution is an example.
-Such models can filter on a case seed directly using the option `SelectedCaseSeed`, as in the following example.
+Such models can filter on a case seed directly using the option `SelectedCaseSeeds`, as in the following example.
 
 ```ini
 [OpenM]
@@ -760,6 +761,9 @@ With these options, the output is as before.
     29.010964   Person  29.010964      222     attr                4   union_duration         was 3
     33.010964   Person  33.010964      222     attr                5   union_duration         was 4
 ```
+
+If a case-based model is designed to generate multiple cloned entities within a case,
+`SelectedCaseSeeds` can be helpful to probe all clones within a case.
 
 [[back to worked example 2]](#worked-example-2)  
 [[back to topic contents]](#topic-contents)
