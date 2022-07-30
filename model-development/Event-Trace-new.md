@@ -710,7 +710,7 @@ In a case-based model, `entity_id` is a unique sequentially increasing counter f
 
 Case-based models which construct cases by reading a file of microdata may not be able to reproduce a case of interest using this technique.
  `OzProj` in the OpenM++ distribution is an example.
-Such models can filter on a case seed directly using the option `SelectedCaseSeeds`, as in the following example.
+Such models can filter on one or more case seeds directly using `SelectedCaseSeeds`, as in the following example.
 
 ```ini
 [OpenM]
@@ -1144,10 +1144,10 @@ To follow.
 This subtopic describes all event trace options.
 It contains the following sections:
 
-* [Event trace options - format](#event-trace-options-format) 
-* [Event trace options - filters](#event-trace-options-filters)
-* [Event trace options - events](#event-trace-options-events)
-* [Event trace options - attributes](#event-trace-options-attributes)
+* [Event trace options - format](#event-trace-options---format) 
+* [Event trace options - filters](#event-trace-options---filters)
+* [Event trace options - events](#event-trace-options---events)
+* [Event trace options - attributes](#event-trace-options---attributes)
 
 [[back to topic contents]](#topic-contents)
 
