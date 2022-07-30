@@ -61,7 +61,7 @@ This subtopic contains the following sections.
 
 Edit the model source code file `RiskPaths/code/TraceOptions.mpp` to change the `event_trace` option from `off` to `on`:
 
-```
+```cpp
 options event_trace = on;
 ```
 
@@ -76,7 +76,7 @@ In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.
 
 In the same folder as the RiskPaths executable, create a file named `Example.ini` with the following content:
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -185,7 +185,7 @@ That's right, it's empty!  That's because the run had only 5 cases and in those 
 Expand the run to 10,000 cases by changing `SimulationCases` and set `MaximumLines` to report only the first 10.
 The width of the name column has been shortened to 20 from the default of 40 for more compact output.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -197,7 +197,7 @@ SimulationCases = 10000
 ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 10
-
+; events
 ShowEnterSimulation = no
 ShowExitSimulation = no
 ShowEvents = yes
@@ -229,7 +229,7 @@ Maximum lines exceeded, increase using EventTrace.MaximumLines
 In the previous section, the `entity_id` of the youngest of the 10 is 222 and the oldest is 266.
 To probe those two entities in more detail, set `MaximumLines` to 1000, set `SelectedEvents` to empty to report on all events, and set `SelectedEntities` to report only on those two entities.  Also, set `SimulationCases` to 500 to increase run speed (RiskPaths has only one entity in each case, so this is sufficient to simulate the two cases we're after).
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -237,12 +237,13 @@ TraceToFile = true
 SimulationCases = 500
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 1000
-
+; filters
 SelectedEntities = 222,266
-
+; events
 ShowEnterSimulation = no
 ShowExitSimulation = no
 ShowEvents = yes
@@ -288,7 +289,7 @@ Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and ob
 All model events except for `DeathEvent` are listed in `SelectedEvents` to remove `DeathEvent` messages from the report.
 Otherwise, the report would be cluttered with lines showing the recomputation of time of death because the mortality rate changes at each birthday.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -296,13 +297,17 @@ TraceToFile = true
 SimulationCases = 500
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 25
 MaximumLines = 10000
+; filters
+SelectedEntities = 222
+; events
 ShowEnterSimulation = no
 ShowExitSimulation = no
+ShowEvents = yes
 ShowQueuedEvents = yes
-SelectedEntities = 222
 SelectedEvents = \
     FirstPregEvent, \
     Union1FormationEvent, \
@@ -360,7 +365,7 @@ This must be due to a self-scheduling event which is not shown in the output.
 To probe in detail what's happening in `entity_id` 222 at time 19.198452 (the time of the event not shown in the previous run), turn on `ShowSelfSchedulingEvents` and `ShowQueuedSelfSchedulingEvents`, and set up a time restriction window which brackets that time by setting  
 `MinimumTime=19.1` and `MaximumTime=19.2`.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -368,17 +373,21 @@ TraceToFile = true
 SimulationCases = 500
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 45
 MaximumLines = 10000
-ShowEnterSimulation = no
-ShowExitSimulation = no
-ShowSelfSchedulingEvents = yes
-ShowQueuedEvents = yes
-ShowQueuedSelfSchedulingEvents = yes
+; filters
 MinimumTime = 19.1
 MaximumTime = 19.2
 SelectedEntities = 222
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = yes
+ShowSelfSchedulingEvents = yes
+ShowQueuedEvents = yes
+ShowQueuedSelfSchedulingEvents = yes
 SelectedEvents = \
     FirstPregEvent, \
     Union1FormationEvent, \
@@ -419,7 +428,7 @@ It contains the following sections:
 [Worked example 1](#worked-example-1) suggested that the derived attribute `union_duration` played a role in explaining the recomputation of an event time.
 Trace that attribute as well as `in_union` by turning on attribute tracing with `ShowAttributes`, and specifying the attributes to be traced with `SelectedAttributes`.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -427,12 +436,17 @@ TraceToFile = true
 SimulationCases = 500
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 10000
+; filters
+SelectedEntities = 222
+; events
 ShowEnterSimulation = yes
 ShowExitSimulation = yes
-SelectedEntities = 222
+ShowEvents = yes
+; attributes
 ShowAttributes = yes
 SelectedAttributes = \
 	in_union, \
@@ -477,7 +491,7 @@ The attribute `union_duration` changes with no preceding event message because s
 Event messages can be be removed from the output by setting `ShowEvents` to `off`.
 The following settings trace some key attributes of `RiskPaths` for a single case.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -485,13 +499,17 @@ TraceToFile = true
 SimulationCases = 500
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 10000
-ShowEvents = no
+; filters
+SelectedEntities = 222
+; events
 ShowEnterSimulation = no
 ShowExitSimulation = no
-SelectedEntities = 222
+ShowEvents = no
+; attributes
 ShowAttributes = yes
 SelectedAttributes = \
 	case_seed, \
@@ -535,7 +553,7 @@ Case seeds of interest can also be obtained from aggregate output tables using a
 The following settings set the parameter `SimulationSeed` to 1214330268 from the previous trace output.
 The number of cases is also reduced from 500 to just 1.  The `SelectedEntities` option was also removed.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -544,12 +562,16 @@ SimulationCases = 1
 SimulationSeed = 1214330268
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 10000
-ShowEvents = no
+; filters
+; events
 ShowEnterSimulation = no
 ShowExitSimulation = no
+ShowEvents = no
+; attributes
 ShowAttributes = yes
 SelectedAttributes = \
 	case_seed, \
@@ -589,7 +611,7 @@ Case-based models which construct cases by reading a file of microdata may not b
  `OzProj` in the OpenM++ distribution is an example.
 Such models can filter on a case seed directly using the option `SelectedCaseSeed`, as in the following example.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -597,13 +619,17 @@ TraceToFile = true
 SimulationCases = 500
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 10000
-ShowEvents = no
+; filters
+SelectedCaseSeeds = 1214330268
+; events
 ShowEnterSimulation = no
 ShowExitSimulation = no
-SelectedCaseSeeds = 1214330268
+ShowEvents = no
+; attributes
 ShowAttributes = yes
 SelectedAttributes = \
 	case_seed, \
@@ -654,7 +680,7 @@ It contains the following sections:
 This section uses the `Alpha2` model, which is part of the OpenM++ distribution.
 To make `Alpha2` capable of event trace, the statement 
 
-```
+```cpp
 options event_trace = on;
 ```
 
@@ -674,7 +700,7 @@ Both `Person` and `Thing` have an event named `MortalityEvent`.
 
 The following run settings in `Example.ini` trace selected events and attributes for entities 1 and 2.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 ProgressPercent = 25
@@ -683,15 +709,20 @@ ProgressPercent = 25
 SimulationCases = 1
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
-ShowAttributes = yes
+; filters
 SelectedEntities = 1,2
-
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
 SelectedEvents = \
     SpawnEvent, \
     MortalityEvent
-
+; attributes
+ShowAttributes = yes
 SelectedAttributes = \
     my_thing1, \
     my_person1
@@ -746,7 +777,7 @@ That causes the link `my_person1` in `Thing` 2 to become `nullptr` as shown in t
 In `Alpha2` each `Person` can have more than one `Thing`.
 The relationship is declared in the one-to-many `link` statement in model code
 
-```
+```cpp
 link Thing.spawner Person.things[];
 ```
 
@@ -776,24 +807,28 @@ The statement `things->Add(thing1);` automatically assigns the reciprocal `spawn
 The following run settings explore the multilink `things` and the reciprocal `spawner` link attribute.
 Some lines of testing code in `Person::SpawnEvent` were commented before running to simplify this example.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
-ProgressPercent = 25
 
 [Parameter]
 SimulationCases = 1
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
-ShowAttributes = yes
+; filters
 SelectedEntities = 1,2,13
-
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
 SelectedEvents = \
     SpawnEvent, \
     MortalityEvent
-
+; attributes
+ShowAttributes = yes
 SelectedAttributes = \
     spawner, \
     things
@@ -840,7 +875,7 @@ Incidentally, the second `Thing` has `entity_id` 13 because each `Thing` spawns 
 This example uses the option `SelectLinkedEntities` to automatically select entities added through a link or multilink to an active selected entity.
 The following settings set selected entities to the single entity with 'entity_id' 1.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 ProgressPercent = 25
@@ -849,13 +884,19 @@ ProgressPercent = 25
 SimulationCases = 1
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
+; filters
 SelectedEntities = 1
+SelectLinkedEntities = yes
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
 SelectedEvents = \
     SpawnEvent, \
     MortalityEvent
-SelectLinkedEntities = yes
 ```
 
 The trace output is
@@ -906,7 +947,7 @@ If the attribute is changed more than once during the implementation of an event
 Trace output is disabled by default when a model is run.
 Use `OpenM.TraceToFile` to enable it, e.g.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 ```
