@@ -378,9 +378,9 @@ ReportStyle = readable
 NameColumnWidth = 45
 MaximumLines = 10000
 ; filters
+SelectedEntities = 222
 MinimumTime = 19.1
 MaximumTime = 19.2
-SelectedEntities = 222
 ; events
 ShowEnterSimulation = no
 ShowExitSimulation = no
@@ -419,6 +419,7 @@ It contains the following sections:
 
 * [Attributes with event context](#attributes-with-event-context) 
 * [Attributes without event context](#attributes-without-event-context) 
+* [Find entities using an attribute](#find=entities-using-an-attribute) 
 * [Using the `case_seed` attribute](#using-the-case_seed-attribute) 
 
 [[back to topic contents]](#topic-contents)
@@ -539,6 +540,105 @@ The trace output looks like this:
     25.010964   Person  25.010964      222     attr                3   union_duration         was 2
     29.010964   Person  29.010964      222     attr                4   union_duration         was 3
     33.010964   Person  33.010964      222     attr                5   union_duration         was 4
+```
+
+[[back to worked example 2]](#worked-example-2)  
+[[back to topic contents]](#topic-contents)
+
+#### Find entities using an attribute
+
+In this example, we use event trace to identify entities which were pregnant during a second union, and select the youngest for more detailed examination.
+
+First, we add the new attribute `my_filter` to `RiskPaths` by editing `Fertility.mpp` and adding the following lines:
+
+```cpp
+actor Person									               
+{
+	//EN Pregnant in second union
+	bool my_filter = (parity_status == PS_PREGNANT) && (union_status == US_SECOND_UNION);
+};  
+```
+
+and rebuild `RiskPaths`.
+Next we set event trace options to pass only  messages for the attribute `my_filter` which have the value `true`.
+In C++ `true` has the value 1 and `false` has the value 0.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+; filters
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = no
+; attributes
+ShowAttributes = yes
+SelectedAttributes = my_filter
+MinimumAttribute = 1
+MaximumAttribute = 1
+```
+
+The output is:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+    26.196550   Person  26.196550       65     attr                1   my_filter              was 0
+    26.395338   Person  26.395338       94     attr                1   my_filter              was 0
+    24.133799   Person  24.133799      211     attr                1   my_filter              was 0
+    20.212818   Person  20.212818      222     attr                1   my_filter              was 0
+    33.073613   Person  33.073613      279     attr                1   my_filter              was 0
+    32.492563   Person  32.492563      479     attr                1   my_filter              was 0
+    23.148798   Person  23.148798      481     attr                1   my_filter              was 0
+```
+
+The output displays the 7 entities among the 500 which satisfied the condition during their lifetime.
+The `entity_id` of these 7 is shown in the `Id` column, and the age at which the condition first become true is shown in the `Age` column.
+
+Among the 7, the youngest was `entity_id` 65.
+
+The following settings probe the lifetime of that entity in more detail:
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+; filters
+SelectedEntities = 65
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
+```
+
+The output is
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000       65 ENTER                                              initial time=0.000000,age=0.000000
+    23.215676   Person  23.215676       65   EVENT                   Union1FormationEvent
+    24.464594   Person  24.464594       65   EVENT                   Union1DissolutionEvent
+    24.942941   Person  24.942941       65   EVENT                   Union2FormationEvent
+    26.196550   Person  26.196550       65   EVENT                   FirstPregEvent      
+    26.215676   Person  26.215676       65   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000       65   EVENT                   DeathEvent          
+   100.000000   Person 100.000000       65 EXIT                                          
 ```
 
 [[back to worked example 2]](#worked-example-2)  
@@ -703,7 +803,6 @@ The following run settings in `Example.ini` trace selected events and attributes
 ```ini
 [OpenM]
 TraceToFile = true
-ProgressPercent = 25
 
 [Parameter]
 SimulationCases = 1
@@ -1063,13 +1162,13 @@ NameColumnWidth                | integer | 40 | The width of the Name column (co
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
+SelectedEntities               | comma separated list | empty | Block any message if entity not in this list (unless list is empty).
+SelectLinkedEntities           | yes/no | no | An active entity in `SelectedEntities` will add new linked entities to `SelectedEntities`. 
+SelectedCaseSeeds              | comma separated list | empty | Block any message if case seed not in this list (unless list is empty).
 MinimumTime                    | floating point number | -inf | Block any message if global time < this.
 MaximumTime                    | floating point number | +inf | Block any message if global time > this.
 MinimumAge                     | floating point number | -inf | Block any message if entity age < this.
 MaximumAge                     | floating point number | +inf | Block any message if entity age > this.
-SelectedEntities               | comma separated list | empty | Block any message if entity not in this list (unless list is empty).
-SelectLinkedEntities           | yes/no | no | An active entity in `SelectedEntities` will add new linked entities to `SelectedEntities`. 
-SelectedCaseSeeds              | comma separated list | empty | Block any message if case seed not in this list (unless list is empty).
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
@@ -1081,11 +1180,11 @@ Option                         | Type | Default | Description
 ShowEnterSimulation            | yes/no | yes | Pass/block entity entrance message.
 ShowExitSimulation             | yes/no | yes | Pass/block entity exit message.
 ShowEvents                     | yes/no | yes | Pass/block event occurrence message.
+SelectedEvents                 | comma separated list | empty | Block event message if event not in this list (unless list is empty).
 ShowQueuedEvents               | yes/no | no | Pass/block event time message.
+ShowQueuedUnchanged            | yes/no | no | Pass/block event time message if future time did not change.
 ShowSelfSchedulingEvents       | yes/no | no | Pass/block self-scheduling event occurrence message.
 ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event time message.
-ShowQueuedUnchanged            | yes/no | no | Pass/block event time message if future time did not change.
-SelectedEvents                 | comma separated list | empty | Block event message if event not in this list (unless list is empty).
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
@@ -1098,8 +1197,6 @@ ShowAttributes                 | yes/no | no | Pass/block attribute message
 SelectedAttributes             | comma separated list | empty | Block attribute message if attribute not in this list (unless list is empty).
 MinimumAttribute               | floating point number | -inf | Block attribute message if attribute value < this.
 MaximumAttribute               | floating point number | +inf | Block attribute message if attribute value > this value.
-MaximumLines                   | integer | 20000 | A message is written to the trace saying that the line limit was exceeded.
-NameColumnWidth                | integer | 40 | The width of the Name column (column 7)
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
