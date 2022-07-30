@@ -419,7 +419,7 @@ It contains the following sections:
 
 * [Attributes with event context](#attributes-with-event-context) 
 * [Attributes without event context](#attributes-without-event-context) 
-* [Find entities using an attribute](#find=entities-using-an-attribute) 
+* [Find entities using an attribute](#find-entities-using-an-attribute) 
 * [Using the `case_seed` attribute](#using-the-case_seed-attribute) 
 
 [[back to topic contents]](#topic-contents)
@@ -547,20 +547,20 @@ The trace output looks like this:
 
 #### Find entities using an attribute
 
-In this example, we use event trace to identify entities which were pregnant during a second union, and select the youngest for more detailed examination.
+In this example, we use event trace to identify entities which were pregnant during a second union, and output a detailed history of the oldest.
 
 First, we add the new attribute `my_filter` to `RiskPaths` by editing `Fertility.mpp` and adding the following lines:
 
 ```cpp
 actor Person									               
 {
-	//EN Pregnant in second union
-	bool my_filter = (parity_status == PS_PREGNANT) && (union_status == US_SECOND_UNION);
+    //EN Pregnant in second union
+    bool my_filter = (parity_status == PS_PREGNANT) && (union_status == US_SECOND_UNION);
 };  
 ```
 
 and rebuild `RiskPaths`.
-Next we set event trace options to pass only  messages for the attribute `my_filter` which have the value `true`.
+Next we set event trace options to block all messages except attribute messages for `my_filter` which have the value `true`.
 In C++ `true` has the value 1 and `false` has the value 0.
 
 ```ini
@@ -601,9 +601,9 @@ The output is:
 ```
 
 The output displays the 7 entities among the 500 which satisfied the condition during their lifetime.
-The `entity_id` of these 7 is shown in the `Id` column, and the age at which the condition first become true is shown in the `Age` column.
+The `Id` column shows the `entity_id` of each, and the `Age` column shows the age at which the condition first become true.
 
-Among the 7, the youngest was `entity_id` 65.
+Among the 7, the oldest was `entity_id` 279.
 
 The following settings probe the lifetime of that entity in more detail:
 
@@ -620,7 +620,7 @@ ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 10000
 ; filters
-SelectedEntities = 65
+SelectedEntities = 279
 ; events
 ShowEnterSimulation = yes
 ShowExitSimulation = yes
@@ -631,14 +631,14 @@ The output is
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000       65 ENTER                                              initial time=0.000000,age=0.000000
-    23.215676   Person  23.215676       65   EVENT                   Union1FormationEvent
-    24.464594   Person  24.464594       65   EVENT                   Union1DissolutionEvent
-    24.942941   Person  24.942941       65   EVENT                   Union2FormationEvent
-    26.196550   Person  26.196550       65   EVENT                   FirstPregEvent      
-    26.215676   Person  26.215676       65   EVENT                   UnionPeriod2Event   
-   100.000000   Person 100.000000       65   EVENT                   DeathEvent          
-   100.000000   Person 100.000000       65 EXIT                                          
+         -inf   Person   0.000000      279 ENTER                                              initial time=0.000000,age=0.000000
+    27.167907   Person  27.167907      279   EVENT                   Union1FormationEvent
+    29.155224   Person  29.155224      279   EVENT                   Union1DissolutionEvent
+    30.167907   Person  30.167907      279   EVENT                   UnionPeriod2Event   
+    32.105193   Person  32.105193      279   EVENT                   Union2FormationEvent
+    33.073613   Person  33.073613      279   EVENT                   FirstPregEvent      
+   100.000000   Person 100.000000      279   EVENT                   DeathEvent          
+   100.000000   Person 100.000000      279 EXIT                                          
 ```
 
 [[back to worked example 2]](#worked-example-2)  
