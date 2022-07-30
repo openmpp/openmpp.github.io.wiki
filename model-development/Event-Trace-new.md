@@ -158,7 +158,7 @@ This subtopic contains the following sections:
 RiskPaths simulates how first and second unions affect first birth frequency.
 To probe entities which experience a second union, change `SelectedEvents` to only show the event `Union2FormationEvent`.
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
@@ -166,10 +166,13 @@ TraceToFile = true
 SimulationCases = 5
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
+; events
 ShowEnterSimulation = no
 ShowExitSimulation = no
+ShowEvents = yes
 SelectedEvents = Union2FormationEvent
 ``` 
 
@@ -190,11 +193,14 @@ TraceToFile = true
 SimulationCases = 10000
 
 [EventTrace]
+; format
 ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 10
+
 ShowEnterSimulation = no
 ShowExitSimulation = no
+ShowEvents = yes
 SelectedEvents = Union2FormationEvent
 ```
 
@@ -234,9 +240,12 @@ SimulationCases = 500
 ReportStyle = readable
 NameColumnWidth = 20
 MaximumLines = 1000
+
+SelectedEntities = 222,266
+
 ShowEnterSimulation = no
 ShowExitSimulation = no
-SelectedEntities = 222,266
+ShowEvents = yes
 SelectedEvents = 
 ```
 
@@ -520,6 +529,8 @@ The trace output looks like this:
 #### Using the `case_seed` attribute
 
 The previous example traced `case_seed`, which is a built-in attribute of a case-based model.
+Case seeds of interest can also be obtained from aggregate output tables using an expression like `max_value_out(case_seed)` to identify the seed of a case for each populated cell of a table.
+
 `case_seed` can be useful to speed exploration of a specific case in a case-based model by arranging that a run simulate only that single case.
 The following settings set the parameter `SimulationSeed` to 1214330268 from the previous trace output.
 The number of cases is also reduced from 500 to just 1.  The `SelectedEntities` option was also removed.
@@ -592,7 +603,7 @@ MaximumLines = 10000
 ShowEvents = no
 ShowEnterSimulation = no
 ShowExitSimulation = no
-SelectedCaseSeed = 1214330268
+SelectedCaseSeeds = 1214330268
 ShowAttributes = yes
 SelectedAttributes = \
 	case_seed, \
@@ -826,7 +837,7 @@ Incidentally, the second `Thing` has `entity_id` 13 because each `Thing` spawns 
 
 #### Expanding the selected entities
 
-This example uses the option `ShowLinkedEntities` to automatically select entities added through a link or multilink to an active selected entity.
+This example uses the option `SelectLinkedEntities` to automatically select entities added through a link or multilink to an active selected entity.
 The following settings set selected entities to the single entity with 'entity_id' 1.
 
 ```
@@ -844,7 +855,7 @@ SelectedEntities = 1
 SelectedEvents = \
     SpawnEvent, \
     MortalityEvent
-ShowLinkedEntities = yes
+SelectLinkedEntities = yes
 ```
 
 The trace output is
@@ -944,7 +955,7 @@ Each event trace message has up to 8 columns of information.
 Values for `Time`, `Entity`, `Age`, `Id`, and `Trace` are always present.
 Values for `Value`, `Name`, and `Remarks` may be absent, depending on the nature of the message.
 
-The order, justification, capitalization, and indentation of columns varies by message to help peruse voluminous output for salient features.
+The order, left- or rignt-justification, capitalization, and indentation of columns varies by message to help peruse voluminous output for salient features.
 
  Column | Column header | Description
 --|-----------|----------------------
@@ -978,39 +989,78 @@ Link - change             | `link`    | The `entity_id` or `nullptr` | link name
 Multilink - initial       | `multi`   |             | multilink name | A list of all entities in the multilink.
 Multilink - add           | `multi++` | The `entity_id` of the added entity | multilink name |  A list of all entities in the multilink.
 Multilink - remove        | `multi--` | The `entity_id` of the removed entity | multilink name | A list of all entities in the multilink.
-Addition of entity to selected list| `selected++` | The `entity_id` of the added entity | link or multilink name |
-
-
+Entity added to list of selected entities| `selected++` | The `entity_id` of the added entity | link or multilink name |
 
 [[back to topic contents]](#topic-contents)
 
 ### Event trace options
 
-The following table lists and describes all event trace options.
+To follow.
+
+This subtopic describes all event trace options.
+It contains the following sections:
+
+* [Event trace options - format](#event-trace-options-format) 
+* [Event trace options - filters](#event-trace-options-filters)
+* [Event trace options - events](#event-trace-options-events)
+* [Event trace options - attributes](#event-trace-options-attributes)
+
+[[back to topic contents]](#topic-contents)
+
+#### Event trace options - format
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
 ReportStyle                    | string | `modgen` | Either `readable` or `modgen`.
+MaximumLines                   | integer | 20000 | A message is written to the trace saying that the line limit was exceeded.
+NameColumnWidth                | integer | 40 | The width of the Name column (column 7)
+
+[[back to event trace options]](#event-trace-options)  
+[[back to topic contents]](#topic-contents)
+
+#### Event trace options - filters
+
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+MinimumTime                    | floating point number | -inf | Block any message if global time < this.
+MaximumTime                    | floating point number | +inf | Block any message if global time > this.
+MinimumAge                     | floating point number | -inf | Block any message if entity age < this.
+MaximumAge                     | floating point number | +inf | Block any message if entity age > this.
+SelectedEntities               | comma separated list | empty | Block any message if entity not in this list (unless list is empty).
+SelectLinkedEntities           | yes/no | no | An active entity in `SelectedEntities` will add new linked entities to `SelectedEntities`. 
+SelectedCaseSeeds              | comma separated list | empty | Block any message if case seed not in this list (unless list is empty).
+
+[[back to event trace options]](#event-trace-options)  
+[[back to topic contents]](#topic-contents)
+
+#### Event trace options - events
+
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
 ShowEnterSimulation            | yes/no | yes | Pass/block entity entrance message.
 ShowExitSimulation             | yes/no | yes | Pass/block entity exit message.
 ShowEvents                     | yes/no | yes | Pass/block event occurrence message.
+ShowQueuedEvents               | yes/no | no | Pass/block event time message.
 ShowSelfSchedulingEvents       | yes/no | no | Pass/block self-scheduling event occurrence message.
-SelectedEvents                 | comma separated list | empty | Block message from events not in this list (unless list is empty).
-ShowQueuedEvents               | yes/no | no | Pass/block normal event time message.
 ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event time message.
-ShowQueuedUnchanged            | yes/no | no | Pass/block event time message with unchanged future time.
-MinimumTime                    | floating point number | -inf | Block message with global time < this value.
-MaximumTime                    | floating point number | +inf | Block message with global time > this value.
-MinimumAge                     | floating point number | -inf | Block message with entity age < this value.
-MaximumAge                     | floating point number | +inf | Block message with entity age > this value.
-SelectedEntities               | comma separated list | empty | Block message from entity not in this list (unless list is empty).
-ShowAttributes                 | yes/no | no | Passes/blocks message for an attribute, link, or multilink
-SelectedAttributes             | comma separated list | empty | Block message with attribute not in the list.  If empty, block all attribute messages (unless `SelectAllAttributes` is `yes`).  Ignored if `ShowAttributes` is `no`.
-SelectAllAttributes            | yes/no  | no | If `yes`, ignores `SelectedAttributes` and passes all attribute messages.  Ignored if `ShowAttributes` is `no`.
-ShowLinkedEntities             | yes/no | no | An active entity in `SelectedEntities` will add new linked entities to `SelectedEntities`. 
-NameColumnWidth                | integer | 40 | The width of the Name column (column 7)
-MaximumLines                   | integer | 20000 | A message is written to the trace saying that the line limit was exceeded.
+ShowQueuedUnchanged            | yes/no | no | Pass/block event time message if future time did not change.
+SelectedEvents                 | comma separated list | empty | Block event message if event not in this list (unless list is empty).
 
+[[back to event trace options]](#event-trace-options)  
+[[back to topic contents]](#topic-contents)
+
+#### Event trace options - attributes
+
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+ShowAttributes                 | yes/no | no | Pass/block attribute message
+SelectedAttributes             | comma separated list | empty | Block attribute message if attribute not in this list (unless list is empty).
+MinimumAttribute               | floating point number | -inf | Block attribute message if attribute value < this.
+MaximumAttribute               | floating point number | +inf | Block attribute message if attribute value > this value.
+MaximumLines                   | integer | 20000 | A message is written to the trace saying that the line limit was exceeded.
+NameColumnWidth                | integer | 40 | The width of the Name column (column 7)
+
+[[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
 ### Trace file options
