@@ -13,7 +13,6 @@ This topic describes a model developer feature which reports the evolution of in
 * [Worked example 2](#worked-example-2) Tracing attributes
 * [Worked example 3](#worked-example-3) Tracing links and multilinks
 * [General information](#general-information) General information
-* [Event trace style](#event-trace-style) The `modgen` and `readable` report styles
 * [Event trace columns](#event-trace-columns) The seven columns of event trace output
 * [Event trace messages](#event-trace-messages) The different kinds of messages in event trace output
 * [Event trace options](#event-trace-options) Reference to all event trace options
@@ -1066,33 +1065,6 @@ A model can write lines to the trace file directly, in which case those lines wi
 
 [[back to topic contents]](#topic-contents)
 
-### Event trace style
-
-The option `EventTrace.ReportStyle` specifies the content and format of trace output.
-It can be either `modgen` or `readable`.
-For compatibility for x-compatible models, the default value is `modgen`.
-The `modgen` output style looks like this:
-
-```
-Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
-Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnion1DissolutionEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnion1FormationEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnion2DissolutionEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnion2FormationEvent - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=timeUnionPeriod2Event - time=inf
-Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=1.000000000000000
-Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
-Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000000
-Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
-...
-```
-
-OpenM++ can produce this style of event trace output to enable detailed comparisons of modgen and ompp versions of a x-compatible model.
-The [Test Models](#test-models) utility rearranges, reformats, and normalizes the `modgen` style of event trace output of both modgen and Openm++ versions of a model to improve comparability and help understand differences.
-
-[[back to topic contents]](#topic-contents)
-
 ### Event trace columns
 
 Each event trace message has up to 8 columns of information.
@@ -1117,7 +1089,7 @@ The order, left- or rignt-justification, capitalization, and indentation of colu
 ### Event trace messages
 
 The following table lists all possible kinds of event trace message.
-Values noted as 'initial' are those when the entity first enters the simulation, before it experiences any events.
+Values noted as 'initial' are those when the entity first enters the simulation before it experiences any events.
 The initial value of time does not necessarily correspond to the global time when the message was produced.
 
 Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
@@ -1156,13 +1128,39 @@ It contains the following sections:
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
 ReportStyle                    | string | `modgen` | Either `readable` or `modgen`.
-MaximumLines                   | integer | 20000 | A message is written to the trace saying that the line limit was exceeded.
-NameColumnWidth                | integer | 40 | The width of the Name column (column 7)
+MaximumLines                   | integer | 20000 | Blocks messages if the line count exceeds this value.  A final message is written to the trace.
+NameColumnWidth                | integer | 40 | The width of the `Name` column (column 7) in message output.
+
+The `ReportStyle` option specifies the content and format of trace output.
+It can be either `modgen` or `readable`.
+For compatibility for x-compatible models, the default value is `modgen`.
+The `modgen` output style looks like this:
+
+```
+Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
+Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnion1DissolutionEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnion1FormationEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnion2DissolutionEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnion2FormationEvent - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=timeUnionPeriod2Event - time=inf
+Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=1.000000000000000
+Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
+Person - actor_id=1 - case_seed=1 -  : event=scheduled - 0 - time=2.000000000000000
+Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
+...
+```
+
+The `modgen` report style allows detailed comparison of modgen and ompp versions of a x-compatible model.
+The [Test Models](#test-models) utility rearranges, reformats, and normalizes `modgen` style of event trace output of both modgen and Openm++ versions of a model to improve comparability and help understand differences.
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Event trace options - filters
+
+Filter options pass or block any kind of [event trace message](#event-trace-messages) based on the characteristics of the entity which produced the message.
+
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
@@ -1179,6 +1177,9 @@ MaximumAge                     | floating point number | +inf | Block any messag
 
 #### Event trace options - events
 
+Event options pass or block specific kinds of messages associated with entity lifecycle and events.
+
+
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
 ShowEnterSimulation            | yes/no | yes | Pass/block entity entrance message.
@@ -1194,6 +1195,8 @@ ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event 
 [[back to topic contents]](#topic-contents)
 
 #### Event trace options - attributes
+
+Attribute options pass or block messages associated with attributes, links, and multilinks.
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
