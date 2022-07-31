@@ -16,8 +16,8 @@ This topic describes a model developer feature which reports the evolution of in
 * [Event trace columns](#event-trace-columns) The seven columns of event trace output
 * [Event trace messages](#event-trace-messages) The different kinds of messages in event trace output
 * [Event trace options](#event-trace-options) Reference to all event trace options
-* [Trace file options](#trace-file-options) Run options to specify trace file name, etc.
-* [Trace file API](#trace-file-api) How to toggle trace output from model code
+* [Trace file options](#trace-file-options) Technical: Run options to specify trace file name, etc.
+* [Trace file API](#trace-file-api) Technical: How to toggle trace output from model code
 
 ### Introduction and outline
 
@@ -1111,7 +1111,7 @@ Entity added to list of selected entities| `selected++` | The `entity_id` of the
 
 ### Event trace options
 
-Event trace options fall into four broad categories which are described in sections of this subtopic.
+Event trace options fall into four broad categories which are described in the following sections.
 
 * [Event trace options - format](#event-trace-options---format) `ReportStyle`, `MaximumLines`, `NameColumnWidth`  
 * [Event trace options - filters](#event-trace-options---filters) Block/pass messages based on entity characteristics  
@@ -1169,6 +1169,9 @@ MaximumTime                    | floating point number | +inf | Block any messag
 MinimumAge                     | floating point number | -inf | Block any message if entity age < this.
 MaximumAge                     | floating point number | +inf | Block any message if entity age > this.
 
+For examples, please see
+* [Worked example 1](#worked-example-1) Using filters  
+
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
@@ -1190,14 +1193,16 @@ ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event 
 An entity produces a message when it recalculates the future scheduled time of an event.
 However, the default setting `ShowQueuedUnchanged = no` blocks the message if the recalculated future scheduled time did not change.
 
+For examples, please see
+* [Worked example 1](#worked-example-1) Using filters  
+
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Event trace options - attributes
 
-Attribute options pass or block messages associated with attributes, links, and multilinks.
-Attribute messages are produced showing initial values when an entity enters the simulation, and when an attribute changes value. 
-
+Attribute options pass or block messages for attributes, links, and multilinks.
+An entity produces a message for an attribute when it enters the simulation and whenever the attribute changes. 
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
@@ -1205,6 +1210,17 @@ ShowAttributes                 | yes/no | no | Pass/block attribute message
 SelectedAttributes             | comma separated list | empty | Block attribute message if attribute not in this list (unless list is empty).
 MinimumAttribute               | floating point number | -inf | Block attribute message if attribute value < this.
 MaximumAttribute               | floating point number | +inf | Block attribute message if attribute value > this value.
+
+If `SelectedAttributes` is not specified, _all_ attribute messages are passed, including for attributes created by the OpenM++ compiler.
+
+`MinimumAttribute` and `MaximumAttribute` apply only to normal numerical attributes, not links or multilinks.
+
+The value of an attribute of type `bool` is 0 for `false` and 1 for `true`.
+The value of an attribute of type classification or partition is `{0,1,2,...}`.
+
+For examples, please see
+[Worked example 2](#worked-example-2) Tracing attributes  
+[Worked example 3](#worked-example-3) Tracing links and multilinks  
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
