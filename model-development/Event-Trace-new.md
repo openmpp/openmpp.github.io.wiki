@@ -1111,15 +1111,12 @@ Entity added to list of selected entities| `selected++` | The `entity_id` of the
 
 ### Event trace options
 
-To follow.
+Event trace options fall into four broad categories which are described in sections of this subtopic.
 
-This subtopic describes all event trace options.
-It contains the following sections:
-
-* [Event trace options - format](#event-trace-options---format) 
-* [Event trace options - filters](#event-trace-options---filters)
-* [Event trace options - events](#event-trace-options---events)
-* [Event trace options - attributes](#event-trace-options---attributes)
+* [Event trace options - format](#event-trace-options---format) `ReportStyle`, `MaximumLines`, `NameColumnWidth`  
+* [Event trace options - filters](#event-trace-options---filters) Block/pass messages based on entity characteristics  
+* [Event trace options - events](#event-trace-options---events) Block/pass messages on events and entity life cycle  
+* [Event trace options - attributes](#event-trace-options---attributes) Block/pass messages on attribute changes
 
 [[back to topic contents]](#topic-contents)
 
@@ -1159,7 +1156,7 @@ The [Test Models](#test-models) utility rearranges, reformats, and normalizes `m
 
 #### Event trace options - filters
 
-Filter options pass or block any kind of [event trace message](#event-trace-messages) based on the characteristics of the entity which produced the message.
+Filter options pass or block _any_ kind of [event trace message](#event-trace-messages) based on the characteristics of the entity when it produced the message.
 
 
 Option                         | Type | Default | Description
@@ -1179,7 +1176,6 @@ MaximumAge                     | floating point number | +inf | Block any messag
 
 Event options pass or block specific kinds of messages associated with entity lifecycle and events.
 
-
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
 ShowEnterSimulation            | yes/no | yes | Pass/block entity entrance message.
@@ -1191,12 +1187,17 @@ ShowQueuedUnchanged            | yes/no | no | Pass/block event time message if 
 ShowSelfSchedulingEvents       | yes/no | no | Pass/block self-scheduling event occurrence message.
 ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event time message.
 
+An entity produces a message when it recalculates the future scheduled time of an event.
+However, the default setting `ShowQueuedUnchanged = no` blocks the message if the recalculated future scheduled time did not change.
+
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Event trace options - attributes
 
 Attribute options pass or block messages associated with attributes, links, and multilinks.
+Attribute messages are produced showing initial values when an entity enters the simulation, and when an attribute changes value. 
+
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
