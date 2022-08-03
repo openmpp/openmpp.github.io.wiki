@@ -33,12 +33,15 @@ Unblocked messages are written to the run trace file in a [columnar form ](#even
  
 [Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
-The quick start is followed by worked examples [1](#worked-example-1), [2](#worked-example-2), and [3](#worked-example-3)
+The quick start is followed by [worked example 1](#worked-example-1), [worked example 2](#worked-example-2), and [worked example 3](#worked-example-3)
 with illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models.
 
-The worked examples are followed by detailed subtopics on event trace [format](#event-trace-columns), [messages](#event-trace-messages), and [options](#event-trace-options).
+The worked examples are followed by three subtopics:  
+[message output](#event-trace-columns),  
+[kinds of messages](#event-trace-messages),  
+and [EventTrace options](#event-trace-options).  
 
-The topic concludes with two specialized technical subtopics.
+This topic concludes with two specialized technical subtopics related to event trace.
 
 [[back to topic contents]](#topic-contents)
 
@@ -1113,10 +1116,10 @@ Entity added to list of selected entities| `selected++` | The `entity_id` of the
 
 Event trace options fall into four broad categories which are described in the following sections.
 
-* [Event trace options - format](#event-trace-options---format) `ReportStyle`, `MaximumLines`, `NameColumnWidth`  
-* [Event trace options - filters](#event-trace-options---filters) Block/pass messages based on entity characteristics  
-* [Event trace options - events](#event-trace-options---events) Block/pass messages on events and entity life cycle  
-* [Event trace options - attributes](#event-trace-options---attributes) Block/pass messages on attribute changes
+* [Format](#event-trace-options---format) `ReportStyle`, `MaximumLines`, `NameColumnWidth`  
+* [Filters](#event-trace-options---filters) Block/pass messages based on entity characteristics  
+* [Events](#event-trace-options---events) Block/pass messages on events and entity life cycle  
+* [Attributes](#event-trace-options---attributes) Block/pass messages on attribute changes
 
 [[back to topic contents]](#topic-contents)
 
@@ -1149,7 +1152,7 @@ Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000
 ```
 
 The `modgen` report style allows detailed comparison of modgen and ompp versions of a x-compatible model.
-The [Test Models](#test-models) utility rearranges, reformats, and normalizes `modgen` style of event trace output of both modgen and Openm++ versions of a model to improve comparability and help understand differences.
+The [Test Models](#test-models) utility rearranges, reformats, and normalizes `modgen` style of event trace output of both Modgen and OpenM++ versions of a model to improve comparability and help understand differences.
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
@@ -1169,15 +1172,15 @@ MaximumTime                    | floating point number | +inf | Block any messag
 MinimumAge                     | floating point number | -inf | Block any message if entity age < this.
 MaximumAge                     | floating point number | +inf | Block any message if entity age > this.
 
-For examples, please see
-* [Worked example 1](#worked-example-1) Using filters  
+For examples, please see  
+[Worked example 1](#worked-example-1) Using filters  
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
 #### Event trace options - events
 
-Event options pass or block specific kinds of messages associated with entity lifecycle and events.
+Event options pass or block specific kinds of message associated with entity lifecycle and events.
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
@@ -1193,8 +1196,8 @@ ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event 
 An entity produces a message when it recalculates the future scheduled time of an event.
 However, the default setting `ShowQueuedUnchanged = no` blocks the message if the recalculated future scheduled time did not change.
 
-For examples, please see
-* [Worked example 1](#worked-example-1) Using filters  
+For examples, please see  
+[Worked example 1](#worked-example-1) Using filters  
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
@@ -1218,7 +1221,7 @@ If `SelectedAttributes` is not specified, _all_ attribute messages are passed, i
 The value of an attribute of type `bool` is 0 for `false` and 1 for `true`.
 The value of an attribute of type classification or partition is `{0,1,2,...}`.
 
-For examples, please see
+For examples, please see  
 [Worked example 2](#worked-example-2) Tracing attributes  
 [Worked example 3](#worked-example-3) Tracing links and multilinks  
 
