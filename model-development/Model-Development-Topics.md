@@ -4,7 +4,7 @@ This topic contains links to model development topics which have not yet been in
 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
 * [Create Import Set](create-import-set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
-* [Dimension and Measure Names](dimension-and-measure-names): How to name a parameter dimension, a table dimension, or a table measure 
+* [Export Names](export-names): How to specify the names used in model exports
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
 * [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
 * [Entity Member Packing](Entity-Member-Packing): How to pack entity members to reduce memory use

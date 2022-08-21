@@ -1,7 +1,7 @@
-[Home](home) > [Model Development Topics](Model-Development-Topics) > **Dimension and Measure Names**
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Export Names**
 
-This topic describes how to name a parameter dimension, a table dimension, or a table measure in model code.
-These names are used in runs exported from OpenM++.
+This topic describes how to specify names used in model exports such as `csv` files produced by `dbcopy`.
+These include parameter dimensions, table dimensions, table expressions, and enumerators of classifications and partitions.
 
 #### Related topics
 * [Model Code](model-code)
