@@ -1,4 +1,7 @@
-﻿OncoSim 3.6 Release Notes
+﻿[OncoSimX Home](oncosimx-home) > ** Version 3.6 Release Notes**
+
+
+OncoSim 3.6 Release Notes
 
 Current release: 	OncoSim 3.6	(Build 3.6.0.89)	                                                       July 27, 2022
 Previous release: 	OncoSim 3.5	(Build 3.5.0.90)               	 April 28, 2022
