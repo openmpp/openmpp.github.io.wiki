@@ -1,4 +1,4 @@
-﻿[OncoSimX Home](oncosimx-home) > ** Version 3.6 Release Notes**
+﻿[OncoSim Home](oncosim-home) > ** Version 3.6 Release Notes**
 
 
 OncoSim 3.6 Release Notes
