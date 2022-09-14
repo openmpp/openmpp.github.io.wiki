@@ -19,7 +19,7 @@ http://localhost:4040/api/service/config
 {
   "OmsName": "_4040",
   "RowPageMaxSize": 100,
-  "RunHistoryMaxSize": 100,
+  "RunHistoryMaxSize": 1000,
   "DoubleFmt": "%.15g",
   "LoginUrl": "",
   "LogoutUrl": "",
@@ -35,7 +35,7 @@ http://localhost:4040/api/service/config
     "ModelDir": "models/bin",
     "ModelLogDir": "models/log",
     "IsLogDirEnabled": true,
-    "LastTimeStamp": "2020_07_15_17_11_27_969"
+    "LastTimeStamp": ""
   },
   "RunCatalog": {
     "RunTemplates": [
@@ -43,19 +43,19 @@ http://localhost:4040/api/service/config
     ],
     "DefaultMpiTemplate": "mpi.ModelRun.template.txt",
     "MpiTemplates": [
-      "mpi.ModelRun.template.txt"
+      "mpi.ModelRun.template.txt",
+      "mpi.RiskPaths.template.txt"
     ],
     "Presets": [
       {
         "Name": "any_model.1.Use_Defaults",
-        "Options": "{\n  \"Text\": [{\n      \"LangCode\": \"EN\",\n      \"ShortLabel\": \"Default Options\",\n      \"Descr\": \"Use default model run options\"\n    }, {\n      \"LangCode\": \"FR\",\n      \"ShortLabel\": \"Options par défaut\",\n      \"Descr\": \"Utiliser les options d'exécution du modèle par défaut\"\n    }\n  ],\n  \"threadCount\": 1,\n  \"workDir\": \"\",\n  \"csvDir\": \"\",\n  \"csvCodeId\": \"enumCode\",\n  \"useIni\": false,\n  \"iniAnyKey\": false,\n  \"profile\": \"\",\n  \"sparseOutput\": false,\n  \"progressPercent\": 1,\n  \"progressStep\": 0.0,\n  \"runTmpl\": \"\",\n  \"mpiNpCount\": 0,\n  \"mpiOnRoot\": false,\n  \"mpiTmpl\": \"\"\n}\n"
+        "Options": "{\r\n  \"Text\": [{\r\n      \"LangCode\": \"EN\",\r\n      \"ShortLabel\": \"Default Options\",\r\n      \"Descr\": \"Use default model run options\"\r\n    }, {\r\n      \"LangCode\": \"FR\",\r\n      \"ShortLabel\": \"Options par défaut\",\r\n      \"Descr\": \"Utiliser les options d'exécution du modèle par défaut\"\r\n    }\r\n  ],\r\n  \"subCount\": 1,\r\n  \"threadCount\": 1,\r\n  \"workDir\": \"\",\r\n  \"csvDir\": \"\",\r\n  \"csvCodeId\": \"enumCode\",\r\n  \"useIni\": false,\r\n  \"iniAnyKey\": false,\r\n  \"profile\": \"\",\r\n  \"sparseOutput\": false,\r\n  \"progressPercent\": 1,\r\n  \"progressStep\": 0.0,\r\n  \"runTmpl\": \"\",\r\n  \"mpiNpCount\": 0,\r\n  \"mpiOnRoot\": false,\r\n  \"mpiTmpl\": \"\"\r\n}\r\n"
       },
       {
         "Name": "any_model.2.Large_Run",
-        "Options": "{\n  \"Text\": [{\n      \"LangCode\": \"EN\",\n      \"ShortLabel\": \"Large Run\",\n      \"Descr\": \"Large model run: use back-end MPI Cluster\"\n    }, {\n      \"LangCode\": \"FR\",\n      \"ShortLabel\": \"Grande Course\",\n      \"Descr\": \"Grande exécution de modèle : utilisez le cluster MPI back-end\"\n    }\n  ],\n  \"threadCount\": 3,\n  \"mpiNpCount\": 5,\n  \"mpiOnRoot\": false,\n  \"mpiTmpl\": \"mpi.c-all4.template.txt\"\n}\n"
+        "Options": "{\r\n  \"Text\": [{\r\n      \"LangCode\": \"EN\",\r\n      \"ShortLabel\": \"Large Run\",\r\n      \"Descr\": \"Large model run: use back-end MPI Cluster\"\r\n    }, {\r\n      \"LangCode\": \"FR\",\r\n      \"ShortLabel\": \"Grande Course\",\r\n      \"Descr\": \"Grande exécution de modèle : utilisez le cluster MPI back-end\"\r\n    }\r\n  ],\r\n  \"threadCount\": 3,\r\n  \"mpiNpCount\": 5,\r\n  \"mpiOnRoot\": false,\r\n  \"mpiTmpl\": \"mpi.c-all4.template.txt\"\r\n}\r\n"
       }
     ]
   }
 }
 ```
-
