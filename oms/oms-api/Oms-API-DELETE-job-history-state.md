@@ -1,10 +1,10 @@
 DELETE state of model run job from history.
 
 This method delete a history record of model run job.
-It does NOT delete actual model run data, output tables and run parameters are NOT deleted from databse.
+It does NOT delete actual model run data, output tables and run parameters are NOT deleted from database.
 Only history record of model run job is deleted.
 
-It is a convineint method for deleting a history of failed model runs.
+It is a convenient method for deleting a history of failed model runs.
 
 *This is a beta version and may change in the future.*
 
