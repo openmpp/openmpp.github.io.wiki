@@ -2,7 +2,7 @@ PUT model run job into other queue position.
 
 This method is moving model run job request into other queue position, for example: move it to the top of the queue.
 
-Only MPI cluster job queue can be re-ordered, using this on localhost queue does not actually change job position.
+Only MPI cluster jobs queue can be re-ordered, using this on localhost queue does not actually change job position.
 
 User can re-order only his own queue, other users queues are not affected. It is also impossible to move the job in front of other users job: if other user submitted model run before then it will be processed first.
 
