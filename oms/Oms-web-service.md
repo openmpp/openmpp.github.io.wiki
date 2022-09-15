@@ -27,7 +27,7 @@ bin\oms.exe
 2022-09-14 15:51:30.574 To finish press Ctrl+C
 ```
 
-After that you can see openM++ UI at: http://localhost:4040
+OpenM++ UI is a client of `oms` web-service, after above command you can open UI in browser at http://localhost:4040
 
 To start openM++ web-service on Linux:
 * download and unpack openM++, i.e.:
