@@ -194,7 +194,7 @@ Model run status and task run status may contain one of the following values:
 
 Oms default configuration options can be overwritten by command-line arguments or ini-file.
 For example:
-* listen from any any host on port 7070:
+* listen from any host on port 7070:
 ```bash
 oms -l :7070
 ```
@@ -219,7 +219,7 @@ oms -l localhost:4044 -oms.LogRequest -OpenM.LogToConsole false -OpenM.LogToFile
 ```
 * typical settings for model user in cloud:
   * allow user home directory with downloads and uploads
-  * use model run jobs to manage backend computational servers resources
+  * use model run jobs to manage back-end computational servers resources
 ```bash
 oms -l localhost:4044 -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.JobDir job
 ```
@@ -245,7 +245,7 @@ OpenM++ UI is using above varibales as follow:
 * `OM_CFG_INI_ALLOW` : allow user to run the model with ini-file, e.g.: `RiskPaths.ini`
 * `OM_CFG_INI_ANY_KEY` : allow to use model development options from ini-file
 
-*Note: Model ini-files and model developemnt options described at: [Model Run Options and ini file](Model-Run-Options-and-ini-file.md).*
+*Note: Model ini-files and model development options described at: [Model Run Options and ini file](Model-Run-Options-and-ini-file.md).*
 
 #### Oms run options
 
@@ -284,7 +284,7 @@ Following options supported by oms:
 -oms.LogRequest:         if true then log HTTP requests
 ```
 
-*There are many common options, e.g.: `-OpenM.LogToFile` which can be used with any openM++ executable: models, complier, dbcopy and oms.*
+*There are many common options, e.g.: `-OpenM.LogToFile` which can be used with any openM++ executable: models, compiler, dbcopy and oms.*
 
 #### Example of oms.ini
 
@@ -381,7 +381,7 @@ You can enable user home directory to store home directory for user personal set
 oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload
 ```
 
-Above command assume directory structure with `home`, `download` and `upload` subfolders of `models`:
+Above command assume directory structure with `home`, `download` and `upload` sub-folders of `models`:
 ```
 ./        -> oms "root" directory, by default it is current directory
     html/    -> web-UI directory with HTML, js, css, images...
@@ -394,7 +394,7 @@ Above command assume directory structure with `home`, `download` and `upload` su
 	          io/download  -> user directory for download files
               io/upload    -> user directory to upload files
 ```
-*Note: openM++ `dbcopy` utilty is required for download and upload, it must be located in the same directory where `oms` executable is.*
+*Note: openM++ `dbcopy` utility is required for download and upload, it must be located in the same directory where `oms` executable is.*
 
 #### Model run jobs directories
 
@@ -425,7 +425,7 @@ Following directory structure expected:
 
 ### Model run jobs and auto scaling of cloud resources
 
-Use `oms` jobs control abilities to organize model runs queue and, if reqquired, automatically scale up down cloud resources, e.g.: start and stop virtual machines or nodes.
+Use `oms` jobs control abilities to organize model runs queue and, if required, automatically scale up down cloud resources, e.g.: start and stop virtual machines or nodes.
 
 For example, if you want to have two users: Alice and Bob who are running models then start `oms` as:
 ```bash
@@ -487,7 +487,7 @@ You don't have to follow that directory structure, it is flexible and can be cus
 
 **Job directory must be in a SHARED location and accessible to all users who are using the same queue and the same computational resources (servers, nodes, clusters).**
 
-You don't need to create OS users, e.g. Alice and Bob does not need a login accounts on your server (cloud, Active Directory, etc.). All you need is to setup some authentication mechanism and reverse proxy which would allow Alice to access `localhost:4050` and Bob `localhost:4060` on your frontend. Actual OS user can have any name, e.g. `oms`:
+You don't need to create OS users, e.g. Alice and Bob does not need a login accounts on your server (cloud, Active Directory, etc.). All you need is to setup some authentication mechanism and reverse proxy which would allow Alice to access `localhost:4050` and Bob `localhost:4060` on your front-end. Actual OS user can have any name, e.g. `oms`:
 ```bash
 sudo -u oms OM_ROOT=/shared/alice bash -c 'source ~/.bashrc; bin/oms -l localhost:4050 -oms.RootDir alice -oms.Name alice -ini oms.ini &'
 sudo -u oms OM_ROOT=/shared/bob   bash -c 'source ~/.bashrc; bin/oms -l localhost:4060 -oms.RootDir bob   -oms.Name bob   -ini oms.ini &'
@@ -507,13 +507,13 @@ In order to change defaults you must create `job.ini` file in a `job` directory 
 LocalCpu      = 8       ; localhost CPU cores limit, localhost limits are applied only to non-MPI jobs
 LocalMemory   = 0       ; gigabytes, localhost memory limit, zero means no limits
 ```
-You don't have to set memory limits until model run memory requrements are known.
+You don't have to set memory limits until model run memory requirements are known.
 
 CPU cores which are you limiting in `job.ini` does not need to be an actual cores. You can have 8 cores on your server and set `LocalCpu = 16` which allow 200% overload and may significantly slow down your server. Or if you set `LocalCpu = 4` then your models would be able to use only half of actual server cores. 
 
 *Note: If you are using OpenMPI it may be a good idea to add `--oversubscribe --bind-to none` into `etc/` model run template file in order to avoid MPI models run failure or performance degradation.*
 
-**Example 2: Frontend and multiple backend servers**
+**Example 2: Front-end and multiple back-end servers**
 
 There is a small frontend server with 4 cores and 4 backend servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each. Servers are always powered on and you don't want top start and stop it automatically:
 ```
@@ -568,9 +568,9 @@ HostLine = @-HOST-@ slots=@-CORES-@
 ; HostLine = @-HOST-@:@-CORES-@
 ```
 
-**Example 3: Frontend and and autoscale of multiple backend servers**
+**Example 3: Front-end and and auto scale of multiple back-end servers**
 
-There is a small frontend server with 4 cores and 4 backend servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each. You are using public cloud and want to pay only for actual usage of back end servers:
+There is a small front-end server with 4 cores and 4 back-end servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each. You are using public cloud and want to pay only for actual usage of back end servers:
 * server(s) must be started automatically when user (Alice or Bob) want to run the model;
 * server(s) must stop after model run completed to reduce cloud cost
 
@@ -587,7 +587,7 @@ StopTimeout   = 180     ; seconds, max time to stop server or cluster
 Servers   = cpc-1, cpc-2, cpc-3, cpc-4  ; computational servers or clusters
 
 StartExe  = /bin/bash                   ; default executable to start server
-StopExe   = /bin/bash                   ; default executable to stopt server
+StopExe   = /bin/bash                   ; default executable to stop server
 ; StartArgs = ../etc/compute-start.sh   ; default command line arguments to start server, server name will be appended
 ; StopArgs  = ../etc/compute-stop.sh    ; default command line arguments to start server, server name will be appended
 ArgsBreak = -@-                    ; arguments delimiter in StartArgs or StopArgs line
@@ -646,7 +646,7 @@ On Windows you can use `cmd` or PowerShell in order to control servers. Related 
 ```
 StartExe  = cmd                         ; default executable to start server
 StartArgs = /C-@-etc\compute-start.bat  ; default command line arguments to start server, server name will be appended
-StopExe   = cmd                         ; default executable to stopt server
+StopExe   = cmd                         ; default executable to stop server
 StopArgs  = /C-@-etc\compute-stop.bat   ; default command line arguments to start server, server name will be appended
 
 ```
