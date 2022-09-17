@@ -37,14 +37,14 @@ For example, if you have back-end computational cluster then you may see "Large 
 
 #### Model run jobs: queue and status:
 
-If model run jobs and service status enabled on your local workstation or in cloud then from  Service Status page you can:
-* your own current model runs queue and als total of CPU cores required to run jobs from all users
-* rearrange your model run queue
+If model run jobs enabled on your local workstation or in cloud then from  Service Status page you can:
+* see current model runs queue
+* re-arrange your model run queue
 * delete your model run job from the queue
 * see the history of model runs
 * re-submit model run again if it was failed
 * see currently active model runs
-* cancel (stop) modl run
+* cancel (stop) model run
 * see all servers status and load
 
 ![OpenM++ UI: Model run jobs: queue and status](./images/ompp_ui/omppUI_jobs_2022_09_06.png "OpenM++ UI: Model run jobs: queue and status")
