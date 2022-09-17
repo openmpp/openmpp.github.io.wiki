@@ -141,7 +141,7 @@ curl -v -X POST http://localhost:4040/api/model/modelOne/workset/modelOne_set/re
 Workset is a set of model input parameters (a.k.a. "scenario" input) and it used to run the model
 Each model workset uniquely identified by name.
 
-#### :task - modeling task
+#### :task - modelling task
 
 Method examples:
 ```
@@ -154,7 +154,7 @@ http://localhost:4040/api/model/modelOne/task/taskOne/text
 curl -v http://localhost:4040/api/model/modelOne/task/taskOne/text/lang=fr_CA
 ```
 
-Modeling task consists of multiple input data sets (a.k.a. worksets or scenarios in Modgen).
+Modelling task consists of multiple input data sets (a.k.a. worksets or scenarios in Modgen).
 Task can be used to run the model in batch mode.
 
 #### :profile - set of key-value options
@@ -238,7 +238,7 @@ OM_CFG_DEFAULT_RUN_TMPL=run.Win32.Debug.template.txt
 OM_CFG_INI_ALLOW=true
 OM_CFG_INI_ANY_KEY=true
 ```
-OpenM++ UI is using above varibales as follow:
+OpenM++ UI is using above variables as follow:
 * `OM_CFG_LOGIN_URL` : display user login button linked to the URL
 * `OM_CFG_LOGOUT_URL` : display user logout button linked to the URL
 * `OM_CFG_DEFAULT_RUN_TMPL` : use this template to run the model, e.g.: to debug from IDE
@@ -278,7 +278,7 @@ Following options supported by oms:
 -OpenM.LogToFile:        if true then log to file
 -OpenM.LogFilePath:      path to log file, default = current/dir/oms.log
 -OpenM.LogUseDailyStamp: if true then use daily-stamp in log file name
--OpenM.LogUsePidStamp:   if true then use pid-stamp in log file name
+-OpenM.LogUsePidStamp:   if true then use process id stamp in log file name
 -OpenM.LogUseTimeStamp:  if true then use time-stamp in log file name
 -OpenM.LogSql:           if true then log sql statements into log file
 -oms.LogRequest:         if true then log HTTP requests
@@ -320,7 +320,7 @@ DoubleFormat  = %.15g          # format to convert float or double value to stri
 ;   "current" log file  - log file with specified name, overwritten on every model run
 ;   "stamped" log file  - log file with unique name, created for every model run
 ;
-; "stamped" name produced from "current" name by adding time-stamp and/or pid-stamp, i.e.:
+; "stamped" name produced from "current" name by adding time-stamp and/or process-id-stamp, i.e.:
 ;   oms.log => oms.2012_08_17_16_04_59_148.123456.log
 #
 ; LogUseDailyStamp creates new log file every day
@@ -501,7 +501,7 @@ By default `oms` assumes:
 
 **Example 1: Single server**
 
-In order to change defaults you must create `job.ini` file in a `job` directory shared between all usres, e.g.: between Alice and Bob. If all users are sharing a single server `localhost` then job.ini can be:
+In order to change defaults you must create `job.ini` file in a `job` directory shared between all users, e.g.: between Alice and Bob. If all users are sharing a single server `localhost` then job.ini can be:
 ```
 [Common]
 LocalCpu      = 8       ; localhost CPU cores limit, localhost limits are applied only to non-MPI jobs
@@ -515,7 +515,7 @@ CPU cores which are you limiting in `job.ini` does not need to be an actual core
 
 **Example 2: Front-end and multiple back-end servers**
 
-There is a small frontend server with 4 cores and 4 backend servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each. Servers are always powered on and you don't want top start and stop it automatically:
+There is a small front-end server with 4 cores and 4 back-end servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each. Servers are always powered on and you don't want top start and stop it automatically:
 ```
 [Common]
 LocalCpu      = 4       ; localhost CPU cores limit, localhost limits are applied only to non-MPI jobs
