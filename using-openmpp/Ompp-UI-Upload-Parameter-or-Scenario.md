@@ -1,4 +1,4 @@
-[Home](home) > **Upload model parameter or input scenario**
+[Home](home) > **Upload input scenario or parameters**
 
 This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.

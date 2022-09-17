@@ -291,7 +291,7 @@ Start model debugging by using Run -> Start Debugging
 * open any model.ompp or *.mpp file and put breakpoint in it
 * (optional) add breakpoint(s) at `RunSimulation` entry point using File -> Open File... -> `use/case_based/case_based_common.ompp -> RunSimulation()`
 * (optional) you may also add breakpoint(s) at `main` entry point: File -> Open File... -> openm/libopenm/main.cpp
-* open model with UI by using Terminal -> Run Task... -> `start-ui-RiskPaths`. You can see UI screenshots at [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface) page.
+* open model with UI by using Terminal -> Run Task... -> `start-ui-RiskPaths`. You can see UI screenshots at [UI: openM++ user interface](Ompp-UI-User-Interface) page.
 
 ![Debug model using Visual Studio Code](./images/vscode/model_debug_vscode_2020_06_12.png "Debug model using Visual Studio Code")
 

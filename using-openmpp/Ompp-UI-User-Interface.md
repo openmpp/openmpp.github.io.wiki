@@ -5,7 +5,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 #### Related topics
 * [Starting the UI](Ompp-UI-Start_User-Interface) How to start the UI
 * [Create new scenario or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
-* [Upload model parameter or input scenario](Ompp-UI-Upload-Parameter-or-Scenario)
+* [Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [Run the Model](Ompp-UI-Run-the-Model)
 
 #### Topic contents
