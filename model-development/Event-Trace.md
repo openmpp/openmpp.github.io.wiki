@@ -72,7 +72,7 @@ In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
 That `bin` folder would also contain model ini-file: `RiskPaths.ini` 
 
-![Run model using event trace](./images/model_development/model_event_trace_run_2022-09-20.png "Run model using event trace")
+![Model event trace ini-file](./images/model_development/model_event_trace_ini_2022-09-20.png "Model event trace ini-file")
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -112,7 +112,7 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-![Project properties: run model with ini-file event trace](./images/model_development/model_event_trace_ini_2022-09-20.png "Project properties: run model with ini-file event trace")
+![Project properties: run model with ini-file event trace](./images/model_development/model_event_trace_properties_ini_2022-09-20.png "Project properties: run model with ini-file event trace")
 
 After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
 
@@ -145,6 +145,8 @@ After the model runs the trace file `RiskPaths.trace.txt` should be present in t
    100.000000   Person 100.000000        5   EVENT                   DeathEvent          
    100.000000   Person 100.000000        5 EXIT                                          
 ```
+
+![Run model using event trace](./images/model_development/model_event_trace_run_2022-09-20.png "Run model using event trace")
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
