@@ -1121,6 +1121,57 @@ Event trace options fall into four broad categories which are described in the f
 * [Events](#event-trace-options---events) Block/pass messages on events and entity life cycle  
 * [Attributes](#event-trace-options---attributes) Block/pass messages on attribute changes
 
+For reference, here is an extract of a model run `.ini` file with all event trace options:
+
+```ini
+;#============================================================================
+;#
+;# event trace model development options
+;#
+;# Requires activation of model development options using -OpenM.IniAnyKey (see above).
+;# Requires that model code contains the statement
+;#   options event_trace = on;
+;# Requires OpenM.TraceToFile = true
+;# 
+;# See wiki for explanation of EventTrace options
+;
+; [EventTrace]
+;
+; format
+;
+; ReportStyle = readable              ; "modgen" or "readable", default: modgen
+; MaximumLines = 100000               ; integer value, default: 20000
+; NameColumnWidth = 20                ; integer value, default: 40
+;
+; filters
+;
+; SelectedEntities = 1,2,3            ; comma separated list of integers, if empty all entities
+; SelectLinkedEntities = no             ; default: no
+; SelectedCaseSeeds = 1,2,3           ; comma separated list of case seeds, if empty all cases
+; MinimumTime = 2025                  ; double value, default: -inf
+; MaximumTime = 2025                  ; double value, default: +inf
+; MinimumAge = 65                     ; double value, default: -inf
+; MaximumAge = 66                     ; double value, default: +inf
+;
+; events
+;
+; ShowEnterSimulation = yes           ; default: yes
+; ShowExitSimulation = yes            ; default: yes
+; ShowEvents = yes                    ; default: yes
+; SelectedEvents =  e1,e2,e3          ; comma separated list of event names, if empty all events
+; ShowQueuedEvents = no               ; default: no
+; ShowQueuedUnchanged = no            ; default: no
+; ShowSelfSchedulingEvents = no       ; default: no
+; ShowQueuedSelfSchedulingEvents = no ; default: no
+;
+; attributes
+;
+; ShowAttributes = no                 ; default: no
+; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty no attributes
+; MinimumAttribute = 1                ; double value, default: -inf
+; MaximumAttribute = 1                ; double value, default: +inf
+```
+
 [[back to topic contents]](#topic-contents)
 
 #### Event trace options - format
