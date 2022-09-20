@@ -79,9 +79,9 @@ That `bin` folder would also contain model ini-file: `RiskPaths.ini`
 
 #### 2. Modify model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable there is a model ini-file, e.g.: `RiskPaths.ini`. If there is no model ini-file then simply create it using any text editor, e.g.: Notepad.
+In the same folder as the RiskPaths executable there is a model ini-file, e.g.: `RiskPaths.ini`. If there is no such ini-file then simply create it using any text editor, e.g.: Notepad.
 
-Use Visual Studio or any other text editor to modify that file with the following content:
+Modify that file with the following content:
 
 ```ini
 [OpenM]
