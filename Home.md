@@ -80,12 +80,12 @@ This section describes how to use a model once built.
 * [Model Output Expressions](Model-Output-Expressions)
 * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
 * [OpenM++ ini-file format](Ini-File-Format)
-* [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
-* [Ompp-UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
-* [Upload model parameter or input scenario](Ompp-UI-Upload-Parameter-or-Scenario)
-* [Ompp-UI: Run the Model](Ompp-UI-Run-the-Model)
-* [Ompp-UI: How to start user interface](Ompp-UI-Start_User-Interface)
-* [Ompp-UI Localization: Translation of openM++ UI](Ompp-UI-Localization)
+* [UI: openM++ user interface](Ompp-UI-User-Interface)
+* [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
+* [UI: Run the Model](Ompp-UI-Run-the-Model)
+* [UI: How to start user interface](Ompp-UI-Start_User-Interface)
+* [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 *Modgen-specific* information:
 

@@ -400,7 +400,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     DELETE /api/user/view/model/:model
 
 
-### Administrative: manage web-service state
+### Model run jobs and service state
 	
 #### [GET web-service configuration](Oms-API-GET-service-config)
     GET /api/service/config
@@ -419,6 +419,12 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [PUT model run job into other queue position](Oms-API-PUT-job-queue-position)
     PUT /api/service/job/move/:pos/:job
+
+#### [DELETE state of model run job from history](Oms-API-DELETE-job-history-state)
+    DELETE /api/service/job/delete/history/:job
+
+
+### Administrative: manage web-service state
 
 #### [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
     POST /api/admin/all-models/refresh

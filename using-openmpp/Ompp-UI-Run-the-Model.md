@@ -34,3 +34,18 @@ For example, if you have back-end computational cluster then you may see "Large 
 #### Example of advanced options to run the model on back-end computational cluster:
 
 ![OpenM++ UI: Large model run on cluster](./images/ompp_ui/omppUI_4_3_run_on_cluster_2022_02_01.png "OpenM++ UI: Large model run on cluster")
+
+#### Model run jobs: queue and status:
+
+If model run jobs enabled on your local workstation or in cloud then from  Service Status page you can:
+* see current model runs queue
+* re-arrange your model run queue
+* delete your model run job from the queue
+* see the history of model runs
+* re-submit model run again if it was failed
+* see currently active model runs
+* cancel (stop) model run
+* see all servers status and load
+
+![OpenM++ UI: Model run jobs: queue and status](./images/ompp_ui/omppUI_jobs_2022_09_06.png "OpenM++ UI: Model run jobs: queue and status")
+

@@ -31,12 +31,12 @@
 * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
 * [OpenM++ Compiler (omc) Run Options](Omc-Run-Options)
 * [OpenM++ ini-file format](Ini-File-Format)
-* [Ompp-UI: openM++ user interface](Ompp-UI-User-Interface)
-* [Ompp-UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
-* [Upload model parameter or input scenario](Ompp-UI-Upload-Parameter-or-Scenario)
-* [Ompp-UI: Run the Model](Ompp-UI-Run-the-Model)
-* [Ompp-UI: How to start user interface](Ompp-UI-Start_User-Interface)
-* [Ompp-UI Localization: Translation of openM++ UI](Ompp-UI-Localization)
+* [UI: openM++ user interface](Ompp-UI-User-Interface)
+* [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
+* [UI: Run the Model](Ompp-UI-Run-the-Model)
+* [UI: How to start user interface](Ompp-UI-Start_User-Interface)
+* [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 #### How to Use OpenM++ from other software: JSON web-service and Go
 
@@ -233,7 +233,7 @@
 * [PUT user views for the model](Oms-API-PUT-user-view)
 * [DELETE user views for the model](Oms-API-DELETE-user-view)
 
-**Administrative: manage web-service state**
+**Model run jobs and service state**
 	
 * [GET web-service configuration](Oms-API-GET-service-config)
 * [GET web-service state](Oms-API-GET-service-state)
@@ -241,6 +241,10 @@
 * [GET state of model run job from queue](Oms-API-GET-job-queue-state)
 * [GET state of model run job from history](Oms-API-GET-job-history-state)
 * [PUT model run job into other queue position](Oms-API-PUT-job-queue-position)
+* [DELETE state of model run job from history](Oms-API-DELETE-job-history-state)
+
+**Administrative: manage web-service state**
+
 * [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 * [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
 * [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
