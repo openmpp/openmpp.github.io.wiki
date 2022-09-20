@@ -1,103 +1,1141 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Event Trace**
 
-This topic describes a model developer feature which reports on the evolution of individual entities during a simulation.
+This topic describes a model developer feature which reports the evolution of individual entities during a simulation.
  
 #### Related topics
 * [Model Code](model-code)
 * [Test Models](test-models)
-* [Event Trace (new)](event-trace-new)
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with event trace capability
-* [Worked example](#worked-example) The quick start is continued with illustrations of filters
-* [Trace file control options](#trace-file-control-options) `OpenM` options to specify trace file name, etc.
-* [Toggle event trace globally in model code](#control-event-trace-in-model-code) An advanced topic 
+* [Worked example 1](#worked-example-1) Using filters
+* [Worked example 2](#worked-example-2) Tracing attributes
+* [Worked example 3](#worked-example-3) Tracing links and multilinks
+* [General information](#general-information) General information
+* [Event trace columns](#event-trace-columns) The seven columns of event trace output
+* [Event trace messages](#event-trace-messages) The different kinds of messages in event trace output
+* [Event trace options](#event-trace-options) Reference to all event trace options
+* [Trace file options](#trace-file-options) Technical: Run options to specify trace file name, etc.
+* [Trace file API](#trace-file-api) Technical: How to toggle trace output from model code
 
 ### Introduction and outline
 
+Event trace allows a model developer to probe the simulation of individual entities or groups of entities in detail.
+This can help to understand a model, to verify that it is working as intended, or to probe anomalies.
 
+After an entity enters the simulation it undergoes a series of events which change attributes, either its own or those of linked entities.
+Changes in attributes can in turn condition the time of future events.
+An entity in a model with event trace capability generates event trace messages when it enters the simulation and during events.
+[Event trace messages](#event-trace-messages) include simulation entry, event occurrence, conditional times of future events, and changes in attributes, links, or multilinks.
+Event trace messages are blocked or passed depending on run-time [event trace options](#event-trace-options).
+Unblocked messages are written to the run trace file in a [columnar form ](#event-trace-columns) designed for visual scanning.
+ 
+[Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
-The [Quick Start](#quick-start) shows how to build a model with event trace capability, and how to enable that capability in a model run.
+The quick start is followed by [worked example 1](#worked-example-1), [worked example 2](#worked-example-2), and [worked example 3](#worked-example-3)
+with illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models.
 
-The quick start is continued in a [worked example](#worked-example) which illustrates how to use `EventTrace` options to probe a simulation.  All avaiable options are described and illustrated.
+The worked examples are followed by three subtopics:  
+[message output](#event-trace-columns),  
+[kinds of messages](#event-trace-messages),  
+and [EventTrace options](#event-trace-options).  
+
+This topic concludes with two specialized technical subtopics related to event trace.
 
 [[back to topic contents]](#topic-contents)
 
 ### Quick start
 
-This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution.
-This quick start section also documents some event trace features.
+This quick start example uses the `RiskPaths` model in `OM_ROOT/models/RiskPaths` in the OpenM++ distribution. 
+By default a model is not built with event trace functionality, and without it the examples in this topic will not work.
 
-The subtopic contains the following sections.
+This subtopic contains the following sections.
 
 * [1. Build model with event trace capability](#1-build-model-with-event-trace-capability) 
 * [2. Create model `ini` file with event trace options](#2-create-model-ini-file-with-event-trace-options) 
-* [3. Run with default report style](#3-run-with-default-report-style) 
-* [4. Run with readable report style](#4-run-with-readable-report-style) 
-* [5. Run with all EventTrace options](#5-run-with-all-eventtrace-options) 
+* [3. Run model using event trace](#3-run-model-using-event-trace) 
 
-[[continue to worked example]](#worked-example)  
+[[continue to worked example 1]](#worked-example-1)  
 [[back to topic contents]](#topic-contents)
 
 #### 1. Build model with event trace capability
 
-Open the model source code file `RiskPaths/code/TraceOptions.mpp` and change the `event_trace` option to `on`:
+Edit the model source code file `RiskPaths/code/TraceOptions.mpp` to change the `event_trace` option from `off` to `on`:
 
-```
+```cpp
 options event_trace = on;
 ```
 
-Rebuild the Release version of RiskPaths.  
+Build the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
-
-A model  built with event trace capability can be run repeatedly with different trace options with no need to rebuild.
-
-A model with event trace is intended for model development, not production.  It will emit the following warning whenever it is run:
-
-```
-Warning : possible performance impact - model built with event_trace = on
-```
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
 #### 2. Create model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable, create a file named `Example.ini` with thye following content:
+In the same folder as the RiskPaths executable, create a file named `Example.ini` with the following content:
 
-```
+```ini
 [OpenM]
 TraceToFile = true
 
 [Parameter]
 SimulationCases = 5
+
+[EventTrace]
+ReportStyle = readable
 ```
-
-Setting `TraceToFile` to `true` enables output to the run's trace file, which is disabled by default with no trace file produced.  See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
-
-Event trace output can be voluminous with default settings, so the number of cases in the run was reduced in this example by setting `SimulationCases` to 5.
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-#### 3. Run with default report style
+#### 3. Run model using event trace
 
-From a command prompt, change the current directory to the directory of the RiskPaths executable, then run the model using the `ini` file created in the previous step:
+Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option:
+
 ```
-RiskPaths -ini Example.ini
+RiskPaths -ini Example.ini -OpenM.IniAnyKey true
 ```
 
-In Windows, you can run the Release version of RiskPaths from inside Visual Studio with the following settings:  
-`Solution Configurations` to `Release`  
-`Solution Platforms` to `x64`   
-`Project Properties > Configuration Properties > Debugging > Command Arguments` to `-ini Example.ini`  
-`Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
-Then to run the model, do  
-`Debug > Start without debugging` or Press `Ctrl-F5`.
+In Windows you can run the Release version of RiskPaths from inside Visual Studio as follows:  
+* `Solution Configurations` to `Release`  and `Solution Platforms` to `x64`   
+* `Project Properties > Configuration Properties > Debugging > Command Arguments` to  
+`-ini Example.ini -OpenM.IniAnyKey true`  
+* `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
+* To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-The run trace file `RiskPaths.trace.txt` should now be present in the same directory as the executable.  It is in the `modgen` trace report style and looks like this:
+After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+    24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent
+    26.537813   Person  26.537813        1   EVENT                   FirstPregEvent      
+    27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000        1   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        1 EXIT                                          
+         -inf   Person   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
+    22.052373   Person  22.052373        2   EVENT                   Union1FormationEvent
+    24.678078   Person  24.678078        2   EVENT                   FirstPregEvent      
+    25.052373   Person  25.052373        2   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000        2   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        2 EXIT                                          
+         -inf   Person   0.000000        3 ENTER                                              initial time=0.000000,age=0.000000
+    17.050111   Person  17.050111        3   EVENT                   Union1FormationEvent
+    20.024665   Person  20.024665        3   EVENT                   FirstPregEvent      
+    20.050111   Person  20.050111        3   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000        3   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        3 EXIT                                          
+         -inf   Person   0.000000        4 ENTER                                              initial time=0.000000,age=0.000000
+    17.410717   Person  17.410717        4   EVENT                   FirstPregEvent      
+   100.000000   Person 100.000000        4   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        4 EXIT                                          
+         -inf   Person   0.000000        5 ENTER                                              initial time=0.000000,age=0.000000
+    24.157739   Person  24.157739        5   EVENT                   FirstPregEvent      
+   100.000000   Person 100.000000        5   EVENT                   DeathEvent          
+   100.000000   Person 100.000000        5 EXIT                                          
+```
+
+[[back to quick start]](#quick-start)  
+[[back to topic contents]](#topic-contents)
+
+### Worked example 1
+
+This section continues the [quick start](#quick-start) example to explore using EventTrace filters to find and probe entities in the simulation.
+
+This subtopic contains the following sections:
+
+* [Find entities with a specific event](#find-entities-with-a-specific-event) 
+* [Report on specific entities](#report-on-specific-entities) 
+* [Report detailed history for a given entity](#report-detailed-history-for-a-given-entity) 
+* [Probe a time window](#probe-a-time-window) 
+
+[[back to topic contents]](#topic-contents)
+
+#### Find entities with a specific event
+
+RiskPaths simulates how first and second unions affect first birth frequency.
+To probe entities which experience a second union, change `SelectedEvents` to only show the event `Union2FormationEvent`.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 5
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = yes
+SelectedEvents = Union2FormationEvent
+``` 
+
+The trace file `RiskPaths.trace.txt` now looks like this:
+
+```
+```
+
+That's right, it's empty!  That's because the run had only 5 cases and in those 5 cases the `Union2FormationEvent` never occurred.
+Expand the run to 10,000 cases by changing `SimulationCases` and set `MaximumLines` to report only the first 10.
+The width of the name column has been shortened to 20 from the default of 40 for more compact output.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 10000
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = yes
+SelectedEvents = Union2FormationEvent
+```
+
+The trace file looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+    85.748654   Person  85.748654       11   EVENT                   Union2FormationEvent
+    46.987741   Person  46.987741       13   EVENT                   Union2FormationEvent
+    24.942941   Person  24.942941       65   EVENT                   Union2FormationEvent
+    26.208783   Person  26.208783       94   EVENT                   Union2FormationEvent
+    67.733676   Person  67.733676      101   EVENT                   Union2FormationEvent
+    36.152105   Person  36.152105      135   EVENT                   Union2FormationEvent
+    22.466353   Person  22.466353      211   EVENT                   Union2FormationEvent
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent
+    60.116048   Person  60.116048      262   EVENT                   Union2FormationEvent
+Maximum lines exceeded, increase using EventTrace.MaximumLines
+```
+
+[[back to worked example 1]](#worked-example-1)  
+[[back to topic contents]](#topic-contents)
+
+
+#### Report on specific entities
+
+In the previous section, the `entity_id` of the youngest of the 10 is 222 and the oldest is 266.
+To probe those two entities in more detail, set `MaximumLines` to 1000, set `SelectedEvents` to empty to report on all events, and set `SelectedEntities` to report only on those two entities.  Also, set `SimulationCases` to 500 to increase run speed (RiskPaths has only one entity in each case, so this is sufficient to simulate the two cases we're after).
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 1000
+; filters
+SelectedEntities = 222,266
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = yes
+SelectedEvents = 
+```
+
+Re-run RiskPaths. The trace file now looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent
+    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent
+    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent      
+    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event   
+   100.000000   Person 100.000000      222   EVENT                   DeathEvent          
+    39.395331   Person  39.395331      266   EVENT                   Union1FormationEvent
+    42.395331   Person  42.395331      266   EVENT                   UnionPeriod2Event   
+    65.159506   Person  65.159506      266   EVENT                   Union1DissolutionEvent
+    87.325967   Person  87.325967      266   EVENT                   Union2FormationEvent
+   100.000000   Person 100.000000      266   EVENT                   DeathEvent          
+```
+
+The evolution of `entity_id` 222 looks a bit odd.
+RiskPaths documents `UnionPeriod2Event` as a 3-year period after first union formation which can affect fertility:
+
+```cpp
+/*NOTE(Person.UnionPeriod2Event, EN)
+	Clock event which changes the union duration state union_status from
+	US_FIRST_UNION_PERIOD1 to US_FIRST_UNION_PERIOD2. This event occurs 
+	after 3 years in 1st union. The clock is set at first union formation.
+*/
+```
+
+The event trace shows that for `entity_id` 222 a second union occurred at time=20.010964 and `UnionPeriod2Event` occurred later at time=21.198452 (exactly 3 years after the `Union1FormationEvent` event).  It would be incoherent for `union_status`, which affects fertility, to change 3 years after the start of a first union if the Person is already in a second union.  It might be good to investigate the model logic to confirm that the `UnionPeriod2Event` event has no effect if a second union has already formed.
+
+[[back to worked example 1]](#worked-example-1)  
+[[back to topic contents]](#topic-contents)
+
+#### Report detailed history for a given entity
+
+Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and observing scheduled future event times by turning on `ShowQueuedEvents`.
+All model events except for `DeathEvent` are listed in `SelectedEvents` to remove `DeathEvent` messages from the report.
+Otherwise, the report would be cluttered with lines showing the recomputation of time of death because the mortality rate changes at each birthday.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 25
+MaximumLines = 10000
+; filters
+SelectedEntities = 222
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = yes
+ShowQueuedEvents = yes
+SelectedEvents = \
+    FirstPregEvent, \
+    Union1FormationEvent, \
+    Union1DissolutionEvent, \
+    Union2FormationEvent, \
+    Union2DissolutionEvent, \
+    UnionPeriod2Event
+```
+
+The line continuation character `\` is used to split the list of event names into multiple lines for readability and ease of editing.
+
+The resulting trace report looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                          Remarks
+    15.000000   Person  15.000000      222     queued      81.828627     FirstPregEvent            was inf
+    15.000000   Person  15.000000      222     queued      58.463729     Union1FormationEvent      was inf
+    17.500000   Person  17.500000      222     queued      18.987406     FirstPregEvent            was 81.828627
+    17.500000   Person  17.500000      222     queued      18.198452     Union1FormationEvent      was 58.463729
+    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent     
+    18.198452   Person  18.198452      222     queued      20.173365     FirstPregEvent            was 18.987406
+    18.198452   Person  18.198452      222     queued      53.059542     Union1DissolutionEvent    was inf
+    18.198452   Person  18.198452      222     queued            inf     Union1FormationEvent      was 18.198452
+    18.198452   Person  18.198452      222     queued      21.198452     UnionPeriod2Event         was inf
+    19.198452   Person  19.198452      222     queued      19.944885     Union1DissolutionEvent    was 53.059542
+    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent   
+    19.944885   Person  19.944885      222     queued      43.387166     FirstPregEvent            was 20.173365
+    19.944885   Person  19.944885      222     queued            inf     Union1DissolutionEvent    was 19.944885
+    19.944885   Person  19.944885      222     queued      20.010964     Union2FormationEvent      was inf
+    20.000000   Person  20.000000      222     queued      55.173852     FirstPregEvent            was 43.387166
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent     
+    20.010964   Person  20.010964      222     queued      20.212818     FirstPregEvent            was 55.173852
+    20.010964   Person  20.010964      222     queued      59.958810     Union2DissolutionEvent    was inf
+    20.010964   Person  20.010964      222     queued            inf     Union2FormationEvent      was 20.010964
+    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent           
+    20.212818   Person  20.212818      222     queued            inf     FirstPregEvent            was 20.212818
+    20.212818   Person  20.212818      222     queued            inf     Union2DissolutionEvent    was 59.958810
+    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event        
+    21.198452   Person  21.198452      222     queued            inf     UnionPeriod2Event         was 21.198452
+```
+
+No events of interest occurred in `entity_id` 222 after `UnionPeriod2Event`.
+On the other hand, this entity does not probe what might happen if a first birth had not already occurred prior to `UnionPeriod2Event`.
+
+In this trace report, we see recalculation of future events triggered by other events.
+Recalculations are triggered by changes in an entity's attributes, and that only happens at events.
+The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=19.198452, exactly one year after `Union1FormationEvent` occurs, with no associated event.
+This must be due to a self-scheduling event which is not shown in the output.
+
+[[back to worked example 1]](#worked-example-1)  
+[[back to topic contents]](#topic-contents)
+
+#### Probe a time window
+
+To probe in detail what's happening in `entity_id` 222 at time 19.198452 (the time of the event not shown in the previous run), turn on `ShowSelfSchedulingEvents` and `ShowQueuedSelfSchedulingEvents`, and set up a time restriction window which brackets that time by setting  
+`MinimumTime=19.1` and `MaximumTime=19.2`.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 45
+MaximumLines = 10000
+; filters
+SelectedEntities = 222
+MinimumTime = 19.1
+MaximumTime = 19.2
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = yes
+ShowSelfSchedulingEvents = yes
+ShowQueuedEvents = yes
+ShowQueuedSelfSchedulingEvents = yes
+SelectedEvents = \
+    FirstPregEvent, \
+    Union1FormationEvent, \
+    Union1DissolutionEvent, \
+    Union2FormationEvent, \
+    Union2DissolutionEvent, \
+    UnionPeriod2Event
+```
+
+The trace report looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                                              Remarks
+    19.198452   Person  19.198452      222   EVENT                   self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)
+    19.198452   Person  19.198452      222     queued      21.198452     self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)
+    19.198452   Person  19.198452      222     queued      19.944885     Union1DissolutionEvent                        was 53.059542
+```
+
+The missing event is revealed to be the self-scheduling attribute `self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)`.  
+Perusing the RiskPaths code reveals that this self-scheduling attribute is assigned to the identity attribute `union_duration`, which is in turn used in the computation of the time of the `Union1DissolutionEvent` event.
+
+[[back to worked example 1]](#worked-example-1)  
+[[back to topic contents]](#topic-contents)
+
+### Worked example 2
+
+This subtopic illustrates tracing attributes.
+It contains the following sections:
+
+* [Attributes with event context](#attributes-with-event-context) 
+* [Attributes without event context](#attributes-without-event-context) 
+* [Find entities using an attribute](#find-entities-using-an-attribute) 
+* [Using the `case_seed` attribute](#using-the-case_seed-attribute) 
+
+[[back to topic contents]](#topic-contents)
+
+#### Attributes with event context
+
+[Worked example 1](#worked-example-1) suggested that the derived attribute `union_duration` played a role in explaining the recomputation of an event time.
+Trace that attribute as well as `in_union` by turning on attribute tracing with `ShowAttributes`, and specifying the attributes to be traced with `SelectedAttributes`.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+; filters
+SelectedEntities = 222
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
+; attributes
+ShowAttributes = yes
+SelectedAttributes = \
+	in_union, \
+	union_duration
+```
+
+The trace output looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000      222 ENTER                                              initial time=0.000000,age=0.000000
+         -inf   Person   0.000000      222     attr                0   in_union               initial
+         -inf   Person   0.000000      222     attr                0   union_duration         initial
+    18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent
+    18.198452   Person  18.198452      222     attr                1   in_union               was 0
+    19.198452   Person  19.198452      222     attr                1   union_duration         was 0
+    19.944885   Person  19.944885      222   EVENT                   Union1DissolutionEvent
+    19.944885   Person  19.944885      222     attr                0   in_union               was 1
+    19.944885   Person  19.944885      222     attr                0   union_duration         was 1
+    20.010964   Person  20.010964      222   EVENT                   Union2FormationEvent
+    20.010964   Person  20.010964      222     attr                1   in_union               was 0
+    20.212818   Person  20.212818      222   EVENT                   FirstPregEvent      
+    21.010964   Person  21.010964      222     attr                1   union_duration         was 0
+    21.198452   Person  21.198452      222   EVENT                   UnionPeriod2Event   
+    23.010964   Person  23.010964      222     attr                2   union_duration         was 1
+    25.010964   Person  25.010964      222     attr                3   union_duration         was 2
+    29.010964   Person  29.010964      222     attr                4   union_duration         was 3
+    33.010964   Person  33.010964      222     attr                5   union_duration         was 4
+   100.000000   Person 100.000000      222   EVENT                   DeathEvent          
+   100.000000   Person 100.000000      222 EXIT                                          
+```
+
+The output shows the the initial values of the attributes when the entity enters the simulation and changes in attributes as the simulation progresses.
+The attribute `in_union` changes in response to union formation events as expected.
+The attribute `union_duration` changes with no preceding event message because self-scheduling event messages are blocked with these `EventTrace` settings.
+
+[[back to worked example 2]](#worked-example-2)  
+[[back to topic contents]](#topic-contents)
+
+#### Attributes without event context
+
+Event messages can be be removed from the output by setting `ShowEvents` to `off`.
+The following settings trace some key attributes of `RiskPaths` for a single case.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+; filters
+SelectedEntities = 222
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = no
+; attributes
+ShowAttributes = yes
+SelectedAttributes = \
+	case_seed, \
+	union_status, \
+	parity_status, \
+	union_duration, \
+	dissolution_duration
+```
+
+The trace output looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000      222     attr       1214330268   case_seed              initial
+         -inf   Person   0.000000      222     attr                0   dissolution_duration   initial
+         -inf   Person   0.000000      222     attr                0   parity_status          initial
+         -inf   Person   0.000000      222     attr                0   union_duration         initial
+         -inf   Person   0.000000      222     attr                0   union_status           initial
+    18.198452   Person  18.198452      222     attr                1   union_status           was 0
+    19.198452   Person  19.198452      222     attr                1   union_duration         was 0
+    19.944885   Person  19.944885      222     attr                0   union_duration         was 1
+    19.944885   Person  19.944885      222     attr                3   union_status           was 1
+    20.010964   Person  20.010964      222     attr                4   union_status           was 3
+    20.212818   Person  20.212818      222     attr                1   parity_status          was 0
+    21.010964   Person  21.010964      222     attr                1   union_duration         was 0
+    23.010964   Person  23.010964      222     attr                2   union_duration         was 1
+    25.010964   Person  25.010964      222     attr                3   union_duration         was 2
+    29.010964   Person  29.010964      222     attr                4   union_duration         was 3
+    33.010964   Person  33.010964      222     attr                5   union_duration         was 4
+```
+
+[[back to worked example 2]](#worked-example-2)  
+[[back to topic contents]](#topic-contents)
+
+#### Find entities using an attribute
+
+In this example, we use event trace to identify entities which were pregnant during a second union, and output a detailed history of the oldest.
+
+First, we add the new attribute `my_filter` to `RiskPaths` by editing `Fertility.mpp` and adding the following lines:
+
+```cpp
+actor Person									               
+{
+    //EN Pregnant in second union
+    bool my_filter = (parity_status == PS_PREGNANT) && (union_status == US_SECOND_UNION);
+};  
+```
+
+and rebuild `RiskPaths`.
+Next we set event trace options to block all messages except attribute messages for `my_filter` which have the value `true`.
+In C++ `true` has the value 1 and `false` has the value 0.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+; filters
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = no
+; attributes
+ShowAttributes = yes
+SelectedAttributes = my_filter
+MinimumAttribute = 1
+MaximumAttribute = 1
+```
+
+The output is:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+    26.196550   Person  26.196550       65     attr                1   my_filter              was 0
+    26.395338   Person  26.395338       94     attr                1   my_filter              was 0
+    24.133799   Person  24.133799      211     attr                1   my_filter              was 0
+    20.212818   Person  20.212818      222     attr                1   my_filter              was 0
+    33.073613   Person  33.073613      279     attr                1   my_filter              was 0
+    32.492563   Person  32.492563      479     attr                1   my_filter              was 0
+    23.148798   Person  23.148798      481     attr                1   my_filter              was 0
+```
+
+The output displays the 7 entities among the 500 which satisfied the condition during their lifetime.
+The `Id` column shows the `entity_id` of each, and the `Age` column shows the age at which the condition first become true.
+
+Among the 7, the oldest was `entity_id` 279.
+
+The following settings probe the lifetime of that entity in more detail:
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+; filters
+SelectedEntities = 279
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
+```
+
+The output is
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000      279 ENTER                                              initial time=0.000000,age=0.000000
+    27.167907   Person  27.167907      279   EVENT                   Union1FormationEvent
+    29.155224   Person  29.155224      279   EVENT                   Union1DissolutionEvent
+    30.167907   Person  30.167907      279   EVENT                   UnionPeriod2Event   
+    32.105193   Person  32.105193      279   EVENT                   Union2FormationEvent
+    33.073613   Person  33.073613      279   EVENT                   FirstPregEvent      
+   100.000000   Person 100.000000      279   EVENT                   DeathEvent          
+   100.000000   Person 100.000000      279 EXIT                                          
+```
+
+[[back to worked example 2]](#worked-example-2)  
+[[back to topic contents]](#topic-contents)
+
+#### Using the `case_seed` attribute
+
+The previous example traced `case_seed`, which is a built-in attribute of a case-based model.
+Case seeds of interest can also be obtained from aggregate output tables using an expression like `max_value_out(case_seed)` to identify the seed of a case for each populated cell of a table.
+
+`case_seed` can be useful to speed exploration of a specific case in a case-based model by arranging that a run simulate only that single case.
+The following settings set the parameter `SimulationSeed` to 1214330268 from the previous trace output.
+The number of cases is also reduced from 500 to 1, for a very fast run.
+The `SelectedEntities` filter was removed.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 1
+SimulationSeed = 1214330268
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+; filters
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = no
+; attributes
+ShowAttributes = yes
+SelectedAttributes = \
+	case_seed, \
+	union_status, \
+	parity_status, \
+	union_duration, \
+	dissolution_duration
+```
+
+With these settings, the trace file looks like this:
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1     attr       1214330268   case_seed              initial
+         -inf   Person   0.000000        1     attr                0   dissolution_duration   initial
+         -inf   Person   0.000000        1     attr                0   parity_status          initial
+         -inf   Person   0.000000        1     attr                0   union_duration         initial
+         -inf   Person   0.000000        1     attr                0   union_status           initial
+    18.198452   Person  18.198452        1     attr                1   union_status           was 0
+    19.198452   Person  19.198452        1     attr                1   union_duration         was 0
+    19.944885   Person  19.944885        1     attr                0   union_duration         was 1
+    19.944885   Person  19.944885        1     attr                3   union_status           was 1
+    20.010964   Person  20.010964        1     attr                4   union_status           was 3
+    20.212818   Person  20.212818        1     attr                1   parity_status          was 0
+    21.010964   Person  21.010964        1     attr                1   union_duration         was 0
+    23.010964   Person  23.010964        1     attr                2   union_duration         was 1
+    25.010964   Person  25.010964        1     attr                3   union_duration         was 2
+    29.010964   Person  29.010964        1     attr                4   union_duration         was 3
+    33.010964   Person  33.010964        1     attr                5   union_duration         was 4
+```
+
+The trace output (and simulation) is identical to the previous output except for the `Id` column, which changed from 222 to 1.
+The `Id` column shows the `entity_id` of the entity which produced the message.
+In a case-based model, `entity_id` is a unique sequentially increasing counter for entities in the run.
+
+Case-based models which construct cases by reading a file of microdata may not be able to reproduce a case of interest using this technique.
+ `OzProj` in the OpenM++ distribution is an example.
+Such models can filter on one or more case seeds directly using `SelectedCaseSeeds`, as in the following example.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 500
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+MaximumLines = 10000
+; filters
+SelectedCaseSeeds = 1214330268
+; events
+ShowEnterSimulation = no
+ShowExitSimulation = no
+ShowEvents = no
+; attributes
+ShowAttributes = yes
+SelectedAttributes = \
+	case_seed, \
+	union_status, \
+	parity_status, \
+	union_duration, \
+	dissolution_duration
+```
+
+With these options, the output is as before.
+
+```
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000      222     attr       1214330268   case_seed              initial
+         -inf   Person   0.000000      222     attr                0   dissolution_duration   initial
+         -inf   Person   0.000000      222     attr                0   parity_status          initial
+         -inf   Person   0.000000      222     attr                0   union_duration         initial
+         -inf   Person   0.000000      222     attr                0   union_status           initial
+    18.198452   Person  18.198452      222     attr                1   union_status           was 0
+    19.198452   Person  19.198452      222     attr                1   union_duration         was 0
+    19.944885   Person  19.944885      222     attr                0   union_duration         was 1
+    19.944885   Person  19.944885      222     attr                3   union_status           was 1
+    20.010964   Person  20.010964      222     attr                4   union_status           was 3
+    20.212818   Person  20.212818      222     attr                1   parity_status          was 0
+    21.010964   Person  21.010964      222     attr                1   union_duration         was 0
+    23.010964   Person  23.010964      222     attr                2   union_duration         was 1
+    25.010964   Person  25.010964      222     attr                3   union_duration         was 2
+    29.010964   Person  29.010964      222     attr                4   union_duration         was 3
+    33.010964   Person  33.010964      222     attr                5   union_duration         was 4
+```
+
+If a case-based model is designed to generate multiple cloned entities within a case,
+`SelectedCaseSeeds` can be helpful to probe all clones within a case.
+
+[[back to worked example 2]](#worked-example-2)  
+[[back to topic contents]](#topic-contents)
+
+### Worked example 3
+
+This subtopic illustrates tracing link attributes and multilinks.
+It contains the following sections:
+
+* [Links and multiple entity types](#links-and-multiple-entity-types) 
+* [Multilinks](#multilinks)
+* [Expanding the selected entities](#expanding-the-selected-entities) 
+
+[[back to topic contents]](#topic-contents)
+
+#### Links and multiple entity types
+
+This section uses the `Alpha2` model, which is part of the OpenM++ distribution.
+To make `Alpha2` capable of event trace, the statement 
+
+```cpp
+options event_trace = on;
+```
+
+was added to the model source module `ompp_framework.ompp`, and a file `Example.ini` created in the model `bin` folder, as described in [Quick start](#quick-start).
+
+`Alpha2` has several different kinds of entities, two of which are `Person` and `Thing`.
+A one-to-one link between a `Person` and a `Thing` is declared in the model source statement
+
+```cpp
+link Person.my_thing1 Thing.my_person1;
+```
+
+which declares the link attribute `my_thing1` in `Person` and the reciprocal link `my_person1` in `Thing`.
+
+Both `Person` and `Thing` have an event named `MortalityEvent`.
+`Person` has a `SpawnEvent` which occurs immediately after a `Person` enters the simulation and which creates other entities.
+
+The following run settings in `Example.ini` trace selected events and attributes for entities 1 and 2.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 1
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+; filters
+SelectedEntities = 1,2
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
+SelectedEvents = \
+    SpawnEvent, \
+    MortalityEvent
+; attributes
+ShowAttributes = yes
+SelectedAttributes = \
+    my_thing1, \
+    my_person1
+```
+
+The resulting trace output looks like this:
+
+```
+The answer is  42!
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+         -inf   Person   0.000000        1     link          nullptr   my_thing1              initial
+     0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
+     0.000000    Thing   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000        2     link          nullptr   my_person1             initial
+     0.000000   Person   0.000000        1     link                2   my_thing1              was nullptr
+     0.000000    Thing   0.000000        2     link                1   my_person1             was nullptr
+    48.288955   Person  48.288955        1   EVENT                   MortalityEvent      
+    48.288955   Person  48.288955        1 EXIT                                          
+    48.288955    Thing  48.288955        2     link          nullptr   my_person1             was 1
+   117.760965    Thing 117.760965        2   EVENT                   MortalityEvent      
+   117.760965    Thing 117.760965        2 EXIT                                          
+```
+The first line in the trace output is produced by model code in `Alpha2` which tests the trace file API.
+It is irrelevant to this example, but does illustrate that the trace file can contain output from model code, not just from event Trace.
+
+The kind of entity (`Person` or `Thing`) is shown in the `Entity` column and the `entity_id` which produced the message is shown in the `Id` column.
+`MortalityEvent` is actually two different events with the same name, one in `Person` and one in `Thing`.
+`SpawnEvent` in `Person` 1 creates a `Thing` (`entity_id` 2) and links to it through the link attribute `my_thing1`.
+Here's the corresponding mode code extract:
+
+```cpp
+void Person::SpawnEvent()
+{
+	// Create things and add to simulation
+	Thing *thing1 = new Thing;
+	thing1->Start();
+
+	// Link Person to thing1
+	my_thing1 = thing1;
+...
+```
+
+When `MortalityEvent` causes `Person` 1 to exit the simulation, all its links are automatically emptied.
+That causes the link `my_person1` in `Thing` 2 to become `nullptr` as shown in the trace output above.
+
+[[back to worked example 3]](#worked-example-3)  
+[[back to topic contents]](#topic-contents)
+
+#### Multilinks
+
+In `Alpha2` each `Person` can have more than one `Thing`.
+The relationship is declared in the one-to-many `link` statement in model code
+
+```cpp
+link Thing.spawner Person.things[];
+```
+
+which associates the link attribute `spawner` in `Thing` to the `Person` that spawned the `Thing`.
+A `Person` has a reciprocal multilink `things` which contains all the `Thing` entities it spawned.
+The following model code extract adds two `Thing` entities to the `things` multilink:
+
+```cpp
+void Person::SpawnEvent()
+{
+	// Create things and add to simulation
+	Thing *thing1 = new Thing;
+	thing1->Start();
+
+	Thing *thing2 = new Thing;
+	thing2->Start();
+
+	// populate multi-link of things
+	things->Add(thing1);
+	things->Add(thing2);
+...  
+}
+```
+
+The statement `things->Add(thing1);` automatically assigns the reciprocal `spawner` attribute in `Thing` to the `Person` entity.
+
+The following run settings explore the multilink `things` and the reciprocal `spawner` link attribute.
+Some lines of testing code in `Person::SpawnEvent` were commented before running to simplify this example.
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 1
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+; filters
+SelectedEntities = 1,2,13
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
+SelectedEvents = \
+    SpawnEvent, \
+    MortalityEvent
+; attributes
+ShowAttributes = yes
+SelectedAttributes = \
+    spawner, \
+    things
+```
+
+The resulting trace output is:
+
+```
+The answer is  42!
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+         -inf   Person   0.000000        1     multi                   things                 initial {}
+     0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
+     0.000000    Thing   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000        2     link          nullptr   spawner                initial
+     0.000000    Thing   0.000000       13 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000       13     link          nullptr   spawner                initial
+     0.000000   Person   0.000000        1     multi++             2   things                 is {2}
+     0.000000    Thing   0.000000        2     link                1   spawner                was nullptr
+     0.000000   Person   0.000000        1     multi++            13   things                 is {2,13}
+     0.000000    Thing   0.000000       13     link                1   spawner                was nullptr
+    48.288955   Person  48.288955        1   EVENT                   MortalityEvent      
+    48.288955   Person  48.288955        1 EXIT                                          
+    48.288955    Thing  48.288955        2     link          nullptr   spawner                was 1
+    48.288955    Thing  48.288955       13     link          nullptr   spawner                was 1
+   117.760965    Thing 117.760965        2   EVENT                   MortalityEvent      
+   117.760965    Thing 117.760965        2 EXIT                                          
+   144.675208    Thing 144.675208       13   EVENT                   MortalityEvent      
+   144.675208    Thing 144.675208       13 EXIT                                          
+```
+
+Each trace message for the `things` multilink shows the current contents of the multilink in the `Remarks` column.
+The initial value of `things` is empty, and `multi++` in the `Trace` column notes when an entity is added to the multilink.
+There are no `multi--` messages in this example, because the two `Thing` entities happened to outlive the `Person` entity.
+The `spawner` link attribute in each `Thing` was set automatically to `nullptr` when the `Person` exited the simulation during age 48.
+
+Incidentally, the second `Thing` has `entity_id` 13 because each `Thing` spawns 10 `Toy` entities, but that's another story!
+
+[[back to worked example 3]](#worked-example-3)  
+[[back to topic contents]](#topic-contents)
+
+#### Expanding the selected entities
+
+This example uses the option `SelectLinkedEntities` to automatically select entities added through a link or multilink to an active selected entity.
+The following settings set selected entities to the single entity with 'entity_id' 1.
+
+```ini
+[OpenM]
+TraceToFile = true
+ProgressPercent = 25
+
+[Parameter]
+SimulationCases = 1
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+; filters
+SelectedEntities = 1
+SelectLinkedEntities = yes
+; events
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowEvents = yes
+SelectedEvents = \
+    SpawnEvent, \
+    MortalityEvent
+```
+
+The trace output is
+
+```
+The answer is  42!
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
+     0.000000   Person   0.000000        1  selected++             2   my_thing1           
+     0.000000   Person   0.000000        1  selected++            13   my_thing2           
+    48.288955   Person  48.288955        1   EVENT                   MortalityEvent      
+    48.288955   Person  48.288955        1 EXIT                                          
+   117.760965    Thing 117.760965        2   EVENT                   MortalityEvent      
+   117.760965    Thing 117.760965        2 EXIT                                          
+   144.675208    Thing 144.675208       13   EVENT                   MortalityEvent      
+   144.675208    Thing 144.675208       13 EXIT                                          
+```
+
+The messages with `selected++` in the `Trace` column show two entities 2 and 13 added to the set of selected entities.
+Subsequent messages include contributions from the three entities 1,2, and 13.
+Had entity 2 or 3 added links to other entities during the simulation, the set of selected entities would have been expanded to include them.
+
+[[back to worked example 3]](#worked-example-3)  
+[[back to topic contents]](#topic-contents)
+
+### General information
+
+A model built with event trace capability can be run repeatedly with different trace options with no need to rebuild.
+
+Event trace works with Release versions of models, so can be used to probe details in large simulations.
+
+Event trace is intended for model development, not production.
+A model built with event trace will output the following warning to the log whenever it is run:
+
+```
+Warning : possible performance impact - model built with event_trace = on
+```
+
+An event trace message can only be produced by an active entity.
+Event trace messages are not produced before the entity enters the simulation or after the entity exits the simulation.
+
+Event trace messages are produced directly as model code executes.
+The messages are output to the trace file if `EventTrace` filter conditions are met.
+For example, if an attribue is selected, an event trace message will be produced immediately whenever the valus changes.
+If the attribute is changed more than once during the implementation of an event, each change will produce a separate message.
+
+Trace output is disabled by default when a model is run.
+Use `OpenM.TraceToFile` to enable it, e.g.
+
+```ini
+[OpenM]
+TraceToFile = true
+```
+
+See the subtopic [Trace file options](#trace-file-options) for a complete listing of trace file options.
+
+Event trace options are processed only if the model is run with the command line option `-OpenM.IniAnyKey true`.
+Unlike other options, `OpenM.IniAnyKey` must be specified on the command line, not in an `ini` file.
+
+To avoid confusing output, event trace should be used with a single sub/replicate/member.
+
+A model can write lines to the trace file directly, in which case those lines will be interleaved with any event trace messages.
+
+[[back to topic contents]](#topic-contents)
+
+### Event trace columns
+
+Each event trace message has up to 8 columns of information.
+Values for `Time`, `Entity`, `Age`, `Id`, and `Trace` are always present.
+Values for `Value`, `Name`, and `Remarks` may be absent, depending on the nature of the message.
+
+The order, left- or rignt-justification, capitalization, and indentation of columns varies by message to help peruse voluminous output for salient features.
+
+ Column | Column header | Description
+--|-----------|----------------------
+1 |Time     | The global time when the message was produced.  Global time is `-inf` before the first entity enters the simulation.  For case-based models, global time resets to `-inf` at the beginning of each case.
+2 |Entity   | The type of entity which produced the message, e.g. `Person`.
+3 |Age      | The age of the entity when it produced the message.
+4 |Id       | The `entity_id` of the entity which produced the message.
+5 |Trace    | The kind of message, e.g. `EVENT` is a message for event occurrence.  See [Event trace messages](#event-trace-messages) for all possible values.
+6 |Value    | A value associated with the message, e.g. the current value of an attribute.
+7 |Name     | A name associated with the message, e.g. the name of the event or attribute.
+8 |Remarks  | Supplementary information, e.g. the value of the attribute before it changed, or the contents of a multilink
+
+[[back to topic contents]](#topic-contents)
+
+### Event trace messages
+
+The following table lists all possible kinds of event trace message.
+Values noted as 'initial' are those when the entity first enters the simulation before it experiences any events.
+The initial value of time does not necessarily correspond to the global time when the message was produced.
+
+Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
+--------------------------|---------|----------------|-------------|---------------
+Entity enters simulation  | `ENTER`   |             |             | The initial values of time and age are shown.
+Entity exits simulation   | `EXIT`    |             |             |
+Event occurrence          | `EVENT`   |                | event name  | 
+Event future time         | `queued`  | The future time | event name |  
+Attribute - initial       | `attr`    | The initial value | attribute name | 
+Attribute - change        | `attr`    | The current value | attribute name | The previous value of the attribute.
+Link - initial            | `link`    | The `entity_id` or `nullptr` | link name | 
+Link - change             | `link`    | The `entity_id` or `nullptr` | link name | The previous value of the link.
+Multilink - initial       | `multi`   |             | multilink name | A list of all entities in the multilink.
+Multilink - add           | `multi++` | The `entity_id` of the added entity | multilink name |  A list of all entities in the multilink.
+Multilink - remove        | `multi--` | The `entity_id` of the removed entity | multilink name | A list of all entities in the multilink.
+Entity added to list of selected entities| `selected++` | The `entity_id` of the added entity | link or multilink name |
+
+[[back to topic contents]](#topic-contents)
+
+### Event trace options
+
+Event trace options fall into four broad categories which are described in the following sections.
+
+* [Format](#event-trace-options---format) `ReportStyle`, `MaximumLines`, `NameColumnWidth`  
+* [Filters](#event-trace-options---filters) Block/pass messages based on entity characteristics  
+* [Events](#event-trace-options---events) Block/pass messages on events and entity life cycle  
+* [Attributes](#event-trace-options---attributes) Block/pass messages on attribute changes
+
+[[back to topic contents]](#topic-contents)
+
+#### Event trace options - format
+
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+ReportStyle                    | string | `modgen` | Either `readable` or `modgen`.
+MaximumLines                   | integer | 20000 | Blocks messages if the line count exceeds this value.  A final message is written to the trace.
+NameColumnWidth                | integer | 40 | The width of the `Name` column (column 7) in message output.
+
+The `ReportStyle` option specifies the content and format of trace output.
+It can be either `modgen` or `readable`.
+For compatibility for x-compatible models, the default value is `modgen`.
+The `modgen` output style looks like this:
+
 ```
 Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000000000
 Person - actor_id=1 - case_seed=1 -  : event=timeFirstPregEvent - time=inf
@@ -113,441 +1151,84 @@ Person - actor_id=1 - case_seed=1 -  : event=timeDeathEvent - time=100.000000000
 ...
 ```
 
-The default report style is `modgen` for consistency with the Modgen version of x-compatible models.
-The [Test Models](#test-models) utility normalizes and transforms this style of event trace output to probe changes in the simulation at a micro level if a trace file is output by a model.
+The `modgen` report style allows detailed comparison of modgen and ompp versions of a x-compatible model.
+The [Test Models](#test-models) utility rearranges, reformats, and normalizes `modgen` style of event trace output of both Modgen and OpenM++ versions of a model to improve comparability and help understand differences.
 
-[[back to quick start]](#quick-start)  
+[[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
-#### 4. Run with readable report style
+#### Event trace options - filters
 
-Add a new section `[EventTrace]` to `Example.ini` as follows:
-
-```
-[OpenM]
-TraceToFile = true
-
-[Parameter]
-SimulationCases = 5
-
-[EventTrace]
-ReportStyle = readable
-```
-
-Re-run RiskPaths specifying turning on the `OpenM.IniAnyKey` option:
-```
-RiskPaths -ini Example.ini -OpenM.IniAnyKey true 
-```
-
-If running in Windows from inside Visual Studio, change 
-`Project Properties > Configuration Properties > Debugging > Command Arguments` to `-ini Example.ini -OpenM.IniAnyKey true`  
+Filter options pass or block _any_ kind of [event trace message](#event-trace-messages) based on the characteristics of the entity when it produced the message.
 
 
-The trace file `RiskPaths.trace.txt` should now look like this:
-```
-         -inf  ENTER SIMULATION 00000001 Person.enter_simulation (initial time=0.000000)
-         -inf          1.000000 00000001     Person.self_scheduling_int(age)
-         -inf         15.000000 00000001     Person.self_scheduling_split(age,AGEINT_STATE)
-         -inf         15.000000 00000001     Person.self_scheduling_split(age,AGE_FERTILEYEARS)
-         -inf               inf 00000001     Person.self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)
-         -inf               inf 00000001     Person.self_scheduling_split(active_spell_duration(union_status,US_AFTER_FIRST_UNION),DISSOLUTION_DURATION)
-         -inf               inf 00000001     Person.trigger_entrances(parity_status,PS_PREGNANT)
-         -inf        100.000000 00000001     Person.timeDeathEvent
-         -inf               inf 00000001     Person.timeFirstPregEvent
-         -inf               inf 00000001     Person.timeUnion1DissolutionEvent
-         -inf               inf 00000001     Person.timeUnion1FormationEvent
-         -inf               inf 00000001     Person.timeUnion2DissolutionEvent
-         -inf               inf 00000001     Person.timeUnion2FormationEvent
-         -inf               inf 00000001     Person.timeUnionPeriod2Event
-     1.000000   EVENT(SS) ***** 00000001 Person.self_scheduling_int(age) (age=1.000000)
-     1.000000          2.000000 00000001     Person.self_scheduling_int(age)
-     1.000000        100.000000 00000001     Person.timeDeathEvent
-     2.000000   EVENT(SS) ***** 00000001 Person.self_scheduling_int(age) (age=2.000000)
-     2.000000          3.000000 00000001     Person.self_scheduling_int(age)
-     2.000000        100.000000 00000001     Person.timeDeathEvent
-...
-```
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+SelectedEntities               | comma separated list | empty | Block any message if entity not in this list (unless list is empty).
+SelectLinkedEntities           | yes/no | no | An active entity in `SelectedEntities` will add new linked entities to `SelectedEntities`. 
+SelectedCaseSeeds              | comma separated list | empty | Block any message if case seed not in this list (unless list is empty).
+MinimumTime                    | floating point number | -inf | Block any message if global time < this.
+MaximumTime                    | floating point number | +inf | Block any message if global time > this.
+MinimumAge                     | floating point number | -inf | Block any message if entity age < this.
+MaximumAge                     | floating point number | +inf | Block any message if entity age > this.
 
-The `readable` report style has 4 columns formatted for readability and for scanning voluminous output.
+For examples, please see  
+[Worked example 1](#worked-example-1) Using filters  
 
-* Column 1 is the global time, which increases continuously (within each case, if a case-based model).
-* Column 2 is  either a calculated future time, or text indicating that the line is an event occurence or entity entry/exit.  It is left indented and padded on the right with `*` to stand out from other lines.
-* Column 3 is the `entity_id` for the line.  It is left-padded with `0` to align the column visually as a unit.
-* Column 4 is the name of the event and entity age in parentheses for event occurrence, or time in parentheses for entity entry/exit.
-
-[[back to quick start]](#quick-start)  
+[[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
-#### 5. Run with all EventTrace options
+#### Event trace options - events
 
-Modify the EventTrace section of `Example.ini` as follows
+Event options pass or block specific kinds of message associated with entity lifecycle and events.
 
-```
-[OpenM]
-TraceToFile = true
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+ShowEnterSimulation            | yes/no | yes | Pass/block entity entrance message.
+ShowExitSimulation             | yes/no | yes | Pass/block entity exit message.
+ShowEvents                     | yes/no | yes | Pass/block event occurrence message.
+SelectedEvents                 | comma separated list | empty | Block event message if event not in this list (unless list is empty).
+ShowQueuedEvents               | yes/no | no | Pass/block event time message.
+ShowQueuedUnchanged            | yes/no | no | Pass/block event time message if future time did not change.
+ShowSelfSchedulingEvents       | yes/no | no | Pass/block self-scheduling event occurrence message.
+ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event time message.
 
-[Parameter]
-SimulationCases = 5
+An entity produces a message when it recalculates the future scheduled time of an event.
+However, the default setting `ShowQueuedUnchanged = no` blocks the message if the recalculated future scheduled time did not change.
 
-[EventTrace]
-ReportStyle = readable
-MaximumLines = 20000
-ShowEnterSimulation = no
-ShowExitSimulation = no
-ShowSelfSchedulingEvents = no
-ShowQueuedEvents = no
-ShowQueuedSelfSchedulingEvents = no
-MinimumTime = -inf
-MaximumTime = inf
-SelectedEntities = 
-SelectedEvents = 
-```
- and re-run the model.
- The trace file `RiskPaths.trace.txt` now looks like this:
+For examples, please see  
+[Worked example 1](#worked-example-1) Using filters  
 
-```
-    24.260999   EVENT ********* 00000001 Person.Union1FormationEvent (age=24.260999)
-    26.537813   EVENT ********* 00000001 Person.FirstPregEvent (age=26.537813)
-    27.260999   EVENT ********* 00000001 Person.UnionPeriod2Event (age=27.260999)
-   100.000000   EVENT ********* 00000001 Person.DeathEvent (age=100.000000)
-    22.052373   EVENT ********* 00000002 Person.Union1FormationEvent (age=22.052373)
-    24.678078   EVENT ********* 00000002 Person.FirstPregEvent (age=24.678078)
-    25.052373   EVENT ********* 00000002 Person.UnionPeriod2Event (age=25.052373)
-   100.000000   EVENT ********* 00000002 Person.DeathEvent (age=100.000000)
-    17.050111   EVENT ********* 00000003 Person.Union1FormationEvent (age=17.050111)
-    20.024665   EVENT ********* 00000003 Person.FirstPregEvent (age=20.024665)
-    20.050111   EVENT ********* 00000003 Person.UnionPeriod2Event (age=20.050111)
-   100.000000   EVENT ********* 00000003 Person.DeathEvent (age=100.000000)
-    17.410717   EVENT ********* 00000004 Person.FirstPregEvent (age=17.410717)
-   100.000000   EVENT ********* 00000004 Person.DeathEvent (age=100.000000)
-    24.157739   EVENT ********* 00000005 Person.FirstPregEvent (age=24.157739)
-   100.000000   EVENT ********* 00000005 Person.DeathEvent (age=100.000000)
-```
-
-These settings display all model events in all entities in the run, except for self-scheduling events.
-Queued times of future events are not displayed.
-
-[[back to quick start]](#quick-start)  
+[[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
-### Worked example
+#### Event trace options - attributes
 
-This section continues the [quick start](#quick-start) example to explore using EventTrace filters to find and probe entities in the simulation.
+Attribute options pass or block messages for attributes, links, and multilinks.
+An entity produces a message for an attribute when it enters the simulation and whenever the attribute changes. 
 
-This subtopic contains the following sections:
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+ShowAttributes                 | yes/no | no | Pass/block attribute message
+SelectedAttributes             | comma separated list | empty | Block attribute message if attribute not in this list (unless list is empty).
+MinimumAttribute               | floating point number | -inf | Block attribute message if attribute value < this.
+MaximumAttribute               | floating point number | +inf | Block attribute message if attribute value > this value.
 
-* [6. Find entities with a specific event](#6-find-entities-with-a-specific-event) 
-* [7. Report on specific entities](#7-report-on-specific-entities) 
-* [8. Report the complete history of a given entity](#8-report-the-complete-history-of-a-given-entity) 
-* [9. Probe a time window](#9-probe-a-time-window) 
+If `SelectedAttributes` is not specified, _all_ attribute messages are passed, including for attributes created by the OpenM++ compiler.
 
+`MinimumAttribute` and `MaximumAttribute` apply only to normal numerical attributes, not links or multilinks.
+
+The value of an attribute of type `bool` is 0 for `false` and 1 for `true`.
+The value of an attribute of type classification or partition is `{0,1,2,...}`.
+
+For examples, please see  
+[Worked example 2](#worked-example-2) Tracing attributes  
+[Worked example 3](#worked-example-3) Tracing links and multilinks  
+
+[[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
 
-#### 6. Find entities with a specific event
-
-RiskPaths simulates how first and second unions affects first birth frequency.  To probe entities which experience a second union, change `SelectedEvents` to only show the `Union2FormationEvent` event:
-
-```
-[OpenM]
-TraceToFile = true
-
-[Parameter]
-SimulationCases = 5
-
-[EventTrace]
-ReportStyle = readable
-MaximumLines = 20000
-ShowEnterSimulation = no
-ShowExitSimulation = no
-ShowSelfSchedulingEvents = no
-ShowQueuedEvents = no
-ShowQueuedSelfSchedulingEvents = no
-MinimumTime = -inf
-MaximumTime = inf
-SelectedEntities = 
-SelectedEvents = Union2FormationEvent
-``` 
-
-The trace file `RiskPaths.trace.txt` now looks like this:
-
-```
-```
-
-That's right, it's empty.  That's because the run had only 5 cases and in those 5 cases the `Union2FormationEvent` never occurred.
-Expand the run to 10,000 cases by changing `SimulationCases` and set `MaximumLines` to report only the first 10.
-
-```
-[OpenM]
-TraceToFile = true
-
-[Parameter]
-SimulationCases = 10000
-
-[EventTrace]
-ReportStyle = readable
-MaximumLines = 10
-ShowEnterSimulation = no
-ShowExitSimulation = no
-ShowSelfSchedulingEvents = no
-ShowQueuedEvents = no
-ShowQueuedSelfSchedulingEvents = no
-MinimumTime = -inf
-MaximumTime = inf
-SelectedEntities = 
-SelectedEvents = Union2FormationEvent
-```
-
-and run again. The trace file looks like this:
-
-```
-    85.748654   EVENT ********* 00000011 Person.Union2FormationEvent (age=85.748654)
-    46.987741   EVENT ********* 00000013 Person.Union2FormationEvent (age=46.987741)
-    24.942941   EVENT ********* 00000065 Person.Union2FormationEvent (age=24.942941)
-    26.208783   EVENT ********* 00000094 Person.Union2FormationEvent (age=26.208783)
-    67.733676   EVENT ********* 00000101 Person.Union2FormationEvent (age=67.733676)
-    36.152105   EVENT ********* 00000135 Person.Union2FormationEvent (age=36.152105)
-    22.466353   EVENT ********* 00000211 Person.Union2FormationEvent (age=22.466353)
-    20.010964   EVENT ********* 00000222 Person.Union2FormationEvent (age=20.010964)
-    60.116048   EVENT ********* 00000262 Person.Union2FormationEvent (age=60.116048)
-    87.325967   EVENT ********* 00000266 Person.Union2FormationEvent (age=87.325967)
-Maximum lines exceeded, increase using EventTrace.MaximumLines
-```
-
-[[back to worked example]](#worked-example)  
-[[back to topic contents]](#topic-contents)
-
-
-#### 7. Report on specific entities
-
-In the previous step, the `entity_id` of the youngest of the 10 is 222 and the oldest is 266.  To probe those two entities in more detail, set `MaximumLines` to 1000, set `SelectedEvents` to empty to report on all events, and set `SelectedEntities` to report only on those two entities.  Also, set `SimulationCases` to 500 to increase run speed (RiskPaths has only one entity in each case, so this is sufficient to simulate the two cases we're after).
-
-```
-[OpenM]
-TraceToFile = true
-
-[Parameter]
-SimulationCases = 500
-
-[EventTrace]
-ReportStyle = readable
-MaximumLines = 10000
-ShowEnterSimulation = no
-ShowExitSimulation = no
-ShowSelfSchedulingEvents = no
-ShowQueuedEvents = no
-ShowQueuedSelfSchedulingEvents = no
-MinimumTime = -inf
-MaximumTime = inf
-SelectedEntities = 222,266
-SelectedEvents = 
-```
-
-Re-run RiskPaths. The trace file now looks like this:
-
-```
-    18.198452   EVENT ********* 00000222 Person.Union1FormationEvent (age=18.198452)
-    19.944885   EVENT ********* 00000222 Person.Union1DissolutionEvent (age=19.944885)
-    20.010964   EVENT ********* 00000222 Person.Union2FormationEvent (age=20.010964)
-    20.212818   EVENT ********* 00000222 Person.FirstPregEvent (age=20.212818)
-    21.198452   EVENT ********* 00000222 Person.UnionPeriod2Event (age=21.198452)
-   100.000000   EVENT ********* 00000222 Person.DeathEvent (age=100.000000)
-    39.395331   EVENT ********* 00000266 Person.Union1FormationEvent (age=39.395331)
-    42.395331   EVENT ********* 00000266 Person.UnionPeriod2Event (age=42.395331)
-    65.159506   EVENT ********* 00000266 Person.Union1DissolutionEvent (age=65.159506)
-    87.325967   EVENT ********* 00000266 Person.Union2FormationEvent (age=87.325967)
-   100.000000   EVENT ********* 00000266 Person.DeathEvent (age=100.000000)
-```
-
-The evolution of `entity_id` 222 looks a bit odd.  RiskPaths documents `UnionPeriod2Event` as a 3-year period after first union formation which can affect fertility:
-
-```cpp
-/*NOTE(Person.UnionPeriod2Event, EN)
-	Clock event which changes the union duration state union_status from
-	US_FIRST_UNION_PERIOD1 to US_FIRST_UNION_PERIOD2. This event occurs 
-	after 3 years in 1st union. The clock is set at first union formation.
-*/
-```
-
-The event trace shows that for `entity_id` 222 a second union occurred at time=20.010964 and `UnionPeriod2Event` occurred later at time=21.198452 (exactly 3 years after the `Union1FormationEvent` event).  It would be incoherent for `union_status`, which affects fertility, to change 3 years after the start of a first union if the Person is already in a second union.  It might be good to investigate the model logic to confirm that the `UnionPeriod2Event` event has no effect if a second union has already formed.
-
-[[back to worked example]](#worked-example)  
-[[back to topic contents]](#topic-contents)
-
-#### 8. Report the complete history of a given entity
-
-Probe `entity_id` 222 in more detail by setting `SelectedEntities` to 222 and observing future event times by turning on `ShowQueuedEvents`:.  All model events except for `DeathEvent` are listed in `SelectedEvents` to remove lines for `DeathEvent` from the report.  Otherwise, the report would be cluttered with lines showing the recomputation of time of death as mortlaity rates change at each birthday.
-
-```
-[OpenM]
-TraceToFile = true
-
-[Parameter]
-SimulationCases = 500
-
-[EventTrace]
-ReportStyle = readable
-MaximumLines = 10000
-ShowEnterSimulation = no
-ShowExitSimulation = no
-ShowSelfSchedulingEvents = no
-ShowQueuedEvents = yes
-ShowQueuedSelfSchedulingEvents = no
-MinimumTime = -inf
-MaximumTime = inf
-SelectedEntities = 222
-SelectedEvents = \
-    FirstPregEvent, \
-    Union1FormationEvent, \
-    Union1DissolutionEvent, \
-    Union2FormationEvent, \
-    Union2DissolutionEvent, \
-    UnionPeriod2Event
-```
-
-The line continuation character `\` is used to split the list of entity names into multiple lines for readbility and ease of editing.  It could have been specified on a single line.
-
-The trace report looks like this:
-
-```
-         -inf               inf 00000222     Person.timeFirstPregEvent
-         -inf               inf 00000222     Person.timeUnion1DissolutionEvent
-         -inf               inf 00000222     Person.timeUnion1FormationEvent
-         -inf               inf 00000222     Person.timeUnion2DissolutionEvent
-         -inf               inf 00000222     Person.timeUnion2FormationEvent
-         -inf               inf 00000222     Person.timeUnionPeriod2Event
-    15.000000         81.828627 00000222     Person.timeFirstPregEvent
-    15.000000         58.463729 00000222     Person.timeUnion1FormationEvent
-    17.500000         18.987406 00000222     Person.timeFirstPregEvent
-    17.500000         18.198452 00000222     Person.timeUnion1FormationEvent
-    18.198452   EVENT ********* 00000222 Person.Union1FormationEvent (age=18.198452)
-    18.198452         20.173365 00000222     Person.timeFirstPregEvent
-    18.198452         53.059542 00000222     Person.timeUnion1DissolutionEvent
-    18.198452               inf 00000222     Person.timeUnion1FormationEvent
-    18.198452               inf 00000222     Person.timeUnion2DissolutionEvent
-    18.198452               inf 00000222     Person.timeUnion2FormationEvent
-    18.198452         21.198452 00000222     Person.timeUnionPeriod2Event
-    19.198452         19.944885 00000222     Person.timeUnion1DissolutionEvent
-    19.198452               inf 00000222     Person.timeUnion2DissolutionEvent
-    19.944885   EVENT ********* 00000222 Person.Union1DissolutionEvent (age=19.944885)
-    19.944885         43.387166 00000222     Person.timeFirstPregEvent
-    19.944885               inf 00000222     Person.timeUnion1DissolutionEvent
-    19.944885               inf 00000222     Person.timeUnion1FormationEvent
-    19.944885               inf 00000222     Person.timeUnion2DissolutionEvent
-    19.944885         20.010964 00000222     Person.timeUnion2FormationEvent
-    20.000000         55.173852 00000222     Person.timeFirstPregEvent
-    20.000000               inf 00000222     Person.timeUnion1FormationEvent
-    20.010964   EVENT ********* 00000222 Person.Union2FormationEvent (age=20.010964)
-    20.010964         20.212818 00000222     Person.timeFirstPregEvent
-    20.010964               inf 00000222     Person.timeUnion1DissolutionEvent
-    20.010964               inf 00000222     Person.timeUnion1FormationEvent
-    20.010964         59.958810 00000222     Person.timeUnion2DissolutionEvent
-    20.010964               inf 00000222     Person.timeUnion2FormationEvent
-    20.212818   EVENT ********* 00000222 Person.FirstPregEvent (age=20.212818)
-    20.212818               inf 00000222     Person.timeFirstPregEvent
-    20.212818               inf 00000222     Person.timeUnion1DissolutionEvent
-    20.212818               inf 00000222     Person.timeUnion1FormationEvent
-    20.212818               inf 00000222     Person.timeUnion2DissolutionEvent
-    20.212818               inf 00000222     Person.timeUnion2FormationEvent
-    21.010964               inf 00000222     Person.timeUnion1DissolutionEvent
-    21.010964               inf 00000222     Person.timeUnion2DissolutionEvent
-    21.198452   EVENT ********* 00000222 Person.UnionPeriod2Event (age=21.198452)
-    21.198452               inf 00000222     Person.timeUnionPeriod2Event
-    22.500000               inf 00000222     Person.timeFirstPregEvent
-    22.500000               inf 00000222     Person.timeUnion1FormationEvent
-    23.010964               inf 00000222     Person.timeUnion1DissolutionEvent
-    23.010964               inf 00000222     Person.timeUnion2DissolutionEvent
-    25.000000               inf 00000222     Person.timeFirstPregEvent
-    25.000000               inf 00000222     Person.timeUnion1FormationEvent
-    25.010964               inf 00000222     Person.timeUnion1DissolutionEvent
-    25.010964               inf 00000222     Person.timeUnion2DissolutionEvent
-    27.500000               inf 00000222     Person.timeFirstPregEvent
-    27.500000               inf 00000222     Person.timeUnion1FormationEvent
-    29.010964               inf 00000222     Person.timeUnion1DissolutionEvent
-    29.010964               inf 00000222     Person.timeUnion2DissolutionEvent
-    30.000000               inf 00000222     Person.timeFirstPregEvent
-    30.000000               inf 00000222     Person.timeUnion1FormationEvent
-    32.500000               inf 00000222     Person.timeFirstPregEvent
-    32.500000               inf 00000222     Person.timeUnion1FormationEvent
-    33.010964               inf 00000222     Person.timeUnion1DissolutionEvent
-    33.010964               inf 00000222     Person.timeUnion2DissolutionEvent
-    35.000000               inf 00000222     Person.timeFirstPregEvent
-    35.000000               inf 00000222     Person.timeUnion1FormationEvent
-    37.500000               inf 00000222     Person.timeFirstPregEvent
-    37.500000               inf 00000222     Person.timeUnion1FormationEvent
-    40.000000               inf 00000222     Person.timeFirstPregEvent
-    40.000000               inf 00000222     Person.timeUnion1FormationEvent
-```
-
-No events of interest occurred in `entity_id` 222 after `UnionPeriod2Event`.  On the other hand, this entity does not probe what might happen if a first birth had not already occurred prior to `UnionPeriod2Event`.
-
-In this trace report, we see the recomputation of future events being triggered by other events.  Recomputations are triggered by changes in an entity's attributes, and that only happens at events.  The report shows, however, a recomputation of the time of event `Union1DissolutionEvent` occurring at time=21.010964 with no associated event.  This must be due to a self-scheduling event absent from the report.  It is also a little odd to see the time for event `Union1DissolutionEvent` occurring long after the end of the first union.
-
-[[back to worked example]](#worked-example)  
-[[back to topic contents]](#topic-contents)
-
-#### 9. Probe a time window
-
-To probe in detail what's happening in `entity_id` 222 around the time of the event ommitted from the report, turn on `ShowSelfSchedulingEvents` and `ShowQueuedSelfSchedulingEvents`, and set up a time restriction window by setting  
-`MinimumTime=20.212817` and `MaximumTime=21.198453`.
-
-```
-[OpenM]
-TraceToFile = true
-
-[Parameter]
-SimulationCases = 500
-
-[EventTrace]
-ReportStyle = readable
-MaximumLines = 10000
-ShowEnterSimulation = no
-ShowExitSimulation = no
-ShowSelfSchedulingEvents = yes
-ShowQueuedEvents = yes
-ShowQueuedSelfSchedulingEvents = yes
-MinimumTime = 20.212817
-MaximumTime = 21.198453
-SelectedEntities = 222
-SelectedEvents = \
-    FirstPregEvent, \
-    Union1FormationEvent, \
-    Union1DissolutionEvent, \
-    Union2FormationEvent, \
-    Union2DissolutionEvent, \
-    UnionPeriod2Event
-```
-
-The trace report looks like this:
-
-```
-    20.212818   EVENT ********* 00000222 Person.FirstPregEvent (age=20.212818)
-    20.212818         20.212818 00000222     Person.trigger_entrances(parity_status,PS_PREGNANT)
-    20.212818               inf 00000222     Person.timeFirstPregEvent
-    20.212818               inf 00000222     Person.timeUnion1DissolutionEvent
-    20.212818               inf 00000222     Person.timeUnion1FormationEvent
-    20.212818               inf 00000222     Person.timeUnion2DissolutionEvent
-    20.212818               inf 00000222     Person.timeUnion2FormationEvent
-    20.212818   EVENT(SS) ***** 00000222 Person.trigger_entrances(parity_status,PS_PREGNANT) (age=20.212818)
-    20.212818               inf 00000222     Person.trigger_entrances(parity_status,PS_PREGNANT)
-    21.000000   EVENT(SS) ***** 00000222 Person.self_scheduling_int(age) (age=21.000000)
-    21.000000         22.000000 00000222     Person.self_scheduling_int(age)
-    21.000000   EVENT(SS) ***** 00000222 Person.self_scheduling_split(age,AGE_FERTILEYEARS) (age=21.000000)
-    21.000000         22.000000 00000222     Person.self_scheduling_split(age,AGE_FERTILEYEARS)
-    21.010964   EVENT(SS) ***** 00000222 Person.self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION) (age=21.010964)
-    21.010964         23.010964 00000222     Person.self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)
-    21.010964               inf 00000222     Person.timeUnion1DissolutionEvent
-    21.010964               inf 00000222     Person.timeUnion2DissolutionEvent
-    21.198452   EVENT ********* 00000222 Person.UnionPeriod2Event (age=21.198452)
-    21.198452               inf 00000222     Person.timeUnionPeriod2Event
-```
-
-The missing event is revealed to be the self-scheduling attribute `self_scheduling_split(active_spell_duration(in_union,true),UNION_DURATION)`.  
-Perusing the RiskPaths code reveals that this self-scheduling attribute is assigned to the identity attribute `union_duration`, which is in turn used in the computation of the time of the `Union1DissolutionEvent` event.  The model code logic in `timeUnion1DissolutionEvent` leaves the event time at `inf`, as intended in the model design.
-
-[[back to worked example]](#worked-example)  
-[[back to topic contents]](#topic-contents)
-
-### Trace file control options
+### Trace file options
 
 A number of `OpenM` options control if, how, and where the trace file is produced.
 The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
@@ -577,9 +1258,9 @@ The following is extracted from `OM_ROOT/props/model/Model-example.ini`.
 
 [[back to topic contents]](#topic-contents)
 
-### Toggle event trace globally in model code
+### Trace file API
 
-Event trace can be toggled off or on globally from model code provided the model was built with event trace capability.
+Trace output can be toggled off or on from model code provided the model was built with event trace capability.
 The API consists of the two functions
 
 ```cpp
@@ -587,10 +1268,8 @@ void StartEventTrace(void);
 void StopEventTrace(void);
 ```
 
-These functions toggle on/off an additional restriction to the filters described in this topic. 
-
-This can be useful in situations where the filtering functionality described in this topic is insufficient.
-For example, a rare condition in model code can toggle event trace on to identify `event_id` subject to the condition, for subsequent probes.
-Event trace is globally on at the beginning of a run, so an initial call to `StopEventTrace` at the beginning of a run (or case) is required for a subsequent call to `StartEventTrace` to have any effect.
+This can be helpful in situations where the filtering functionality described in this topic is insufficient.
+For example, a rare condition in model code can be used to toggle event trace on to identify entities which experienced the condition for further exploration.
+Event trace is on at the beginning of a run, so an initial call to `StopEventTrace` at the beginning of a run (or case) is required for a subsequent call to `StartEventTrace` to have an effect.
 
 [[back to topic contents]](#topic-contents)
