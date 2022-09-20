@@ -67,10 +67,10 @@ Edit the model source code file `RiskPaths/code/TraceOptions.mpp` to change the 
 options event_trace = on;
 ```
 
-Build the Release version of RiskPaths.
-In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.
-In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.
-That `bin` folder would also contain model ini-file: `RiskPaths.ini`
+Build the Release version of RiskPaths.  
+In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
+In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
+That `bin` folder would also contain model ini-file: `RiskPaths.ini` 
 
 ![Run model using event trace](./images/model_development/model_event_trace_run_2022-09-20.png "Run model using event trace")
 
