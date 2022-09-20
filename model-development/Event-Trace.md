@@ -53,7 +53,7 @@ By default a model is not built with event trace functionality, and without it t
 This subtopic contains the following sections.
 
 * [1. Build model with event trace capability](#1-build-model-with-event-trace-capability) 
-* [2. Create model `ini` file with event trace options](#2-create-model-ini-file-with-event-trace-options) 
+* [2. Create model `ini` file with event trace options](#2-modify-model-ini-file-with-event-trace-options) 
 * [3. Run model using event trace](#3-run-model-using-event-trace) 
 
 [[continue to worked example 1]](#worked-example-1)  
@@ -67,16 +67,21 @@ Edit the model source code file `RiskPaths/code/TraceOptions.mpp` to change the 
 options event_trace = on;
 ```
 
-Build the Release version of RiskPaths.  
-In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
-In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
+Build the Release version of RiskPaths.
+In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.
+In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.
+That `bin` folder would also contain model ini-file: `RiskPaths.ini`
+
+![Run model using event trace](./images/model_development/model_event_trace_run_2022-09-20.png "Run model using event trace")
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-#### 2. Create model `ini` file with event trace options
+#### 2. Modify model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable, create a file named `Example.ini` with the following content:
+In the same folder as the RiskPaths executable there is a model ini-file, e.g.: `RiskPaths.ini`. If there is no model ini-file then simply create it using any text editor, e.g.: Notepad.
+
+Use Visual Studio or any other text editor to modify that file with the following content:
 
 ```ini
 [OpenM]
@@ -97,15 +102,17 @@ ReportStyle = readable
 Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option:
 
 ```
-RiskPaths -ini Example.ini -OpenM.IniAnyKey true
+RiskPaths -ini RiskPaths.ini -OpenM.IniAnyKey true
 ```
 
 In Windows you can run the Release version of RiskPaths from inside Visual Studio as follows:  
 * `Solution Configurations` to `Release`  and `Solution Platforms` to `x64`   
 * `Project Properties > Configuration Properties > Debugging > Command Arguments` to  
-`-ini Example.ini -OpenM.IniAnyKey true`  
+`-ini RiskPaths.ini -OpenM.IniAnyKey true`  
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
+
+![Project properties: run model with ini-file event trace](./images/model_development/model_event_trace_ini_2022-09-20.png "Project properties: run model with ini-file event trace")
 
 After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
 
@@ -790,7 +797,7 @@ To make `Alpha2` capable of event trace, the statement
 options event_trace = on;
 ```
 
-was added to the model source module `ompp_framework.ompp`, and a file `Example.ini` created in the model `bin` folder, as described in [Quick start](#quick-start).
+was added to the model source module `ompp_framework.ompp`, and a file `RiskPaths.ini` created in the model `bin` folder, as described in [Quick start](#quick-start).
 
 `Alpha2` has several different kinds of entities, two of which are `Person` and `Thing`.
 A one-to-one link between a `Person` and a `Thing` is declared in the model source statement
@@ -804,7 +811,7 @@ which declares the link attribute `my_thing1` in `Person` and the reciprocal lin
 Both `Person` and `Thing` have an event named `MortalityEvent`.
 `Person` has a `SpawnEvent` which occurs immediately after a `Person` enters the simulation and which creates other entities.
 
-The following run settings in `Example.ini` trace selected events and attributes for entities 1 and 2.
+The following run settings in `RiskPaths.ini` trace selected events and attributes for entities 1 and 2.
 
 ```ini
 [OpenM]
