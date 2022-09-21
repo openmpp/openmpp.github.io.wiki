@@ -79,8 +79,8 @@ That `bin` folder should also contain the default model ini-file `RiskPaths.ini`
 
 #### 2. Modify model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable there shouljd be a copy of the default model `ini` file `RiskPaths.ini`.
-If there is no such ini-file then simply create it using any text editor, e.g.: Notepad.
+In the same folder as the RiskPaths executable there should be a copy of the default model `ini` file `RiskPaths.ini`.
+If there is not create it using your IDE or a text editor such as Notepad.
 
 Modify that file with the following content:
 
