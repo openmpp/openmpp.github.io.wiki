@@ -114,8 +114,6 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-![Project properties: run model with ini-file event trace](./images/model_development/model_event_trace_properties_ini_2022-09-20.png "Project properties: run model with ini-file event trace")
-
 After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
 
 ```
@@ -147,6 +145,8 @@ After the model runs the trace file `RiskPaths.trace.txt` should be present in t
    100.000000   Person 100.000000        5   EVENT                   DeathEvent          
    100.000000   Person 100.000000        5 EXIT                                          
 ```
+
+The following Windows screenshot shows `RiskPaths.trace.txt` open in Visual Studio in the `RiskPaths` project:
 
 ![Run model using event trace](./images/model_development/model_event_trace_run_2022-09-20.png "Run model using event trace")
 
