@@ -70,7 +70,7 @@ options event_trace = on;
 Build the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
-That `bin` folder should also contain the default model ini-file `RiskPaths.ini` 
+That `bin` folder may also contain the default model `ini` file `RiskPaths.ini` 
 
 ![Model event trace ini-file](./images/model_development/model_event_trace_ini_2022-09-20.png "Model event trace ini-file")
 
@@ -79,8 +79,8 @@ That `bin` folder should also contain the default model ini-file `RiskPaths.ini`
 
 #### 2. Modify model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable there should be a copy of the default model `ini` file `RiskPaths.ini`.
-If there is not create it using your IDE or a text editor such as Notepad.
+In the same folder as the RiskPaths executable there may already be a copy of the default model `ini` file `RiskPaths.ini`.
+If not create it using your IDE or a text editor such as Notepad.
 
 Edit `RiskPaths.ini` to have the following content:
 
@@ -101,16 +101,15 @@ ReportStyle = readable
 #### 3. Run model using event trace
 
 Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option.
-It is not necessary to specify the `ini` file explicitly because the model will automatically use the default `ini` file `RiskP{aths.ini` by default.
 
 ```
-RiskPaths -OpenM.IniAnyKey true
+RiskPaths -ini RiskPaths.ini -OpenM.IniAnyKey true
 ```
 
 In Windows you can run the Release version of RiskPaths from inside Visual Studio as follows:  
 * `Solution Configurations` to `Release`  and `Solution Platforms` to `x64`   
 * `Project Properties > Configuration Properties > Debugging > Command Arguments` to  
-`-OpenM.IniAnyKey true`  
+`-ini RiskPaths.ini -OpenM.IniAnyKey true`  
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
@@ -803,6 +802,8 @@ options event_trace = on;
 
 was added to the model source module `ompp_framework.ompp`,
 and a default `ini` file `Alpha2.ini` added to the model `bin` folder, as described in [Quick start](#quick-start).
+Also as described in [Quick start](#quick-start), the model command line arguments were set to  
+`-ini Alpha2.ini -OpenM.IniAnyKey true`  
 
 `Alpha2` has several different kinds of entities, two of which are `Person` and `Thing`.
 A one-to-one link between a `Person` and a `Thing` is declared in the model source statement
