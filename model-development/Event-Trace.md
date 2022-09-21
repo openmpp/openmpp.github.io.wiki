@@ -867,12 +867,12 @@ The answer is  42!
    117.760965    Thing 117.760965        2 EXIT                                          
 ```
 The first line in the trace output is produced by model code in `Alpha2` which tests the trace file API.
-It is irrelevant to this example, but does illustrate that the trace file can contain output from model code, not just from event Trace.
+It is irrelevant to this example, but does illustrate that the trace file can contain output from model code, not just from event trace.
 
 The kind of entity (`Person` or `Thing`) is shown in the `Entity` column and the `entity_id` which produced the message is shown in the `Id` column.
 `MortalityEvent` is actually two different events with the same name, one in `Person` and one in `Thing`.
 `SpawnEvent` in `Person` 1 creates a `Thing` (`entity_id` 2) and links to it through the link attribute `my_thing1`.
-Here's the corresponding mode code extract:
+Here's the corresponding model code extract:
 
 ```cpp
 void Person::SpawnEvent()
@@ -1038,7 +1038,7 @@ The answer is  42!
 
 The messages with `selected++` in the `Trace` column show two entities 2 and 13 added to the set of selected entities.
 Subsequent messages include contributions from the three entities 1,2, and 13.
-Had entity 2 or 3 added links to other entities during the simulation, the set of selected entities would have been expanded to include them.
+Had entity 2 or 3 added links to other entities during the simulation, the set of selected entities would have been expanded to include them, too.
 
 [[back to worked example 3]](#worked-example-3)  
 [[back to topic contents]](#topic-contents)
@@ -1059,9 +1059,9 @@ Warning : possible performance impact - model built with event_trace = on
 An event trace message can only be produced by an active entity.
 Event trace messages are not produced before the entity enters the simulation or after the entity exits the simulation.
 
-Event trace messages are produced directly as model code executes.
+Event trace messages are produced directly and immediately as model code executes.
 The messages are output to the trace file if `EventTrace` filter conditions are met.
-For example, if an attribue is selected, an event trace message will be produced immediately whenever the valus changes.
+For example, if an attribute is selected, an event trace message will be produced immediately whenever the valus changes.
 If the attribute is changed more than once during the implementation of an event, each change will produce a separate message.
 
 Trace output is disabled by default when a model is run.
@@ -1077,7 +1077,7 @@ See the subtopic [Trace file options](#trace-file-options) for a complete listin
 Event trace options are processed only if the model is run with the command line option `-OpenM.IniAnyKey true`.
 Unlike other options, `OpenM.IniAnyKey` must be specified on the command line, not in an `ini` file.
 
-To avoid confusing output, event trace should be used with a single sub/replicate/member.
+To avoid confusing output, event trace should be used in runs with a single sub/replicate/member.
 
 A model can write lines to the trace file directly, in which case those lines will be interleaved with any event trace messages.
 
@@ -1089,7 +1089,7 @@ Each event trace message has up to 8 columns of information.
 Values for `Time`, `Entity`, `Age`, `Id`, and `Trace` are always present.
 Values for `Value`, `Name`, and `Remarks` may be absent, depending on the nature of the message.
 
-The order, left- or rignt-justification, capitalization, and indentation of columns varies by message to help peruse voluminous output for salient features.
+The order, left- or right-justification, capitalization, and indentation of columns varies by message to help peruse voluminous output for salient features.
 
  Column | Column header | Description
 --|-----------|----------------------
@@ -1238,7 +1238,7 @@ MaximumTime                    | floating point number | +inf | Block any messag
 MinimumAge                     | floating point number | -inf | Block any message if entity age < this.
 MaximumAge                     | floating point number | +inf | Block any message if entity age > this.
 
-For examples, please see  
+For examples, see 
 [Worked example 1](#worked-example-1) Using filters  
 
 [[back to event trace options]](#event-trace-options)  
@@ -1262,7 +1262,7 @@ ShowQueuedSelfSchedulingEvents | yes/no | no | Pass/block self-scheduling event 
 An entity produces a message when it recalculates the future scheduled time of an event.
 However, the default setting `ShowQueuedUnchanged = no` blocks the message if the recalculated future scheduled time did not change.
 
-For examples, please see  
+For examples, see 
 [Worked example 1](#worked-example-1) Using filters  
 
 [[back to event trace options]](#event-trace-options)  
@@ -1287,7 +1287,7 @@ If `SelectedAttributes` is not specified, _all_ attribute messages are passed, i
 The value of an attribute of type `bool` is 0 for `false` and 1 for `true`.
 The value of an attribute of type classification or partition is `{0,1,2,...}`.
 
-For examples, please see  
+For examples, see  
 [Worked example 2](#worked-example-2) Tracing attributes  
 [Worked example 3](#worked-example-3) Tracing links and multilinks  
 
