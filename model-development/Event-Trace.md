@@ -82,7 +82,7 @@ That `bin` folder should also contain the default model ini-file `RiskPaths.ini`
 In the same folder as the RiskPaths executable there should be a copy of the default model `ini` file `RiskPaths.ini`.
 If there is not create it using your IDE or a text editor such as Notepad.
 
-Edit `RiskP{aths.ini` to have the following content:
+Edit `RiskPaths.ini` to have the following content:
 
 ```ini
 [OpenM]
