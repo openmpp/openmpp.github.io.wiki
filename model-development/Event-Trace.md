@@ -92,7 +92,7 @@ SimulationCases = 5
 ReportStyle = readable
 ```
 
-The following screenshot shows `RiskPaths.ini` being edited in Visual Studio in the `RiskPaths` project:
+The following Windows screenshot shows `RiskPaths.ini` being edited in Visual Studio in the `RiskPaths` project:
 
 ![Model event trace ini-file](./images/model_development/model_event_trace_ini_2022-09-20.png "Model event trace ini-file")
 
