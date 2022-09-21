@@ -70,7 +70,7 @@ options event_trace = on;
 Build the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
-That `bin` folder would also contain model ini-file: `RiskPaths.ini` 
+That `bin` folder should also contain the default model ini-file `RiskPaths.ini` 
 
 ![Model event trace ini-file](./images/model_development/model_event_trace_ini_2022-09-20.png "Model event trace ini-file")
 
@@ -79,7 +79,8 @@ That `bin` folder would also contain model ini-file: `RiskPaths.ini`
 
 #### 2. Modify model `ini` file with event trace options
 
-In the same folder as the RiskPaths executable there is a model ini-file, e.g.: `RiskPaths.ini`. If there is no such ini-file then simply create it using any text editor, e.g.: Notepad.
+In the same folder as the RiskPaths executable there shouljd be a copy of the default model `ini` file `RiskPaths.ini`.
+If there is no such ini-file then simply create it using any text editor, e.g.: Notepad.
 
 Modify that file with the following content:
 
@@ -99,16 +100,17 @@ ReportStyle = readable
 
 #### 3. Run model using event trace
 
-Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option:
+Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option.
+It is not necessary to specify the `ini` file explicitly because the model will automatically use the default `ini` file `RiskP{aths.ini` by default.
 
 ```
-RiskPaths -ini RiskPaths.ini -OpenM.IniAnyKey true
+RiskPaths -OpenM.IniAnyKey true
 ```
 
 In Windows you can run the Release version of RiskPaths from inside Visual Studio as follows:  
 * `Solution Configurations` to `Release`  and `Solution Platforms` to `x64`   
 * `Project Properties > Configuration Properties > Debugging > Command Arguments` to  
-`-ini RiskPaths.ini -OpenM.IniAnyKey true`  
+`-OpenM.IniAnyKey true`  
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
@@ -657,7 +659,7 @@ The output is
 
 #### Using the `case_seed` attribute
 
-The previous example traced `case_seed`, which is a built-in attribute of a case-based model.
+The example [Attributes without event context](#attributes-without-event-context) above traced `case_seed`, which is a built-in attribute of a case-based model.
 Case seeds of interest can also be obtained from aggregate output tables using an expression like `max_value_out(case_seed)` to identify the seed of a case for each populated cell of a table.
 
 `case_seed` can be useful to speed exploration of a specific case in a case-based model by arranging that a run simulate only that single case.
@@ -799,7 +801,8 @@ To make `Alpha2` capable of event trace, the statement
 options event_trace = on;
 ```
 
-was added to the model source module `ompp_framework.ompp`, and a file `RiskPaths.ini` created in the model `bin` folder, as described in [Quick start](#quick-start).
+was added to the model source module `ompp_framework.ompp`,
+and a default `ini` file `Alpha2.ini` added to the model `bin` folder, as described in [Quick start](#quick-start).
 
 `Alpha2` has several different kinds of entities, two of which are `Person` and `Thing`.
 A one-to-one link between a `Person` and a `Thing` is declared in the model source statement
@@ -813,7 +816,7 @@ which declares the link attribute `my_thing1` in `Person` and the reciprocal lin
 Both `Person` and `Thing` have an event named `MortalityEvent`.
 `Person` has a `SpawnEvent` which occurs immediately after a `Person` enters the simulation and which creates other entities.
 
-The following run settings in `RiskPaths.ini` trace selected events and attributes for entities 1 and 2.
+The following run settings in `Alpha2.ini` trace selected events and attributes for entities 1 and 2.
 
 ```ini
 [OpenM]
