@@ -70,9 +70,6 @@ options event_trace = on;
 Build the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
-That `bin` folder may also contain the default model `ini` file `RiskPaths.ini` 
-
-![Model event trace ini-file](./images/model_development/model_event_trace_ini_2022-09-20.png "Model event trace ini-file")
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
@@ -94,6 +91,10 @@ SimulationCases = 5
 [EventTrace]
 ReportStyle = readable
 ```
+
+The following screenshot shows `RiskPaths.ini` being edited in Visual Studio in the `RiskPaths` project:
+
+![Model event trace ini-file](./images/model_development/model_event_trace_ini_2022-09-20.png "Model event trace ini-file")
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
