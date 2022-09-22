@@ -40,7 +40,7 @@ These worked examples are followed by [general information](#general-information
 
 This is followed by three subtopics with reference material :  
 [Event trace columns](#event-trace-columns) which describes the meaning of the output columns,  
-[Event trace messages](#event-trace-messages) which describes all possible messages which can be output,  
+[Event trace messages](#event-trace-messages) which describes all possible event trace messages,  
 and [Event trace options](#event-trace-options) which decribes all options to control and filter event trace messages.  
 
 This topic concludes with two specialized technical subtopics related to event trace.
