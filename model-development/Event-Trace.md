@@ -33,10 +33,12 @@ Unblocked messages are written to the run trace file in a [columnar form ](#even
  
 [Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
-The quick start is followed by [worked example 1](#worked-example-1), [worked example 2](#worked-example-2), and [worked example 3](#worked-example-3)
-with illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models.
+The quick start is followed by several worked examples with illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models:  
+[worked example 1](#worked-example-1) which illustrates tracing events,  
+[worked example 2](#worked-example-2) which illustrates tracing attributes,  
+and [worked example 3](#worked-example-3) which illustrates tracing links and multilinks.
 
-These worked examples are followed by [general information](#general-information) about event trace.  
+The worked examples are followed by [general information](#general-information) about event trace.  
 
 This is followed by three subtopics with reference material :  
 [Event trace columns](#event-trace-columns) which describes the meaning of the output columns,  
