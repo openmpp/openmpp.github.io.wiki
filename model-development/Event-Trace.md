@@ -36,7 +36,8 @@ Unblocked messages are written to the run trace file in a [columnar form ](#even
 The quick start is followed by [worked example 1](#worked-example-1), [worked example 2](#worked-example-2), and [worked example 3](#worked-example-3)
 with illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models.
 
-The worked examples are followed by three subtopics:  
+The worked examples are followed by a subtopic with [General information](#general-information).
+This is followed by three reference material subtopics :  
 [message output](#event-trace-columns),  
 [kinds of messages](#event-trace-messages),  
 and [EventTrace options](#event-trace-options).  
