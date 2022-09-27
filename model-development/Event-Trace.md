@@ -1107,6 +1107,9 @@ The order, left- or right-justification, capitalization, and indentation of colu
 7 |Name     | A name associated with the message, e.g. the name of the event or attribute.
 8 |Remarks  | Supplementary information, e.g. the value of the attribute before it changed, or the contents of a multilink
 
+If `ReportStyle` is `csv`, an additional leading column `Line` is present.
+For more information, see [Event trace options - Format](#event-trace-options---format).
+
 [[back to topic contents]](#topic-contents)
 
 ### Event trace messages
@@ -1244,7 +1247,7 @@ Line,Time,Entity,Age,Id,Trace,Value,Name,Remarks
 20,100,"Person",100,222,"EXIT",,,
 ```
 
-Here is the same output, displayed as a table as it might look in Excel:
+Here is the same output, displayed in a table as it might look in Excel:
 
 Line|Time|Entity|Age|Id|Trace|Value|Name|Remarks
 --|--|--|--|--|--|--|--|--
