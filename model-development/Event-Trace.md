@@ -1198,7 +1198,7 @@ For reference, here is an extract of a model run `.ini` file with all event trac
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
-ReportStyle                    | string | `modgen` | One of `readable`, `csv`, or `modgen`.
+ReportStyle                    | string | `modgen` | One of `readable`, `csv`, or `modgen` (see below in this subtopic).
 MaximumLines                   | integer | 20000 | Blocks messages if the line count exceeds this value.  A final message is written to the trace.
 NameColumnWidth                | integer | 40 | The width of the `Name` column (column 7) in message output.
 
@@ -1212,6 +1212,8 @@ The `csv` style has almost the same content and layout as the `readable` style,
 except transformed into `csv` format for use by downstream applications such as Excel.
 The `csv` style contains an additional leading column `Line` which contains the original line number.
 This can be useful as a secondary sort key to disambiguate the order of otherwise tied records.
+In the example below, lines 8 and 9 have idnetical `Time` but `Line` indicates the order in which the attribues changed value.
+
 In `csv` format some columns may have additional numeric precision compared to `readable` format.
 
 Here is the output for the previous example [Attributes with event context](#attributes-with-event-context)
