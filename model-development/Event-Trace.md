@@ -38,6 +38,8 @@ The quick start is followed by several worked examples with illustrative inputs 
 [Worked example 2](#worked-example-2) which illustrates tracing attributes,  
 and [Worked example 3](#worked-example-3) which illustrates tracing links and multilinks.
 
+Please note that the output of the quick start and worked examples shown in this topic may differ slightly due to OpenM++ version differences.
+
 The worked examples are followed by [general information](#general-information) about event trace.  
 
 This is followed by three subtopics with reference material :  
@@ -122,29 +124,29 @@ After the model runs the trace file `RiskPaths.trace.txt` should be present in t
 
 ```
          Time   Entity        Age       Id Trace               Value Name                                         Remarks
-     0.000000   Person   0.000000        1 ENTER                                                                  initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1 ENTER                                                             
     24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent                    
     26.537813   Person  26.537813        1   EVENT                   FirstPregEvent                          
     27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event                       
    100.000000   Person 100.000000        1   EVENT                   DeathEvent                              
    100.000000   Person 100.000000        1 EXIT                                                              
-     0.000000   Person   0.000000        2 ENTER                                                                  initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        2 ENTER                                                             
     22.052373   Person  22.052373        2   EVENT                   Union1FormationEvent                    
     24.678078   Person  24.678078        2   EVENT                   FirstPregEvent                          
     25.052373   Person  25.052373        2   EVENT                   UnionPeriod2Event                       
    100.000000   Person 100.000000        2   EVENT                   DeathEvent                              
    100.000000   Person 100.000000        2 EXIT                                                              
-     0.000000   Person   0.000000        3 ENTER                                                                  initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        3 ENTER                                                             
     17.050111   Person  17.050111        3   EVENT                   Union1FormationEvent                    
     20.024665   Person  20.024665        3   EVENT                   FirstPregEvent                          
     20.050111   Person  20.050111        3   EVENT                   UnionPeriod2Event                       
    100.000000   Person 100.000000        3   EVENT                   DeathEvent                              
    100.000000   Person 100.000000        3 EXIT                                                              
-     0.000000   Person   0.000000        4 ENTER                                                                  initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        4 ENTER                                                             
     17.410717   Person  17.410717        4   EVENT                   FirstPregEvent                          
    100.000000   Person 100.000000        4   EVENT                   DeathEvent                              
    100.000000   Person 100.000000        4 EXIT                                                              
-     0.000000   Person   0.000000        5 ENTER                                                                  initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        5 ENTER                                                             
     24.157739   Person  24.157739        5   EVENT                   FirstPregEvent                          
    100.000000   Person 100.000000        5   EVENT                   DeathEvent                              
    100.000000   Person 100.000000        5 EXIT                                                              
@@ -476,7 +478,7 @@ The trace output looks like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-     0.000000   Person   0.000000      222 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000      222 ENTER                                         
      0.000000   Person   0.000000      222     attr                0   in_union               initial
      0.000000   Person   0.000000      222     attr                0   union_duration         initial
     18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent
@@ -857,10 +859,10 @@ The resulting trace output looks like this:
 ```
 The answer is  42!
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-     0.000000   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1 ENTER                                         
      0.000000   Person   0.000000        1     link          nullptr   my_thing1              initial
      0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
-     0.000000    Thing   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000        2 ENTER                                         
      0.000000    Thing   0.000000        2     link          nullptr   my_person1             initial
      0.000000   Person   0.000000        1     link                2   my_thing1              was nullptr
      0.000000    Thing   0.000000        2     link                1   my_person1             was nullptr
@@ -962,12 +964,12 @@ The resulting trace output is:
 ```
 The answer is  42!
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-     0.000000   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1 ENTER                                         
      0.000000   Person   0.000000        1     multi                   things                 initial {}
      0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
-     0.000000    Thing   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000        2 ENTER                                         
      0.000000    Thing   0.000000        2     link          nullptr   spawner                initial
-     0.000000    Thing   0.000000       13 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000    Thing   0.000000       13 ENTER                                         
      0.000000    Thing   0.000000       13     link          nullptr   spawner                initial
      0.000000   Person   0.000000        1     multi++             2   things                 is {2}
      0.000000    Thing   0.000000        2     link                1   spawner                was nullptr
@@ -1027,7 +1029,7 @@ The trace output is
 ```
 The answer is  42!
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-     0.000000   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1 ENTER                                         
      0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
      0.000000   Person   0.000000        1  selected++             2   my_thing1           
      0.000000   Person   0.000000        1  selected++            13   my_thing2           
@@ -1096,7 +1098,7 @@ The order, left- or right-justification, capitalization, and indentation of colu
 
  Column | Column header | Description
 --|-----------|----------------------
-1 |Time     | The global time when the message was produced.  Global time is `-inf` before the first entity enters the simulation.  For case-based models, global time resets to `-inf` at the beginning of each case.
+1 |Time     | The time of the entity when it produced the message.
 2 |Entity   | The type of entity which produced the message, e.g. `Person`.
 3 |Age      | The age of the entity when it produced the message.
 4 |Id       | The `entity_id` of the entity which produced the message.
@@ -1115,10 +1117,10 @@ The initial value of time does not necessarily correspond to the global time whe
 
 Kind of message           | Trace (5) | Value (6) | Name (7) | Remarks (8)
 --------------------------|---------|----------------|-------------|---------------
-Entity enters simulation  | `ENTER`   |             |             | The initial values of time and age are shown.
-Entity exits simulation   | `EXIT`    |             |             |
+Entity enters simulation  | `ENTER`   |             |             | 
+Entity exits simulation   | `EXIT`    |             |             | 
 Event occurrence          | `EVENT`   |                | event name  | 
-Event future time         | `queued`  | The future time | event name |  
+Event future time         | `queued`  | The future time | event name | The previous value of the future event time.
 Attribute - initial       | `attr`    | The initial value | attribute name | 
 Attribute - change        | `attr`    | The current value | attribute name | The previous value of the attribute.
 Link - initial            | `link`    | The `entity_id` or `nullptr` | link name | 
