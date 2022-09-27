@@ -1206,13 +1206,13 @@ The `ReportStyle` option specifies the content and format of trace output.
 It can be `readable`, `csv`, or `modgen`.
 For compatibility for x-compatible models, the default value is `modgen`.
 
-The examples in this topic illustrate the `readable` style.
+The examples earlier in this topic illustrate the `readable` style.
 
 The `csv` style has almost the same content and layout as the `readable` style,
 except transformed into `csv` format for use by downstream applications such as Excel.
 The `csv` style contains an additional leading column `Line` which contains the original line number.
 This can be useful as a secondary sort key to disambiguate the order of otherwise tied records.
-In the example below, lines 8 and 9 have idnetical `Time` but `Line` indicates the order in which the attribues changed value.
+In the example below, lines 8 and 9 have identical `Time` but `Line` indicates the order in which the two attributes changed value.
 
 In `csv` format some columns may have additional numeric precision compared to `readable` format.
 
@@ -1243,30 +1243,30 @@ Line,Time,Entity,Age,Id,Trace,Value,Name,Remarks
 20,100,"Person",100,222,"EXIT",,,
 ```
 
-Here is the same output, displayed as a table:
+Here is the same output, displayed as a table as it might look in Excel:
 
 Line|Time|Entity|Age|Id|Trace|Value|Name|Remarks
 --|--|--|--|--|--|--|--|--
-1|0|"Person"|0|222|"ENTER"|||
-2|0|"Person"|0|222|"attr"|0|"in_union"|"initial"
-3|0|"Person"|0|222|"attr"|0|"union_duration"|"initial"
-4|18.19845239664|"Person"|18.19845239664|222|"EVENT"||"Union1FormationEvent"|
-5|18.19845239664|"Person"|18.19845239664|222|"attr"|1|"in_union"|"was 0"
-6|19.19845239664|"Person"|19.19845239664|222|"attr"|1|"union_duration"|"was 0"
-7|19.94488519046|"Person"|19.94488519046|222|"EVENT"||"Union1DissolutionEvent"|
-8|19.94488519046|"Person"|19.94488519046|222|"attr"|0|"in_union"|"was 1"
-9|19.94488519046|"Person"|19.94488519046|222|"attr"|0|"union_duration"|"was 1"
-10|20.01096416538|"Person"|20.01096416538|222|"EVENT"||"Union2FormationEvent"|
-11|20.01096416538|"Person"|20.01096416538|222|"attr"|1|"in_union"|"was 0"
-12|20.21281842274|"Person"|20.21281842274|222|"EVENT"||"FirstPregEvent"|
-13|21.01096416538|"Person"|21.01096416538|222|"attr"|1|"union_duration"|"was 0"
-14|21.19845239664|"Person"|21.19845239664|222|"EVENT"||"UnionPeriod2Event"|
-15|23.01096416538|"Person"|23.01096416538|222|"attr"|2|"union_duration"|"was 1"
-16|25.01096416538|"Person"|25.01096416538|222|"attr"|3|"union_duration"|"was 2"
-17|29.01096416538|"Person"|29.01096416538|222|"attr"|4|"union_duration"|"was 3"
-18|33.01096416538|"Person"|33.01096416538|222|"attr"|5|"union_duration"|"was 4"
-19|100|"Person"|100|222|"EVENT"||"DeathEvent"|
-20|100|"Person"|100|222|"EXIT"|||
+1|0|Person|0|222|ENTER|||
+2|0|Person|0|222|attr|0|in_union|initial
+3|0|Person|0|222|attr|0|union_duration|initial
+4|18.19845239664|Person|18.19845239664|222|EVENT||Union1FormationEvent|
+5|18.19845239664|Person|18.19845239664|222|attr|1|in_union|was 0
+6|19.19845239664|Person|19.19845239664|222|attr|1|union_duration|was 0
+7|19.94488519046|Person|19.94488519046|222|EVENT||Union1DissolutionEvent|
+8|19.94488519046|Person|19.94488519046|222|attr|0|in_union|was 1
+9|19.94488519046|Person|19.94488519046|222|attr|0|union_duration|was 1
+10|20.01096416538|Person|20.01096416538|222|EVENT||Union2FormationEvent|
+11|20.01096416538|Person|20.01096416538|222|attr|1|in_union|was 0
+12|20.21281842274|Person|20.21281842274|222|EVENT||FirstPregEvent|
+13|21.01096416538|Person|21.01096416538|222|attr|1|union_duration|was 0
+14|21.19845239664|Person|21.19845239664|222|EVENT||UnionPeriod2Event|
+15|23.01096416538|Person|23.01096416538|222|attr|2|union_duration|was 1
+16|25.01096416538|Person|25.01096416538|222|attr|3|union_duration|was 2
+17|29.01096416538|Person|29.01096416538|222|attr|4|union_duration|was 3
+18|33.01096416538|Person|33.01096416538|222|attr|5|union_duration|was 4
+19|100|Person|100|222|EVENT||DeathEvent|
+20|100|Person|100|222|EXIT|||
 
 The `modgen` output style looks like this:
 
