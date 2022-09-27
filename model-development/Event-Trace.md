@@ -121,33 +121,33 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
 
 ```
-         Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
-    24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent
-    26.537813   Person  26.537813        1   EVENT                   FirstPregEvent      
-    27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event   
-   100.000000   Person 100.000000        1   EVENT                   DeathEvent          
-   100.000000   Person 100.000000        1 EXIT                                          
-         -inf   Person   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
-    22.052373   Person  22.052373        2   EVENT                   Union1FormationEvent
-    24.678078   Person  24.678078        2   EVENT                   FirstPregEvent      
-    25.052373   Person  25.052373        2   EVENT                   UnionPeriod2Event   
-   100.000000   Person 100.000000        2   EVENT                   DeathEvent          
-   100.000000   Person 100.000000        2 EXIT                                          
-         -inf   Person   0.000000        3 ENTER                                              initial time=0.000000,age=0.000000
-    17.050111   Person  17.050111        3   EVENT                   Union1FormationEvent
-    20.024665   Person  20.024665        3   EVENT                   FirstPregEvent      
-    20.050111   Person  20.050111        3   EVENT                   UnionPeriod2Event   
-   100.000000   Person 100.000000        3   EVENT                   DeathEvent          
-   100.000000   Person 100.000000        3 EXIT                                          
-         -inf   Person   0.000000        4 ENTER                                              initial time=0.000000,age=0.000000
-    17.410717   Person  17.410717        4   EVENT                   FirstPregEvent      
-   100.000000   Person 100.000000        4   EVENT                   DeathEvent          
-   100.000000   Person 100.000000        4 EXIT                                          
-         -inf   Person   0.000000        5 ENTER                                              initial time=0.000000,age=0.000000
-    24.157739   Person  24.157739        5   EVENT                   FirstPregEvent      
-   100.000000   Person 100.000000        5   EVENT                   DeathEvent          
-   100.000000   Person 100.000000        5 EXIT                                          
+         Time   Entity        Age       Id Trace               Value Name                                         Remarks
+     0.000000   Person   0.000000        1 ENTER                                                                  initial time=0.000000,age=0.000000
+    24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent                    
+    26.537813   Person  26.537813        1   EVENT                   FirstPregEvent                          
+    27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event                       
+   100.000000   Person 100.000000        1   EVENT                   DeathEvent                              
+   100.000000   Person 100.000000        1 EXIT                                                              
+     0.000000   Person   0.000000        2 ENTER                                                                  initial time=0.000000,age=0.000000
+    22.052373   Person  22.052373        2   EVENT                   Union1FormationEvent                    
+    24.678078   Person  24.678078        2   EVENT                   FirstPregEvent                          
+    25.052373   Person  25.052373        2   EVENT                   UnionPeriod2Event                       
+   100.000000   Person 100.000000        2   EVENT                   DeathEvent                              
+   100.000000   Person 100.000000        2 EXIT                                                              
+     0.000000   Person   0.000000        3 ENTER                                                                  initial time=0.000000,age=0.000000
+    17.050111   Person  17.050111        3   EVENT                   Union1FormationEvent                    
+    20.024665   Person  20.024665        3   EVENT                   FirstPregEvent                          
+    20.050111   Person  20.050111        3   EVENT                   UnionPeriod2Event                       
+   100.000000   Person 100.000000        3   EVENT                   DeathEvent                              
+   100.000000   Person 100.000000        3 EXIT                                                              
+     0.000000   Person   0.000000        4 ENTER                                                                  initial time=0.000000,age=0.000000
+    17.410717   Person  17.410717        4   EVENT                   FirstPregEvent                          
+   100.000000   Person 100.000000        4   EVENT                   DeathEvent                              
+   100.000000   Person 100.000000        4 EXIT                                                              
+     0.000000   Person   0.000000        5 ENTER                                                                  initial time=0.000000,age=0.000000
+    24.157739   Person  24.157739        5   EVENT                   FirstPregEvent                          
+   100.000000   Person 100.000000        5   EVENT                   DeathEvent                              
+   100.000000   Person 100.000000        5 EXIT                                                              
 ```
 
 The following Windows screenshot shows `RiskPaths.trace.txt` open in Visual Studio in the `RiskPaths` project.
@@ -476,9 +476,9 @@ The trace output looks like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000      222 ENTER                                              initial time=0.000000,age=0.000000
-         -inf   Person   0.000000      222     attr                0   in_union               initial
-         -inf   Person   0.000000      222     attr                0   union_duration         initial
+     0.000000   Person   0.000000      222 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000      222     attr                0   in_union               initial
+     0.000000   Person   0.000000      222     attr                0   union_duration         initial
     18.198452   Person  18.198452      222   EVENT                   Union1FormationEvent
     18.198452   Person  18.198452      222     attr                1   in_union               was 0
     19.198452   Person  19.198452      222     attr                1   union_duration         was 0
@@ -542,11 +542,11 @@ The trace output looks like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000      222     attr       1214330268   case_seed              initial
-         -inf   Person   0.000000      222     attr                0   dissolution_duration   initial
-         -inf   Person   0.000000      222     attr                0   parity_status          initial
-         -inf   Person   0.000000      222     attr                0   union_duration         initial
-         -inf   Person   0.000000      222     attr                0   union_status           initial
+     0.000000   Person   0.000000      222     attr       1214330268   case_seed              initial
+     0.000000   Person   0.000000      222     attr                0   dissolution_duration   initial
+     0.000000   Person   0.000000      222     attr                0   parity_status          initial
+     0.000000   Person   0.000000      222     attr                0   union_duration         initial
+     0.000000   Person   0.000000      222     attr                0   union_status           initial
     18.198452   Person  18.198452      222     attr                1   union_status           was 0
     19.198452   Person  19.198452      222     attr                1   union_duration         was 0
     19.944885   Person  19.944885      222     attr                0   union_duration         was 1
@@ -649,7 +649,7 @@ The output is
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000      279 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000      279 ENTER                                              initial time=0.000000,age=0.000000
     27.167907   Person  27.167907      279   EVENT                   Union1FormationEvent
     29.155224   Person  29.155224      279   EVENT                   Union1DissolutionEvent
     30.167907   Person  30.167907      279   EVENT                   UnionPeriod2Event   
@@ -704,11 +704,11 @@ With these settings, the trace file looks like this:
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000        1     attr       1214330268   case_seed              initial
-         -inf   Person   0.000000        1     attr                0   dissolution_duration   initial
-         -inf   Person   0.000000        1     attr                0   parity_status          initial
-         -inf   Person   0.000000        1     attr                0   union_duration         initial
-         -inf   Person   0.000000        1     attr                0   union_status           initial
+     0.000000   Person   0.000000        1     attr       1214330268   case_seed              initial
+     0.000000   Person   0.000000        1     attr                0   dissolution_duration   initial
+     0.000000   Person   0.000000        1     attr                0   parity_status          initial
+     0.000000   Person   0.000000        1     attr                0   union_duration         initial
+     0.000000   Person   0.000000        1     attr                0   union_status           initial
     18.198452   Person  18.198452        1     attr                1   union_status           was 0
     19.198452   Person  19.198452        1     attr                1   union_duration         was 0
     19.944885   Person  19.944885        1     attr                0   union_duration         was 1
@@ -762,11 +762,11 @@ With these options, the output is as before.
 
 ```
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000      222     attr       1214330268   case_seed              initial
-         -inf   Person   0.000000      222     attr                0   dissolution_duration   initial
-         -inf   Person   0.000000      222     attr                0   parity_status          initial
-         -inf   Person   0.000000      222     attr                0   union_duration         initial
-         -inf   Person   0.000000      222     attr                0   union_status           initial
+     0.000000   Person   0.000000      222     attr       1214330268   case_seed              initial
+     0.000000   Person   0.000000      222     attr                0   dissolution_duration   initial
+     0.000000   Person   0.000000      222     attr                0   parity_status          initial
+     0.000000   Person   0.000000      222     attr                0   union_duration         initial
+     0.000000   Person   0.000000      222     attr                0   union_status           initial
     18.198452   Person  18.198452      222     attr                1   union_status           was 0
     19.198452   Person  19.198452      222     attr                1   union_duration         was 0
     19.944885   Person  19.944885      222     attr                0   union_duration         was 1
@@ -857,8 +857,8 @@ The resulting trace output looks like this:
 ```
 The answer is  42!
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
-         -inf   Person   0.000000        1     link          nullptr   my_thing1              initial
+     0.000000   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1     link          nullptr   my_thing1              initial
      0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
      0.000000    Thing   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
      0.000000    Thing   0.000000        2     link          nullptr   my_person1             initial
@@ -929,7 +929,6 @@ void Person::SpawnEvent()
 The statement `things->Add(thing1);` automatically assigns the reciprocal `spawner` attribute in `Thing` to the `Person` entity.
 
 The following run settings explore the multilink `things` and the reciprocal `spawner` link attribute.
-Some lines of testing code in `Person::SpawnEvent` were commented before running to simplify this example.
 
 ```ini
 [OpenM]
@@ -963,8 +962,8 @@ The resulting trace output is:
 ```
 The answer is  42!
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
-         -inf   Person   0.000000        1     multi                   things                 initial {}
+     0.000000   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1     multi                   things                 initial {}
      0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
      0.000000    Thing   0.000000        2 ENTER                                              initial time=0.000000,age=0.000000
      0.000000    Thing   0.000000        2     link          nullptr   spawner                initial
@@ -1028,7 +1027,7 @@ The trace output is
 ```
 The answer is  42!
          Time   Entity        Age       Id Trace               Value Name                     Remarks
-         -inf   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
+     0.000000   Person   0.000000        1 ENTER                                              initial time=0.000000,age=0.000000
      0.000000   Person   0.000000        1   EVENT                   SpawnEvent          
      0.000000   Person   0.000000        1  selected++             2   my_thing1           
      0.000000   Person   0.000000        1  selected++            13   my_thing2           
