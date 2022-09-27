@@ -1201,7 +1201,7 @@ For reference, here is an extract of a model run `.ini` file with all event trac
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
-ReportStyle                    | string | `modgen` | One of `readable`, `csv`, or `modgen` (see below in this subtopic).
+ReportStyle                    | string | `modgen` | One of `readable`, `csv`, or `modgen` (see below in this section).
 MaximumLines                   | integer | 20000 | Blocks messages if the line count exceeds this value.  A final message is written to the trace.
 NameColumnWidth                | integer | 40 | The width of the `Name` column (column 7) in message output.
 
@@ -1220,7 +1220,7 @@ The exact order can be particularly important if events have tied times, or if a
 
 In `csv` format some columns may have additional numeric precision compared to `readable` format.
 
-Note that the default trace file name can be changed to have a `.csv` file extension using the `OpenM.TraceFilePath` model run option, e.g. in a `ini` file.
+The trace file name extension can be changed from the default `.txt` to `.csv` using the `OpenM.TraceFilePath` model run option, e.g. in a run `ini` file.  See [Trace file options](#trace-file-options).
 
 Here is the output for the previous example [Attributes with event context](#attributes-with-event-context)
 using `ReportStyle = csv`:
