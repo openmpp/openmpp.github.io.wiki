@@ -1211,10 +1211,11 @@ The examples in this topic illustrate the `readable` style.
 The `csv` style has almost the same content and layout as the `readable` style,
 except transformed into `csv` format for use by downstream applications such as Excel.
 The `csv` style contains an additional leading column `Line` which contains the original line number.
-This can be useful as a secondary sort key when transforming the `csv` file to disambiguate the order of otherwise tied records.
+This can be useful as a secondary sort key to disambiguate the order of otherwise tied records.
+In `csv` format some columns may have additional numeric precision compared to `readable` format.
 
 Here is the output for the previous example [Attributes with event context](#attributes-with-event-context)
-with `ReportSytle = csv`:
+using `ReportStyle = csv`:
 
 ```
 Line,Time,Entity,Age,Id,Trace,Value,Name,Remarks
