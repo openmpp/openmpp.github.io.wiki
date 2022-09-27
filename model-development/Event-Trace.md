@@ -1213,6 +1213,7 @@ except transformed into `csv` format for use by downstream applications such as 
 The `csv` style contains an additional leading column `Line` which contains the original line number.
 This can be useful as a secondary sort key to disambiguate the order of otherwise tied records.
 In the example below, lines 8 and 9 have identical `Time` but `Line` indicates the order in which the two attributes changed value.
+The exact order can be particularly important if events have tied times, or if an attribute changes value more than once at a given time.
 
 In `csv` format some columns may have additional numeric precision compared to `readable` format.
 
