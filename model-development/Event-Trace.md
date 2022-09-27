@@ -1108,7 +1108,7 @@ The order, left- or right-justification, capitalization, and indentation of colu
 8 |Remarks  | Supplementary information, e.g. the value of the attribute before it changed, or the contents of a multilink
 
 If `ReportStyle` is `csv`, an additional leading column `Line` is present.
-For more information, see [Event trace options - Format](#event-trace-options---format).
+For more information, see [Event trace options - format](#event-trace-options---format).
 
 [[back to topic contents]](#topic-contents)
 
@@ -1219,6 +1219,8 @@ In the example below, lines 8 and 9 have identical `Time` but `Line` indicates t
 The exact order can be particularly important if events have tied times, or if an attribute changes value more than once at a given time.
 
 In `csv` format some columns may have additional numeric precision compared to `readable` format.
+
+Note that the default trace file name can be changed to have a `.csv` file extension using the `OpenM.TraceFilePath` model run option, e.g. in a `ini` file.
 
 Here is the output for the previous example [Attributes with event context](#attributes-with-event-context)
 using `ReportStyle = csv`:
