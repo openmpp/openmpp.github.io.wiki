@@ -30,6 +30,9 @@ An entity in a model with event trace capability generates event trace messages 
 [Event trace messages](#event-trace-messages) include simulation entry, event occurrence, conditional times of future events, and changes in attributes, links, or multilinks.
 Event trace messages are blocked or passed depending on run-time [event trace options](#event-trace-options).
 Unblocked messages are written to the run trace file in a [columnar form ](#event-trace-columns) designed for visual scanning.
+Alternatively, messages can be written in a
+[`csv` format](#event-trace-options---format)
+to facilitate use in external applications.
  
 [Quick Start](#quick-start) shows how to build a model with event trace capability and how to enable that capability in a model run.
 
