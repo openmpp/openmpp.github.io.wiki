@@ -27,7 +27,7 @@ This can help to understand a model, to verify that it is working as intended, o
 After an entity enters the simulation it undergoes a series of events which change attributes, either its own or those of linked entities.
 Changes in attributes can in turn condition the time of future events.
 An entity in a model with event trace capability generates event trace messages when it enters the simulation and during events.
-[Event trace messages](#event-trace-messages) include simulation entry, event occurrence, conditional times of future events, and changes in attributes, links, or multilinks.
+[Event trace messages](#event-trace-messages) include simulation entry, simulation exit, event occurrence, conditional times of future events, and changes in attributes, links, and multilinks.
 Event trace messages are blocked or passed depending on run-time [event trace options](#event-trace-options).
 Unblocked messages are written to the run trace file in a
 [readable columnar format ](#event-trace-columns)
