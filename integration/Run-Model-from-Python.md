@@ -52,7 +52,7 @@ Obviously this can work only if model relatively simple.
 DO NOT USE this in production, please use modeling task instead.
 
 
-![OpenM++ Model Run from Python](./images/openmpp_Python_life_vs_mortality_20200505.png "OpenM++ Model Run from Python")
+![OpenM++ Model Run from Python](./images/integration/integration/openmpp_Python_life_vs_mortality_20200505.png "OpenM++ Model Run from Python")
 
 ### Python script
 

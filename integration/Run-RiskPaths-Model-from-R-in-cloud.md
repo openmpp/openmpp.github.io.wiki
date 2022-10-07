@@ -17,7 +17,7 @@ scaleValues <- seq(from = 0.44, to = 1.00, by = 0.08)
 ```
 Please keep in mind, scaling above result in 64 runs of RiskPaths model, to reduce waiting time we are using only 1024 simulation cases in script below.
 
-![OpenM++ Run RiskPaths Model from R on cloud grid](./images/RStudio_RiskPaths_oms_2022-06-16.png "OpenM++ Run RiskPaths Model from R on cloud grid")
+![OpenM++ Run RiskPaths Model from R on cloud grid](./images/integration/RStudio_RiskPaths_oms_2022-06-16.png "OpenM++ Run RiskPaths Model from R on cloud grid")
 
 ### R script
 

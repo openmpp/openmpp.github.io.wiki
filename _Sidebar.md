@@ -46,12 +46,15 @@
 
 #### Using OpenM++ from Python and R
 
+* [Use R to save output table into CSV file](Use-R-to-save-table-into-csv)
+* [Use R to save output table into Excel](Use-R-to-save-table-into-Excel)
 * [Run model from Python: simple loop over model parameter](Run-Model-from-Python)
 * [Run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
 * [Run model from R: simple loop over model parameter](Run-Model-from-R)
 * [Run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
 * [Run RiskPaths model from R: advanced parameters scaling](Run-RiskPaths-Model-from-R)
 * [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
+* [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
 
 #### OpenM++ Docker images
 

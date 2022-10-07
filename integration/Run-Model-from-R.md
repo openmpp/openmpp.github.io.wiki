@@ -24,7 +24,7 @@ mortalityData <- data.frame(
 
 As result Mortality Hazard increases about eight times in the range of [0.014, 0.109] and we can see eight time decrease of Duration of Life from initial 72 years down to 9 years.
 
-![OpenM++ Model Run from R](./images/openmpp_R_life_vs_mortality_20160215.png "OpenM++ Model Run from R")
+![OpenM++ Model Run from R](./images/integration/openmpp_R_life_vs_mortality_20160215.png "OpenM++ Model Run from R")
 
 ### R script
 

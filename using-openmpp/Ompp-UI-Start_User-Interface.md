@@ -104,7 +104,7 @@ start-ompp-ui.bat
 To open UI from Visual Studio solution model build change project settings as on screenshot below.
 Optionally you may also want to run the model during model build to see results in UI.
 
-![Run model and open UI from Visual Studio](./images/open_model_ui_from_vs_2021_05_31.png "Run model and open UI from Visual Studio")
+![Run model and open UI from Visual Studio](./images/visual_studio/open_model_ui_from_vs_2021_05_31.png "Run model and open UI from Visual Studio")
 
 More details about using Visual Studio for model development available at [Windows: Create and Debug Models](Windows-Create-and-Debug-Model)
 

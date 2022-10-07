@@ -1,4 +1,4 @@
-### OpenM++ integration with R
+### OpenM++ integration with R: run model and save results in CSV file
 
 It is a convenient to use [GNU R](http://www.r-project.org/) to prepare model parameters and analyze output values. 
 There are two different R APIs which we can use for openM++ models:
@@ -17,7 +17,7 @@ To reduce model run time we are calculating only 2 output tables: `Lung_Cancer_R
 and also using only 6000 simulation cases.
 Also we do merge `Lung_Cancer_Cases_Table` rows from all model runs and saving it into `Lung_Cancer_Cases_Table.csv`
 
-![OpenM++ Model Run from R on cloud grid](./images/RStudio_oncosimx_lung_2022-06-17.png "OpenM++ Model Run from R on cloud grid")
+![OpenM++ Model Run from R on cloud grid](./images/integration/RStudio_oncosimx_lung_2022-06-17.png "OpenM++ Model Run from R on cloud grid")
 
 ### R script
 
