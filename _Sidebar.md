@@ -56,7 +56,7 @@
 * [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
 * [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
 
-#### OpenM++ Docker images
+#### Cloud, cluster and Docker
 
 * [Windows: Use Docker to get latest version of OpenM++](Windows-use-Docker)
 * [Linux: Use Docker to get latest version of OpenM++](Linux-use-Docker)
@@ -66,7 +66,7 @@
 
 * [Quick Start for OpenM++ Developers](OpenMpp-Quick-Start-OpenM-Developer)
 * [Setup Development Environment](OpenMpp-Setup-Development-Environment)
-* [OpenM++ HPC cluster: Test Lab](OpenMpp-HPC-Test-Lab)
+* [2018, June: OpenM++ HPC cluster: Test Lab](OpenMpp-HPC-Test-Lab)
 * [Development Notes: Defines, UTF-8, Databases, etc.](OpenMpp-Development-Notes)
 
 #### OpenM++ Design, Roadmap and Status
@@ -75,10 +75,10 @@
 * [2012, December: OpenM++ Model Architecture, December 2012](2012-December-Design-Model-Architecture)
 * [2012, December: Roadmap, Phase 1](2012-December-Roadmap)
 * [2013, May: Prototype version](2013-May-Status-Prototype-Version)
-* [2013 September: Alpha version](2013-September-Status-Alpha-Version)
-* [2014 March: Project Status, Phase 1 completed](2014-March-Status-Phase-1)
-* [2016 December: Task List](2016-December-Roadmap-Task-List)
-* [2017 January: Design Notes. Subsample As Parameter problem. Completed](2017-January-Design-Notes-Subsample-As-Parameter)
+* [2013, September: Alpha version](2013-September-Status-Alpha-Version)
+* [2014, March: Project Status, Phase 1 completed](2014-March-Status-Phase-1)
+* [2016, December: Task List](2016-December-Roadmap-Task-List)
+* [2017, January: Design Notes. Subsample As Parameter problem. Completed](2017-January-Design-Notes-Subsample-As-Parameter)
 
 #### OpenM++ web-service API
 

@@ -16,7 +16,7 @@ For a brief description of what OpenM++ can bring to a micro-simulation or agent
 * [Model use](#model-use)
 * [Model API](#model-api)
 * [Model scripting](#model-scripting)
-* [Docker](#docker)
+* [Cloud, cluster and Docker](#cloud-cluster-and-docker)
 * [Features](#features)
 * *for programmers:* [OpenM++ development](#openm-development)
 * *for programmers:* [OpenM++ design](#openm-design)
@@ -125,7 +125,7 @@ The [Model API](#model-api) is used in these environments to create scenarios, r
 
 [[back to contents]](#contents)
 
-### Docker
+### Cloud, cluster and Docker
 
 Docker is a technology used here to quickly replicate preconfigured operating system environments containing OpenM++ functionality.
 
@@ -186,7 +186,7 @@ This section contains technical information for programmers interested in OpenM+
 
 * [Quick Start for OpenM++ Developers](OpenMpp-Quick-Start-OpenM-Developer)
 * [Setup Development Environment](OpenMpp-Setup-Development-Environment)
-* [OpenM++ HPC cluster: Test Lab](OpenMpp-HPC-Test-Lab)
+* [2018, June: OpenM++ HPC cluster: Test Lab](OpenMpp-HPC-Test-Lab)
 * [Development Notes: Defines, UTF-8, Databases, etc.](OpenMpp-Development-Notes)
 
 [[back to contents]](#contents)
@@ -203,10 +203,10 @@ The road map diagram remains somewhat relevant and may be useful for a broad ove
 * [2012, December: OpenM++ Model Architecture, December 2012](2012-December-Design-Model-Architecture)
 * [2012, December: Roadmap, Phase 1](2012-December-Roadmap)
 * [2013, May: Prototype version](2013-May-Status-Prototype-Version)
-* [2013 September: Alpha version](2013-September-Status-Alpha-Version)
-* [2014 March: Project Status, Phase 1 completed](2014-March-Status-Phase-1)
-* [2016 December: Task List](2016-December-Roadmap-Task-List)
-* [2017 January: Design Notes. Subsample As Parameter problem. Completed](2017-January-Design-Notes-Subsample-As-Parameter)
+* [2013, September: Alpha version](2013-September-Status-Alpha-Version)
+* [2014, March: Project Status, Phase 1 completed](2014-March-Status-Phase-1)
+* [2016, December: Task List](2016-December-Roadmap-Task-List)
+* [2017, January: Design Notes. Subsample As Parameter problem. Completed](2017-January-Design-Notes-Subsample-As-Parameter)
 
 [[back to contents]](#contents)
 
