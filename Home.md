@@ -16,7 +16,7 @@ For a brief description of what OpenM++ can bring to a micro-simulation or agent
 * [Model use](#model-use)
 * [Model API](#model-api)
 * [Model scripting](#model-scripting)
-* [Cloud, cluster and Docker](#cloud-cluster-and-docker)
+* [Cloud or cluster installation and Docker](#cloud-or-cluster-installation-and-docker)
 * [Features](#features)
 * *for programmers:* [OpenM++ development](#openm-development)
 * *for programmers:* [OpenM++ design](#openm-design)
@@ -125,10 +125,12 @@ The [Model API](#model-api) is used in these environments to create scenarios, r
 
 [[back to contents]](#contents)
 
-### Cloud, cluster and Docker
+### Cloud or cluster installation and Docker
 
+This section contains informastion about cloud deployment or high perfomance cluster (HPC) setup and Docker usage.
 Docker is a technology used here to quickly replicate preconfigured operating system environments containing OpenM++ functionality.
 
+* [Cloud or cluster installation](Cloud-or-cluster-installation)
 * [Windows: Use Docker to get latest version of OpenM++](Windows-use-Docker)
 * [Linux: Use Docker to get latest version of OpenM++](Linux-use-Docker)
 * [RedHat 8: Use Docker to get latest version of OpenM++](RedHat-8-use-Docker)
