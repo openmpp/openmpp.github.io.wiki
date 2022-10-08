@@ -56,7 +56,7 @@
 * [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
 * [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
 
-#### Cloud, cluster, Docker
+#### Cloud or cluster installation and Docker
 
 * [Cloud or cluster installation](Cloud-or-cluster-installation)
 * [Windows: Use Docker to get latest version of OpenM++](Windows-use-Docker)
