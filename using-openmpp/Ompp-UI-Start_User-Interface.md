@@ -49,7 +49,7 @@ If model runs queue enabled then from UI Service Status page you can:
 
 In order to enable model runs queue on your local computer do following:
 
-* create `job` directory and sub-directories under your openM++ installation folder
+* create `job` directory and sub-directories under your openM++ installation folder:
 ![Model run jobs directory and job.ini](./images/ompp_ui/omppUI_start_job_ini_2022-10-11.png "Model run jobs directory and job.ini")
 
 You can just copy `job` directory, sub-directories and `job.ini` from `ompp-go` folder of your openM++ installation.
