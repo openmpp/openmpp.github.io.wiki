@@ -125,12 +125,10 @@ The [Model API](#model-api) is used in these environments to create scenarios, r
 
 [[back to contents]](#contents)
 
-### Cloud or cluster installation and Docker
+### Docker
 
-This section contains informastion about cloud deployment or high perfomance cluster (HPC) setup and Docker usage.
 Docker is a technology used here to quickly replicate preconfigured operating system environments containing OpenM++ functionality.
 
-* [Cloud or cluster installation](Cloud-or-cluster-installation)
 * [Windows: Use Docker to get latest version of OpenM++](Windows-use-Docker)
 * [Linux: Use Docker to get latest version of OpenM++](Linux-use-Docker)
 * [RedHat 8: Use Docker to get latest version of OpenM++](RedHat-8-use-Docker)
