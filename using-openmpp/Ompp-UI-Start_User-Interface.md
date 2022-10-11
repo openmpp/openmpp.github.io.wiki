@@ -36,6 +36,47 @@ It is possible you will be asked to confirm or select the action "Run in termina
 
 ![OpenM++ UI start on MX Linux 19](./images/ompp_ui/omppUI_start_mx19_2021_05_31.png "OpenM++ UI start on MX Linux 19")
 
+### Use model runs queue
+
+If model runs queue enabled then from UI Service Status page you can:
+* see current model runs queue
+* re-arrange your model run queue
+* delete your model run job from the queue
+* see the history of model runs
+* re-submit model run again if it was failed
+* see currently active model runs
+* cancel (stop) model run
+
+In order to enable model runs queue on your local computer do following:
+
+* create `job` directory and sub-directories under your openM++ installation folder
+![Model run jobs directory and job.ini](./images/ompp_ui/omppUI_start_job_ini_2022-10-11.png "Model run jobs directory and job.ini")
+
+* edit `job.ini` file to specify number of CPU cores which you want to use for model run, e.g.:
+```ini
+[Common]
+LocalCpu = 4
+```
+
+* modify UI start script to add `-oms.JobDir job` option to the `oms` line
+  * on Windows `bin\ompp_ui.bat`:
+  ```
+  ...skip... \bin\oms -oms.HomeDir models\home -oms.AllowDownload -oms.AllowUpload -oms.LogRequest -oms.JobDir job
+  ```
+  * on Linux `bin/start_oms.sh`:
+  ```bash
+  ...skip... ./bin/oms -l localhost:${OMS_PORT} -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.LogRequest -oms.JobDir job
+  ```
+  * on MacOS `bin/ompp_ui.command`:
+  ```
+  "...skip... bin/oms -l localhost:4040 -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.LogRequest -oms.JobDir job"
+  ```
+
+After that you can start UI by double click on `bin\ompp_ui.bat` (Windows) or `bin/ompp_ui.sh` (Linux) or `bin/ompp_ui.command` (MacOS).
+Model runs queue and status page will look similar to:
+
+![OpenM++ UI: Model run jobs: queue and status](./images/ompp_ui/omppUI_jobs_2022_09_06.png "OpenM++ UI: Model run jobs: queue and status")
+
 ### Start openM++ UI from model source directory
 
 **Linux:** To start UI from your model source code directory:

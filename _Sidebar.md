@@ -31,11 +31,11 @@
 * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
 * [OpenM++ Compiler (omc) Run Options](Omc-Run-Options)
 * [OpenM++ ini-file format](Ini-File-Format)
+* [UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [UI: openM++ user interface](Ompp-UI-User-Interface)
 * [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
-* [UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 #### How to Use OpenM++ from other software: JSON web-service and Go
