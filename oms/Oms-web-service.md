@@ -440,7 +440,6 @@ EtcDir        = ../etc
 HomeDir       = models/home
 AllowDownload = true
 AllowUpload   = true
-ApiOnly       = true
 LogRequest    = true
 
 [OpenM]
@@ -501,7 +500,8 @@ By default `oms` assumes:
 
 **Example 1: Single server**
 
-In order to change defaults you must create `job.ini` file in a `job` directory shared between all users, e.g.: between Alice and Bob. If all users are sharing a single server `localhost` then job.ini can be:
+In order to change defaults you must create `job.ini` file in a `job` directory shared between all users, e.g.: between Alice and Bob.
+If all users are sharing a single server `localhost` then job.ini can be:
 ```
 [Common]
 LocalCpu      = 8       ; localhost CPU cores limit, localhost limits are applied only to non-MPI jobs
@@ -513,9 +513,13 @@ CPU cores which are you limiting in `job.ini` does not need to be an actual core
 
 *Note: If you are using OpenMPI it may be a good idea to add `--oversubscribe --bind-to none` into `etc/` model run template file in order to avoid MPI models run failure or performance degradation.*
 
-**Example 2: Front-end and multiple back-end servers**
+**Example 2: LAN: front-end server and back-end cluster of servers**
 
-There is a small front-end server with 4 cores and 4 back-end servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each. Servers are always powered on and you don't want top start and stop it automatically:
+Exaple of local network (LAN) cluster:
+* small front-end server with 4 cores
+* 4 back-end servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each
+
+Servers are always powered on and you don't want top start and stop it automatically:
 ```
 [Common]
 LocalCpu      = 4       ; localhost CPU cores limit, localhost limits are applied only to non-MPI jobs
@@ -568,11 +572,67 @@ HostLine = @-HOST-@ slots=@-CORES-@
 ; HostLine = @-HOST-@:@-CORES-@
 ```
 
-**Example 3: Front-end and and auto scale of multiple back-end servers**
+Oms create MPI `hostfile` with back-end servers assigment for particular model run.
+In order to use that `hostfile` you may want to modify model run template(s) in openM++ `etc/` directory, for example:
+```
+{{/*
+oms web-service:
+  Template to run modelName_mpi executable on Linux using OpenMPI
 
-There is a small front-end server with 4 cores and 4 back-end servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each. You are using public cloud and want to pay only for actual usage of back end servers:
+It is not recommended to use root process for modelling
+
+Oms web-service using template for exec.Command(exeName, Args...):
+  - skip empty lines
+  - substitute template arguments
+  - first non-empty line is a name of executable to run
+  - each other line is a command line argument for executable
+
+Arguments of template:
+  ModelName string            // model name
+  ExeStem   string            // base part of model exe name, usually modelName
+  Dir       string            // work directory to run the model
+  BinDir    string            // bin directory where model exe is located
+  MpiNp     int               // number of MPI processes
+  HostFile  string            // if not empty then path to hostfile
+  Args      []string          // model command line arguments
+  Env       map[string]string // environment variables to run the model
+
+Example of result:
+
+  mpirun --hostfile host.ini --bind-to none --oversubscribe -wdir models/bin -x key=value ./modelName_mpi -OpenM.LogToFile false
+
+*/}}
+
+mpirun
+--bind-to
+none
+--oversubscribe
+{{with .HostFile}}
+--hostfile
+{{.}}
+{{end}}
+{{with .Dir}}
+-wdir
+{{.}}
+{{end}}
+{{range $key, $val := .Env}}
+-x
+{{$key}}={{$val}}
+{{end}}
+{{.BinDir}}/{{.ExeStem}}_mpi
+{{range .Args}}
+{{.}}
+{{end}}
+```
+
+**Example 3: Google cloud: front-end server and and auto scale of multiple back-end servers**
+
+There is a small front-end server with 4 cores and 4 back-end servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each.
+You are using public cloud and want to pay only for actual usage of back end servers:
 * server(s) must be started automatically when user (Alice or Bob) want to run the model;
 * server(s) must stop after model run completed to reduce cloud cost
+
+Scripts below are also avaliable at [our GitHub&#8599;](https://github.com/openmpp/other)
 
 ```
 [Common]
@@ -586,29 +646,36 @@ StopTimeout   = 180     ; seconds, max time to stop server or cluster
 
 Servers   = cpc-1, cpc-2, cpc-3, cpc-4  ; computational servers or clusters
 
-StartExe  = /bin/bash                   ; default executable to start server
-StopExe   = /bin/bash                   ; default executable to stop server
-; StartArgs = ../etc/compute-start.sh   ; default command line arguments to start server, server name will be appended
-; StopArgs  = ../etc/compute-stop.sh    ; default command line arguments to start server, server name will be appended
-ArgsBreak = -@-                    ; arguments delimiter in StartArgs or StopArgs line
-                                   ; delimiter can NOT contain ; or # chars, which are reserved for # comments
-                                   ; it can be any other delimiter of your choice, e.g.: +++
+StartExe  = /bin/bash                  ; default executable to start server
+StopExe   = /bin/bash                  ; default executable to stop server
+ArgsBreak = -@-                        ; arguments delimiter in StartArgs or StopArgs line
+                                       ; delimiter can NOT contain ; or # chars, which are reserved for # comments
+                                       ; it can be any other delimiter of your choice, e.g.: +++
+; StartArgs = ../etc/compute-start.sh    ; default command line arguments to start server, server name will be appended
+; StopArgs  = ../etc/compute-stop.sh     ; default command line arguments to start server, server name will be appended
+
 [cpc-1]
 Cpu       = 16          ; default: 1 CPU core
 Memory    = 0           ; zero means no limits
+StartArgs = ../etc/compute-start-4.sh-@-us-zone-b-@-cpc-1
+StopArgs  = ../etc/compute-stop-4.sh-@-us-zone-b-@-cpc-1
 
 [cpc-2]
 Cpu       = 16          ; default: 1 CPU core
 Memory    = 0           ; zero means no limits
+StartArgs = ../etc/compute-start-4.sh-@-us-zone-c-@-cpc-2
+StopArgs  = ../etc/compute-stop-4.sh-@-us-zone-c-@-cpc-2
 
 [cpc-3]
 Cpu       = 16          ; default: 1 CPU core
 Memory    = 0           ; zero means no limits
+StartArgs = ../etc/compute-start-4.sh-@-us-zone-d-@-cpc-3
+StopArgs  = ../etc/compute-stop-4.sh-@-us-zone-d-@-cpc-3
 
 [cpc-4]
 Cpu       = 16          ; default: 1 CPU core
 Memory    = 0           ; zero means no limits
-StartArgs = ../etc/compute-start-4.sh-@-us-zone-a-@-cpc-4 ; special 
+StartArgs = ../etc/compute-start-4.sh-@-us-zone-a-@-cpc-4
 StopArgs  = ../etc/compute-stop-4.sh-@-us-zone-a-@-cpc-4
 
 ; OpenMPI hostfile
@@ -740,54 +807,175 @@ fi
 
 echo "Stop OK: $srv_name"
 ```
-Model run template for can be:
+
+**Example 4: Azure cloud: front-end server and and auto scale of multiple back-end servers**
+
+There is a small front-end server with 4 cores and 2 back-end servers: dc1, dc2 with 4 cores each.
+You are using public cloud and want to pay only for actual usage of back end servers:
+* server(s) must be started automatically when user (Alice or Bob) want to run the model;
+* server(s) must stop after model run completed to reduce cloud cost
+
+Scripts below are also avaliable at [our GitHub&#8599;](https://github.com/openmpp/other)
+
 ```
-{{/*
-oms web-service:
-  Template to run modelName_mpi executable on Linux using OpenMPI
+[Common]
+LocalCpu      = 4     ; localhost CPU cores limit, localhost limits are applied only to non-MPI jobs
+LocalMemory   = 0     ; gigabytes, localhost memory limit, zero means unlimited
+MpiMaxThreads = 8     ; max number of modelling threads per MPI process
+MaxErrors     = 10    ; errors threshold for compute server or cluster
+IdleTimeout   = 900   ; seconds, idle time before stopping server or cluster
+StartTimeout  = 90    ; seconds, max time to start server or cluster
+StopTimeout   = 90    ; seconds, max time to stop server or cluster
 
-It is not recommended to use root process for modelling
+Servers   = dc1, dc2     ; computational servers or clusters for MPI jobs
 
-Oms web-service using template for exec.Command(exeName, Args...):
-  - skip empty lines
-  - substitute template arguments
-  - first non-empty line is a name of executable to run
-  - each other line is a command line argument for executable
+StartExe  = /bin/bash                       ; default executable to start server
+StopExe   = /bin/bash                       ; default executable to stopt server
+StartArgs = ../etc/az-start.sh-@-dm_group   ; default command line arguments to start server, server name will be appended
+StopArgs  = ../etc/az-stop.sh-@-dm_group    ; default command line arguments to start server, server name will be appended
 
-Arguments of template:
-  ModelName string            // model name
-  ExeStem   string            // base part of model exe name, usually modelName
-  Dir       string            // work directory to run the model
-  BinDir    string            // bin directory where model exe is located
-  MpiNp     int               // number of MPI processes
-  HostFile  string            // if not empty then path to hostfile
-  Args      []string          // model command line arguments
-  Env       map[string]string // environment variables to run the model
+ArgsBreak = -@-                    ; arguments delimiter in StartArgs or StopArgs line
+                                   ; delimiter can NOT contain ; or # chars, which are reserved for # comments
+                                   ; it can be any other delimiter of your choice, e.g.: +++
 
-Example of result:
+[dc1]
+Cpu    = 4    ; default: 1 CPU core
+Memory = 0
 
-  mpirun --hostfile host.ini --bind-to none --oversubscribe -wdir models/bin -x key=value ./modelName_mpi -OpenM.LogToFile false
+[dc2]
+Cpu    = 4    ; default: 1 CPU core
+Memory = 0
 
-*/}}
-
-mpirun
---bind-to
-none
---oversubscribe
-{{with .HostFile}}
---hostfile
-{{.}}
-{{end}}
-{{with .Dir}}
--wdir
-{{.}}
-{{end}}
-{{range $key, $val := .Env}}
--x
-{{$key}}={{$val}}
-{{end}}
-{{.BinDir}}/{{.ExeStem}}_mpi
-{{range .Args}}
-{{.}}
-{{end}}
+; OpenMPI hostfile
+;
+; deb-11-tm  slots=1 max_slots=1
+; deb-11-tc1 slots=2
+; deb-11-tc1 slots=4
+;
+[hostfile]
+HostFileDir = models/log
+HostName    = @-HOST-@
+CpuCores    = @-CORES-@
+RootLine    = dm slots=1 max_slots=1
+HostLine    = @-HOST-@ slots=@-CORES-@
 ```
+
+Oms is using `StartExe` and `StartArgs` in order to start each server. On Linux result of above `job.ini` is similar to:
+```bash
+/bin/bash etc/az-start.sh dm_group dc1
+```
+
+Start and stop scripts can look like (Azure cloud version):
+```bash
+#!/bin/bash
+#
+# start Azure server, run as: 
+#
+# sudo -u $USER-NAME az-start.sh resource-group host-name
+
+# set -e
+
+res_group="$1"
+srv_name="$2"
+
+if [ -z "$srv_name" ] || [ -z "$res_group" ] ;
+then
+  echo "ERROR: invalid (empty) server name or resource group: $srv_name $res_group"
+  exit 1
+fi
+
+# login
+
+az login --identity
+status=$?
+
+if [ $status -ne 0 ];
+then
+  echo "ERROR $status from az login at start of: $res_group $srv_name"
+  exit $status
+fi
+
+# Azure VM start 
+
+az vm start -g "$res_group" -n "$srv_name"
+status=$?
+
+if [ $status -ne 0 ];
+then
+  echo "ERROR $status at: az vm start -g $res_group -n $srv_name"
+  exit $status
+fi
+
+# wait until MPI is ready
+
+for i in 1 2 3 4 5; do
+
+  sleep 10
+
+  echo "[$i] mpirun -n 1 -H $srv_name hostname"
+
+  mpirun -n 1 -H $srv_name hostname
+  status=$?
+
+  if [ $status -eq 0 ] ; then break; fi
+done
+
+if [ $status -ne 0 ];
+then
+  echo "ERROR $status from MPI at start of: $srv_name"
+  exit $status
+fi
+
+echo "Start OK: $srv_name"
+```
+
+```bash
+#!/bin/bash
+#
+# stop Azure server, run as: 
+#
+# sudo -u $USER-NAME az-stop.sh resource-group host-name
+
+# set -e
+
+res_group="$1"
+srv_name="$2"
+
+if [ -z "$srv_name" ] || [ -z "$res_group" ] ;
+then
+  echo "ERROR: invalid (empty) server name or resource group: $srv_name $res_group"
+  exit 1
+fi
+
+# login
+
+az login --identity
+status=$?
+
+if [ $status -ne 0 ];
+then
+  echo "ERROR $status from az login at start of: $res_group $srv_name"
+  exit $status
+fi
+
+# Azure VM stop
+
+for i in 1 2 3 4; do
+
+  az vm deallocate -g "$res_group" -n "$srv_name"
+
+  if [ $status -eq 0 ] ; then break; fi
+
+  sleep 10
+done
+
+if [ $status -ne 0 ];
+then
+  echo "ERROR $status at stop of: $srv_name"
+  exit $status
+fi
+
+echo "Stop OK: $srv_name"
+```
+
+
