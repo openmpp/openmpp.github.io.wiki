@@ -93,14 +93,15 @@ This section describes how to use a model once built.
 
 [[back to contents]](#contents)
 
-### Model API
+### Model API and run models in cloud
 
 The model API provides programmatic access to scenario management, model inputs, model runs, and model outputs.
 It is implemented by the OpenM++ `oms` web service, which uses standard JSON to communicate with a controlling application.
 The worked examples in [Model scripting](#model-scripting) provide practical illustrations of how to use the model API and the `oms` service to automate an analysis.
 Incidentally, the browser-based [OpenM++ user interface](Ompp-UI-User-Interface) uses the model API and the `oms` service for all model-specific operations.
+It is also possible to create workspace for model users in cloud using `oms` web-service.
 
-* [Oms: openM++ web-service](Oms-web-service)
+* [Oms: openM++ web-service and cloud](Oms-web-service)
 * [Oms: openM++ web-service API](Oms-web-service-API)
 * [Oms: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
 * [Documentation and source code: Go library and tools&#8599;](https://godoc.org/github.com/openmpp/go)

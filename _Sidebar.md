@@ -38,9 +38,9 @@
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
-#### How to Use OpenM++ from other software: JSON web-service and Go
+#### OpenM++ web-service: API and cloud setup
 
-* [Oms: openM++ web-service](Oms-web-service)
+* [Oms: openM++ web-service and cloud](Oms-web-service)
 * [Oms: openM++ web-service API](Oms-web-service-API)
 * [Oms: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
 

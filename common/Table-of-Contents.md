@@ -42,7 +42,7 @@
     * [File-based Parameter Values](File-based-Parameter-Values)
     * [ini File Format](ini-File-Format)
 * [Model API](Home#model-api)
-    * [Oms: openM++ web-service](Oms-web-service)
+    * [Oms: openM++ web-service and cloud](Oms-web-service)
     * [Oms: openM++ web-service API](Oms-web-service-API)
     * [Oms: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
     * [Documentation and source code: Go library and tools&#8599;](https://godoc.org/github.com/openmpp/go)
