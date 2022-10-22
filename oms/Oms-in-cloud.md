@@ -1,7 +1,4 @@
-OpenM++ web-service (oms) is a JSON web-service written in Go and used from openM++ UI JavaScript.
-Oms also can provide basic computational resources management:
-* manage model runs queue if your computational resources (CPU and memory) are limited
-* automatically start and stop cloud servers to reduce your cloud bill
+OpenM++ web-service (oms) can provide basic computational resources management for your local computer or cluster of servers on local network or in cloud. It can manage model runs queue if your computational resources (CPU and memory) are limited and also can automatically start and stop cloud servers.
 
 Examples below assuming you are familiar with basics of [Oms: openM++ web-service](Oms-web-service).
 
