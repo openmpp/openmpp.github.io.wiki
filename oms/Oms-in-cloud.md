@@ -107,8 +107,8 @@ HostLine = @-HOST-@ slots=@-CORES-@
 ; HostLine = @-HOST-@:@-CORES-@
 ```
 
-Oms create MPI `hostfile` with back-end servers assignment for particular model run.
-In order to use that `hostfile` you may want to modify model run template(s) in openM++ `etc/` directory.
+Based on `job.ini` above oms will create MPI `hostfile` with back-end servers assignment for each particular model run.
+In order to use that `hostfile` you should modify model run template(s) in openM++ `etc/` directory.
 For example on Linux with openMPI:
 ```
 {{/*
@@ -163,7 +163,7 @@ none
 
 *Note: If you are using OpenMPI then it is a good idea to have `--oversubscribe --bind-to none` as above in order to avoid MPI models run failure or performance degradation.*
 
-If you are using Microsoft MPI on Windows servers then modify `etc` model template file(s) to have it similar to:
+If you are using Microsoft MPI on Windows servers then modify `etc\` model template file(s) to have it similar to:
 ```
 {{/*
 oms web-service:
@@ -223,7 +223,7 @@ For example, if you want to have two users: Alice and Bob who are running models
 bin/oms -l localhost:4050 -oms.RootDir alice -oms.Name alice -ini oms.ini
 bin/oms -l localhost:4060 -oms.RootDir bob   -oms.Name bob   -ini oms.ini
 ```
-Content of `oms.ini`:
+where content of `oms.ini` is:
 ```
 [oms]
 JobDir        = ../job
@@ -273,7 +273,7 @@ Above assume following directory structure:
 ```
 You don't have to follow that directory structure, it is flexible and can be customized through `oms` run options.
 
-**Job directory must be in a SHARED location and accessible to all users who are using the same queue and the same computational resources (servers, nodes, clusters).**
+**IMPORTANT: Job directory must be in a SHARED location and accessible to all users who are using the same queue and the same computational resources (servers, nodes, clusters).**
 
 You don't need to create OS users, e.g. Alice and Bob does not need a login accounts on your server (cloud, Active Directory, etc.). All you need is to setup some authentication mechanism and reverse proxy which would allow Alice to access `localhost:4050` and Bob `localhost:4060` on your front-end. Actual OS user can have any name, e.g. `oms`:
 ```bash
@@ -638,29 +638,28 @@ echo "Stop OK: $srv_name"
 
 **Security consideration:**
 
-I am describing most simple but least secure configuration in that wiki.
-For your production environment you may want to:
+In wiki I am describing the most simple but least secure configuration, for your production environment you may want to:
 * use a separate web front-end server, separate `oms` control server with firewall in between
 * never use front-end web-server OS user as `oms` control server OS user
-* do not use the same OS user, like `oms` in example above, but create different for each of your users
+* do not use the same OS user, like `oms`, but create a different for each of your model users, like Alice and Bob in example above.
 
 Of course web front-end UI of your production environment must be protected by `https://` with proper authentication and authorization.
 All that is out of scope of our wiki, please consult your organization security guidelines for it.
 
 Also I am not describing here how to configure web-servers, how to create reverse proxy, install SSL certificates, etc.
-There are a lot of great materials on those subjects around, just please think about security of your configuration in first place.
+There are a lot of great materials on those topics around, just please think about security in a first place.
 
 Cloud examples here assume Debian or Ubuntu Linux servers setup, you can use it for RedHat Linux with minimal adjustment.
-OpenM++ do support Microsoft Windows clusters, but configuring it more complex task and out of scope for that wiki.
+OpenM++ do support Microsoft Windows clusters, but configuring it is a more complex task and out of scope for that wiki.
 
 Our simple cluster consist of from-end web-UI server with host name `dm` and multiple back-end computational servers: `dc1, dc2,...`.
 
 **Front-end server OS setup** 
 
 Front-end `dm` server must have some web-server installed, Apache or nginx for example, static IP and DNS records for your domain.
-We will create two disks on `dm`: boot disk and SSD data disk where all users data and models are stored.
 
 Choose Debian-11, Ubuntu 22.04 or RedHat 9 (Rocky, AlmaLinux) as your base system and create `dm` cloud virtual machine, at least 4 cores recommended.
+We will create two disks on `dm`: boot disk and fast SSD data disk where all users data and models are stored.
 
 Set timezone, install openMPI and (optional) SQLite:
 ```bash
@@ -717,7 +716,7 @@ systemctl status nfs-kernel-server
 ```
 
 Create 'oms' service account, login disabled.
-I am using 1108 as user id and group id, but it is an example only, there are no special meaning:
+I am using 1108 as user id and group id, but it is an example only and 1108 have no special meaning:
 ```bash
 export OMS_UID=1108
 export OMS_GID=1108
@@ -768,7 +767,7 @@ chmod 644 .ssh/authorized_keys
 
 exit    # logout from 'oms' user
 
-# check ssh for oms user, it should work without any prompts, any Yes/No questions:
+# check ssh for oms user, it should work without any prompts, without any Yes/No questions:
 
 sudo -u oms ssh dm
 ```
@@ -779,7 +778,7 @@ sudo -u oms mpirun hostname
 sudo -u oms mpirun -H dm hostname
 ```
 
-Done with `dm` server OS setup, reboot it and start `dc1, dc2,...` back-end servers setup.
+Done with `dm` server OS setup, reboot it and start `dc1, dc2,...` creating back-end servers.
 
 **Back-end computational servers setup**
 
@@ -787,7 +786,7 @@ I am describing it for `dc1`, assuming you will create base image from it and us
 On Azure it is make sense to create virtual machine scale set instead of individual servers.
 
 Choose Debian-11, Ubuntu 22.04 or RedHat 9 (Rocky, AlmaLinux) as your base system and create `dc1` cloud virtual machine, at least 16 cores recommended.
-It does require a fast SSD, it can be regular small HDD because there are no model data stored in back-end, it is only OS boot disk, nothing else.
+It does not require a fast SSD, use regular small HDD because there are no model data stored in back-end, it is only OS boot disk, nothing else.
 Back-end servers should not be visible from the internet, it should be visible only from front-end `dm` server.
 
 Set timezone and install openMPI::
@@ -843,7 +842,7 @@ sudo adduser --no-create-home --home /mirror/home/oms --disabled-password --geco
 sudo -u oms -- ls -la /mirror/home/oms/.ssh/
 ```
 
-Optional: if you are using Azure virtual machine sacle set then cloud.init config can be:
+Optional: if you are using Azure virtual machine scale set then cloud.init config can be:
 ```
 #cloud-config
 #
@@ -859,14 +858,14 @@ sudo -u oms mpirun -H dc1 hostname
 sudo -u oms mpirun -H dm hostname
 ```
 
-Done with `dc1` OS setup, clone it for all your back-end servers.
+Done with `dc1` OS setup, clone it for all other back-end servers.
 After you created all back-end servers check openMPI from entire cluster, for example:
 ```bash
 sudo -u oms mpirun -H dm,dc1,dc2,dc3,dc4,dc5,dc6,dc7,dc8,dc9,dc10 hostname
 ```
 
-Now you can create standard openM++ directory structure at `/mirror/data/`, copy models and create user directories, as it is described for "users"  Alice and Bob above.
-Bob and Alice are your model users, they don't have to have OS login, user `oms` with disabled login is used to run the models on behalf of Alice and Bob.
+Now login back to your `dm` front-end and create standard openM++ directory structure at `/mirror/data/`, copy models, create user directories as it is described for "users" Alice and Bob above.
+Bob and Alice are your model users, they should not have OS login, user `oms` with disabled login is used to run the models on behalf of Alice and Bob.
 I would also recommend to have at least one "user" for your own tests, to verify system status and test and run the models when you publish it.
 For that I am usually creating "user" `test`.
 ```
@@ -903,5 +902,5 @@ For that I am usually creating "user" `test`.
             -> .... user test subdirectories here
 ```
 
-Above there is also `oms/` directory with `init.d` files to restart `oms` on front-end server reboot.
+Above there is also `oms/` directory with `init.d` files to restart `oms` when front-end `dm` server is rebooted.
 You can find examples of it at [our GitHub&#8599;](https://github.com/openmpp/other).
