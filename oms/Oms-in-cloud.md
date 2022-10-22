@@ -3,7 +3,7 @@ Oms also can provide basic computational resources management:
 * manage model runs queue if your computational resources (CPU and memory) are limited
 * automatically start and stop cloud servers to reduce your cloud bill
 
-Examples below assuming you are familiar with basic [Oms: openM++ web-service](Oms-web-service) configuration.
+Examples below assuming you are familiar with basics of [Oms: openM++ web-service](Oms-web-service).
 
 If you want to have model runs queue, or using openM++ in cloud and want automatically scale up and down cloud resources,
 e.g. start and stop virtual machines for model runs then start `oms` with job control option:
@@ -110,7 +110,7 @@ HostLine = @-HOST-@ slots=@-CORES-@
 ; HostLine = @-HOST-@:@-CORES-@
 ```
 
-Oms create MPI `hostfile` with back-end servers assigment for particular model run.
+Oms create MPI `hostfile` with back-end servers assignment for particular model run.
 In order to use that `hostfile` you may want to modify model run template(s) in openM++ `etc/` directory.
 For example on Linux with openMPI:
 ```
@@ -166,7 +166,7 @@ none
 
 *Note: If you are using OpenMPI then it is a good idea to have `--oversubscribe --bind-to none` as above in order to avoid MPI models run failure or performance degradation.*
 
-If you are using Microsoft MPI on Windows srevers then modify `etc` model template file(s) to have it similar to:
+If you are using Microsoft MPI on Windows servers then modify `etc` model template file(s) to have it similar to:
 ```
 {{/*
 oms web-service:
@@ -291,7 +291,7 @@ You are using public cloud and want to pay only for actual usage of back end ser
 * server(s) must be started automatically when user (Alice or Bob) want to run the model;
 * server(s) must stop after model run completed to reduce cloud cost
 
-Scripts below are also avaliable at [our GitHub&#8599;](https://github.com/openmpp/other)
+Scripts below are also available at [our GitHub&#8599;](https://github.com/openmpp/other)
 
 ```
 [Common]
@@ -474,7 +474,7 @@ You are using public cloud and want to pay only for actual usage of back end ser
 * server(s) must be started automatically when user (Alice or Bob) want to run the model;
 * server(s) must stop after model run completed to reduce cloud cost
 
-Scripts below are also avaliable at [our GitHub&#8599;](https://github.com/openmpp/other)
+Scripts below are also available at [our GitHub&#8599;](https://github.com/openmpp/other)
 
 ```
 [Common]
@@ -654,9 +654,9 @@ Also I am not describing here how to configure web-servers, how to create revers
 There are a lot of great materials on those subjects around, just please think about security of your configuration in first place.
 
 Cloud examples here assume Debian or Ubuntu Linux servers setup, you can use it for RedHat Linux with minimal adjustment.
-OpenM++ do support Micosoft Windows clusters, but configuring it more complicex task and out of scope for that wiki.
+OpenM++ do support Microsoft Windows clusters, but configuring it more complex task and out of scope for that wiki.
 
-Our simple cluster consits of fron-end web-UI server with host name `dm` and multiple back-end computational servers: `dc1, dc2,...`.
+Our simple cluster consist of from-end web-UI server with host name `dm` and multiple back-end computational servers: `dc1, dc2,...`.
 
 **Front-end server OS setup** 
 
@@ -720,7 +720,7 @@ systemctl status nfs-kernel-server
 ```
 
 Create 'oms' service account, login disabled.
-I am using 1108 as user id and group id, but it is an example only, there are no special meanining:
+I am using 1108 as user id and group id, but it is an example only, there are no special meaning:
 ```bash
 export OMS_UID=1108
 export OMS_GID=1108
@@ -846,7 +846,7 @@ sudo adduser --no-create-home --home /mirror/home/oms --disabled-password --geco
 sudo -u oms -- ls -la /mirror/home/oms/.ssh/
 ```
 
-Optional: if you are using Azure virtual machine sacle set then cloud.init config cann be:
+Optional: if you are using Azure virtual machine sacle set then cloud.init config can be:
 ```
 #cloud-config
 #
