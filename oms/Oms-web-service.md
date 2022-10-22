@@ -424,5 +424,4 @@ Following directory structure expected:
                jobs.queue.paused  -> if such file exists then jobs queue is paused
 ```
 
-Please visit following page to find out how to use [oms in cloud and manage model runs queue](Oms-in-cloud)
-
+Please visit following page to find out how to use [oms in cloud and manage model runs queue](Oms-in-cloud).
