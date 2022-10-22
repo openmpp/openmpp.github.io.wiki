@@ -101,9 +101,10 @@ The worked examples in [Model scripting](#model-scripting) provide practical ill
 Incidentally, the browser-based [OpenM++ user interface](Ompp-UI-User-Interface) uses the model API and the `oms` service for all model-specific operations.
 It is also possible to create workspace for model users in cloud using `oms` web-service.
 
-* [Oms: openM++ web-service and cloud](Oms-web-service)
+* [Oms: openM++ web-service](Oms-web-service)
 * [Oms: openM++ web-service API](Oms-web-service-API)
 * [Oms: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
+* [Oms: Cloud and model runs queue](Oms-in-cloud)
 * [Documentation and source code: Go library and tools&#8599;](https://godoc.org/github.com/openmpp/go)
 
 [[back to contents]](#contents)
