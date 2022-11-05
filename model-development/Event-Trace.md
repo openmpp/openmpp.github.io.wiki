@@ -1078,6 +1078,14 @@ If this is not a concern, for example the model generates a synthetic population
 options event_trace_warning = off;
 ``` 
 
+Some entity attributes are created by the OpenM++ compiler to implement model functionality.
+For example, if an entity table has a filter, an identity attribute is created to implement it.
+These internal generated attributes are normally hidden but they can be made visible by the following statement:
+
+```cpp
+options all_attributes_visible = on;
+```
+
 An event trace message can only be produced by an active entity.
 Event trace messages are not produced before the entity enters the simulation or after the entity exits the simulation.
 
