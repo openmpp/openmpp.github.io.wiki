@@ -1072,7 +1072,6 @@ A model built with event trace will also output the following warning to the log
  Warning : model can expose microdata at run-time with event_trace = on
 ```
 
-to alert that microdata may be exposed in model outputs.
 If this is not a concern, for example the model generates a synthetic population, this warning can be disabled by the following statement:
 
 ```cpp
