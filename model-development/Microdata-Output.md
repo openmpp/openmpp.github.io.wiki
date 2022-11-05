@@ -28,12 +28,6 @@ Build the Release version of RiskPaths.
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
 
-The OpenM++ compiler will output the following warning, which is expected.
-
-```text
-
-```
-
 In the same folder as the RiskPaths executable there may already be a copy of the default model `ini` file `RiskPaths.ini`.
 If not create it using your IDE or a text editor such as Notepad.
 
@@ -48,6 +42,13 @@ SimulationCases = 5
 
 [Microdata]
 ReportStyle = readable
+```
+
+
+The model log will contain the following warning, which is expected.
+
+```text
+Warning : model can expose microdata at run-time with output_microdata = on
 ```
 
 [[back to topic contents]](#topic-contents)
