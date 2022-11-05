@@ -1066,6 +1066,19 @@ A model built with event trace will output the following warning to the log when
 Warning : possible performance impact - model built with event_trace = on
 ```
 
+A model built with event trace will also output the following warning to the log whenever it is run:
+
+```
+ Warning : model can expose microdata at run-time with event_trace = on
+```
+
+to alert that microdata may be exposed in model outputs.
+If this is not a concern, for example the model generates a synthetic population, this warning can be disabled by the following statement:
+
+```cpp
+options event_trace_warning = off;
+``` 
+
 An event trace message can only be produced by an active entity.
 Event trace messages are not produced before the entity enters the simulation or after the entity exits the simulation.
 
