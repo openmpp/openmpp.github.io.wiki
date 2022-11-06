@@ -57,6 +57,9 @@ Build the Release version of RiskPaths.
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
 
+[[back to quick start]](#quick-start)  
+[[back to topic contents]](#topic-contents)
+
 #### 2. Modify model `ini` file with microdata output options
 
 In the same folder as the RiskPaths executable there may already be a copy of the default model `ini` file `RiskPaths.ini`.
