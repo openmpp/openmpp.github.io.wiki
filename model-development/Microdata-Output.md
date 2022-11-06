@@ -1,22 +1,51 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Microdata Output**
 
-This topic is a WIP describing OpenM++ functionality which has not yet been released.
+This topic describes model microdata output from a model developer perspective.
 
 #### Related topics
 * [Model Code](model-code)
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Quick start](#quick-start) How to build and run a model with event trace capability
+* [Quick start](#quick-start) How to build and run a model with microdata output capability
 * [General information](#general-information) General information
 
 ### Introduction and outline
 
-To follow.
+A model with microdata output enabled can output values of entity attributes during a run for later use.
+
+Microdata output is controlled by run-time settings, build-time settings, and model code.
+
+Run-time settings specify which attributes (if any) are output during the run.
+All attributes are available for selection at run-time without rebuilding the model.
+
+Build-time settings determine whether a model can output microdata or not.
+Model code together with build-time settings determine when microdata output occurs during the simulation of an entity.
+
+Microdata output is normally written to the model database.
+After a run completes, the OpenM++ `dbcopy` utility can extract microdata from the model database for downstream processing.
+A future OpenM++ utility will allow direct tabulation of microdata in the model database,
+including micro-level comparison operations between runs.
+
+A build-time setting causes model microdata to be output in `csv` format to the run trace file instead of to the run database.
+This setting is targeted to model developers and is used in examples in this topic.
+
+[Quick Start](#quick-start) shows how to build a model with microdata output capability and how to enable that capability in a model run.
+[General Information](#general-information) about microdata output.
 
 [[back to topic contents]](#topic-contents)
 
 ### Quick start
+
+This subtopic contains the following sections.
+
+* [1. Build model with microdata output capability](#1-build-model-with-microdata-output-capability) 
+* [2. Create model `ini` file with microdata output options](#2-modify-model-ini-file-with-microdata-output-options) 
+* [3. Run model using microdata output](#3-run-model-using-microdata-output) 
+
+[[back to topic contents]](#topic-contents)
+
+#### 1. Build model with event trace capability
 
 Add the following statement to the model source code file `RiskPaths/code/ompp_framework.ompp`:
 
@@ -41,9 +70,32 @@ TraceToFile = true
 SimulationCases = 5
 
 [Microdata]
-ReportStyle = readable
+Person = case_seed, age, union_status
 ```
 
+[[back to quick start]](#quick-start)  
+[[back to topic contents]](#topic-contents)
+
+#### 3. Run model using event trace
+
+Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option.
+
+```
+RiskPaths -ini RiskPaths.ini -OpenM.IniAnyKey true
+```
+
+In Windows you can run the Release version of RiskPaths from inside Visual Studio as follows:  
+* `Solution Configurations` to `Release`  and `Solution Platforms` to `x64`   
+* `Project Properties > Configuration Properties > Debugging > Command Arguments` to  
+`-ini RiskPaths.ini -OpenM.IniAnyKey true`  
+* `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
+* To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
+
+After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
+
+```
+Under construction
+```
 
 The model log will contain the following warning, which is expected.
 
@@ -51,6 +103,7 @@ The model log will contain the following warning, which is expected.
 Warning : model can expose microdata at run-time with output_microdata = on
 ```
 
+[[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
 ### General information
