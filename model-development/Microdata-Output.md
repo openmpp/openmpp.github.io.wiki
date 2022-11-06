@@ -45,7 +45,7 @@ This subtopic contains the following sections.
 
 [[back to topic contents]](#topic-contents)
 
-#### 1. Build model with event trace capability
+#### 1. Build model with microdata output capability
 
 Add the following statement to the model source code file `RiskPaths/code/ompp_framework.ompp`:
 
@@ -56,6 +56,8 @@ options microdata_output = on;
 Build the Release version of RiskPaths.  
 In Windows, the model executable will be `RiskPaths/ompp/bin/RiskPaths.exe`.  
 In Linux, the model executable will be `RiskPaths/ompp-linux/bin/RiskPaths`.  
+
+#### 2. Modify model `ini` file with microdata output options
 
 In the same folder as the RiskPaths executable there may already be a copy of the default model `ini` file `RiskPaths.ini`.
 If not create it using your IDE or a text editor such as Notepad.
@@ -76,7 +78,7 @@ Person = case_seed, age, union_status
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-#### 3. Run model using event trace
+#### 3. Run model using microdata output
 
 Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option.
 
