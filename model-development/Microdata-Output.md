@@ -1,6 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Microdata Output**
 
 This topic describes model microdata output from a model developer perspective.
+Please note that this is a WIP and that some aspects of microdata output are may be incomplete at this time.
 
 #### Related topics
 * [Model Code](model-code)
@@ -16,16 +17,15 @@ A model with microdata output enabled can output values of entity attributes dur
 
 Microdata output is controlled by run-time settings, build-time settings, and model code.
 
-Run-time settings specify which attributes (if any) are output during the run.
-All attributes are available for selection at run-time without rebuilding the model.
+Run-time settings specify which attributes (if any) are output during a run.
+If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.
 
-Build-time settings determine whether a model can output microdata or not.
+Build-time settings enable a model to output microdata.
 Model code together with build-time settings determine when microdata output occurs during the simulation of an entity.
 
 Microdata output is normally written to the model database.
 After a run completes, the OpenM++ `dbcopy` utility can extract microdata from the model database for downstream processing.
-A future OpenM++ utility will allow direct tabulation of microdata in the model database,
-including micro-level comparison operations between runs.
+Future OpenM++ functionality will allow tabulation of run microdata previously saved in the model database, including micro-level comparison operations between runs.
 
 A build-time setting causes model microdata to be output in `csv` format to the run trace file instead of to the run database.
 This setting is targeted to model developers and is used in examples in this topic.
