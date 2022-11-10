@@ -22,16 +22,16 @@ If a model is enabled for microdata output by build-time settings, all attribute
 
 Build-time settings enable microdata output capability and can specify when microdata is written during the entity life cycle (enter, exit, event).
 
-Optionally, model code can write microdata explicitly by calling the `write_microdata()` function, or by hooking  it to an existing entity function, e.g. the implementation function of a specific event. 
+Optionally, model code can write microdata explicitly by calling the `write_microdata()` function, or by hooking `write_microdata` to an existing entity function in model code, e.g. the implementation function of a specific event. 
 
 Microdata can be written to the model database.
 After a run completes, the OpenM++ `dbcopy` utility can be used to extract run microdata for downstream processing.
 Future OpenM++ functionality will allow tabulation of run microdata in the model database, including micro-level comparison operations between runs.
 
-Microdata can also be written in CSV format to the run trace file.
+Microdata can also be written in CSV format to the run trace file.  The examples in this topic use CSV format.
 
 [Quick Start](#quick-start) shows how to build a model with microdata output capability and how to enable that capability in a model run.
-[General Information](#general-information) contains infomration not covered in other sub-topics.
+[General Information](#general-information) contains information not covered in other sub-topics.
 
 [[back to topic contents]](#topic-contents)
 
