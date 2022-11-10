@@ -1,7 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Microdata Output**
 
-This topic describes model microdata output from a model developer perspective.
-Please note that this is a WIP and that some aspects of microdata output may be incomplete at this time.
+Microdata output allows a model to output values of entity attributes during a run for later use.
+This topic describes microdata output from a model developer perspective.
 
 #### Related topics
 * [Model Code](model-code)
@@ -20,18 +20,18 @@ Microdata output is controlled by run-time settings, build-time settings, and mo
 Run-time settings specify which attributes (if any) are output during a run.
 If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.
 
-Build-time settings enable a model to output microdata.
-Model code together with build-time settings determine when microdata output occurs during the simulation of an entity.
+Build-time settings enable microdata output capability and can specify when microdata is written during the entity life cycle (enter, exit, event).
 
-Microdata output is normally written to the model database.
-After a run completes, the OpenM++ `dbcopy` utility can extract microdata from the model database for downstream processing.
-Future OpenM++ functionality will allow tabulation of run microdata previously saved in the model database, including micro-level comparison operations between runs.
+Optionally, model code can write microdata explicitly by calling the `write_microdata()` function, or by hooking  it to an existing entity function, e.g. the implementation function of a specific event. 
 
-A build-time setting allows model microdata to be output in `csv` format to the run trace file.
-This setting is targeted to model developers and is used in examples in this topic.
+Microdata can be written to the model database.
+After a run completes, the OpenM++ `dbcopy` utility can be used to extract run microdata for downstream processing.
+Future OpenM++ functionality will allow tabulation of run microdata in the model database, including micro-level comparison operations between runs.
+
+Microdata can also be written in CSV format to the run trace file.
 
 [Quick Start](#quick-start) shows how to build a model with microdata output capability and how to enable that capability in a model run.
-[General Information](#general-information) about microdata output.
+[General Information](#general-information) contains infomration not covered in other sub-topics.
 
 [[back to topic contents]](#topic-contents)
 
