@@ -10,6 +10,10 @@ This topic describes microdata output from a model developer perspective.
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with microdata output capability
 * [General information](#general-information) General information
+* [Run-time settings](#run-time-settings) Run-time settings
+* [Build-time settings](#build-time-settings) Build-time settings
+* [Model Code](#model-code) Controlling microdata output from model code
+* [Microdata key](#microdata-key) Setting the microdata key
 
 ### Introduction and outline
 
@@ -136,6 +140,30 @@ These internal generated attributes are normally hidden but they can be made vis
 ```cpp
 options all_attributes_visible = on;
 ```
+
+[[back to topic contents]](#topic-contents)
+
+### Run-time settings
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Build-time settings
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Model code
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Microdata key
+
+Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
