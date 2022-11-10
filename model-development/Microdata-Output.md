@@ -9,10 +9,10 @@ This topic describes microdata output from a model developer perspective.
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with microdata output capability
-* [General information](#general-information) General information
+* [Enabling microdata output](#enabling-microdata-output) How to build a model with microdata output capability
 * [Run-time settings](#run-time-settings) Run-time settings
 * [Build-time settings](#build-time-settings) Build-time settings
-* [Model Code](#model-code) Controlling microdata output from model code
+* [Model code](#model-code) Controlling microdata output from model code
 * [Microdata key](#microdata-key) Setting the microdata key
 
 ### Introduction and outline
@@ -21,12 +21,12 @@ A model with microdata output enabled can output values of entity attributes dur
 
 Microdata output is controlled by run-time settings, build-time settings, and model code.
 
-Run-time settings specify which attributes (if any) are output during a run.
+[Run-time settings](#run-time-settings) specify which attributes (if any) are output during a run.
 If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.
 
-Build-time settings enable microdata output capability and can specify when microdata is written during the entity life cycle (enter, exit, event).
+[Build-time settings](#build-time-settings) are statements in model code which enable a model to output microdata and can specify when microdata is written during the entity life cycle (enter, exit, event).
 
-Optionally, model code can write microdata explicitly by calling the `write_microdata()` function, or by hooking `write_microdata` to an existing entity function in model code, e.g. the implementation function of a specific event. 
+Optionally, [model code](#model-code) can write microdata explicitly by calling the `write_microdata()` function, or by hooking `write_microdata` to an existing entity function in model code such as the implementation function of a specific event.
 
 Microdata can be written to the model database.
 After a run completes, the OpenM++ `dbcopy` utility can be used to extract run microdata for downstream processing.
@@ -119,7 +119,7 @@ Warning : model can expose microdata at run-time with output_microdata = on
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-### General information
+### Enabling microdata output
 
 A model built with microdata output enabled will output the following warning to the log whenever it is run:
 
