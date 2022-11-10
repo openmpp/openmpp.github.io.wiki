@@ -1,7 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Microdata Output**
 
 This topic describes model microdata output from a model developer perspective.
-Please note that this is a WIP and that some aspects of microdata output are may be incomplete at this time.
+Please note that this is a WIP and that some aspects of microdata output may be incomplete at this time.
 
 #### Related topics
 * [Model Code](model-code)
@@ -27,7 +27,7 @@ Microdata output is normally written to the model database.
 After a run completes, the OpenM++ `dbcopy` utility can extract microdata from the model database for downstream processing.
 Future OpenM++ functionality will allow tabulation of run microdata previously saved in the model database, including micro-level comparison operations between runs.
 
-A build-time setting causes model microdata to be output in `csv` format to the run trace file instead of to the run database.
+A build-time setting allows model microdata to be output in `csv` format to the run trace file.
 This setting is targeted to model developers and is used in examples in this topic.
 
 [Quick Start](#quick-start) shows how to build a model with microdata output capability and how to enable that capability in a model run.
@@ -51,6 +51,7 @@ Add the following statement to the model source code file `RiskPaths/code/ompp_f
 
 ```cpp
 options microdata_output = on;
+options microdata_write_on_exit = on;
 ```
 
 Build the Release version of RiskPaths.  
@@ -72,34 +73,36 @@ Edit `RiskPaths.ini` to have the following content:
 TraceToFile = true
 
 [Parameter]
-SimulationCases = 5
+SimulationCases = 1
 
 [Microdata]
-Person = case_seed, age, union_status
-```
+ToCsv = yes
+ToDB = no
+Person = time, union_status, parity_status```
 
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
 #### 3. Run model using microdata output
 
-Launch the model in its `bin` directory using the `ini` file created in the previous step, being sure to also specify the `OpenM.IniAnyKey` option.
+Launch the model in its `bin` directory using the `ini` file created in the previous step.
 
 ```
-RiskPaths -ini RiskPaths.ini -OpenM.IniAnyKey true
+RiskPaths -ini RiskPaths.ini
 ```
 
 In Windows you can run the Release version of RiskPaths from inside Visual Studio as follows:  
 * `Solution Configurations` to `Release`  and `Solution Platforms` to `x64`   
 * `Project Properties > Configuration Properties > Debugging > Command Arguments` to  
-`-ini RiskPaths.ini -OpenM.IniAnyKey true`  
+`-ini RiskPaths.ini`  
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
 After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
 
 ```
-Under construction
+key,parity_status,time,union_status
+1,1,100,2
 ```
 
 The model log will contain the following warning, which is expected.
@@ -119,7 +122,7 @@ A model built with microdata output enabled will output the following warning to
  Warning : model can expose microdata at run-time with microdata_output = on
 ```
 
-If this is not a concern, for example the model generates a synthetic population, this warning can be disabled by the following statement:
+If this is not a concern, for example if the model generates entities synthetically, this warning can be disabled by the following statement:
 
 ```cpp
 options microdata_output_warning = off;
