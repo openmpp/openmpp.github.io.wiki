@@ -106,6 +106,7 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
 
 key|age|union_status|parity_status
+---|---|------------|-------------
 1|100|2|1
 
 
