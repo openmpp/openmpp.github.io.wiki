@@ -8,8 +8,8 @@ This topic describes microdata output from a model developer perspective.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Quick start](#quick-start) How to build and run a model with microdata output capability
-* [Enabling microdata output](#enabling-microdata-output) How to build a model with microdata output capability
+* [Quick start](#quick-start) Step by step instructions to build and run a model with microdata output
+* [Enabling microdata output](#enabling-microdata-output) 
 * [Run-time settings](#run-time-settings) Run-time settings
 * [Build-time settings](#build-time-settings) Build-time settings
 * [Model code](#model-code) Controlling microdata output from model code
@@ -82,7 +82,7 @@ SimulationCases = 1
 [Microdata]
 ToCsv = yes
 ToDB = no
-Person = time, union_status, parity_status
+Person = age, union_status, parity_status
 ```
 
 [[back to quick start]](#quick-start)  
@@ -105,9 +105,13 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 
 After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
 
+key|age|union_status|parity_status
+1|100|2|1
+
+
 ```
-key,parity_status,time,union_status
-1,1,100,2
+key,time,union_status,parity_status
+1,100,2,1
 ```
 
 The model log will contain the following warning, which is expected.
