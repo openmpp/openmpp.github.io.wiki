@@ -151,8 +151,8 @@ Note : model is weight-enabled and microdata-enabled, include entity_weight in M
 
 as a reminder that the attribute `entity_weight` needs to be included in microdata output for downstream weighted tabulation.
 
-Some internal entity attributes may be created by the OpenM++ compiler.
-For example, an identity attribute is created to implement a filter of an entity table.
+Some internal entity attributes are created by the OpenM++ compiler.
+For example, teh compiler creates an identity attribute to implement the filter of an entity table.
 These internal entity attributes are normally hidden.
 They can be made visible, including as microdata, using the following statement:
 
@@ -174,7 +174,7 @@ The attributes written ...
 Build-time options determine when microdata is written during the simulation of each entity.  The available options are:
 
 Option|Default|Description
-------|-----------
+------|-------|----------
 `microdata_write_on_enter`|`off`|microdata is written when the entity enters the simulation, before any event occurs in the entity.
 `microdata_write_on_exit`|`off`|microdata is written when the entity exits the simulation.
 `microdata_write_on_event`|`off`|microdata is written after each event in the entity.
