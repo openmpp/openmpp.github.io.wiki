@@ -125,7 +125,7 @@ Warning : model can expose microdata at run-time with output_microdata = on
 
 ### Enabling microdata output
 
-A model is capable of outputing microdata if model code contains the following statement:
+A model is capable of outputing microdata if and only if model code contains the following statement:
 
 ```
 options microdata_output = on;
@@ -143,14 +143,6 @@ If this is not a concern, for example if the model generates entities synthetica
 options microdata_output_warning = off;
 ``` 
 
-Some entity attributes are created by the OpenM++ compiler to implement model functionality.
-For example, if an entity table has a filter, an identity attribute is created to implement it.
-These internal generated attributes are normally hidden but they can be made visible, including as microdata, by the following statement:
-
-```cpp
-options all_attributes_visible = on;
-```
-
 A weight-enabled model which is also microdata-enabled will write the following message to the log when run
 
 ```
@@ -159,6 +151,14 @@ Note : model is weight-enabled and microdata-enabled, include entity_weight in M
 
 as a reminder that the attribute `entity_weight` needs to be included in microdata output for downstream weighted tabulation.
 
+Some internal entity attributes may be created by the OpenM++ compiler.
+For example, an identity attribute is created to implement a filter of an entity table.
+These internal entity attributes are normally hidden.
+They can be made visible, including as microdata, using the following statement:
+
+```cpp
+options all_attributes_visible = on;
+```
 
 [[back to topic contents]](#topic-contents)
 
@@ -171,20 +171,26 @@ The attributes written ...
 
 ### Build-time settings
 
-Build-time settings determine when microdata is written.  The available options are:
+Build-time options determine when microdata is written during the simulation of each entity.  The available options are:
 
-option|Description
+Option|Default|Description
 ------|-----------
-`options microdata_write_on_enter = on;`| microdata is written when an entity enters the simulation, before experiencing any events.
-`options microdata_write_on_exit = on;`| microdata is written when an entity exist the simulation.
-`options microdata_write_on_event = on;`| microdata is written after each event
+`microdata_write_on_enter`|`off`|microdata is written when the entity enters the simulation, before any event occurs in the entity.
+`microdata_write_on_exit`|`off`|microdata is written when the entity exits the simulation.
+`microdata_write_on_event`|`off`|microdata is written after each event in the entity.
 
+These options can be combined.
+If none of these options are `on` no microdata will be written unless [model code](#model-code) does so explicitly.
+
+Note that attributes of an entity can change due to events in other linked entities.
+So, even if all these options are on, some changes in attributes may be absent from microdata output, or not be recorded when they occurred.
+To trace all changes in attributes in a model with interacting entities, use [Event Trace](Event-Trace).
 
 [[back to topic contents]](#topic-contents)
 
 ### Model code
 
-Content to follow.
+Microdata can be written by calling the built-in entity member function `write_microdata()` from model code, either directly or by using a `hook` statement.
 
 [[back to topic contents]](#topic-contents)
 
