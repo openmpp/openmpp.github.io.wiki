@@ -142,7 +142,7 @@ Warning : model can expose microdata at run-time with output_microdata = on
 
 ### Worked example 1
 
-This section extends the [quick start](#quick-start) example to output multiple microdata records for each entity.
+This section continues the [quick start](#quick-start) example to output multiple microdata records for a single entity.
 
 In `ompp_framework.ompp`, change the build-time microdata settings to
 
@@ -167,7 +167,6 @@ and run the model.
 
 Here's the resulting microdata output in `RiskPaths.Person.microdata.csv`:
 
-```
 key|age|union_status|parity_status
 ---|---|------------|-------------
 1|0|0|0
@@ -234,7 +233,7 @@ key|age|union_status|parity_status
 1|100|2|1
 1|100|2|1
 1|100|2|1
-```
+
 
 Some repetitive rows were elided above.
 
