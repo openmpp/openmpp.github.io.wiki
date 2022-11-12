@@ -165,7 +165,7 @@ Person = age, union_status, parity_status
 
 and run the model.
 
-Here's the resulting microdata output in `RiskPaths.Person.microdata.csv`:
+Here's the resulting microdata output in `RiskPaths.Person.microdata.csv`, with some repetitive rows elided.
 
 key|age|union_status|parity_status
 ---|---|------------|-------------
@@ -173,17 +173,7 @@ key|age|union_status|parity_status
 1|1|0|0
 1|2|0|0
 1|3|0|0
-1|4|0|0
-1|5|0|0
-1|6|0|0
-1|7|0|0
-1|8|0|0
-1|9|0|0
-1|10|0|0
-1|11|0|0
-1|12|0|0
-1|13|0|0
-1|14|0|0
+...|...|...|...
 1|15|0|0
 1|16|0|0
 1|17|0|0
@@ -235,7 +225,6 @@ key|age|union_status|parity_status
 1|100|2|1
 
 
-Some repetitive rows were elided above.
 
 
 [[back to topic contents]](#topic-contents)
