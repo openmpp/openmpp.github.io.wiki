@@ -101,7 +101,7 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-After the model runs the trace file `RiskPaths.Person.microdata.csv` should be present in the model `bin` directory and look like this:
+After the model runs the file `RiskPaths.Person.microdata.csv` should be present in the model `bin` directory and look like this:
 
 ```
 key,age,union_status,parity_status
@@ -125,7 +125,7 @@ Warning : model can expose microdata at run-time with output_microdata = on
 
 ### Enabling microdata output
 
-A model enables microdata output using the following build-time statement:
+A model is capable of outputing microdata if model code contains the following statement:
 
 ```
 options microdata_output = on;
@@ -145,13 +145,13 @@ options microdata_output_warning = off;
 
 Some entity attributes are created by the OpenM++ compiler to implement model functionality.
 For example, if an entity table has a filter, an identity attribute is created to implement it.
-These internal generated attributes are normally hidden but they can be made visible by the following statement:
+These internal generated attributes are normally hidden but they can be made visible, including as microdata, by the following statement:
 
 ```cpp
 options all_attributes_visible = on;
 ```
 
-A weight-enabled model which is microdata-enabled will emit the following message when run
+A weight-enabled model which is also microdata-enabled will write the following message to the log when run
 
 ```
 Note : model is weight-enabled and microdata-enabled, include entity_weight in Microdata for downstream weighted operations
@@ -172,7 +172,6 @@ The attributes written ...
 ### Build-time settings
 
 Build-time settings determine when microdata is written.  The available options are:
-
 
 option|Description
 ------|-----------
