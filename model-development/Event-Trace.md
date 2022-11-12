@@ -47,7 +47,7 @@ Please note that the output of the quick start and worked examples shown in this
 
 The worked examples are followed by [general information](#general-information) about event trace.  
 
-This is followed by three subtopics with reference material :  
+This is followed by three subtopics with reference material:  
 [Event trace columns](#event-trace-columns) which describes the meaning of the output columns,  
 [Event trace messages](#event-trace-messages) which describes all possible event trace messages,  
 and [Event trace options](#event-trace-options) which decribes all options to control and filter event trace messages.  

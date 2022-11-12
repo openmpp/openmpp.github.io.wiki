@@ -5,10 +5,14 @@ This topic describes microdata output from a model developer perspective.
 
 #### Related topics
 * [Model Code](model-code)
+* [Event Trace](event-trace)
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Quick start](#quick-start) Step by step instructions to build and run a model with microdata output
+* [Quick start](#quick-start) How to build and run a model with microdata output
+* [Worked example 1](#worked-example-1) Entity lifecycle
+* [Worked example 2](#worked-example-2) 
+* [Worked example 3](#worked-example-3) 
 * [Enabling microdata output](#enabling-microdata-output) 
 * [Run-time settings](#run-time-settings) Run-time settings
 * [Build-time settings](#build-time-settings) Build-time settings
@@ -35,8 +39,11 @@ A future OpenM++ utility will allow tabulation of run microdata in the model dat
 
 The examples in this topic use the `csv` output format.
 
-[Quick Start](#quick-start) shows how to build a model with microdata output capability and how to enable that capability in a model run.
-[General Information](#general-information) contains information not covered in other sub-topics.
+[Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
+
+The quick start is followed by several worked examples with illustrative inputs and outputs using the `RiskPaths` model:  
+
+The worked examples are followed by several subtopics containing reference material:
 
 [[back to topic contents]](#topic-contents)
 
@@ -75,11 +82,10 @@ Edit `RiskPaths.ini` to have the following content:
 
 ```ini
 [Parameter]
-SimulationCases = 1
+SimulationCases = 5
 
 [Microdata]
 ToCsv = yes
-ToDB = no
 Person = age, union_status, parity_status
 ```
 
@@ -101,11 +107,15 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-After the model runs the file `RiskPaths.Person.microdata.csv` should be present in the model `bin` directory and look like this:
+When the model run completes, the file `RiskPaths.Person.microdata.csv` should be present in the model `bin` directory and look like this:
 
 ```
 key,age,union_status,parity_status
 1,100,2,1
+2,100,2,1
+3,100,2,1
+4,100,0,1
+5,100,0,1
 ```
 
 or formatted as a table, like this:
@@ -113,8 +123,15 @@ or formatted as a table, like this:
 key|age|union_status|parity_status
 ---|---|------------|-------------
 1|100|2|1
+2|100|2|1
+3|100|2|1
+4|100|0|1
+5|100|0|1
 
-The model log will contain the following warning, which is expected.
+The run-time settings output the attributes `age`, `union_status`, and `parity_status`.  The leading column `key` can be used to match microdata records between runs.
+The build-time option `microdata_write_on_exit` causes a microdata record to be written whenever an entity leaves the simulation.  In `RiskPaths` there is no mortality and `Person` entities exit the simulation at age 100.  The values of `union_status` and `parity_status` are those at that age, for each `Person` entity in the run.
+
+The model log contains the following warning, which is expected.
 
 ```text
 Warning : model can expose microdata at run-time with output_microdata = on
@@ -123,9 +140,110 @@ Warning : model can expose microdata at run-time with output_microdata = on
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
+### Worked example 1
+
+This section extends the [quick start](#quick-start) example to output multiple microdata records for each entity.
+
+In `ompp_framework.ompp`, change the build-time microdata settings to
+
+```cpp
+options microdata_write_on_enter = on;
+options microdata_write_on_exit = on;
+options microdata_write_on_event = on;
+```
+
+Change the run-time settings in `RiskPaths.ini` to
+
+```
+[Parameter]
+SimulationCases = 1
+
+[Microdata]
+ToCsv = yes
+Person = age, union_status, parity_status
+```
+
+and run the model.
+
+Here's the resulting microdata output in `RiskPaths.Person.microdata.csv`:
+
+```
+key|age|union_status|parity_status
+---|---|------------|-------------
+1|0|0|0
+1|1|0|0
+1|2|0|0
+1|3|0|0
+1|4|0|0
+1|5|0|0
+1|6|0|0
+1|7|0|0
+1|8|0|0
+1|9|0|0
+1|10|0|0
+1|11|0|0
+1|12|0|0
+1|13|0|0
+1|14|0|0
+1|15|0|0
+1|16|0|0
+1|17|0|0
+1|17.5|0|0
+1|18|0|0
+1|19|0|0
+1|20|0|0
+1|21|0|0
+1|22|0|0
+1|22.5|0|0
+1|23|0|0
+1|24|0|0
+1|24.2609992115357|1|0
+1|25|1|0
+1|25.2609992115357|1|0
+1|26|1|0
+1|26.5378127283906|1|1
+1|26.5378127283906|1|1
+1|27|1|1
+1|27.2609992115357|1|1
+1|27.2609992115357|2|1
+1|27.5|2|1
+1|28|2|1
+1|29|2|1
+1|29.2609992115357|2|1
+1|30|2|1
+1|31|2|1
+1|32|2|1
+1|32.5|2|1
+1|33|2|1
+1|33.2609992115357|2|1
+1|34|2|1
+1|35|2|1
+1|36|2|1
+1|37|2|1
+1|37.2609992115357|2|1
+1|37.5|2|1
+1|38|2|1
+1|39|2|1
+1|40|2|1
+1|41|2|1
+1|42|2|1
+...|...|...|...
+1|97|2|1
+1|98|2|1
+1|99|2|1
+1|100|2|1
+1|100|2|1
+1|100|2|1
+```
+
+Some repetitive rows were elided above.
+
+
+[[back to topic contents]](#topic-contents)
+
 ### Enabling microdata output
 
-A model is capable of outputing microdata if and only if model code contains the following statement:
+A model is capable of writing microdata if and only if model code contains the following statement:
 
 ```
 options microdata_output = on;
@@ -152,7 +270,7 @@ Note : model is weight-enabled and microdata-enabled, include entity_weight in M
 as a reminder that the attribute `entity_weight` needs to be included in microdata output for downstream weighted tabulation.
 
 Some internal entity attributes are created by the OpenM++ compiler.
-For example, teh compiler creates an identity attribute to implement the filter of an entity table.
+For example, the compiler creates an identity attribute to implement the filter of an entity table.
 These internal entity attributes are normally hidden.
 They can be made visible, including as microdata, using the following statement:
 
@@ -177,14 +295,14 @@ Option|Default|Description
 ------|-------|----------
 `microdata_write_on_enter`|`off`|microdata is written when the entity enters the simulation, before any event occurs in the entity.
 `microdata_write_on_exit`|`off`|microdata is written when the entity exits the simulation.
-`microdata_write_on_event`|`off`|microdata is written after each event in the entity.
+`microdata_write_on_event`|`off`|microdata is written after an event occurs in the entity.
 
 These options can be combined.
 If none of these options are `on` no microdata will be written unless [model code](#model-code) does so explicitly.
 
-Note that attributes of an entity can change due to events in other linked entities.
-So, even if all these options are on, some changes in attributes may be absent from microdata output, or not be recorded when they occurred.
-To trace all changes in attributes in a model with interacting entities, use [Event Trace](Event-Trace).
+Note that attributes of an entity can change due to events in other linked entities in a model with interacting entities.
+So, even if these options are on, changes in attributes of an entity can be absent from microdata output for that entity.
+To see all changes in attributes in a model with interacting entities, consider using [Event Trace](Event-Trace).
 
 [[back to topic contents]](#topic-contents)
 
