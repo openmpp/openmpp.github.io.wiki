@@ -28,11 +28,12 @@ If a model is enabled for microdata output by build-time settings, all attribute
 
 Optionally, [model code](#model-code) can write microdata explicitly by calling the `write_microdata()` function, or by hooking `write_microdata` to an existing entity function in model code such as the implementation function of a specific event.
 
-Microdata can be written to the model database.
-After a run completes, the OpenM++ `dbcopy` utility can be used to extract run microdata for downstream processing.
-Future OpenM++ functionality will allow tabulation of run microdata in the model database, including micro-level comparison operations between runs.
+During a run, microdata can be written to the model database, to a text file in `csv` format, or to both.
 
-Microdata can also be written in CSV format to the run trace file.  The examples in this topic use CSV format.
+A future version of `dbcopy` will allow extraction of run microdata from a model database for downstream processing.
+A future OpenM++ utility will allow tabulation of run microdata in the model database, including micro-level comparison operations between runs.
+
+The examples in this topic use the `csv` output format.
 
 [Quick Start](#quick-start) shows how to build a model with microdata output capability and how to enable that capability in a model run.
 [General Information](#general-information) contains information not covered in other sub-topics.
@@ -51,7 +52,7 @@ This subtopic contains the following sections.
 
 #### 1. Build model with microdata output capability
 
-Add the following statement to the model source code file `RiskPaths/code/ompp_framework.ompp`:
+Add the following statements to the model source code file `RiskPaths/code/ompp_framework.ompp`:
 
 ```cpp
 options microdata_output = on;
@@ -73,9 +74,6 @@ If not create it using your IDE or a text editor such as Notepad.
 Edit `RiskPaths.ini` to have the following content:
 
 ```ini
-[OpenM]
-TraceToFile = true
-
 [Parameter]
 SimulationCases = 1
 
@@ -103,17 +101,18 @@ In Windows you can run the Release version of RiskPaths from inside Visual Studi
 * `Project Properties > Configuration Properties > Debugging > Working Directory` to `$(TargetDir)`  
 * To launch the model, do `Debug > Start without debugging` or Press `Ctrl-F5`.
 
-After the model runs the trace file `RiskPaths.trace.txt` should be present in the model `bin` directory and look like this:
+After the model runs the trace file `RiskPaths.Person.microdata.csv` should be present in the model `bin` directory and look like this:
+
+```
+key,age,union_status,parity_status
+1,100,2,1
+```
+
+or formatted as a table, like this:
 
 key|age|union_status|parity_status
 ---|---|------------|-------------
 1|100|2|1
-
-
-```
-key,time,union_status,parity_status
-1,100,2,1
-```
 
 The model log will contain the following warning, which is expected.
 
@@ -126,7 +125,13 @@ Warning : model can expose microdata at run-time with output_microdata = on
 
 ### Enabling microdata output
 
-A model built with microdata output enabled will output the following warning to the log whenever it is run:
+A model enables microdata output using the following build-time statement:
+
+```
+options microdata_output = on;
+```
+
+A model with microdata capability will write the following warning to the log whenever it is run:
 
 ```
  Warning : model can expose microdata at run-time with microdata_output = on
@@ -146,17 +151,35 @@ These internal generated attributes are normally hidden but they can be made vis
 options all_attributes_visible = on;
 ```
 
+A weight-enabled model which is microdata-enabled will emit the following message when run
+
+```
+Note : model is weight-enabled and microdata-enabled, include entity_weight in Microdata for downstream weighted operations
+```
+
+as a reminder that the attribute `entity_weight` needs to be included in microdata output for downstream weighted tabulation.
+
+
 [[back to topic contents]](#topic-contents)
 
 ### Run-time settings
 
-Content to follow.
+The attributes written ...
+
 
 [[back to topic contents]](#topic-contents)
 
 ### Build-time settings
 
-Content to follow.
+Build-time settings determine when microdata is written.  The available options are:
+
+
+option|Description
+------|-----------
+`options microdata_write_on_enter = on;`| microdata is written when an entity enters the simulation, before experiencing any events.
+`options microdata_write_on_exit = on;`| microdata is written when an entity exist the simulation.
+`options microdata_write_on_event = on;`| microdata is written after each event
+
 
 [[back to topic contents]](#topic-contents)
 
