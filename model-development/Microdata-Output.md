@@ -11,8 +11,9 @@ This topic describes microdata output from a model developer perspective.
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with microdata output
 * [Worked example 1](#worked-example-1) Entity lifecycle
-* [Worked example 2](#worked-example-2) 
-* [Worked example 3](#worked-example-3) 
+* [Worked example 2](#worked-example-2) hook to model event
+* [Worked example 3](#worked-example-3) hook to self-scheduling event
+* [Worked example 4](#worked-example-4) population snapshots in time-based model
 * [Enabling microdata output](#enabling-microdata-output) 
 * [Run-time settings](#run-time-settings) Run-time settings
 * [Build-time settings](#build-time-settings) Build-time settings
@@ -224,10 +225,30 @@ key|age|union_status|parity_status
 1|100|2|1
 1|100|2|1
 
-
+TODO: Compare to EventTrace output, or revie after enhancement to output event name in microdata.
 
 
 [[back to topic contents]](#topic-contents)
+
+
+### Worked example 2
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 3
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 4
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
 
 ### Enabling microdata output
 
