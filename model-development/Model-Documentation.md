@@ -28,5 +28,17 @@ Model documentation has several possible sources:
 
 [[back to topic contents]](#topic-contents)
 
+### About markdown
+
+For an overview of basic markdown syntax with examples, please see 
+
+[Markdown Basic Syntax](https://www.markdownguide.org/basic-syntax/)
+
+### Modgen NOTE syntax
+
+Modgen provides some format control for NOTE statements, as described in the Modgen Developerès Guide, pg. 
+
+The Modgen Developer’s Guide section “Formatting of symbol notes” on page 217 describes the Modgen NOTE syntax. 
+
 
 
