@@ -2,6 +2,7 @@
 
 This topic describes how to incorporate documentation into model code,
 and how to use that documentation in an IDE or as doxygen-generated HTML content.
+This topic is *UNDER CONSTRUCTION*.
 
 #### Related topics
 * [Model Code](model-code)
@@ -31,9 +32,7 @@ Model documentation has several possible sources:
 ### About markdown
 
 For an overview of basic markdown syntax with examples, please see 
-
 [Markdown Basic Syntax](https://www.markdownguide.org/basic-syntax/)
-
 By default, the OpenM++ compiler converts
 [Modgen NOTE syntax](#modgen-note-syntax)
 in `NOTE` statements to equivalent markdown syntax.
