@@ -34,11 +34,26 @@ For an overview of basic markdown syntax with examples, please see
 
 [Markdown Basic Syntax](https://www.markdownguide.org/basic-syntax/)
 
+By default, the OpenM++ compiler converts
+[Modgen NOTE syntax](#modgen-note-syntax)
+in `NOTE` statements to equivalent markdown syntax.
+This conversion can be disabled by including the following statement in model code:
+
+```cpp
+options convert_modgen_note_syntax = off;
+```
+
 ### Modgen NOTE syntax
 
-Modgen provides some format control for NOTE statements, as described in the Modgen Developerès Guide, pg. 
-
 The Modgen Developer’s Guide section “Formatting of symbol notes” on page 217 describes the Modgen NOTE syntax. 
+
+To specify that the content of NOTE statements in model code does not contain Modgen syntax to indicate lists, line breaks, etc., specify
+   options convert_modgen_note_syntax = off;
+The default (and previous behaviour) is ‘on’, which 
+
+The option 
+
+
 
 
 

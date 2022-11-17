@@ -201,9 +201,7 @@ The results of the C++ compilation are linked with standard C++ libraries and an
 
 ### Hiding syntactic islands
 
-This is an advanced specialized subtopic.
-
-Modern IDEs have powerful abilities to navigate C++ code, eg context sensitive popup menus which identify all uses of a symbol.  However, these abilities require that the project consist of valid C++.  OpenM++ syntactic islands are not valid C++, and will produce errors if processed by a C++ compiler or an IDE.  Syntactic islands can be hidden from a C++ compiler or IDE by using C++ preprocessor 
+Modern IDEs have powerful abilities to parse and navigate C++ code, e.g. context sensitive popup menus which identify all uses of a symbol in a project.  However, these abilities require that the project consist of valid C++.  OpenM++ syntactic islands are not valid C++, and will cause errors when processed by an IDE (or an extenral tool like doxygen).  Syntactic islands can be hidden from a C++ compiler or IDE by using C++ preprocessor 
 [conditional inclusion&#8599;](https://en.cppreference.com/w/cpp/preprocessor/conditional)
  directives.  Here's an example showing how the syntactic island in the earlier example can be hidden from the C++ compiler or IDE.
 
@@ -221,8 +219,14 @@ parameters
 #endif // Hide from C++ compiler or IDE
 ```
 
- OpenM++ will still process the syntactic island because it ignores C++ preprocessor statements.
+ OpenM++ will still process the syntactic island because it ignores C++ preprocessor directives.
  
+ An IDE may display a hidden syntactic island differently as a visual cue that it's an inactive code block, for example by reducing the opacity of characters in the block to make them fade into the background compared to normal characters.  That can make it more difficult to read and edit code in syntactic islands.
+ 
+ To change the display of inactive code blocks in Visual Studio 2022, do  
+ Tools > Options > Text Editor > C/C++ > View  
+ and modify the settings in 'Inactive Code' as desired.
+  
  C++ code in model code files will not be considered valid by a C++ compiler or IDE if a required master header file is missing.  That's because C++ requires that a symbol be declared before being used in code.  That requirement can be met by including the master header file at the top of the model code file, as follows:
 
 ```cpp
