@@ -7,14 +7,14 @@ This topic describes the approach and implementation, and includes some experime
 * [Model Code](model-code)
 
 #### Topic contents
-* [Introduction](#introduction)
-* [Experiment 1](#experiment1) Illustrative run
-* [Experiment 2](#experiment2) Computational cost
+* [Introduction and description](#introduction-and-description)
+* [Experiment 1](#experiment-1) Illustrative run
+* [Experiment 2](#experiment-2) Computational cost
 * [Notes](#notes) Notes
 * [`Align1` code](#model-code) Model code module `Alignment.mpp`
 * [`Align1` input](#model-input) Default parameter values `Alignment.dat`
 
-### Introduction
+### Introduction and description
 
 The `Align1` model is a proof of concept and testbed for dynamic calibration of time-based models using event queue look-ahead.  `Align1` steers itself to aggregate annual targets by reading and modifying the event queue dynamically at the beginning of each year.
 
@@ -26,14 +26,13 @@ The Default run has 10,000 Persons and sets `MortalityAlignmentTarget` to the mo
 
 [[back to topic contents]](#topic-contents)
 
-### Experiment 1
+### Experiment #1
 
 Here are results for an alignment run which set target mortality to 122 in each of the 20 years (122 is the average annual mortality in the 20 years with no alignment).
 
 Year|Mortality (Default)|Target|Mortality (Aligned)|Events Deferred|Events Advanced
 ----|-------------------|------|----------------------|---------------|---------------
-
-0|141|122|122|19|0
+0   |141    |122    |122    |19 |0
 1	|144	|122	|122	|41	|0
 2	|114	|122	|122	|33	|0
 3	|146	|122	|122	|57	|0
