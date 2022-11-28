@@ -2,7 +2,7 @@
 
 This topic describes how to incorporate documentation into model code,
 and how to use that documentation in an IDE or as doxygen-generated HTML content.
-This topic is *UNDER CONSTRUCTION*.
+This topic is **UNDER CONSTRUCTION**.
 
 #### Related topics
 * [Model Code](model-code)
@@ -48,9 +48,10 @@ The Modgen Developer’s Guide section “Formatting of symbol notes” on page 
 
 To specify that the content of NOTE statements in model code does not contain Modgen syntax to indicate lists, line breaks, etc., specify
    options convert_modgen_note_syntax = off;
-The default (and previous behaviour) is ‘on’, which 
 
-The option 
+The default (and previous behaviour) is ‘on’, which causes the OpenM++ compiler to convert Modgen syntax identified in a NOTE to the equivalent markdown syntax during parsing of model code.  OpenM++ and external tools recognize markdown syntax in NOTE statements when rendering for display.  Independent of this option, NOTE statements can contain markdown syntax.  The Modgen Developer’s Guide section “Formatting of symbol notes” on page 217 describes the Modgen NOTE syntax.  In particular, Modgen NOTE syntax indicates a hard line break by a leading ‘>’ character, whereas markdown indicates a hard line break by a trailing double space on the preceding line.
+
+
 
 
 
