@@ -16,7 +16,7 @@ This topic describes the approach and implementation, and includes some experime
 
 ### Introduction and description
 
-The `Align1` model is a proof of concept and testbed for dynamic calibration of time-based models using event queue look-ahead.  `Align1` steers itself to aggregate annual targets by reading and modifying the event queue dynamically at the beginning of each year.
+The `Align1` model is a proof of concept and testbed for dynamic alignment of time-based models using event queue look-ahead.  `Align1` steers itself to aggregate annual targets by reading and modifying the event queue dynamically at the beginning of each year.
 
 `Align1` is based on the `NewTimeBased` model which is part of the OpenM++ distribution.  It adds alignment apparatus in a new module `Alignment.mpp` and associated parameters in `Alignment.dat` but is otherwise unmodified.  `NewTimeBased` has a `Ticker` entity with a timekeeping `TickEvent` and `Person` entities with `Mortality` events.  `Align1` adds a new event `AlignmentEvent` to `Ticker`, which occurs at the same time as `TickEvent` but at lower priority.  The input parameter `MortalityAlignmentTarget` contains target mortality counts by year.  At the beginning of each year `AlignmentEvent` reads the event queue and counts the number of deaths scheduled to occur during that year.  If the count is higher than the target for the year, enough scheduled events are deferred to the subsequent year to hit the target.  If the count is lower than the target, enough scheduled events are advanced from subsequent years to the current year to hit the target.  The exact rules are mechanical and described in [model code](#source-code) comments.  This process is repeated at the beginning of each year.
 
@@ -28,7 +28,7 @@ The Default run has 10,000 Persons and sets `MortalityAlignmentTarget` to the mo
 
 ### Experiment #1
 
-Here are results for an alignment run which set target mortality to 122 in each of the 20 years (122 is the average annual mortality in the 20 years with no alignment).
+This experiment sets target mortality to 122 in each of the 20 years. 122 is the average annual mortality in the 20 years with no alignment.  The first column shows mortality counts with no alignment.  One observes a secular decrease (with some noise) because the population is progressively smaller so fewer die each year due to the lower base (the morality hazard is constant).  The target column, in contrast, sets the number of deaths to a fixed value in each year. Compared to the Default run, deaths need to be decreased in early years and increased in later years.
 
 Year|Mortality (Default)|Target|Mortality (Aligned)|Events Deferred|Events Advanced
 ----|-------------------|------|----------------------|---------------|---------------
