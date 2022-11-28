@@ -11,13 +11,14 @@ This topic describes the approach and implementation, and includes some experime
 * [Experiment 1](#experiment1) Illustrative run
 * [Experiment 2](#experiment2) Computational cost
 * [Notes](#notes) Notes
-* [Source code](#source-code) Source code of the module `Alignment.mpp`
+* [`Align1` code](#model-code) Model code module `Alignment.mpp`
+* [`Align1` input](#model-input) Default parameter values `Alignment.dat`
 
 ### Introduction
 
 The `Align1` model is a proof of concept and testbed for dynamic calibration of time-based models using event queue look-ahead.  `Align1` steers itself to aggregate annual targets by reading and modifying the event queue dynamically at the beginning of each year.
 
-`Align1` is based on the `NewTimeBased` model which is part of the OpenM++ distribution.  It adds alignment apparatus in a new module `Alignment.mpp` and associated parameters in `Alignment.dat` but is otherwise unmodified.  `NewTimeBased` has a `Ticker` entity with a timekeeping `TickEvent` and `Person` entities with `Mortality` events.  `Align1` adds a new event `AlignmentEvent` to `Ticker`, which occurs at the same time as `TickEvent` but at lower priority.  The input parameter `MortalityAlignmentTarget` contains target mortality counts by year.  At the beginning of each year `AlignmentEvent` reads the event queue and counts the number of deaths scheduled to occur during that year.  If the count is higher than the target for the year, enough scheduled events are deferred to the subsequent year to hit the target.  If the count is lower than the target, enough scheduled events are advanced from subsequent years to the current year to hit the target.  The exact rules are mechanical and described in model code comments.  This process is repeated at the beginning of each year.
+`Align1` is based on the `NewTimeBased` model which is part of the OpenM++ distribution.  It adds alignment apparatus in a new module `Alignment.mpp` and associated parameters in `Alignment.dat` but is otherwise unmodified.  `NewTimeBased` has a `Ticker` entity with a timekeeping `TickEvent` and `Person` entities with `Mortality` events.  `Align1` adds a new event `AlignmentEvent` to `Ticker`, which occurs at the same time as `TickEvent` but at lower priority.  The input parameter `MortalityAlignmentTarget` contains target mortality counts by year.  At the beginning of each year `AlignmentEvent` reads the event queue and counts the number of deaths scheduled to occur during that year.  If the count is higher than the target for the year, enough scheduled events are deferred to the subsequent year to hit the target.  If the count is lower than the target, enough scheduled events are advanced from subsequent years to the current year to hit the target.  The exact rules are mechanical and described in [model code](#source-code) comments.  This process is repeated at the beginning of each year.
 
 The events which are deferred or advanced to hit alignment targets are those which are closest to the upper boundary of the current alignment year.
 
@@ -90,10 +91,9 @@ The table shows that the run times were indistinguishable.  For this model, anyw
 
 [[back to topic contents]](#topic-contents)
 
+### Model code
 
-### Source code
-
-Below is the model source for the module `Alignment.mpp`:
+Below is the model source code for the module `Alignment.mpp`:
 
 ```cpp
 //LABEL (Alignment, EN) Alignment using event queue
@@ -267,5 +267,42 @@ void Ticker::AlignmentEvent(void)
 }
 ```
 
+[[back to topic contents]](#topic-contents)
+
+### Model input
+
+Below is the Default model input parmeters in `Alignment.dat`:
+
+```cpp
+parameters {
+    bool EnableAlignment = true;
+    int MortalityAlignmentTarget[REPORT_TIME] = {
+        141, //141,
+        144, //144,
+        114, //114,
+        146, //146.
+        142, //142,
+        126, //126,
+        129,
+        139,
+        111,
+        118,
+        112,
+        118,
+        102,
+        110,
+        104,
+        116,
+        114,
+        124,
+        112,
+        112,
+    };
+};
+
+
+```
+
+[[back to topic contents]](#topic-contents)
 
 
