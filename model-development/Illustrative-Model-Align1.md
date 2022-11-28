@@ -10,7 +10,7 @@ This topic describes the approach and implementation, and includes some experime
 * [Introduction and description](#introduction-and-description)
 * [Experiment 1](#experiment-1) Illustrative run
 * [Experiment 2](#experiment-2) Computational cost
-* [Notes](#notes) Notes
+* [Remarks](#remarks) Some notes on the approach and possible future steps
 * [`Align1` code](#model-code) Model code module `Alignment.mpp`
 * [`Align1` input](#model-input) Default parameter values `Alignment.dat`
 
@@ -54,7 +54,7 @@ Year|Mortality (Default)|Target|Mortality (Aligned)|Events Deferred|Events Advan
 19	|112	|122	|122	|0	|6
 
 The algorithm attained the annual targets by deferring mortality events in each of the first 19 years and advancing 6 mortality events for the final year.
-The annual targets are hit exactly because event times are not recalculated during the “year-in-progress” in this model.
+The annual targets are hit exactly because event times are not recalculated during the year-in-progress in this model.
 
 [[back to topic contents]](#topic-contents)
 
