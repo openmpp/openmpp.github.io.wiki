@@ -8,8 +8,8 @@ This topic describes the approach and implementation, and includes some experime
 
 #### Topic contents
 * [Introduction and description](#introduction-and-description)
-* [Experiment 1](#experiment-1) Illustrative run
-* [Experiment 2](#experiment-2) Computational cost
+* [Experiment #1](#experiment-1) Illustrative run
+* [Experiment #2](#experiment-2) Computational cost
 * [Remarks](#remarks) Some notes on the approach and possible future steps
 * [`Align1` code](#model-code) Model code module `Alignment.mpp`
 * [`Align1` input](#model-input) Default parameter values `Alignment.dat`
@@ -28,7 +28,7 @@ The Default run has 10,000 Persons and sets `MortalityAlignmentTarget` to the mo
 
 ### Experiment #1
 
-This experiment sets target mortality to 122 in each of the 20 years. 122 is the average annual mortality in the 20 years with no alignment.  The first column shows mortality counts with no alignment.  One observes a secular decrease (with some noise) because the population is progressively smaller so fewer die each year due to the lower base (the morality hazard is constant).  The target column, in contrast, sets the number of deaths to a fixed value in each year. Compared to the Default run, deaths need to be decreased in early years and increased in later years.
+This experiment sets target mortality to 122 in each of the 20 years. 122 is the average annual mortality in the 20 years in the Default run with no alignment.  The first column shows mortality counts in the Default run with no alignment.  One observes a secular decrease (with some noise) because the population is progressively smaller so fewer die each year due to the lower base population (the morality hazard is constant).  The target column, in contrast, sets the number of deaths to a fixed value in each year. Compared to the Default run, deaths need to be decreased in early years and increased in later years to hit the target.
 
 Year|Mortality (Default)|Target|Mortality (Aligned)|Events Deferred|Events Advanced
 ----|-------------------|------|----------------------|---------------|---------------
@@ -53,7 +53,7 @@ Year|Mortality (Default)|Target|Mortality (Aligned)|Events Deferred|Events Advan
 18	|112	|122	|122	|4	|0
 19	|112	|122	|122	|0	|6
 
-The algorithm attained the annual targets by deferring mortality events in each of the first 19 years and advancing 6 mortality events for the final year.
+The algorithm attained the annual targets by deferring mortality events in each of the first 19 years and advancing 6 mortality events for the final year.  Mortality events were advanced only in the final year of the run because for all other years sufficient deaths had been deferred in previous years.
 The annual targets are hit exactly because event times are not recalculated during the year-in-progress in this model.
 
 [[back to topic contents]](#topic-contents)
