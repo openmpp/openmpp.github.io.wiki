@@ -119,7 +119,7 @@ Example of model ini-file:
 ;#
 ;# model parameters
 ;# any scalar model parameter can be specified in [Parameter] section
-;# or as command line argument or in profile_option table 
+;# or as command line argument or in profile_option table
 ;
 [Parameter]
 
@@ -138,7 +138,7 @@ Example of model ini-file:
 ;# openM++ run options
 ;#
 ;# OpenM++ boolean options:
-;#   True value is any of:  "yes", "1", "true"  or empty value
+;#   True value is any of:  "yes", "1", "true" or empty value
 ;#   False value is any of: "no"   "0", "false"
 ;# Boolean values are not case sensitive, e.g.: "yes" == "YES" and it is a true value
 ;
@@ -154,8 +154,8 @@ Example of model ini-file:
 ;# if more threads specified then sub-values run in parallel.
 ;#
 ;# for example:
-;#   model.exe -OpenM.SubValues 8 
-;#   model.exe -OpenM.SubValues 8 -OpenM.Threads 4 
+;#   model.exe -OpenM.SubValues 8
+;#   model.exe -OpenM.SubValues 8 -OpenM.Threads 4
 ;#   mpiexec -n 2 model.exe -OpenM.SubValues 31 -OpenM.Threads 7
 ;
 ; Threads = 4
@@ -216,7 +216,7 @@ Example of model ini-file:
 
 ;# run id to restart model run (i.e. after power failure)
 ;
-; RestartRunId = 
+; RestartRunId =
 
 ;# task id is an id of modeling task
 ;# if modeling task id specified then
@@ -235,13 +235,13 @@ Example of model ini-file:
 ;
 ; TaskRunName = run-first-task-with-16-sub-values
 
-;# task "wait": 
+;# task "wait":
 ;# default value: false
 ;# empty value:   true
 ;#
 ;# allow to dynamically append new input data into modeling task
 ;# modeling task not completed automatically
-;# it is waiting until some external script signal: 
+;# it is waiting until some external script signal:
 ;#   UPDATE task_run_lst SET status = 'p' WHERE task_run_id = 1234;
 ;
 ; TaskWait = false
@@ -269,7 +269,7 @@ Example of model ini-file:
 ;# value of scalar parameter(s) can be specified in [Parameter] section (see above)
 ;# or as command line argument -Parameter.Name of model.exe
 ;#
-;# if IdParameterValue is true 
+;# if IdParameterValue is true
 ;# then scalar parameter(s) value is enum id's, default: enum code
 ;# default value: false
 ;# empty value:   true
@@ -298,7 +298,7 @@ Example of model ini-file:
 ; ProgressStep = 1000
 
 ;# language to display output messages
-;# default: set in Windows Control Panel or by Linux LANG 
+;# default: set in Windows Control Panel or by Linux LANG
 ;
 ; MessageLanguage = en-CA
 
@@ -322,8 +322,9 @@ Example of model ini-file:
 ; LogToStampedFile = false      ; log to "stamped" file
 ; LogUseTimeStamp  = false      ; use time-stamp in log "stamped" file name
 ; LogUsePidStamp   = false      ; use pid-stamp in log "stamped" file name
-; LogFilePath      = model.log  ; log file path, default = current/dir/modelExeName.log 
+; LogFilePath      = model.log  ; log file path, default = current/dir/modelExeName.log
 ; LogNoMsgTime     = false      ; if true then do not prefix log messages with date-time
+; LogRank          = false      ; if true then prefix log messages with MPI process rank
 ; LogSql           = false      ; debug only: log sql statements
 
 ;# trace settings:
@@ -345,6 +346,7 @@ Example of model ini-file:
 ; TraceUseTimeStamp  = false      ; use time-stamp in trace "stamped" file name
 ; TraceUsePidStamp   = false      ; use pid-stamp in trace "stamped" file name
 ; TraceNoMsgTime     = true       ; if true then do not prefix trace messages with date-time
+; TraceRank          = false      ; if true then prefix trace messages with MPI process rank
 
 ;#============================================================================
 ;#
@@ -362,6 +364,16 @@ Example of model ini-file:
 ;
 ; RunNotesPath = run_notes-in-english.md
 
+;#
+;# run entity description in English
+;
+; Person--EntityDescription = base Person entities
+
+;#
+;# path to file with entity run notes in English
+;
+; Person--EntityNotesPath = entity-run_notes-in-english.md
+
 [FR]
 ;#
 ;# model run description in French
@@ -371,13 +383,13 @@ Example of model ini-file:
 ;#
 ;# path to file with model run notes in French
 ;
-; RunNotesPath = run_notes-en-français.md
+; RunNotesPath = run_notes-fr-français.md
 
 ;#============================================================================
 ;#
 ;# Ouput tables suppression.
 ;#
-;# It can be in one of the two forms: 
+;# It can be in one of the two forms:
 ;#   Suppress = ATable,BTable,Group1,Group2
 ;# Or:
 ;#   Retain   = ATable,BTable,Group1,Group2
@@ -437,8 +449,8 @@ Example of model ini-file:
 ;# SubValues option can be:
 ;#   range:        SubValues.Age [1,4]
 ;#   list of id's: SubValues.Age 2,1,4,3
-;#   bit mask:     SubValues.Age x0F 
-;#   single id:    SubValues.Age 7 
+;#   bit mask:     SubValues.Age x0F
+;#   single id:    SubValues.Age 7
 ;#   default id:   SubValues.Age default
 ;#
 ;# if you running:
@@ -578,7 +590,7 @@ Example of model ini-file:
 ;#============================================================================
 ;#
 ;# model development options
-;# it is available in model code only if model.exe started with command line options:
+;# Are available for processing in model code only if model.exe started with command line options:
 ;#
 ;# model.exe -ini iniFileName.ini -OpenM.IniAnyKey
 ;#
@@ -601,6 +613,67 @@ Example of model ini-file:
 ; MaximumTime =                   ; double value, default: +inf
 ; SelectedEntities =              ; comma separated list of integers
 ; SelectedEvents =  e1,e2,e3      ; comma separated list of event names
+;
+; [LargeOutput]
+;
+; incomeByYear   = true   ;   4824 * 4 expression cells
+; incomeByLow    = true   ;  48240 * 4 expression cells
+; incomeByMiddle = true   ; 144720 * 4 expression cells
+; incomeByPeriod = true   ; 969624 * 4 expression cells
+;
+
+;#============================================================================
+;#
+;# Model run microdata: entity name and attributes to store at each model run
+;#
+;# run time list of attributes can include less attributes than entity have
+;# for example, full list of Person attributes is:
+;
+; Person = age, ageGroup, sex, income, salary, salaryGroup, fullTime, isOldAge, pension
+;
+;# order of attributes is not important, it is defined by entity metadata and cannot be changed at run time
+;
+[Microdata]
+
+; Person = ageGroup,sex,age,income,isOldAge,pension
+
+; Store all non-internal attributes of Person entity
+;
+; Person = All
+
+; Store all non-internal attributes of all entities
+; NOT recommended for production, use for debug only
+;
+; All    = true
+
+; Allow to store entities internal attributes
+; NOT recommended for production, use for debug only
+;
+; UseInternal = true
+
+; Write microdata entity attributes into database
+; Important: each microdata entity MUST have unique key
+;
+; ToDb  = false
+
+; Write microdata entity attributes and events (if enabled) into CSV file(s)
+; each microdata entity is written in it's own file
+;
+; ToCsv = false
+
+; Write microdata entity(s) attributes and events (if enabled) into model Trace output
+; Trace output must be enabled to produce any results;
+; see Trace options in [OpenM] section above
+;
+; ToTrace = false
+
+; Write selected events into Trace or CSV file
+;
+; Events = Birth,Union,Death
+
+; Write all events into Trace or CSV file
+;
+; Events = All
 
 ```
 
