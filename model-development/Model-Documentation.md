@@ -10,6 +10,7 @@ Portions of this topic are **UNDER CONSTRUCTION**.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
+* [Symbol documentation in model code](#symbol-documentation-in-model-code) 
 
 ### Introduction and outline
 
@@ -29,12 +30,18 @@ Model documentation has several possible sources:
 * Symbol descriptions in model source code `LABEL` and `NOTE` statements,
 * Model code.
 
-
-
 [[back to topic contents]](#topic-contents)
 
-
 ### Symbol documentation in model code
+
+This subtopic describes how to spcify human-readable documentation of model symbols in model code.
+It contains the following sections:
+
+* [The `languages` statement](#the-languages-statement) 
+* [Symbol labels](#symbol-labels) 
+* [Symbol notes](#symbol-notes) 
+
+[[back to topic contents]](#topic-contents)
 
 #### The `languages` statement
 
@@ -51,23 +58,27 @@ languages
 In this example, the model supports two languages with codes `EN` and `FR`.
 The first language listed in the `languages` statement is the _default language_ of the model, which in this example is `EN`.
 
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)
+[[back to topic contents]](#topic-contents)
+
 #### Symbol labels
 
-A model symbol is named by a declaration in a syntactic island in model code.
+A model symbol is declared in a syntactic island in model code.
 A model symbol can have a _label_ for each human language supported by the model.
 A symbol label can be provided where the symbol is declared, for example
 
 ```cpp
 actor Person 
 {
-	//EN Union counter
-	int unions = {0};	
+    //EN Union counter
+    int unions = {0};	
 ...
 ```
 
-In this example, a label is provided for the symbol `unions` by a comment on the immediately preceding lione of source code.  A label can also be provided on the same line as the declaration in a trailing comment.
+In this example, a label is provided for the symbol `unions` by a comment on the immediately preceding line of source code.
+A label can also be provided on the same line as the declaration in a trailing comment.
 
-A symbol label can also be provided in a `LABEL' comment in model source, for example
+A symbol label can also be provided in a `LABEL' comment in model code, for example
 
 ```cpp
 //LABEL ( Person.unions, FR ) Compteur d’unions
@@ -75,7 +86,7 @@ A symbol label can also be provided in a `LABEL' comment in model source, for ex
 
 This example provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
 
-SOmetimes a model code constructs with no name can have an associated label.
+Sometimes a model code construct with no name can have an associated label.
 For example the table declaration
 
 ```cpp
@@ -91,34 +102,38 @@ table Person T01_LifeExpectancy //EN Life Expectancy
 
 specifies a label for each of the the three table expressions in the table declaration.
 
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)
+[[back to topic contents]](#topic-contents)
+
 #### Symbol notes
 
+A model symbol can have an associated descriptive _note_, which is given by a `NOTE` comment in model code.  For example
 
+```cpp
+/*NOTE(Person.FirstPregEvent, EN)
+    The first pregnancy event. This is the main event of analysis and
+    censors all future union events.
+*/
+```
 
+provides a note in the human language `EN` for the event `FirstPregEvent` in the `Person` entity.
 
-### About markdown
-
+The text of a note can contain formatting indicators which control how the text is rendered.
+The OpenM++ UI recognizes markdown formatting indicators in a note when it displays it in the UI.
 For an overview of basic markdown syntax with examples, please see 
 [Markdown Basic Syntax](https://www.markdownguide.org/basic-syntax/)
 
-By default, the OpenM++ compiler converts Modgen NOTE syntax in `NOTE` statements to equivalent markdown syntax.
-This conversion can be disabled by including the following statement in model code:
+Modgen formatting indicators in notes are described in the Modgen Developer’s Guide in section “Formatting of symbol notes” on page 217.
+By default, the OpenM++ compiler identifies and converts Modgen formatting indicators to equivalent markdown indicators when it encounters a note in model code.
+
+If a model uses markdown exclusively in notes, disable this conversion with the following statement:
 
 ```cpp
 options convert_modgen_note_syntax = off;
 ```
 
-### Modgen NOTE syntax
-
-The Modgen Developer’s Guide section “Formatting of symbol notes” on page 217 describes the Modgen NOTE syntax. 
-
-To specify that the content of NOTE statements in model code does not contain Modgen syntax to indicate lists, line breaks, etc., specify
-   options convert_modgen_note_syntax = off;
-
-The default (and previous behaviour) is ‘on’, which causes the OpenM++ compiler to convert Modgen syntax identified in a NOTE to the equivalent markdown syntax during parsing of model code.  OpenM++ and external tools recognize markdown syntax in NOTE statements when rendering for display.  Independent of this option, NOTE statements can contain markdown syntax.  The Modgen Developer’s Guide section “Formatting of symbol notes” on page 217 describes the Modgen NOTE syntax.  In particular, Modgen NOTE syntax indicates a hard line break by a leading ‘>’ character, whereas markdown indicates a hard line break by a trailing double space on the preceding line.
-
-
-
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)
+[[back to topic contents]](#topic-contents)
 
 
 
