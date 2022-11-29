@@ -11,6 +11,7 @@ Portions of this topic are **UNDER CONSTRUCTION**.
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Symbol documentation in model code](#symbol-documentation-in-model-code) 
+* [Doxygen labels for model symbols](#doxygen-labels-for-model-symbols) 
 
 ### Introduction and outline
 
@@ -34,7 +35,7 @@ Model documentation has several possible sources:
 
 ### Symbol documentation in model code
 
-This subtopic describes how to spcify human-readable documentation of model symbols in model code.
+This subtopic describes how to specify human-readable documentation of model symbols in model code.
 It contains the following sections:
 
 * [The `languages` statement](#the-languages-statement) 
@@ -58,7 +59,7 @@ languages
 In this example, the model supports two languages with codes `EN` and `FR`.
 The first language listed in the `languages` statement is the _default language_ of the model, which in this example is `EN`.
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code) 
 [[back to topic contents]](#topic-contents)
 
 #### Symbol labels
@@ -75,8 +76,8 @@ actor Person
 ...
 ```
 
-In this example, a label is provided for the symbol `unions` by a comment on the immediately preceding line of source code.
-A label can also be provided on the same line as the declaration in a trailing comment.
+In this example, a label is provided for the symbol `unions` by a comment on the line immediately preceding thesymbol declaration.
+It can also be provided on the same line as the declaration in a trailing comment.
 
 A symbol label can also be provided in a `LABEL' comment in model code, for example
 
@@ -86,7 +87,7 @@ A symbol label can also be provided in a `LABEL' comment in model code, for exam
 
 This example provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
 
-Sometimes a model code construct with no name can have an associated label.
+Sometimes a model code construct has no explicit name but can have a label.
 For example the table declaration
 
 ```cpp
@@ -102,7 +103,7 @@ table Person T01_LifeExpectancy //EN Life Expectancy
 
 specifies a label for each of the the three table expressions in the table declaration.
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code) 
 [[back to topic contents]](#topic-contents)
 
 #### Symbol notes
@@ -132,9 +133,80 @@ If a model uses markdown exclusively in notes, disable this conversion with the 
 options convert_modgen_note_syntax = off;
 ```
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code) 
 [[back to topic contents]](#topic-contents)
 
+### Doxygen labels for model symbols
+
+This subtopic describes the doxygen labels created by the OpenM++ compiler for model symbols.
+An IDE (e.g. Visual Studio) can use these doxygen labels to improve understanding and navigating C++ model code.
+It contains the following sections:
+
+* [Background on doxygen](#background-on-doxygen) 
+* [](#) 
+
+
+This subtopic contains the folliwng sections
+
+#### Background on doxygen
+
+Doxygen is a widely used tool which generates human-readable hyperlinked HTML documentation for a C++ project.
+It fully parses the project's C++ source code for symbols and symbol references, and will incorporate descriptive information provided in specially-structured comments in the C++ source code.
+Here's an example of a structured doxygen comment in the C++ source code of the OpenM++ compiler:
+
+```cpp
+class CodeBlock : public list<string>
+{
+public:
+...
+    /**
+     * Push block of code at the top of the list.
+     * No indentation applied (assuming zero indent at the top)
+     *
+     * @param   push_block The block of code to be inserted.
+     */
+    void push_header(const CodeBlock & push_block);
+...
+};
+```
+
+In this example the comment block starting with `/**` signals doxygen to parse the comment block for structured descriptive text about the C++ symbol whose declatarion or definition follows.
+Doxygen takes the first line of the comment block `Push block of code at the top of the list.` as a one-line description for the symbol `push_header`.
+
+Doxygen recognizes several conventions in code comments.
+For example, the following supplies only the one-line doxygen description for `push_header`:
+
+```cpp
+class CodeBlock : public list<string>
+{
+public:
+...
+    /// Push block of code at the top of the list.
+    void push_header(const CodeBlock & push_block);
+...
+};
+```
+
+Doxygen is so widely used that some IDEs (e.g. Visual Studio) scan a project's C++ source code for doxygen comments to improve functinality.  For example, in the C++ project for the OpenM++ compiler, hovering the cursor over the symbol `push_header` in line 347 of the module `CodeGen.cpp` causes the IDE to display a pop-up which includes text extracted from the doxygen xomment for that symbol:
+
+![IDE Doxygen example](./images/model_development/model_documentation_doxygen_2022-11-29.png "IDE Doxygen example")
+
+
+
+
+
+[[back to doxygen labels for model symbols]](#doxygen-labels-for-model-symbols) 
+[[back to topic contents]](#topic-contents)
+
+
+
+
+The doxygen conventions is a widely-used standard for documenting symbols in comment blocks in C++ source code.
+AN external tool like 
+An IDE like Visual Studio can parse doxygen comments in the source code of 
+
+
+[[back to topic contents]](#topic-contents)
 
 
 
