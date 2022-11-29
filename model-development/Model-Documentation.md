@@ -59,8 +59,8 @@ languages
 In this example, the model supports two languages with codes `EN` and `FR`.
 The first language listed in the `languages` statement is the _default language_ of the model, which in this example is `EN`.
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code) 
-[[back to topic contents]](#topic-contents)
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+[[back to topic contents]](#topic-contents)  
 
 #### Symbol labels
 
@@ -103,8 +103,8 @@ table Person T01_LifeExpectancy //EN Life Expectancy
 
 specifies a label for each of the the three table expressions in the table declaration.
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code) 
-[[back to topic contents]](#topic-contents)
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+[[back to topic contents]](#topic-contents)  
 
 #### Symbol notes
 
@@ -133,8 +133,8 @@ If a model uses markdown exclusively in notes, disable this conversion with the 
 options convert_modgen_note_syntax = off;
 ```
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code) 
-[[back to topic contents]](#topic-contents)
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+[[back to topic contents]](#topic-contents)  
 
 ### Doxygen labels for model symbols
 
@@ -143,7 +143,7 @@ An IDE (e.g. Visual Studio) can use these doxygen labels to improve understandin
 It contains the following sections:
 
 * [Background on doxygen](#background-on-doxygen) 
-* [](#) 
+* [RiskPaths example](#riskpaths-example) 
 
 
 This subtopic contains the folliwng sections
@@ -170,7 +170,7 @@ public:
 };
 ```
 
-In this example the comment block starting with `/**` signals doxygen to parse the comment block for structured descriptive text about the C++ symbol whose declatarion or definition follows.
+In this example the comment block starting with `/**` signals doxygen to parse the comment block for structured descriptive text about the C++ symbol whose declaration or definition follows.
 Doxygen takes the first line of the comment block `Push block of code at the top of the list.` as a one-line description for the symbol `push_header`.
 
 Doxygen recognizes several conventions in code comments.
@@ -187,16 +187,57 @@ public:
 };
 ```
 
-Doxygen is so widely used that some IDEs (e.g. Visual Studio) scan a project's C++ source code for doxygen comments to improve functinality.  For example, in the C++ project for the OpenM++ compiler, hovering the cursor over the symbol `push_header` in line 347 of the module `CodeGen.cpp` causes the IDE to display a pop-up which includes text extracted from the doxygen xomment for that symbol:
+Doxygen is so widely used that some IDEs (e.g. Visual Studio) scan a project's C++ source code for doxygen comments to improve functionality.
+For example, in the Visual Studio C++ project for the OpenM++ compiler, hovering the cursor over the symbol `push_header` in line 347 of the module `CodeGen.cpp` causes the IDE to display a pop-up which includes information extracted from the doxygen comment for `push_header` which the IDE found elsewhere in the project:
 
 ![IDE Doxygen example](./images/model_development/model_documentation_doxygen_2022-11-29.png "IDE Doxygen example")
 
+[[back to doxygen labels for model symbols]](#doxygen-labels-for-model-symbols)  
+[[back to topic contents]](#topic-contents)  
+
+#### RiskPaths example
+
+The OpenM++ compiler generates C++ code to declare C++ symbols which implement symbols declared in syntactic islands in model code.
+
+For example, the model code which declares the `unions` attribute of the `Person` entity in the `Unions.mpp` module
+
+```cpp
+actor Person 
+{
+	//EN Union counter
+	int unions = {0};	
+...
+```
+
+causes the OpenM++ compiler to create the following C++ code in `om_declarations.h`
+
+```cpp
+class Person : public Entity<Person>
+{
+public:
+...
+    /// attribute(simple) int: Union counter
+    unions_om_type unions;
+...
+```
+
+The OpenM++ compiler generated a line of C++ code to declares `unions`, as well as a comment in doxygen format.  The generated doxygen comment indicates the kind of symbol (a simple attribute), the underlying type, followed by the attribute's label from the model source code.
+
+If the RiskPaths project is opened in Visual Studio and the model built, hovering the cursor over the symbol `unions` in line 148 of the module `Unions.mpp` causes the IDE to display a pop-up:
+
+![IDE RiskPaths example](./images/model_development/model_documentation_riskpaths_ide_2022-11-29.png "IDE RiskPaths example")
+
+The first line of the popup displays C++ information for `unions`, which is typically not useful for a model developer.
+The second line of the popup, however, displays useful information about the `unions` in the context of model C++ code, namely that it's a simple attribute of type `int`, and the label which describes it.
+
+[[back to doxygen labels for model symbols]](#doxygen-labels-for-model-symbols)  
+[[back to topic contents]](#topic-contents)  
 
 
 
+[[back to doxygen labels for model symbols]](#doxygen-labels-for-model-symbols)  
+[[back to topic contents]](#topic-contents)  
 
-[[back to doxygen labels for model symbols]](#doxygen-labels-for-model-symbols) 
-[[back to topic contents]](#topic-contents)
 
 
 
