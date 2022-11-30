@@ -247,7 +247,7 @@ classification level|`PS_PREGNANT` | `Classification PARITY_STATE(PS_PREGNANT): 
 range|`LIFE` | `Range {0...100}: Simulated age range` | The range of possible values is shown.
 partition|`AGEINT_STATE` | `Partition {0...11}: 2.5 year age intervals` | The range of possible values is shown.
 entity function|`Union1DissolutionEvent`|`Implement the event Union1DissolutionEvent when it occurs in the Person entity (model code)`| The label of the function from model code is shown, followed by `(model code)` to indicate the provenance of the function definition.
-parameter|`ProbMort`|`Parameter double: Death probabilities`| The Visual Studio IDE gives the shape of array parameters.
+parameter|`ProbMort`|`Parameter double: Death probabilities`| The Visual Studio IDE also gives the shape of array parameters which for `ProbMort` is 101.
 
 [[back to doxygen brief descriptions for model symbols]](#doxygen-brief-descriptions-for-model-symbols)  
 [[back to topic contents]](#topic-contents)  
