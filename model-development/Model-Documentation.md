@@ -144,7 +144,7 @@ It contains the following sections:
 
 * [Background on doxygen](#background-on-doxygen) 
 * [RiskPaths example](#riskpaths-example) 
-* [](#) 
+* [doxygen brief description examples](#doxygen-brief-description-examples) 
 
 This subtopic contains the folliwng sections
 
@@ -233,7 +233,7 @@ The second line of the popup displays the doxygen brief description for `unions`
 [[back to doxygen brief descriptions for model symbols]](#doxygen-brief-descriptions-for-model-symbols)  
 [[back to topic contents]](#topic-contents)  
 
-#### More on the generated doxygen brief description
+#### doxygen brief description examples
 
 The following table shows an example from RiskPaths of each kind of symbol of generated doxygen brief descriptions for selected model symbols from RiskPaths.
 
@@ -273,23 +273,6 @@ typedef Range<schar, 0, 100, &om_name_LIFE> LIFE;
 typedef Partition<schar, 12, om_AGEINT_STATE_lower, om_AGEINT_STATE_upper, om_AGEINT_STATE_splitter, &om_name_AGEINT_STATE> AGEINT_STATE;
 ```
 
-
-
-
-
 [[back to doxygen brief descriptions for model symbols]](#doxygen-brief-descriptions-for-model-symbols)  
 [[back to topic contents]](#topic-contents)  
-
-
-
-
-
-The doxygen conventions is a widely-used standard for documenting symbols in comment blocks in C++ source code.
-AN external tool like 
-An IDE like Visual Studio can parse doxygen comments in the source code of 
-
-
-[[back to topic contents]](#topic-contents)
-
-
 
