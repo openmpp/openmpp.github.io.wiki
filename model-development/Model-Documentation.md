@@ -1,7 +1,8 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Documentation**
 
 This topic describes how to incorporate documentation into model code,
-and how to use that documentation in an IDE or as doxygen-generated HTML content.
+how model developers can use it in an IDE or as doxygen-generated HTML content,
+and how model users can access it.
 Portions of this topic are **UNDER CONSTRUCTION**.
 
 #### Related topics
@@ -10,26 +11,27 @@ Portions of this topic are **UNDER CONSTRUCTION**.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Symbol documentation in model code](#symbol-documentation-in-model-code) 
-* [Doxygen brief descriptions for model symbols](#doxygen-brief-descriptions-for-model-symbols) 
+* [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language 
+* [Model user documentation](#model-user-documentation) How model users can access model documentation
+* [Doxygen brief descriptions for model symbols](#doxygen-brief-descriptions-for-model-symbols) Generated content for model developers
 
 ### Introduction and outline
 
 Model documentation has two different audiences: model developers and model users.
 
-Model developers use model documentation to navigate and understand the model's code.
+Model developers use model documentation to navigate and understand model code.
 They can access model documentation through an IDE like Visual Studio, through stand-alone developer documentation, or directly from the model source code.
 
-Model users use model documentation to understand how the model works, and more specifically the meaning and proper use of the model's input parameters and output tables.
+Model users use model documentation to understand how the model works, and more specifically the meaning and proper use of a model's input parameters and output tables.
 They access model documentation through the model UI or through stand-alone user documentation.
-
-This topic describes 
 
 Model documentation has several possible sources:
 * Authored documents for developers,
 * Authored documents for users,
-* Symbol descriptions in model source code `LABEL` and `NOTE` statements,
-* Model code.
+* Symbol labels and notes in structured comments in model code,
+* Symbol declarations and use in model code.
+
+This topic focusses on the latter two of these sources.
 
 [[back to topic contents]](#topic-contents)
 
@@ -136,11 +138,20 @@ options convert_modgen_note_syntax = off;
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
+### Model user documentation
+
+When a model is built, model labels and notes for visible symbols is published to the database, for all human language languages in the model `languages` statement.  Model symbols which are not visible when the model is run are not published.  This includes parameters and tables suppressed from the model at build time and associated classifications, ranges, and partitions.  Information on attributes is published only if the model was built to enable microdata output.
+
+Labels are used extensively in the OpenM++ UI.  Notes for parameters and tables are available in the UI by clicking the  information icon.  These notes are rendered to the display using markdown indicators in the note.
+
+
 ### Doxygen brief descriptions for model symbols
 
-This subtopic describes the doxygen labels created by the OpenM++ compiler for model symbols.
-An IDE (e.g. Visual Studio) can use these doxygen labels to improve understanding and navigating C++ model code.
-It contains the following sections:
+This subtopic describes doxygen brief descriptions created by the OpenM++ compiler for model symbols.
+An IDE (e.g. Visual Studio) can use these doxygen labels to provide immmediate information on model symbols used in C++ model code.
+Syntactic islands in model code should be hidden so that doxygen and the IDE can correctly parse the C++ portions of a model project, as described in [Model Code - Hiding syntactic islands](model-code#hiding-syntactic-islands).
+
+This subtopic contains the following sections:
 
 * [Background on doxygen](#background-on-doxygen) 
 * [RiskPaths example](#riskpaths-example) 
