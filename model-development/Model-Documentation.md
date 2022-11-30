@@ -235,17 +235,18 @@ The second line of the popup displays the doxygen brief description for `unions`
 
 #### More on the generated doxygen brief description
 
-The following table shows examples of generated doxygen brief descriptions for selected model symbols from RiskPaths.
+The following table shows an example from RiskPaths of each kind of symbol of generated doxygen brief descriptions for selected model symbols from RiskPaths.
 
 Kind of symbol|RiskPaths symbol|Generated brief description|Remarks
 --------------|------|-----------------|-------
-attribute|age   |attribute(built-in) Time: age |
-attribute|parity_status | attribute(simple) PARITY_STATE: Parity status derived from the state parity |
-attribute|integer_age | attribute(identity) LIFE: Current integer age | 
-classification|PARITY_STATE | Classification {0...1}: Parity status |
-classification level|PS_PREGNANT | Classification PARITY_STATE(PS_PREGNANT): Pregnant |
-range|LIFE | Range {0...100}: Simulated age range |
-partition|AGEINT_STATE | Partition {0...11}: 2.5 year age intervals |
+attribute|`age`   |attribute(built-in) Time: age |
+attribute|`parity_status` | attribute(simple) PARITY_STATE: Parity status derived from the state parity |
+attribute|`integer_age` | attribute(identity) LIFE: Current integer age | 
+classification|`PARITY_STATE` | Classification {0...1}: Parity status |
+classification level|`PS_PREGNANT` | Classification PARITY_STATE(PS_PREGNANT): Pregnant |
+range|`LIFE` | Range {0...100}: Simulated age range |
+partition|`AGEINT_STATE` | Partition {0...11}: 2.5 year age intervals |
+entity function|`Union1DissolutionEvent`|Implement the event Union1DissolutionEvent when it occurs in the Person entity (model code)| 
 
 ```
 attribute(built-in)
