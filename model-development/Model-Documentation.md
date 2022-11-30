@@ -11,7 +11,7 @@ Portions of this topic are **UNDER CONSTRUCTION**.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language 
+* [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language descriptive information in model code
 * [Model user documentation](#model-user-documentation) How model users can access model documentation
 * [Doxygen brief descriptions for model symbols](#doxygen-brief-descriptions-for-model-symbols) Generated content for model developers
 
@@ -22,7 +22,7 @@ Model documentation has two different audiences: model developers and model user
 Model developers use model documentation to navigate and understand model code.
 They can access model documentation through an IDE like Visual Studio, through stand-alone developer documentation, or directly from the model source code.
 
-Model users use model documentation to understand how the model works, and more specifically the meaning and proper use of a model's input parameters and output tables.
+Model users use model documentation to understand how the model works, and more specifically the meaning and proper use of a model's input parameters, output tables, and associated enumerations.
 They access model documentation through the model UI or through stand-alone user documentation.
 
 Model documentation has several possible sources:
@@ -144,6 +144,7 @@ When a model is built, model labels and notes for visible symbols is published t
 
 Labels are used extensively in the OpenM++ UI.  Notes for parameters and tables are available in the UI by clicking the  information icon.  These notes are rendered to the display using markdown indicators in the note.
 
+Label and note information for visible symbols can be accessed downstream using the `dbcopy` utility, or using `oms`.  This includes access to labels of enumerators of classifications and partitions.
 
 ### Doxygen brief descriptions for model symbols
 
