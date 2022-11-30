@@ -239,14 +239,14 @@ The following table shows, for each kind of model symbol, an example from RiskPa
 
 Kind of symbol|RiskPaths symbol|Generated brief description|Remarks
 --------------|------|-----------------|-------
-attribute|`age`   |attribute(built-in) Time: age | The type of the built-in attribute `age` is `Time`
-attribute|`parity_status` | attribute(simple) PARITY_STATE: Parity status derived from the state parity | `parity_status` is a simple assignable attribute of type `PARITY_STATE` (a classification)
-attribute|`integer_age` | attribute(identity) LIFE: Current integer age | `integer_age` is an identity attribute whose RHS is the expression `COERCE( LIFE, self_scheduling_int(age) )`
-classification|`PARITY_STATE` | Classification {0...1}: Parity status | The range of apossible values is shown.
-classification level|`PS_PREGNANT` | Classification PARITY_STATE(PS_PREGNANT): Pregnant | The Visual Studio IDE also gives the integer value of the clasification level.
-range|`LIFE` | Range {0...100}: Simulated age range | The range of possible values is shown.
-partition|`AGEINT_STATE` | Partition {0...11}: 2.5 year age intervals | The range of possible values is shown.
-entity function|`Union1DissolutionEvent`|Implement the event Union1DissolutionEvent when it occurs in the Person entity (model code)| The label of the function from model code is shown.
+attribute|`age`   |`attribute(built-in) Time: age` | The type of the built-in attribute `age` is `Time`
+attribute|`parity_status` | `attribute(simple) PARITY_STATE: Parity status derived from the state parity` | `parity_status` is a simple assignable attribute of type `PARITY_STATE` (a classification)
+attribute|`integer_age` | `attribute(identity) LIFE: Current integer age` | `integer_age` is an identity attribute whose RHS is the expression `COERCE( LIFE, self_scheduling_int(age) )`
+classification|`PARITY_STATE` | `Classification {0...1}: Parity status` | The range of apossible values is shown.
+classification level|`PS_PREGNANT` | `Classification PARITY_STATE(PS_PREGNANT): Pregnant` | The Visual Studio IDE also gives the integer value of the clasification level.
+range|`LIFE` | `Range {0...100}: Simulated age range` | The range of possible values is shown.
+partition|`AGEINT_STATE` | `Partition {0...11}: 2.5 year age intervals` | The range of possible values is shown.
+entity function|`Union1DissolutionEvent`|`Implement the event Union1DissolutionEvent when it occurs in the Person entity (model code)`| The label of the function from model code is shown, followed by `(model code)` to indicate the provenance of the function definition.
 
 [[back to doxygen brief descriptions for model symbols]](#doxygen-brief-descriptions-for-model-symbols)  
 [[back to topic contents]](#topic-contents)  
