@@ -327,14 +327,14 @@ A key is a unique identifier used to match entities or microdata records across 
 It is a 64-bit value of C++ type `uint64_t`.
 
 The key for an entity is returned by the entity member function `get_entity_key`.
-If this function is not defined in model code, the OpenM++ compiler will provide one which returns the value of `entity_id`.
+If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of `entity_id`.
 
 The key for a microdata output record is produced by the entity member function `get_microdata_key`
-If this function is not defined in model code, the OpenM++ compiler will provide one which returns the value of the function `get_entity_key`.
+If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the function `get_entity_key`.
 
-The function `xz_crc64` is provided to create a key using the `crc-64` open source checksum (hash) algorithm based on one or more other values.
+The function `xz_crc64` is provided to create a 64-bit key using the `crc-64` open source checksum (hash) algorithm.  The key can be based on a single value, or on multiple values, as illustrated in the following examples.
 
-Here's a generic example using a location in member. 
+Here's a generic example using a location in memory, and a size in bytes. 
 
 ```cpp
 uint64_t key = xz_crc64(ptrToBytes, sizeInBytes, 0); // calculate crc-64 for bytes array
@@ -347,6 +347,8 @@ uint64_t key = xz_crc64( &((uint8_t *)(Person->age)), sizeof(int), 0); // start 
 key = xz_crc64( &((uint8_t *)(Person->income)), sizeof(double), key);  // continue crc-64 key calculation
 key = xz_crc64( &((uint8_t *)(Person->isOld)), sizeof(bool), key);     // continue crc-64 key calculation 
 ```
+
+This example just illustrates how to create a key.  A real example wouljd use attributes which allow matching across runs.
 
 [[back to topic contents]](#topic-contents)
 
