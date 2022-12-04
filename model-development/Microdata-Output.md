@@ -323,7 +323,30 @@ Microdata can be written by calling the built-in entity member function `write_m
 
 ### Microdata key
 
-Content to follow.
+A key is a unique identifier used to match entities or microdata records across runs.
+It is a 64-bit value of C++ type `uint64_t`.
+
+The key for an entity is returned by the entity member function `get_entity_key`.
+If this function is not defined in model code, the OpenM++ compiler will provide one which returns the value of `entity_id`.
+
+The key for a microdata output record is produced by the entity member function `get_microdata_key`
+If this function is not defined in model code, the OpenM++ compiler will provide one which returns the value of the function `get_entity_key`.
+
+The function `xz_crc64` is provided to create a key using the `crc-64` open source checksum (hash) algorithm based on one or more other values.
+
+Here's a generic example using a location in member. 
+
+```cpp
+uint64_t key = xz_crc64(ptrToBytes, sizeInBytes, 0); // calculate crc-64 for bytes array
+```
+
+Here's an example using multiple attributes of a `Person` entity:
+
+```cpp
+uint64_t key = xz_crc64( &((uint8_t *)(Person->age)), sizeof(int), 0); // start new crc-64 key
+key = xz_crc64( &((uint8_t *)(Person->income)), sizeof(double), key);  // continue crc-64 key calculation
+key = xz_crc64( &((uint8_t *)(Person->isOld)), sizeof(bool), key);     // continue crc-64 key calculation 
+```
 
 [[back to topic contents]](#topic-contents)
 
