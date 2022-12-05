@@ -52,6 +52,20 @@ The generated default names `Dim0`, `Expr0`, and `Expr1` are positional, not des
 
 A dimension or measure name is a different kind of name from other names in model source code, for example the C++ name of an attribute of an entity.  Dimension or measure names are sometimes referred to as *short names* to make the distinction clear, since they are often deliberately shorter than C++ names to be compatible with downstream analysis packages or database systems.
 
+The default export name of an enumerator of a classification is the same as the enumerator name in model code.
+For example, for default export names of the enumerators in the classification
+
+```cpp
+classification UNION_ORDER  //EN Union order
+{
+    UO_FIRST,    //EN First union 				
+    UO_SECOND    //EN Second union 				
+};
+```
+
+are `UO_FIRST` and `UO_SECOND`.
+
+
 [[back to topic contents]](#topic-contents)
 
 ### Explicit names
