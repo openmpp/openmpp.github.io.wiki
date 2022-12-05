@@ -348,7 +348,7 @@ key = xz_crc64( &((uint8_t *)(Person->income)), sizeof(double), key);  // contin
 key = xz_crc64( &((uint8_t *)(Person->isOld)), sizeof(bool), key);     // continue crc-64 key calculation 
 ```
 
-This example just illustrates how to create a key.  A real example wouljd use attributes which allow matching across runs.
+This example just illustrates how to create a key.  A real example would use attributes which allow matching across runs.
 
 [[back to topic contents]](#topic-contents)
 
