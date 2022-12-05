@@ -16,7 +16,7 @@ These include parameter dimensions, table dimensions, table expressions, and enu
 ### Default export name
 
 Each dimension of a parameter or table, each expression of a table, and each enumerator of a classification has an associated *export name*.
-The OpenM++ compiler provides a *default export name*
+The OpenM++ compiler provides a default for each *export name*.
 For example the 1-dimensional table
 
 ```cpp
