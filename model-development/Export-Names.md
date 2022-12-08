@@ -212,6 +212,16 @@ The maximum length of heuristic names can be controlled by the following option:
 options short_name_max_length = 32;
 ```
 
+Heuristic name generation for enumerators of classifications can be disabled by the following option:
+
+```cpp
+options enable_heuristic_names_for_enumerators = off;
+```
+
+By default, this option is `on`.
+If this option is `off`, the name of a classification enumerator will always be the same as the enumerator model code name.
+This option has effect only if the option `use_heuristic_short_names` is `on`.
+
 [[back to topic contents]](#topic-contents)
 
 ### Name restrictions
