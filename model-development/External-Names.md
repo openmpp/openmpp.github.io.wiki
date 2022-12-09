@@ -1,4 +1,4 @@
-[Home](home) > [Model Development Topics](Model-Development-Topics) > **Export Names**
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **External Names**
 
 This topic describes how to specify names used in model exports such acolumn names or codes in `csv` files produced by `dbcopy`.
 These include parameter dimensions, table dimensions, table expressions, and enumerators of classifications and partitions.
