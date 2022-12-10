@@ -48,7 +48,7 @@ This is an example script and error handling intentionally omitted.
 It is highly recommended to use `try ... except` in production code.
 
 
-![OpenM++ Run RiskPaths Model from Python](./images/openmpp_Python_riskpaths_childlessness_20200505.png "OpenM++ Run RiskPaths Model from Python")
+![OpenM++ Run RiskPaths Model from Python](./images/integration/openmpp_Python_riskpaths_childlessness_20200505.png "OpenM++ Run RiskPaths Model from Python")
 
 ### Python script
 
