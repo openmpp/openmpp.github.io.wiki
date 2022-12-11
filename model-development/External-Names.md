@@ -1,7 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **External Names**
 
-This topic describes how to specify the external names of dimensions and enumerations such as column names or codes in `csv` files produced by `dbcopy`.
-These include parameter dimensions, table dimensions, table expressions, and enumerators of classifications and partitions.
+This topic describes how to specify names used externally of dimensions and enumerations which become column names or codes in `csv` files produced by `dbcopy`.
+These include parameter dimensions, table dimensions, table expressions, and enumerators of classifications.
 
 #### Related topics
 * [Model Code](model-code)
@@ -241,9 +241,9 @@ If Default values for a parameter are provided using a `.csv` file, any names in
 
 ### All generated names
 
-Any short name generated or modified by the OpenM++ compiler is written to a file named `GeneratedNames.ompp` in the compiler output directory, which in Windows is `MODEL/ompp/src`.  `GeneratedNames.ompp` does not contain unmodified explicit names given in model source code.
+Any name generated or modified by the OpenM++ compiler is written to a file named `GeneratedNames.ompp` in the compiler output directory, which in Windows is `MODEL/ompp/src`.  `GeneratedNames.ompp` does not contain unmodified explicit names given in model source code.
 
-The content of `GeneratedNames.ompp` uses `//NAME` statements to make it suitable as a starting point to specify explicit names in model source code, for example in a separate source code module named `code/ExplicitNames.ompp`, or perhaps immediately following a parameter or table declaration.
+The content of `GeneratedNames.ompp` uses `//NAME` statements to make it suitable as a starting point to specify explicit names in model source code, for example in a separate source code module named `code/ExplicitNames.ompp`, or perhaps immediately following the declaration of a classification, parameter or table.
 
 Here is an extract of `src/GeneratedNames.ompp` from the `RiskPaths` model:
 
