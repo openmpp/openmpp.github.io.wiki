@@ -23,6 +23,7 @@ This topic describes microdata output from a model developer perspective.
 ### Introduction and outline
 
 A model with microdata output enabled can output values of entity attributes during a run for later use.
+Output can be `.csv` files or internally in the run database.
 
 Microdata output is controlled by run-time settings, build-time settings, and model code.
 
@@ -412,8 +413,52 @@ options all_attributes_visible = on;
 
 ### Run-time settings
 
-The attributes written ...
+Run time settings are specified as options, on the command line or in an `ini` file.
+Below are commented examples of all run-time microdata settings:
 
+```ini
+[Microdata]
+
+; Person = ageGroup,sex,age,income,isOldAge,pension
+
+; Store all non-internal attributes of Person entity
+;
+; Person = All
+
+; Store all non-internal attributes of all entities
+; NOT recommended for production, use for debug only
+;
+; All    = true
+
+; Allow to store entities internal attributes
+; NOT recommended for production, use for debug only
+;
+; UseInternal = true
+
+; Write microdata entity attributes into database
+; Important: each microdata entity MUST have unique key
+;
+; ToDb  = false
+
+; Write microdata entity attributes and events (if enabled) into CSV file(s)
+; each microdata entity is written in it's own file
+;
+; ToCsv = false
+
+; Write microdata entity(s) attributes and events (if enabled) into model Trace output
+; Trace output must be enabled to produce any results;
+; see Trace options in [OpenM] section above
+;
+; ToTrace = false
+
+; Write selected events into Trace or CSV file
+;
+; Events = Birth,Union,Death
+
+; Write all events into Trace or CSV file
+;
+; Events = All
+```
 
 [[back to topic contents]](#topic-contents)
 
@@ -428,7 +473,7 @@ Option|Default|Description
 `microdata_write_on_event`|`off`|microdata is written after an event occurs in the entity.
 
 These options can be combined.
-If none of these options are `on` no microdata will be written unless [model code](#model-code) does so explicitly.
+If none of these options are `on` no microdata will be written unless [model code](#model-code) does so explicitly by calling or hooking the built-in function `write_microdata`.
 
 Note that attributes of an entity can change due to events in other linked entities in a model with interacting entities.
 So, even if these options are on, changes in attributes of an entity can be absent from microdata output for that entity.
