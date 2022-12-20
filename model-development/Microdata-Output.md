@@ -12,7 +12,7 @@ This topic describes microdata output from a model developer perspective.
 * [Quick start](#quick-start) How to build and run a model with microdata output
 * [Worked example 1](#worked-example-1) Entity lifecycle
 * [Worked example 2](#worked-example-2) hook to model event
-* [Worked example 3](#worked-example-3) hook to self-scheduling event
+* [Worked example 3](#worked-example-3) hook to self-scheduling attribute
 * [Worked example 4](#worked-example-4) population snapshots in time-based model
 * [Enabling microdata output](#enabling-microdata-output) 
 * [Run-time settings](#run-time-settings) Run-time settings
@@ -225,6 +225,9 @@ key|age|union_status|parity_status
 1|100|2|1
 1|100|2|1
 
+The microdata output shows the values of the attributes at every event in the lifecycle.
+Note that multiple records at the same `age` are present due to multiple tied events at that age.
+
 [[back to topic contents]](#topic-contents)
 
 ### Worked example 2
@@ -232,14 +235,14 @@ key|age|union_status|parity_status
 This example illustrates how to output microdata whenever a specific event occurs.
 Specifically, microdata will be output whenever the `FirstPregEvent` occurs in `RiskPaths`.
 
-In `RiskPaths`, prepare the event implement function for hooks by adding the required statement at the end of the function
+In `RiskPaths`, prepare the event implement function for hooks by adding the required statement at the end of the event implement function `FirstPregEvent`:
 
 ```cpp
-void Person::FirstPregEvent()						
-{													
-	parity_status = PS_PREGNANT;										 	
-	hook_FirstPregEvent();
-} 
+void Person::FirstPregEvent()
+{
+    parity_status = PS_PREGNANT;
+    hook_FirstPregEvent();
+}
 ```
 
 Next, add code to hook the built-in function `write_microdata` to `FirstPregEvent`:
@@ -275,7 +278,7 @@ Person = age, union_status, parity_status
 
 Run the model.
 
-The microdata output file `` should look like this:
+The microdata output file `RiskPaths.Person.microdata.csv` should look like this:
 
 key|age|union_status|parity_status
 ---|---|------------|-------------
@@ -297,21 +300,63 @@ key|age|union_status|parity_status
 19|26.7999269606788|1|1
 20|19.0257883348614|1|1
 
-
-
+The microdata file shows the values of attributes at all occurrences of the `FirstPregEvent` in the run.
+It could, for example, be used to chart the distribution of age at first birth using a downstream application like Excel or R.
 
 
 [[back to topic contents]](#topic-contents)
 
 ### Worked example 3
 
-Content to follow.
+This example shows how to produce microdata output using a self-scheduling attribute.
+
+Change the hook in the previous example to
+
+```cpp
+actor Person {
+    hook write_microdata, self_scheduling_int(age);
+};
+```
+
+and simulate a single case by modifying RiskPaths.ini:
+
+```ini
+[Parameter]
+SimulationCases = 1
+
+[Microdata]
+ToCsv = yes
+Person = age, union_status, parity_status
+```
+
+Run the model.
+Microdata output should look like this:
+
+key|age|union_status|parity_status
+---|---|------------|-------------
+1|1|0|0
+1|2|0|0
+1|3|0|0
+1|4|0|0
+...|...|...|...
+1|26|1|0
+1|27|1|1
+1|28|2|1
+1|29|2|1
+...|...|...|...
+1|100|2|1
+
+The microdata output contains a snapshot of the attributes at each integer age.
 
 [[back to topic contents]](#topic-contents)
 
 ### Worked example 4
 
-Content to follow.
+This example outputs microdata containing a population snapshot for a time-based model.
+
+
+
+
 
 [[back to topic contents]](#topic-contents)
 
