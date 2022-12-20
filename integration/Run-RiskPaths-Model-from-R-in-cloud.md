@@ -245,19 +245,22 @@ if (is.na(taskName) || taskName == "") stop("Fail to create modeling task")
 print(paste("Starting modeling task:", taskName))
 
 pd <- list(
-    ModelName = md,
-    Mpi = list(Np = 5),                       # MPI cluster: run 5 processes
-    Template = "mpi.RiskPaths.template.txt",  # MPI cluster: model run tempate
-    Opts = list(
-      OpenM.TaskName = taskName,
-      Parameter.SimulationCases = "1024",    # use 1024 simulation cases to get quick results
-      OpenM.BaseRunDigest = firstRunDigest,  # base run to get the rest of input parameters
-      OpenM.SubValues = "16",                # use 16 sub-values (sub-samples)
-      OpenM.Threads = "4",                   # use 4 modeling threads
-      OpenM.NotOnRoot = "true",              # MPI cluster: do not use root process for modelling
-      OpenM.ProgressPercent = "100"          # reduce amount of progress messages in the log file
-    )
+  ModelName = md,
+  Mpi = list(
+    Np = 5,             # MPI cluster: run 5 processes
+    IsNotOnRoot = TRUE, # MPI cluster: do not use root process for modelling
+    IsNotByJob = FALSE  # MPI cluster: use job control
+  ),
+  Template = "mpi.RiskPaths.template.txt",  # MPI cluster: model run tempate
+  Opts = list(
+    OpenM.TaskName = taskName,
+    Parameter.SimulationCases = "1024",    # use 1024 simulation cases to get quick results
+    OpenM.BaseRunDigest = firstRunDigest,  # base run to get the rest of input parameters
+    OpenM.SubValues = "16",                # use 16 sub-values (sub-samples)
+    OpenM.Threads = "4",                   # use 4 modeling threads
+    OpenM.ProgressPercent = "100"          # reduce amount of progress messages in the log file
   )
+)
 jv <- toJSON(pd, pretty = TRUE, auto_unbox = TRUE)
 
 # run modeling task
