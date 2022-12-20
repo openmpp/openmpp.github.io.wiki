@@ -143,7 +143,7 @@ Warning : model can expose microdata at run-time with output_microdata = on
 
 ### Worked example 1
 
-This section continues the [quick start](#quick-start) example to output multiple microdata records for a single entity.
+This section continues the [quick start](#quick-start) example to output multiple microdata records for a single entity, at each event.
 
 In `ompp_framework.ompp`, change the build-time microdata settings to
 
@@ -227,6 +227,17 @@ key|age|union_status|parity_status
 
 The microdata output shows the values of the attributes at every event in the lifecycle.
 Note that multiple records at the same `age` are present due to multiple tied events at that age.
+
+*Under construction* Microdata output can be restricted at run-time to specific named events:
+
+```ini
+[Microdata]
+ToCsv = yes
+Person = age, union_status, parity_status
+Events = FirstPregEvent, DeathEvent
+```
+
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -352,10 +363,9 @@ The microdata output contains a snapshot of the attributes at each integer age.
 
 ### Worked example 4
 
-This example outputs microdata containing a population snapshot for a time-based model.
+This example outputs microdata containing a population snapshot for the time-based model `IDMM`.
 
-
-
+*Under construction*
 
 
 [[back to topic contents]](#topic-contents)
