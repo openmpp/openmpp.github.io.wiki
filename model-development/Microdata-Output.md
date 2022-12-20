@@ -225,15 +225,81 @@ key|age|union_status|parity_status
 1|100|2|1
 1|100|2|1
 
-TODO: Compare to EventTrace output, or revie after enhancement to output event name in microdata.
-
-
 [[back to topic contents]](#topic-contents)
-
 
 ### Worked example 2
 
-Content to follow.
+This example illustrates how to output microdata whenever a specific event occurs.
+Specifically, microdata will be output whenever the `FirstPregEvent` occurs in `RiskPaths`.
+
+In `RiskPaths`, prepare the event implement function for hooks by adding the required statement at the end of the function
+
+```cpp
+void Person::FirstPregEvent()						
+{													
+	parity_status = PS_PREGNANT;										 	
+	hook_FirstPregEvent();
+} 
+```
+
+Next, add code to hook the built-in function `write_microdata` to `FirstPregEvent`:
+
+```cpp
+actor Person {
+    hook write_microdata, FirstPregEvent;
+};
+```
+
+In `ompp_framework.ompp`, turn off options which automatically write microdata, which were previously turned on in example 1.
+
+
+```cpp
+//options microdata_write_on_enter = on;
+//options microdata_write_on_exit = on;
+//options microdata_write_on_event = on;
+```
+
+The statements inserted in example 1 were commented to revert to the default value `off`.
+This means that only explicit calls to `write_microdata` will generated microdata output.
+
+Set the number of cases to 20 in `RiskPaths.ini`:
+
+```ini
+[Parameter]
+SimulationCases = 20
+
+[Microdata]
+ToCsv = yes
+Person = age, union_status, parity_status
+```
+
+Run the model.
+
+The microdata output file `` should look like this:
+
+key|age|union_status|parity_status
+---|---|------------|-------------
+1|26.5378127283906|1|1
+2|24.6780778011483|1|1
+3|20.024664717724|1|1
+4|17.4107170399441|0|1
+5|24.1577392012077|0|1
+6|24.7534475294375|1|1
+7|18.2797585879836|1|1
+8|22.110326319997|1|1
+9|21.2430736420085|1|1
+10|29.168835553187|1|1
+12|37.7955780112222|2|1
+14|26.9550960057145|1|1
+15|21.6012847802494|0|1
+16|20.3178392448776|1|1
+18|22.8298415328563|1|1
+19|26.7999269606788|1|1
+20|19.0257883348614|1|1
+
+
+
+
 
 [[back to topic contents]](#topic-contents)
 
