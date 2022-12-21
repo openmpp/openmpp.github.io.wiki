@@ -590,6 +590,7 @@ Example of model ini-file:
 ;#============================================================================
 ;#
 ;# model development options
+;#
 ;# Are available for processing in model code only if model.exe started with command line options:
 ;#
 ;# model.exe -ini iniFileName.ini -OpenM.IniAnyKey
@@ -671,9 +672,9 @@ Example of model ini-file:
 ;
 ; Events = Birth,Union,Death
 
-; Write all events into Trace or CSV file
+; If true then do not write event name into CSV file
 ;
-; Events = All
+; NoEventColumn = true
 
 ```
 
