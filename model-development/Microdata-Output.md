@@ -455,9 +455,9 @@ Below are commented examples of all run-time microdata settings:
 ;
 ; Events = Birth,Union,Death
 
-; Write all events into Trace or CSV file
+; If true then write event name into CSV file
 ;
-; Events = All
+; CsvEventColumn = true
 ```
 
 [[back to topic contents]](#topic-contents)
