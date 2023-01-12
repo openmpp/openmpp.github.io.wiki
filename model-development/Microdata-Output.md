@@ -43,12 +43,12 @@ Microdata output is controlled by
 [Run-time settings](#run-time-settings) specify which attributes are output during a run, provided the  model was built with microdata output capability.
 All attributes are available for selection at run-time without rebuilding the model.
 Some run-time settings apply only to text mode.
-Text mode settings can filter records by event context, and can include an optional column showing the  event context of each record.
+They can filter records by event context, and can create an additional column showing event context in each record.
 
 [Build-time settings](#build-time-settings) are statements in model code which make the model capable of  microdata output.
-Optional build-time settings can specify when microdata is written during the entity life cycle: on entrance, on exit, or on the occurrence of an event.
+Optional build-time settings make the model write microdata output records at specific points in the entity life cycle: on entrance, on exit, or on the occurrence of an event.
 
-[model code](#model-code) can write microdata explicitly by calling the supplied function `write_microdata.
+[Model code](#model-code) can write microdata explicitly by calling the supplied function `write_microdata.
 The `write_microdata` function can also be hooked to an existing entity function such as the implementation function of an event, as illustrated in
 [worked example 2](#worked-example-2).
 
