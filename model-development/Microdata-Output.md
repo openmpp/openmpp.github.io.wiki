@@ -23,8 +23,8 @@ This topic describes microdata output from a model developer perspective.
 
 ### Introduction and outline
 
-A model built with microdata output capability can output records with the values of entity attributes during a run for later use.  Each microdata output records contains a unique
-[microdata key](#microdata-key) to match corresponding records between runs.
+A model built with microdata output capability can output records with the values of entity attributes during a run for later use.  As well as attribute values, each microdata output record contains a unique
+[microdata key](#microdata-key) for matching corresponding records between runs.
 
 By default, a model does not have microdata output capability.
 See [Enabling microdata output](#enabling-microdata-output) or [Quick start](#quick-start) on how to build a model with microdata output capability.
@@ -33,29 +33,29 @@ Two [microdata output modes](#microdata-output-modes) are supported: text mode a
 Text mode writes microdata to one or more text files in `csv` format.
 Text mode supports run-time event selection, and an optional output column with event context.
 Database mode writes microdata to the output database, from which it can be extracted using `dbcopy` or a future API.
-Database mode will be used for future run-time tabulation functionality, including microdata comparisons between two runs.
+Database mode will be used for future run-time tabulation functionality, including microdata comparisons between runs.
 
 Microdata output is controlled by
 [run-time settings](#run-time-settings),
 [build-time settings](#build-time-settings), and
 [model code](#model-code).
 
-[Run-time settings](#run-time-settings) specify what microdata is output during a run.
-If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.  Run-time settings for text mode output can filter events by name and include an optional column with event context.
+[Run-time settings](#run-time-settings) specify which attributes are output during a run.
+If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.  Run-time settings specific to text mode output can filter events by name and include an optional column with event context for each record.
 
-[Build-time settings](#build-time-settings) are statements in model code which enable microdata output and optionally specify when microdata is written during the entity life cycle (enter, exit, event).
+[Build-time settings](#build-time-settings) are statements in model code which enable microdata output and optionally specify when microdata is written during the entity life cycle (on entrance, on exit, or on event occurrence).
 
-Optionally, [model code](#model-code) can write microdata explicitly by calling the `write_microdata` function.
-`write_microdata` can also be hooled to an existing entity function such as the implementation function of an event, as illustrated in
+[model code](#model-code) can write microdata explicitly by calling the supplied `write_microdata` function.
+The `write_microdata` function can also be hooked to an existing entity function such as the implementation function of an event, as illustrated in
 [Worked example 2](#worked-example-2).
 
-The examples in this topic use text mode output using `csv` files.
+The examples in this topic use text mode output with `csv` files.
 
 [Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
 
-The quick start is followed by several worked examples with illustrative inputs and outputs using the `RiskPaths` model
+The quick start is followed by several worked examples with illustrative inputs and outputs, mostly using the `RiskPaths` model
 
-The worked examples are followed by subtopics containing reference material.
+The worked examples are followed by several subtopics with more comprehensive information.
 
 [[back to topic contents]](#topic-contents)
 
