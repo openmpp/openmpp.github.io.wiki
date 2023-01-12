@@ -11,9 +11,10 @@ This topic describes microdata output from a model developer perspective.
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with microdata output
 * [Worked example 1](#worked-example-1) Entity lifecycle
-* [Worked example 2](#worked-example-2) hook to model event
-* [Worked example 3](#worked-example-3) hook to self-scheduling attribute
-* [Worked example 4](#worked-example-4) population snapshots in time-based model
+* [Worked example 2](#worked-example-2) Hook to model event
+* [Worked example 3](#worked-example-3) Hook to self-scheduling attribute
+* [Worked example 4](#worked-example-4) Population snapshots in time-based model
+* [Microdata output modes](#microdata-output-modes) Text mode and database mode
 * [Enabling microdata output](#enabling-microdata-output) 
 * [Run-time settings](#run-time-settings) Run-time settings
 * [Build-time settings](#build-time-settings) Build-time settings
@@ -22,8 +23,17 @@ This topic describes microdata output from a model developer perspective.
 
 ### Introduction and outline
 
-A model with microdata output enabled can output values of entity attributes during a run for later use.
-Two kinds of output are supported text and database, with different capabilities.
+A model built with microdata output capability can output records with the values of entity attributes during a run for later use.  Each microdata output records contains a unique
+[microdata key](#microdata-key) to match corresponding records between runs.
+
+By default, a model does not have microdata output capability.
+See [Enabling microdata output](#enabling-microdata-output) or [Quick start](#quick-start) on how to build a model with microdata output capability.
+
+Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted to model developers, while database mode is targeted to users of production models.
+Text mode writes microdata to one or more text files in `csv` format.
+Text mode supports run-time event selection, and an optional output column with event context.
+Database mode writes microdata to the output database, from which it can be extracted using `dbcopy` or a future API.
+Database mode will be used for future run-time tabulation functionality, including microdata comparisons between two runs.
 
 Microdata output is controlled by
 [run-time settings](#run-time-settings),
@@ -31,24 +41,21 @@ Microdata output is controlled by
 [model code](#model-code).
 
 [Run-time settings](#run-time-settings) specify what microdata is output during a run.
-If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.
+If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.  Run-time settings for text mode output can filter events by name and include an optional column with event context.
 
 [Build-time settings](#build-time-settings) are statements in model code which enable microdata output and optionally specify when microdata is written during the entity life cycle (enter, exit, event).
 
-Optionally, [model code](#model-code) can write microdata explicitly by calling the `write_microdata()` function, or by hooking `write_microdata` to an existing entity function in model code such as the implementation function of an event.
+Optionally, [model code](#model-code) can write microdata explicitly by calling the `write_microdata` function.
+`write_microdata` can also be hooled to an existing entity function such as the implementation function of an event, as illustrated in
+[Worked example 2](#worked-example-2).
 
-During a run, microdata can be written to the model database, to a text file in `csv` format, or to both.
-
-A future version of `dbcopy` will allow extraction of run microdata from a model database for downstream processing.
-A future OpenM++ utility will allow tabulation of run microdata in the model database, including micro-level comparison operations between runs.
-
-The examples in this topic use the `csv` output format.
+The examples in this topic use text mode output using `csv` files.
 
 [Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
 
-The quick start is followed by several worked examples with illustrative inputs and outputs using the `RiskPaths` model:  
+The quick start is followed by several worked examples with illustrative inputs and outputs using the `RiskPaths` model
 
-The worked examples are followed by several subtopics containing reference material:
+The worked examples are followed by subtopics containing reference material.
 
 [[back to topic contents]](#topic-contents)
 
@@ -278,7 +285,7 @@ In `ompp_framework.ompp`, turn off options which automatically write microdata, 
 ```
 
 The statements inserted in example 1 were commented to revert to the default value `off`.
-This means that only explicit calls to `write_microdata` will generated microdata output.
+This means that only explicit calls to `write_microdata` will generate microdata output.
 
 Set the number of cases to 20 in `RiskPaths.ini`:
 
@@ -371,9 +378,13 @@ This example outputs microdata containing a population snapshot for the time-bas
 
 *Under construction*
 
-
 [[back to topic contents]](#topic-contents)
 
+### Microdata output modes
+
+*Under construction*
+
+[[back to topic contents]](#topic-contents)
 
 ### Enabling microdata output
 
