@@ -18,27 +18,29 @@ This topic describes microdata output from a model developer perspective.
 * [Enabling microdata output](#enabling-microdata-output) 
 * [Run-time settings](#run-time-settings) Run-time settings
 * [Build-time settings](#build-time-settings) Build-time settings
-* [Model code](#model-code) Controlling microdata output from model code
-* [Microdata key](#microdata-key) Setting the microdata key
+* [Writing microdata from model code](#writing-microdata-from-model-code)
+ Controlling microdata output from model code
+* [The microdata key](#the-microdata-key) The purpose of the microdata key and how to set it
 
 ### Introduction and outline
 
-A model built with microdata output capability can output records containing the values of entity attributes for later use.  As well as attribute values, each microdata output record contains a unique
-[microdata key](#microdata-key) for matching corresponding records between runs.
+A model built with microdata output capability can output records containing the values of entity attributes.
+As well as attribute values, each microdata output record contains a unique
+[microdata key](#microdata-key) which can be used to match corresponding records between runs.
 
 By default, a model does not have microdata output capability.
 See [Enabling microdata output](#enabling-microdata-output) or [Quick start](#quick-start) on how to build a model with microdata output capability.
 
-Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted to model developers, while database mode is targeted to users of production models.
+Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted more to model developers, while database mode is targeted more to users of production models and future run-time tabulation functionality.
 Text mode writes microdata to one or more text files in `csv` format.
-Text mode supports run-time event selection, and an optional output column containing the event context of the record.
+Text mode supports run-time filtering based on event context, and an optional output column giving event context.
 Database mode writes microdata to the output database, from which it can be extracted using `dbcopy` or a future API.
 Database mode will be used for future run-time tabulation functionality, including microdata comparisons between runs.
 
 Microdata output is controlled by
 [run-time settings](#run-time-settings),
 [build-time settings](#build-time-settings), and
-[model code](#model-code).
+[model code](#writing-microdata-from-model-code).
 
 [Run-time settings](#run-time-settings) specify which attributes are output during a run, provided the  model was built with microdata output capability.
 All attributes are available for selection at run-time without rebuilding the model.
@@ -48,16 +50,24 @@ They can filter records by event context, and can create an additional column sh
 [Build-time settings](#build-time-settings) are statements in model code which make the model capable of  microdata output.
 Optional build-time settings make the model write microdata output records at specific points in the entity life cycle: on entrance, on exit, or on the occurrence of an event.
 
-[Model code](#model-code) can write microdata explicitly by calling the supplied function `write_microdata.
+[Model code](#writing-microdata-from-model-code) can write microdata explicitly by calling the supplied function `write_microdata.
 The `write_microdata` function can also be hooked to an existing entity function such as the implementation function of an event, as illustrated in
 [worked example 2](#worked-example-2).
 
 [Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
 
 The quick start is followed by several worked examples with illustrative inputs and outputs, mostly using the `RiskPaths` model.
-The worked examples in this topic use text mode output with `csv` files.
+The worked examples use text mode output and `csv` files.
 
-The worked examples are followed by several subtopics containing more comprehensive information.
+The worked examples are followed by subtopics which contain more comprehensive information:
+
+* [Microdata output modes](#microdata-output-modes)
+* [Enabling microdata output](#enabling-microdata-output) 
+* [Run-time settings](#run-time-settings)
+* [Build-time settings](#build-time-settings)
+* [Writing microdata from model code](#writing-microdata-from-model-code)
+* [The microdata key](#the-microdata-key)
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -497,13 +507,13 @@ To see all changes in attributes in a model with interacting entities, consider 
 
 [[back to topic contents]](#topic-contents)
 
-### Model code
+### Writing microdata from model code
 
 Microdata can be written by calling the built-in entity member function `write_microdata()` from model code, either directly or by using a `hook` statement.
 
 [[back to topic contents]](#topic-contents)
 
-### Microdata key
+### The microdata key
 
 A key is a unique identifier used to match entities or microdata records across runs.
 It is a 64-bit value of C++ type `uint64_t`.
