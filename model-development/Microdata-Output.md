@@ -23,16 +23,19 @@ This topic describes microdata output from a model developer perspective.
 ### Introduction and outline
 
 A model with microdata output enabled can output values of entity attributes during a run for later use.
-Output can be `.csv` files or internally in the run database.
+Two kinds of output are supported text and database, with different capabilities.
 
-Microdata output is controlled by run-time settings, build-time settings, and model code.
+Microdata output is controlled by
+[run-time settings](#run-time-settings),
+[build-time settings](#build-time-settings), and
+[model code](#model-code).
 
-[Run-time settings](#run-time-settings) specify which attributes (if any) are output during a run.
+[Run-time settings](#run-time-settings) specify what microdata is output during a run.
 If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.
 
-[Build-time settings](#build-time-settings) are statements in model code which enable a model to output microdata and can specify when microdata is written during the entity life cycle (enter, exit, event).
+[Build-time settings](#build-time-settings) are statements in model code which enable microdata output and optionally specify when microdata is written during the entity life cycle (enter, exit, event).
 
-Optionally, [model code](#model-code) can write microdata explicitly by calling the `write_microdata()` function, or by hooking `write_microdata` to an existing entity function in model code such as the implementation function of a specific event.
+Optionally, [model code](#model-code) can write microdata explicitly by calling the `write_microdata()` function, or by hooking `write_microdata` to an existing entity function in model code such as the implementation function of an event.
 
 During a run, microdata can be written to the model database, to a text file in `csv` format, or to both.
 
