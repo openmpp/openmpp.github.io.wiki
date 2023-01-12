@@ -10,10 +10,13 @@ This topic describes microdata output from a model developer perspective.
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Quick start](#quick-start) How to build and run a model with microdata output
-* [Worked example 1](#worked-example-1) Entity lifecycle
-* [Worked example 2](#worked-example-2) Hook to model event
-* [Worked example 3](#worked-example-3) Hook to self-scheduling attribute
-* [Worked example 4](#worked-example-4) Population snapshots in time-based model
+* [Worked example 1a](#worked-example-1a) Entity life cycle
+* [Worked example 1b](#worked-example-1b) Entity life cycle with event context
+* [Worked example 1c](#worked-example-1c) Entity life cycle with event filtering
+* [Worked example 2a](#worked-example-2a) Output using a hook to a model event
+* [Worked example 2b](#worked-example-2b) Output using a hook to a self-scheduling attribute
+* [Worked example 2c](#worked-example-2c) Output by calling `write_microdata` in model code
+* [Worked example 3](#worked-example-3) Database output in a time-based model
 * [Microdata output modes](#microdata-output-modes) Text mode and database mode
 * [Enabling microdata output](#enabling-microdata-output) 
 * [Run-time settings](#run-time-settings) Run-time settings
@@ -33,7 +36,7 @@ See [Enabling microdata output](#enabling-microdata-output) or [Quick start](#qu
 
 Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted more to model developers, while database mode is targeted more to users of production models and future run-time tabulation functionality.
 Text mode writes microdata to one or more text files in `csv` format.
-Text mode supports run-time filtering based on event context, and an optional output column giving event context.
+Text mode supports run-time filtering based on event context, and can include an optional output column giving event context.
 Database mode writes microdata to the output database, from which it can be extracted using `dbcopy` or a future API.
 Database mode will be used for future run-time tabulation functionality, including microdata comparisons between runs.
 
@@ -50,16 +53,16 @@ They can filter records by event context, and can create an additional column sh
 [Build-time settings](#build-time-settings) are statements in model code which make the model capable of  microdata output.
 Optional build-time settings make the model write microdata output records at specific points in the entity life cycle: on entrance, on exit, or on the occurrence of an event.
 
-[Model code](#writing-microdata-from-model-code) can write microdata explicitly by calling the supplied function `write_microdata.
+[Model code](#writing-microdata-from-model-code) can write microdata explicitly by calling the supplied function `write_microdata`.
 The `write_microdata` function can also be hooked to an existing entity function such as the implementation function of an event, as illustrated in
 [worked example 2](#worked-example-2).
 
 [Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
 
 The quick start is followed by several worked examples with illustrative inputs and outputs, mostly using the `RiskPaths` model.
-The worked examples use text mode output and `csv` files.
+Most of the worked examples use text mode output and `csv` files.
 
-The worked examples are followed by subtopics which contain more comprehensive information:
+The worked examples are followed by subtopics with more comprehensive information:
 
 * [Microdata output modes](#microdata-output-modes)
 * [Enabling microdata output](#enabling-microdata-output) 
@@ -67,7 +70,6 @@ The worked examples are followed by subtopics which contain more comprehensive i
 * [Build-time settings](#build-time-settings)
 * [Writing microdata from model code](#writing-microdata-from-model-code)
 * [The microdata key](#the-microdata-key)
-
 
 [[back to topic contents]](#topic-contents)
 
@@ -164,7 +166,7 @@ Warning : model can expose microdata at run-time with output_microdata = on
 [[back to quick start]](#quick-start)  
 [[back to topic contents]](#topic-contents)
 
-### Worked example 1
+### Worked example 1a
 
 This section continues the [quick start](#quick-start) example to output multiple microdata records for a single entity, at each event.
 
@@ -251,7 +253,17 @@ key|age|union_status|parity_status
 The microdata output shows the values of the attributes at every event in the lifecycle.
 Note that multiple records at the same `age` are present due to multiple tied events at that age.
 
-*Under construction* Microdata output can be restricted at run-time to specific named events:
+### Worked example 1b
+
+*Under construction* Entity life cycle with event context
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 1c
+
+*Under construction* Entity life cycle with event context with event filtering
+
+Microdata output can be restricted at run-time to specific named events:
 
 ```ini
 [Microdata]
@@ -260,11 +272,9 @@ Person = age, union_status, parity_status
 Events = FirstPregEvent, DeathEvent
 ```
 
-
-
 [[back to topic contents]](#topic-contents)
 
-### Worked example 2
+### Worked example 2a
 
 This example illustrates how to output microdata whenever a specific event occurs.
 Specifically, microdata will be output whenever the `FirstPregEvent` occurs in `RiskPaths`.
@@ -337,10 +347,9 @@ key|age|union_status|parity_status
 The microdata file shows the values of attributes at all occurrences of the `FirstPregEvent` in the run.
 It could, for example, be used to chart the distribution of age at first birth using a downstream application like Excel or R.
 
-
 [[back to topic contents]](#topic-contents)
 
-### Worked example 3
+### Worked example 2b
 
 This example shows how to produce microdata output using a self-scheduling attribute.
 
@@ -384,11 +393,16 @@ The microdata output contains a snapshot of the attributes at each integer age.
 
 [[back to topic contents]](#topic-contents)
 
-### Worked example 4
+### Worked example 2c
 
+*under construction* Output by calling `write_microdata` in model code
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 3
+
+*Under construction*Database output in a time-based model
 This example outputs microdata containing a population snapshot for the time-based model `IDMM`.
-
-*Under construction*
 
 [[back to topic contents]](#topic-contents)
 
