@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Microdata Output**
 
-Microdata output allows a model to output values of entity attributes during a run for later use.
+Microdata output allows a model to output records containing the values of selected entity attributes during a run for later use.
 This topic describes microdata output from a model developer perspective.
 
 #### Related topics
@@ -23,7 +23,7 @@ This topic describes microdata output from a model developer perspective.
 
 ### Introduction and outline
 
-A model built with microdata output capability can output records with the values of entity attributes during a run for later use.  As well as attribute values, each microdata output record contains a unique
+A model built with microdata output capability can output records containing the values of entity attributes for later use.  As well as attribute values, each microdata output record contains a unique
 [microdata key](#microdata-key) for matching corresponding records between runs.
 
 By default, a model does not have microdata output capability.
@@ -31,7 +31,7 @@ See [Enabling microdata output](#enabling-microdata-output) or [Quick start](#qu
 
 Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted to model developers, while database mode is targeted to users of production models.
 Text mode writes microdata to one or more text files in `csv` format.
-Text mode supports run-time event selection, and an optional output column with event context.
+Text mode supports run-time event selection, and an optional output column containing the event context of the record.
 Database mode writes microdata to the output database, from which it can be extracted using `dbcopy` or a future API.
 Database mode will be used for future run-time tabulation functionality, including microdata comparisons between runs.
 
@@ -40,22 +40,24 @@ Microdata output is controlled by
 [build-time settings](#build-time-settings), and
 [model code](#model-code).
 
-[Run-time settings](#run-time-settings) specify which attributes are output during a run.
-If a model is enabled for microdata output by build-time settings, all attributes are available for selection at run-time without rebuilding the model.  Run-time settings specific to text mode output can filter events by name and include an optional column with event context for each record.
+[Run-time settings](#run-time-settings) specify which attributes are output during a run, provided the  model was built with microdata output capability.
+All attributes are available for selection at run-time without rebuilding the model.
+Some run-time settings apply only to text mode.
+Text mode settings can filter records by event context, and can include an optional column showing the  event context of each record.
 
-[Build-time settings](#build-time-settings) are statements in model code which enable microdata output and optionally specify when microdata is written during the entity life cycle (on entrance, on exit, or on event occurrence).
+[Build-time settings](#build-time-settings) are statements in model code which make the model capable of  microdata output.
+Optional build-time settings can specify when microdata is written during the entity life cycle: on entrance, on exit, or on the occurrence of an event.
 
-[model code](#model-code) can write microdata explicitly by calling the supplied `write_microdata` function.
+[model code](#model-code) can write microdata explicitly by calling the supplied function `write_microdata.
 The `write_microdata` function can also be hooked to an existing entity function such as the implementation function of an event, as illustrated in
-[Worked example 2](#worked-example-2).
-
-The examples in this topic use text mode output with `csv` files.
+[worked example 2](#worked-example-2).
 
 [Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
 
-The quick start is followed by several worked examples with illustrative inputs and outputs, mostly using the `RiskPaths` model
+The quick start is followed by several worked examples with illustrative inputs and outputs, mostly using the `RiskPaths` model.
+The worked examples in this topic use text mode output with `csv` files.
 
-The worked examples are followed by several subtopics with more comprehensive information.
+The worked examples are followed by several subtopics containing more comprehensive information.
 
 [[back to topic contents]](#topic-contents)
 
