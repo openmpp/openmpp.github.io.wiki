@@ -26,7 +26,7 @@ This topic describes microdata output from a model developer perspective.
 
 A model built with microdata output capability can output records containing the values of entity attributes.
 As well as attribute values, each microdata output record contains a unique
-[microdata key](#microdata-key) which can be used to match corresponding records between runs.
+[microdata key](#the-microdata-key) which can be used to match corresponding records between runs.
 
 By default, a model does not have microdata output capability.
 See [Enabling microdata output](#enabling-microdata-output) or [Quick start](#quick-start) on how to build a model with microdata output capability.
