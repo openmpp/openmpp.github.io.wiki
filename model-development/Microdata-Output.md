@@ -64,7 +64,7 @@ The first set of examples
 [entity life cycle](#worked-example-1a), 
 [entity life cycle with event context](#worked-example-1b), and
 [entity life cycle with event filtering](#worked-example-1c) 
-illustrate how to probe the life cycle of entities using text mode.
+illustrate how to probe the life cycle of entities using microdata text mode.
 
 The second set of examples
 [output using a hook to a model event](#worked-example-2a),
@@ -205,7 +205,7 @@ Person = age, union_status, parity_status
 
 and run the model.
 
-Here's the resulting microdata output in `RiskPaths.Person.microdata.csv`, with some repetitive rows elided.
+Here's the resulting microdata output in `RiskPaths.Person.microdata.csv`, with some rows elided.
 
 key|age|union_status|parity_status
 ---|---|------------|-------------
@@ -214,15 +214,6 @@ key|age|union_status|parity_status
 1|2|0|0
 1|3|0|0
 ...|...|...|...
-1|15|0|0
-1|16|0|0
-1|17|0|0
-1|17.5|0|0
-1|18|0|0
-1|19|0|0
-1|20|0|0
-1|21|0|0
-1|22|0|0
 1|22.5|0|0
 1|23|0|0
 1|24|0|0
@@ -240,25 +231,7 @@ key|age|union_status|parity_status
 1|29|2|1
 1|29.2609992115357|2|1
 1|30|2|1
-1|31|2|1
-1|32|2|1
-1|32.5|2|1
-1|33|2|1
-1|33.2609992115357|2|1
-1|34|2|1
-1|35|2|1
-1|36|2|1
-1|37|2|1
-1|37.2609992115357|2|1
-1|37.5|2|1
-1|38|2|1
-1|39|2|1
-1|40|2|1
-1|41|2|1
-1|42|2|1
 ...|...|...|...
-1|97|2|1
-1|98|2|1
 1|99|2|1
 1|100|2|1
 1|100|2|1
@@ -269,7 +242,55 @@ Note that multiple records at the same `age` are present due to multiple tied ev
 
 ### Worked example 1b
 
-*Under construction* Entity life cycle with event context
+This example continues the previous example, outputting event context information for each microdata record.
+
+Activate the `CsvEventColumn` option by modifying the run-time settings in `RiskPaths.ini` so that it looks like this:
+
+```
+[Parameter]
+SimulationCases = 1
+
+[Microdata]
+ToCsv = yes
+CsvEventColumn = true
+Person = age, union_status, parity_status
+```
+
+and run the model.
+
+Here's the resulting microdata output in `RiskPaths.Person.microdata.csv`, with some rows elided.
+
+key|event|age|union_status|parity_status
+---|-----|---|------------|-------------
+1|(no event)|0|0|0
+1|om_ss_event|1|0|0
+1|om_ss_event|2|0|0
+1|om_ss_event|3|0|0
+...|...|...|...|...
+1|om_ss_event|22.5|0|0
+1|om_ss_event|23|0|0
+1|om_ss_event|24|0|0
+1|Union1FormationEvent|24.2609992115357|1|0
+1|om_ss_event|25|1|0
+1|om_ss_event|25.2609992115357|1|0
+1|om_ss_event|26|1|0
+1|FirstPregEvent|26.5378127283906|1|1
+1|om_ss_event|26.5378127283906|1|1
+1|om_ss_event|27|1|1
+1|om_ss_event|27.2609992115357|1|1
+1|UnionPeriod2Event|27.2609992115357|2|1
+1|om_ss_event|27.5|2|1
+1|om_ss_event|28|2|1
+1|om_ss_event|29|2|1
+1|om_ss_event|29.2609992115357|2|1
+1|om_ss_event|30|2|1
+...|...|...|...|...
+1|om_ss_event|99|2|1
+1|om_ss_event|100|2|1
+1|DeathEvent|100|2|1
+1|DeathEvent|100|2|1
+
+
 
 [[back to topic contents]](#topic-contents)
 
