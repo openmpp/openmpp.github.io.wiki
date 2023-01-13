@@ -123,7 +123,7 @@
 * [GET workset including text (description and notes)](Oms-API-GET-workset-text)
 * [GET workset including text in all languages](Oms-API-GET-workset-text-all)
 
-**Read Parameters or Output Tables values**
+**Read Parameters, Output Tables or Microdata values**
 	
 * [Read parameter values from workset](Oms-API-Read-Workset-Parameter-value)
 * [Read parameter values from workset (enum id's)](Oms-API-Read-Workset-Parameter-value-Ids)
@@ -131,16 +131,19 @@
 * [Read parameter values from model run (enum id's)](Oms-API-Read-Run-Parameter-value-Ids)
 * [Read output table values from model run](Oms-API-Read-Run-Output-table-value)
 * [Read output table values from model run (enum id's)](Oms-API-Read-Run-Output-table-value-Ids)
+* [Read microdata values from model run](Oms-API-Read-Run-Microdata-value)
+* [Read microdata values from model run (enum id's)](Oms-API-Read-Run-Microdata-value-Ids)
 
-**GET Parameters or Output Tables values**
+**GET Parameters, Output Tables or Microdata values**
 
 * [GET parameter values from workset](Oms-API-GET-Workset-Parameter-value)
 * [GET parameter values from model run](Oms-API-GET-Run-Parameter-value)
 * [GET output table expression(s) from model run](Oms-API-GET-Run-Output-Table-expressions)
 * [GET output table accumulator(s) from model run](Oms-API-GET-Run-Output-Table-accumulators)
 * [GET output table all accumulators from model run](Oms-API-GET-Run-Output-Table-all-accumulators)
+* [GET microdata values from model run](Oms-API-GET-Run-Microdata-value)
 
-**GET Parameters or Output Tables values as CSV**
+**GET Parameters, Output Tables or Microdata as CSV**
 
 * [GET csv parameter values from workset](Oms-API-GET-Workset-Parameter-csv-value)
 * [GET csv parameter values from workset (enum id's)](Oms-API-GET-Workset-Parameter-csv-value-Ids)
@@ -152,6 +155,8 @@
 * [GET csv output table accumulators from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-accumulators-Ids)
 * [GET csv output table all accumulators from model run](Oms-API-GET-Run-Output-Table-csv-all-accumulators)
 * [GET csv output table all accumulators from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-all-accumulators-Ids)
+* [GET csv microdata values from model run](Oms-API-GET-Run-Microdata-csv-value)
+* [GET csv microdata values from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-value-Ids)
 
 **GET Modeling Task metadata and task run history**
 

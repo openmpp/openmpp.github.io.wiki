@@ -37,11 +37,11 @@ For example:
   "Size": 100,
   "IsLastPage": true,
   "FilterById": [{
-      "DimName": "dim0",
+      "Name": "dim0",
       "Op": "IN",
       "EnumIds": [20, 40]
     }, {
-      "DimName": "dim1",
+      "Name": "dim1",
       "Op": "=",
       "EnumIds": [1]
     }
@@ -180,11 +180,11 @@ JSON body:
   "Offset": 0,
   "Size": 100,
   "FilterById": [{
-      "DimName": "dim0",
+      "Name": "dim0",
       "Op": "IN",
       "EnumIds": [20, 40]
     }, {
-      "DimName": "dim1",
+      "Name": "dim1",
       "Op": "=",
       "EnumIds": [1]
     }

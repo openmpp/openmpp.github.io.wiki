@@ -2,7 +2,7 @@
 ```
 :model   - model digest or model name 
 :lang    - language code 
-:run     - model run digest or run stamp or run name, modeling task run stamp or task run name 
+:run     - model run digest, run stamp or run name, modeling task run stamp or task run name 
 :set     - name of workset (input set of model parameters)
 :profile - profile name
 :task    - modeling task
@@ -105,7 +105,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/workset/:set/text/all
 
 
-### Read Parameters or Output Tables values
+### Read Parameters, Output Tables or Microdata values
 	
 #### [Read parameter values from workset](Oms-API-Read-Workset-Parameter-value)
     POST /api/model/:model/workset/:set/parameter/value
@@ -125,8 +125,14 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [Read output table values from model run (enum id's)](Oms-API-Read-Run-Output-table-value-Ids)
     POST /api/model/:model/run/:run/table/value-id
 
+#### [Read microdata values from model run](Oms-API-Read-Run-Microdata-value)
+    POST /api/model/:model/run/:run/microdata/value
 
-### GET Parameters or Output Tables values
+#### [Read microdata values from model run (enum id's)](Oms-API-Read-Run-Microdata-value-Ids)
+    POST /api/model/:model/run/:run/microdata/value-id
+
+
+### GET Parameters, Output Tables or Microdata values
 
 #### [GET parameter values from workset](Oms-API-GET-Workset-Parameter-value)
     GET /api/model/:model/workset/:set/parameter/:name/value
@@ -153,8 +159,13 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/table/:name/all-acc/start/:start
     GET /api/model/:model/run/:run/table/:name/all-acc/start/:start/count/:count
 
+#### [GET microdata values from model run](Oms-API-GET-Run-Microdata-value)
+    GET /api/model/:model/run/:run/microdata/:name/value
+    GET /api/model/:model/run/:run/microdata/:name/value/start/:start
+    GET /api/model/:model/run/:run/microdata/:name/value/start/:start/count/:count
 
-### GET Parameters or Output Tables values as CSV
+
+### GET Parameters, Output Tables or Microdata values as CSV
 
 #### [GET csv parameter values from workset](Oms-API-GET-Workset-Parameter-csv-value)
     GET /api/model/:model/workset/:set/parameter/:name/csv
@@ -195,6 +206,14 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET csv output table all accumulators from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-all-accumulators-Ids)
     GET /api/model/:model/run/:run/table/:name/all-acc/csv-id
     GET /api/model/:model/run/:run/table/:name/all-acc/csv-id-bom
+
+#### [GET csv microdata values from model run](Oms-API-GET-Run-Microdata-csv-value)
+    GET /api/model/:model/run/:run/microdata/:name/csv
+    GET /api/model/:model/run/:run/microdata/:name/csv-bom
+
+#### [GET csv microdata values from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-value-Ids)
+    GET /api/model/:model/run/:run/microdata/:name/csv-id
+    GET /api/model/:model/run/:run/microdata/:name/csv-id-bom
 
 
 ### GET Modeling Task metadata and task run history

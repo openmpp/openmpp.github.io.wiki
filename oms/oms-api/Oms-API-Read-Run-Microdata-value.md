@@ -1,0 +1,293 @@
+Read a "page" of microdata values from model run.
+
+Page is part of microdata values defined by zero-based "start" row number and row count.
+If row count <= 0 then all rows below start row number returned.
+
+Enum-based microdata attributes returned as enum codes.
+
+Method verb must be POST and Content-Type header "application/json".
+JSON body POSTed to specify microdata name, page size, row count, filters and row order.
+It is expected to be JSON representation of [db.ReadLayout structure from Go library](https://pkg.go.dev/github.com/openmpp/go/ompp/db#ReadLayout).
+
+**Method:**
+```
+POST /api/model/:model/run/:run/microdata/value
+```
+For example:
+```
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/value -d @test.json
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/run/2016_08_17_21_07_55_123/microdata/value -d @test.json
+```
+
+**Arguments:**
+```
+:model - (required) model digest or model name
+```
+Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model. It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
+```
+:run - (required) model run digest, run stamp or run name
+```
+Model run can be identified by run digest, run stamp or run name.
+It is recommended to use digest because it is uniquely identifies model run.
+Run stamp, if not explicitly specified as model run option,
+automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123.
+It is also possible to use name, which is more human readable than digest,
+but if there are multiple runs with same name in database than result is undefined.
+
+**JSON body arguments:**
+
+For example:
+```
+{
+  "Name": "Person",
+  "Offset": 8,
+  "Size": 16,
+  "Filter": [{
+      "Name": "AgeGroup",
+      "Op": "IN",
+      "Enums": ["20-30", "40+"]
+    }, {
+      "Name": "Sex",
+      "Op": "=",
+      "Enums": ["F"]
+    }
+  ],
+  "OrderBy": [{
+      "IndexOne": 5
+    }, {
+      "IndexOne": 6,
+      "IsDesc": true
+    }
+  ]
+}
+```
+```
+Name       - (required) microdata name
+Offset     - (optional) zero-based start row to select microdata values
+Size       - (optional) max row count to select microdata values.
+IsLastPage - (optional) if true then always return non-empty last page of data.
+Filter     - (optional) conditions to filter attribute values, if attribute is enum-based then filter by enum code(s).
+OrderBy    - (optional) list of columns indexes (one based) to order by
+```
+By default oms service selects 100 rows (it can be configured). If `Size` <= 0 specified then all rows selected.
+
+Filter conditions joined by AND and can have following operations:
+```
+=       - equal to enum code:    Sex = "F"
+IN      - in the list of codes:  AgeGroup IN ("20-30", "40+")
+BETWEEN - between min and max:   AgeGroup BETWEEN "20-30" AND "40+"
+IN_AUTO - automatically choose most suitable: = or IN or BETWEEN
+```
+
+Order by specified by one-based column(s) index(es) in result. In case of microdata columns are:
+```
+  SELECT entity_key, attr0, attr1, ..., value FROM microdataTable ORDER BY 1, 2,...
+```
+For enum-based attribute column always contain enum id's, not enum codes and therefore result ordered by id's
+
+**JSON response:**
+
+```
+{
+  Layout: {
+    Offset:     actual first row number of the page data (zero-base),
+    Size:       actual data page row count,
+    IsLastPage: true if this is last page of data
+  },
+  Page: [....page of data...]
+}
+```
+
+**Example 1:**
+
+JSON body:
+```
+{
+  "Name": "Person",
+  "Offset": 8,
+  "Size": 2
+}
+```
+
+Result:
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+< Date: Fri, 13 Jan 2023 22:25:27 GMT
+< Content-Length: 1299
+<
+{
+    "Page": [{
+            "Key": 8,
+            "Attrs": [{
+                    "IsNull": false,
+                    "Value": "39"
+                }, {
+                    "IsNull": false,
+                    "Value": "30-40"
+                }, {
+                    "IsNull": false,
+                    "Value": "237539"
+                }
+            ]
+        }, {
+            "Key": 9,
+            "Attrs": [{
+                    "IsNull": false,
+                    "Value": "30"
+                }, {
+                    "IsNull": false,
+                    "Value": "30-40"
+                }, {
+                    "IsNull": false,
+                    "Value": "245730"
+                }
+            ]
+        }
+    ],
+    "Layout": {
+        "Offset": 8,
+        "Size": 2,
+        "IsLastPage": false
+    }
+}
+```
+
+**Example 2:**
+
+JSON body:
+```
+{
+  "Name": "Person",
+  "Offset": 0,
+  "Size": 3,
+  "Filter": [{
+      "Name": "AgeGroup",
+      "Op": "IN",
+      "Enums": ["20-30", "40+"]
+    }, {
+      "Name": "Sex",
+      "Op": "=",
+      "Enums": ["F"]
+    }
+  ],
+  "OrderBy": [{
+      "IndexOne": 5
+    }, {
+      "IndexOne": 6,
+      "IsDesc": true
+    }
+  ]
+}
+```
+
+Result:
+```
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+< Date: Fri, 13 Jan 2023 22:49:06 GMT
+< Content-Length: 1000
+<
+{
+    "Page": [{
+            "Key": 844424930131977,
+            "Attrs": [{
+                    "IsNull": false,
+                    "Value": "83"
+                }, {
+                    "IsNull": false,
+                    "Value": "40+"
+                }, {
+                    "IsNull": false,
+                    "Value": "F"
+                }, {
+                    "IsNull": false,
+                    "Value": "23000"
+                }, {
+                    "IsNull": false,
+                    "Value": "0"
+                }, {
+                    "IsNull": false,
+                    "Value": "L"
+                }, {
+                    "IsNull": false,
+                    "Value": "Part"
+                }, {
+                    "IsNull": false,
+                    "Value": "true"
+                }, {
+                    "IsNull": false,
+                    "Value": "23000"
+                }
+            ]
+        }, {
+            "Key": 562949953421322,
+            "Attrs": [{
+                    "IsNull": false,
+                    "Value": "83"
+                }, {
+                    "IsNull": false,
+                    "Value": "40+"
+                }, {
+                    "IsNull": false,
+                    "Value": "F"
+                }, {
+                    "IsNull": false,
+                    "Value": "23000"
+                }, {
+                    "IsNull": false,
+                    "Value": "0"
+                }, {
+                    "IsNull": false,
+                    "Value": "L"
+                }, {
+                    "IsNull": false,
+                    "Value": "Part"
+                }, {
+                    "IsNull": false,
+                    "Value": "true"
+                }, {
+                    "IsNull": false,
+                    "Value": "23000"
+                }
+            ]
+        }, {
+            "Key": 281474976710667,
+            "Attrs": [{
+                    "IsNull": false,
+                    "Value": "83"
+                }, {
+                    "IsNull": false,
+                    "Value": "40+"
+                }, {
+                    "IsNull": false,
+                    "Value": "F"
+                }, {
+                    "IsNull": false,
+                    "Value": "23000"
+                }, {
+                    "IsNull": false,
+                    "Value": "0"
+                }, {
+                    "IsNull": false,
+                    "Value": "L"
+                }, {
+                    "IsNull": false,
+                    "Value": "Part"
+                }, {
+                    "IsNull": false,
+                    "Value": "true"
+                }, {
+                    "IsNull": false,
+                    "Value": "23000"
+                }
+            ]
+        }
+    ],
+    "Layout": {
+        "Offset": 0,
+        "Size": 3,
+        "IsLastPage": false
+    }
+}
+```

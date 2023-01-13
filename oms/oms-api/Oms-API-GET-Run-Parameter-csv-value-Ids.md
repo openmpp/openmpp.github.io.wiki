@@ -17,7 +17,7 @@ GET /api/model/:model/run/:run/parameter/:name/csv-id-bom
 Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model.
 It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
 ```
-:run - (required) model run digest or run stamp or run name
+:run - (required) model run digest, run stamp or run name
 ```
 Model run can be identified by run digest, run stamp or run name.
 It is recommended to use digest because it is uniquely identifies model run.
@@ -25,7 +25,9 @@ Run stamp, if not explicitly specified as model run option,
 automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123.
 It is also possible to use name, which is more human readable than digest,
 but if there are multiple runs with same name in database than result is undefined.
+```
 :name - (required) parameter name
+```
 
 **Call examples:**
 ```

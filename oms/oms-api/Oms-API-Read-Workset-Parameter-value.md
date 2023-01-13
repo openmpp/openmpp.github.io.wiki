@@ -40,11 +40,11 @@ For example:
   "Size": 100,
   "IsLastPage": true,
   "Filter": [{
-      "DimName": "dim0",
+      "Name": "dim0",
       "Op": "IN",
       "Enums": ["20-30", "40+"]
     }, {
-      "DimName": "dim1",
+      "Name": "dim1",
       "Op": "=",
       "Enums": ["F"]
     }
@@ -188,11 +188,11 @@ JSON body:
   "Offset": 0,
   "Size": 100,
   "Filter": [{
-      "DimName": "dim0",
+      "Name": "dim0",
       "Op": "IN",
       "Enums": ["20-30", "40+"]
     }, {
-      "DimName": "dim1",
+      "Name": "dim1",
       "Op": "=",
       "Enums": ["F"]
     }
