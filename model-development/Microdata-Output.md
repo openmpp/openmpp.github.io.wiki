@@ -312,6 +312,10 @@ if (ProbMort[integer_age] >= 1)
 
 The third occurs when the entity leaves the simulation, because the option `microdata_write_on_exit` was `on` in the example.  The event `DeathEvent` was the active event when the entity left the simulation, so that's what's shown in the `event` column.
 
+Although it's not illustrated in this example, the value in the `event` column can be prefixed by a `*`.
+This indicates that the active event is in a different entity than the one being output.
+This can occur in time-based models or in case-based models with multiple entities in a case,
+for example a birth event in a Person entity which causes a new Person entity to enter the simulation and generate a microdata output record.
 
 [[back to topic contents]](#topic-contents)
 
