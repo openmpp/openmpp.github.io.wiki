@@ -320,17 +320,23 @@ actor Person 					//EN Individual
 The second is from the event `DeathEvent` which is triggered by model logic and the `ProbMort` parameter immediately when `integer_age` is 100:
 
 ```cpp
-if (ProbMort[integer_age] >= 1) 			
+TIME Person::timeDeathEvent()				
 {
-    event_time = WAIT(0);
-}
+	TIME event_time = TIME_INFINITE;
+	if (CanDie)										
+	{
+        if (ProbMort[integer_age] >= 1) 			
+        {
+            event_time = WAIT(0);
+        }
+...
 ```
 
 The third occurs when the entity leaves the simulation, because the option `microdata_write_on_exit` is `on` in the example.  The event `DeathEvent` was the active event when the entity left the simulation, so that's what's shown in the `event` column.
 
-Although it's not illustrated in this example, the name in the `event` column is sometimes prefixed by a `*`.
+Although it's not illustrated in this example, the name in the `event` column can be prefixed by a `*`.
 This indicates that the active event is in a different entity than the one being output.
-This can occur in time-based models or in case-based models with multiple entities in a case.
+This can occur in a time-based model or in a case-based model with multiple entities in a case.
 For example a `ChildBirth` event in a Person entity could cause a new Person entity to enter the simulation and generate a microdata output record.
 The microdata record for the newborn would contain `*ChildBirth` in the `event` column to indicate that the active event was in a different entity than the microdata record.
 
