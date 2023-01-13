@@ -303,11 +303,12 @@ There is no event at the beginning of a case in a case-based model like `RiskPat
 so when the first entity in the case enters the simulation `(no event)` is shown in the `event` column.
 If the event associated with microdata output is a self-scheduling event,
 `om_ss_event` is shown in the `event` column.
-To obtain more information about events, including the names of self-scheduling events, consider using[Event Trace](Event-Trace).
+To obtain more information about events, including the names of self-scheduling events, use
+[Event Trace](Event-Trace).
 
 The final three microdata output records all occur at age 100.
 
-The first is from the self-scheduling event which maintains the attribute `self_scheduling_int(age)`.
+The first is from the self-scheduling event which maintains the attribute `self_scheduling_int(age)`, and uses that in the declaration of the identity attribute `integer_age`.
 
 The second is from the event `DeathEvent` which is triggered by model logic and parameters immediately when `integer_age` is 100.
 
