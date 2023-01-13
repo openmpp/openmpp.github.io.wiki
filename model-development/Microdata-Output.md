@@ -60,9 +60,24 @@ The `write_microdata` function can also be hooked to an existing entity function
 [Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
 
 The quick start is followed by several worked examples with illustrative inputs and outputs, mostly using the `RiskPaths` model.
-Most of the worked examples use text mode output and `csv` files.
 
-The worked examples are followed by subtopics with more comprehensive information:
+The first set of examples 
+[Entity life cycle](#worked-example-1a), 
+[Entity life cycle with event context](#worked-example-1b), and
+[Entity life cycle with event filtering](#worked-example-1c) 
+illustrate several ways to probe the life cycle of entities using text mode.
+
+The second set of examples
+[Output using a hook to a model event](#worked-example-2a),
+[Output using a hook to a self-scheduling attribute](#worked-example-2b), and
+[Output by calling `write_microdata` in model code](#worked-example-2c) 
+illustrate several ways to control when microdata output occurs from model code.
+
+The final example illustrates
+[Database output in a time-based model](#worked-example-3)
+and includes extraction of the microdata from the database using `dbcopy`.
+
+The worked examples are followed by subtopics reference information:
 
 * [Microdata output modes](#microdata-output-modes)
 * [Enabling microdata output](#enabling-microdata-output) 
