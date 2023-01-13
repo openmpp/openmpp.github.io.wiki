@@ -322,9 +322,9 @@ The second is from the event `DeathEvent` which is triggered by model logic and 
 ```cpp
 TIME Person::timeDeathEvent()				
 {
-	TIME event_time = TIME_INFINITE;
-	if (CanDie)										
-	{
+    TIME event_time = TIME_INFINITE;
+    if (CanDie)										
+    {
         if (ProbMort[integer_age] >= 1) 			
         {
             event_time = WAIT(0);
