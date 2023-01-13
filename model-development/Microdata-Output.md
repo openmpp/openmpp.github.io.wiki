@@ -264,7 +264,7 @@ CsvEventColumn = true
 Person = age, union_status, parity_status
 ```
 
-and run the model.
+Run the model.
 
 Here's the resulting microdata output in `RiskPaths.Person.microdata.csv`, with some rows elided.
 
@@ -344,16 +344,49 @@ The microdata record for the newborn would contain `*ChildBirth` in the `event` 
 
 ### Worked example 1c
 
-*Under construction* Entity life cycle with event context with event filtering
+This example extends the previous example by filtering on specific events.
 
-Microdata output can be restricted at run-time to specific named events:
+Leave the build-time microdata settings in `ompp_framework.ompp` unchanged from the previous example:
 
-```ini
+```cpp
+options microdata_write_on_enter = on;
+options microdata_write_on_exit = on;
+options microdata_write_on_event = on;
+```
+
+Modify the run-time settings in `RiskPaths.ini` to increase the number of cases to 5000, and restrict output to two named events using the `Events` option:
+
+```
+[Parameter]
+SimulationCases = 1
+
 [Microdata]
 ToCsv = yes
+CsvEventColumn = true
 Person = age, union_status, parity_status
-Events = FirstPregEvent, DeathEvent
+Events = Union1FormationEvent, FirstPregEvent
 ```
+
+Run the model.
+
+The resulting microdata output `RiskPaths.Person.microdata.csv` has 8,128 records and looks like this:
+
+key|event|age|union_status|parity_status
+---|-----|---|------------|-------------
+1|Union1FormationEvent|24.2609992115357|1|0
+1|FirstPregEvent|26.5378127283906|1|1
+2|Union1FormationEvent|22.0523726276488|1|0
+2|FirstPregEvent|24.6780778011483|1|1
+3|Union1FormationEvent|17.050111243303|1|0
+3|FirstPregEvent|20.024664717724|1|1
+4|FirstPregEvent|17.4107170399441|0|1
+5|FirstPregEvent|24.1577392012077|0|1
+6|Union1FormationEvent|22.502915072767|1|0
+6|FirstPregEvent|24.7534475294375|1|1
+...|...|...|...|...
+
+
+
 
 [[back to topic contents]](#topic-contents)
 
