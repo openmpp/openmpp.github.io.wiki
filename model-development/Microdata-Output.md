@@ -187,6 +187,8 @@ This section continues the [quick start](#quick-start) example to output multipl
 In `ompp_framework.ompp`, change the build-time microdata settings to
 
 ```cpp
+options microdata_output = on;
+
 options microdata_write_on_enter = on;
 options microdata_write_on_exit = on;
 options microdata_write_on_event = on;
@@ -247,6 +249,8 @@ This example continues the previous example, outputting event context informatio
 Leave the build-time microdata settings in `ompp_framework.ompp` unchanged from the previous example:
 
 ```cpp
+options microdata_output = on;
+
 options microdata_write_on_enter = on;
 options microdata_write_on_exit = on;
 options microdata_write_on_event = on;
@@ -349,6 +353,8 @@ This example extends the previous example by filtering on specific events.
 Leave the build-time microdata settings in `ompp_framework.ompp` unchanged from the previous example:
 
 ```cpp
+options microdata_output = on;
+
 options microdata_write_on_enter = on;
 options microdata_write_on_exit = on;
 options microdata_write_on_event = on;
@@ -386,11 +392,11 @@ key|event|age|union_status|parity_status
 ...|...|...|...|...
 
 This `csv` file can be used to perform multivariate statistical analysis.
-For example, the `csv` file could be opened in Excel, filtered to just `FirstPregEvent` and a histogram generated to visualize the first birth distribution by age:
+For example, the `csv` file can be opened in Excel, filtered to just `FirstPregEvent` and a histogram generated to visualize the first birth distribution by age:
 
 ![FirstPregEvent age distribution](./images/model_development/microdata_output_example1c.png "FirstPregEvent age distribution")
 
-The data could be additionally filtered in Excel using the `union_status` column to visualize how union status affects the age distribution to produce the overall pattern.
+The data can be additionally filtered in Excel using the `union_status` column to visualize how union status affects the age distribution to produce the overall pattern.
 
 [[back to topic contents]](#topic-contents)
 
@@ -465,7 +471,7 @@ key|age|union_status|parity_status
 20|19.0257883348614|1|1
 
 The microdata file shows the values of attributes at all occurrences of the `FirstPregEvent` in the run.
-It could, for example, be used to chart the distribution of age at first birth using a downstream application like Excel or R.
+It could, for example, be used to chart the distribution of age at first birth using a downstream application like Excel or R, similar to [example 1c](#worked-example-1c).
 
 [[back to topic contents]](#topic-contents)
 
@@ -521,8 +527,159 @@ The microdata output contains a snapshot of the attributes at each integer age.
 
 ### Worked example 3
 
-*Under construction*Database output in a time-based model
-This example outputs microdata containing a population snapshot for the time-based model `IDMM`.
+This example outputs microdata in database mode for the time-based model `IDMM`.
+Two runs `Base` and `Variant` are performed with an incremental parameter change,
+and each run consists of multiple replicates.
+
+Modify the `IDMM` model to activate microdata output when entities leave the simulation by adding the following statements to `ompp_framework.ompp`:
+
+```cpp
+options microdata_output = on;
+options microdata_write_on_exit = on;
+```
+
+Rebuild the model.
+
+Arrange that `IDMM` uses the file `IDMM.ini` to get run-time settings (see [quick start](#quick-start)), and set the contents of `IDMM.ini` to create a run named `Base`, as follows:
+
+```ini
+[OpenM]
+SubValues = 5
+Threads = 5
+RunName = Base
+
+[Parameter]
+NumberOfHosts = 10000
+ImmunePhaseDuration = 20.0
+
+[Microdata]
+ToDb = yes
+Host = disease_phase
+```
+
+These settings create a `Base` run with 5 replicates, each with a population of 10,000 `Host` entities.
+
+Run the model.
+
+The log file should contain a line like
+```
+2023-01-13 17:01:04.874 Warning : model can expose microdata at run-time with output_microdata = on
+```
+
+which indicates that the version of IDMM is capable of writing microdata.
+It should also contain a line similar to
+
+```
+2023-01-13 17:01:08.295 Writing microdata into database, run: 103
+```
+
+which indicates that the model is merging microdata from replicates into the database when the run completes.
+
+Change the file `IDMM.ini`, modifying `RunName` and `ImmunePhaseDuration` for a second run named `Variant`:
+
+```ini
+[OpenM]
+SubValues = 5
+Threads = 5
+RunName = Variant
+
+[Parameter]
+NumberOfHosts = 10000
+ImmunePhaseDuration = 22.0
+
+[Microdata]
+ToDb = yes
+Host = disease_phase
+```
+
+The `Variant` run is the same as the `Base` run, except for a 10% increase in the duration of protective immunity from a previous infection.
+
+Run the model.
+
+The model database now contains results for the two runs `Base` and `Variant`.
+
+Open a command shell.
+Change the current directory to the ompp/bin directory of the IDMM model.
+Run dbcopy to extract the microdata results from the model database to `csv` files using the command
+
+```
+dbcopy -dbcopy.To csv -dbcopy.ModelName IDMM
+```
+
+Console output should be similar to the following:
+
+```
+C:\Development\X\ompp\models\IDMM\ompp\bin>%OM_ROOT%\bin\dbcopy -dbcopy.To csv -dbcopy.ModelName IDMM
+2023-01-13 17:01:45.580 Model IDMM
+2023-01-13 17:01:45.599 Model run 102 Base
+2023-01-13 17:01:45.600   Parameters: 13
+2023-01-13 17:01:45.609   Tables: 3
+2023-01-13 17:01:45.622   Microdata: 1
+2023-01-13 17:01:45.688 Model run 103 Variant
+2023-01-13 17:01:45.690   Parameters: 13
+2023-01-13 17:01:45.700   Tables: 3
+2023-01-13 17:01:45.712   Microdata: 1
+2023-01-13 17:01:45.781 Workset 101 Default
+2023-01-13 17:01:45.782   Parameters: 13
+2023-01-13 17:01:45.798 Done.
+```
+
+The console output above was done on Windows.
+There would be minor cosmetic differences in Linux.
+Note the use of the global environment variable `OM_ROOT` to ensure that the version of `dbcopy` matches the version of OpenM++ used to build the model.
+
+The `dbcopy` log output shows the extraction of the microdata for the two runs `Base` and `Variant`.
+
+`dbcopy` creates a folder `IDMM` The folder structure of dbcopy output looks like
+
+```
+C:\OMPP\MODELS\IDMM\OMPP\BIN\IDMM
+├───run.Base
+│   ├───microdata
+│   ├───output-tables
+│   └───parameters
+├───run.Variant
+│   ├───microdata
+│   ├───output-tables
+│   └───parameters
+└───set.Default
+```
+
+Each `microdata` sub-folder contains a file named `Host.csv` containing the microdata of `Host` entities for the run.  Had microdata for the `Ticker` actor been requested in the run, a file `Ticker.csv` would also be present.  The first few record of `IDMM/run.Base/microdata/Host.csv` look like this:
+
+key|disease_phase
+---|---
+10|DP_SUSCEPTIBLE
+11|DP_LATENT
+12|DP_IMMUNE
+13|DP_LATENT
+14|DP_IMMUNE
+15|DP_LATENT
+16|DP_SUSCEPTIBLE
+17|DP_LATENT
+18|DP_SUSCEPTIBLE
+19|DP_IMMUNE
+20|DP_IMMUNE
+
+For large output files, one can use the `dbcopy` option `-dbcopy.IdCsv` to output numeric id's instead of alphanumeric codes.
+
+The default microdata key `entity_id` is used in this example.
+`entity_id` is unique for all entities in a run, and will correspond to the same entity in two IDMM runs provided the runs have the same number of entities per replicate and the same number of replicates.
+
+The two files `run.Base/microdata/Base.csv` and `run.Base/microdata/Variant.csv`
+
+
+|DP_IMMUNE|DP_INFECTIOUS|DP_LATENT|DP_SUSCEPTIBLE|All
+---|---|---|---|---|
+DP_IMMUNE|24284|806|390|2649|28129
+DP_INFECTIOUS|1849|137|92|334|2412
+DP_LATENT|2268|94|67|354|2783
+DP_SUSCEPTIBLE|13932|421|352|1971|16676
+All|42333|1458|901|5308|50000
+
+
+
+
 
 [[back to topic contents]](#topic-contents)
 
