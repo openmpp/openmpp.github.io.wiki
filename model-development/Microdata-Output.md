@@ -61,19 +61,19 @@ The `write_microdata` function can be hooked to an existing entity function such
 The quick start is followed by several worked examples with illustrative inputs and outputs, mostly using the `RiskPaths` model.
 
 The first set of examples 
-[Entity life cycle](#worked-example-1a), 
-[Entity life cycle with event context](#worked-example-1b), and
-[Entity life cycle with event filtering](#worked-example-1c) 
+[entity life cycle](#worked-example-1a), 
+[entity life cycle with event context](#worked-example-1b), and
+[entity life cycle with event filtering](#worked-example-1c) 
 illustrate how to probe the life cycle of entities using text mode.
 
 The second set of examples
-[Output using a hook to a model event](#worked-example-2a),
-[Output using a hook to a self-scheduling attribute](#worked-example-2b), and
-[Output by calling `write_microdata` in model code](#worked-example-2c) 
+[output using a hook to a model event](#worked-example-2a),
+[output using a hook to a self-scheduling attribute](#worked-example-2b), and
+[output by calling `write_microdata` in model code](#worked-example-2c) 
 illustrate how to control when microdata output occurs from model code.
 
 The final example illustrates
-[Database output in a time-based model](#worked-example-3)
+[database output in a time-based model](#worked-example-3)
 including extracting microdata from the database using `dbcopy`.
 
 The worked examples are followed by subtopics containing reference information:
