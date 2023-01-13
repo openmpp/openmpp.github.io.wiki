@@ -310,7 +310,7 @@ The final three microdata output records all occur at age 100.
 
 The first is from the self-scheduling event which maintains the attribute `self_scheduling_int(age)`, and uses that in the declaration of the identity attribute `integer_age`.
 
-The second is from the event `DeathEvent` which is triggered by model logic and parameters immediately when `integer_age` is 100.
+The second is from the event `DeathEvent` which is triggered by model logic and the `ProbMort` parameter immediately when `integer_age` is 100:
 
 ```cpp
 if (ProbMort[integer_age] >= 1) 			
@@ -319,12 +319,13 @@ if (ProbMort[integer_age] >= 1)
 }
 ```
 
-The third occurs when the entity leaves the simulation, because the option `microdata_write_on_exit` was `on` in the example.  The event `DeathEvent` was the active event when the entity left the simulation, so that's what's shown in the `event` column.
+The third occurs when the entity leaves the simulation, because the option `microdata_write_on_exit` is `on` in the example.  The event `DeathEvent` was the active event when the entity left the simulation, so that's what's shown in the `event` column.
 
-Although it's not illustrated in this example, the value in the `event` column can be prefixed by a `*`.
+Although it's not illustrated in this example, the name in the `event` column is sometimes prefixed by a `*`.
 This indicates that the active event is in a different entity than the one being output.
-This can occur in time-based models or in case-based models with multiple entities in a case,
-for example a birth event in a Person entity which causes a new Person entity to enter the simulation and generate a microdata output record.
+This can occur in time-based models or in case-based models with multiple entities in a case.
+For example a `ChildBirth` event in a Person entity could cause a new Person entity to enter the simulation and generate a microdata output record.
+The microdata record for the newborn would contain `*ChildBirth` in the `event` column to indicate that the active event was in a different entity than the microdata record.
 
 [[back to topic contents]](#topic-contents)
 
