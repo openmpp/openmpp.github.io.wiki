@@ -244,6 +244,14 @@ Multiple microdata records can occur at the same age due to multiple tied events
 
 This example continues the previous example, outputting event context information for each microdata record.
 
+Leave the build-time microdata settings in `ompp_framework.ompp` unchanged from the previous example:
+
+```cpp
+options microdata_write_on_enter = on;
+options microdata_write_on_exit = on;
+options microdata_write_on_event = on;
+```
+
 Activate the `CsvEventColumn` option by modifying the run-time settings in `RiskPaths.ini` so that it looks like this:
 
 ```
