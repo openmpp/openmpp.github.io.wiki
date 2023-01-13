@@ -28,16 +28,16 @@ This topic describes microdata output from a model developer perspective.
 ### Introduction and outline
 
 A model built with microdata output capability can output records containing the values of entity attributes.
-As well as attribute values, each microdata output record contains a unique
-[microdata key](#the-microdata-key) which can be used to match corresponding records between runs.
+As well as attribute values, each microdata output record contains a 
+[microdata key](#the-microdata-key) to match corresponding records between runs.
 
 By default, a model does not have microdata output capability.
 See [Enabling microdata output](#enabling-microdata-output) or [Quick start](#quick-start) on how to build a model with microdata output capability.
 
-Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted more to model developers, while database mode is targeted more to users of production models and future run-time tabulation functionality.
+Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted more to model developers, while database mode is targeted more to users of production models and to future run-time tabulation functionality.
 Text mode writes microdata to one or more text files in `csv` format.
-Text mode supports run-time filtering based on event context, and can include an optional output column giving event context.
-Database mode writes microdata to the output database, from which it can be extracted using `dbcopy` or a future API.
+Text mode supports run-time filtering based on event context, and can include an optional output column to provide event context.
+Database mode writes microdata to the model database, from which it can be extracted using `dbcopy` or a future API.
 Database mode will be used for future run-time tabulation functionality, including microdata comparisons between runs.
 
 Microdata output is controlled by
@@ -48,14 +48,13 @@ Microdata output is controlled by
 [Run-time settings](#run-time-settings) specify which attributes are output during a run, provided the  model was built with microdata output capability.
 All attributes are available for selection at run-time without rebuilding the model.
 Some run-time settings apply only to text mode.
-They can filter records by event context, and can create an additional column showing event context in each record.
+Those text mode settings can filter records by event context and can create an additional column showing the event context for each record.
 
-[Build-time settings](#build-time-settings) are statements in model code which make the model capable of  microdata output.
-Optional build-time settings make the model write microdata output records at specific points in the entity life cycle: on entrance, on exit, or on the occurrence of an event.
+[Build-time settings](#build-time-settings) are statements in model code which make the model capable of  microdata output, and (optionally) when microdata output occurs in the entity life cycle:
+on entrance, on exit, or on the occurrence of an event.
 
-[Model code](#writing-microdata-from-model-code) can write microdata explicitly by calling the supplied function `write_microdata`.
-The `write_microdata` function can also be hooked to an existing entity function such as the implementation function of an event, as illustrated in
-[worked example 2](#worked-example-2).
+[Model code](#writing-microdata-from-model-code) can write microdata explicitly by calling the supplied entity member function `write_microdata`.
+The `write_microdata` function can be hooked to an existing entity function such as the implementation function of an event.
 
 [Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
 
@@ -65,19 +64,19 @@ The first set of examples
 [Entity life cycle](#worked-example-1a), 
 [Entity life cycle with event context](#worked-example-1b), and
 [Entity life cycle with event filtering](#worked-example-1c) 
-illustrate several ways to probe the life cycle of entities using text mode.
+illustrate how to probe the life cycle of entities using text mode.
 
 The second set of examples
 [Output using a hook to a model event](#worked-example-2a),
 [Output using a hook to a self-scheduling attribute](#worked-example-2b), and
 [Output by calling `write_microdata` in model code](#worked-example-2c) 
-illustrate several ways to control when microdata output occurs from model code.
+illustrate how to control when microdata output occurs from model code.
 
 The final example illustrates
 [Database output in a time-based model](#worked-example-3)
-and includes extraction of the microdata from the database using `dbcopy`.
+including extracting microdata from the database using `dbcopy`.
 
-The worked examples are followed by subtopics reference information:
+The worked examples are followed by subtopics containing reference information:
 
 * [Microdata output modes](#microdata-output-modes)
 * [Enabling microdata output](#enabling-microdata-output) 
