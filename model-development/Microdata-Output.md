@@ -666,9 +666,10 @@ For large output files, one can use the `dbcopy` option `-dbcopy.IdCsv` to outpu
 The default microdata key `entity_id` is used in this example.
 `entity_id` is unique for all entities in a run, and will correspond to the same entity in two IDMM runs provided the runs have the same number of entities per replicate and the same number of replicates.
 
-The two files `run.Base/microdata/Base.csv` and `run.Base/microdata/Variant.csv`
+The two files `run.Base/microdata/Base.csv` and `run.Base/microdata/Variant.csv` were imported to Excel, and the 50,000 rows matched one-to-one.
+Below is an Excel PivotTable (aka cross-tab) which shows the 50,000 `Host` entities at the end of the runs, classified by the disease status in the `Base` run (rows) and the disease status in the `Variant` run (columns).
 
-Base/Variant|DP_IMMUNE|DP_INFECTIOUS|DP_LATENT|DP_SUSCEPTIBLE|All
+Base↓/Variant→|DP_IMMUNE|DP_INFECTIOUS|DP_LATENT|DP_SUSCEPTIBLE|All
 ------------|---------|-------------|---------|--------------|---
 DP_IMMUNE|24284|806|390|2649|28129
 DP_INFECTIOUS|1849|137|92|334|2412
@@ -676,6 +677,8 @@ DP_LATENT|2268|94|67|354|2783
 DP_SUSCEPTIBLE|13932|421|352|1971|16676
 All|42333|1458|901|5308|50000
 
+The level of coherence between the `Base` and `Variant` runs is not high in this example.
+Perhaps this is because a 10% increase in the duration of immunity is not as minor as one might think *a priori*.  Also, the `IDMM` model does not use entity-specific random number generators for decoherence control, and that could be causing very rapid divergence in this highly interacting population.
 
 [[back to topic contents]](#topic-contents)
 
