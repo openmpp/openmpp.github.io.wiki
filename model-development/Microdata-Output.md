@@ -385,12 +385,12 @@ key|event|age|union_status|parity_status
 6|FirstPregEvent|24.7534475294375|1|1
 ...|...|...|...|...
 
-This `csv` file can be used to perform statistical analysis.
+This `csv` file can be used to perform multivariate statistical analysis.
 For example, the `csv` file can be opened in Excel, the data can be filtered to just `FirstPregEvent` and a histogram generated to visualize the first birth distribution by age:
 
-(./images/model_development/model_event_trace_run_2022-09-20.png "Histogram of fertility for never married")
+![Age histogram of first births](./images/model_development/model_event_trace_run_2022-09-20.png "Histogram of fertility for never married")
 
-The data could be filtered in Excel using the `union_status` column to visualize how union status affects the age distribution and produces the overall pattern. 
+The data could be filtered in Excel using the `union_status` column to visualize how union status affects the age distribution and produces the overall pattern.
 
 
 [[back to topic contents]](#topic-contents)
