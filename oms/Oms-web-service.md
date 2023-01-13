@@ -101,7 +101,7 @@ This argument is used to identify model run or modeling task run.
 
 Modeling task run can be identified by task run stamp or task run name. 
 
-Model run can be identified by run digest or run stamp or run name. It is recommended to use run digest because it is uniquely identifies model run. Run stamp can be explicitly specified as command line option when you run the model. 
+Model run can be identified by run digest, run stamp or run name. It is recommended to use run digest because it is uniquely identifies model run. Run stamp can be explicitly specified as command line option when you run the model. 
 If run stamp not specified then it is automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123. 
 It is also possible to use run name, which is more human readable than digest, but if there are multiple runs with same name in database than result is undefined.
 

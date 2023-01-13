@@ -31,7 +31,7 @@ Destination workset must be in read-write state (editable), use [POST update wor
 If parameter with that name already exist in workset then error returned.
 You can delete parameter from workset by [DELETE parameter from workset](Oms-API-DELETE-workset-parameter) method.
 ```
-:run - (required) model run digest or run stamp or run name
+:run - (required) model run digest, run stamp or run name
 ```
 Model run can be identified by run digest, run stamp or run name.
 It is recommended to use digest because it is uniquely identifies model run.
