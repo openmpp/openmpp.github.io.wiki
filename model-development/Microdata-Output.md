@@ -182,7 +182,7 @@ Warning : model can expose microdata at run-time with output_microdata = on
 
 ### Worked example 1a
 
-This section continues the [quick start](#quick-start) example to output multiple microdata records for a single entity, at each event.
+This section continues the [quick start](#quick-start) example to output multiple microdata records for a single entity, when an entity enters and leaves the simulation, and at each event.
 
 In `ompp_framework.ompp`, change the build-time microdata settings to
 
@@ -192,7 +192,7 @@ options microdata_write_on_exit = on;
 options microdata_write_on_event = on;
 ```
 
-Change the run-time settings in `RiskPaths.ini` to
+Change the run-time settings in `RiskPaths.ini` to consist of only one case
 
 ```
 [Parameter]
@@ -237,8 +237,8 @@ key|age|union_status|parity_status
 1|100|2|1
 1|100|2|1
 
-The microdata output shows the values of the attributes at every event in the lifecycle.
-Note that multiple records at the same `age` are present due to multiple tied events at that age.
+The microdata output shows the values of the attributes at every event in the life cycle.
+Multiple microdata records can occur at the same age due to multiple tied events at that age.
 
 ### Worked example 1b
 
@@ -290,6 +290,27 @@ key|event|age|union_status|parity_status
 1|DeathEvent|100|2|1
 1|DeathEvent|100|2|1
 
+The `event` column contains the name of the event being implemented when microdata output occurred.
+There is no event at the beginning of a case in a case-based model like `RiskPaths`,
+so when the first entity in the case enters the simulation `(no event)` is shown in the `event` column.
+If the event associated with microdata output is a self-scheduling event,
+`om_ss_event` is shown in the `event` column.
+To obtain more information about events, including the names of self-scheduling events, consider using[Event Trace](Event-Trace).
+
+The final three microdata output records all occur at age 100.
+
+The first is from the self-scheduling event which maintains the attribute `self_scheduling_int(age)`.
+
+The second is from the event `DeathEvent` which is triggered by model logic and parameters immediately when `integer_age` is 100.
+
+```cpp
+if (ProbMort[integer_age] >= 1) 			
+{
+    event_time = WAIT(0);
+}
+```
+
+The third occurs when the entity leaves the simulation, because the option `microdata_write_on_exit` was `on` in the example.  The event `DeathEvent` was the active event when the entity left the simulation, so that's what's shown in the `event` column.
 
 
 [[back to topic contents]](#topic-contents)
