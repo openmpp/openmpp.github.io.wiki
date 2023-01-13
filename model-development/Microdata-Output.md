@@ -669,7 +669,7 @@ The default microdata key `entity_id` is used in this example.
 The two files `run.Base/microdata/Base.csv` and `run.Base/microdata/Variant.csv`
 
 Base/Variant|DP_IMMUNE|DP_INFECTIOUS|DP_LATENT|DP_SUSCEPTIBLE|All
----|---|---|---|---|
+------------|---------|-------------|---------|--------------|---
 DP_IMMUNE|24284|806|390|2649|28129
 DP_INFECTIOUS|1849|137|92|334|2412
 DP_LATENT|2268|94|67|354|2783
