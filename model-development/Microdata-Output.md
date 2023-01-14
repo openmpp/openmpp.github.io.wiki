@@ -540,7 +540,7 @@ options microdata_write_on_exit = on;
 
 Rebuild the model.
 
-Arrange that `IDMM` uses the file `IDMM.ini` to get run-time settings (see [quick start](#quick-start)), and set the contents of `IDMM.ini` to create a run named `Base`, as follows:
+Arrange that `IDMM` uses the file `IDMM.ini` to get run-time settings (see [quick start](#quick-start)), and set the contents of `IDMM.ini` to create a run named `Base` as follows:
 
 ```ini
 [OpenM]
@@ -600,7 +600,7 @@ The model database now contains results for the two runs `Base` and `Variant`.
 
 Open a command shell.
 Change the current directory to the ompp/bin directory of the IDMM model.
-Run dbcopy to extract the microdata results from the model database to `csv` files using the command
+Run `dbcopy` to extract the microdata results from the model database to `csv` files using the command
 
 ```
 dbcopy -dbcopy.To csv -dbcopy.ModelName IDMM
@@ -645,7 +645,7 @@ C:\OMPP\MODELS\IDMM\OMPP\BIN\IDMM
 └───set.Default
 ```
 
-Each `microdata` sub-folder contains a file named `Host.csv` containing the microdata of `Host` entities for the run.  Had microdata for the `Ticker` actor been requested in the run, a file `Ticker.csv` would also be present.  The first few record of `IDMM/run.Base/microdata/Host.csv` look like this:
+Each `microdata` sub-folder contains a file named `Host.csv` containing the microdata of `Host` entities for the run.  Had microdata for the `Ticker` actor been requested in the run, a file `Ticker.csv` would also be present.  The first few records of `IDMM/run.Base/microdata/Host.csv` look like this:
 
 key|disease_phase
 ---|---
@@ -664,7 +664,7 @@ key|disease_phase
 For large output files, one can use the `dbcopy` option `-dbcopy.IdCsv` to output numeric id's instead of alphanumeric codes.
 
 The default microdata key `entity_id` is used in this example.
-`entity_id` is unique for all entities in a run, and will correspond to the same entity in two IDMM runs provided the runs have the same number of entities per replicate and the same number of replicates.
+`entity_id` is unique for all entities in a run, and will correspond to the same entity in two `IDMM` runs provided the runs have the same number of entities per replicate and the same number of replicates.
 
 The two files `run.Base/microdata/Base.csv` and `run.Base/microdata/Variant.csv` were imported to Excel, and the 50,000 rows matched one-to-one.
 Below is an Excel PivotTable (aka cross-tab) which shows the 50,000 `Host` entities at the end of the runs, classified by the disease status in the `Base` run (rows) and the disease status in the `Variant` run (columns).
