@@ -705,6 +705,14 @@ Perhaps this is because a 10% increase in the duration of immunity is not as min
 ### Worked example 4
 
 This example illustrates run comparison at the microdata level using a large scale complex case-based model (a working version of the Statistics Canada `OncoSimX` model).
+This example is divided into the following sections:
+
+#### Example 4 sections
+* [Summary](#summary) 
+* [Build steps](#build-steps) 
+* [Run steps](#run-steps)
+* [Microdata extraction](#microdata-extraction)
+* [Downstream analysis](#downstream-analysis)
 
 #### Summary
 
@@ -713,6 +721,9 @@ A pair of attributes (years lived and health system cost) were output for each `
 A `Base` run with 500,000 cases and 12 replicates was performed with database microdata output enabled.
 A `Variant` run was performed, changing a single scalar parameter.
 The results were exported by `dbcopy` to `csv` files and analyzed in Excel to identify all cases which differed between `Base` and `Variant` runs for either of the two attributes.
+
+[[back to example 4 sections]](#example-4-sections)
+[[back to topic contents]](#topic-contents)
 
 #### Build steps
 
