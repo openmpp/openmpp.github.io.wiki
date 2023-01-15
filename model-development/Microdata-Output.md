@@ -8,7 +8,8 @@ This topic describes microdata output from a model developer perspective.
 * [Event Trace](event-trace)
 
 #### Topic contents
-* [Introduction and outline](#introduction-and-outline) 
+* [Introduction](#introduction) 
+* [Topic outline](#topic-outline) 
 * [Quick start](#quick-start) How to build and run a model with microdata output
 * [Worked example 1a](#worked-example-1a) Entity life cycle
 * [Worked example 1b](#worked-example-1b) Entity life cycle with event context
@@ -17,6 +18,7 @@ This topic describes microdata output from a model developer perspective.
 * [Worked example 2b](#worked-example-2b) Output using a hook to a self-scheduling attribute
 * [Worked example 2c](#worked-example-2c) Output by calling `write_microdata` in model code
 * [Worked example 3](#worked-example-3) Database output in a time-based model
+* [Worked example 4](#worked-example-4) Database output in a case-based model
 * [Microdata output modes](#microdata-output-modes) Text mode and database mode
 * [Enabling microdata output](#enabling-microdata-output) 
 * [Run-time settings](#run-time-settings) Run-time settings
@@ -25,7 +27,7 @@ This topic describes microdata output from a model developer perspective.
  Controlling microdata output from model code
 * [The microdata key](#the-microdata-key) The purpose of the microdata key and how to set it
 
-### Introduction and outline
+### Introduction
 
 A model built with microdata output capability can output records containing the values of entity attributes.
 As well as attribute values, each microdata output record contains a 
@@ -34,11 +36,14 @@ As well as attribute values, each microdata output record contains a
 By default, a model does not have microdata output capability.
 See [Enabling microdata output](#enabling-microdata-output) or [Quick start](#quick-start) on how to build a model with microdata output capability.
 
-Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted more to model developers, while database mode is targeted more to users of production models and to future run-time tabulation functionality.
-Text mode writes microdata to one or more text files in `csv` format.
-Text mode supports run-time filtering based on event context, and can include an optional output column to provide event context.
-Database mode writes microdata to the model database, from which it can be extracted using `dbcopy` or a future API.
-Database mode will be used for future run-time tabulation functionality, including microdata comparisons between runs.
+Two [microdata output modes](#microdata-output-modes) are supported: text mode and database mode.  Text mode is targeted more to model developers, while database mode is targeted more to users of production models and to future OpenM++ run-time tabulation functionality.  Both modes can be active in the same run.
+
+Text mode writes microdata to text files in `csv` format.
+Text mode can filter output at run using event context.
+Text mode output can include an additional column showing the event context of the record.
+
+Database mode writes microdata to the model database, from which it can be extracted using `dbcopy` or an API.
+Database mode will be used for future OpenM++ run-time tabulation functionality, including microdata comparisons between runs.
 
 Microdata output is controlled by
 [run-time settings](#run-time-settings),
@@ -50,33 +55,45 @@ All attributes are available for selection at run-time without rebuilding the mo
 Some run-time settings apply only to text mode.
 Those text mode settings can filter records by event context and can create an additional column showing the event context for each record.
 
-[Build-time settings](#build-time-settings) are statements in model code which make the model capable of  microdata output, and (optionally) when microdata output occurs in the entity life cycle:
+[Build-time settings](#build-time-settings) are statements in model code which make the model capable of  microdata output and control related warning messages.
+Build-time settings can also (optionally) determine when microdata output is written in the entity life cycle:
 on entrance, on exit, or on the occurrence of an event.
 
-[Model code](#writing-microdata-from-model-code) can write microdata explicitly by calling the supplied entity member function `write_microdata`.
+[Model code can write microdata](#writing-microdata-from-model-code) explicitly by calling the supplied entity member function `write_microdata`.
 The `write_microdata` function can be hooked to an existing entity function such as the implementation function of an event.
+
+[[back to topic contents]](#topic-contents)
+
+### Topic outline
 
 [Quick Start](#quick-start) shows how to build a model capable of microdata output and how to activate that capability in a model run.
 
 The quick start is followed by several worked examples with illustrative inputs and outputs, mostly using the `RiskPaths` model.
 
-The first set of examples 
-[entity life cycle](#worked-example-1a), 
-[entity life cycle with event context](#worked-example-1b), and
-[entity life cycle with event filtering](#worked-example-1c) 
+The first group of examples  
+[entity life cycle](#worked-example-1a),  
+[entity life cycle with event context](#worked-example-1b), and 
+[entity life cycle with event filtering](#worked-example-1c)  
 illustrate how to probe the life cycle of entities using microdata text mode.
 
-The second set of examples
-[output using a hook to a model event](#worked-example-2a),
-[output using a hook to a self-scheduling attribute](#worked-example-2b), and
-[output by calling `write_microdata` in model code](#worked-example-2c) 
-illustrate how to control when microdata output occurs from model code.
+A second group of examples  
+[output using a hook to a model event](#worked-example-2a),  
+[output using a hook to a self-scheduling attribute](#worked-example-2b), and  
+[output by calling `write_microdata` in model code](#worked-example-2c)  
+illustrate how to control when microdata output occurs using model code.
+
+The next example illustrates
+[database output in a time-based model](#worked-example-3).
+The example outputs microdata for all entities in the `IDMM` model at the end of the run.
+A `Base` run and a `Variant` are performed, and the results compared at the microdata level using files exported by `sbcopy`.
 
 The final example illustrates
-[database output in a time-based model](#worked-example-3)
-including extracting microdata from the database using `dbcopy`.
+[database output in a case-based model](#worked-example-4).
+The example outputs microdata for all entities in the complex case-based model `OncoSim`.
+A `Base` run and a `Variant` are performed, and summary microdata indicators (years lived and health system cost) are output for each Person at the end of each case.
+The results are exported by `dbcopy` and analyzed to identify all cases which differed due to the parameter change in the Variant run, and by how much.
 
-The worked examples are followed by subtopics containing reference information:
+The worked examples are followed by subtopics which explore specifics in more detail:
 
 * [Microdata output modes](#microdata-output-modes)
 * [Enabling microdata output](#enabling-microdata-output) 
@@ -528,8 +545,11 @@ The microdata output contains a snapshot of the attributes at each integer age.
 ### Worked example 3
 
 This example outputs microdata in database mode for the time-based model `IDMM`.
-Two runs `Base` and `Variant` are performed with an incremental parameter change,
-and each run consists of multiple replicates.
+Two runs `Base` and `Variant` are performed with an incremental parameter change.
+Microdata with infection status is output for all `Host` entities at the end of the run.
+Each run consists of multiple replicates.
+The `dbcopy` utility is used to extract the microdata for the two runs.
+Excel is used to import the microdata and construct a table showing the concordance of disease state at the microdata level between the Base and Variant runs.
 
 Modify the `IDMM` model to activate microdata output when entities leave the simulation by adding the following statements to `ompp_framework.ompp`:
 
@@ -679,6 +699,144 @@ All|42333|1458|901|5308|50000
 
 The level of coherence between the `Base` and `Variant` runs is not high in this example.
 Perhaps this is because a 10% increase in the duration of immunity is not as minor as one might think *a priori*.  Also, the `IDMM` model does not use entity-specific random number generators for decoherence control, and that could be causing very rapid divergence in this highly interacting population.
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 4
+
+*under construction*
+
+The example outputs microdata for all entities in the complex case-based model `OncoSimX`.
+A `Base` run and a `Variant` are performed, and summary microdata indicators (years lived and health system cost) are output for each Person at the end of each case.  The attribute `case_id` is also output to facilitate probing specific cases in subsequent follow-up runs, for example using event trace to in Base and Variant in a case with extreme differences in Base and Variant to verify correctness.
+The results are exported by `dbcopy` and analyzed to identify all cases which differed due to the parameter change in the Variant run, and by how much.
+
+The `OncoSimX` model is not included in the OpenM++ distribution.
+It was chosen to illustrate microdata output and use in a large scale complex model.
+
+The mechanical steps in this example are very similar to those in the [previous example](#worked-example-3).
+
+The model code was modified to enable microdata output when the `Person` in each case exits the simulation, by adding the following statements to model code in the module `ompp_framework.ompp`.
+
+```cpp
+options microdata_output = on;
+options microdata_write_on_exit = on;
+```
+
+A case in `OncoSimX` contains exactly one `Person` entity, but might contain other entities depending on the simulation, such as one or more `Tumour` entities.
+The built-in attribute `entity_id` is incremented whenever a new entity is created.
+This makes `entity_id` unsuitable as a microdata key to match corresponding `Person` entities between two runs.
+However, `case_id` is suitable as a microdata key for `Person`, since it has a one-to-one relationship with the `Person` entity in each case.
+A definition of `Person::get_microdata_key` was added to model code so that `case_id` is used as the  microdata key for `Person` entities instead of `entity_id`:
+
+```cpp
+uint64_t Person::get_microdata_key()
+{
+    return case_id;
+}
+```
+
+
+The model is run using the settings file `OncoSimX/ompp/bin/OncoSimX.ini`.
+
+The following run settings were used for the `Base` run:
+
+```ini
+[OpenM]
+SubValues = 12
+Threads = 12
+RunName = Base
+
+[Parameter]
+SimulationSeed = 1
+SimulationCases = 500000
+MaxConsecutiveHpvTreatmentAllowed = 2
+
+[Microdata]
+ToDb = yes
+Person = age, cancer_cost_all
+```
+
+Because the microdata for a `Person` entity is output when the `Person` leaves the simulation at death, 
+the attribute `cancer_cost_all` will contain lifetime cancer-related costs and
+the `age` attribute will contain the number of years lived.
+The `case_seed` attribute is useful to probe a case of interest in a subsequent run, but there is no need to include it in the `Person` microdata attributes because the `key` column will contain the value of `case_seed`.
+The `key` column of the microdata will contain the `case_seed`, 
+
+For the `Variant` run, the run settings were changed for `RunName` and for the parameter whose effect is being probed:
+
+```ini
+[OpenM]
+SubValues = 12
+Threads = 12
+RunName = Variant
+
+[Parameter]
+SimulationSeed = 1
+SimulationCases = 500000
+MaxConsecutiveHpvTreatmentAllowed = 1
+
+[Microdata]
+ToDb = yes
+Person = age, cancer_cost_all
+```
+
+The microdata results were extracted from the database using `dbcopy`:
+
+```
+C:\Development\X\models\OncoSimX\ompp\bin>%OM_ROOT%\bin\dbcopy -dbcopy.To csv -dbcopy.ModelName OncoSimX
+2023-01-14 18:00:10.259 Model OncoSimX
+2023-01-14 18:00:10.392 Model run 102 Base
+2023-01-14 18:00:10.392   Parameters: 402
+2023-01-14 18:00:16.227     250 of 402: IncidenceRatesHpvMultiplier
+2023-01-14 18:00:18.842   Tables: 27
+2023-01-14 18:00:25.153     0 of 27: CervicalCancer_TreatmentCost_Table all accumulators
+2023-01-14 18:00:31.685     1 of 27: Cervical_Cancer_Cases_PAY_Table all accumulators
+2023-01-14 18:00:36.055     7 of 27: Cervical_Cancer_ICER_Table_Discounted all accumulators
+2023-01-14 18:00:42.357     26 of 27: Hpv_Screening_Costs_Prov_Table all accumulators
+2023-01-14 18:00:43.923   Microdata: 1
+2023-01-14 18:00:45.023 Model run 103 Variant
+2023-01-14 18:00:45.023   Parameters: 402
+2023-01-14 18:00:51.051     250 of 402: IncidenceRatesHpvMultiplier
+2023-01-14 18:00:53.794   Tables: 27
+2023-01-14 18:01:00.062     0 of 27: CervicalCancer_TreatmentCost_Table all accumulators
+2023-01-14 18:01:06.623     1 of 27: Cervical_Cancer_Cases_PAY_Table all accumulators
+2023-01-14 18:01:11.144     8 of 27: Cervical_Cancer_LifetimeCost_Table
+2023-01-14 18:01:17.385     26 of 27: Hpv_Screening_Costs_Prov_Table all accumulators
+2023-01-14 18:01:18.976   Microdata: 1
+2023-01-14 18:01:20.115 Workset 101 Default
+2023-01-14 18:01:20.116   Parameters: 402
+2023-01-14 18:01:26.157     250 of 402: IncidenceRatesHpvMultiplier
+2023-01-14 18:01:29.024 Done.
+```
+
+The first rows of `Base` microdata look like this:
+
+
+An Excel workbook was created to load the `csv` microdata for `Base` and `Variant` as queries.
+The two queries were merged using `key` to create a new query.
+A column was added to the merge query to compute the difference in years lived.
+A column was added to compute the difference in lifetime cancer-relate costs.
+Finally, a column was added to identify whether a microdata record differed in either years lived or cost.
+
+
+key|years_lived_base|cancer_cost_base|years_lived_variant|cancer_cost_variant|years_lived_delta|cancer_cost_delta|Differs
+---|----------------|----------------|-------------------|-------------------|-----------------|-----------------|-------
+26847|82.90|9,099 |82.90|10,570 |0.0000|1,471 |TRUE
+59368|89.07|60,812 |89.07|61,528 |0.0000|717 |TRUE
+208131|72.68|40,304 |98.16|19,647 |25.4839|-20,657 |TRUE
+214559|94.60|31,285 |94.60|27,932 |0.0000|-3,353 |TRUE
+229714|86.53|25,446 |86.53|13,450 |0.0000|-11,996 |TRUE
+231202|95.18|101,255 |95.18|100,388 |0.0000|-867 |TRUE
+247895|97.40|40,914 |97.40|9,396 |0.0000|-31,518 |TRUE
+290098|92.17|13,059 |92.17|14,461 |0.0000|1,402 |TRUE
+302510|78.51|63,695 |78.51|54,770 |0.0000|-8,926 |TRUE
+357201|78.91|8,080 |78.91|9,482 |0.0000|1,402 |TRUE
+436603|39.75|112,787 |39.75|111,870 |0.0000|-916 |TRUE
+438020|65.36|84,806 |63.36|80,545 |-2.0000|-4,261 |TRUE
+447567|94.15|34,830 |94.15|32,333 |0.0000|-2,498 |TRUE
+
+
+
 
 [[back to topic contents]](#topic-contents)
 
