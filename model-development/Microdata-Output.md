@@ -714,6 +714,8 @@ This example is divided into the following sections:
 * [Microdata extraction](#microdata-extraction)
 * [Downstream analysis](#downstream-analysis)
 
+[[back to topic contents]](#topic-contents)
+
 #### Summary
 
 The default microdata key `entity_id` is not suitable for run comparison in `OncoSimX`, so a model-specific definition of `get_microdata_key` was added to model code.
@@ -722,7 +724,7 @@ A `Base` run with 500,000 cases and 12 replicates was performed with database mi
 A `Variant` run was performed, changing a single scalar parameter.
 The results were exported by `dbcopy` to `csv` files and analyzed in Excel to identify all cases which differed between `Base` and `Variant` runs for either of the two attributes.
 
-[[back to example 4 sections]](#example-4-sections)
+[[back to example 4 sections]](#example-4-sections)  
 [[back to topic contents]](#topic-contents)
 
 #### Build steps
@@ -748,6 +750,9 @@ uint64_t Person::get_microdata_key()
     return case_id;
 }
 ```
+
+[[back to example 4 sections]](#example-4-sections)  
+[[back to topic contents]](#topic-contents)
 
 #### Run steps
 
@@ -798,6 +803,9 @@ ToDb = yes
 Person = age, cancer_cost_all
 ```
 
+[[back to example 4 sections]](#example-4-sections)  
+[[back to topic contents]](#topic-contents)
+
 ### Microdata extraction
 
 After the runs completed, microdata results were extracted from the database using `dbcopy` as in the
@@ -843,6 +851,9 @@ key,age,cancer_cost_all
 The first rows of microdata for the `Variant` file are identical.
 However, some of the 500,000 output records do differ between `Variant` and `Base`.
 
+[[back to example 4 sections]](#example-4-sections)  
+[[back to topic contents]](#topic-contents)
+
 ### Downstream analysis
 
 An Excel workbook was created and used to 
@@ -871,7 +882,7 @@ key|life(base)|cost(base)|life(variant)|cost(variant)|life(delta)|cost(delta)|Di
 438020|65.36|84,806 |63.36|80,545 |-2.0000|-4,261 |TRUE
 447567|94.15|34,830 |94.15|32,333 |0.0000|-2,498 |TRUE
 
-
+[[back to example 4 sections]](#example-4-sections)  
 [[back to topic contents]](#topic-contents)
 
 ### Microdata output modes
