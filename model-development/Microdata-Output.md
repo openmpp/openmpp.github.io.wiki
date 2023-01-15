@@ -811,15 +811,17 @@ C:\Development\X\models\OncoSimX\ompp\bin>%OM_ROOT%\bin\dbcopy -dbcopy.To csv -d
 
 The first rows of `Base` microdata look like this:
 
+*to follow*
 
 An Excel workbook was created to load the `csv` microdata for `Base` and `Variant` as queries.
 The two queries were merged using `key` to create a new query.
-A column was added to the merge query to compute the difference in years lived.
-A column was added to compute the difference in lifetime cancer-relate costs.
-Finally, a column was added to identify whether a microdata record differed in either years lived or cost.
+A column was added to the merge query to compute the Variant-Base difference in years lived.
+A column was added to compute the Variant-Base difference in lifetime cancer-relate costs.
+Finally, a column `Differs` to compute whether a microdata record differed in either years lived or cost.
 
+Filtering the table in Excel when `Differs` is `TRUE` yields 13 records (of 500,000):
 
-key|years_lived_base|cancer_cost_base|years_lived_variant|cancer_cost_variant|years_lived_delta|cancer_cost_delta|Differs
+key|age(base)|cost(base)|age(variant)|cost(variant)|age(delta)|cost(delta)|Differs
 ---|----------------|----------------|-------------------|-------------------|-----------------|-----------------|-------
 26847|82.90|9,099 |82.90|10,570 |0.0000|1,471 |TRUE
 59368|89.07|60,812 |89.07|61,528 |0.0000|717 |TRUE
