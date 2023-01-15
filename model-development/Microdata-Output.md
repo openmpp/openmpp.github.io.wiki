@@ -889,7 +889,7 @@ These differences suggest that it might be interesting to understand how the cha
 - both positive and negative changes in health system costs for cases which experienced no change in years lived,
 - `case_id` 438020 living an exact integer number of years 2.0000 less in `Variant` compared to `Base`.
 
-Quite possibly all these differences can be explained by different but realistic causative pathways taken in the two runs.
+Quite possibly all these differences are explained by different but realistic causative pathways taken in the two runs.
 
 This example illustrates how an examination of differences at the microdata level due to an incremental change in a model parameter can probe model causative pathways and model logic.
 
