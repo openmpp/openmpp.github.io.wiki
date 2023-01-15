@@ -704,13 +704,17 @@ Perhaps this is because a 10% increase in the duration of immunity is not as min
 
 ### Worked example 4
 
-This example illustrates run comparison at the microdata level using microdata database output from a large scale complex case-based model (a working version of the Statistics Canada `OncoSimX` model).
+This example illustrates run comparison at the microdata level using a large scale complex case-based model (a working version of the Statistics Canada `OncoSimX` model).
+
+#### Summary
 
 The default microdata key `entity_id` is not suitable for run comparison in `OncoSimX`, so a model-specific definition of `get_microdata_key` was added to model code.
 A pair of attributes (years lived and health system cost) were output for each `Person` entity at the end of each case.
 A `Base` run with 500,000 cases and 12 replicates was performed with database microdata output enabled.
 A `Variant` run was performed, changing a single scalar parameter.
 The results were exported by `dbcopy` to `csv` files and analyzed in Excel to identify all cases which differed between `Base` and `Variant` runs for either of the two attributes.
+
+#### Build steps
 
 The mechanical steps in this example are very similar to those in the [previous example](#worked-example-3).
 
@@ -733,6 +737,8 @@ uint64_t Person::get_microdata_key()
     return case_id;
 }
 ```
+
+#### Run steps
 
 The model was run using the settings file `OncoSimX/ompp/bin/OncoSimX.ini`, as in previous examples.
 
@@ -781,6 +787,8 @@ ToDb = yes
 Person = age, cancer_cost_all
 ```
 
+### Microdata extraction
+
 After the runs completed, microdata results were extracted from the database using `dbcopy` as in the
 [previous example](#worked-example-3):
 
@@ -824,6 +832,8 @@ key,age,cancer_cost_all
 The first rows of microdata for the `Variant` file are identical.
 However, some of the 500,000 output records do differ between `Variant` and `Base`.
 
+### Downstream analysis
+
 An Excel workbook was created and used to 
 - load the `csv` microdata for `Base` and `Variant` as queries
 - merge the two queries matching on `key` to create a new query.
@@ -849,8 +859,6 @@ key|life(base)|cost(base)|life(variant)|cost(variant)|life(delta)|cost(delta)|Di
 436603|39.75|112,787 |39.75|111,870 |0.0000|-916 |TRUE
 438020|65.36|84,806 |63.36|80,545 |-2.0000|-4,261 |TRUE
 447567|94.15|34,830 |94.15|32,333 |0.0000|-2,498 |TRUE
-
-
 
 
 [[back to topic contents]](#topic-contents)
