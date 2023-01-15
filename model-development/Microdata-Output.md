@@ -704,28 +704,27 @@ Perhaps this is because a 10% increase in the duration of immunity is not as min
 
 ### Worked example 4
 
-This example illustrates microdata run comparison using a large scale complex case-based model,
-specifically a working version of the Statistics Canada `OncoSimX` model.
+This example illustrates run comparison at the microdata level using microdata database output from a large scale complex case-based model (a working version of the Statistics Canada `OncoSimX` model).
 
 The default microdata key `entity_id` is not suitable for run comparison in `OncoSimX`, so a model-specific definition of `get_microdata_key` was added to model code.
-A pair of lifetime  microdata indicators (years lived and health system cost) were output for each Person at the end of each case.  
-A `Base` run with 500,000 cases was performed with microdata output enabled.
-A `Variant` run was performed, with a change to a single scalar parameter.
-The results are exported by `dbcopy` and analyzed to identify all cases which differed due to the parameter change in the Variant run, and by how much.
+A pair of attributes (years lived and health system cost) were output for each `Person` entity at the end of each case.
+A `Base` run with 500,000 cases and 12 replicates was performed with database microdata output enabled.
+A `Variant` run was performed, changing a single scalar parameter.
+The results were exported by `dbcopy` to `csv` files and analyzed in Excel to identify all cases which differed between `Base` and `Variant` runs for either of the two attributes.
 
 The mechanical steps in this example are very similar to those in the [previous example](#worked-example-3).
 
-The model code was modified to enable microdata output when the `Person` in each case exits the simulation, by adding the following statements to model code in the module `ompp_framework.ompp`.
+The model code was modified to enable microdata output when the `Person` in each case exits the simulation by adding the following statements to model code.
 
 ```cpp
 options microdata_output = on;
 options microdata_write_on_exit = on;
 ```
 
-A case in `OncoSimX` contains exactly one `Person` entity, but might contain other entities depending on the simulation, such as one or more `Tumour` entities.
-The built-in attribute `entity_id` is incremented whenever a new entity is created.
-This makes `entity_id` unsuitable as a microdata key to match corresponding `Person` entities between two runs.
-However, `case_id` is suitable as a microdata key for `Person`, since it has a one-to-one relationship with the `Person` entity in each case.
+In `OncoSimX` a case contains exactly one `Person` entity, but might contain other entities depending on the simulation, such as one or more `Tumour` entities.
+Because the built-in attribute `entity_id` is incremented whenever a new entity is created,
+`entity_id` is unsuitable as a microdata key to match corresponding `Person` entities between two `OncoSimX` runs.
+However, the built-in attribute `case_id` is suitable as a microdata key for `Person` because it has a one-to-one relationship with the single `Person` entity in each case.
 A definition of `Person::get_microdata_key` was added to model code so that `case_id` is used as the  microdata key for `Person` entities instead of `entity_id`:
 
 ```cpp
@@ -735,8 +734,7 @@ uint64_t Person::get_microdata_key()
 }
 ```
 
-
-The model is run using the settings file `OncoSimX/ompp/bin/OncoSimX.ini`.
+The model was run using the settings file `OncoSimX/ompp/bin/OncoSimX.ini`, as in previous examples.
 
 The following run settings were used for the `Base` run:
 
@@ -756,13 +754,16 @@ ToDb = yes
 Person = age, cancer_cost_all
 ```
 
+The parameter `MaxConsecutiveHpvTreatmentAllowed` was chosen arbitrarily for this example.
+A scalar parameter rather than an array parameter was chosen to make this example simpler, because the value of a scalar parameter can be specified in a model run `ini` file.
+
 Because the microdata for a `Person` entity is output when the `Person` leaves the simulation at death, 
 the attribute `cancer_cost_all` will contain lifetime cancer-related costs and
 the `age` attribute will contain the number of years lived.
-The `case_seed` attribute is useful to probe a case of interest in a subsequent run, but there is no need to include it in the `Person` microdata attributes because the `key` column will contain the value of `case_seed`.
-The `key` column of the microdata will contain the `case_seed`, 
+These two attributes represent benefit and cost at the `Person` level.
+The `case_seed` attribute can be useful to probe a case of interest in a subsequent run, but there is no need to include it in the `Person` microdata attributes because the `key` column already contains the value of `case_seed`, as mentioned above.
 
-For the `Variant` run, the run settings were changed for `RunName` and for the parameter whose effect is being probed:
+For `Variant`, the parameter `MaxConsecutiveHpvTreatmentAllowed` was changed from 2 to 1, and `RunName` changed to name the run:
 
 ```ini
 [OpenM]
@@ -780,7 +781,8 @@ ToDb = yes
 Person = age, cancer_cost_all
 ```
 
-The microdata results were extracted from the database using `dbcopy`:
+After the runs completed, microdata results were extracted from the database using `dbcopy` as in the
+[previous example](#worked-example-3):
 
 ```
 C:\Development\X\models\OncoSimX\ompp\bin>%OM_ROOT%\bin\dbcopy -dbcopy.To csv -dbcopy.ModelName OncoSimX
@@ -809,17 +811,27 @@ C:\Development\X\models\OncoSimX\ompp\bin>%OM_ROOT%\bin\dbcopy -dbcopy.To csv -d
 2023-01-14 18:01:29.024 Done.
 ```
 
-The first rows of `Base` microdata look like this:
+The first rows of microdata output for the `Base` (in `OncoSimX/ompp/bin/OncoSimX/run.Base/microdata/Person.csv`) look like this:
 
-*to follow*
+```
+key,age,cancer_cost_all
+0,79.4991129115706,45100.08867191
+1,67.281040126587,2229.937944223
+2,87.4865314659319,1670.3732276699
+3,0.379665603266858,0
+```
 
-An Excel workbook was created to load the `csv` microdata for `Base` and `Variant` as queries.
-The two queries were merged using `key` to create a new query.
-A column was added to the merge query to compute the Variant-Base difference in years lived.
-A column was added to compute the Variant-Base difference in lifetime cancer-relate costs.
-Finally, a column `Differs` to compute whether a microdata record differed in either years lived or cost.
+The first rows of microdata for the `Variant` file are identical.
+However, some of the 500,000 output records do differ between `Variant` and `Base`.
 
-The table was filtered in Excel using `Differs` to display all records which differed in Variant vs. Base.
+An Excel workbook was created and used to 
+- load the `csv` microdata for `Base` and `Variant` as queries
+- merge the two queries matching on `key` to create a new query.
+- add a column to the merge query to compute the Variant-Base difference in years lived.
+- add a column to the merge query to compute the Variant-Base difference in lifetime cancer-related costs.
+- add a column `Differs` to compute whether a microdata record differed in either years lived or cost between `Base` and `Variant`.
+
+A dynamic filter was applied to the `Differs` column of the Excel table from the merge query to display all records which differed between `Variant` and `Base`.
 There were 13 such records (of 500,000):
 
 key|life(base)|cost(base)|life(variant)|cost(variant)|life(delta)|cost(delta)|Differs
