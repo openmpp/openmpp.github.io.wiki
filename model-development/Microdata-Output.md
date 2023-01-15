@@ -819,11 +819,12 @@ A column was added to the merge query to compute the Variant-Base difference in 
 A column was added to compute the Variant-Base difference in lifetime cancer-relate costs.
 Finally, a column `Differs` to compute whether a microdata record differed in either years lived or cost.
 
-Filtering the table in Excel when `Differs` is `TRUE` yields 13 records (of 500,000):
+The table was filtered in Excel using `Differs` to display all records which differed in Variant vs. Base.
+There were 13 such records (of 500,000):
 
 key|age(base)|cost(base)|age(variant)|cost(variant)|age(delta)|cost(delta)|Differs
 ---|----------------|----------------|-------------------|-------------------|-----------------|-----------------|-------
-26847|82.90|9,099 |82.90|10,570 |0.0000|1,471 |TRUE
+26847|82.90|9,099|82.90|10,570 |0.0000|1,471 |TRUE
 59368|89.07|60,812 |89.07|61,528 |0.0000|717 |TRUE
 208131|72.68|40,304 |98.16|19,647 |25.4839|-20,657 |TRUE
 214559|94.60|31,285 |94.60|27,932 |0.0000|-3,353 |TRUE
