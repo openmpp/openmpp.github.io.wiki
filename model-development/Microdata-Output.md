@@ -741,8 +741,8 @@ options microdata_write_on_exit = on;
 In `OncoSimX` a case contains exactly one `Person` entity, but might contain other entities depending on the simulation, such as one or more `Tumour` entities.
 Because the built-in attribute `entity_id` is incremented whenever a new entity is created,
 `entity_id` is unsuitable as a microdata key to match corresponding `Person` entities between two `OncoSimX` runs.
-However, the built-in attribute `case_id` is suitable as a microdata key for `Person` because it has a one-to-one relationship with the single `Person` entity in each case.
-A definition of `Person::get_microdata_key` was added to model code so that `case_id` is used as the  microdata key for `Person` entities instead of `entity_id`:
+However, the built-in attribute `case_id` is suitable as a microdata key for `Person` because it has a one-to-one relationship with the single `Person` entity in each case, and this relationship is robust across runs provided the runs have the same number of cases and replicates.
+A function definition of `Person::get_microdata_key` was added to model code so that `case_id` is used as the  microdata key for `Person` entities instead of `entity_id`:
 
 ```cpp
 uint64_t Person::get_microdata_key()
@@ -777,15 +777,15 @@ Person = age, cancer_cost_all
 ```
 
 The parameter `MaxConsecutiveHpvTreatmentAllowed` was chosen arbitrarily for this example.
-A scalar parameter rather than an array parameter was chosen to make this example simpler, because the value of a scalar parameter can be specified in a model run `ini` file.
+A scalar parameter rather than an array parameter was chosen to make this example simpler, because the value of a scalar parameter can be specified in a model run `ini` file, obviating the need to set up and use a directory for `Variant` parameters which differ from `Base`.
 
-Because the microdata for a `Person` entity is output when the `Person` leaves the simulation at death, 
+Because the microdata for a `Person` entity is output when a `Person` leaves the simulation at death, 
 the attribute `cancer_cost_all` will contain lifetime cancer-related costs and
-the `age` attribute will contain the number of years lived.
+the `age` attribute will contain the duration of life in years.
 These two attributes represent benefit and cost at the `Person` level.
 The `case_seed` attribute can be useful to probe a case of interest in a subsequent run, but there is no need to include it in the `Person` microdata attributes because the `key` column already contains the value of `case_seed`, as mentioned above.
 
-For `Variant`, the parameter `MaxConsecutiveHpvTreatmentAllowed` was changed from 2 to 1, and `RunName` changed to name the run:
+For `Variant`, the parameter `MaxConsecutiveHpvTreatmentAllowed` was changed from 2 to 1, and `RunName` was changed to name the run:
 
 ```ini
 [OpenM]
@@ -838,7 +838,7 @@ C:\Development\X\models\OncoSimX\ompp\bin>%OM_ROOT%\bin\dbcopy -dbcopy.To csv -d
 2023-01-14 18:01:29.024 Done.
 ```
 
-The first rows of microdata output for the `Base` (in `OncoSimX/ompp/bin/OncoSimX/run.Base/microdata/Person.csv`) look like this:
+The first rows of microdata output for the `Base` run (in `OncoSimX/ompp/bin/OncoSimX/run.Base/microdata/Person.csv`) look like this:
 
 ```
 key,age,cancer_cost_all
@@ -848,8 +848,8 @@ key,age,cancer_cost_all
 3,0.379665603266858,0
 ```
 
-The first rows of microdata for the `Variant` file are identical.
-However, some of the 500,000 output records do differ between `Variant` and `Base`.
+The first rows of microdata for the `Variant` run are identical.
+However, some of the 500,000 microdata output records do differ between `Variant` and `Base`.
 
 [[back to example 4 sections]](#example-4-sections)  
 [[back to topic contents]](#topic-contents)
@@ -857,14 +857,14 @@ However, some of the 500,000 output records do differ between `Variant` and `Bas
 ### Downstream analysis
 
 An Excel workbook was created and used to 
-- load the `csv` microdata for `Base` and `Variant` as queries
-- merge the two queries matching on `key` to create a new query.
-- add a column to the merge query to compute the Variant-Base difference in years lived.
-- add a column to the merge query to compute the Variant-Base difference in lifetime cancer-related costs.
-- add a column `Differs` to compute whether a microdata record differed in either years lived or cost between `Base` and `Variant`.
+- load the `csv` microdata for `Base` and `Variant` as queries, renaming columns to distinguish `Base` and `Variant`;
+- merge the two queries matching on `key` to create a new query;
+- add a column to the merge query to compute the Variant-Base difference in years lived;
+- add a column to the merge query to compute the Variant-Base difference in lifetime cancer-related costs;
+- add a column named `Differs` to compute whether a microdata record differed in either years lived or cost between `Base` and `Variant`.
 
-A dynamic filter was applied to the `Differs` column of the Excel table from the merge query to display all records which differed between `Variant` and `Base`.
-There were 13 such records (of 500,000):
+A dynamic filter was applied to the `Differs` column of the Excel table for the merge query to display all records which differed between `Variant` and `Base`.
+There were 13 such records (of 500,000), as follows:
 
 key|life(base)|cost(base)|life(variant)|cost(variant)|life(delta)|cost(delta)|Differs
 --:|--------:|---------:|-----------:|------------:|---------:|----------:|:-------
@@ -881,6 +881,17 @@ key|life(base)|cost(base)|life(variant)|cost(variant)|life(delta)|cost(delta)|Di
 436603|39.75|112,787 |39.75|111,870 |0.0000|-916 |TRUE
 438020|65.36|84,806 |63.36|80,545 |-2.0000|-4,261 |TRUE
 447567|94.15|34,830 |94.15|32,333 |0.0000|-2,498 |TRUE
+
+The `key` column contains the value of `case_seed` and could be used to re-simulate any (or all) of these differing cases using [Event Trace](#event-trace) to explore the differing causative pathways taken in the `Base` and `Variant` runs.
+
+These differences suggest that it might be interesting to understand how the change in `MaxConsecutiveHpvTreatmentAllowed` from 2 to 1 resulted in
+- an additional ~25 years of life for `case_id` 208131,
+- both positive and negative changes in health system costs for cases which experienced no change in years lived,
+- `case_id` 438020 living an exact integer number of years 2.0000 less in `Variant` compared to `Base`.
+
+Quite possibly all these differences can be explained by different but realistic causative pathways taken in the two runs.
+
+This example illustrates how an examination of differences at the microdata level due to an incremental change in a model parameter can probe model causative pathways and model logic.
 
 [[back to example 4 sections]](#example-4-sections)  
 [[back to topic contents]](#topic-contents)
