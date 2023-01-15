@@ -822,7 +822,7 @@ Finally, a column `Differs` to compute whether a microdata record differed in ei
 The table was filtered in Excel using `Differs` to display all records which differed in Variant vs. Base.
 There were 13 such records (of 500,000):
 
-key|age(base)|cost(base)|age(variant)|cost(variant)|age(delta)|cost(delta)|Differs
+key|life(base)|cost(base)|life(variant)|cost(variant)|life(delta)|cost(delta)|Differs
 --:|--------:|---------:|-----------:|------------:|---------:|----------:|:-------
 26847|82.90|9,099 |82.90|10,570 |0.0000|1,471 |TRUE
 59368|89.07|60,812 |89.07|61,528 |0.0000|717 |TRUE
