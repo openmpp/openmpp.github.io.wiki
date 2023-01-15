@@ -782,7 +782,7 @@ A scalar parameter rather than an array parameter was chosen to make this exampl
 Because the microdata for a `Person` entity is output when a `Person` leaves the simulation at death, 
 the attribute `cancer_cost_all` will contain lifetime cancer-related costs and
 the `age` attribute will contain the duration of life in years.
-These two attributes measure benefit and cost at the `Person` level.
+These two attributes are measures of benefit and cost at the `Person` level.
 The `case_seed` attribute can be useful to probe a case of interest in a subsequent run, but there is no need to include it in the `Person` microdata attributes because the `key` column already contains the value of `case_seed`, as described  above.
 
 For `Variant`, the parameter `MaxConsecutiveHpvTreatmentAllowed` was changed from 2 to 1, and `RunName` was changed to name the run `Variant`:
