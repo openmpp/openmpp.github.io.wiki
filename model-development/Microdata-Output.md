@@ -538,7 +538,52 @@ The microdata output contains a snapshot of the attributes at each integer age.
 
 ### Worked example 2c
 
-*under construction* Output by calling `write_microdata` in model code
+*under construction*
+
+This example shows how to produce microdata output by calling the entity function `write_microdata` explicitly in model code.
+
+Remove any changes to `RiskPaths` model code made in previous examples.
+
+In `ompp_framework.ompp`, insert the single statement
+
+```cpp
+options microdata_output = on;
+```
+
+Insert a call to `write_microdata` in the implementation function of the `FirstPreg` eventin the module `Fertility.mpp`:
+
+
+```cpp
+void Person::FirstPregEvent()						
+{													
+	parity_status = PS_PREGNANT;										 	
+	write_microdata();
+} 
+```
+
+Set the run-time settings in `RiskPaths.ini` to consist of only one case
+
+```
+[Parameter]
+SimulationCases = 5
+
+[Microdata]
+ToCsv = yes
+Person = age, union_status, parity_status
+```
+
+Run the model.
+
+Output should look as follows:
+
+```
+key,age,union_status,parity_status
+1,26.5378127283906,1,1
+2,24.6780778011483,1,1
+3,20.024664717724,1,1
+4,17.4107170399441,0,1
+5,24.1577392012077,0,1
+```
 
 [[back to topic contents]](#topic-contents)
 
@@ -900,6 +945,19 @@ This example illustrates how an examination of differences at the microdata leve
 
 *Under construction*
 
+Text mode:
+- to trace file or to entity-specific csv files
+- runs using multiple instances have a distinct csv files for each instance.
+- optional event context column
+- optional event filtering
+
+Database mode:
+- all microdata output, including from possible multiple instances, is merged into the model database.
+- no run-time event filtering (but can be done in model code with build-time settings).
+- `dbcopy` can be used to extract microdata to `csv` files, supports numeric id's or codes.
+- an API can be used to extract
+- will support future funcitonlaity for run-=time tabulation, including microdata compare (winner-loser)
+
 [[back to topic contents]](#topic-contents)
 
 ### Enabling microdata output
@@ -942,6 +1000,8 @@ options all_attributes_visible = on;
 [[back to topic contents]](#topic-contents)
 
 ### Run-time settings
+
+*Under construction*
 
 Run time settings are specified as options, on the command line or in an `ini` file.
 Below are commented examples of all run-time microdata settings:
@@ -994,7 +1054,10 @@ Below are commented examples of all run-time microdata settings:
 
 ### Build-time settings
 
-Build-time options determine when microdata is written during the simulation of each entity.  The available options are:
+Build-time settings which enable a model to output microdata are described in 
+[Enabling microdata output](#enabling-microdata-output).
+Other build-time options determine when microdata is written during the simulation of each entity.
+The available options are:
 
 Option|Default|Description
 ------|-------|----------
@@ -1013,11 +1076,15 @@ To see all changes in attributes in a model with interacting entities, consider 
 
 ### Writing microdata from model code
 
-Microdata can be written by calling the built-in entity member function `write_microdata()` from model code, either directly or by using a `hook` statement.
+*Under construction*
+
+Microdata can be written by calling the built-in entity function `write_microdata()` from model code, either directly or by using a `hook` statement.
 
 [[back to topic contents]](#topic-contents)
 
 ### The microdata key
+
+*Under construction*
 
 A key is a unique identifier used to match entities or microdata records across runs.
 It is a 64-bit value of C++ type `uint64_t`.
