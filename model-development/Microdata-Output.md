@@ -741,7 +741,7 @@ For large output files, one can use the `dbcopy` option `-dbcopy.IdCsv` to outpu
 The default microdata key `entity_id` is used in this example.
 `entity_id` is unique for all entities in a run, and will correspond to the same entity in two `IDMM` runs provided the runs have the same number of entities per replicate and the same number of replicates.
 
-The two files `run.Base/microdata/Base.csv` and `run.Base/microdata/Variant.csv` were imported to Excel, and the 50,000 rows matched one-to-one.
+The two files `run.Base/microdata/Host.csv` and `run.Variant/microdata/Host.csv` were imported to Excel, and the 50,000 rows matched one-to-one.
 Below is an Excel PivotTable (aka cross-tab) which shows the 50,000 `Host` entities at the end of the runs, classified by the disease status in the `Base` run (rows) and the disease status in the `Variant` run (columns).
 
 Base↓/Variant→|DP_IMMUNE|DP_INFECTIOUS|DP_LATENT|DP_SUSCEPTIBLE|All
@@ -751,6 +751,30 @@ DP_INFECTIOUS|1849|137|92|334|2412
 DP_LATENT|2268|94|67|354|2783
 DP_SUSCEPTIBLE|13932|421|352|1971|16676
 All|42333|1458|901|5308|50000
+
+The lexicographic ordering of disease phase in this Excel PivotTable does not follow the ordering in model code, which makes the table harder to interpret.
+The intuitive order is susceptible, latent, infectious, immune.
+That could be addressed by revising classification codes in `IDMM` model code to align lexicographic order with model code order, e.g.
+
+```cpp
+classification DISEASE_PHASE	//EN Disease phase
+{
+    //EN Susceptible
+    DP0_SUSCEPTIBLE,
+
+    //EN Latent
+    DP1_LATENT,
+
+    //EN Infectious
+    DP2_INFECTIOUS,
+
+    //EN Immune
+    DP3_IMMUNE
+};
+```
+
+Alternatively, the microdata could have been exported using the option `-dbCopy.IdCsv`, which would have displayed 0,1,2,3.
+However, numeric id's are not particularly intuitive either.
 
 The level of coherence between the `Base` and `Variant` runs is not high in this example.
 Perhaps this is because a 10% increase in the duration of immunity is not as minor as one might think *a priori*.
