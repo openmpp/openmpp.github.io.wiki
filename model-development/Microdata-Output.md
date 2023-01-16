@@ -1094,22 +1094,22 @@ Below are commented examples of all run-time microdata settings:
 
 Build-time settings which enable a model to output microdata are described in 
 [Enabling microdata output](#enabling-microdata-output).
-Other build-time options determine when microdata is written during the simulation of each entity.
+Other build-time options can output microdata during the simulation of each entity.
 The available options are:
 
 Option|Default|Description
 ------|-------|----------
-`microdata_write_on_enter`|`off`|microdata is written when the entity enters the simulation, before any event occurs in the entity.
-`microdata_write_on_exit`|`off`|microdata is written when the entity exits the simulation.
-`microdata_write_on_event`|`off`|microdata is written after an event occurs in the entity.
+`microdata_write_on_enter`|`off`|microdata is written when an entity enters the simulation, before any event occurs in the entity.
+`microdata_write_on_exit`|`off`|microdata is written when an entity exits the simulation.
+`microdata_write_on_event`|`off`|microdata is written after an event occurs in an entity.
 
 These options can be combined.
 If none of these options are `on` no microdata will be written unless [model code](#model-code) does so explicitly by calling or hooking the built-in function `write_microdata`.
 
 Note that attributes of an entity can change due to events in other linked entities in a model with interacting entities.
-So, even if these options are on, changes in attributes of an entity can be absent from microdata output for that entity.
+So, even if `microdata_write_on_event` is `on`, changes in attributes of an entity can be absent from microdata output for that entity.
 For example, in `IDMM`, if an infectious `Host` A infects `Host` B through A's social contacts, the event associated with the infection occurs in A and not in B.
-If one wanted to output `Host` microdata at the moment of infection, one could do so by calling `output_microdata` in model code.
+If one wanted to output `Host` microdata at the moment of infection, one could do so by calling `output_microdata` explicitly in model code.
 
 [[back to topic contents]](#topic-contents)
 
