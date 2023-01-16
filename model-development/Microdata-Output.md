@@ -754,7 +754,7 @@ All|42333|1458|901|5308|50000
 
 The lexicographic ordering of disease phase in this Excel PivotTable does not follow the ordering in model code, which makes the table harder to interpret.
 The intuitive order is susceptible, latent, infectious, immune.
-That could be addressed by revising classification codes in `IDMM` model code to align lexicographic order with model code order, e.g.
+That could be addressed by revising the classification in `IDMM` model code to align lexicographic order with model code order, e.g.
 
 ```cpp
 classification DISEASE_PHASE	//EN Disease phase
@@ -774,11 +774,14 @@ classification DISEASE_PHASE	//EN Disease phase
 ```
 
 Alternatively, the microdata could have been exported using the option `-dbCopy.IdCsv`, which would have displayed 0,1,2,3.
-However, numeric id's are not particularly intuitive either.
+However, numeric id's are not particularly intuitive.
 
-The level of coherence between the `Base` and `Variant` runs is not high in this example.
-Perhaps this is because a 10% increase in the duration of immunity is not as minor as one might think *a priori*.
-The `IDMM` model simulates a highly interacting population which can diverge rapidly from a small initial perturbation.  That divergence can be even faster because `IDMM` does not use entity-specific random number generators for decoherence control.
+From the table, the level of coherence between `Base` and `Variant` at the end of the simulations is not high.
+This could be due because
+- a 10% increase in the duration of immunity is not as minor as one might think *a priori*.
+- the increase in duration of immunity is expected to increase the period of epidemic cycles, which would cause epidemic cycles to be out of phase between `Base` and `Variant` at the end of the simulations.
+- `IDMM` simulates a highly interacting population which can diverge rapidly from a small initial perturbation.
+- simulation divergence is accelerated because `IDMM` does not use entity-specific random number generators for decoherence control.
 
 [[back to topic contents]](#topic-contents)
 
