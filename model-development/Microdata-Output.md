@@ -419,8 +419,9 @@ The data can be additionally filtered in Excel using the `union_status` column t
 
 ### Worked example 2a
 
-This example illustrates how to output microdata whenever a specific event occurs.
-Specifically, microdata will be output whenever the `FirstPregEvent` occurs in `RiskPaths`.
+This example is the first of three illustrating control of microdata output at build time using model code.
+It outputs microdata whenever a specific event occurs using a `hook` in model code,
+specifically whenever `FirstPregEvent` occurs in `RiskPaths`.
 
 In `RiskPaths`, prepare the event implement function for hooks by adding the required statement at the end of the event implement function `FirstPregEvent`:
 
@@ -494,7 +495,8 @@ It could, for example, be used to chart the distribution of age at first birth u
 
 ### Worked example 2b
 
-This example shows how to produce microdata output using a self-scheduling attribute.
+This example is the second of three illustrating control of microdata output at build time using model code.
+It outputs microdata records giving a snapshot of an entity at each integer age, using a `hook` to a self-scheduling attribute.
 
 Change the hook in the previous example to
 
@@ -538,9 +540,8 @@ The microdata output contains a snapshot of the attributes at each integer age.
 
 ### Worked example 2c
 
-*under construction*
-
-This example shows how to produce microdata output by calling the entity function `write_microdata` explicitly in model code.
+This example is the third of three illustrating control of microdata output at build time using model code.
+It outputs microdata directly by calling the entity function `write_microdata` explicitly in model code.
 
 Remove any changes to `RiskPaths` model code made in previous examples.
 
@@ -550,18 +551,18 @@ In `ompp_framework.ompp`, insert the single statement
 options microdata_output = on;
 ```
 
-Insert a call to `write_microdata` in the implementation function of the `FirstPreg` eventin the module `Fertility.mpp`:
+Insert a call to `write_microdata` in the implementation function of the `FirstPreg` event in the module `Fertility.mpp`:
 
 
 ```cpp
 void Person::FirstPregEvent()						
 {													
-	parity_status = PS_PREGNANT;										 	
-	write_microdata();
+    parity_status = PS_PREGNANT;										 	
+    write_microdata();
 } 
 ```
 
-Set the run-time settings in `RiskPaths.ini` to consist of only one case
+Set the run-time settings in `RiskPaths.ini` as follows:
 
 ```
 [Parameter]
