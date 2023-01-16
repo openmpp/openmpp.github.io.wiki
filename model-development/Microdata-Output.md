@@ -199,7 +199,8 @@ Warning : model can expose microdata at run-time with output_microdata = on
 
 ### Worked example 1a
 
-This section continues the [quick start](#quick-start) example to output multiple microdata records for a single entity, when an entity enters and leaves the simulation, and at each event.
+This example is the first of three which probe entity life cycle using microdata output in text mode.
+It continues the [quick start](#quick-start) example to output multiple microdata records for a single entity, when it enters the simulation, at each event, and when it leaves the simulation.
 
 In `ompp_framework.ompp`, change the build-time microdata settings to
 
@@ -261,7 +262,8 @@ Multiple microdata records can occur at the same age due to multiple tied events
 
 ### Worked example 1b
 
-This example continues the previous example, outputting event context information for each microdata record.
+This example is the second of three which probe entity life cycle using microdata output in text mode.
+It continues the previous example, outputting event context information for each microdata record.
 
 Leave the build-time microdata settings in `ompp_framework.ompp` unchanged from the previous example:
 
@@ -365,7 +367,8 @@ The microdata record for the newborn would contain `*ChildBirth` in the `event` 
 
 ### Worked example 1c
 
-This example extends the previous example by filtering on specific events.
+This example is the third of three which probe entity life cycle using microdata output in text mode.
+It extends the previous example by filtering on specific events.
 
 Leave the build-time microdata settings in `ompp_framework.ompp` unchanged from the previous example:
 
@@ -381,7 +384,7 @@ Modify the run-time settings in `RiskPaths.ini` to increase the number of cases 
 
 ```
 [Parameter]
-SimulationCases = 1
+SimulationCases = 5000
 
 [Microdata]
 ToCsv = yes
