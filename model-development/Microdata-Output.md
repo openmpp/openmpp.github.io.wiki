@@ -263,7 +263,7 @@ Multiple microdata records can occur at the same age due to multiple tied events
 ### Worked example 1b
 
 This example is the second of three which probe entity life cycle using microdata output in text mode.
-It continues the previous example, outputting event context information for each microdata record.
+It continues the previous example, adding event context information to each microdata record.
 
 Leave the build-time microdata settings in `ompp_framework.ompp` unchanged from the previous example:
 
@@ -321,11 +321,11 @@ key|event|age|union_status|parity_status
 1|DeathEvent|100|2|1
 1|DeathEvent|100|2|1
 
-The `event` column contains the name of the event being implemented when microdata output occurred.
+The microdata output now contains an `event` column showing the name of the event being implemented when each microdata record was output.
 There is no event at the beginning of a case in a case-based model like `RiskPaths`,
 so when the first entity in the case enters the simulation `(no event)` is shown in the `event` column.
 If the event associated with microdata output is a self-scheduling event,
-`om_ss_event` is shown in the `event` column.
+`om_ss_event` is shown in the `event` column.  The internal self-scheduling event for an entity implements all self-scheduling attributes in the entity.
 Note that
 [Event Trace](Event-Trace)
 can be used to obtain more information about events, including the names of self-scheduling events.
@@ -337,8 +337,8 @@ The first is from the self-scheduling event which maintains the derived attribut
 ```cpp
 actor Person 					//EN Individual
 {
-	//EN Current integer age
-	LIFE integer_age = COERCE( LIFE, self_scheduling_int(age) );
+    //EN Current integer age
+    LIFE integer_age = COERCE( LIFE, self_scheduling_int(age) );
 ...
 ```
 
@@ -946,7 +946,7 @@ These differences suggest that it might be interesting to understand how the cha
 
 Quite possibly all these differences are explained by different but realistic causative pathways taken in the two runs.
 
-This example illustrates how an examination of differences at the microdata level due to an incremental change in a model parameter can probe model causative pathways and model logic.
+This example illustrates how differences at the microdata level from a marginal change in a model parameter can probe model causative pathways and model logic.
 
 [[back to example 4 sections]](#example-4-sections)  
 [[back to topic contents]](#topic-contents)
