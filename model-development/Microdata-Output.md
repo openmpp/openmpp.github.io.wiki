@@ -937,7 +937,7 @@ key|life(base)|cost(base)|life(variant)|cost(variant)|life(delta)|cost(delta)|Di
 438020|65.36|84,806 |63.36|80,545 |-2.0000|-4,261 |TRUE
 447567|94.15|34,830 |94.15|32,333 |0.0000|-2,498 |TRUE
 
-The `key` column contains the value of `case_seed` and could be used to re-simulate any (or all) of these differing cases using [Event Trace](event-trace) to explore the different causative pathways taken in the `Base` and `Variant` runs, and how those different pathways affected `Person` attributes in each run.
+The `key` column contains the value of `case_seed` and could be used to re-simulate any (or all) of these differing cases using [Event Trace](event-trace) to explore the different causative pathways taken in the `Base` and `Variant` runs, and how those different pathways affected `Person` attributes.
 
 These differences suggest that it might be interesting to understand how the change in `MaxConsecutiveHpvTreatmentAllowed` from 2 to 1 resulted in
 - an additional ~25 years of life for `case_id` 208131,
