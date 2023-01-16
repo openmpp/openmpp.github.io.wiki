@@ -753,7 +753,8 @@ DP_SUSCEPTIBLE|13932|421|352|1971|16676
 All|42333|1458|901|5308|50000
 
 The level of coherence between the `Base` and `Variant` runs is not high in this example.
-Perhaps this is because a 10% increase in the duration of immunity is not as minor as one might think *a priori*.  Also, the `IDMM` model does not use entity-specific random number generators for decoherence control, and that could be causing very rapid divergence in this highly interacting population.
+Perhaps this is because a 10% increase in the duration of immunity is not as minor as one might think *a priori*.
+The `IDMM` model simulates a highly interacting population which can diverge rapidly from a small initial perturbation.  That divergence can be even faster because `IDMM` does not use entity-specific random number generators for decoherence control.
 
 [[back to topic contents]](#topic-contents)
 
