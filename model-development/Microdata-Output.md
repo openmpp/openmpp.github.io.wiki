@@ -1108,7 +1108,8 @@ If none of these options are `on` no microdata will be written unless [model cod
 
 Note that attributes of an entity can change due to events in other linked entities in a model with interacting entities.
 So, even if these options are on, changes in attributes of an entity can be absent from microdata output for that entity.
-To see all changes in attributes in a model with interacting entities, consider using [Event Trace](Event-Trace).
+For example, in `IDMM`, if an infectious `Host` A infects `Host` B through A's social contacts, the event associated with the infection occurs in A and not in B.
+If one wanted to output `Host` microdata at the moment of infection, one could do so by calling `output_microdata` in model code.
 
 [[back to topic contents]](#topic-contents)
 
