@@ -200,7 +200,7 @@ Warning : model can expose microdata at run-time with output_microdata = on
 ### Worked example 1a
 
 This example is the first of three which probe entity life cycle using microdata output in text mode.
-It continues the [quick start](#quick-start) example to output multiple microdata records for a single entity, when it enters the simulation, at each event, and when it leaves the simulation.
+It continues the [quick start](#quick-start) example to output multiple microdata records for a single entity: when it enters the simulation, at each event, and when it leaves the simulation.
 
 In `ompp_framework.ompp`, change the build-time microdata settings to
 
@@ -326,10 +326,12 @@ There is no event at the beginning of a case in a case-based model like `RiskPat
 so when the first entity in the case enters the simulation `(no event)` is shown in the `event` column.
 If the event associated with microdata output is a self-scheduling event,
 `om_ss_event` is shown in the `event` column.
+Note that
 [Event Trace](Event-Trace)
 can be used to obtain more information about events, including the names of self-scheduling events.
 
 The final three microdata output records all occur at age 100.
+Here's a detailed explanation of each of these apparent duplicate records:
 
 The first is from the self-scheduling event which maintains the derived attribute `self_scheduling_int(age)`. That derived attribute is in turn used in the declaration of the identity attribute `integer_age`:
 ```cpp
@@ -416,7 +418,7 @@ For example, the `csv` file can be opened in Excel, filtered to just `FirstPregE
 
 ![FirstPregEvent age distribution](./images/model_development/microdata_output_example1c.png "FirstPregEvent age distribution")
 
-The data can be additionally filtered in Excel using the `union_status` column to visualize how union status affects the age distribution to produce the overall pattern.
+The data could be additionally filtered in Excel using the `union_status` column to visualize how union status affects the age distribution to produce the overall pattern.
 
 [[back to topic contents]](#topic-contents)
 
@@ -558,11 +560,11 @@ Insert a call to `write_microdata` in the implementation function of the `FirstP
 
 
 ```cpp
-void Person::FirstPregEvent()						
-{													
-    parity_status = PS_PREGNANT;										 	
+void Person::FirstPregEvent()
+{
+    parity_status = PS_PREGNANT;
     write_microdata();
-} 
+}
 ```
 
 Set the run-time settings in `RiskPaths.ini` as follows:
@@ -588,6 +590,10 @@ key,age,union_status,parity_status
 4,17.4107170399441,0,1
 5,24.1577392012077,0,1
 ```
+
+This example could be accomplished without using a direct call to `write_microdata`.
+In a more complex model, a call to `write_microdata` could be placed inside conditional model logic,
+for example to output microdata when a rare causative path is taken in model logic, to probe correctness.
 
 [[back to topic contents]](#topic-contents)
 
