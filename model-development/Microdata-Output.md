@@ -681,6 +681,8 @@ Run `dbcopy` to extract the microdata results from the model database to `csv` f
 dbcopy -dbcopy.To csv -dbcopy.ModelName IDMM
 ```
 
+By default `dbcopy` looks for a model database in the current directory, so it's not necessary in this example to provide it the path of the model database.
+
 Console output should be similar to the following:
 
 ```
@@ -892,7 +894,8 @@ Person = age, cancer_cost_all
 ### Microdata extraction
 
 After the runs completed, microdata results were extracted from the database using `dbcopy` as in the
-[previous example](#worked-example-3).  Here's the Windows command session:
+[previous example](#worked-example-3).
+Here's the Windows command session:
 
 ```
 C:\Development\X\models\OncoSimX\ompp\bin>%OM_ROOT%\bin\dbcopy -dbcopy.To csv -dbcopy.ModelName OncoSimX
@@ -972,9 +975,11 @@ These differences suggest that it might be interesting to understand how the cha
 - both positive and negative changes in health system costs for cases which experienced no change in years lived,
 - `case_id` 438020 living an exact integer number of years 2.0000 less in `Variant` compared to `Base`.
 
-Quite possibly all these differences are explained by different but realistic causative pathways taken in the two runs.
+Quite possibly all these Base-Variant differences are explained by different but realistic causative pathways taken in the two runs.
+That could be verified by comparing the Base and Variant causative pathways for individual differing cases using [Event Trace](event-trace), perhaps by tracing all events, event times, and attribute changes in a differing case and examining differences in the Base and Variant event trace outputs.
 
-This example illustrates how differences at the microdata level from a marginal change in a model parameter can probe model causative pathways and model logic.
+This example illustrates how microdata differences between two runs can augment aggregate differences by drilling down to the detail underlying the aggregate differences.
+It also illustrates how microdata differences from a marginal change to a single model parameter can probe model logic and causative pathways and assist in model validation.
 
 [[back to example 4 sections]](#example-4-sections)  
 [[back to topic contents]](#topic-contents)
@@ -984,17 +989,22 @@ This example illustrates how differences at the microdata level from a marginal 
 *Under construction*
 
 Text mode:
+- Targeted primarily to probe a model during development, validation, and debugging
+- uniqueness of key is not required
 - to trace file or to entity-specific csv files
-- runs using multiple instances have a distinct csv files for each instance.
+- runs using multiple instances have distinct csv files for each instance
+- multiple threads in an instance share csv files.
 - optional event context column
 - optional event filtering
 
 Database mode:
-- all microdata output, including from possible multiple instances, is merged into the model database.
+- Targeted primarily for use of a production model, to drill down to underlying microdata or to compare two runs at a microdata level. 
+- uniqueness of key is required
+- all microdata output, including from multiple instances and multiple threads, is merged into the model database.
 - no run-time event filtering (but can be done in model code with build-time settings).
 - `dbcopy` can be used to extract microdata to `csv` files, supports numeric id's or codes.
-- an API can be used to extract
-- will support future funcitonlaity for run-=time tabulation, including microdata compare (winner-loser)
+- `oms` can be used to extract microdata
+- will support future functionality for run-time tabulation, including microdata compare (winner-loser).
 
 [[back to topic contents]](#topic-contents)
 
@@ -1119,6 +1129,8 @@ If one wanted to output `Host` microdata at the moment of infection, one could d
 
 Microdata can be written by calling the built-in entity function `write_microdata()` from model code, either directly or by using a `hook` statement.
 
+If a model is not enabled for microdata, calls to `write_microdata` have no effect.
+
 [[back to topic contents]](#topic-contents)
 
 ### The microdata key
@@ -1128,13 +1140,23 @@ Microdata can be written by calling the built-in entity function `write_microdat
 A key is a unique identifier used to match entities or microdata records across runs.
 It is a 64-bit value of C++ type `uint64_t`.
 
-The key for an entity is returned by the entity member function `get_entity_key`.
-If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of `entity_id`.
+The *key for an entity* is returned by the entity member function `get_entity_key`.
+If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the built-in attribute `entity_id`.
 
-The key for a microdata output record is produced by the entity member function `get_microdata_key`
+The *key for a microdata output record* is produced by the entity member function `get_microdata_key`
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the function `get_entity_key`.
 
-The function `xz_crc64` is provided to create a 64-bit key using the `crc-64` open source checksum (hash) algorithm.  The key can be based on a single value, or on multiple values, as illustrated in the following examples.
+This design allows sharing an entity key for microdata and for random number decoherence control in model architectures which use that approach.
+
+Uniqueness of the microdata key is enforced for Database mode, but is not enforced for Text mode.
+
+The default implementation of `get_entity_key` returns `entity_id` which is guaranteed to be unique for every entity in a run, but that key may not be suitable for matching microdata output records between two runs.
+I particular, it will not be suitable as a uinique key for microdata output records if multiple multiple records are written for an entity, for example if `microdata_write_on_event` is `on`.
+
+The case-based model in [Example 4](#worked-example-4) requires a custom implementation of `get_microdata_key` to correctly match `Person` microdata results between two runs, because in that model the number of secondary entities in a case can vary between two runs.
+The time-based model in [Example 3](#worked-example-3) can use the standard implementation of `get_microdata_key` because there are no additions to the starting population of `Host` entities created at the beginning of a run.
+
+The helper function `xz_crc64` is provided to create a 64-bit key using the `crc-64` open source checksum (hash) algorithm.  The key can be based on a single value, or on multiple values, as illustrated in the following examples.
 
 Here's a generic example using a location in memory, and a size in bytes. 
 
