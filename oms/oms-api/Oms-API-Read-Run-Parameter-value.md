@@ -45,13 +45,13 @@ For example:
   "Size": 100,
   "IsLastPage": true,
   "Filter": [{
-      "Name": "dim0",
+      "Name": "AgeGroup",
       "Op": "IN",
-      "Enums": ["20-30", "40+"]
+      "Values": ["20-30", "30-40", "40+"]
     }, {
-      "Name": "dim1",
+      "Name": "Sex",
       "Op": "=",
-      "Enums": ["F"]
+      "Values": ["F"]
     }
   ],
   "OrderBy": [{
@@ -76,11 +76,17 @@ By default oms service selects 100 rows (it can be configured). If `Size` <= 0 s
 
 Filter conditions joined by AND and can have following operations:
 ```
-=       - equal to enum code:    dim1 = "F"
-IN      - in the list of codes:  dim1 IN ("20-30", "40+")
-BETWEEN - between min and max:   dim0 BETWEEN "20-30" AND "40+"
-IN_AUTO - automatically choose most suitable: = or IN or BETWEEN
+=       - enum equal to:          AgeGroup = "20-30"
+!=      - enum not equal to:      AgeGroup <> "20-30"
+>       - enum greater than:      AgeGroup > "20-30"
+>=      - enum greater or equal:  AgeGroup >= "20-30"
+<       - enum less than:         AgeGroup < "20-30"
+<=      - enum less or equal:     AgeGroup <= "20-30"
+IN      - enum is in the list of: AgeGroup IN ("20-30", "30-40", "40+")
+BETWEEN - between min and max:    AgeGroup BETWEEN "30-40" AND "all"
+IN_AUTO - automatically choose most suitable: = or != or IN or BETWEEN
 ```
+Keep in mind: dimension enums are always ordered by id's, not by code and result of filter `Sex < "M"` may not be `Sex = "F"`.
 
 Order by specified by one-based column(s) index(es) in result. In case of parameters columns are:
 ```
@@ -194,11 +200,11 @@ JSON body:
   "Filter": [{
       "Name": "dim0",
       "Op": "IN",
-      "Enums": ["20-30", "40+"]
+      "Values": ["20-30", "40+"]
     }, {
       "Name": "dim1",
       "Op": "=",
-      "Enums": ["F"]
+      "Values": ["F"]
     }
   ],
   "OrderBy": [{

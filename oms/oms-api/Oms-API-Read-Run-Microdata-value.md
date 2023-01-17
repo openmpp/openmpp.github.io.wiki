@@ -43,13 +43,17 @@ For example:
   "Offset": 8,
   "Size": 16,
   "Filter": [{
-      "Name": "AgeGroup",
+      "Name": "Age",
+      "Op": "BETWEEN",
+      "Values": ["21", "65"]
+    }, {
+      "Name": "Province",
       "Op": "IN",
-      "Enums": ["20-30", "40+"]
+      "Values": ["BC", "QC"]
     }, {
       "Name": "Sex",
       "Op": "=",
-      "Enums": ["F"]
+      "Values": ["F"]
     }
   ],
   "OrderBy": [{
@@ -73,10 +77,15 @@ By default oms service selects 100 rows (it can be configured). If `Size` <= 0 s
 
 Filter conditions joined by AND and can have following operations:
 ```
-=       - equal to enum code:    Sex = "F"
-IN      - in the list of codes:  AgeGroup IN ("20-30", "40+")
-BETWEEN - between min and max:   AgeGroup BETWEEN "20-30" AND "40+"
-IN_AUTO - automatically choose most suitable: = or IN or BETWEEN
+=       - value equal to:         Age = 20
+!=      - value not equal to:     Age <> 20
+>       - value greater than:     Age > 20
+>=      - value greater or equal: Age >= 20
+<       - value less than:        Age < 20
+<=      - value less or equal:    Age <= 20
+IN      - in the list of codes:   Province IN ("BC", "QC", "ON")
+BETWEEN - between min and max:    Age BETWEEN 20 AND 40
+IN_AUTO - automatically choose most suitable: = or != or IN or BETWEEN
 ```
 
 Order by specified by one-based column(s) index(es) in result. In case of microdata columns are:
@@ -164,11 +173,11 @@ JSON body:
   "Filter": [{
       "Name": "AgeGroup",
       "Op": "IN",
-      "Enums": ["20-30", "40+"]
+      "Values": ["20-30", "40+"]
     }, {
       "Name": "Sex",
       "Op": "=",
-      "Enums": ["F"]
+      "Values": ["F"]
     }
   ],
   "OrderBy": [{
