@@ -46,11 +46,11 @@ For example:
   "Size": 100,
   "IsLastPage": true,
   "FilterById": [{
-      "Name": "dim0",
+      "Name": "AgeGroup",
       "Op": "IN",
       "EnumIds": [100, 300]
     }, {
-      "Name": "dim1",
+      "Name": "Province",
       "Op": "BETWEEN",
       "EnumIds": [1, 800]
     }
@@ -83,10 +83,15 @@ By default oms service selects 100 rows (it can be configured). If `Size` <= 0 s
 
 Filter conditions joined by AND and can have following operations:
 ```
-=       - equal to value:      dim0 = 100
-IN      - in value list:       dim0 IN (100, 200, 300)
-BETWEEN - between min and max: dim1 BETWEEN 1 AND 800
-IN_AUTO - automatically choose most suitable: = or IN or BETWEEN
+=       - enum id equal to:         AgeGroup = 20
+!=      - enum id not equal to:     AgeGroup <> 20
+>       - enum id greater than:     AgeGroup > 20
+>=      - enum id greater or equal: AgeGroup >= 20
+<       - enum id less than:        AgeGroup < 20
+<=      - enum id less or equal:    AgeGroup <= 20
+IN      - in the list of id's:      AgeGroup IN (20, 30, 40)
+BETWEEN - between min and max:      AgeGroup BETWEEN 20 AND 40
+IN_AUTO - automatically choose most suitable: = or != or IN or BETWEEN
 ```
 
 Order by specified by one-based column(s) index(es) in result. Columns always contain enum id's, not enum codes and therefore result ordered by id's
