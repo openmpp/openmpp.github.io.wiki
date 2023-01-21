@@ -190,12 +190,17 @@ model.exe -Tables.Suppress ageSexIncome -Tables.Retain fullAgeSalary
 dbcopy -m modelOne
 dbcopy -m modelOne -dbcopy.Zip
 dbcopy -m modelOne -dbcopy.NoAccumulatorsCsv
+dbcopy -m modelOne -dbcopy.NoMicrodata
 ```
 It will create modelOne directory and modelOne.Zip file with:
 * all model metadata (e.g. parameters, description, notes,...) in .json files
 * csv files with sets of model input parameters
-* csv files with model run results and input parameters
+* csv files with model run results, input parameters and microdata
 
+Model run microdata can be huge and if you are not intersted in it then use `-dbcopy.NoMicrodata` to suppress it:
+```
+dbcopy -m modelOne -dbcopy.NoMicrodata
+```
 For each model run output table openM++ store expression values (e.g. average, CV, SE) and also accumulators.
 Accumulators are sub-samples (a.k.a. sub-values or members or replicas, etc.) which used to produces output table aggregated expression value(s).
 By default `dbcopy` do output both: output table expressions and accumulators.
