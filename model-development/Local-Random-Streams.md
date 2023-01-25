@@ -17,6 +17,15 @@ but requires additional memory in entities to maintain RNG state.
 
 *under construction*
 
+Decoherence is a difference in the simulation of the same entity in two runs which cannot be explained by differences in inputs of the two runs.
+
+For example, 
+
+
+measured as the count of entities with differing characteristics.
+
+
+
 Quick review of RNG streams.
 
 ```cpp
@@ -62,7 +71,7 @@ Normal behaviour of random streams in other entities which were not named using 
 
 For entities named in `local_random_streams`, the streams used in the entity are maintained at the entity level.
 
-Streams are seeded using the result of `get_entity_key`, combined with the run seed, member seed (and for case-based models with the case seed).
+Streams are seeded using the value returned by `get_entity_key()`, combined with the run member (aka sub, replicate) and either the run seed for a time-based model or the case seed for a case-based model.
 
 [[back to topic contents]](#topic-contents)
 
@@ -73,26 +82,28 @@ Streams are seeded using the result of `get_entity_key`, combined with the run s
 This example is divided into the following sections:
 
 #### Illustrative example sections
+
 * [Summary](#summary) 
 * [IDMM overview](#idmm-overview) 
 * [`Base` run](#base-run) 
 * [`Variant` run](#variant-run)
 * [Coherence with global random streams](#coherence-with-global-random-streams)
 * [Coherence with local random streams](#coherence-with-local-random-streams)
-* [IDMM differences](#idmm-differences) Differences with the distributed version of `IDMM`
+* [IDMM differences](#idmm-differences) `IDMM` differences in this example
 
 [[back to topic contents]](#topic-contents)
 
 #### Summary
 
-This example illustrates the impact of local vs. global random streams using the time-based `IDMM` model.
+This example illustrates the effect of  local vs. global random streams on simulation decoherence using the time-based `IDMM` model.
 
-A `Base` run .
+Four runs are used in this example:
 
+1. A `Base` run with global random streams
+2. A `Variant` run using global random streams
+3. A `Base` run with local random streams
+4. A `Variant` run using local random streams
 
-A slightly different Variant run is compared to a Base run.
-
-A modified version of the `IDMM` model is used in 
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
@@ -101,19 +112,87 @@ A modified version of the `IDMM` model is used in
 
 `IDMM` simulates an interacting dynamic contact network of `Host` entities, together with a disease which can be transmitted over that contact network.
 The contact network is initialized randomly at the start of the simulation.
-During the simulation, each `Host` interacts with other `Hosts` to which it is connected during a contact event.
-Each `Host` can change the `Hosts` to which it is connected during a contact change event.
-Optionally, a `Host` can change a connected `Host` during a contact event, if that host is infectious.
+During the simulation, each `Host` interacts with other `Hosts` during a contact event.
+Each `Host` can its connected `Hosts` in a contact change event.
+Optionally, a `Host` can change a connected `Host` in a contact event, if that host is infectious.
 
 During a contact event, the disease can propagate between the two `Hosts`, depending on the disease status of each.
-An infected `Host` progresses through the 4 disease phases susceptible, latent, infectious, immune, each of fixed duration.
-On infection, the `Host` enters the latent phase, during which they are both asymptomatic and non-infectious.
-After the latent phase, the `Host` enters an infectious phase during which they can infect another `Host` during a contact event.
-After the infectious phase, the `Host` enters the immune phase during which they cannot be infected by an infectious `Host` during a contact event.
-After the immune phase, the `Host` becomes susceptible once again.
+An infected `Host` progresses through 4 disease phases of fixed duration: susceptible, latent, infectious, immune.
+On infection, the `Host` enters the latent phase, during which it is both asymptomatic and non-infectious.
+After the latent phase, the `Host` enters an infectious phase during which it can infect another `Host` during a contact event.
+After the infectious phase, the `Host` enters an immune phase.
+After the immune phase, the `Host` returns to the susceptible state.
 
 Before the simulation starts, all `Host` entities are in the susceptible state.
-At the beginning of the simulation, a portion of the `Host` population is randomly infected with a given probability.
+At the beginning of the simulation, a portion of the `Host` population is randomly infected.
+
+For this example, some [mechanical changes](#idmm-differences) were made to the version of `IDMM` in the OpenM++ distribution.
+
+[[back to illustrative example]](#illustrative-example)  
+[[back to topic contents]](#topic-contents)
+
+
+#### `Base` run
+
+The `Base` run consists of 5,000 `Hosts` simulated for 100 time units, with the initial probability of infection set to 0.1000.
+The `ini` file for the `Base` run looks like this:
+
+```ini
+[OpenM]
+SubValues = 1
+Threads = 1
+RunName = Base
+
+[Parameter]
+NumberOfHosts = 5000
+SimulationEnd = 100
+InitialDiseasePrevalence = 0.1000
+
+[Microdata]
+ToDb = yes
+Host = report_time, disease_phase, age_infected
+```
+
+501 `Hosts` are infected at the beginning of the simulation in the `Base` run.
+
+The evolution of the susceptible population over time looks like this:
+
+
+
+
+
+
+
+#### `Variant` run
+
+The `Variant` run is the same as the `Base` run, except for a very slightly higher probability of initial infection of 0.1001.
+
+The `ini` file for the `Variant` run looks like this:
+
+```ini
+[OpenM]
+SubValues = 1
+Threads = 1
+RunName = Variant
+
+[Parameter]
+NumberOfHosts = 5000
+SimulationEnd = 100
+InitialDiseasePrevalence = 0.1001
+
+[Microdata]
+ToDb = yes
+Host = report_time, disease_phase, age_infected
+```
+
+503 `Hosts` are infected at the beginning of the simulation in the `Variant` run.
+That's 2 more than in the `Base` run.
+
+The evolution of the susceptible population over time looks like this:
+
+
+which is visually indistinguishable from the `Base` run.
+
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
@@ -123,6 +202,15 @@ At the beginning of the simulation, a portion of the `Host` population is random
 *under construction*
 
 Refer to coherence example using IDMM example in Microdata Output
+
+
+`age_infected` is the age of the `Host` at the most recent infection, and is initialized to -1.
+`age_infected` was added to `IDMM` to measure decoherence between runs.
+It turned out that `disease_phase` did not work well to measure decoherence between runs, because 
+
+A custom version of `get_microdata_key() was added to produce a unique microdata key.
+A microdata record is output at each time unit to measure the evolution of coherence between two runs during the simulation.
+
 
 * Similar example here, but using two runs Run1 and Run2 of IDMM, with `InitialDiseasePrevalence` very slightly higher to generate at least one (but very few) additional infected Hopsts at the beginning of the simulation.
 * Use Microdata Output to show decoherence in disease phase at end of runs
