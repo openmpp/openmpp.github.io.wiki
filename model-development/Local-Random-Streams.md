@@ -101,9 +101,9 @@ A modified version of the `IDMM` model is used in
 
 `IDMM` simulates an interacting dynamic contact network of `Host` entities, together with a disease which can be transmitted over that contact network.
 The contact network is initialized randomly at the start of the simulation.
-During the simulation, each `Host` interacts with other `Hosts` to which it is connected ruing a contact event.
-Each `Host` can change the `Hosts` to which it is connected during a contact change event,
-or in response to the disease status of a connected `Host` observed during a contact event.
+During the simulation, each `Host` interacts with other `Hosts` to which it is connected during a contact event.
+Each `Host` can change the `Hosts` to which it is connected during a contact change event.
+Optionally, a `Host` can change a connected `Host` during a contact event, if that host is infectious.
 
 During a contact event, the disease can propagate between the two `Hosts`, depending on the disease status of each.
 An infected `Host` progresses through the 4 disease phases susceptible, latent, infectious, immune, each of fixed duration.
