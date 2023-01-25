@@ -87,8 +87,8 @@ This example is divided into the following sections:
 * [IDMM overview](#idmm-overview) 
 * [`Base` run](#base-run) 
 * [`Variant` run](#variant-run)
-* [Coherence with global random streams](#coherence-with-global-random-streams)
-* [Coherence with local random streams](#coherence-with-local-random-streams)
+* [Variant-Base coherence with global random streams](#variant--base-coherence-with-global-random-streams)
+* [Variant-Base coherence with local random streams](#variant--base-coherence-with-local-random-streams)
 * [IDMM differences](#idmm-differences) `IDMM` differences in this example
 
 [[back to topic contents]](#topic-contents)
@@ -165,13 +165,15 @@ Host = report_time, disease_phase, age_infected
 
 501 `Hosts` are infected at the beginning of the simulation in the `Base` run.
 
-The evolution of the susceptible population over time looks like this:
+The time evolution of the susceptible population in Run 1 (`Base` with global random streams) looks like this:
 
 ![Susceptible Hosts by time](./images/model_development/local_random_streams_susceptible_base_global.png "Susceptible Hosts by time, Base (global RNG)")
 
+The same chart for Run 3 (`Base` with local random streams) looks like this:
+
 #### `Variant` run
 
-The `Variant` run is the same as the `Base` run, except for a very slightly higher probability of initial infection of 0.1001.
+The `Variant` run is the same as the `Base` run, except for a very slightly higher probability of initial infection of 0.1001 compared to 0.1000 in `Base`.
 
 The `ini` file for the `Variant` run looks like this:
 
@@ -194,10 +196,22 @@ Host = report_time, disease_phase, age_infected
 503 `Hosts` are infected at the beginning of the simulation in the `Variant` run.
 That's 2 more than in the `Base` run.
 
-The evolution of the susceptible population over time looks like this:
+The time evolution of the susceptible population in Run 2 (`Variant` with global random streams) looks like this:
+
+![Susceptible Hosts by time](./images/model_development/local_random_streams_susceptible_variant_global.png "Susceptible Hosts by time, Base (global RNG)")
+
+The time evolution of the susceptible population in Run 4 (`Variant` with local random streams) looks like this:
+
+[[back to illustrative example]](#illustrative-example)  
+[[back to topic contents]](#topic-contents)
+
+#### Variant-Base coherence
+
+The time evolution of coherence between `Base` and `Variant` runs with global random streams (runs 1 and 2) looks like this: 
+
+![Susceptible Hosts by time](./images/model_development/local_random_streams_coherence_global.png "Variant-Base coherence by time, Base (global RNG)")
 
 
-which is visually indistinguishable from the `Base` run.
 
 
 [[back to illustrative example]](#illustrative-example)  
