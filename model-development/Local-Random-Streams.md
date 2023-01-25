@@ -95,14 +95,24 @@ This example is divided into the following sections:
 
 #### Summary
 
-This example illustrates the effect of  local vs. global random streams on simulation decoherence using the time-based `IDMM` model.
+This example illustrates the effect of  local random streams vs. global random streams on simulation decoherence.
+It uses the time-based `IDMM` model with minor modifications.
+Microdata is output at 100 time points during the simulation, and later merged and compared between `Base` and `Variant` runs to measure how decoherence evolves as the simulation progresses.
 
 Four runs are used in this example:
 
-1. A `Base` run with global random streams
-2. A `Variant` run using global random streams
-3. A `Base` run with local random streams
-4. A `Variant` run using local random streams
+1. `Base` run with global random streams
+2. `Variant` run with global random streams
+3. `Base` run with local random streams
+4. `Variant` run with local random streams
+
+The 4 runs are very similar.
+All 4 runs have the same number of hosts and an identical contact network.
+A single parameter differs between `Variant` and `Base`.
+The change in that parameter causes two entities to differ at the start of the `Variant` simulation. 
+
+`Base` and `Variant` runs The `Variant` runs
+
 
 
 [[back to illustrative example]](#illustrative-example)  
@@ -157,11 +167,7 @@ Host = report_time, disease_phase, age_infected
 
 The evolution of the susceptible population over time looks like this:
 
-
-
-
-
-
+![Susceptible Hosts by time](./images/model_development/local_random_streams_susceptible_base_global.png "Susceptible Hosts by time, Base (global RNG)")
 
 #### `Variant` run
 
