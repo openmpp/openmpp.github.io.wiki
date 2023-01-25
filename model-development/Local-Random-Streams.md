@@ -53,7 +53,7 @@ Otherwise, a run-time error like
 Simulation error: RandUniform called with uninitialized local random streams.
 ```
 
-If there are no RNG calls before the entity enters the simulation, it is not necessary to call `initialize_local_rng_streams()` when initializing the entity.
+If there are no RNG calls before the entity enters the simulation, it is not necessary to call `initialize_local_random_streams()` when initializing the entity.
 
 Model code can call `initialize_local_random_streams` even if the entity has no local RNG streams (no effect).
 
@@ -70,6 +70,58 @@ Streams are seeded using the result of `get_entity_key`, combined with the run s
 
 *under construction*
 
+This example is divided into the following sections:
+
+#### Illustrative example sections
+* [Summary](#summary) 
+* [IDMM overview](#idmm-overview) 
+* [`Base` run](#base-run) 
+* [`Variant` run](#variant-run)
+* [Coherence with global random streams](#coherence-with-global-random-streams)
+* [Coherence with local random streams](#coherence-with-local-random-streams)
+* [IDMM differences](#idmm-differences) Differences with the distributed version of `IDMM`
+
+[[back to topic contents]](#topic-contents)
+
+#### Summary
+
+This example illustrates the impact of local vs. global random streams using the time-based `IDMM` model.
+
+A `Base` run .
+
+
+A slightly different Variant run is compared to a Base run.
+
+A modified version of the `IDMM` model is used in 
+
+[[back to illustrative example]](#illustrative-example)  
+[[back to topic contents]](#topic-contents)
+
+#### IDMM overview
+
+`IDMM` simulates an interacting dynamic contact network of `Host` entities, together with a disease which can be transmitted over that contact network.
+The contact network is initialized randomly at the start of the simulation.
+During the simulation, each `Host` contacts other `Host` entities connected to it from time to time.
+Each `Host` can change the `Host`s to which it is connected from time to time,
+or in response to the disease status of a connected `Host` observed during a contact event.
+
+During a contact event, the disease can propagate between the two `Host`s, depending on the disease status of each `Host`.
+An infected `Host` progresses through 4 disease phases (susceptible, latent, infectious, immune) of fixed duration.
+On infection, the `Host` enters the latent phase, during which they are both asymptomatic and non-infectious.
+After the latent phase, the `Host` enters an infectious phase during which they can infect another `Host` during a contact event.
+After the infectious phase, the `Host` enters the immune phase during which they cannot be infected by an infectious `Host` during a contact event.
+After the immune phase, the `Host` becomes susceptible once again.
+
+Before the simulation starts, all `Host` entities are in the susceptible state.
+At the beginning of the simulation, a portion of the `Host` population is randomly infected with a given probability.
+
+[[back to illustrative example]](#illustrative-example)  
+[[back to topic contents]](#topic-contents)
+
+#### IDMM differences
+
+*under construction*
+
 Refer to coherence example using IDMM example in Microdata Output
 
 * Similar example here, but using two runs Run1 and Run2 of IDMM, with `InitialDiseasePrevalence` very slightly higher to generate at least one (but very few) additional infected Hopsts at the beginning of the simulation.
@@ -78,5 +130,6 @@ Refer to coherence example using IDMM example in Microdata Output
 * Turn on local rng for Host entities, repeat Run1 and Run2
 * Use Microdata Output to show coherence in disease phase at end of runs (or evolution over time).
 
+[[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
 
