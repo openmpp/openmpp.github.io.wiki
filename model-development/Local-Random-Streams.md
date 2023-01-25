@@ -87,8 +87,7 @@ This example is divided into the following sections:
 * [IDMM overview](#idmm-overview) 
 * [`Base` run](#base-run) 
 * [`Variant` run](#variant-run)
-* [Variant-Base coherence with global random streams](#variant--base-coherence-with-global-random-streams)
-* [Variant-Base coherence with local random streams](#variant--base-coherence-with-local-random-streams)
+* [Variant-Base coherence](#variant--base-coherence)
 * [IDMM differences](#idmm-differences) `IDMM` differences in this example
 
 [[back to topic contents]](#topic-contents)
@@ -167,9 +166,11 @@ Host = report_time, disease_phase, age_infected
 
 The time evolution of the susceptible population in Run 1 (`Base` with global random streams) looks like this:
 
-![Susceptible Hosts by time](./images/model_development/local_random_streams_susceptible_base_global.png "Susceptible Hosts by time, Base (global RNG)")
+![Susceptible Hosts by time, Base (global)](./images/model_development/local_random_streams_susceptible_base_global.png "Susceptible Hosts by time, Base (global RNG)")
 
 The same chart for Run 3 (`Base` with local random streams) looks like this:
+
+![Susceptible Hosts by time, Base (local RNG)](./images/model_development/local_random_streams_susceptible_base_local.png "Susceptible Hosts by time, Base (local RNG)")
 
 #### `Variant` run
 
@@ -198,20 +199,27 @@ That's 2 more than in the `Base` run.
 
 The time evolution of the susceptible population in Run 2 (`Variant` with global random streams) looks like this:
 
-![Susceptible Hosts by time](./images/model_development/local_random_streams_susceptible_variant_global.png "Susceptible Hosts by time, Base (global RNG)")
+![Susceptible Hosts by time, Variant (global)](./images/model_development/local_random_streams_susceptible_variant_global.png "Susceptible Hosts by time, Variant (global RNG)")
 
 The time evolution of the susceptible population in Run 4 (`Variant` with local random streams) looks like this:
+
+![Susceptible Hosts by time, Variant (local)](./images/model_development/local_random_streams_susceptible_variant_local.png "Susceptible Hosts by time, Variant (local RNG)")
+
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
 
-#### Variant-Base coherence
+#### Base-Variant coherence
 
 The time evolution of coherence between `Base` and `Variant` runs with global random streams (runs 1 and 2) looks like this: 
 
-![Susceptible Hosts by time](./images/model_development/local_random_streams_coherence_global.png "Variant-Base coherence by time, Base (global RNG)")
+![Base-Variant Coherence by time (global RNG)](./images/model_development/local_random_streams_coherence_global.png "Variant-Base coherence by time (global RNG)")
 
+The plateau in coherence count at the beginning of the chart is actually 4998 which is too close to 5000 to see in the chart.  As described above, only 2 `Hosts` differ between `Base` and `Variant` at the beginning of the runs.
 
+The time evolution of coherence between `Base` and `Variant` runs with local random streams (runs 3 and 4) looks like this: 
+
+![Base-Variant Coherence by time (local RNG)](./images/model_development/local_random_streams_coherence_local.png "Variant-Base coherence by time (local RNG)")
 
 
 [[back to illustrative example]](#illustrative-example)  
