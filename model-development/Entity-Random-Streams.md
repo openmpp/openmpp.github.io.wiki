@@ -25,6 +25,8 @@ Quick review of RNG streams.
     double z = RandPoisson(3);
 ```
 
+Decoherence control using independent RNG streams is applicable to case-based models which have more than one entity of a give type per case, or to time-based models.
+
 [[back to topic contents]](#topic-contents)
 
 ### Syntax and Use
@@ -35,6 +37,25 @@ Quick review of RNG streams.
 `options entity_has_rng_streams = Ticker;`
 
 Multiple statements allowed, one for each entity for which local streams are desired.
+
+During model build, a message like
+```
+Entity 'Host' has 11 local random streams, of which 1 are Normal
+```
+will be issued for each entity with local random streams.
+
+If an entity with local RNG streams calls `RandUniform`, `RandNormal`, or `RandLogistic` to initialize attributes before it enters the simulation, e.g. in a `Start` function, the built-in function `initialize_local_rng_streams()` must be called first.
+The function `initialize_local_rng_streams()` calls `get_entity_key()`, so be sure that any attributes used by `get_entity_key()` have been assigned first.
+
+Otherwise, a run-time error like
+
+```
+Simulation error: RandUniform called with uninitialized local RNG streams.
+```
+
+If there are no RNG calls before the entity enters the simulation, it is not necessary to call `initialize_local_rng_streams()` when initializing the entity.
+
+Model code can call `initialize_local_rng_streams` even if the entity has no local RNG streams (no effect).
 
 Normal behaviour of random streams in PreSimulation, and in Simulation (to create a starting population, for example, as in IDMM).
 Normal behaviour of random streams in other entities which were not named using the `entity_has_rng_streams` option.

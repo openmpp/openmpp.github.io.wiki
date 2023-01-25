@@ -1150,6 +1150,17 @@ This design allows sharing an entity key for microdata and for random number dec
 
 Uniqueness of the microdata key is enforced for Database mode, but is not enforced for Text mode.
 
+A model run-time error will occur if uniqueness of the microdata key is violated in Database mode, with log output similar to the following:
+
+```
+2023-01-24 12:22:27.202 Writing microdata into database, run: 102
+2023-01-24 12:22:28.525 : UNIQUE constraint failed: Host_g732a1637.run_id, Host_g732a1637.entity_key
+2023-01-24 12:22:28.528 Error at microdata: 2100, 100, 3
+2023-01-24 12:22:28.559 DB error: UNIQUE constraint failed: Host_g732a1637.run_id, Host_g732a1637.entity_key
+```
+ The line `Error at microdata: 2100, 100, 3` indicates that the record `{2100, 100,3}` violated key uniqueness.  The first value is the non-unique `key` value, which is `2100` in this example.
+The following values are the other attributes of the microdata record with the non-unique `key`
+
 The default implementation of `get_entity_key` returns `entity_id` which is guaranteed to be unique for every entity in a run, but that key may not be suitable for matching microdata output records between two runs.
 I particular, it will not be suitable as a uinique key for microdata output records if multiple multiple records are written for an entity, for example if `microdata_write_on_event` is `on`.
 
