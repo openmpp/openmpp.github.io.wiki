@@ -1,9 +1,8 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Local Random Streams**
 
-The `local_random_streams` option enables distinct random number generator streams for individual entities.
-This can help maintain coherence between runs of time-based models,
-but requires additional memory in entities
-and an entity key to uniquely identify entities.
+The `local_random_streams` option implements distinct random number generator streams for individual entities.
+This can help maintain run coherence for models which simulate multiple entities together,
+but requires additional memory and a key to uniquely identify entities.
 
 #### Related topics
 * [Model Code](model-code)
@@ -27,12 +26,12 @@ Model code can draw random values from selected statistical distributions using 
 
 These functions return pseudo-random streams of numbers.
 The streams appear random but are actually produced by a deterministic algorithm which generates a fixed sequence of values.
-That algorithm knows which value to return next by maintaining an internal state which changes from one call to the next.
+That algorithm knows which value to return next by maintaining an internal state which changes from one function call to the next.
 
-The sequence of numbers returned depends on the `SimulationSeed` for the run, the run member (aka sub, replicate), and for case-based models, on the case.
+The sequence of numbers returned depends on the `SimulationSeed` for the run, the run member (aka sub, replicate), and on the case for case-based models.
 
 The small integer argument to an RNG function specifies a distinct underlying random number stream which produces values independent of those produced by other random number streams.
-This avoids spurious interactions of random number generation among unrelated random processes in the model.
+This avoids spurious interactions among unrelated random processes in the model.
 For example, values returned by calling `RandUniform(4)` in a `Fertility` module will not affect values returned by calling `RandUniform(6)` in a `Migration` module.
 
 Independent random number streams can reduce statistical noise in the difference of two model runs, reducing the run size needed to obtain reliable results for run differences.
