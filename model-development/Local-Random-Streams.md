@@ -30,18 +30,18 @@ That algorithm knows which value to return next by maintaining an internal state
 
 The sequence of numbers returned depends on the `SimulationSeed` for the run, on the run member (aka sub, replicate), and on the case for case-based models.
 
-The small integer argument to an RNG function specifies a distinct underlying random number stream which produces values independent of those produced by other random number streams.
+The small integer argument to an RNG function specifies a distinct underlying random stream which produces values independent of those produced by other random streams.
 This avoids spurious interactions among unrelated random processes in the model.
 For example, values returned by calling `RandUniform(4)` in a `Fertility` module will not affect values returned by calling `RandUniform(6)` in a `Migration` module.
 
-Independent random number streams can reduce statistical noise in the difference of two model runs, reducing the run size needed to obtain reliable results for run differences.
+Independent random streams can reduce statistical noise in the difference of two model runs, reducing the run size needed to obtain reliable results for run differences.
 They also make microdata comparisons of two runs correspond better with model logic.
 For example, if there is no logical dependence between `Fertility` and `Migration` in the model, 
 changing a `Fertility` parameter should not, logically, affect `Migration`.
-Had the same random stream, e.g. `RandUniform(4)` been used in both `Fertility` and `Migration`, a call to `RandUniform(4)` in `Fertility` would affect the value returned in a subsequent call to `RandUniform(4)` in `Migration`.
+Had the same random stream, e.g. stream 4 in `RandUniform(4)`, been used in both `Fertility` and `Migration`, a call to `RandUniform(4)` in `Fertility` would affect the value returned in a subsequent call to `RandUniform(4)` in `Migration`.
 That would produce a spurious (but statistically neutral) interaction between `Fertility` and `Migration`.
-That's avoided by using a different random stream in `Migration`, e.g. by calling `RandUniform(6)` to specify stream 6 rather than stream 4.
-Spurious correlation of random number streams can be avoided by using a distinct random number stream in each call to an RNG function throughout model code.
+That can be avoided by using a different random stream in `Migration`, e.g. by calling `RandUniform(6)` to specify that stream 6 rather than stream 4.
+Spurious correlation of random streams can be avoided by using a distinct random stream (a unique integer argument) in each call to an RNG function throughout model code.
 
 However, a model which simulates multiple instances of an entity kind together, e.g. multiple `Person` entities, could have spurious interactions of random streams among those entities.
 For example, a call to `RandUniform(4)` in `Fertility` in `Person` A will affect the result from a subsequent call in `Fertility` to `RandUniform(4)` in `Person` B, because the same random stream 4 is used in both.
