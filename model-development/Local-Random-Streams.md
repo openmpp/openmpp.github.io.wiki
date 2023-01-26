@@ -48,24 +48,24 @@ For example, a call to `RandUniform(4)` in `Fertility` in `Person` A will affect
 In a time-based model with many entities, a spurious interaction could extend from one entity to the entire population. 
 Such spurious interactions do not affect the statistical validity of aggregate model results, but they can create additional statistical noise in run comparisons, and produce differences at the microdata level which are not explained by model logic.
 
-This issue can be resolved by maintaining independent local random number streams in each entity, rather than using  global random number streams shared among entities whcih are simulated together.
-So, for example, using local random streams a call to `RandUniform(4)` in `Person` A uses a different random stream from a call to `RandUniform(4)` in `Person` B.
+This issue can be resolved by maintaining independent local random streams in each entity, rather than using  global random streams shared among the entities which are simulated together.
+For example, using local random streams, a call to `RandUniform(4)` in `Person` A uses a different random stream from a call to `RandUniform(4)` in `Person` B.
 Local random streams require additional memory in each entity to maintain the state of the pseudo-random number generator for each stream.
-This additional memory can be significant for time-based models with many entities and many random processes.
-Local random streams also require that the streams be initialized differently in each entity, so that different entities produce different random streams.
+This additional memory can be significant for time-based models with many entities and many random streams.
+Local random streams also require distinct initialization in each entity, so that different entities produce different random streams.
 That requirement is met by providing a function `get_entity_key()` which returns a unique key for each entity.
-The simulation framework uses the entity key to initialize the random streams independently in each each entity.
+The entity key is used to initialize local random streams independently in each each entity before it enters the simulation.
 The entity key needs to be stable from one run to another so that the local random streams are the same for the same entity in two different runs.
 The implementation of `get_entity_key` is, in general, model dependent.
 
-Given these trades, local random streams are not implemented by default.
-Statements like
+Given these trades, local random streams are not implemented by default in OpenM++.
+Instead, a statement like
 
 ```cpp
 options local_entity_streams = Person;
 ```
 
-can be included in model code to implement local random streams for one or more kinds of entity in the model.
+causes OpenM++ to implement local random streams for the specified entity.
 
 [[back to topic contents]](#topic-contents)
 
