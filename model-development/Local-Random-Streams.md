@@ -213,7 +213,6 @@ For this example, some [mechanical changes](#idmm-differences) were made to the 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
 
-
 #### `Base` run
 
 The `Base` run consists of 5,000 `Hosts` simulated for 100 time units, with the initial probability of infection set to 0.1000.
@@ -277,10 +276,13 @@ The same chart for Run 3 (`Base` with local random streams) looks like this:
 This `Base` run with local random streams looks very similar to the `Base` run with shared random streams immediately above,
 despite all RNG draws differing during the simulation phase of the two runs.
 This is because the size of the population and the number of RNG draws dominates the effects of individual idiosyncratic RNG draws in the two runs.
-Put another way, these two versions of `IDMM` are statistically equivalent.
+Put another way, the two versions of `IDMM` are statistically equivalent.
 
-Exactly the same 501 `Hosts` are infected in `Base` Run 1 and `Base` run 3, despite Run 3 using the version of `IDMM` with  local random streams.
-That's because the initial infections are implemented during the creation of the starting population, before the simulation begins. RNG calls before the simulation starts use the usual shared random streams, not local random streams, as explained in [RNG use before simulation](#RNG-use-before-simulation).
+Exactly the same 501 `Hosts` are infected in Run 1 and Run 3, despite Run 3 using the version of `IDMM` with  local random streams.
+That's because the initial infections are implemented during the creation of the starting population, before the simulation begins. Calls to RNG functions before the simulation starts use the usual shared random streams, not local random streams, as explained in [RNG use before simulation](#RNG-use-before-simulation).
+
+[[back to illustrative example]](#illustrative-example)  
+[[back to topic contents]](#topic-contents)
 
 #### `Variant` run
 
