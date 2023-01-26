@@ -40,23 +40,25 @@ For example, if there is no logical dependence between `Fertility` and `Migratio
 changing a `Fertility` parameter should not, logically, affect `Migration`.
 Had the same random stream, e.g. stream 4 in `RandUniform(4)`, been used in both `Fertility` and `Migration`, a call to `RandUniform(4)` in `Fertility` would affect the value returned in a subsequent call to `RandUniform(4)` in `Migration`.
 That would produce a spurious (but statistically neutral) interaction between `Fertility` and `Migration`.
-That can be avoided by using a different random stream in `Migration`, e.g. by calling `RandUniform(6)` to specify that stream 6 rather than stream 4.
+That can be avoided by using a different random stream in `Migration`, e.g. by calling `RandUniform(6)` to specify stream 6 instead of stream 4.
 Spurious correlation of random streams can be avoided by using a distinct random stream (a unique integer argument) in each call to an RNG function throughout model code.
 
-However, a model which simulates multiple instances of an entity kind together, e.g. multiple `Person` entities, could have spurious interactions of random streams among those entities.
+However, a model which simulates multiple instances of an entity together, e.g. multiple `Person` entities, could have spurious interactions of random streams among those entities.
 For example, a call to `RandUniform(4)` in `Fertility` in `Person` A will affect the result from a subsequent call in `Fertility` to `RandUniform(4)` in `Person` B, because the same random stream 4 is used in both.
 In a time-based model with many entities, a spurious interaction could extend from one entity to the entire population. 
 Such spurious interactions do not affect the statistical validity of aggregate model results, but they can create additional statistical noise in run comparisons, and produce differences at the microdata level which are not explained by model logic.
 
-This issue can be resolved by maintaining independent local random streams in each entity, rather than using  global random streams shared among the entities which are simulated together.
+This issue can be resolved by maintaining independent local random streams in each entity, rather than using  global random streams shared among entities.
 For example, using local random streams, a call to `RandUniform(4)` in `Person` A uses a different random stream from a call to `RandUniform(4)` in `Person` B.
+
 Local random streams require additional memory in each entity to maintain the state of the pseudo-random number generator for each stream.
 This additional memory can be significant for time-based models with many entities and many random streams.
-Local random streams also require distinct initialization in each entity, so that different entities produce different random streams.
-That requirement is met by providing a function `get_entity_key()` which returns a unique key for each entity.
+
+Local random streams must also be initialized distinctly in each entity so that different entities produce different random streams.
+That requirement is met by a unique key for each entity.
 The entity key is used to initialize local random streams independently in each each entity before it enters the simulation.
-The entity key needs to be stable from one run to another so that the local random streams are the same for the same entity in two different runs.
-The implementation of `get_entity_key` is, in general, model dependent.
+The entity key needs to be stable from one run to another so that local random streams are the same for the same entity in two different runs.
+The code to specify the unique entity key is, in general, model dependent.
 
 Given these trades, local random streams are not implemented by default in OpenM++.
 Instead, a statement like
