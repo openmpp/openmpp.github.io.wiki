@@ -26,6 +26,8 @@ Model code can draw random values from selected statistical distributions using 
 
 These functions return pseudo-random streams of numbers.
 The streams appear random but are actually produced by a deterministic algorithm which generates a fixed sequence of values.
+That algorithm knows which value to return next by maintaining an internal state which changes from one call to the next.
+
 The sequence of numbers returned depends on the `SimulationSeed` for the run, the run member (aka sub, replicate), and for case-based models, on the case.
 
 The small integer argument specifies a distinct random number stream which produces values independent of those produced by other random number streams.
