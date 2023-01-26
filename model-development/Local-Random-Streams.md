@@ -150,13 +150,13 @@ Streams are seeded using the value returned by `get_entity_key()`, combined with
 
 This example illustrates how local random streams can improve run coherence in a time-based model.
 
-Subsections:
+Sections:
 
 * [Summary](#summary) 
 * [IDMM overview](#idmm-overview) 
 * [`Base` run](#base-run) 
 * [`Variant` run](#variant-run)
-* [Base-Variance coherence](#base--variance-coherence)
+* [Base-Variant coherence](#base--variant-coherence)
 * [IDMM differences](#idmm-differences)
 
 [[back to topic contents]](#topic-contents)
@@ -304,7 +304,8 @@ Host = report_time, disease_phase, age_infected
 
 503 `Hosts` are infected at the beginning of the simulation in the `Variant` run.
 That's 2 more than in the `Base` run.
-501 of the 503 infected `Hosts` are identical to those infected at the beginning of `Base` runs.
+In the `Variant` runs, 501 of the 503 infected `Hosts` are identical to those infected at the beginning of the `Base` runs.
+The same 2 additional `Hosts` are infected in `Variant` runs 2 and 4.
 
 The time evolution of the susceptible population in Run 2 (`Variant` with shared random streams) looks like this:
 
@@ -324,21 +325,22 @@ They are by construction statistically equivalent.
 
 #### Base-Variant coherence
 
-Base-Variant run coherence was measured by counting the number of `Hosts` which had an identical exact time of most recent infection (attribute `age_infected`) in the `Base` and `Variant` runs.
+Base-Variant run coherence is measured by counting the number of `Hosts` having an identical time of most recent infection (attribute `age_infected`) in the `Base` and `Variant` runs.
 `age_infected` is initialized to -1.0 to mean 'no previous infection'.
-When a `Host` is infected, `age_infected` is set to the current `age`, to full numeric precision.
+When a `Host` is infected, `age_infected` is set to the exact (fractional) current `age`.
 If `age_infected` differs, the infection history of the `Host` is clearly different in `Base` and `Variant`.
 If `age_infected` is identical, the `Host` almost certainly experienced the same infection history in `Base` and `Variant`.
-Base-Variant coherence was evaluated at each of 101 time points in the runs by merging `Base` and `Variant` microdata population snapshots which were output at each time point.
+Base-Variant coherence is evaluated at each of 101 time points in the runs by merging `Base` and `Variant` microdata population snapshots which were output at each time point.
 
 The time evolution of Base-Variant coherence with shared random streams (runs 1 and 2) looks like this: 
 
 ![Base-Variant Coherence by time (shared RNG)](./images/model_development/local_random_streams_coherence_global.png "Base-Variant coherence by time (shared RNG)")
 
-ALthough it looks to have value 5,000, the plateau in coherence at the beginning of the chart is actually 4,998.
+The plateau in coherence at the beginning of the chart looks to be 5,000 but is actually 4,998.
 As described above, exactly 2 `Hosts` differ between `Base` and `Variant` at the beginning of the runs.
 
-Base-Variant run coherence is lost precipitously as soon as the infectious phase is entered, due to shared RNG draws between entities.
+Base-Variant run coherence is lost precipitously when the infectious phase begins,
+due to shared random streams among all `Hosts` in the population.
 
 The time evolution of Base-Variant coherence with local random streams (runs 3 and 4) looks like this: 
 
