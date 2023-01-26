@@ -1,8 +1,9 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Local Random Streams**
 
-The `local_random_streams` option enables distinct random number generator (RNG) streams for individual entities.
+The `local_random_streams` option enables distinct random number generator streams for individual entities.
 This can help maintain coherence between runs of time-based models,
-but requires additional memory in entities to maintain RNG state.
+but requires additional memory in entities
+and an entity key to uniquely identify entities.
 
 #### Related topics
 * [Model Code](model-code)
@@ -16,7 +17,7 @@ but requires additional memory in entities to maintain RNG state.
 
 ### Background
 
-Model code can draw random values from selected statistical distributions using built-in Random Number Generator (RNG) functions, for example:
+Model code can draw random values from selected statistical distributions using built-in random number generator (RNG) functions, for example:
 
 ```cpp
     double x = RandUniform(1);
