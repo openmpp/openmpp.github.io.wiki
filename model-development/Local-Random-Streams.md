@@ -2,7 +2,7 @@
 
 The `local_random_streams` option implements distinct random number generator streams for individual entities.
 This can help maintain run coherence for models which simulate multiple entities together,
-but requires additional memory and a key to uniquely identify entities.
+but requires additional memory and a unique entity key.
 
 #### Related topics
 * [Model Code](model-code)
@@ -28,7 +28,7 @@ These functions return pseudo-random streams of numbers.
 The streams appear random but are actually produced by a deterministic algorithm which generates a fixed sequence of values.
 That algorithm knows which value to return next by maintaining an internal state which changes from one function call to the next.
 
-The sequence of numbers returned depends on the `SimulationSeed` for the run, the run member (aka sub, replicate), and on the case for case-based models.
+The sequence of numbers returned depends on the `SimulationSeed` for the run, on the run member (aka sub, replicate), and on the case for case-based models.
 
 The small integer argument to an RNG function specifies a distinct underlying random number stream which produces values independent of those produced by other random number streams.
 This avoids spurious interactions among unrelated random processes in the model.
@@ -38,15 +38,15 @@ Independent random number streams can reduce statistical noise in the difference
 They also make microdata comparisons of two runs correspond better with model logic.
 For example, if there is no logical dependence between `Fertility` and `Migration` in the model, 
 changing a `Fertility` parameter should not, logically, affect `Migration`.
-Had the same random stream, e.g. `RandUniform(4)` been used in both `Fertility` and `Migration` model code, a call to `RandUniform(4)` in `Fertility` would affect the value returned in a subsequent call to `RandUniform(4)` in `Migration`.
+Had the same random stream, e.g. `RandUniform(4)` been used in both `Fertility` and `Migration`, a call to `RandUniform(4)` in `Fertility` would affect the value returned in a subsequent call to `RandUniform(4)` in `Migration`.
 That would produce a spurious (but statistically neutral) interaction between `Fertility` and `Migration`.
-That's avoided by using a different random stream in `Migration`, e.g. stream 6 by calling `RandUniform(6)`.
-Spurious correlation of random number streams can be avoided by using a distinct random number stream in the argument to calls to the RNG functions in each location in model code.
+That's avoided by using a different random stream in `Migration`, e.g. by calling `RandUniform(6)` to specify stream 6 rather than stream 4.
+Spurious correlation of random number streams can be avoided by using a distinct random number stream in each call to an RNG function throughout model code.
 
 However, a model which simulates multiple instances of an entity kind together, e.g. multiple `Person` entities, could have spurious interactions of random streams among those entities.
 For example, a call to `RandUniform(4)` in `Fertility` in `Person` A will affect the result from a subsequent call in `Fertility` to `RandUniform(4)` in `Person` B, because the same random stream 4 is used in both.
-In a time-based model with many entities, the spurious interaction could extend from one entity to the entire population. 
-As before, such spurious interactions do not affect the statistical validity of aggregate model results, but they can create additional statistical noise in run comparisons, and produce differences at the microdata level which are not explained by model logic.
+In a time-based model with many entities, a spurious interaction could extend from one entity to the entire population. 
+Such spurious interactions do not affect the statistical validity of aggregate model results, but they can create additional statistical noise in run comparisons, and produce differences at the microdata level which are not explained by model logic.
 
 This issue can be resolved by maintaining independent local random number streams in each entity, rather than using  global random number streams shared among entities whcih are simulated together.
 So, for example, using local random streams a call to `RandUniform(4)` in `Person` A uses a different random stream from a call to `RandUniform(4)` in `Person` B.
