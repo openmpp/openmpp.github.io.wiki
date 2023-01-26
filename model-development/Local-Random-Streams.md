@@ -156,7 +156,7 @@ Sections:
 * [IDMM overview](#idmm-overview) 
 * [`Base` run](#base-run) 
 * [`Variant` run](#variant-run)
-* [Base-Variant coherence](#base--variant-coherence)
+* [Base-Variant coherence](#base-variant-coherence)
 * [IDMM differences](#idmm-differences)
 
 [[back to topic contents]](#topic-contents)
