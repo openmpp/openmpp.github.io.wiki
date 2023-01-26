@@ -87,7 +87,7 @@ This example is divided into the following sections:
 * [IDMM overview](#idmm-overview) 
 * [`Base` run](#base-run) 
 * [`Variant` run](#variant-run)
-* [Variant-Base coherence](#variant--base-coherence)
+* [Base-Variance coherence](#base--variance-coherence)
 * [IDMM differences](#idmm-differences) `IDMM` differences in this example
 
 [[back to topic contents]](#topic-contents)
