@@ -251,7 +251,7 @@ Host = report_time, disease_phase, age_infected
 
 In the `Base` run, 501 `Hosts` are infected at the beginning of the simulation.
 
-The time evolution of the susceptible population in Run 1 (`Base` with global random streams) looks like this:
+The time evolution of the susceptible population in Run 1 (`Base` with shared random streams) looks like this:
 
 ![Susceptible Hosts by time, Base (global)](./images/model_development/local_random_streams_susceptible_base_global.png "Susceptible Hosts by time, Base (global RNG)")
 
@@ -277,23 +277,19 @@ The same chart for Run 3 (`Base` with local random streams) looks like this:
 This `Base` run with local random streams looks very similar to the `Base` run with shared random streams immediately above,
 despite all RNG draws differing during the simulation phase of the two runs.
 This is because the size of the population and the number of RNG draws dominates the effects of individual idiosyncratic RNG draws in the two runs.
-Put another way, the two versions of `IDMM` are statistically equivalent.
+Put another way, these two versions of `IDMM` are statistically equivalent.
 
 #### `Variant` run
 
-The `Variant` run is the same as the `Base` run, except for a very slightly higher probability of initial infection of 0.1001 compared to 0.1000 in `Base`.
+The `Variant` runs are the same as the `Base` runs, except for a very slightly higher probability of initial infection of 0.1001 compared to 0.1000 in the `Base` runs.
 
-The `ini` file for the `Variant` run looks like this:
+The `ini` file for the `Variant` runs looks like this:
 
 ```ini
 [OpenM]
-SubValues = 1
-Threads = 1
 RunName = Variant
 
 [Parameter]
-NumberOfHosts = 5000
-SimulationEnd = 100
 InitialDiseasePrevalence = 0.1001
 
 [Microdata]
@@ -304,25 +300,35 @@ Host = report_time, disease_phase, age_infected
 503 `Hosts` are infected at the beginning of the simulation in the `Variant` run.
 That's 2 more than in the `Base` run.
 
-The time evolution of the susceptible population in Run 2 (`Variant` with global random streams) looks like this:
+The time evolution of the susceptible population in Run 2 (`Variant` with shared random streams) looks like this:
 
 ![Susceptible Hosts by time, Variant (global)](./images/model_development/local_random_streams_susceptible_variant_global.png "Susceptible Hosts by time, Variant (global RNG)")
+
+The aggregate effect of 503 initially infected `Hosts` vs. 501 initially infected `Hosts` is not visually perceptible, as might be expected.
 
 The time evolution of the susceptible population in Run 4 (`Variant` with local random streams) looks like this:
 
 ![Susceptible Hosts by time, Variant (local)](./images/model_development/local_random_streams_susceptible_variant_local.png "Susceptible Hosts by time, Variant (local RNG)")
 
+As for Runs 1 and 2, runs 3 and 4 are statistically equivalent, and indistinguishable visually, despite having entirely different RNG drawas in the simulation phase.
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
 
 #### Base-Variant coherence
 
-The time evolution of coherence between `Base` and `Variant` runs with global random streams (runs 1 and 2) looks like this: 
+Base-Variant run coherence was measured by counting the number of `Hosts` which had an identical exact time of most recent infection in the `Base` and `Variant` runs, with that time initialized to -1.0 to mean 'no previous infection'.
+If the time differs, the infection history of the `Host` is clearly different in `Base` and `Variant`.
+If the time is identical at full numeric precision, the `Host` almost certainly experienced the same infection history in `Base` and `Variant`.
+
+The time evolution of coherence between `Base` and `Variant` runs with shared random streams (runs 1 and 2) looks like this: 
 
 ![Base-Variant Coherence by time (global RNG)](./images/model_development/local_random_streams_coherence_global.png "Variant-Base coherence by time (global RNG)")
 
-The plateau in coherence count at the beginning of the chart is actually 4998 which is too close to 5000 to see in the chart.  As described above, only 2 `Hosts` differ between `Base` and `Variant` at the beginning of the runs.
+The plateau in coherence at the beginning of the chart is actually 4998.
+As described above, only 2 `Hosts` differ between `Base` and `Variant` at the beginning of the runs.
+
+Base-Variant run coherence is lost precipitously as soon as the infectious phase is entered, due to shared RNG draws between entities.
 
 The time evolution of coherence between `Base` and `Variant` runs with local random streams (runs 3 and 4) looks like this: 
 
