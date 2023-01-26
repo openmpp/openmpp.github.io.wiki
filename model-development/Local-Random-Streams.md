@@ -304,6 +304,7 @@ Host = report_time, disease_phase, age_infected
 
 503 `Hosts` are infected at the beginning of the simulation in the `Variant` run.
 That's 2 more than in the `Base` run.
+501 of the 503 infected `Hosts` are identical to those infected at the beginning of `Base` runs.
 
 The time evolution of the susceptible population in Run 2 (`Variant` with shared random streams) looks like this:
 
@@ -315,17 +316,20 @@ The time evolution of the susceptible population in Run 4 (`Variant` with local 
 
 ![Susceptible Hosts by time, Variant (local)](./images/model_development/local_random_streams_susceptible_variant_local.png "Susceptible Hosts by time, Variant (local RNG)")
 
-As for Runs 1 and 2, runs 3 and 4 are statistically equivalent, and indistinguishable visually, despite having entirely different RNG draws in the simulation phase.
+Run 3 and Run 4 are indistinguishable visually, despite having entirely different RNG draws in the simulation phase.
+They are by construction statistically equivalent.
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
 
 #### Base-Variant coherence
 
-Base-Variant run coherence was measured by counting the number of `Hosts` which had an identical exact time of most recent infection in the `Base` and `Variant` runs, initialized to -1.0 to mean 'no previous infection'.
-If that time differs, the infection history of the `Host` is clearly different in `Base` and `Variant`.
-If that time is identical at full numeric precision, the `Host` almost certainly experienced the same infection history in `Base` and `Variant`.
-Base-Variant coherence was evaluated at each of 100 time points in the runs by merging `Base` and `Variant` microdata population snapshots which were output at each time point.
+Base-Variant run coherence was measured by counting the number of `Hosts` which had an identical exact time of most recent infection (attribute `age_infected`) in the `Base` and `Variant` runs.
+`age_infected` is initialized to -1.0 to mean 'no previous infection'.
+When a `Host` is infected, `age_infected` is set to the current `age`, to full numeric precision.
+If `age_infected` differs, the infection history of the `Host` is clearly different in `Base` and `Variant`.
+If `age_infected` is identical, the `Host` almost certainly experienced the same infection history in `Base` and `Variant`.
+Base-Variant coherence was evaluated at each of 101 time points in the runs by merging `Base` and `Variant` microdata population snapshots which were output at each time point.
 
 The time evolution of Base-Variant coherence with shared random streams (runs 1 and 2) looks like this: 
 
