@@ -263,8 +263,10 @@ At the end of the plateau, the 501 `Hosts` leave the latent phase and enter the 
 At that point, the infection spreads through the social network, progressively reducing the susceptible population.
 At around time 30.0, almost all `Hosts` have been infected and very few susceptible `Hosts` remain.
 At time 35.0 the 501 initially infected `Hosts` lose protective immunity and become susceptible once again.
-At time 40.0 and thereafter progressively more `Hosts` lose protective immunity.
+At time 40.0 and thereafter, progressively more `Hosts` lose protective immunity.
 The disease then propagates among the new and growing population of susceptible `Hosts`.
+The number of susceptible `Hosts` peaks at around time 57, and decreases subsequently as the disease infects more and more susceptibles.
+At around time 84 almost no susceptible hosts remain, as in the first wave at time 30.
 A new epidemic wave, with initial conditions smoothed out, commences towards the end of the simulation.
 
 
@@ -274,7 +276,8 @@ The same chart for Run 3 (`Base` with local random streams) looks like this:
 
 This `Base` run with local random streams looks very similar to the `Base` run with shared random streams immediately above,
 despite all RNG draws differing during the simulation phase of the two runs.
-This is because the size of the population dominates the effects of individual RNG draws in the runs.
+This is because the size of the population and the number of RNG draws dominates the effects of individual idiosyncratic RNG draws in the two runs.
+Put another way, the two versions of `IDMM` are statistically equivalent.
 
 #### `Variant` run
 
