@@ -30,7 +30,7 @@ That algorithm knows which value to return next by maintaining an internal state
 
 The sequence of numbers returned depends on the `SimulationSeed` for the run, the run member (aka sub, replicate), and for case-based models, on the case.
 
-The small integer argument specifies a distinct random number stream which produces values independent of those produced by other random number streams.
+The small integer argument to an RNG function specifies a distinct underlying random number stream which produces values independent of those produced by other random number streams.
 This avoids spurious interactions of random number generation among unrelated random processes in the model.
 For example, values returned by calling `RandUniform(4)` in a `Fertility` module will not affect values returned by calling `RandUniform(6)` in a `Migration` module.
 
