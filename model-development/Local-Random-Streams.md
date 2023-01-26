@@ -84,14 +84,14 @@ options local_random_streams = Host;
 ```
 
 to implement local random streams for all instances of the `Host` entity.
-To use local random streams for more than one kind of entity, use multiple `options` statements.
+Use multiple `options` statements to implement local random streams for more than one kind of entity.
 
 During model build, a log message like
 ```
 Entity 'Host' has 11 local random streams, of which 1 are Normal
 ```
 is issued for each entity with local random streams.
-The message indicates how many local streams use a Normal distribution, because those require additional memory in the entity to maintain state.
+The message indicates how many of the local streams use a Normal distribution, because those use additional memory in the entity to maintain state.
 
 [[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
@@ -148,7 +148,7 @@ Streams are seeded using the value returned by `get_entity_key()`, combined with
 
 ### Illustrative Example
 
-This example illustrates how local random streams can reduce decoherence in a time-based model.
+This example illustrates how local random streams can improve run coherence in a time-based model.
 
 Subsections:
 
@@ -163,9 +163,9 @@ Subsections:
 
 #### Summary
 
-This example illustrates the effect of  local random streams vs. global random streams on simulation decoherence.
+This example illustrates the effect of  local random streams vs. global random streams on run coherence.
 It uses the time-based `IDMM` model with minor modifications.
-Microdata is output at 100 time points during the simulation, and later merged and compared between `Base` and `Variant` runs to measure how decoherence evolves as the simulation progresses.
+Microdata is output at 100 time points during the simulation, and later merged and compared between `Base` and `Variant` runs to measure how run coherence evolved as the simulation progresses.
 
 Four runs are used in this example:
 
@@ -175,9 +175,9 @@ Four runs are used in this example:
 4. `Variant` run with local random streams
 
 The 4 runs are very similar.
-All 4 runs have the same number of hosts and an identical contact network.
+All 4 runs have the same number of `Hosts` and an identical contact network.
 A single parameter differs between `Variant` and `Base`.
-The change in that parameter causes two entities to differ at the start of the `Variant` simulation. 
+The change in that parameter causes only 2 entities to differ at the start of the `Variant` simulations. 
 
 `Base` and `Variant` runs The `Variant` runs
 
@@ -188,19 +188,19 @@ The change in that parameter causes two entities to differ at the start of the `
 
 `IDMM` simulates an interacting dynamic contact network of `Host` entities, together with a disease which can be transmitted over that contact network.
 The contact network is initialized randomly at the start of the simulation.
-During the simulation, each `Host` interacts with other `Hosts` during a contact event.
-Each `Host` can its connected `Hosts` in a contact change event.
+During the simulation, each `Host` interacts with other `Hosts` in contact events.
+Each `Host` can change its connected `Hosts` in contact change events.
 Optionally, a `Host` can change a connected `Host` in a contact event, if that host is infectious.
 
-During a contact event, the disease can propagate between the two `Hosts`, depending on the disease status of each.
-An infected `Host` progresses through 4 disease phases of fixed duration: susceptible, latent, infectious, immune.
-On infection, the `Host` enters the latent phase, during which it is both asymptomatic and non-infectious.
+During a contact event, the disease can propagate between the two `Hosts`, depending on the disease status of each `Host`.
+An infected `Host` progresses through 4 fixed length disease phases: susceptible, latent, infectious, and immune.
+On infection, a `Host` enters the latent phase, during which it is both asymptomatic and non-infectious.
 After the latent phase, the `Host` enters an infectious phase during which it can infect another `Host` during a contact event.
 After the infectious phase, the `Host` enters an immune phase.
 After the immune phase, the `Host` returns to the susceptible state.
 
 Before the simulation starts, all `Host` entities are in the susceptible state.
-At the beginning of the simulation, a portion of the `Host` population is randomly infected.
+After a `Host` enters the simulation, but before the first simulated event, it is randomly infected with a given probability.
 
 For this example, some [mechanical changes](#idmm-differences) were made to the version of `IDMM` in the OpenM++ distribution.
 
@@ -211,17 +211,31 @@ For this example, some [mechanical changes](#idmm-differences) were made to the 
 #### `Base` run
 
 The `Base` run consists of 5,000 `Hosts` simulated for 100 time units, with the initial probability of infection set to 0.1000.
+All other parameters are left at `Default` values, which are as follows:
+
+```cpp
+parameters {
+    int	NumberOfHosts                  = 5000;   //EN Number of hosts
+    int	ContactsOutPerHost             = 4;      //EN Number of outgoing contacts per host
+    double	MeanContactInterval        = 1.00;   //EN Mean time between social interactions
+    double	MeanChangeContactsInterval = 5.00;   //EN Mean time between changing social contact network
+    double	DumpSickContactProbability = 0.0;    //EN Probability of dumping a sick contact
+    double	InitialDiseasePrevalence   = 0.1000; //EN Disease prevalence at start of simulation
+    double	TransmissionEfficiency     = 0.10;   //EN Probability of transmitting disease during a social contact
+    double	LatentPhaseDuration        = 5.0;    //EN Duration of latent phase
+    double	ContagiousPhaseDuration    = 10.0;   //EN Duration of contagious phase
+    double	ImmunePhaseDuration        = 20.0;   //EN Duration of immune phase
+    logical	EnableChangeContactsEvent  = TRUE;   //EN Enable the change contacts event
+};
+```
+
 The `ini` file for the `Base` run looks like this:
 
 ```ini
 [OpenM]
-SubValues = 1
-Threads = 1
 RunName = Base
 
 [Parameter]
-NumberOfHosts = 5000
-SimulationEnd = 100
 InitialDiseasePrevalence = 0.1000
 
 [Microdata]
@@ -229,11 +243,24 @@ ToDb = yes
 Host = report_time, disease_phase, age_infected
 ```
 
-501 `Hosts` are infected at the beginning of the simulation in the `Base` run.
+In the `Base` run, 501 `Hosts` are infected at the beginning of the simulation.
 
 The time evolution of the susceptible population in Run 1 (`Base` with global random streams) looks like this:
 
 ![Susceptible Hosts by time, Base (global)](./images/model_development/local_random_streams_susceptible_base_global.png "Susceptible Hosts by time, Base (global RNG)")
+
+Before the simulation started, all 5,000 `Hosts` were in the susceptible state.
+Then, 501 `Hosts` were randomly infected and changed disease status from susceptible to latent.
+This is the cause of the immediate drop of the count of susceptible `Hosts` from 5,000 to 4,499 in the chart.
+The following plateau is caused by the length 5.0 latent period of the 501 infected hosts, during which no forward infections occur.
+At the end of the plateau, the 501 `Hosts` leave the latent phase and enter the infectious phase.
+At that point, the infection spreads through the social network, progressively reducing the susceptible population.
+At around time 30.0, almost all `Hosts` have been infected and very few susceptible `Hosts` remain.
+At time 35.0 the 501 initially infected `Hosts` lose protective immunity and become susceptible once again.
+At time 40.0 and thereafter progressively more `Hosts` lose protective immunity.
+The disease then propagates among the new and growin g population of susceptible `Hosts`.
+A new epidemic wave, with starting conditions smoothed out, commences towards the end of the simulation.
+
 
 The same chart for Run 3 (`Base` with local random streams) looks like this:
 
