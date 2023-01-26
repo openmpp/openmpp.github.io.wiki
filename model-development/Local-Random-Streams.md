@@ -9,12 +9,12 @@ but requires additional memory and a unique entity key.
 * [Microdata Output](Microdata-Output): Activating and using microdata output
 
 #### Topic contents
-* [Background](#background) 
+* [Background and overview](#background-and-overview) 
 * [Outline](#outline) 
 * [Syntax and Use](#syntax-and-use) How to activate and use 
 * [Illustrative Example](#illustrative-example) Illustrative example using IDMM
 
-### Background
+### Background and overview
 
 Model code can draw random values from selected statistical distributions using built-in random number generator (RNG) functions, for example:
 
@@ -41,21 +41,21 @@ changing a `Fertility` parameter should not, logically, affect `Migration`.
 Had the same random stream, e.g. stream 4 in `RandUniform(4)`, been used in both `Fertility` and `Migration`, a call to `RandUniform(4)` in `Fertility` would affect the value returned in a subsequent call to `RandUniform(4)` in `Migration`.
 That would produce a spurious (but statistically neutral) interaction between `Fertility` and `Migration`.
 That can be avoided by using a different random stream in `Migration`, e.g. by calling `RandUniform(6)` to specify stream 6 instead of stream 4.
-Spurious correlation of random streams can be avoided by using a distinct random stream (a unique integer argument) in each call to an RNG function throughout model code.
+Spurious correlation of random streams can be avoided by specifying a distinct random stream in each call to an RNG function throughout model code.
 
 However, a model which simulates multiple instances of an entity together, e.g. multiple `Person` entities, could have spurious interactions of random streams among those entities.
 For example, a call to `RandUniform(4)` in `Fertility` in `Person` A will affect the result from a subsequent call in `Fertility` to `RandUniform(4)` in `Person` B, because the same random stream 4 is used in both.
 In a time-based model with many entities, a spurious interaction could extend from one entity to the entire population. 
 Such spurious interactions do not affect the statistical validity of aggregate model results, but they can create additional statistical noise in run comparisons, and produce differences at the microdata level which are not explained by model logic.
 
-This issue can be resolved by maintaining independent local random streams in each entity, rather than using  global random streams shared among entities.
+This issue can be resolved by maintaining independent *local random streams* in each entity, rather than global random streams shared among entities.
 For example, using local random streams, a call to `RandUniform(4)` in `Person` A uses a different random stream from a call to `RandUniform(4)` in `Person` B.
 
 Local random streams require additional memory in each entity to maintain the state of the pseudo-random number generator for each stream.
 This additional memory can be significant for time-based models with many entities and many random streams.
 
 Local random streams must also be initialized distinctly in each entity so that different entities produce different random streams.
-That requirement is met by a unique key for each entity.
+That requirement is met by providing a unique key for each entity.
 The entity key is used to initialize local random streams independently in each each entity before it enters the simulation.
 The entity key needs to be stable from one run to another so that local random streams are the same for the same entity in two different runs.
 The code to specify the unique entity key is, in general, model dependent.
@@ -73,20 +73,49 @@ causes OpenM++ to implement local random streams for the specified entity.
 
 ### Syntax and Use
 
-*under construction*
+Subsections:
 
-`options local_random_streams = Host;`
-`options local_random_streams = Ticker;`
+* [Activation](#activation) 
+* [Entity key](#entity-key) 
+* [RNG use in entity initialization](#RNG-use-in-entity-initialization) 
+* [RNG use before simulation](#RNG-use-before-simulation) 
+* [Internals](#Internals) 
 
-Multiple statements allowed, one for each entity for which local streams are desired.
+[[back to topic contents]](#topic-contents)
 
-During model build, a message like
+#### Activation
+
+Use the option `local_random_streams` to implement local random streams for all instances of a given entity, e.g.
+
+```cpp
+options local_random_streams = Host;
+```
+
+for the `Host` entity.
+To use local random streams for more than one kind of entity, use multiple `options` statements.
+
+During model build, a log message like
 ```
 Entity 'Host' has 11 local random streams, of which 1 are Normal
 ```
-will be issued for each entity with local random streams.
+is issued for each entity with local random streams.
+The message indicates how many local streams draw from a Normal distribution, because those require additional memory in the entity to maintain state.
 
-If an entity with local RNG streams calls `RandUniform`, `RandNormal`, or `RandLogistic` to initialize attributes before it enters the simulation, e.g. in a `Start` function, the built-in function `initialize_local_random_streams()` must be called first.
+[[back to syntax and use]](#syntax-and-use)  
+[[back to topic contents]](#topic-contents)
+
+#### Entity key
+
+*under construction*
+
+[[back to syntax and use]](#syntax-and-use)  
+[[back to topic contents]](#topic-contents)
+
+#### RNG use in entity initialization
+
+*under construction*
+
+If an entity with local random streams calls `RandUniform`, `RandNormal`, or `RandLogistic` to initialize attributes before it enters the simulation, e.g. in a `Start` function, the built-in function `initialize_local_random_streams()` must be called first.
 The function `initialize_local_random_streams()` calls `get_entity_key()`, so be sure that any attributes used by `get_entity_key()` have been assigned first.
 
 Otherwise, a run-time error like
@@ -99,20 +128,35 @@ If there are no RNG calls before the entity enters the simulation, it is not nec
 
 Model code can call `initialize_local_random_streams` even if the entity has no local RNG streams (no effect).
 
+
+[[back to syntax and use]](#syntax-and-use)  
+[[back to topic contents]](#topic-contents)
+
+#### RNG use before simulation
+
+*under construction*
+
 Normal behaviour of random streams in `PreSimulation`, and in `Simulation` (to create a starting population, for example, as in IDMM).
+
+[[back to syntax and use]](#syntax-and-use)  
+[[back to topic contents]](#topic-contents)
+
+#### Internals
+
+*under construction*
+
 Normal behaviour of random streams in other entities which were not named using the `local_random_streams` option.
 
 For entities named in `local_random_streams`, the streams used in the entity are maintained at the entity level.
 
 Streams are seeded using the value returned by `get_entity_key()`, combined with the run member (aka sub, replicate) and either the run seed for a time-based model or the case seed for a case-based model.
 
+[[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
 
 ### Illustrative Example
 
-*under construction*
-
-This example is divided into the following sections:
+This example illustrates how local random streams can reduce decoherence in a time-based model.
 
 #### Illustrative example sections
 
