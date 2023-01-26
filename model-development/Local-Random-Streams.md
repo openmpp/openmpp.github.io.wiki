@@ -165,7 +165,7 @@ Subsections:
 
 This example illustrates the effect of  local random streams vs. global random streams on run coherence.
 It uses the time-based `IDMM` model with minor modifications.
-Microdata is output at 100 time points during the simulation, and later merged and compared between `Base` and `Variant` runs to measure how run coherence evolved during the simulation.
+Microdata is output at 100 time points during the simulation, and later merged and compared between `Base` and `Variant` runs to measure how run coherence evolves during the simulation.
 
 Four runs are used in this example:
 
@@ -185,7 +185,7 @@ A single parameter differs slightly between the `Variant` runs and the `Base` ru
 That change causes only 2 entities to differ at the start of the `Variant` runs compared to the `Base` runs.
 
 Aggregate outputs over time for the 4 runs are so similar that they are visually indistinguishable (see below).
-However, the degree of coherence at the microdata level between runs 3 and 4 (with local random streams) is vastly higher than that between runs 1 and 2 (with shared random streams).
+However, the degree of coherence at the microdata level between runs 3 and 4 (with local random streams) is noticeably different than that between runs 1 and 2 (with shared random streams).
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
@@ -206,7 +206,7 @@ After the infectious phase, the `Host` enters an immune phase.
 After the immune phase, the `Host` returns to the susceptible state.
 
 Before the simulation starts, all `Host` entities are in the susceptible state.
-After a `Host` enters the simulation, but before the first simulated event, it is randomly infected with a given probability.
+After a `Host` enters the simulation but before the first simulated event, it is randomly infected at a given probability.
 
 For this example, some [mechanical changes](#idmm-differences) were made to the version of `IDMM` in the OpenM++ distribution.
 
@@ -264,13 +264,17 @@ At that point, the infection spreads through the social network, progressively r
 At around time 30.0, almost all `Hosts` have been infected and very few susceptible `Hosts` remain.
 At time 35.0 the 501 initially infected `Hosts` lose protective immunity and become susceptible once again.
 At time 40.0 and thereafter progressively more `Hosts` lose protective immunity.
-The disease then propagates among the new and growin g population of susceptible `Hosts`.
-A new epidemic wave, with starting conditions smoothed out, commences towards the end of the simulation.
+The disease then propagates among the new and growing population of susceptible `Hosts`.
+A new epidemic wave, with initial conditions smoothed out, commences towards the end of the simulation.
 
 
 The same chart for Run 3 (`Base` with local random streams) looks like this:
 
 ![Susceptible Hosts by time, Base (local RNG)](./images/model_development/local_random_streams_susceptible_base_local.png "Susceptible Hosts by time, Base (local RNG)")
+
+This `Base` run with local random streams looks very similar to the `Base` run with shared random streams immediately above,
+despite all RNG draws differing during the simulation phase of the two runs.
+This is because the size of the population dominates the effects of individual RNG draws in the runs.
 
 #### `Variant` run
 
