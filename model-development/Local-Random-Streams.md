@@ -165,21 +165,27 @@ Subsections:
 
 This example illustrates the effect of  local random streams vs. global random streams on run coherence.
 It uses the time-based `IDMM` model with minor modifications.
-Microdata is output at 100 time points during the simulation, and later merged and compared between `Base` and `Variant` runs to measure how run coherence evolved as the simulation progresses.
+Microdata is output at 100 time points during the simulation, and later merged and compared between `Base` and `Variant` runs to measure how run coherence evolved during the simulation.
 
 Four runs are used in this example:
 
-1. `Base` run with global random streams
-2. `Variant` run with global random streams
+1. `Base` run with shared random streams
+2. `Variant` run with shared random streams
 3. `Base` run with local random streams
 4. `Variant` run with local random streams
 
-The 4 runs are very similar.
+The same version of `IDMM` was used for runs 1 and 2.
+A different version of `IDMM` was used for runs 3 and 4,
+the only difference being activation of local random streams.
+ 
 All 4 runs have the same number of `Hosts` and an identical contact network.
-A single parameter differs between `Variant` and `Base`.
-The change in that parameter causes only 2 entities to differ at the start of the `Variant` simulations. 
+The `Base` runs have identical inputs in runs 1 and 3.
+The `Variant` runs have identical inputs in runs 2 and 4.
+A single parameter differs slightly between the `Variant` runs and the `Base` runs.
+That change causes only 2 entities to differ at the start of the `Variant` runs compared to the `Base` runs.
 
-`Base` and `Variant` runs The `Variant` runs
+Aggregate outputs over time for the 4 runs are so similar that they are visually indistinguishable (see below).
+However, the degree of coherence at the microdata level between runs 3 and 4 (with local random streams) is vastly higher than that between runs 1 and 2 (with shared random streams).
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
