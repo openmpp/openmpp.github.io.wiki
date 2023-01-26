@@ -10,9 +10,8 @@ but requires additional memory and a unique entity key.
 
 #### Topic contents
 * [Background and overview](#background-and-overview) 
-* [Outline](#outline) 
 * [Syntax and Use](#syntax-and-use) How to activate and use 
-* [Illustrative Example](#illustrative-example) Illustrative example using IDMM
+* [Illustrative Example](#illustrative-example) Decoherence reduction in a time-based model
 
 ### Background and overview
 
@@ -61,13 +60,6 @@ The entity key needs to be stable from one run to another so that local random s
 The code to specify the unique entity key is, in general, model dependent.
 
 Given these trades, local random streams are not implemented by default in OpenM++.
-Instead, a statement like
-
-```cpp
-options local_entity_streams = Person;
-```
-
-causes OpenM++ to implement local random streams for the specified entity.
 
 [[back to topic contents]](#topic-contents)
 
@@ -91,7 +83,7 @@ Use the option `local_random_streams` to implement local random streams for all 
 options local_random_streams = Host;
 ```
 
-for the `Host` entity.
+to implement local random streams for all instances of the `Host` entity.
 To use local random streams for more than one kind of entity, use multiple `options` statements.
 
 During model build, a log message like
@@ -99,7 +91,7 @@ During model build, a log message like
 Entity 'Host' has 11 local random streams, of which 1 are Normal
 ```
 is issued for each entity with local random streams.
-The message indicates how many local streams draw from a Normal distribution, because those require additional memory in the entity to maintain state.
+The message indicates how many local streams use a Normal distribution, because those require additional memory in the entity to maintain state.
 
 [[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
@@ -158,14 +150,14 @@ Streams are seeded using the value returned by `get_entity_key()`, combined with
 
 This example illustrates how local random streams can reduce decoherence in a time-based model.
 
-#### Illustrative example sections
+Subsections:
 
 * [Summary](#summary) 
 * [IDMM overview](#idmm-overview) 
 * [`Base` run](#base-run) 
 * [`Variant` run](#variant-run)
 * [Base-Variance coherence](#base--variance-coherence)
-* [IDMM differences](#idmm-differences) `IDMM` differences in this example
+* [IDMM differences](#idmm-differences)
 
 [[back to topic contents]](#topic-contents)
 
@@ -188,8 +180,6 @@ A single parameter differs between `Variant` and `Base`.
 The change in that parameter causes two entities to differ at the start of the `Variant` simulation. 
 
 `Base` and `Variant` runs The `Variant` runs
-
-
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
