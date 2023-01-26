@@ -255,13 +255,13 @@ The time evolution of the susceptible population in Run 1 (`Base` with shared ra
 
 ![Susceptible Hosts by time, Base (global)](./images/model_development/local_random_streams_susceptible_base_global.png "Susceptible Hosts by time, Base (global RNG)")
 
-Before the simulation started, all 5,000 `Hosts` were in the susceptible state.
-Then, 501 `Hosts` were randomly infected and changed disease status from susceptible to latent.
+Before the simulation starts, all 5,000 `Hosts` are in the susceptible state.
+Next, 501 `Hosts` are randomly infected and change disease status from susceptible to latent.
 This is the cause of the immediate drop of the count of susceptible `Hosts` from 5,000 to 4,499 in the chart.
 The following plateau is caused by the length 5.0 latent period of the 501 infected hosts, during which no forward infections occur.
 At the end of the plateau, the 501 `Hosts` leave the latent phase and enter the infectious phase.
 At that point, the infection spreads through the social network, progressively reducing the susceptible population.
-At around time 30.0, almost all `Hosts` have been infected and very few susceptible `Hosts` remain.
+At around time 30.0, almost all `Hosts` are infected and very few susceptible `Hosts` remain.
 At time 35.0 the 501 initially infected `Hosts` lose protective immunity and become susceptible once again.
 At time 40.0 and thereafter, progressively more `Hosts` lose protective immunity.
 The disease then propagates among the new and growing population of susceptible `Hosts`.
@@ -278,6 +278,9 @@ This `Base` run with local random streams looks very similar to the `Base` run w
 despite all RNG draws differing during the simulation phase of the two runs.
 This is because the size of the population and the number of RNG draws dominates the effects of individual idiosyncratic RNG draws in the two runs.
 Put another way, these two versions of `IDMM` are statistically equivalent.
+
+Exactly the same 501 `Hosts` are infected in `Base` Run 1 and `Base` run 3, despite Run 3 using the version of `IDMM` with  local random streams.
+That's because the initial infections are implemented during the creation of the starting population, before the simulation begins. RNG calls before the simulation starts use the usual shared random streams, not local random streams, as explained in [RNG use before simulation](#RNG-use-before-simulation).
 
 #### `Variant` run
 
