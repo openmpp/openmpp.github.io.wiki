@@ -126,7 +126,7 @@ However, `entity_id` might not identify the same entity in two different runs.
 That can happen if model code generates entities dynamically, or if the two runs have different numbers of entities or members (aka subs, replicates).
 
 A model might already have a value which uniquely identifies the same entity in two different runs.
-for example, it might be based on microdata which contains a unique personal identifier for each record/entity.
+For example, the model might be based on microdata which contains a unique personal identifier for each record/entity.
 
 Model code can create the entity key using the initial values of one or more entity attributes before it enters the simulation.
 
