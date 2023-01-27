@@ -135,7 +135,7 @@ It can take one value or combine multiple values.
 
 The following hypothetical function definition uses `xz_crc64` to combine the starting value of `age` and `time` to create the entity key:
 
-`cpp
+```cpp
 uint64_t Host::get_entity_key()
 {
 	uint64_t key64 = 0;
