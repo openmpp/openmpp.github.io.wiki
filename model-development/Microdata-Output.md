@@ -1147,7 +1147,6 @@ The *key for a microdata output record* is produced by the entity member functio
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the function `get_entity_key`.
 
 This design allows sharing an entity key for microdata and for
-local random streams
 [local random streams](local-random-streams)
 in model architectures which use both.
 
@@ -1174,6 +1173,7 @@ and runs of equal size are being compared.
 The following hypothetical definition of `get_microdata_key()` uses the helper function `xz_crc64` to combine the starting value of `entity_id` and `report_time` to create the microdata key.
 `xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together using successive calls.
 
+```cpp
 uint64_t Host::get_microdata_key()
 {
 	uint64_t key64 = 0;
@@ -1181,6 +1181,7 @@ uint64_t Host::get_microdata_key()
 	key64 = xz_crc64((uint8_t*)&report_time, sizeof(report_time), key64);
 	return key64;
 }
+```
 
 This definition would be appropriate for a model which outputs a microdata record for each entity at each `report_time`.
 
