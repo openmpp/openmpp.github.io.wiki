@@ -325,12 +325,12 @@ They are by construction statistically equivalent.
 
 #### Base-Variant coherence
 
-Base-Variant run coherence is measured by counting the number of `Hosts` having an identical time of most recent infection (attribute `age_infected`) in the `Base` and `Variant` runs.
+Base-Variant coherence is measured by counting the number of `Hosts` having an identical time of most recent infection (attribute `age_infected`) in the `Base` and `Variant` runs.
 `age_infected` is initialized to -1.0 to mean 'no previous infection'.
 When a `Host` is infected, `age_infected` is set to the exact (fractional) current `age`.
 If `age_infected` differs, the infection history of the `Host` is clearly different in `Base` and `Variant`.
 If `age_infected` is identical, the `Host` almost certainly experienced the same infection history in `Base` and `Variant`.
-Base-Variant coherence is evaluated at each of 101 time points in the runs by merging `Base` and `Variant` microdata population snapshots which were output at each time point.
+Base-Variant coherence is evaluated at each of 101 time points in the runs by merging `Base` and `Variant` microdata population snapshots which are output at each time point.
 
 The time evolution of Base-Variant coherence with shared random streams (runs 1 and 2) looks like this: 
 
@@ -339,14 +339,14 @@ The time evolution of Base-Variant coherence with shared random streams (runs 1 
 The plateau in coherence at the beginning of the chart looks to be 5,000 but is actually 4,998.
 As described above, exactly 2 `Hosts` differ between `Base` and `Variant` at the beginning of the runs.
 
-Base-Variant run coherence is lost precipitously when the infectious phase begins,
+Base-Variant coherence is lost precipitously when the infectious phase begins,
 due to shared random streams among all `Hosts` in the population.
 
 The time evolution of Base-Variant coherence with local random streams (runs 3 and 4) looks like this: 
 
 ![Base-Variant Coherence by time (local RNG)](./images/model_development/local_random_streams_coherence_local.png "Base-Variant coherence by time (local RNG)")
 
-As in the previous chart, run coherence starts at 4,998, with 2 `Hosts` differing at the beginning of the simulation.
+As in the previous chart, Base-Variant coherence starts at 4,998, with 2 `Hosts` differing at the beginning of the simulation.
 Unlike the previous chart, Base-Variant coherence remains very high until around time 50.
 After that time coherence is gradually lost as the effects of the tiny difference in initial conditions propagate in a causative way through the contact network and affect progressively more and more of the population.
 The eventual loss of coherence in `IDMM`, even with local random streams, is an intrinsic property of this highly interacting and connected population, a 'butterfly effect'.
