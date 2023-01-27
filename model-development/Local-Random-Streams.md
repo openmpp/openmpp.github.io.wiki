@@ -498,6 +498,7 @@ Base-Variant coherence is evaluated at each of 101 time points in the runs by me
 
 The time evolution of Base-Variant coherence with shared random streams (runs 1 and 2) looks like this: 
 
+** Base-Variant population coherence with shared random streams**  
 ![Base-Variant Coherence by time (shared RNG)](./images/model_development/local_random_streams_coherence_global.png "Base-Variant coherence by time (shared RNG)")
 
 The plateau in coherence at the beginning of the chart looks to be 5,000 but is actually 4,998.
@@ -508,6 +509,7 @@ due to shared random streams among all `Hosts` in the population.
 
 The time evolution of Base-Variant coherence with local random streams (runs 3 and 4) looks like this: 
 
+** Base-Variant population coherence with local random streams**  
 ![Base-Variant Coherence by time (local RNG)](./images/model_development/local_random_streams_coherence_local.png "Base-Variant coherence by time (local RNG)")
 
 As in the previous chart, Base-Variant coherence starts at 4,998, with 2 `Hosts` differing at the beginning of the simulation.
