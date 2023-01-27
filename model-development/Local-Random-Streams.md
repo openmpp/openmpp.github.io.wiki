@@ -108,10 +108,10 @@ The message indicates how many of the local streams use a Normal distribution, b
 This section applies only to calls to RNG functions in entity context.
 See section 
 [RNG use before simulation](#RNG-use-before-simulation)
-for information about using RNG functions before simualtion starts.
+for information about using RNG functions outside of entity context before the simulation starts.
 
-If an entity uses local random streams, they must be initialized before use.
-If they are not initialized before use, a fatal error will occur with a message like the following:
+If an entity uses local random streams they must be initialized before use.
+If they are not a fatal error will occur with a message like the following:
 
 ```
 Simulation error: RandUniform called with uninitialized local random streams.
@@ -129,9 +129,9 @@ void Host::Start()
     // Initialize all attributes (OpenM++).
     initialize_attributes();
 
-	z_score = RandNormal(11);
+    z_score = RandNormal(11);
 
-	// Have the entity enter the simulation (OpenM++).
+    // Have the entity enter the simulation (OpenM++).
     enter_simulation();
 }
 ```
@@ -150,13 +150,13 @@ void Host::Start()
     // Initialize all attributes (OpenM++).
     initialize_attributes();
 
-	// Need to explicitly initialize local random streams here
-	// because they are used before the entity enters the simulation.
-	initialize_local_random_streams();
+    // Need to explicitly initialize local random streams here
+    // because they are used before the entity enters the simulation.
+    initialize_local_random_streams();
 
-	z_score = RandNormal(11);
+    z_score = RandNormal(11);
 
-	// Have the entity enter the simulation (OpenM++).
+    // Have the entity enter the simulation (OpenM++).
     enter_simulation();
 }
 ```
