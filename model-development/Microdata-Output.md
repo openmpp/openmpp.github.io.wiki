@@ -1135,19 +1135,21 @@ If a model is not enabled for microdata, calls to `write_microdata` have no effe
 
 ### The microdata key
 
-*Under construction*
-
 A key is a unique identifier used to match entities or microdata records across runs.
 It is a 64-bit value of C++ type `uint64_t`.
 
 The *key for an entity* is returned by the entity member function `get_entity_key`.
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the built-in attribute `entity_id`.
-The entity key is described further [here](local-random-streams#entity-key).
+The entity key is described further
+[here](local-random-streams#entity-key).
 
 The *key for a microdata output record* is produced by the entity member function `get_microdata_key`
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the function `get_entity_key`.
 
-This design allows sharing an entity key for microdata and for random number decoherence control in model architectures which use that approach.
+This design allows sharing an entity key for microdata and for
+local random streams
+[local random streams](local-random-streams)
+in model architectures which use both.
 
 Uniqueness of the microdata key is enforced for Database mode, but is not enforced for Text mode.
 
