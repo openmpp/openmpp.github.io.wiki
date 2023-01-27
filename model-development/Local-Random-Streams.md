@@ -10,8 +10,8 @@ but requires additional memory and a unique entity key.
 
 #### Topic contents
 * [Background and overview](#background-and-overview) 
-* [Syntax and Use](#syntax-and-use) How to activate and use 
-* [Illustrative Example](#illustrative-example) Decoherence reduction in a time-based model
+* [Syntax and use](#syntax-and-use) How to activate and use 
+* [Illustrative example](#illustrative-example) Decoherence reduction in a time-based model
 
 ### Background and overview
 
@@ -63,9 +63,9 @@ Given these trades, local random streams are not implemented by default in OpenM
 
 [[back to topic contents]](#topic-contents)
 
-### Syntax and Use
+### Syntax and use
 
-Subsections:
+Sections:
 
 * [Activation](#activation) 
 * [Entity key](#entity-key) 
@@ -105,21 +105,78 @@ The message indicates how many of the local streams use a Normal distribution, b
 
 #### RNG use in entity initialization
 
-*under construction*
+This section applies only to calls to RNG functions in entity context.
+See section 
+[RNG use before simulation](#RNG-use-before-simulation)
+for information about using RNG functions before simualtion starts.
 
-If an entity with local random streams calls `RandUniform`, `RandNormal`, or `RandLogistic` to initialize attributes before it enters the simulation, e.g. in a `Start` function, the built-in function `initialize_local_random_streams()` must be called first.
-The function `initialize_local_random_streams()` calls `get_entity_key()`, so be sure that any attributes used by `get_entity_key()` have been assigned first.
-
-Otherwise, a run-time error like
+If an entity uses local random streams, they must be initialized before use.
+If they are not initialized before use, a fatal error will occur with a message like the following:
 
 ```
 Simulation error: RandUniform called with uninitialized local random streams.
 ```
 
-If there are no RNG calls before the entity enters the simulation, it is not necessary to call `initialize_local_random_streams()` when initializing the entity.
+Initialization is performed automatically when an entity enters the simulation.
 
-Model code can call `initialize_local_random_streams` even if the entity has no local RNG streams (no effect).
+However, if model code in entity scope calls an RNG function before the entity enters the simulation, the local random streams of the entity will not have been uninitialized, causing the run-time error.
 
+For example, the following code
+
+```cpp
+void Host::Start()
+{
+    // Initialize all attributes (OpenM++).
+    initialize_attributes();
+
+	z_score = RandNormal(11);
+
+	// Have the entity enter the simulation (OpenM++).
+    enter_simulation();
+}
+```
+
+assigns a random value to the `Host` attribute `z_score` before the `Host` enters the simulation.
+
+If `Host` uses local random streams, a run-time error will occur.
+
+However, model code can explicitly initialize local random streams before the entity enters the simulation by calling the provided function `initialize_local_random_streams()`.
+
+For example, the following modified code
+
+```cpp
+void Host::Start()
+{
+    // Initialize all attributes (OpenM++).
+    initialize_attributes();
+
+	// Need to explicitly initialize local random streams here
+	// because they are used before the entity enters the simulation.
+	initialize_local_random_streams();
+
+	z_score = RandNormal(11);
+
+	// Have the entity enter the simulation (OpenM++).
+    enter_simulation();
+}
+```
+
+initializes local random streams for the `Host` before the call to `RandNormal`, avoiding the error.
+
+`initialize_local_random_streams()` uses `get_entity_key()` internally.
+If the function definition of `get_entity_key()` is supplied by model code,
+it is essential that all attributes used in `get_entity_key()` be assigned before calling `initialize_local_random_streams()`.
+
+`initialize_local_random_streams()` can be called (with no effect) even if the entity does not use local random streams,
+so there is no need to remove the call from model code if local random streams are not used in the entity.
+
+*Modgen specific*: Modgen does not recognize the function `initialize_local_random_streams`, which will cause an error when building the Modgen version of a x-compatible model.
+For x-compatible models, use code like: 
+```cpp
+#if defined(MODGEN)
+    initialize_local_random_streams();
+#endif
+```
 
 [[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
@@ -146,7 +203,7 @@ Streams are seeded using the value returned by `get_entity_key()`, combined with
 [[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
 
-### Illustrative Example
+### Illustrative example
 
 This example illustrates how local random streams can improve run coherence in a time-based model.
 
