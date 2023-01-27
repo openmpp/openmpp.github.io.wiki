@@ -13,25 +13,36 @@ curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/ru
 ```
 
 **JSON request body:**
+Request body is JSON of following Go structure
 ```
 {
-"ModelName":   string        // model name to run
-"ModelDigest": string        // model digest to run
-"RunStamp":    string        // run stamp, if empty then auto-generated as timestamp
-"Dir":         string        // working directory to run the model, if relative then must be relative to oms root directory
-"Opts":        key-value map // model run options
-"Env":         key-value map // environment variables to set
-"Threads":     int           // number of modelling threads
-"Mpi": {
-    "Np":   int    // if non-zero then number of MPI processes
+  ModelName   string            // model name to run
+  ModelDigest string            // model digest to run
+  RunStamp    string            // run stamp, if empty then auto-generated as timestamp
+  Dir         string            // working directory to run the model, if relative then must be relative to oms root directory
+  Opts        map[string]string // model run options, e.g.: -OpenM.SubValues 16
+  Env         map[string]string // environment variables to set
+  Threads     int               // number of modelling threads
+  IsMpi       bool              // if true then it use MPI to run the model
+  Mpi         struct {
+    Np          int    // if non-zero then number of MPI processes
+    IsNotOnRoot bool   // if true then do no run modelling threads on MPI root process
+    IsNotByJob  bool   // if true then do not allocate resources by job, use CPU, threads and memory as is
   }
-"Template": string // template file name to make run model command line
-"RunNotes": [ {
-      LangCode string // model language code
-      Note     string // run notes
-    },
-    {....run notes for another language....}
-  ]
+  Template  string     // template file name to make run model command line
+  Tables    []string   // if not empty then output tables or table groups to retain, by default retain all tables
+  Microdata struct {
+    IsToDb     bool       // if true then store entity microdata in database: -Microdata.ToDb true
+    IsInternal bool       // if true then allow to use internal attributes: -Microdata.UseInternal true
+    Entity     []struct { // list of entities and attributes: -Microdata.Person age,income -Microdata.Other All
+      Name  string        // entity name
+      Attrs []string      // list of microdata attributes, it is also can be All
+    }
+  }
+  RunNotes []struct {
+    LangCode string   // model language code
+    Note     string   // run notes
+  }
 }
 ```
 
