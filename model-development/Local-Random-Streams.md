@@ -111,7 +111,7 @@ See section
 for information about using RNG functions outside of entity context before the simulation starts.
 
 If an entity uses local random streams they must be initialized before use.
-If they are not initialized a fatal error like the following will be raised:
+If they are not initialized a fatal error like the following will be raised when the model is run:
 
 ```
 Simulation error: RandUniform called with uninitialized local random streams.
@@ -141,7 +141,7 @@ If `Host` uses local random streams, a run-time error will occur.
 
 However, model code can explicitly initialize local random streams before the entity enters the simulation by calling the provided function `initialize_local_random_streams()`.
 
-For example, the following modified code
+The following modified code
 
 ```cpp
 void Host::Start()
@@ -159,12 +159,11 @@ void Host::Start()
     enter_simulation();
 }
 ```
-
 initializes local random streams for the `Host` before the call to `RandNormal`, avoiding the error.
 
 `initialize_local_random_streams()` uses `get_entity_key()` internally.
 If the definition of `get_entity_key()` is supplied in model code,
-it is essential that all attributes used in `get_entity_key()` be assigned before calling `initialize_local_random_streams()`.
+assign all attributes used in `get_entity_key()` *before* the call to `initialize_local_random_streams()`.
 
 `initialize_local_random_streams()` can be called (with no effect) even if the entity does not use local random streams,
 so there is no need to remove the call from model code if local random streams are not used in the entity.
