@@ -102,7 +102,7 @@ As mentioned in
 [Background and overview](#background-and-overview),
 an entity with local random streams needs a unique identifier to produce random streams which differ among entities.
 
-The entity key needs to be not only unique in a run, but needs also to uniquely identify the same entity in two model runs.
+The entity key needs to be not only unique in a run, but must also uniquely identify the same entity in two model runs.
 
 The entity key is provided by the entity member function `get_entity_key()`.
 `get_entity_key` returns a 64-bit value which is used internally by the built-in function `initialize_local_random_streams()` to initialize the local random streams of the entity before it enters the simulation.
@@ -119,18 +119,18 @@ uint64_t Host::get_entity_key()
 }
 ```
 
-The default definition uses the built-in attribute `entity_id` as the entity key.
+This default definition uses the built-in attribute `entity_id` as the entity key.
 `entity_id` is guaranteed to be unique for all entities in a run,
 making it a natural candidate for the entity key.
 However, `entity_id` might not identify the same entity in two different runs.
 That can happen if model code generates entities dynamically, or if the two runs have different numbers of entities or members (aka subs, replicates).
 
-A model might already have a value which uniquely identifies the same entity in two different runs.
+A model might already have an attribute which uniquely identifies the same entity in two different runs.
 For example, the model might be based on microdata which contains a unique personal identifier for each record/entity.
 
-Model code can create the entity key using the initial values of one or more entity attributes before it enters the simulation.
+If the definition of `get_entity_key()` is supplied in model code, it would typically create the entity key using the values of one or more entity attributes before the entity enters the simulation.
 
-The following hypothetical function definition uses the helper function `xz_crc64` to combine the starting value of `age` and `time` to create the entity key.  `xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values with successive calls.
+The following hypothetical definition of `get_entity_key()` uses the helper function `xz_crc64` to combine the starting value of `age` and `time` to create the entity key.  `xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together with successive calls.
 
 
 ```cpp
