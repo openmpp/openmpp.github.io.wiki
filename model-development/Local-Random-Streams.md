@@ -3,7 +3,7 @@
 Model code can optionally specify that the state of random number streams be maintained locally for each entity rather than shared among entities.
 This can significantly reduce variance in run comparisons of models which simulate multiple instances of entities together, such as time-based models or case-based models with multiple entities in a case.
 It can also make run comparisons at the microdata level feasible for such models.
-To see charts showing the effect of local random streams in a highly interacting time-based model,
+To see charts comparing the effect with and without local random streams in a highly interacting time-based model,
 click
 [here](#base-variant-coherence).
 
