@@ -226,9 +226,47 @@ For x-compatible models, use code like:
 
 #### RNG use before simulation
 
-*under construction*
+Use of local random streams in one or more entities does not preclude use of global (shared) random streams.
 
-Normal behaviour of random streams in `PreSimulation`, and in `Simulation` (to create a starting population, for example, as in IDMM).
+Global random streams work normally in an entity not specified in a `local_random_streams` options statement.
+
+Global streams also work normally in `PreSimulation` and in `Simulation`, before the simulation starts.
+For example, the `IDMM` model used in the
+[Illustrative example](#illustrative-example)
+uses two shared RNG streams in `Simulation`,
+one (random stream 5) to randomly infect a portion of the population at the beginning of the simulation:
+```cpp
+// Create the initial population of Hosts, and infect some probabilistically.
+for ( int nJ = 0; nJ < NumberOfHosts; nJ++ ) {
+    auto prHost = new Host();
+    prHost->Start();
+    if (InitialDiseasePrevalence > RandUniform(5)) {
+        prHost->Infect();
+    }
+}
+```
+and another (random stream 3) to construct the starting social network:
+```cpp
+// Construct the initial social network.
+int nHosts = asAllHosts->Count();
+for ( int nJ = 0; nJ < nHosts; nJ++ ) {
+    auto prHost = asAllHosts->Item( nJ );
+    for (int nK = 0; nK < ContactsOutPerHost; nK++ ) {
+        // Choose a host randomly from all hosts
+        auto prContact = asAllHosts->GetRandom( RandUniform(3) );
+        // Add it to the outgoing contacts link.
+        // Note that if the contact happens to already be a contact, it will not be added.
+        // because links contain no duplicates.
+        if (prContact != prHost) {
+            // do not link to self
+            prHost->mlContactsOut->Add( prContact );
+        }
+    }
+}
+```
+
+A global random stream does not affect a local random stream with the same number.
+However, best practice uses a unique random stream for each call to an RNG function in model code.
 
 [[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
