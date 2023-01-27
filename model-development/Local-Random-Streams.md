@@ -6,12 +6,12 @@ but requires additional memory and a unique entity key.
 
 #### Related topics
 * [Model Code](model-code)
-* [Microdata Output](Microdata-Output): Activating and using microdata output
+* [Microdata Output](Microdata-Output)
 
 #### Topic contents
 * [Background and overview](#background-and-overview) 
-* [Syntax and use](#syntax-and-use) How to activate and use 
-* [Illustrative example](#illustrative-example) Decoherence reduction in a time-based model
+* [Syntax and use](#syntax-and-use)
+* [Illustrative example](#illustrative-example) Shows decoherence reduction graphically in a time-based model
 
 ### Background and overview
 
@@ -102,7 +102,7 @@ As mentioned in
 [Background and overview](#background-and-overview),
 an entity with local random streams needs a unique identifier to produce random streams which differ among entities.
 
-The entity key needs to be not only unique in a run, but must also uniquely identify the same entity in two model runs.
+The entity key needs to be not only unique in a run, but must also uniquely identify the same entity in the model runs being compared.
 
 The entity key is provided by the entity member function `get_entity_key()`.
 `get_entity_key` returns a 64-bit value which is used internally by the built-in function `initialize_local_random_streams()` to initialize the local random streams of the entity before it enters the simulation.
@@ -123,7 +123,7 @@ This default definition uses the built-in attribute `entity_id` as the entity ke
 `entity_id` is guaranteed to be unique for all entities in a run,
 making it a natural candidate for the entity key.
 However, `entity_id` might not identify the same entity in two different runs.
-That can happen if model code generates entities dynamically, or if the two runs have different numbers of entities or members (aka subs, replicates).
+That can happen if model code generates entities dynamically, or if the runs being compared have different numbers of entities or members (aka subs, replicates).
 
 A model might already have an attribute which uniquely identifies the same entity in two different runs.
 For example, the model might be based on microdata which contains a unique personal identifier for each record/entity.
@@ -307,6 +307,9 @@ For more details, see the commented function definition of `initialize_local_ran
 ### Illustrative example
 
 This example illustrates how local random streams can improve run coherence in a time-based model.
+Click
+[here](#base-variant-coherence)
+to jump directly to the graphical comparison.
 
 Sections:
 
@@ -520,11 +523,12 @@ The differences are as follows:
 
 1. The `Host` attribute `age_infected` was added and implemented to measure coherence between runs.
 2. Code to infect a portion of the population at the beginning of the simulation was moved from `Host::Start` to the `Simulation` function, so that the same global random streams are used in all 4 runs in the example, ensuring that the starting populations were the same.
-3. A custom version of `Host::get_microdata_key() was added to provide a unique microdata key for each `Host` at each value of `report_time`.
+3. A custom version of `Host::get_microdata_key()` was added to provide a unique microdata key for each `Host` at each value of `report_time`.
 4. `initialize_local_random_streams` was called explicitly in `Host::Start` to permit use of `RandUniform` later in `Host::Start` to schedule the first `ContactEvent` and the first `ChangeContactsEvent`.
 5. `Ticker::TickEvent` was modified to write microdata for each `Host` at each time tick.
 6. The `REPORT_TIME` range was enlarged from 20 to 100.
 7. The options `local_random_streams` and `microdata_output` were enabled.
+8. Two unused `Host` attributes `z_score` and `l_score` were added and implemented to test the local random streams implementation of `RandNormal` and `RandLogistic`.
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
