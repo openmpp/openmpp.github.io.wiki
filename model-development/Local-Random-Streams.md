@@ -102,7 +102,7 @@ As mentioned in
 [Background and overview](#background-and-overview),
 an entity with local random streams needs a unique identifier to produce random streams which differ among entities.
 
-The entity key needs to be not only unique in a run, but also uniquely identify the same entity in two model runs.
+The entity key needs to be not only unique in a run, but needs also to uniquely identify the same entity in two model runs.
 
 The entity key is provided by the entity member function `get_entity_key()`.
 `get_entity_key` returns a 64-bit value which is used internally by the built-in function `initialize_local_random_streams()` to initialize the local random streams of the entity before it enters the simulation.
@@ -130,10 +130,8 @@ For example, the model might be based on microdata which contains a unique perso
 
 Model code can create the entity key using the initial values of one or more entity attributes before it enters the simulation.
 
-The helper function `xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm.
-It can take one value or combine multiple values.
+The following hypothetical function definition uses the helper function `xz_crc64` to combine the starting value of `age` and `time` to create the entity key.  `xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values with successive calls.
 
-The following hypothetical function definition uses `xz_crc64` to combine the starting value of `age` and `time` to create the entity key:
 
 ```cpp
 uint64_t Host::get_entity_key()
