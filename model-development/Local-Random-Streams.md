@@ -130,16 +130,17 @@ For example, the model might be based on microdata which contains a unique perso
 
 If the definition of `get_entity_key()` is supplied in model code, it would typically create the entity key using the values of one or more entity attributes before the entity enters the simulation.
 
-The following hypothetical definition of `get_entity_key()` uses the helper function `xz_crc64` to combine the starting value of `age` and `time` to create the entity key.  `xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together with successive calls.
+The following hypothetical definition of `get_entity_key()` uses the helper function `xz_crc64` to combine the starting value of `age` and `time` to create the entity key.
+`xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together using successive calls.
 
 
 ```cpp
 uint64_t Host::get_entity_key()
 {
-	uint64_t key64 = 0;
-	key64 = xz_crc64((uint8_t*)&age, sizeof(age), key64);
-	key64 = xz_crc64((uint8_t*)&time, sizeof(time), key64);
-	return key64;
+    uint64_t key64 = 0;
+    key64 = xz_crc64((uint8_t*)&age, sizeof(age), key64);
+    key64 = xz_crc64((uint8_t*)&time, sizeof(time), key64);
+    return key64;
 }
 ```
 

@@ -1142,6 +1142,7 @@ It is a 64-bit value of C++ type `uint64_t`.
 
 The *key for an entity* is returned by the entity member function `get_entity_key`.
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the built-in attribute `entity_id`.
+The entity key is described further [here](local-random-streams#entity-key).
 
 The *key for a microdata output record* is produced by the entity member function `get_microdata_key`
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the function `get_entity_key`.
@@ -1166,10 +1167,10 @@ In particular, it would not be suitable as a unique key for microdata output rec
 
 The case-based model in [Example 4](#worked-example-4) requires a custom implementation of `get_microdata_key` to correctly match `Person` microdata results between two runs, because in that model the number of secondary entities in a case can vary between two runs.
 The time-based model in [Example 3](#worked-example-3) can use the standard implementation of `get_microdata_key` because there are no additions to the starting population of `Host` entities created at the beginning of a run,
-and runs of equaol size are being compared.
+and runs of equal size are being compared.
 
 The following hypothetical definition of `get_microdata_key()` uses the helper function `xz_crc64` to combine the starting value of `entity_id` and `report_time` to create the microdata key.
-`xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together with successive calls.
+`xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together using successive calls.
 
 uint64_t Host::get_microdata_key()
 {
@@ -1179,7 +1180,7 @@ uint64_t Host::get_microdata_key()
 	return key64;
 }
 
-This definition would be appropriate for a model which outputs microdata for entities at each `report_time`.
+This definition would be appropriate for a model which outputs a microdata record for each entity at each `report_time`.
 
 [[back to topic contents]](#topic-contents)
 
