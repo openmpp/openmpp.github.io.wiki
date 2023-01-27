@@ -36,7 +36,7 @@ Request body is JSON of following Go structure
     IsInternal bool       // if true then allow to use internal attributes: -Microdata.UseInternal true
     Entity     []struct { // list of entities and attributes: -Microdata.Person age,income -Microdata.Other All
       Name  string        // entity name
-      Attrs []string      // list of microdata attributes, it is also can be All
+      Attr []string       // list of microdata attributes, it is also can be All
     }
   }
   RunNotes []struct {

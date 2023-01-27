@@ -48,7 +48,7 @@ http://localhost:4040/api/model/_201208171604590148_/run/2019_01_17_19_59_52_998
 ```
 [{
         "Key": 844424930164716,
-        "Attrs": [{
+        "Attr": [{
                 "IsNull": false,
                 "Value": "32"
             }, {
@@ -79,7 +79,7 @@ http://localhost:4040/api/model/_201208171604590148_/run/2019_01_17_19_59_52_998
         ]
     }, {
         "Key": 844424930164717,
-        "Attrs": [{
+        "Attr": [{
                 "IsNull": false,
                 "Value": "23"
             }, {
@@ -110,7 +110,7 @@ http://localhost:4040/api/model/_201208171604590148_/run/2019_01_17_19_59_52_998
         ]
     }, {
         "Key": 844424930164718,
-        "Attrs": [{
+        "Attr": [{
                 "IsNull": false,
                 "Value": "14"
             }, {
@@ -141,7 +141,7 @@ http://localhost:4040/api/model/_201208171604590148_/run/2019_01_17_19_59_52_998
         ]
     }, {
         "Key": 844424930164719,
-        "Attrs": [{
+        "Attr": [{
                 "IsNull": false,
                 "Value": "5"
             }, {
