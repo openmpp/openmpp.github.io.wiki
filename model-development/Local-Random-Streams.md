@@ -100,9 +100,9 @@ The message indicates how many of the local streams use a Normal distribution, b
 
 As mentioned in
 [Background and overview](#background-and-overview),
-an entity with local random streams needs a unique identifier to produce random streams which differ from random streams of other entities.
+an entity with local random streams needs a unique identifier to produce random streams which differ among entities.
 
-The entity key needs to uniquely identify the same entity in two model runs.
+The entity key needs to be not only unique in a run, but also uniquely identify the same entity in two model runs.
 
 The entity key is provided by the entity member function `get_entity_key()`.
 `get_entity_key` returns a 64-bit value which is used internally by the built-in function `initialize_local_random_streams()` to initialize the local random streams of the entity before it enters the simulation.
