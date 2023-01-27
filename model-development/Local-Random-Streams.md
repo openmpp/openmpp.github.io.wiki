@@ -510,7 +510,7 @@ The time evolution of Base-Variant coherence with local random streams (runs 3 a
 As in the previous chart, Base-Variant coherence starts at 4,998, with 2 `Hosts` differing at the beginning of the simulation.
 Unlike the previous chart, Base-Variant coherence remains very high until around time 50.
 After that time coherence is gradually lost as the effects of the tiny difference in initial conditions propagate in a causative way through the contact network and affect progressively more and more of the population.
-The eventual loss of coherence in `IDMM`, even with local random streams, is an intrinsic property of this highly interacting and connected population, a 'butterfly effect'.
+The eventual loss of coherence in `IDMM`, even with local random streams, is an intrinsic property of this highly interacting and connected population, aka a 'butterfly effect'.
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
