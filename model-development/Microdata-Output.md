@@ -1162,28 +1162,24 @@ A model run-time error will occur if uniqueness of the microdata key is violated
 The following values are the other attributes of the microdata record with the non-unique `key`
 
 The default implementation of `get_entity_key` returns `entity_id` which is guaranteed to be unique for every entity in a run, but that key may not be suitable for matching microdata output records between two runs.
-I particular, it will not be suitable as a uinique key for microdata output records if multiple multiple records are written for an entity, for example if `microdata_write_on_event` is `on`.
+In particular, it would not be suitable as a unique key for microdata output records if multiple multiple records are written for an entity, for example if `microdata_write_on_event` is `on`.
 
 The case-based model in [Example 4](#worked-example-4) requires a custom implementation of `get_microdata_key` to correctly match `Person` microdata results between two runs, because in that model the number of secondary entities in a case can vary between two runs.
-The time-based model in [Example 3](#worked-example-3) can use the standard implementation of `get_microdata_key` because there are no additions to the starting population of `Host` entities created at the beginning of a run.
+The time-based model in [Example 3](#worked-example-3) can use the standard implementation of `get_microdata_key` because there are no additions to the starting population of `Host` entities created at the beginning of a run,
+and runs of equaol size are being compared.
 
-The helper function `xz_crc64` is provided to create a 64-bit key using the `crc-64` open source checksum (hash) algorithm.  The key can be based on a single value, or on multiple values, as illustrated in the following examples.
+The following hypothetical definition of `get_microdata_key()` uses the helper function `xz_crc64` to combine the starting value of `entity_id` and `report_time` to create the microdata key.
+`xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together with successive calls.
 
-Here's a generic example using a location in memory, and a size in bytes. 
+uint64_t Host::get_microdata_key()
+{
+	uint64_t key64 = 0;
+	key64 = xz_crc64((uint8_t*)&entity_id, sizeof(entity_id), key64);
+	key64 = xz_crc64((uint8_t*)&report_time, sizeof(report_time), key64);
+	return key64;
+}
 
-```cpp
-uint64_t key = xz_crc64(ptrToBytes, sizeInBytes, 0); // calculate crc-64 for bytes array
-```
-
-Here's an example using multiple attributes of a `Person` entity:
-
-```cpp
-uint64_t key = xz_crc64( &((uint8_t *)(Person->age)), sizeof(int), 0); // start new crc-64 key
-key = xz_crc64( &((uint8_t *)(Person->income)), sizeof(double), key);  // continue crc-64 key calculation
-key = xz_crc64( &((uint8_t *)(Person->isOld)), sizeof(bool), key);     // continue crc-64 key calculation 
-```
-
-This example just illustrates how to create a key.  A real example would use attributes which allow matching across runs.
+This definition would be appropriate for a model which outputs microdata for entities at each `report_time`.
 
 [[back to topic contents]](#topic-contents)
 
