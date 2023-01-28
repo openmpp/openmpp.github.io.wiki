@@ -490,7 +490,7 @@ They are by construction statistically equivalent.
 #### Base-Variant coherence
 
 Base-Variant coherence is measured by counting the number of `Hosts` which have an identical infection history in the `Base` and `Variant` runs.
-The infection history of each `Host` is summarized in a 64-bit hash which combines the exact (fractional) ages of all infections experienced by the  `Host`.
+The infection history of each `Host` is summarized in a 64-bit hash which combines the exact (fractional) ages of all previous infections experienced by the  `Host`.
 Base-Variant coherence is evaluated at each of 101 time points in the runs by merging `Base` and `Variant` microdata population snapshots which are output at each time point.
 
 The time evolution of Base-Variant coherence with shared random streams (runs 1 and 2) looks like this: 
@@ -515,9 +515,12 @@ As in the previous chart, Base-Variant coherence starts at 4,998, with exactly 2
 The same initial plateau is present, but is difficult to distinguish visually.
 Coherence remains very high but is gradually lost as the effects of the tiny difference in initial conditions propagate in a causative way through the contact network and affect progressively more of the population.
 
-Coherence remains above 99% until time 56, and drops to 90% at the end of ths simulation.
+Coherence decreases slowly, and remains above 99% until time 56.
+Coherence decreases more rapidly until time 75, perhaps because of surging infections during that interval.
+Coherence drops to 90% at the end of the simulation.
 
-The eventual loss of coherence in `IDMM`, even with local random streams, is an intrinsic property of this highly interacting and connected population, aka a 'butterfly effect'.
+The population of `Hosts` in `IDMM` is highly connected and interacting.
+Models with populations which are less connected and less interacting may7 well have very high coherence over simulation time using local random streams.
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
