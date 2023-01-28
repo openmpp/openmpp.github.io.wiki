@@ -489,11 +489,8 @@ They are by construction statistically equivalent.
 
 #### Base-Variant coherence
 
-Base-Variant coherence is measured by counting the number of `Hosts` having an identical time of most recent infection (attribute `age_infected`) in the `Base` and `Variant` runs.
-`age_infected` is initialized to -1.0 to mean 'no previous infection'.
-When a `Host` is infected, `age_infected` is set to the exact (fractional) current `age`.
-If `age_infected` differs, the infection history of the `Host` is clearly different in `Base` and `Variant`.
-If `age_infected` is identical, the `Host` almost certainly experienced the same infection history in `Base` and `Variant`.
+Base-Variant coherence is measured by counting the number of `Hosts` which have an identical infection history in the `Base` and `Variant` runs.
+The infection history of each `Host` is summarized in a 64-bit hash which combines the exact ages of each `Host` infection as the simulation progresses.
 Base-Variant coherence is evaluated at each of 101 time points in the runs by merging `Base` and `Variant` microdata population snapshots which are output at each time point.
 
 The time evolution of Base-Variant coherence with shared random streams (runs 1 and 2) looks like this: 
