@@ -50,7 +50,7 @@ For example, a call to `RandUniform(4)` in `Fertility` in `Person` A will affect
 In a time-based model with many entities, a spurious interaction could extend from one entity to the entire population. 
 Such spurious interactions do not affect the statistical validity of aggregate model results, but they can create additional statistical noise in run comparisons, and produce differences at the microdata level which are not explained by model logic.
 
-This issue can be resolved by maintaining independent *local random streams* in each entity, rather than global random streams shared among entities.
+This issue can be resolved by maintaining independent *local random streams* in each entity, rather than *global random streams* shared among entities.
 For example, using local random streams, a call to `RandUniform(4)` in `Person` A uses a different random stream from a call to `RandUniform(4)` in `Person` B.
 
 Local random streams require additional memory in each entity to maintain the state of the pseudo-random number generator for each stream.
@@ -63,6 +63,8 @@ The entity key needs to be stable from one run to another so that local random s
 The code to specify the unique entity key is, in general, model dependent.
 
 Given these trades, local random streams are not implemented by default in OpenM++.
+
+However, a model coded to use local random streams can turn them off by changing a single line of model code and rebuilding, and regain the benefits of global random streams if local random streams are not required for an analysis.
 
 [[back to topic contents]](#topic-contents)
 
@@ -521,10 +523,13 @@ Coherence remains very high but is gradually lost as the effects of the tiny dif
 
 Coherence decreases slowly, and remains above 99% until time 56.
 Coherence decreases more rapidly until time 75, perhaps because of surging infections during that interval.
-Coherence drops to 90% at the end of the simulation.
+Coherence drops to 90% by the end of the simulation.
 
-The population of `Hosts` in `IDMM` is highly connected and interacting.
-Models with populations which are less connected and less interacting may well have very high coherence over simulation time using local random streams.
+The two versions of `IDMM` in this example, the one with and the one without local random streams, are statistically equivalent at the aggregate level.
+However, the difference in coherence at the micro level is striking.
+
+The population of `Hosts` in `IDMM` is highly connected and interactive.
+Models with less connected and less interactive populations may well have very high coherence if they use local random streams.
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
