@@ -507,14 +507,19 @@ As described above, exactly 2 `Hosts` differ between `Base` and `Variant` at the
 Base-Variant coherence is lost precipitously when the infectious phase begins,
 due to shared random streams among all `Hosts` in the population.
 
+Virtually no coherence remains by time 72.
+
 The time evolution of Base-Variant coherence with local random streams (runs 3 and 4) looks like this: 
 
 **Base-Variant population coherence with local random streams**  
 ![Base-Variant Coherence by time (local RNG)](./images/model_development/local_random_streams_coherence_local.png "Base-Variant coherence by time (local RNG)")
 
-As in the previous chart, Base-Variant coherence starts at 4,998, with 2 `Hosts` differing at the beginning of the simulation.
-Unlike the previous chart, Base-Variant coherence remains very high until around time 50.
-After that time coherence is gradually lost as the effects of the tiny difference in initial conditions propagate in a causative way through the contact network and affect progressively more and more of the population.
+As in the previous chart, Base-Variant coherence starts at 4,998, with exactly 2 `Hosts` differing at the beginning of the simulation.
+The same initial plateau is present, but is difficult to distinguish visually.
+Coherence remains very high but is gradually lost as the effects of the tiny difference in initial conditions propagate in a causative way through the contact network and affect progressively more of the population.
+
+Coherence remains above 99% until time 56, and drops to 90% at the end of ths simulation.
+
 The eventual loss of coherence in `IDMM`, even with local random streams, is an intrinsic property of this highly interacting and connected population, aka a 'butterfly effect'.
 
 [[back to illustrative example]](#illustrative-example)  
