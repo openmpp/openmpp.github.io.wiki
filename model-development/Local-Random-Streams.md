@@ -540,7 +540,7 @@ The version of `IDMM` used in this example differs slightly from the version in 
 
 The differences are as follows:
 
-1. The `Host` attribute `age_infected` was added and implemented to measure coherence between runs.
+1. The `Host` attributes `age_infected` and `history_hash` were added and implemented to measure coherence between runs.
 2. Code to infect a portion of the population at the beginning of the simulation was moved from `Host::Start` to the `Simulation` function, so that the same global random streams are used in all 4 runs in the example, ensuring that the starting populations are the same.
 3. A custom version of `Host::get_microdata_key()` was added to provide a unique microdata key for each `Host` at each value of `report_time`.
 4. `initialize_local_random_streams` was called explicitly in `Host::Start` to permit use of `RandUniform` later in `Host::Start` to schedule the first `ContactEvent` and the first `ChangeContactsEvent`.
