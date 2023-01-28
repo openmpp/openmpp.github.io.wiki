@@ -416,25 +416,26 @@ In the `Base` run, 501 `Hosts` are infected at the beginning of the simulation.
 
 The time evolution of the susceptible population in Run 1 (`Base` with shared random streams) looks like this:
 
+**Base susceptibles, with shared random streams**  
 ![Susceptible Hosts by time, Base (global)](./images/model_development/local_random_streams_susceptible_base_global.png "Susceptible Hosts by time, Base (global RNG)")
 
 Before the simulation starts, all 5,000 `Hosts` are in the susceptible state.
 Next, 501 `Hosts` are randomly infected and change disease status from susceptible to latent.
 This is the cause of the immediate drop of the count of susceptible `Hosts` from 5,000 to 4,499 in the chart.
-The following plateau is caused by the length 5.0 latent period of the 501 infected hosts, during which no forward infections occur.
+The following plateau is caused by the length 5.0 latent period of the 501 infected hosts during which no forward infections occur.
 At the end of the plateau, the 501 `Hosts` leave the latent phase and enter the infectious phase.
-At that point, the infection spreads through the social network, progressively reducing the susceptible population.
-At around time 30.0, almost all `Hosts` are infected and very few susceptible `Hosts` remain.
-At time 35.0 the 501 initially infected `Hosts` lose protective immunity and become susceptible once again.
-At time 40.0 and thereafter, progressively more `Hosts` lose protective immunity.
+Then the infection spreads through the social network, progressively reducing the susceptible population.
+At around time 30.0, almost all `Hosts` have been infected and less than 25 susceptible `Hosts` remain.
+At time 35.0 the 501 initially infected `Hosts` lose protective immunity and become susceptible once again, causing a new plateau in the count of susceptible `Hosts`.
+Starting at time 41.0 progressively more `Hosts` lose protective immunity.
 The disease then propagates among the new and growing population of susceptible `Hosts`.
 The number of susceptible `Hosts` peaks at around time 57, and decreases subsequently as the disease infects more and more susceptibles.
-At around time 84 almost no susceptible hosts remain, as in the first wave at time 30.
+At time 82 less than 100 susceptible hosts remain.
 A new epidemic wave, with initial conditions smoothed out, commences towards the end of the simulation.
-
 
 The same chart for Run 3 (`Base` with local random streams) looks like this:
 
+**Base susceptibles, with local random streams**  
 ![Susceptible Hosts by time, Base (local RNG)](./images/model_development/local_random_streams_susceptible_base_local.png "Susceptible Hosts by time, Base (local RNG)")
 
 This `Base` run with local random streams looks very similar to the `Base` run with shared random streams immediately above,
@@ -473,12 +474,14 @@ The same 2 additional `Hosts` are infected in `Variant` runs 2 and 4.
 
 The time evolution of the susceptible population in Run 2 (`Variant` with shared random streams) looks like this:
 
+**Variant susceptibles, with shared random streams**  
 ![Susceptible Hosts by time, Variant (global)](./images/model_development/local_random_streams_susceptible_variant_global.png "Susceptible Hosts by time, Variant (global RNG)")
 
 The aggregate effect of 503 initially infected `Hosts` vs. 501 initially infected `Hosts` is not visually perceptible, as might be expected.
 
 The time evolution of the susceptible population in Run 4 (`Variant` with local random streams) looks like this:
 
+**Variant susceptibles, with local random streams**  
 ![Susceptible Hosts by time, Variant (local)](./images/model_development/local_random_streams_susceptible_variant_local.png "Susceptible Hosts by time, Variant (local RNG)")
 
 Run 3 and Run 4 are indistinguishable visually, despite having entirely different RNG draws in the simulation phase.
@@ -498,11 +501,12 @@ The time evolution of Base-Variant coherence with shared random streams (runs 1 
 **Base-Variant population coherence with shared random streams**  
 ![Base-Variant Coherence by time (shared RNG)](./images/model_development/local_random_streams_coherence_global.png "Base-Variant coherence by time (shared RNG)")
 
-The plateau in coherence at the beginning of the chart looks to be 5,000 but is actually 4,998.
-As described above, exactly 2 `Hosts` differ between `Base` and `Variant` at the beginning of the runs.
+Base-Variant coherence from time 0 to time 5 is constant at 4,998.
+As explained previously, exactly 2 `Hosts` differ between `Base` and `Variant` at the beginning of the runs,
+and no forward infections occur during the latent phase.
 
 Base-Variant coherence is lost precipitously when the infectious phase begins,
-due to shared random streams among all `Hosts` in the population.
+because of shared random streams among all `Hosts` in the population.
 
 Virtually no coherence remains by time 72.
 
@@ -520,7 +524,7 @@ Coherence decreases more rapidly until time 75, perhaps because of surging infec
 Coherence drops to 90% at the end of the simulation.
 
 The population of `Hosts` in `IDMM` is highly connected and interacting.
-Models with populations which are less connected and less interacting may7 well have very high coherence over simulation time using local random streams.
+Models with populations which are less connected and less interacting may well have very high coherence over simulation time using local random streams.
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
