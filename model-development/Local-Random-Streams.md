@@ -355,12 +355,9 @@ That change causes only 2 entities to differ at the start of the `Variant` runs 
 Aggregate outputs over time for the 4 runs are so similar that they are visually indistinguishable (see below).
 However, the degree of coherence at the microdata level between runs 3 and 4 (with local random streams) is noticeably different than that between runs 1 and 2 (with shared random streams).
 
-[Run-time resource reports](Model-Resource-Use) were used to compare memory use for the two versions of `IDMM`.
+[Run-time resource reports](Model-Resource-Use) were used to compare memory use for the two versions of `IDMM`.  
 Without local random streams, each `Host` entity was 384 bytes in size.  
 With local random streams, each `Host` entity was 448 bytes in size, an increase of 64 bytes or 17%.  
-
-Resource use report
-
 
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
