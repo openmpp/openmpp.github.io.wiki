@@ -521,8 +521,8 @@ As in the previous chart, Base-Variant coherence starts at 4,998, with exactly 2
 The same initial plateau is present, but is difficult to distinguish visually.
 Coherence remains very high but is gradually lost as the effects of the tiny difference in initial conditions propagate in a causative way through the contact network and affect progressively more of the population.
 
-Coherence decreases slowly, and remains above 99% until time 56.
-Coherence decreases more rapidly until time 75, perhaps because of surging infections during that interval.
+Coherence remains above 99% until time 56.
+Coherence then decreases more rapidly until time 75, perhaps because of surging infections during that interval.
 Coherence drops to 90% by the end of the simulation.
 
 The two versions of `IDMM` in this example, the one with and the one without local random streams, are statistically equivalent at the aggregate level.
