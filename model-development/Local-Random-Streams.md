@@ -64,7 +64,7 @@ The code to specify the unique entity key is, in general, model dependent.
 
 Given these trades, local random streams are not implemented by default in OpenM++.
 
-However, a model coded to use local random streams can turn them off by changing a single line of model code and rebuilding, and regain the benefits of global random streams when local random streams are not required for analysis.
+However, a model coded to use local random streams can turn them off by changing a single line of model code and rebuilding, and reduce memory requirements when local random streams are not required for analysis.
 
 [[back to topic contents]](#topic-contents)
 
@@ -333,7 +333,8 @@ This example illustrates the effect of  local random streams vs. global random s
 It uses the time-based `IDMM` model with minor modifications.
 Microdata is output at 100 time points during the simulation, and later merged and compared between `Base` and `Variant` runs to measure how run coherence evolves during the simulation.
 
-Four runs are used in this example:
+Four runs are used in this example
+, a `Base` and a `Variant` with two versions of the model:
 
 1. `Base` run with shared random streams
 2. `Variant` run with shared random streams
@@ -486,7 +487,7 @@ The time evolution of the susceptible population in Run 4 (`Variant` with local 
 **Variant susceptibles, with local random streams**  
 ![Susceptible Hosts by time, Variant (local)](./images/model_development/local_random_streams_susceptible_variant_local.png "Susceptible Hosts by time, Variant (local RNG)")
 
-Run 3 and Run 4 are indistinguishable visually, despite having entirely different RNG draws in the simulation phase.
+Run 2 and Run 4 are indistinguishable visually, despite having entirely different RNG draws in the simulation phase.
 They are by construction statistically equivalent.
 
 [[back to illustrative example]](#illustrative-example)  
