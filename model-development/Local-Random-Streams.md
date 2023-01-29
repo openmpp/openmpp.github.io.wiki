@@ -10,6 +10,7 @@ click
 #### Related topics
 * [Model Code](model-code)
 * [Microdata Output](Microdata-Output)
+* [Model Resource Use](Model-Resource-Use)
 
 #### Topic contents
 * [Background and overview](#background-and-overview) 
@@ -354,6 +355,13 @@ That change causes only 2 entities to differ at the start of the `Variant` runs 
 Aggregate outputs over time for the 4 runs are so similar that they are visually indistinguishable (see below).
 However, the degree of coherence at the microdata level between runs 3 and 4 (with local random streams) is noticeably different than that between runs 1 and 2 (with shared random streams).
 
+[Run-time resource reports](Model-Resource-Use) were used to compare memory use for the two versions of `IDMM`.
+Without local random streams, each `Host` entity was 384 bytes in size.  
+With local random streams, each `Host` entity was 448 bytes in size, an increase of 64 bytes or 17%.  
+
+Resource use report
+
+
 [[back to illustrative example]](#illustrative-example)  
 [[back to topic contents]](#topic-contents)
 
@@ -547,7 +555,7 @@ The differences are as follows:
 4. `initialize_local_random_streams` was called explicitly in `Host::Start` to permit use of `RandUniform` later in `Host::Start` to schedule the first `ContactEvent` and the first `ChangeContactsEvent`.
 5. `Ticker::TickEvent` was modified to write microdata for each `Host` at each time tick.
 6. The `REPORT_TIME` range was enlarged from 20 to 100.
-7. The options `local_random_streams` and `microdata_output` were enabled.
+7. The options `local_random_streams`, `microdata_output`, and `resource_use` were enabled.
 8. Two unused `Host` attributes `z_score` and `l_score` were added and implemented to test the local random streams implementation of `RandNormal` and `RandLogistic`.
 
 [[back to illustrative example]](#illustrative-example)  
