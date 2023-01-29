@@ -64,7 +64,7 @@ The code to specify the unique entity key is, in general, model dependent.
 
 Given these trades, local random streams are not implemented by default in OpenM++.
 
-However, a model coded to use local random streams can turn them off by changing a single line of model code and rebuilding, and regain the benefits of global random streams if local random streams are not required for an analysis.
+However, a model coded to use local random streams can turn them off by changing a single line of model code and rebuilding, and regain the benefits of global random streams when local random streams are not required for analysis.
 
 [[back to topic contents]](#topic-contents)
 
