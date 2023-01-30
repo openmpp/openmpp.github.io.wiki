@@ -281,14 +281,13 @@ However, best practice uses a unique random stream for each call to an RNG funct
 #### Memory use
 
 Memory impacts of local memory streams are incorporated into the resource use report written to the run log, if on.
-To turn on resource reports add the following statement:
+To turn on resource reports add the following statement to model code:
 
 ```cpp
 options resource_use = on;
 ```
 
-The Resource Use Summary table uses the sizes of entities including any additional memory for local random streams.
-For example, here's that table from a run of `IDMM` with local random streams in a run with 1,000,000 `Hosts`:
+For example, here's the Resource Use Summary table from a 1,000,000 `Hosts` run of `IDMM` with local random streams:
 
 
 ```
@@ -309,7 +308,7 @@ For example, here's that table from a run of `IDMM` with local random streams in
 +-------------------+-------+
 ```
 
-The table without local random streams looks like this:
+The same table without local random streams looks like this:
 
 ```
 +---------------------------+
@@ -329,7 +328,7 @@ The table without local random streams looks like this:
 +-------------------+-------+
 ```
 
-In this example, memory requirements for the run increased from 591 MB to 655 MB with local random streams.
+In this example, memory requirements for the run increased from 591 MB to 655 MB in the version built with local random streams.
 
 Additional lines appear in the entity detail section of the resource use report in a model with local random streams.
 
@@ -396,8 +395,8 @@ Here's an extract from `IDMM` with local random streams:
 +-------------------------------------------+-------+
 ```
 
-An additional `Internal` member contains a 1-byte `bool` used to manage the life cycle of local random streams.
-Additional lines towards the end of the table show the memory used by arrays used to maintain random state.
+An additional `Internal` member `om_local_rng_streams_initialized` is used to manage the entity life cycle of local random streams.  
+Additional lines towards the end of the table show the memory used by the arrays used to maintain random state.
 
 [[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
