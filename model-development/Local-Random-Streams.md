@@ -280,8 +280,8 @@ However, best practice uses a unique random stream for each call to an RNG funct
 
 #### Memory use
 
-Memory impacts of local random streams are incorporated into the Resource Use Report in the run log, if on.
-To turn on the Resource Use Report add the following statement to model code:
+Memory impacts of local random streams are incorporated into the Resource Use Report in the run log, if resource use monitoring is on.
+To turn resource use monitoring on, add the following statement to model code:
 
 ```cpp
 options resource_use = on;
