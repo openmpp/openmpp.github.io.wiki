@@ -330,9 +330,9 @@ The same table without local random streams looks like this:
 
 In this example, memory requirements for the run increased from 591 MB to 655 MB in the version built with local random streams.
 
-Additional lines appear in the entity detail section of the resource use report in a model with local random streams.
+Additional lines appear in the entity member detail section of the report in a model with local random streams.
 
-An additional line `Random state arrays` is present in the member count table.
+An additional row `Random state arrays` is present in the member count table.
 The `Count` column is 1 if the entity does not use `RandNormal` or 3 if it does.
 This line counts the number of arrays used to maintain the state of local random streams, not the size of those arrays.
 
@@ -396,7 +396,7 @@ Here's an extract from `IDMM` with local random streams:
 ```
 
 An additional `Internal` member `om_local_rng_streams_initialized` is used to manage the entity life cycle of local random streams.  
-Additional lines towards the end of the table show the memory used by the arrays used to maintain random state.
+Additional lines towards the end of the table show the memory used by the arrays which maintain random state.
 
 [[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
