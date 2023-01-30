@@ -77,6 +77,7 @@ Sections:
 * [Entity key](#entity-key) 
 * [RNG use in entity initialization](#RNG-use-in-entity-initialization) 
 * [RNG use before simulation](#RNG-use-before-simulation) 
+* [Memory use](#memory-use) 
 * [Internals](#Internals) 
 
 [[back to topic contents]](#topic-contents)
@@ -273,6 +274,130 @@ for ( int nJ = 0; nJ < nHosts; nJ++ ) {
 
 A global random stream does not affect a local random stream with the same number.
 However, best practice uses a unique random stream for each call to an RNG function in model code.
+
+[[back to syntax and use]](#syntax-and-use)  
+[[back to topic contents]](#topic-contents)
+
+#### Memory use
+
+Memory impacts of local memory streams are incorporated into the resource use report written to the run log, if on.
+To turn on resource reports add the following statement:
+
+```cpp
+options resource_use = on;
+```
+
+The Resource Use Summary table uses the sizes of entities including any additional memory for local random streams.
+For example, here's that table from a run of `IDMM` with local random streams in a run with 1,000,000 `Hosts`:
+
+
+```
++---------------------------+
+| Resource Use Summary      |
++-------------------+-------+
+| Category          |    MB |
++-------------------+-------+
+| Entities          |   448 |
+|   Host            |   448 |
+|   Ticker          |     0 |
+| Multilinks        |    63 |
+| Events            |    95 |
+| Sets              |    48 |
+| Tables            |     0 |
++-------------------+-------+
+| All               |   655 |
++-------------------+-------+
+```
+
+The table without local random streams looks like this:
+
+```
++---------------------------+
+| Resource Use Summary      |
++-------------------+-------+
+| Category          |    MB |
++-------------------+-------+
+| Entities          |   384 |
+|   Host            |   384 |
+|   Ticker          |     0 |
+| Multilinks        |    63 |
+| Events            |    95 |
+| Sets              |    48 |
+| Tables            |     0 |
++-------------------+-------+
+| All               |   591 |
++-------------------+-------+
+```
+
+In this example, memory requirements for the run increased from 591 MB to 655 MB with local random streams.
+
+Additional lines appear in the entity detail section of the resource use report in a model with local random streams.
+
+An additional line `Random state arrays` is present in the member count table.
+The `Count` column is 1 if the entity does not use `RandNormal` or 3 if it does.
+This line counts the number of arrays used to maintain the state of local random streams, not the size of those arrays.
+
+
+```
++-----------------------------+
+|     Host Members            |
++---------------------+-------+
+| Member              | Count |
++---------------------+-------+
+| Attributes          |    19 |
+|   Built-in          |     6 |
+|   Simple            |    12 |
+|   Maintained        |     1 |
+|   Link              |     0 |
+| Events              |     3 |
+| Increments          |     2 |
+| Multilink           |     2 |
+| Internal            |     6 |
+| Array               |     0 |
+| Foreign             |     0 |
+| Random state arrays |     3 |
++---------------------+-------+
+| All                 |    35 |
++---------------------+-------+
+```
+
+Additional lines appear in the entity member detail table.
+
+Here's an extract from `IDMM` with local random streams:
+
+```
++---------------------------------------------------+
+|     Host Members (detail)                         |
++-------------------------------------------+-------+
+| member                                    | bytes |
++-------------------------------------------+-------+
+| Attributes:                               |       |
+|   Built-in:                               |       |
+|     age                                   |     8 |
+|     case_seed                             |     8 |
+...
+| Internal:                                 |       |
+|     X01_History (in) om_duration          |     8 |
+|     X02_Host_Events (inevent) event_count |     4 |
+|     asAllHosts (current cell)             |     4 |
+|     event_count (lagged)                  |     4 |
+|     event_count (counter at lagged)       |     8 |
+|     om_local_rng_streams_initialized      |     1 |
+| Array:                                    |       |
+| Foreign:                                  |       |
+| Random state arrays:                      |       |
+|     om_stream_X                           |    40 |
+|     om_other_normal                       |     8 |
+|     om_other_normal_valid                 |     1 |
++-------------------------------------------+-------+
+| Sum of member bytes                       |   372 |
+| Bytes per entity                          |   448 |
+| Storage efficiency (%)                    |  83.0 |
++-------------------------------------------+-------+
+```
+
+An additional `Internal` member contains a 1-byte `bool` used to manage the life cycle of local random streams.
+Additional lines towards the end of the table show the memory used by arrays used to maintain random state.
 
 [[back to syntax and use]](#syntax-and-use)  
 [[back to topic contents]](#topic-contents)
