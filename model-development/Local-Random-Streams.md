@@ -332,8 +332,8 @@ In this example, memory requirements for the run increased from 591 MB to 655 MB
 
 Additional lines appear in the entity member detail section of the report in a model with local random streams.
 
-An additional row `Random state arrays` is present in the member count table.
-The `Count` column is 1 if the entity does not use `RandNormal` or 3 if it does.
+An additional row for the random state arrays is present in the member count table.
+The count is 1 if the entity does not use `RandNormal` or 3 if it does.
 This line counts the number of arrays used to maintain the state of local random streams, not the size of those arrays.
 
 
