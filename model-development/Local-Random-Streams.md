@@ -188,7 +188,7 @@ void Host::Start()
 ```
 
 assigns a random value to the `Host` attribute `z_score` before the `Host` enters the simulation.
-If `Host` uses local random streams, that run-time error will occur.
+If `Host` uses local random streams, the run-time error would occur.
 
 However, model code can explicitly initialize local random streams before the entity enters the simulation by calling the provided function `initialize_local_random_streams()`.
 
@@ -470,7 +470,8 @@ The same version of `IDMM` was used for runs 1 and 2.
 A different version of `IDMM` was used for runs 3 and 4,
 the only difference being activation of local random streams.
  
-All 4 runs have the same number of `Hosts` and an identical contact network.
+All 4 runs have the same number of `Hosts` and an identical contact network created before the simulation starts using global random streams.
+That means that `entity_id` refers to the same `Host` in all 4 runs, so the default version of `get_entity_key()` can be used.
 The `Base` runs have identical inputs in runs 1 and 3.
 The `Variant` runs have identical inputs in runs 2 and 4.
 A single parameter differs slightly between the `Variant` runs and the `Base` runs.
