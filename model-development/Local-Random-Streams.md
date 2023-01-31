@@ -472,6 +472,7 @@ the only difference being activation of local random streams.
  
 All 4 runs have the same number of `Hosts` and an identical contact network created before the simulation starts using global random streams.
 That means that `entity_id` refers to the same `Host` in all 4 runs, so the default version of `get_entity_key()` can be used.
+
 The `Base` runs have identical inputs in runs 1 and 3.
 The `Variant` runs have identical inputs in runs 2 and 4.
 A single parameter differs slightly between the `Variant` runs and the `Base` runs.
