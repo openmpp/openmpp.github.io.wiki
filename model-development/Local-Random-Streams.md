@@ -170,7 +170,7 @@ Simulation error: RandUniform called with uninitialized local random streams.
 
 By default, initialization is performed automatically when an entity enters the simulation, after starting values of all attributes have been assigned.
 
-However, if model code in entity scope calls an RNG function before the entity enters the simulation, the local random streams of the entity will not have been uninitialized, causing that run-time error.
+However, if model code in entity scope calls an RNG function before the entity enters the simulation, the local random streams of the entity will not have been initialized, causing the run-time error.
 
 For example, the following code
 
