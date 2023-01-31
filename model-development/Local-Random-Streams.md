@@ -31,7 +31,7 @@ These functions return pseudo-random streams of numbers.
 The streams appear random but are actually produced by a deterministic algorithm which generates a fixed sequence of values.
 That algorithm knows which value to return next by maintaining an internal state which changes from one function call to the next.
 
-The sequence of numbers returned depends on the `SimulationSeed` for the run, on the run member (aka sub, replicate), and on the case for case-based models.
+The sequence of numbers returned depends on the `SimulationSeed` for the run, on the run member (aka sub, replicate), on the case for case-based models, and on the *random stream number* (the small integer argument in RNG function calls).
 
 The small integer argument to an RNG function specifies a distinct underlying random stream which produces values independent of those produced by other random streams.
 This avoids spurious interactions among unrelated random processes in the model.
