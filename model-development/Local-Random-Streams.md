@@ -3,6 +3,7 @@
 Model code can optionally specify that the state of random number streams be maintained locally for each entity rather than shared among entities.
 This can significantly reduce variance in run comparisons of models which simulate multiple instances of entities together, such as time-based models or case-based models with multiple entities in a case.
 It can also make run comparisons at the microdata level feasible for such models.
+Local random streams are not relevant for case-based models with a single entity per case.
 To jump to charts comparing the effect with and without local random streams in a highly interacting time-based model,
 click
 [here](#base-variant-coherence).
@@ -33,7 +34,7 @@ That algorithm knows which value to return next by maintaining an internal state
 
 The sequence of numbers returned depends on the `SimulationSeed` for the run, on the run member (aka sub, replicate), on the case for case-based models, and on the *random stream number* (the small integer argument in RNG function calls).
 
-The small integer argument to an RNG function specifies a distinct underlying random stream which produces values independent of those produced by other random streams.
+The random stream number in an RNG function call specifies a distinct underlying random stream which produces values independent of those produced by other random streams.
 This avoids spurious interactions among unrelated random processes in the model.
 For example, values returned by calling `RandUniform(4)` in a `Fertility` module will not affect values returned by calling `RandUniform(6)` in a `Migration` module.
 
