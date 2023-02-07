@@ -124,10 +124,12 @@ In this example, memory usage of the `Person` entity was 23% less with `time_typ
 A `float` has a precision of about 7 decimal digits.
 Roughly, that means that the `float` time value 2025.123 is distinguishable from 2025.124, which is a precision of ~8 hours.
 A model with a time origin of 0 and maximum time of 100 years would have higher `float` precision than that.
+The run-time function `GetMinimumTimeIncrement()` gives the actual precision of `Time` values in a model.
+The actual precision is based on `time_type` and the maximum `Time` value required by the model in a previous call to `SetMaxTime()` in model code.
 
 Changing `time_type` to `float` may affect model results due to the reduced precision of `Time` values.
 If model logic is well represented by `float` precision, such differences are likely to be statistical.
-Comparisons of model results with `float` vs. `double` can be done by changing the single line of model code which specifies `time_type`.
+That can be verified by comparing model results with  `time_type float` vs. `time_type double` by changing a single line of model code.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
