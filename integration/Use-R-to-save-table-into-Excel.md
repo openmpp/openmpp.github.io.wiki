@@ -12,8 +12,9 @@ Below is an example how to use `oms` JSON web-service to read multiple output ta
 * retrieving model runs metadata: run name, description, notes, date and time
 * retrieving output tables metadata: name, description and notes
 * saving each table output values as separate Excel workbook sheet
-* saving all model runs metadata and tables metadata as separate sheets
+* saving all model runs metadata and tables metadata as separate sheets (see picture at the bottom)
 
+Input Excel workbook:
 ![Model run names in Excel](./images/integration/run_names_xlsx_2022_10_06.png "Model run names in Excel")
 ![Output table names in Excel](./images/integration/table_names_xlsx_2022_10_06.png "Output table names in Excel")
 
