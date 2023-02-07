@@ -119,7 +119,7 @@ Here is the report for the same 1 million run with `time_type` set to `float`:
 +-------------------+-------+
 ```
 
-In this example, memory usage of the `Person` entity was 19% less with `time_type` set to `float` compared to `double`.
+In this example, memory usage of the `Person` entity was 23% less with `time_type` set to `float` compared to `double`.
 
 A `float` has a precision of about 7 decimal digits.
 Roughly, that means that the `float` time value 2025.123 is distinguishable from 2025.124, which is a precision of ~8 hours.
