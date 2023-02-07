@@ -106,24 +106,28 @@ Here is the report for the same 1 million run with `time_type` set to `float`:
 +-------------------+-------+
 | Category          |    MB |
 +-------------------+-------+
-| Entities          |  1654 |
+| Entities          |  1566 |
 |   Doppelganger    |   515 |
-|   Person          |  1138 |
+|   Person          |  1050 |
 |   Ticker          |     0 |
 | Multilinks        |    10 |
 | Events            |    80 |
 | Sets              |   196 |
 | Tables            |     0 |
 +-------------------+-------+
-| All               |  1943 |
+| All               |  1854 |
 +-------------------+-------+
 ```
 
-Memory usage of the `Person` entity was 17% smaller.
+In this example, memory usage of the `Person` entity was 19% less with `time_type` set to `float` compared to `double`.
 
-A `float` has a precision of about 7 digits.  That means that 2025.123 will be different from 2025.124, a precision of ~8 hours.
+A `float` has a precision of about 7 decimal digits.
+Roughly, that means that the `float` time value 2025.123 is distinguishable from 2025.124, which is a precision of ~8 hours.
+A model with a time origin of 0 and maximum time of 100 years would have higher `float` precision than that.
 
-Changing `time_type` to `float` may affect model results due to the reduced precision of `Time` values.  However, such differences may be purely statistical.
+Changing `time_type` to `float` may affect model results due to the reduced precision of `Time` values.
+If model logic is well represented by `float` precision, such differences are likely to be statistical.
+Comparisons of model results with `float` vs. `double` can be done by changing the single line of model code which specifies `time_type`.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
