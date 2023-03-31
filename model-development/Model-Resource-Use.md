@@ -111,31 +111,65 @@ For brevity, "run" below means "sub/replicate/member 0 of the run".  If the run 
 
 #### Resource use summary
 
-The resource use report report begins with a summary of memory use:
+The resource use report begins with a Resource Use Summary section containing two tables.
+The first table looks like this:
 
 ```
 +---------------------------+
-| Resource Use Summary      |
+| Resource Use by Category  |
 +-------------------+-------+
 | Category          |    MB |
 +-------------------+-------+
-| Entities          |  1924 |
+| Entities          |  1876 |
 |   Doppelganger    |   552 |
-|   Person          |  1372 |
+|   Person          |  1324 |
 |   Ticker          |     0 |
 | Multilinks        |    10 |
 | Events            |    80 |
 | Sets              |   196 |
 | Tables            |     0 |
+|   Entity          |     0 |
+|   Derived         |     0 |
+| Parameters        |     4 |
+|   Fixed           |     0 |
+|   Scenario        |     0 |
+|   Derived         |     3 |
 +-------------------+-------+
-| All               |  2213 |
+| Total             |  2169 |
 +-------------------+-------+
 ```
 
-This table summarizes information found in detailed tables elsewhere in the report.
-The first lines report memory use for entities in the run by type of entity.  Subsequent lines report memory use outside of entities.
+This table summarizes information found in detailed tables elsewhere in the report (except for parameters, which currently have no detailed section).
+The first lines give memory use for entities by the kind of entity.
+Subsequent lines report memory use outside of entities.
 
-In the example, total memory use was a bit over 2 GB.  The bulk of memory use was concentrated in the `Person` entity.  Memory use for the `Doppleganger` entity was nevertheless significant at around 0.5 GB.  The event queue consumed only 80 MB, and the entity sets used to implement union formation took around 200 MB.
+In the example, total memory use was a bit over 2 GB,
+and the bulk of memory use was concentrated in the `Person` entity.  Memory use for the `Doppleganger` entity was nevertheless significant at around 0.5 GB.  The event queue consumed only 80 MB, and the entity sets used to implement union formation took around 200 MB.
+
+The second table in the Memory Use Summary section looks like this:
+
+```
++--------------------------------+
+| Resource Use by Persistence    |
++------------------------+-------+
+| Persistence            |    MB |
++------------------------+-------+
+| Constant per instance  |     0 |
+| Constant per sub       |     4 |
+| Variable by pop. size  |  2164 |
++------------------------+-------+
+| Total                  |  2169 |
++------------------------+-------+
+```
+
+This table regroups memory use to help project the memory required by a run as a function of population size and parallel execution.
+
+Memory use which is independent of population size and shared among simulation threads executing in parallel is reported in row 1.
+
+Memory use which is independent of population size and required by each sub is reported in row 2.
+
+Memory use which varies with population size is reported in row 3.
+This row is zero for case-based models, by design.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
@@ -154,7 +188,7 @@ Here it is for the `Person` entity:
 +--------------+--------------+-------+
 | Activations  | Allocations  |    MB |
 +--------------+--------------+-------+
-|      2302315 |      1003104 |  1372 |
+|      2302315 |      1003104 |  1324 |
 +--------------+--------------+-------+
 ```
 
@@ -256,9 +290,12 @@ Here's the same table for the `Doppleganger` entity:
 +-------------------+-------+
 ```
 
-The `Doppleganger` entity has fewer members than the `Person` entity.  This was a design goal of the GMM architecture.  A `Doppleganger` entity contains minimal information echoed from its corresponding `Person` entity.  `Doppleganger` entities are deliberately small because they persist after death, which increases memory use as simulation time advances. 
+The `Doppleganger` entity has fewer members than the `Person` entity.
+This was a design goal of the GMM architecture.
+A `Doppleganger` entity contains minimal information echoed from its corresponding `Person` entity.  `Doppleganger` entities are deliberately small because they persist after death, which increases memory use as simulation time advances. 
 
-From the table, the `Doppleganger` entity has 2 multilinks whereas the `Person` entity has none.  That's because the multilinks between parent and children need to persist beyond the lifetime of the parent to generate multi-generational family pedigrees which assess the genetic component of cancer risk of descendants.
+From the table, the `Doppleganger` entity has 2 multilinks whereas the `Person` entity has none.
+That's because the multilinks between parent and children need to persist beyond the lifetime of the parent to generate multi-generational family pedigrees which assess the genetic component of cancer risk of descendants.
 
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
@@ -454,9 +491,9 @@ Here is an extract for the `Person` entity for the GMM example.
 | Foreign:                                       |       |
 |     breast_cancer_hazard                       |    24 |
 +------------------------------------------------+-------+
-| Sum of member bytes                            |  1218 |
-| Bytes per entity                               |  1368 |
-| Storage efficiency (%)                         |  89.0 |
+| Sum of member bytes                            |  1170 |
+| Bytes per entity                               |  1320 |
+| Storage efficiency (%)                         |  88.6 |
 +------------------------------------------------+-------+
 ```
 
@@ -497,8 +534,8 @@ Attributes:                          |       |
   &emsp;&emsp;`MortalityEvent`       |    24 | The member for another event declared in the model.
   &emsp;&emsp;`om_ss_event`          |    24 | The generated event which schedules and implements all self-scheduling attributes in the entity.  This event is not present if the entity has no self-scheduling attributes.
  &emsp;Increments:                   |       |
-  &emsp;&emsp;`Boadicea_RR_cross increment` |    32 | The member managing the current increment of the `Person` for the table `Boadicea_RR_cross`.
-  &emsp;&emsp;`PersonEvents increment`      |    32 | Another increment, this one for the `PersonEvents` table.
+  &emsp;&emsp;`Boadicea_RR_cross increment` |    16 | The member managing the current increment of the `Person` for the table `Boadicea_RR_cross`.
+  &emsp;&emsp;`PersonEvents increment`      |    16 | Another increment, this one for the `PersonEvents` table.
  &emsp;Multilink:                    |       | The `Person` entity has no multilinks.  Multilinks for children are held in the parallel `Doppleganger` entity.
  &emsp;Internal:                     |       | 
   &emsp;&emsp;`PersonEvents (inevent) event_count` |     4 | Supports tabulation of `event_count` using the `event` keyword in the `PersonEvents` table.
@@ -549,9 +586,6 @@ MB          | The number of MB required by the cells of the table, calculated as
 
 GMM contains other derived tables which are suppressed in the production variant of the model using `tables_retain` statements.  Retained tables in GMM include those required to feed the downstream `OncoSim` model which simulates the health system consequences of genetic risk-based screening simulated in a GMM run.  The GMM model code prefixes those tables with `IM_` to distinguish them.
 
-
-Verbiage.
-
 [[back to illustrated reference]](#illustrated-reference)  
 [[back to topic contents]](#topic-contents)
 
@@ -568,21 +602,39 @@ Resource Use Report - Begin (for sub/member/replicate 0)
   **************************
   
     +---------------------------+
-    | Resource Use Summary      |
+    | Resource Use by Category  |
     +-------------------+-------+
     | Category          |    MB |
     +-------------------+-------+
-    | Entities          |  1924 |
+    | Entities          |  1876 |
     |   Doppelganger    |   552 |
-    |   Person          |  1372 |
+    |   Person          |  1324 |
     |   Ticker          |     0 |
     | Multilinks        |    10 |
     | Events            |    80 |
     | Sets              |   196 |
     | Tables            |     0 |
+    |   Entity          |     0 |
+    |   Derived         |     0 |
+    | Parameters        |     4 |
+    |   Fixed           |     0 |
+    |   Scenario        |     0 |
+    |   Derived         |     3 |
     +-------------------+-------+
-    | All               |  2213 |
+    | Total             |  2169 |
     +-------------------+-------+
+  
+    +--------------------------------+
+    | Resource Use by Persistence    |
+    +------------------------+-------+
+    | Persistence            |    MB |
+    +------------------------+-------+
+    | Constant per instance  |     0 |
+    | Constant per sub       |     4 |
+    | Variable by pop. size  |  2164 |
+    +------------------------+-------+
+    | Total                  |  2169 |
+    +------------------------+-------+
 
   ******************************************
   *  Resource Use Detail for Doppelganger  *
@@ -597,25 +649,25 @@ Resource Use Report - Begin (for sub/member/replicate 0)
     +--------------+--------------+-------+
     Note: MB does not include storage of elements of multilinks
 
-    +---------------------------+
-    |     Doppelganger Members  |
-    +-------------------+-------+
-    | Member            | Count |
-    +-------------------+-------+
-    | Attributes        |    44 |
-    |   Built-in        |     6 |
-    |   Simple          |    28 |
-    |   Maintained      |     7 |
-    |   Link            |     3 |
-    | Events            |     0 |
-    | Increments        |     0 |
-    | Multilink         |     2 |
-    | Internal          |    10 |
-    | Array             |     0 |
-    | Foreign           |     0 |
-    +-------------------+-------+
-    | All               |    56 |
-    +-------------------+-------+
+    +-----------------------------+
+    |     Doppelganger Members    |
+    +---------------------+-------+
+    | Member              | Count |
+    +---------------------+-------+
+    | Attributes          |    44 |
+    |   Built-in          |     6 |
+    |   Simple            |    28 |
+    |   Maintained        |     7 |
+    |   Link              |     3 |
+    | Events              |     0 |
+    | Increments          |     0 |
+    | Multilink           |     2 |
+    | Internal            |    10 |
+    | Array               |     0 |
+    | Foreign             |     0 |
+    +---------------------+-------+
+    | All                 |    56 |
+    +---------------------+-------+
 
     +------------------------------------------------------------------------+
     |     Doppelganger Multilink elements                                    |
@@ -727,29 +779,29 @@ Resource Use Report - Begin (for sub/member/replicate 0)
     +--------------+--------------+-------+
     | Activations  | Allocations  |    MB |
     +--------------+--------------+-------+
-    |      2302315 |      1003104 |  1372 |
+    |      2302315 |      1003104 |  1324 |
     +--------------+--------------+-------+
     Note: MB does not include storage of elements of foreign objects
 
-    +---------------------------+
-    |     Person Members        |
-    +-------------------+-------+
-    | Member            | Count |
-    +-------------------+-------+
-    | Attributes        |   201 |
-    |   Built-in        |     6 |
-    |   Simple          |    57 |
-    |   Maintained      |   136 |
-    |   Link            |     2 |
-    | Events            |    11 |
-    | Increments        |     3 |
-    | Multilink         |     0 |
-    | Internal          |    60 |
-    | Array             |     0 |
-    | Foreign           |     1 |
-    +-------------------+-------+
-    | All               |   276 |
-    +-------------------+-------+
+    +-----------------------------+
+    |     Person Members          |
+    +---------------------+-------+
+    | Member              | Count |
+    +---------------------+-------+
+    | Attributes          |   201 |
+    |   Built-in          |     6 |
+    |   Simple            |    57 |
+    |   Maintained        |   136 |
+    |   Link              |     2 |
+    | Events              |    11 |
+    | Increments          |     3 |
+    | Multilink           |     0 |
+    | Internal            |    60 |
+    | Array               |     0 |
+    | Foreign             |     1 |
+    +---------------------+-------+
+    | All                 |   276 |
+    +---------------------+-------+
 
     +----------------------------------------------------------------------------------------------------------+
     |     Person Events                                                                                        |
@@ -1022,9 +1074,9 @@ Resource Use Report - Begin (for sub/member/replicate 0)
     |     UnionFormationEvent                                                          |    24 |
     |     om_ss_event                                                                  |    24 |
     | Increments:                                                                      |       |
-    |     Boadicea_RR_cross increment                                                  |    32 |
-    |     IM_RiskEvaluationDistributionDetailed increment                              |    32 |
-    |     PersonEvents increment                                                       |    32 |
+    |     Boadicea_RR_cross increment                                                  |    16 |
+    |     IM_RiskEvaluationDistributionDetailed increment                              |    16 |
+    |     PersonEvents increment                                                       |    16 |
     | Multilink:                                                                       |       |
     | Internal:                                                                        |       |
     |     ALT_ActivityLevel (in) om_duration                                           |     8 |
@@ -1077,23 +1129,23 @@ Resource Use Report - Begin (for sub/member/replicate 0)
     |     asAvailableMen (current cell)                                                |     4 |
     |     event_count (lagged)                                                         |     4 |
     |     event_count (counter at lagged)                                              |     8 |
-    |     om_self_scheduling_int_FOR_age (scheduled time)                              |     8 |
-    |     om_self_scheduling_int_FOR_om_duration_FOR_boadicea_evaluations_X_1 (scheduled time) |     8 |
-    |     om_trigger_changes_FOR_boadicea_evaluations (scheduled time)                 |     8 |
-    |     om_trigger_changes_FOR_cancer_breast (scheduled time)                        |     8 |
-    |     om_trigger_changes_FOR_year (scheduled time)                                 |     8 |
-    |     om_trigger_entrances_FOR_boadicea_evaluations_X_1 (scheduled time)           |     8 |
-    |     om_trigger_entrances_FOR_integer_age_X_0 (scheduled time)                    |     8 |
-    |     om_trigger_exits_FOR_children_born_X_0 (scheduled time)                      |     8 |
-    |     om_trigger_exits_FOR_children_born_X_1 (scheduled time)                      |     8 |
-    |     om_trigger_exits_FOR_integer_age_X_39 (scheduled time)                       |     8 |
+    |     om_self_scheduling_int_FOR_age (next time)                                   |     8 |
+    |     om_self_scheduling_int_FOR_om_duration_FOR_boadicea_evaluations_X_1 (next time) |     8 |
+    |     om_trigger_changes_FOR_boadicea_evaluations (next time)                      |     8 |
+    |     om_trigger_changes_FOR_cancer_breast (next time)                             |     8 |
+    |     om_trigger_changes_FOR_year (next time)                                      |     8 |
+    |     om_trigger_entrances_FOR_boadicea_evaluations_X_1 (next time)                |     8 |
+    |     om_trigger_entrances_FOR_integer_age_X_0 (next time)                         |     8 |
+    |     om_trigger_exits_FOR_children_born_X_0 (next time)                           |     8 |
+    |     om_trigger_exits_FOR_children_born_X_1 (next time)                           |     8 |
+    |     om_trigger_exits_FOR_integer_age_X_39 (next time)                            |     8 |
     | Array:                                                                           |       |
     | Foreign:                                                                         |       |
     |     breast_cancer_hazard                                                         |    24 |
     +----------------------------------------------------------------------------------+-------+
-    | Sum of member bytes                                                              |  1218 |
-    | Bytes per entity                                                                 |  1368 |
-    | Storage efficiency (%)                                                           |  89.0 |
+    | Sum of member bytes                                                              |  1170 |
+    | Bytes per entity                                                                 |  1320 |
+    | Storage efficiency (%)                                                           |  88.6 |
     +----------------------------------------------------------------------------------+-------+
 
   ************************************
@@ -1108,25 +1160,25 @@ Resource Use Report - Begin (for sub/member/replicate 0)
     |            1 |            1 |     0 |
     +--------------+--------------+-------+
 
-    +---------------------------+
-    |     Ticker Members        |
-    +-------------------+-------+
-    | Member            | Count |
-    +-------------------+-------+
-    | Attributes        |    15 |
-    |   Built-in        |     6 |
-    |   Simple          |     8 |
-    |   Maintained      |     1 |
-    |   Link            |     0 |
-    | Events            |     2 |
-    | Increments        |     1 |
-    | Multilink         |     0 |
-    | Internal          |     3 |
-    | Array             |     0 |
-    | Foreign           |     0 |
-    +-------------------+-------+
-    | All               |    21 |
-    +-------------------+-------+
+    +-----------------------------+
+    |     Ticker Members          |
+    +---------------------+-------+
+    | Member              | Count |
+    +---------------------+-------+
+    | Attributes          |    15 |
+    |   Built-in          |     6 |
+    |   Simple            |     8 |
+    |   Maintained        |     1 |
+    |   Link              |     0 |
+    | Events              |     2 |
+    | Increments          |     1 |
+    | Multilink           |     0 |
+    | Internal            |     3 |
+    | Array               |     0 |
+    | Foreign             |     0 |
+    +---------------------+-------+
+    | All                 |    21 |
+    +---------------------+-------+
 
     +----------------------------------------------------------------------------------------------+
     |     Ticker Events                                                                            |
@@ -1180,7 +1232,7 @@ Resource Use Report - Begin (for sub/member/replicate 0)
     |     NewPerson                          |    24 |
     |     TickEvent                          |    24 |
     | Increments:                            |       |
-    |     TickerEvents increment             |    32 |
+    |     TickerEvents increment             |    16 |
     | Multilink:                             |       |
     | Internal:                              |       |
     |     TickerEvents (inevent) event_count |     4 |
@@ -1189,9 +1241,9 @@ Resource Use Report - Begin (for sub/member/replicate 0)
     | Array:                                 |       |
     | Foreign:                               |       |
     +----------------------------------------+-------+
-    | Sum of member bytes                    |   156 |
-    | Bytes per entity                       |   208 |
-    | Storage efficiency (%)                 |  75.0 |
+    | Sum of member bytes                    |   140 |
+    | Bytes per entity                       |   192 |
+    | Storage efficiency (%)                 |  72.9 |
     +----------------------------------------+-------+
 
   ********************************************
