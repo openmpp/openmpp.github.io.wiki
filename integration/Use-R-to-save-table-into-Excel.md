@@ -14,16 +14,28 @@ Below is an example how to use `oms` JSON web-service to read multiple output ta
 * saving each table output values as separate Excel workbook sheet
 * saving all model runs metadata and tables metadata as separate sheets
 
+Input Excel workbook:
+
 ![Model run names in Excel](./images/integration/run_names_xlsx_2022_10_06.png "Model run names in Excel")
 ![Output table names in Excel](./images/integration/table_names_xlsx_2022_10_06.png "Output table names in Excel")
+
+Output Excel workbook:
+
+![Model output results and metadata in Excel](./images/integration/output_tables_data_xlsx_2023_02_07.png "Model output results and metadata in Excel")
 
 ### R script
 
 ```r
 #
 # Read multiple tables from multiple model runs and save it as XLSX file
-# Also save model runs meatadata and tables metadata (name, description, notes) into .csv files
+# Also save model runs metadata and tables metadata (name, description, notes) into .csv files
 # Model run names and table names are coming from another input XLSX file
+#
+# If any of library below is not installed then do:
+#   install.packages("jsonlite")
+#   install.packages("httr")
+#   install.packages("readxl")
+#   install.packages("writexl")
 #
 library("jsonlite")
 library("httr")
@@ -139,15 +151,27 @@ for (tbl in tn$TableNames)
 {
 
   allCct <- NULL
+  isFirst <- TRUE
 
   for (run in rn$RunNames)
   {
     cct <- read.csv(paste0(
       apiUrl, "model/", md, "/run/", URLencode(run, reserved = TRUE), "/table/", tbl, "/expr/csv"
       ))
-    cct$RunName <- run
- 
-    allCct <- rbind(allCct, cct)
+
+    # build a pivot table data frame:
+    # use first run results to assign all dimensions and measure(s)
+    # from all subsequent model run bind only expr_value column
+    if (isFirst) {
+      allCct <- rbind(allCct, cct)
+      isFirst <- FALSE
+    } else {
+      cval <- data.frame(expr_value = cct$expr_value)
+      allCct <- cbind(allCct, cval)
+    }
+
+    # use run name for expression values column name
+    names(allCct)[names(allCct) == 'expr_value'] <- run
   }
   shts[[ tbl ]] <- allCct
 }

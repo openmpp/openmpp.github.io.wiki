@@ -15,6 +15,10 @@ from 3 model runs: `"New 123,000 cases", "New 456,000 cases", "New 789,000 cases
 #
 # Read table values from multiple model runs and save it as TableName.csv
 #
+# If any of library below is not installed then do:
+#   install.packages("jsonlite")
+#   install.packages("httr")
+#
 library("jsonlite")
 library("httr")
 

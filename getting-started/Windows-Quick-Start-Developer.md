@@ -132,7 +132,7 @@ C:\openmpp_win_20210304\models\RiskPaths\ompp\build\
 C:\openmpp_win_20210304\models\RiskPaths\ompp\src\
 ```
 
-2. If you are using Visual Studio 2017 then recepie above may not solve the problem. In that case you need to rebuild  `libopenm` openM++ model run-time libarary.
+2. If you are using Visual Studio 2019 or 2017 then recepie above may not solve the problem. In that case you need to rebuild  `libopenm` openM++ model run-time libarary.
 
 * Open solution `C:\openmpp_win_20210304\openm\openm.sln`:
 
