@@ -270,7 +270,6 @@ Following options supported by oms:
 -oms.Languages:     comma-separated list of supported languages, default: en
 -oms.CodePage:      code page to convert source file into utf-8, e.g.: windows-1252
 -oms.DoubleFormat:  format to convert float or double value to string, default: %.15g
--oms.MaxRowCount:   max number of rows to return from read parameters or output tables, default: 100
 -oms.MaxRunHistory: max number of model runs to keep in run list history, default: 1000
 
 -OpenM.LogToConsole:     if true then log to standard output (default true)
@@ -310,7 +309,6 @@ UrlSaveTo     =                # file path to save oms URL, if relative then mus
 LogRequest    = false          # if true then log HTTP requests
 Languages     = en             # comma-separated list of supported languages
 CodePage      =                # code page to convert source file into utf-8, e.g.: windows-1252
-MaxRowCount   = 100            # max number of rows to return from read parameters or output tables
 MaxRunHistory = 1000           # max number of model runs to keep in run list history
 DoubleFormat  = %.15g          # format to convert float or double value to string, e.g. %.15g
 

@@ -71,15 +71,14 @@ For example:
 ```
 Name       - (required) output table name
 Offset     - (optional) zero-based start row to select output table values
-Size       - (optional) max row count to select output table values.
-IsLastPage - (optional) if true then always return non-empty last page of data.
+Size       - (optional) max row count to select output table values, if size <= 0 then all rows selected
+IsLastPage - (optional) if true then always return non-empty last page of data
 FilterById - (optional) conditions to filter dimension enum id's
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ValueName  - (optional) if not empty then only that value selected (ex.: "acc2"), default: all values
 IsAccum    - (optional) if true then select accumulators
 IsAllAccum - (optional) if true then select from "all accumulators" view else from accumulators table
 ```
-By default oms service selects 100 rows (it can be configured). If `Size` <= 0 specified then all rows selected.
 
 Filter conditions joined by AND and can have following operations:
 ```

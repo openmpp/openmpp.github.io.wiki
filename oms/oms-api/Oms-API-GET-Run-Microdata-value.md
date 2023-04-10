@@ -31,9 +31,8 @@ but if there are multiple runs with same name in database than result is undefin
 ```
 ```
 :start - (optional) start "page" row number, zero-based.
-:count - (optional) "page" size, number of rows to select.
+:count - (optional) "page" size, number of rows to select, if count <= 0 then all rows selected
 ```
-By default oms service selects 100 rows (it can be configured). If count <= 0 specified then all rows selected.
 
 **Call examples:**
 ```
