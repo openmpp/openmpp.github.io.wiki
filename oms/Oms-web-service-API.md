@@ -442,6 +442,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [DELETE state of model run job from history](Oms-API-DELETE-job-history-state)
     DELETE /api/service/job/delete/history/:job
 
+#### [GET archive state](Oms-API-GET-archive-state)
+    GET /api/archive/state
+
 
 ### Administrative: manage web-service state
 

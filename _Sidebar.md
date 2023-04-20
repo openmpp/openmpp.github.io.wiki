@@ -251,6 +251,7 @@
 * [GET state of model run job from history](Oms-API-GET-job-history-state)
 * [PUT model run job into other queue position](Oms-API-PUT-job-queue-position)
 * [DELETE state of model run job from history](Oms-API-DELETE-job-history-state)
+* [GET archive state](Oms-API-GET-archive-state)
 
 **Administrative: manage web-service state**
 

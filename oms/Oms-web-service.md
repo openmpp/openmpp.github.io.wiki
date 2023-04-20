@@ -101,8 +101,8 @@ This argument is used to identify model run or modeling task run.
 
 Modeling task run can be identified by task run stamp or task run name. 
 
-Model run can be identified by run digest, run stamp or run name. It is recommended to use run digest because it is uniquely identifies model run. Run stamp can be explicitly specified as command line option when you run the model. 
-If run stamp not specified then it is automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123. 
+Model run can be identified by run digest, run stamp or run name. It is recommended to use run digest because it is uniquely identifies model run. Run stamp can be explicitly specified as command line option when you run the model.
+If run stamp not specified then it is automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123.
 It is also possible to use run name, which is more human readable than digest, but if there are multiple runs with same name in database than result is undefined.
 
 #### :lang - language code
@@ -220,8 +220,9 @@ oms -l localhost:4044 -oms.LogRequest -OpenM.LogToConsole false -OpenM.LogToFile
 * typical settings for model user in cloud:
   * allow user home directory with downloads and uploads
   * use model run jobs to manage back-end computational servers resources
+  * enable automatic user data cleanup: archive old model runs and input scenarios into text files and remove it from database
 ```bash
-oms -l localhost:4044 -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.JobDir job
+oms -l localhost:4044 -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.JobDir job -oms.ArchiveDays 60
 ```
 It is recommended to use `oms.ini` file to avoid long command lines, especially for cloud environment where you may want to combine log options and user options from two examples above.
 
@@ -257,20 +258,21 @@ Following options supported by oms:
 -ini ini-file:      path to ini-file (short of OpenM.IniFile)
 -oms.ApiOnly:       if true then API only web-service, no web UI
 -oms.RootDir:       oms root directory, default: current directory
--oms.ModelDir:      models directory, if relative then must be relative to root directory, default: models/bin
--oms.ModelLogDir:   models log directory, if relative then must be relative to root directory: default: "models/log
--oms.HomeDir:       user personal home directory, if relative then must be relative to root directory
+-oms.ModelDir:      models directory, if relative then must be relative to oms root directory, default: models/bin
+-oms.ModelLogDir:   models log directory, if relative then must be relative to oms root directory: default: "models/log
+-oms.HomeDir:       user personal home directory, if relative then must be relative to oms root directory
 -oms.AllowDownload: if true then allow download from user home/io/download directory
 -oms.AllowUpload:   if true then allow upload to user home/io/upload directory
--oms.HtmlDi:        front-end UI directory, if relative then must be relative to root directory, default: html
+-oms.HtmlDi:        front-end UI directory, if relative then must be relative to oms root directory, default: html
 -oms.EtcDir:        configuration files directory, if relative then must be relative to oms root directory, default: etc
--oms.JobDir:        model run jobs directory, if relative then must be relative to root directory
+-oms.JobDir:        model run jobs directory, if relative then must be relative to oms root directory
 -oms.Name:          oms instance name, used model run by jobs, automatically generated if empty
--oms.UrlSaveTo:     file path to save oms URL in form of: http://localhost:4040, if relative then must be relative to root directory
+-oms.UrlSaveTo:     file path to save oms URL in form of: http://localhost:4040, if relative then must be relative to oms root directory
 -oms.Languages:     comma-separated list of supported languages, default: en
 -oms.CodePage:      code page to convert source file into utf-8, e.g.: windows-1252
 -oms.DoubleFormat:  format to convert float or double value to string, default: %.15g
--oms.MaxRunHistory: max number of model runs to keep in run list history, default: 1000
+-oms.ArchiveDays:   if > 0 then number of days to keep model runs, input sets, downloads moving it into archive directory, default: 0
+-oms.ArchiveDir:    archive directory, if relative then must be relative to oms root directory, default: home/io/download
 
 -OpenM.LogToConsole:     if true then log to standard output (default true)
 -v:                      if true then log to standard output (short of OpenM.LogToConsole)
@@ -288,37 +290,69 @@ Following options supported by oms:
 #### Example of oms.ini
 
 ```
-; This is a comment, started with ; semicolon
-# This is a comment, started with # hash
-; boolean options can be "true" or "false"
+; This is a comment
+# This is also a comment
+
+; Ini file can be supplied to oms.exe as command line option "-ini" or "-OpenM.IniFile"
+; "-ini" is a short form of "-OpenM.IniFile", command lines below are equal:
+;
+# oms.exe -ini           path/to/oms.ini
+# oms.exe -OpenM.IniFile path/to/oms.ini
+
+; "-l"   is a short form of "-oms.Listen", command lines below are equal:
+;
+# oms.exe -l          localhost:4040
+# oms.exe -oms.Listen localhost:4040
+
+; boolean options can be "true" or "false" or empty value
+; boolean empty value is the same as "true"
+; for example both command lines below are equal:
+;
+# oms -oms.ApiOnly
+# oms -oms.ApiOnly true
 
 [oms]
-Listen        = localhost:4040 # address to listen, default: localhost:4040
-RootDir       =                # oms "root" directory, expected to have log subfolder
-ModelDir      = models/bin     # models executable and model.sqlite directory, if relative then must be relative to oms root directory
-ModelLogDir   = models/log     # models log directory, if relative then must be relative to oms root directory
-HomeDir       = models/home    # user personal home directory, if relative then must be relative to oms root directory
-AllowDownload = false          # if true then allow download from user home sub-directory: home/io/download
-AllowUpload   = false          # if true then allow upload to user home sub-directory: home/io/upload
-ApiOnly       = false          # if true then API only web-service, no web UI
-HtmlDir       = html           # front-end web UI directory, if relative then must be relative to oms root directory
-EtcDir        = etc            # configuration files directory, if relative then must be relative to oms root directory
-JobDir        =                # jobs control directory, if empty then jobs control disabled
-Name          =                # instance name, used for job control
-UrlSaveTo     =                # file path to save oms URL, if relative then must be relative to oms root directory
-LogRequest    = false          # if true then log HTTP requests
-Languages     = en             # comma-separated list of supported languages
-CodePage      =                # code page to convert source file into utf-8, e.g.: windows-1252
-MaxRunHistory = 1000           # max number of model runs to keep in run list history
-DoubleFormat  = %.15g          # format to convert float or double value to string, e.g. %.15g
+;
+; Listen         = localhost:4040 # address to listen, default: localhost:4040
+; RootDir        =                # oms "root" directory, expected to have log subfolder
+; ModelDir       = models/bin     # models executable and model.sqlite directory, if relative then must be relative to oms root directory
+; ModelLogDir    = models/log     # models log directory, if relative then must be relative to oms root directory
+; HomeDir        = models/home    # user personal home directory, if relative then must be relative to oms root directory
+; AllowDownload  = false          # if true then allow download from user home sub-directory: home/io/download
+; AllowUpload    = false          # if true then allow upload to user home sub-directory: home/io/upload
+; AllowMicrodata = false          # if true then allow model run microdata
+; UrlSaveTo      =                # file path to save oms URL, if relative then must be relative to oms root directory
+; LogRequest     = false          # if true then log HTTP requests
+; ApiOnly        = false          # if true then API only web-service, no web UI
+; HtmlDir        = html           # front-end web UI directory, if relative then must be relative to oms root directory
+; EtcDir         = etc            # configuration files directory, if relative then must be relative to oms root directory
+; JobDir         =                # jobs control directory, if empty then jobs control disabled
+; Name           =                # instance name, used for job control
+; ArchiveDays    = 0              # if > 0 then number of days to keep model runs, input sets, downloads moving it into archive directory
+; ArchiveDir     =                # archive directory, if relative then must be relative to oms root directory
+; Languages      = en             # comma-separated list of supported languages
+; CodePage       =                # code page to convert source file into utf-8, e.g.: windows-1252
+; DoubleFormat   = %.15g          # format to convert float or double value to string, e.g. %.15g
 
-; Log settings:
+[OpenM]
+;
+; LogToConsole = true      # if true then log to standard output
+; LogToFile = false        # if true then log to file
+; LogFilePath = oms.log    # log file path, default = current/dir/exeName.log
+; LogUseTimeStamp = false  # if true then use time-stamp in log file name
+; LogUsePidStamp = false   # if true then use pid-stamp in log file name
+; LogUseDailyStamp = false # if true then use daily-stamp in log file name
+; LogSql = false           # if true then log sql statements into log file
+
+; "-v" is a short form of "-OpenM.LogToConsole"
+
+; log settings:
 ; log can be enabled/disabled for 3 independent streams:
 ;   console             - standard output
 ;   "current" log file  - log file with specified name, overwritten on every model run
 ;   "stamped" log file  - log file with unique name, created for every model run
 ;
-; "stamped" name produced from "current" name by adding time-stamp and/or process-id-stamp, i.e.:
+; "stamped" name produced from "current" name by adding time-stamp and/or pid-stamp, i.e.:
 ;   oms.log => oms.2012_08_17_16_04_59_148.123456.log
 #
 ; LogUseDailyStamp creates new log file every day
@@ -326,15 +360,42 @@ DoubleFormat  = %.15g          # format to convert float or double value to stri
 ;   = false if log file disabled (default)
 ;   = false if "stamped" log file enabled
 ;   = true  if log file enabled and "stamped" log file disabled
+
+;#
+; ArchiveKeepRun, ArchiveKeepSet options:
+;   - allow to exclude some model runs or input sets (scenarios) from archiving.
+;   - those options can be specified only through ini-file, not as command line arguments of oms.exe
+
+; ArchiveKeepRun option(s) allow to keep model run(s) in database and prevent it from being archived.
+; First (base) model run never archived.
 ;
-[OpenM]
-LogToConsole = true      # if true then log to standard output
-LogToFile = false        # if true then log to file
-LogFilePath = oms.log    # log file path, default = current/dir/exeName.log
-LogUseTimeStamp = false  # if true then use time-stamp in log file name
-LogUsePidStamp = false   # if true then use pid-stamp in log file name
-LogUseDailyStamp = false # if true then use daily-stamp in log file name
-LogSql = false           # if true then log sql statements into log file
+; Model can be specified by name or by unique model digest
+;   if model name used and there are multiple models with the same name then result undefined
+; Model run can be specified by name, run stamp or unique run digest
+;   if run specified by name or run stamp and there multiple runs with the same name (or stam) then result is undefined
+; KEEP-ALL-RUNS means keep all model runs, do not archive
+;
+; For each model you can specify multiple runs to keep as a list of comma-separated names or run stamps or digests
+; Use "double" or 'single' quotes if run name or run stamp contains , comma inside
+;
+[ArchiveKeepRun]
+; NewCaseBased = KEEP-ALL-RUNS   # keep all model runs of NewCaseBased model
+;
+; RiskPaths = Microdata in CSV, "Microdata to database"   # RiskPaths model, do not archive runs: "Microdata in CSV" and "Microdata to database"
+; 6ea6d7fe44b76493c5d13ae6d01bdd35 = ecfbf3f5268dfcf7e346ac7586e8bfff, 9317b0f9e8eecca559298c968a634692   # same as above, using digests
+
+; ArchiveKeepSet option(s) allow to keep input set(s) in database and prevent it from being archived.
+; First input set (a.k.a Default scenario) never archived.
+;
+; Input set must be specified by name, see above section [ArchiveKeepRun] for more details.
+; KEEP-ALL-SETS means keep all model input sets (scenarios), do not archive
+;
+[ArchiveKeepSet]
+; NewCaseBased  KEEP-ALL-SETS   # keep all input set (scenarios) of NewCaseBased model
+;
+; RiskPaths = More cases, 'Ontario, Quebec, Alberta'   # RiskPaths model, do not archive scenarios: "More cases" and "Ontario, Quebec, Alberta"
+; 6ea6d7fe44b76493c5d13ae6d01bdd35 = Microdata in CSV, "Microdata to database"   # same as above, using model digest
+
 ```
 
 ### Oms directory structure: user home and jobs directories
