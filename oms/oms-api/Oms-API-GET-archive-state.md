@@ -40,6 +40,7 @@ http://localhost:4040/api/archive/state
     {
       "ModelDigest": "6ea6d7fe44b76493c5d13ae6d01bdd35",
       "ModelName": "RiskPaths",
+      "Version": "3.0.0.0",
       "Run": [
         {
           "ModelName": "RiskPaths",
