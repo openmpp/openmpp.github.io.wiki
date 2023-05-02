@@ -54,8 +54,8 @@ The OpenM++ compiler deduces whether an attribute is event-like or time-like fro
 
 There are three situations where use of a time-like attribute could violate the model specification and produce unexpected or incorrect model results.
 
-1. A time-like filter of an entity table;
-2. A time-like dimension of an entity table;
+1. A time-like filter of an entity table or entity set;
+2. A time-like dimension of an entity table or entity set;
 3. The use of a time-like attribute in an event time function.
 
 For situation 1, consider the following table declaration using the time-like attribute `first6months` introduced above.
