@@ -26,7 +26,9 @@ http://localhost:4040/api/service/config
   "AllowUserHome": true,
   "AllowDownload": true,
   "AllowUpload": true,
+  "AllowMicrodata": false,
   "IsJobControl": true,
+  "IsArchive": false,
   "Env": {
     "OM_CFG_INI_ALLOW": "true",
     "OM_CFG_INI_ANY_KEY": "true"

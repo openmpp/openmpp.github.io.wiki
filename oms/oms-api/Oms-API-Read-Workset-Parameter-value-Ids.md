@@ -59,12 +59,11 @@ For example:
 ```
 Name       - (required) parameter name
 Offset     - (optional) zero-based start row to select parameter values
-Size       - (optional) max row count to select parameter values.
+Size       - (optional) max row count to select parameter values, if size <= 0 then all rows selected
 IsLastPage - (optional) if true then always return non-empty last page of data.
 FilterById - (optional) conditions to filter dimension enum id's
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ```
-By default oms service selects 100 rows (it can be configured). If `Size` <= 0 specified then all rows selected.
 
 Filter conditions joined by AND and can have following operations:
 ```

@@ -64,12 +64,11 @@ For example:
 ```
 Name       - (required) microdata name
 Offset     - (optional) zero-based start row to select microdata values
-Size       - (optional) max row count to select microdata values.
+Size       - (optional) max row count to select microdata values, if size <= 0 then all rows selected
 IsLastPage - (optional) if true then always return non-empty last page of data.
 FilterById - (optional) conditions to filter  attribute values, if attribute is enum-based then filter by enum id(s).
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ```
-By default oms service selects 100 rows (it can be configured). If `Size` <= 0 specified then all rows selected.
 
 Filter conditions joined by AND and can have following operations:
 ```
