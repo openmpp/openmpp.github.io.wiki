@@ -8,7 +8,7 @@ DELETE /api/model/:model/unlink/run/:run
 
 Both methods above produce identical results. First method is more safe to use, it does inside of one transaction.
 
-Second `unlink` method is mor suitable for UI because it does delete in multiple smaller transactions.
+Second `/unlink/` method is more suitable for UI because it does delete in multiple smaller transactions.
 As result UI is more responsive but it can potentially lead to the data corruption in database.
 Also this method is asynchronous: it starts run delete return a response immediately.
 You need to check the results later by using [GET status of model run](Oms-API-GET-run-status)
