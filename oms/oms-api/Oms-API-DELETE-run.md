@@ -1,9 +1,19 @@
-Delete model run results from database, including output table values and values of run input parameters.
+Delete model run results from database, including output table values, input parameters and microdata.
 
 **Method:**
 ```
 DELETE /api/model/:model/run/:run
+DELETE /api/model/:model/unlink/run/:run
 ```
+
+Both methods above produce identical results. First method is more safe to use, it does inside of one transaction.
+
+Second `unlink` method is mor suitable for UI because it does delete in multiple smaller transactions.
+As result UI is more responsive but it can potentially lead to the data corruption in database.
+Also this method is asynchronous: it starts run delete return a response immediately.
+You need to check the results later by using [GET status of model run](Oms-API-GET-run-status)
+or [GET list of model runs](Oms-API-GET-run-list) or other methods to make sure that particular model run deleted
+and no longer exist in the list of model runs.
 
 **Arguments:**
 ```
@@ -26,6 +36,8 @@ but if there are multiple runs with same name in database than result is undefin
 curl -v -X DELETE http://localhost:4040/api/model/modelOne/run/Default-4
 curl -v -X DELETE http://localhost:4040/api/model/_201208171604590148_/run/05403de52f30f59b050417561914fbb8
 curl -v -X DELETE http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998
+
+curl -v -X DELETE http://localhost:4040/api/model/modelOne/unlink/run/Default-4
 ```
 
 ```
