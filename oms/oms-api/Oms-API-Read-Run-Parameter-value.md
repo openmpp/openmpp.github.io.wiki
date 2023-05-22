@@ -43,7 +43,7 @@ For example:
   "Name": "ageSex",
   "Offset": 0,
   "Size": 100,
-  "IsLastPage": true,
+  "IsFullPage": true,
   "Filter": [{
       "Name": "AgeGroup",
       "Op": "IN",
@@ -68,7 +68,7 @@ For example:
 Name       - (required) parameter name
 Offset     - (optional) zero-based start row to select parameter values
 Size       - (optional) max row count to select parameter values.
-IsLastPage - (optional) if true then always return non-empty last page of data.
+IsFullPage - (optional) if true then always return non-empty last page of data.
 Filter     - (optional) conditions to filter dimension enum code(s)
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ```
@@ -125,7 +125,7 @@ Result:
 < Date: Fri, 14 Dec 2018 01:53:21 GMT
 < Content-Length: 544
 <
-{"Layout":{"Offset":0,"Size":8,"IsLastPage":true}
+{"Layout":{"Offset":0,"Size":8,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"Dims":["10-20","M"],"IsNull":false,"Value":0.1,"SubId":0}
 ,{"Dims":["10-20","F"],"IsNull":false,"Value":0.2,"SubId":0}
 ,{"Dims":["20-30","M"],"IsNull":false,"Value":0.3,"SubId":0}
@@ -145,7 +145,7 @@ JSON body:
   "Name":       "ageSex",
   "Offset":     6,
   "Size":       4,
-  "IsLastPage": true,
+  "IsFullPage": true,
   "Filter":     [],
   "OrderBy":    []
 }
@@ -153,7 +153,7 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":6,"Size":2,"IsLastPage":true}
+{"Layout":{"Offset":6,"Size":2,"IsFullPage":true,"IsLastPage":true}
 ,"Page":[{"Dims":["40+","M"],"IsNull":false,"Value":0.7,"SubId":0}
 ,{"Dims":["40+","F"],"IsNull":false,"Value":0.8,"SubId":0}
 ]}
@@ -179,7 +179,7 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":2,"Size":6,"IsLastPage":true}
+{"Layout":{"Offset":2,"Size":6,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"Dims":["30-40","F"],"IsNull":false,"Value":0.6,"SubId":0}
 ,{"Dims":["30-40","M"],"IsNull":false,"Value":0.5,"SubId":0}
 ,{"Dims":["20-30","F"],"IsNull":false,"Value":0.4,"SubId":0}
@@ -220,7 +220,7 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":0,"Size":2,"IsLastPage":true}
+{"Layout":{"Offset":0,"Size":2,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"Dims":["40+","F"],"IsNull":false,"Value":0.8,"SubId":0}
 ,{"Dims":["20-30","F"],"IsNull":false,"Value":0.4,"SubId":0}
 ]}

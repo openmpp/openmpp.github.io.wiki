@@ -35,7 +35,7 @@ For example:
   "Name": "ageSex",
   "Offset": 0,
   "Size": 100,
-  "IsLastPage": true,
+  "IsFullPage": true,
   "FilterById": [{
       "Name": "AgeGroup",
       "Op": "IN",
@@ -60,7 +60,7 @@ For example:
 Name       - (required) parameter name
 Offset     - (optional) zero-based start row to select parameter values
 Size       - (optional) max row count to select parameter values, if size <= 0 then all rows selected
-IsLastPage - (optional) if true then always return non-empty last page of data.
+IsFullPage - (optional) if true then always return non-empty last page of data.
 FilterById - (optional) conditions to filter dimension enum id's
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ```
@@ -112,7 +112,7 @@ Result:
 < Date: Fri, 14 Dec 2018 01:48:51 GMT
 < Content-Length: 508
 <
-{"Layout":{"Offset":0,"Size":8,"IsLastPage":true}
+{"Layout":{"Offset":0,"Size":8,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"DimIds":[10,0],"IsNull":false,"Value":0.1,"SubId":0}
 ,{"DimIds":[10,1],"IsNull":false,"Value":0.2,"SubId":0}
 ,{"DimIds":[20,0],"IsNull":false,"Value":0.3,"SubId":0}
@@ -132,13 +132,13 @@ JSON body:
   "Name":       "ageSex",
   "Offset":     6,
   "Size":       4,
-  "IsLastPage": true
+  "IsFullPage": true
 }
 ```
 
 Result:
 ```
-{"Layout":{"Offset":6,"Size":2,"IsLastPage":true}
+{"Layout":{"Offset":6,"Size":2,"IsFullPage":true,"IsLastPage":true}
 ,"Page":[{"DimIds":[40,0],"IsNull":false,"Value":0.7,"SubId":0}
 ,{"DimIds":[40,1],"IsNull":false,"Value":0.8,"SubId":0}
 ]}
@@ -165,7 +165,7 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":2,"Size":6,"IsLastPage":true}
+{"Layout":{"Offset":2,"Size":6,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"DimIds":[30,1],"IsNull":false,"Value":0.6,"SubId":0}
 ,{"DimIds":[30,0],"IsNull":false,"Value":0.5,"SubId":0}
 ,{"DimIds":[20,1],"IsNull":false,"Value":0.4,"SubId":0}
@@ -206,7 +206,7 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":0,"Size":2,"IsLastPage":true}
+{"Layout":{"Offset":0,"Size":2,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"DimIds":[40,1],"IsNull":false,"Value":0.8,"SubId":0}
 ,{"DimIds":[20,1],"IsNull":false,"Value":0.4,"SubId":0}
 ]}
