@@ -127,7 +127,7 @@ void Ticker::TickEvent()
 ...
 ```
 
-In a real situation, values of attributes could be examined in the Visual Studio Debugger, exactly like debugging after a break point.
+In a real situation, values of attributes could be examined in the Visual Studio Debugger, exactly like debugging after a Debug break point is hit.
 
 ### Debug model c++ code ### 
 
