@@ -90,6 +90,45 @@ For example, if your model location is: `C:\my-models\BestModel` then add: `OM_B
 
 ![Set OM_Model environment variable in Visual Studio project](./images/visual_studio/visual_studio_set_OM_OzProj-2021-06-14.png "Set OM_Model environment variable in Visual Studio project")
 
+### Debug model run-time errors ### 
+
+Model run-time errors cause a model to emit a log message and halt with a non-zero return code.
+Here's an example of a model run-time error message:
+
+```
+Simulation error: attempt to assign -1 to range REPORT_TIME which has limits [0,200] when current time is 0.000000000000000 in entity_id 1 in or after event TickEvent in simulation member 0 with combined seed 1
+```
+
+Model run-time errors are implemented in OpenM++ using C++ exceptions.
+C++ exceptions can be trapped by Visual Studio when running a Debug version of a model.
+If trapped, execution will halt when a run-time error occurs.
+This allows direct examination of entities, attributes, local variables, etc. in the Visual Studio Debugger to troubleshoot the cause of the error.
+
+To tell Visual Studio to break if a model run-time exception occurs, ensure that `<All C++ Exceptions not in this list>` is checked in `Debug > Windows > Exception Settings`:
+
+![Turn on C++ Debug Exception Settings in Visual Studio](./images/visual_studio/visual_studio_debug_exception_settings-2022-05-29.png "Set Visual Studio Debug Exception Settings")
+
+If a model run-time error occurs in a Visual Studio session with a Debug version of a model, display the call stack window in Visual Studio to identify the model code location which caused the error.
+In the following screenshot, the call stack entry `NewTimeBasedD.exe]!Ticker::TickEvent` is the topmost model code entry in the call stack when the run-time error occurred.
+
+![C++ Debug call stack in Visual Studio](./images/visual_studio/visual_studio_debug_call_stack-2022-05-29.png "Visual Studio Debug Call Stack")
+
+Double clicking that call stack entry causes Visual Studio to navigate to the model code line which produced the error.
+In this example, the line is in the module `TickerCore.mpp` of the `NewCaseBased` model which was modified to deliberately cause a run-time error:
+
+```cpp
+void Ticker::TickEvent()
+{
+    // Increment report time
+    report_time = COERCE(REPORT_TIME, report_time + 1);
+    report_time = -1;
+
+    // Age all Persons to the current time.
+...
+```
+
+In a real situation, values of attributes could be examined in the Visual Studio Debugger, exactly like debugging after a break point.
+
 ### Debug model c++ code ### 
 
 By default model compiled to debug only `*.ompp` and `*.mpp` source code, not a model C++ code.
