@@ -113,7 +113,7 @@ In the following screenshot, the call stack entry `NewTimeBasedD.exe]!Ticker::Ti
 
 ![C++ Debug call stack in Visual Studio](./images/visual_studio/visual_studio_debug_call_stack-2022-05-29.png "Visual Studio Debug Call Stack")
 
-Double clicking that call stack entry causes Visual Studio to navigate to the model code line which produced the error.
+Double clicking that call stack entry causes Visual Studio to navigate to the model code line which caused the error.
 In this example, the line is in the module `TickerCore.mpp` of the `NewCaseBased` model which was modified to deliberately cause a run-time error:
 
 ```cpp
