@@ -109,7 +109,7 @@ To tell Visual Studio to break if a model run-time exception occurs, ensure that
 ![Turn on C++ Debug Exception Settings in Visual Studio](./images/visual_studio/visual_studio_debug_exception_settings-2022-05-29.png "Set Visual Studio Debug Exception Settings")
 
 If a model run-time error occurs in a Visual Studio session with a Debug version of a model, display the call stack window in Visual Studio to identify the model code location which caused the error.
-In the following screenshot, the call stack entry `NewTimeBasedD.exe]!Ticker::TickEvent` is the topmost model code entry in the call stack when the run-time error occurred.
+In the following screenshot, the call stack entry `NewTimeBasedD.exe]!Ticker::TickEvent() Line 79` is the topmost model code entry in the call stack when the run-time error occurred.
 
 ![C++ Debug call stack in Visual Studio](./images/visual_studio/visual_studio_debug_call_stack-2022-05-29.png "Visual Studio Debug Call Stack")
 
