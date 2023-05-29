@@ -42,6 +42,7 @@ For example:
   "Name": "Person",
   "Offset": 8,
   "Size": 16,
+  "IsFullPage": true,
   "Filter": [{
       "Name": "Age",
       "Op": "BETWEEN",
@@ -69,7 +70,7 @@ For example:
 Name       - (required) microdata name
 Offset     - (optional) zero-based start row to select microdata values
 Size       - (optional) max row count to select microdata values, if size <= 0 then all rows selected
-IsLastPage - (optional) if true then always return non-empty last page of data.
+IsFullPage - (optional) if true then always return non-empty last page of data.
 Filter     - (optional) conditions to filter attribute values, if attribute is enum-based then filter by enum code(s).
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ```
@@ -156,6 +157,7 @@ Result:
     "Layout": {
         "Offset": 8,
         "Size": 2,
+        "IsFullPage":false,
         "IsLastPage": false
     }
 }
@@ -295,6 +297,7 @@ Result:
     "Layout": {
         "Offset": 0,
         "Size": 3,
+        "IsFullPage":false,
         "IsLastPage": false
     }
 }

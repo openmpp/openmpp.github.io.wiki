@@ -44,7 +44,7 @@ For example:
   "Name": "salarySex",
   "Offset": 0,
   "Size": 100,
-  "IsLastPage": true,
+  "IsFullPage": true,
   "FilterById": [{
       "Name": "AgeGroup",
       "Op": "IN",
@@ -72,7 +72,7 @@ For example:
 Name       - (required) output table name
 Offset     - (optional) zero-based start row to select output table values
 Size       - (optional) max row count to select output table values, if size <= 0 then all rows selected
-IsLastPage - (optional) if true then always return non-empty last page of data
+IsFullPage - (optional) if true then always return non-empty last page of data
 FilterById - (optional) conditions to filter dimension enum id's
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ValueName  - (optional) if not empty then only that value selected (ex.: "acc2"), default: all values
@@ -126,7 +126,7 @@ Result:
 < Date: Tue, 19 Dec 2017 19:04:15 GMT
 < Transfer-Encoding: chunked
 <
-{"Layout":{"Offset":0,"Size":36,"IsLastPage":true}
+{"Layout":{"Offset":0,"Size":36,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"DimIds":[100,0],"Value":50,"IsNull":false,"ExprId":0}
 ,{"DimIds":[100,1],"Value":60,"IsNull":false,"ExprId":0}
 ,{"DimIds":[100,800],"Value":1,"IsNull":false,"ExprId":0}
@@ -174,13 +174,13 @@ JSON body:
   "Name":       "salarySex",
   "Offset":     32,
   "Size":       8,
-  "IsLastPage": true
+  "IsFullPage": true
 }
 ```
 
 Result:
 ```
-{"Layout":{"Offset":32,"Size":4,"IsLastPage":true}
+{"Layout":{"Offset":32,"Size":4,"IsFullPage":true,"IsLastPage":true}
 ,"Page":[{"DimIds":[200,800],"Value":1606,"IsNull":false,"ExprId":3}
 ,{"DimIds":[300,0],"Value":212.8,"IsNull":false,"ExprId":3}
 ,{"DimIds":[300,1],"Value":320,"IsNull":false,"ExprId":3}
@@ -210,7 +210,7 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":0,"Size":18,"IsLastPage":true}
+{"Layout":{"Offset":0,"Size":18,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"DimIds":[300,0],"Value":53.2,"IsNull":false,"AccId":0,"SubId":0}
 ,{"DimIds":[300,1],"Value":64,"IsNull":false,"AccId":0,"SubId":0}
 ,{"DimIds":[300,800],"Value":3,"IsNull":false,"AccId":0,"SubId":0}
@@ -266,7 +266,7 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":0,"Size":4,"IsLastPage":true}
+{"Layout":{"Offset":0,"Size":4,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"DimIds":[300,800],"SubId":0,"IsNull":[false],"Value":[807]}
 ,{"DimIds":[300,1],"SubId":0,"IsNull":[false],"Value":[69]}
 ,{"DimIds":[100,800],"SubId":0,"IsNull":[false],"Value":[802]}
