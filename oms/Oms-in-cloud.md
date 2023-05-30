@@ -108,6 +108,7 @@ HostLine = @-HOST-@ slots=@-CORES-@
 ```
 
 Based on `job.ini` above oms will create MPI `hostfile` with back-end servers assignment for each particular model run.
+
 In order to use that `hostfile` you should modify model run template(s) in openM++ `etc/` directory.
 For example on Linux with openMPI:
 ```
