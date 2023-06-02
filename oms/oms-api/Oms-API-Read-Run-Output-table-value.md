@@ -63,6 +63,8 @@ For example:
       "IsDesc": true
     }
   ],
+  "IsSubId": true,
+  "SubId": 2,
   "ValueName": "acc2",
   "IsAccum": true,
   "IsAllAccum": true
@@ -75,6 +77,8 @@ Size       - (optional) max row count to select output table values, if size <= 
 IsFullPage - (optional) if true then always return non-empty last page of data
 Filter     - (optional) conditions to filter dimension enum id's
 OrderBy    - (optional) list of columns indexes (one based) to order by
+IsSubId    - (optional) if true then select only single sub-value, default: all sub-values
+SubId      - (optional) sub-value id to select if IsSubId is true
 ValueName  - (optional) if not empty then only that value selected (ex.: "acc2"), default: all values
 IsAccum    - (optional) if true then select accumulators
 IsAllAccum - (optional) if true then select from "all accumulators" view else from accumulators table
@@ -277,7 +281,9 @@ JSON body:
       "IsDesc": true
     }
   ],
-  "ValueName": "acc2",
+  "IsSubId": true,
+  "SubId": 2,
+  "ValueName": "acc1",
   "IsAccum": true,
   "IsAllAccum": true
 }
@@ -285,12 +291,11 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":0,"Size":4,"IsFullPage":false,"IsLastPage":true}
-,"Page":[{"Dims":["H","all"],"SubId":0,"IsNull":[false],"Value":[807]}
-,{"Dims":["H","F"],"SubId":0,"IsNull":[false],"Value":[69]}
-,{"Dims":["L","all"],"SubId":0,"IsNull":[false],"Value":[802]}
-,{"Dims":["L","F"],"SubId":0,"IsNull":[false],"Value":[62]}
-]}
+{"Page":[{"Dims":["H","all"],"SubId":2,"IsNull":[false],"Value":[804]}
+,{"Dims":["H","F"],"SubId":2,"IsNull":[false],"Value":[5]}
+,{"Dims":["L","all"],"SubId":2,"IsNull":[false],"Value":[802]}
+,{"Dims":["L","F"],"SubId":2,"IsNull":[false],"Value":[3]}],
+"Layout":{"Offset":0,"Size":4,"IsLastPage":true,"IsFullPage":false}}
 ```
 
 

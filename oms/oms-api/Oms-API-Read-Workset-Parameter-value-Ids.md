@@ -36,6 +36,8 @@ For example:
   "Offset": 0,
   "Size": 100,
   "IsFullPage": true,
+  "IsSubId": true,
+  "SubId": 2,
   "FilterById": [{
       "Name": "AgeGroup",
       "Op": "IN",
@@ -61,6 +63,8 @@ Name       - (required) parameter name
 Offset     - (optional) zero-based start row to select parameter values
 Size       - (optional) max row count to select parameter values, if size <= 0 then all rows selected
 IsFullPage - (optional) if true then always return non-empty last page of data.
+IsSubId    - (optional) if true then select only single sub-value, default: all sub-values
+SubId      - (optional) sub-value id to select if IsSubId is true
 FilterById - (optional) conditions to filter dimension enum id's
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ```
@@ -180,17 +184,15 @@ Result:
 JSON body:
 ```
 {
-  "Name": "ageSex",
+  "Name": "isOldAge",
   "Offset": 0,
-  "Size": 100,
+  "Size": 0,
+  "IsSubId": true,
+  "SubId": 2,
   "FilterById": [{
       "Name": "dim0",
       "Op": "IN",
       "EnumIds": [20, 40]
-    }, {
-      "Name": "dim1",
-      "Op": "=",
-      "EnumIds": [1]
     }
   ],
   "OrderBy": [{
@@ -206,8 +208,11 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":0,"Size":2,"IsFullPage":false,"IsLastPage":true}
-,"Page":[{"DimIds":[40,1],"IsNull":false,"Value":0.8,"SubId":0}
-,{"DimIds":[20,1],"IsNull":false,"Value":0.4,"SubId":0}
-]}
+{
+"Page":[
+{"DimIds":[40],"IsNull":false,"Value":true,"SubId":2}
+,{"DimIds":[20],"IsNull":false,"Value":false,"SubId":2}
+],
+"Layout":{"Offset":0,"Size":2,"IsLastPage":true,"IsFullPage":false}
+}
 ```

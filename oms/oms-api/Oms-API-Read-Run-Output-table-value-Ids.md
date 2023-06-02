@@ -45,6 +45,8 @@ For example:
   "Offset": 0,
   "Size": 100,
   "IsFullPage": true,
+  "IsSubId": true,
+  "SubId": 2,
   "FilterById": [{
       "Name": "AgeGroup",
       "Op": "IN",
@@ -73,6 +75,8 @@ Name       - (required) output table name
 Offset     - (optional) zero-based start row to select output table values
 Size       - (optional) max row count to select output table values, if size <= 0 then all rows selected
 IsFullPage - (optional) if true then always return non-empty last page of data
+IsSubId    - (optional) if true then select only single sub-value, default: all sub-values
+SubId      - (optional) sub-value id to select if IsSubId is true
 FilterById - (optional) conditions to filter dimension enum id's
 OrderBy    - (optional) list of columns indexes (one based) to order by
 ValueName  - (optional) if not empty then only that value selected (ex.: "acc2"), default: all values
@@ -239,7 +243,9 @@ JSON body:
 {
   "Name": "salarySex",
   "Offset": 0,
-  "Size": 100,
+  "Size": 0,
+  "IsSubId": true,
+  "SubId": 2,
   "FilterById": [{
       "Name": "dim0",
       "Op": "IN",
@@ -258,7 +264,7 @@ JSON body:
       "IsDesc": true
     }
   ],
-  "ValueName": "acc2",
+  "ValueName": "acc1",
   "IsAccum": true,
   "IsAllAccum": true
 }
@@ -266,12 +272,15 @@ JSON body:
 
 Result:
 ```
-{"Layout":{"Offset":0,"Size":4,"IsFullPage":false,"IsLastPage":true}
-,"Page":[{"DimIds":[300,800],"SubId":0,"IsNull":[false],"Value":[807]}
-,{"DimIds":[300,1],"SubId":0,"IsNull":[false],"Value":[69]}
-,{"DimIds":[100,800],"SubId":0,"IsNull":[false],"Value":[802]}
-,{"DimIds":[100,1],"SubId":0,"IsNull":[false],"Value":[62]}
-]}
+{
+"Page":[
+{"DimIds":[300,800],"SubId":2,"IsNull":[false],"Value":[804]}
+,{"DimIds":[300,1],"SubId":2,"IsNull":[false],"Value":[5]}
+,{"DimIds":[100,800],"SubId":2,"IsNull":[false],"Value":[802]}
+,{"DimIds":[100,1],"SubId":2,"IsNull":[false],"Value":[3]}
+],
+"Layout":{"Offset":0,"Size":4,"IsLastPage":true,"IsFullPage":false}
+}
 ```
 
 
