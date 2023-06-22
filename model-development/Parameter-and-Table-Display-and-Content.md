@@ -170,7 +170,7 @@ parameters_to_tables
 
 Derived parameter metadata such as notes and dimension labels is propagated to the output table.
 
-Derived parameters transformed to tables can be members of a table group:
+Derived parameters transformed to tables can be members of a table group
 
 ```cpp
 table_group DerivedParameters //EN Derived Parameters
@@ -185,10 +185,10 @@ table_group DerivedParameters //EN Derived Parameters
 };
 ```
 
-so they can be organized in the hierarchical display of tables in the model UI.
+which means they can be organized in the hierarchical display of tables in the model UI.
 
 Derived parameters listed in `parameters_to_tables` can be exported to csv for downstream analysis.
-They will also participate in model output comparison using `test_models`.
+They will also participate in model output comparison when using `test_models`.
 
 
 [[back to topic contents]](#topic-contents)
