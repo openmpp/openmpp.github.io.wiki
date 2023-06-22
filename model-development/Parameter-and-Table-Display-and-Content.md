@@ -154,7 +154,7 @@ The computation depends on the input parameter `MicroDataInputFile` which gives 
 Derived parameters are not editable and are not present in the hierarchical display of parameters in the model UI.
 However, the `parameters_to_tables` statement makes selected derived parameters visible in the UI by treating them as tables.
 
-The following statement in `OzProj` makes the 8 derived parameters visible as tables in the model UI.
+The following statement in `OzProj` makes the 8 derived parameters in `OzProj` visible as identically-named output tables in the model UI.
 
 ```cpp
 parameters_to_tables
@@ -167,6 +167,8 @@ parameters_to_tables
     MortalityHazard
 ;
 ```
+
+Derived parameter metadata such as notes and dimension labels is propagated to the output table.
 
 Derived parameters transformed to tables can be members of a table group:
 
@@ -182,6 +184,11 @@ table_group DerivedParameters //EN Derived Parameters
     MortalityHazard
 };
 ```
+
+so they can be organized in the hierarchical display of tables in the model UI.
+
+Derived parameters listed in `parameters_to_tables` can be exported to csv for downstream analysis.
+They will also participate in model output comparison using `test_models`.
 
 
 [[back to topic contents]](#topic-contents)
