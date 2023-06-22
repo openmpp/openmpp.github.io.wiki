@@ -34,6 +34,11 @@ parameter_group PG12_SchoolOneFate  //EN Primary School
 };
 ```
 
+Derived parameters in a `parameter_group` are absent from the hierarchical display of parameters in the model UI.
+Derived parameters can be displayed in the UI as described below in[Derived parameters as tables](#derived-parameters-as-tables).
+
+*Modgen-specific*: The Modgen-specific statement `model_generated_parameter_group` is treated as a synonym of `parameter_group` by OpenM++.
+
 [[back to topic contents]](#topic-contents)
 
 
@@ -125,8 +130,80 @@ During model development, a model is often modified, built, and run repeatedly w
 
 ### Derived parameters as tables
 
-Content to follow.  Not yet implemented.
+A derived parameter (aka model-generated parameter) is declared using the `derived` keyword.
+It is computed by model code before the simulation starts using teh values of other parameters.
 
-`parameters_to_tables`
+*Modgen-specific*: In Modgen, derived parameters are declared using the keyword `model_generated`.
+OpenM++ treats `model_generated` as a synonym of `derived`.
+
+For example, the `OzProj` model declares the derived parameter `ImmigrantDonors` as follows:
+
+```cpp
+parameters
+{
+...
+  //EN Number of immigrant donors in initial population
+  model_generated int ImmigrantDonors;
+...
+};
+```
+
+`OzProj` computes the value of `ImmigrantDonors` by counting microdata input records which satisfy particular conditions.
+The computation depends on the input parameter `MicroDataInputFile` which gives the name of the file containing input microdata:
+
+```cpp
+/// PreSimulation-related code in PersonCore.mpp
+void PersonCore_PreSimulation(void)
+{
+  // Do a first pass through the microdata file before simulating cases.
+  input_csv inCsv;
+  inCsv.open(MicroDataInputFile);
+  ImmigrantDonors = 0;
+  long long nRecordCount = 0;
+  while (inCsv.read_record(nRecordCount)) {
+      nRecordCount++;
+    if (inCsv[PMC_NATIVE_BORN] == 0
+      && inCsv[PMC_YEARS_SINCE_ARRIVAL] <= MaxYearsForImmigrantDonor ) {
+        ImmigrantDonors++;
+    }
+  }
+  inCsv.close();
+...
+```
+
+Derived parameters are not editable and are not present in the hierarchical display of parameters in the model UI.
+However, the `parameters_to_tables` statement can make selected derived parameters visible in the UI by treating them as tables.
+
+The following statement in `OzProj` makes the 8 derived parameters visible as tables in the model UI.
+
+```cpp
+parameters_to_tables
+    EmigrationHazard,
+	FertilityHazard,
+	MortalityHazard,
+    ImmigrantDonors,
+	EmigrationHazard,
+	FertilityHazard,
+	MortalityHazard,
+    ImmigrantDonors
+;
+```
+
+Derived parameters transformed to tables can be members of a table group:
+
+```cpp
+table_group DerivedParameters //EN Derived Parameters
+{
+    EmigrationHazard,
+    FertilityHazard,
+    MortalityHazard,
+    ImmigrantDonors,
+    EmigrationHazard,
+    FertilityHazard,
+    MortalityHazard,
+    ImmigrantDonors
+};
+```
+
 
 [[back to topic contents]](#topic-contents)
