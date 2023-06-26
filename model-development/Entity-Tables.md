@@ -8,19 +8,27 @@ This topic is under construction.
 
 #### Topic contents
 * [Introduction](#introduction)
-* [Increments](#increments) Table increments
-* [Accumulators](#accumulators) Table accumulators
+* [Increments](#increments)
+* [Accumulators](#accumulators)
 * [Increment Validity](#increment-validity) Increment validity
 
 ### Introduction
 
 Content to follow.
+Topic outline is incomplete.
 The only complete subtopic is
 [Increment Validity](#increment-validity).
 
 [[back to topic contents]](#topic-contents)
 
 ### Increments
+
+Table of increments:
+
+ Keyword     | Description
+-------------|----------------------
+delta        | 
+value_in     | 
 
 [[back to topic contents]](#topic-contents)
 

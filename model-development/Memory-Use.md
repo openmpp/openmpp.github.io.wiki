@@ -12,15 +12,32 @@ This topic opens with a general discussion of memory use in models and follows w
 
 ### Introduction and Background
 
-This topic describes techniques to simulate large populations of entities in time-based models by reducing per-entity memory requirements.  It is not applicable to case-based models which by design can simulate populations of unlimited size in a fixed amount of memory.
+This topic describes techniques to simulate large populations of entities in time-based models by reducing per-entity memory requirements.
+It is not applicable to case-based models which by design can simulate populations of unlimited size in a fixed amount of memory.
 
-A computer's physical memory is a limited fixed resource, whether the computer is a desktop, a server, or a component of a cloud service.  If memory requested by an application exceeds the computer's available physical memory, the request may be denied, causing the application to fail.  More typically the computer will attempt to ration physical memory by swapping less-used portions of application memory to disk and bringing them back on demand, a process called paging.  Paging is very slow relative to the speed of physical memory, but can work well if memory demands over time are concentrated in some regions of memory while being infrequent in others.
+A computer's physical memory is a limited fixed resource, whether the computer is a desktop, a server, or a component of a cloud service.
+If memory requested by an application exceeds the computer's available physical memory, the request may be denied, causing the application to fail.
+More typically the computer will attempt to ration physical memory by swapping less-used portions of application memory to disk and bringing them back on demand, a process called paging.
+Paging is very slow relative to the speed of physical memory, but can work well if memory demands over time are concentrated in some regions of memory while being infrequent in others.
 
-Models can request large amounts of memory, and use that memory frequently and intensively.  A time-based model with a large interacting population of entities will access and update those entities frequently during a run over large regions of memory. Because the model accesses large regions of memory in a scattered rather than a concentrated way, models respond poorly to paging.  When models are starved for memory and start paging, they may slow down by orders of magnitude and become unusable.  So in practice the entities in the population need to all fit into the physical memory of the target computer.
+Models can request large amounts of memory, and use that memory frequently and intensively.
+A time-based model with a large interacting population of entities will access and update those entities frequently during a run over large regions of memory.
+Because the model accesses large regions of memory in a scattered rather than a concentrated way, models respond poorly to paging.
+When models are starved for memory and start paging, they may slow down by orders of magnitude and become unusable.
+So in practice the entities in the population need to all fit into the physical memory of the target computer.
 
-Reducing per-entity memory use increases the maximum number of entities which can be in memory simultaneously.  The techniques in this topic can help reduce per-entity memory use without changing model logic.
+Reducing per-entity memory use increases the maximum number of entities which can be in memory simultaneously.
+The techniques in this topic can help reduce per-entity memory use without changing model logic.
 
-Time-based models have an inherent tradeoff between population size and model complexity, because the size of an entity increases with model complexity.  Case-based models have no such tradeoff between population size and complexity, but they can't represent large interacting populations.  When the modelling problem to be solved requires both large population size and high complexity, it may be possible to factor it into two models which are run sequentially: an upstream time-based model which simulates an interacting population with limited complexity paired with a downstream case-based model with no population interactions but unlimited complexity.  An example is the combination HPVMM and OncoSim, where the upstream time-based HPVMM model simulates infectious disease dynamics and the downstream case-based OncoSim model simulates disease screening, diagnosis, treatment, health consequences, and health system resouces and costs.  In the HPVMM-OncoSim pairing, HPVMM results on disease incidence (rates of infection) are communicated as inputs to the downstream OncoSim model.
+Time-based models have an inherent tradeoff between population size and model complexity, because the size of an entity increases with model complexity.
+Case-based models have no such tradeoff between population size and complexity, but they can't represent large interacting populations.
+When the modelling problem to be solved requires both large population size and high complexity,
+it may be possible to factor it into two models which are run sequentially:
+an upstream time-based model which simulates an interacting population with limited complexity paired with a downstream case-based model with no population interactions but unlimited complexity.
+An example is the combination HPVMM and OncoSim,
+where the upstream time-based HPVMM model simulates infectious disease dynamics
+and the downstream case-based OncoSim model simulates disease screening, diagnosis, treatment, health consequences, and health system resources and costs.
+In the HPVMM-OncoSim pairing, HPVMM results on disease incidence (rates of infection) are communicated as inputs to the downstream OncoSim model.
 
 [[back to topic contents]](#topic-contents)
 
@@ -62,9 +79,12 @@ The [Model Resource Use](Model-Resource-Use) report was designed for that purpos
 #### Suppress table groups
 
 Organize tables into functional groups using `table_group` statements.
-Then, use `retain_tables` to keep only the tables needed for the current purpose when the model is built.  When a table is suppressed when a model is built, memory savings accure both from the memory for the table cells and for entity members associated with the table.
+Then, use `retain_tables` to keep only the tables needed for the current purpose when the model is built.
+When a table is suppressed when a model is built,
+memory savings accure both from the memory for the table cells and for entity members associated with the table.
 
-Organizing tables into groups and retaining only those required for immediate needs allows a model to have many tables without paying a high memory cost.  If a diagnostic table is required after exploring run results, a variant of the model can be built with that table retained and the simulation re-run.
+Organizing tables into groups and retaining only those required for immediate needs allows a model to have many tables without paying a high memory cost.
+If a diagnostic table is required after exploring run results, a variant of the model can be built with that table retained and the simulation re-run.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
@@ -136,38 +156,52 @@ That can be verified by comparing model results with  `time_type float` vs. `tim
 
 #### Use value_out with flash tables
 
-Flash tables are entity tables which tabulate at instantaneous points in time.  They do that using an attribute like `trigger_changes(year)` in the table filter which becomes instantaneously true and then immediately false in a subsequent synthetic event.  Because an increment to a flash table is instantaneous it has identical 'in' and 'out' values.  That means that a flash table using 'value_in' will produce the same values as 'value_out'.  However, `value_in` in a table causes the compiler to create an additional member in the entity to hold the 'in' value of an increment.  For flash tables, this memory cost can be avoided by using 'value_out' instead of 'value_in'.
+Flash tables are entity tables which tabulate at instantaneous points in time.
+They do that using an attribute like `trigger_changes(year)` in the table filter which becomes instantaneously true and then immediately false in a subsequent synthetic event.
+Because an increment to a flash table is instantaneous it has identical 'in' and 'out' values.
+That means that a flash table using 'value_in' will produce the same values as 'value_out'.
+However, `value_in` in a table causes the compiler to create an additional member in the entity to hold the 'in' value of an increment.
+For flash tables, this memory cost can be avoided by using 'value_out' instead of 'value_in'.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Enable entity packing
 
-Members of entities can be packed more efficiently by turning on the `entity_member_packing` option, but there is a trade-off.  For mode information see [Entity Member Packing](Entity-Member-Packing).
+Members of entities can be packed more efficiently by turning on the `entity_member_packing` option,
+but there is a trade-off.
+For mode information see [Entity Member Packing](Entity-Member-Packing).
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Use mutable real type
 
-Floating point values can be declared in model code using the `real` type.  By default, `real` is the same as the C++ type `double`, but it can be changed to the C++ type `float` by inserting the following statement in model code:
+Floating point values can be declared in model code using the `real` type.
+By default, `real` is the same as the C++ type `double`,
+but it can be changed to the C++ type `float` by inserting the following statement in model code:
 
 ```
 real_type float;
 ```
 
-This single statement will change all uses of `real` from `double` to `float`, which will halve the storage requirements of `real' values.
+This single statement will change all uses of `real` from `double` to `float`,
+which will halve the storage requirements of `real' values.
 
-A `float` has a precision of around 7 digits, so can represent a dollar amount of 12345.67 to an accuracy of 1 cent.
+A `float` has a precision of around 7 digits,
+so can represent a dollar amount of 12345.67 to an accuracy of 1 cent.
 
-Because a single `real_type` statement changes the meaning of `real` throughout, it is easy to assess to what extent changing `real` from `double` to `float` affects results.  This provides more flexibility than changing (say) `double` to `float` in code.
+Because a single `real_type` statement changes the meaning of `real` throughout,
+it is easy to assess to what extent changing `real` from `double` to `float` affects results.
+This provides more flexibility than changing (say) `double` to `float` in code.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Prefer range and classification to int
 
-Values of type Range or Classification are automatically stored in the smallest C type which can represent all valid values.  This can reduce memory use.  For example, if `YEAR` is declared as 
+Values of type Range or Classification are automatically stored in the smallest C type which can represent all valid values.
+This can reduce memory use.  For example, if `YEAR` is declared as 
 
 ```cpp
 range YEAR  //EN Year
@@ -183,14 +217,16 @@ entity Person {
     YEAR year;
 };
 ```
-declared with type `YEAR` will be stored efficiently in a single byte.  In contrast, of `year` was declared as `int` it would require 4 bytes.
+declared with type `YEAR` will be stored efficiently in a single byte.
+In contrast, of `year` was declared as `int` it would require 4 bytes.
 
 [[back to BoT]](#bag-of-tricks)  
 [[back to topic contents]](#topic-contents)
 
 #### Use bitset instead of bool array
 
-The `bool` type takes one byte of storage, even though a byte contains 8 bits.  Some models use large arrays of `bool` in entity members, e.g.
+The `bool` type takes one byte of storage, even though a byte contains 8 bits.
+Some models use large arrays of `bool` in entity members, e.g.
 
 ```cpp
 entity Person {
@@ -198,9 +234,12 @@ entity Person {
 }
 ```
 
-which records whether a `Person` was a primary caregiver in each month of 56 possible working years during the lifetime.  The [Model Resource Use](Model-Resource-Use) report would show that the `was_primary_caregiver` array member of `Person` consumes 672 bytes of memory in each `Person`, a significant amount for a time-based model with a large population.
+which records whether a `Person` was a primary caregiver in each month of 56 possible working years during the lifetime.
+The [Model Resource Use](Model-Resource-Use) report would show that the `was_primary_caregiver` array member of `Person` consumes 672 bytes of memory in each `Person`,
+a significant amount for a time-based model with a large population.
 
-The same information could be stored in a foreign member of `Person` using the a C++ `std::bitset`.  A code sketch follows:
+The same information could be stored in a foreign member of `Person` using the a C++ `std::bitset`.
+A code sketch follows:
 
 ```cpp
 typedef std::bitset<56*12> ym_bools; // flattened bit array of 56 years and 12 months
@@ -255,7 +294,10 @@ would require no changes.
 
 #### Purge available entity list
 
-Depending on the model design, an entity type might be used only at a particular phase of the simulation.  For example, an `Observation` entity might only be used during the creation of the starting population.  OpenM++ maintains pools of entities which have exited the simulation which are available for potential reuse.  If there will be no reuse of an entity type, the corresponding pool can be emptied and the memory reclaimed by a function call like
+Depending on the model design, an entity type might be used only at a particular phase of the simulation.
+For example, an `Observation` entity might only be used during the creation of the starting population.
+OpenM++ maintains pools of entities which have exited the simulation which are available for potential reuse.
+If there will be no reuse of an entity type, the corresponding pool can be emptied and the memory reclaimed by a function call like
 
 ```
 Observation::free_available();
