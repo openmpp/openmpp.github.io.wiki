@@ -105,8 +105,9 @@ min_value_out(x) | minimum(value_out(x))
 
 This subtopic contains the following sections:
 
-* [Non-numeric floating point values](#non--numeric-floating-point-values) 
-* [Non-numeric values in OpenM++](#2) 
+* [Non-numeric floating point values](#non-numeric-floating-point-values) 
+* [Non-numeric values in OpenM++](#non-numeric-values-in-openm) 
+* [Increments and accumulators](#increments-and-accumulators) 
 * [Invalid table increments](#invalid-table-increments) 
 
 [[back to topic contents]](#topic-contents)
@@ -114,7 +115,7 @@ This subtopic contains the following sections:
 #### Non-numeric floating point values
 
 A floating point number in OpenM++ is a C++ IEEE `double` or `float`, which is supported on most CPU hardware.
-It can hold an exact value like `123` or `0.5` or an approximation to a Real number like as `0.1` or `pi`.
+It can hold an exact value like `123` or `0.5` or an approximation to a Real number like `0.1` or `pi`.
 
 A floating point number can also hold one of three special non-numeric values: `+inf`, `-inf`, or `NaN` (indeterminate).
 
@@ -129,8 +130,9 @@ Expression   | Result
 `log(-1.0)`  | `NaN`
 `sqrt(-1.0)` | `NaN`
 `exp(710.0)` | `+inf`
+Note: The C++ specification guarantees that overflow occurs if the argument is greater than 709.8. 
 
-Numeric values can sometimes result from floating point operators or function calls, e.g.
+Numeric values can sometimes result from floating point operators or function calls using non-numeric values, e.g.
 
 Expression   | Result
 -------------|---------
@@ -147,6 +149,7 @@ Expression     | Result
 `NaN` < `+inf` | `false`
 `NaN` == `NaN` | `false`
 `NaN` != `NaN` | `false`
+Note: THe C++ specification states that all operators with NaN return NaN, including _all_ comparison operators.
 
 Operations involving non-numeric values typically result in non-numeric values, e.g.
 
@@ -181,27 +184,48 @@ Expression    | Result
 Non-numeric values are used in several ways in OpenM++:
 1. Global time is initialized to `-inf` before each case or replicate/sub.
 2. All event times are initialized to `+inf` before each case or replicate/sub.
-3. Derived parameters of floating point type are initialized to `NaN` (each cell if multi-dimensional).
+3. Derived parameters of floating point type are initialized to `NaN` (all cells).
 4. An attribute of floating point type (`float`, `double`, `real`, or `Time`) can have a non-numeric value, depending on model logic.
 5. A `maximum` table accumulator is initialized to `-inf`, and a `minimum` table accumulator to `+inf`.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
 
-#### Invalid table increments
+#### Increments and accumulators
 
 Each cell of an entity table contains one or more accumulators specified in the expression dimension of the table.
 As attributes change value during a run, increments are _pushed_ to accumulators of the current cell of the table.
-An accumulator might be the count, the running sum, the current maximum value, or a collection of all pushed values. 
+An accumulator might be a running count of increments, the running sum, the current maximum value, or a collection of all pushed values. 
 When a run completes, statistics are _extracted_ from the table accumulators for each cell to produce final values for that table cell.
-For example, the median value of a cell is extracted from the accumulator for `P50` which consists of a collection of all increments pushed to the cell during the run.
+For example, the median value of a cell is extracted from the accumulator for `P50`, which is a collection of all increments pushed to the cell during the run.
+The statistic is computed by sorting the collection and finding the middle value (or the average of the two middle values).
 
-A non-numeric increment can cause an accumulator to become stuck at the non-numeric value,
+[[back to increment validity]](#increment-validity)  
+[[back to topic contents]](#topic-contents)
 
-so that pushing a `NaN` to any accumulator nullifies the effect of any previous or subsequent increments.
+#### Invalid table increments
 
-Pushing `+inf` or `-inf` to the `sum` accumulator nullifies the effect of any previous or subsequent increments.
+A non-numeric increment can cause an accumulator to become fixed at a non-numeric value.
+Specifically,
 
+1. Pushing an increment with value `+inf` or `-inf` to the `sum` or `gini` accumulators nullifies the effect of any previous or subsequent increment to the accumulator. 
+2. Pushing an increment with value `NaN` to _any_ accumulator nullifies the effect of any previous or subsequent increments to the accumulator. 
+
+
+OpenM++ consider that to be an error in table design or model logic, halts the run, and writes a log message like 
+`Simulation error: Invalid increment -inf in table IncrementTestTable with attribute my_log on or after event MortalityEvent in entity_id 1 in simulation member 0 with combined seed 1 when current time is 48.28895482810955`
+
+This behaviour can be controlled by an option, as follows:
+
+```cpp
+options verify_valid_table_increment = off;  // default is on
+```
+
+If this option is `off`, a warning like the following will be written by the model on each run:
+
+`Warning : invalid table increment is not detected with verify_valid_table_increment = off`
+
+A table with an non-numeric cell will display as empty in the UI and `csv` export.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
