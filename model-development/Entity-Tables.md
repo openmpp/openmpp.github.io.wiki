@@ -9,7 +9,7 @@ This topic is under construction and consists mostly of stub subtopics.
 #### Topic contents
 * [Introduction and concepts](#introduction-and-concepts)
 * [Flash tables](#flash-tables)
-* [Duration tables](#duration tables)
+* [Duration tables](#duration-tables)
 * [Increments](#increments)
 * [Accumulators](#accumulators)
 * [Shorthand](#shorthand)
@@ -32,11 +32,11 @@ The only complete subtopic is
 value_in     | 
 value_out    | 
 delta        | 
-             | 
+&nbsp;       | 
 nz_value_in  | 
 nz_value_out | 
 nz_delta     | 
-             | 
+&nbsp;       | 
 value_in2    | 
 value_out2   | 
 delta2       | 
@@ -96,6 +96,45 @@ min_value_out(x) | minimum(value_out(x))
 [[back to topic contents]](#topic-contents)
 
 ### Increment Validity
+
+A attribute of floating point type (`float`, `double`, `real`, or `Time`) can contain a non-numeric value (also known as a `special value` in C++).
+Non-numeric values are `+inf`, `-inf`, and `NaN` (indeterminate).
+
+Non-numeric values arise naturally from floating-point operators or function calls, e.g.
+
+Expression   | Result
+-------------|---------
+`1.0 / 0.0`  | `+inf`
+`-1.0 / 0.0` | `-inf`
+`0.0 / 0.0`  | `NaN`
+`log(0.0)`   | `-inf`
+`sqrt(-1.0)` | `NaN`
+
+Numeric values can sometimes result from floating point operators or function calls, e.g.
+
+Expression   | Result
+-------------|---------
+`1.0 / +inf` | `0.0`
+`atan(+inf)  | `pi/2`
+`exp(-inf)   | `0.0`
+
+Sometimes operations involving `+inf` or `-inf` can produce `NaN`, e.g.
+
+Expression   | Result
+-------------|---------
+`+inf - +inf | `NaN`
+`+inf/+inf`  | `NaN`
+`exp(-inf)   | `0.0`
+
+
+
+
+For example, the standard function `log(0.0)` returns the value `-inf`, and the value of `0.0 / 0.0` returns `NaN`.
+
+A non-numeric increment can compromise an accumulator.
+For example, if an increment with value `+inf` is pushed to the `sum` accumulator, information on all previous or subsequent increments will be lost, because adding a number fo `+inf` gives `+inf`.
+
+
 
 [[back to topic contents]](#topic-contents)
 
