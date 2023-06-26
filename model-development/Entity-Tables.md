@@ -27,7 +27,7 @@ The only complete subtopic is
 
 ### Increments
 
-An increment is based on the value of an attribute when an entity enters a table cell and when it exits the cell.
+An increment is based on the value of an attribute when an entity enters a table cell and the value when it exits the cell.
 An entity enters a table cell at simulation entry or when the table filter becomes `true`.
 An entity leaves a table cell at simulation exit or when the table filter becomes `false`.
 An entity changes cell when attributes used in the classification dimensions of the table change value.
@@ -149,7 +149,7 @@ Expression     | Result
 `NaN` < `+inf` | `false`
 `NaN` == `NaN` | `false`
 `NaN` != `NaN` | `false`
-Note: THe C++ specification states that all operators with NaN return NaN, including _all_ comparison operators.
+Note: The C++ specification states that all operators with NaN return NaN, including _all_ comparison operators.
 
 Operations involving non-numeric values typically result in non-numeric values, e.g.
 
@@ -194,11 +194,15 @@ Non-numeric values are used in several ways in OpenM++:
 #### Increments and accumulators
 
 Each cell of an entity table contains one or more accumulators specified in the expression dimension of the table.
-As attributes change value during a run, increments are _pushed_ to accumulators of the current cell of the table.
+As attributes change value during a run,
+[increments](#increments)
+are _pushed_ to accumulators of the current cell of the table.
 An accumulator might be a running count of increments, the running sum, the current maximum value, or a collection of all pushed values. 
 When a run completes, statistics are _extracted_ from the table accumulators for each cell to produce final values for that table cell.
-For example, the median value of a cell is extracted from the accumulator for `P50`, which is a collection of all increments pushed to the cell during the run.
-The statistic is computed by sorting the collection and finding the middle value (or the average of the two middle values).
+For example, the median `P50` for an attribute in a table cell is extracted from the accumulator underlying `P50`,
+which is a collection of all increments pushed to the cell during the run.
+The `P50` statistic is computed by sorting the collection and finding the middle value
+(or the average of the two middle values if the number of increments in the collection is even).
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
@@ -212,11 +216,16 @@ Specifically,
 2. Pushing an increment with value `NaN` to _any_ accumulator nullifies the effect of any previous or subsequent increments to the accumulator. 
 
 
-OpenM++ consider that to be an error in table design or model logic, halts the run, and writes a log message like 
+OpenM++ consider that to be an error in table design or model logic, halts the run, and writes a log message like
 
 `Simulation error: Invalid increment -inf in table IncrementTestTable with attribute my_log on or after event MortalityEvent in entity_id 1 in simulation member 0 with combined seed 1 when current time is 48.28895482810955`
 
-If this error occurs, build and run a Debug version of the model, with exceptions trapped to identify the model code responsible for the error.
+If this error occurs, build and run a Debug version of the model with C++ exceptions trapped to suspend execution in the debugger when the error occurs.
+This should enable one to identify the model code responsible for the error, because the error is raised immediately when the attribute changes value.
+An invalid increment is detected when the increment is pushed to an accumulator.
+However, this is less useful in debugging if the root cause was the attribute value when the increment was created.
+So, OpenM++ will raise this error if the start value of an increment 
+
 A typical cause is transcendental functions operating on extreme values drawn from a distribution.
 Such occurrences might only occur in very large runs, which increase the chances of very rare occurrences.
 
