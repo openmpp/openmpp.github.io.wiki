@@ -213,19 +213,24 @@ Specifically,
 
 
 OpenM++ consider that to be an error in table design or model logic, halts the run, and writes a log message like 
+
 `Simulation error: Invalid increment -inf in table IncrementTestTable with attribute my_log on or after event MortalityEvent in entity_id 1 in simulation member 0 with combined seed 1 when current time is 48.28895482810955`
 
-This behaviour can be controlled by an option, as follows:
+If this error occurs, build and run a Debug version of the model, with exceptions trapped to identify the model code responsible for the error.
+A typical cause is transcendental functions operating on extreme values drawn from a distribution.
+Such occurrences might only occur in very large runs, which increase the chances of very rare occurrences.
+
+Normal handling of an invalid table increment can be controlled by the following option:
 
 ```cpp
 options verify_valid_table_increment = off;  // default is on
 ```
 
-If this option is `off`, a warning like the following will be written by the model on each run:
+If this option is `off`, a warning like the following will be written to the log on each run:
 
 `Warning : invalid table increment is not detected with verify_valid_table_increment = off`
 
-A table with an non-numeric cell will display as empty in the UI and `csv` export.
+A table with an non-numeric cell will display as empty in the UI and in `csv` export.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
