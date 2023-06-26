@@ -215,7 +215,7 @@ Specifically,
 1. Pushing an increment with value `+inf` or `-inf` to the accumulator for `sum` or `gini` nullifies the effect of any previous or subsequent increment. 
 2. Pushing an increment with value `NaN` to _any_ accumulator nullifies the effect of any previous or subsequent increments. 
 
-In words, an increment of one single entity, perhaps the result of a rarely occruing corner condition in model code, can cause an entire table cell to become empty.
+In other words, an increment of one single entity, perhaps the result of a rarely occurring corner condition in model code, can cause an entire table cell to become empty.
 OpenM++ considers that to be an error in table design or model logic, halts the run, and writes a log message like
 
 `Simulation error: Invalid increment -inf in table IncrementTestTable with attribute my_log on or after event MortalityEvent in entity_id 1 in simulation member 0 with combined seed 1 when current time is 48.28895482810955`
@@ -223,8 +223,8 @@ OpenM++ considers that to be an error in table design or model logic, halts the 
 If this error occurs, build and run a Debug version of the model with C++ exceptions enabled to suspend execution in the debugger when the error occurs.
 Suspension of execution will occur in the model code responsible for the error, because the error is raised immediately when the attribute assumes a non-numeric value at the beginning or end of an increment.
 
-This error can arise in model code using transcendental functions using extreme value drawn from a distribution.
-That might only occur in very large runs which increase the chances of very rare occurrences.
+This error can arise in model code using transcendental functions with extreme values drawn from a random distribution.
+That might only manifest in very large runs which increase the chances of rare occurrences.
 
 Normal handling of an invalid table increment can be controlled by the following option:
 
@@ -236,7 +236,7 @@ If this option is `off`, a warning like the following will be written to the log
 
 `Warning : invalid table increment is not detected with verify_valid_table_increment = off`
 
-A table with an non-numeric cell will display as empty in the UI and in `csv` export.
+A table with a non-numeric cell will display as empty in the UI and in `csv` export.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
