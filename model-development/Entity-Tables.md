@@ -212,22 +212,19 @@ The `P50` statistic is computed by sorting the collection and finding the middle
 A non-numeric increment can cause an accumulator to become fixed at a non-numeric value.
 Specifically,
 
-1. Pushing an increment with value `+inf` or `-inf` to the `sum` or `gini` accumulators nullifies the effect of any previous or subsequent increment to the accumulator. 
-2. Pushing an increment with value `NaN` to _any_ accumulator nullifies the effect of any previous or subsequent increments to the accumulator. 
+1. Pushing an increment with value `+inf` or `-inf` to the accumulator for `sum` or `gini` nullifies the effect of any previous or subsequent increment. 
+2. Pushing an increment with value `NaN` to _any_ accumulator nullifies the effect of any previous or subsequent increments. 
 
-
-OpenM++ consider that to be an error in table design or model logic, halts the run, and writes a log message like
+In words, an increment of one single entity, perhaps the result of a rarely occruing corner condition in model code, can cause an entire table cell to become empty.
+OpenM++ considers that to be an error in table design or model logic, halts the run, and writes a log message like
 
 `Simulation error: Invalid increment -inf in table IncrementTestTable with attribute my_log on or after event MortalityEvent in entity_id 1 in simulation member 0 with combined seed 1 when current time is 48.28895482810955`
 
-If this error occurs, build and run a Debug version of the model with C++ exceptions trapped to suspend execution in the debugger when the error occurs.
-This should enable one to identify the model code responsible for the error, because the error is raised immediately when the attribute changes value.
-An invalid increment is detected when the increment is pushed to an accumulator.
-However, this is less useful in debugging if the root cause was the attribute value when the increment was created.
-So, OpenM++ will raise this error if the start value of an increment 
+If this error occurs, build and run a Debug version of the model with C++ exceptions enabled to suspend execution in the debugger when the error occurs.
+Suspension of execution will occur in the model code responsible for the error, because the error is raised immediately when the attribute assumes a non-numeric value at the beginning or end of an increment.
 
-A typical cause is transcendental functions operating on extreme values drawn from a distribution.
-Such occurrences might only occur in very large runs, which increase the chances of very rare occurrences.
+This error can arise in model code using transcendental functions using extreme value drawn from a distribution.
+That might only occur in very large runs which increase the chances of very rare occurrences.
 
 Normal handling of an invalid table increment can be controlled by the following option:
 
