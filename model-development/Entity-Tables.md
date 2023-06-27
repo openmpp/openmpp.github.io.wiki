@@ -109,6 +109,7 @@ This subtopic contains the following sections:
 * [Non-numeric values in OpenM++](#non-numeric-values-in-openm) 
 * [Increments and accumulators](#increments-and-accumulators) 
 * [Invalid table increments](#invalid-table-increments) 
+* [Disabling table increment errors](#disabling-table-increment-errors) 
 
 [[back to topic contents]](#topic-contents)
 
@@ -130,6 +131,7 @@ Non-numeric values arise naturally from arithmetic operators or function calls, 
 `log(-1.0)`  | `NaN`
 `sqrt(-1.0)` | `NaN`
 `exp(710.0)` | `+inf`
+
 Note: The C++ specification guarantees that overflow occurs if the argument is greater than 709.8. 
 
 Numeric values can sometimes result from floating point operators or function calls using non-numeric values, e.g.
@@ -149,6 +151,7 @@ Logical comparison operators work with non-numeric values, e.g.
 `NaN` < `+inf` | `false`
 `NaN` == `NaN` | `false`
 `NaN` != `NaN` | `false`
+
 Note: The C++ specification states that all operators with NaN return NaN, including _all_ comparison operators.
 
 Operations involving non-numeric values typically result in non-numeric values, e.g.
@@ -220,7 +223,7 @@ OpenM++ considers that to be an error in table design or model logic, halts the 
 
 `Simulation error: Invalid increment -inf in table 'IncrementTestTable' using attribute 'my_dbl' on or after event 'MortalityEvent' in entity_id 208 in simulation member 0 with combined seed 1637697257 when current time is 88.06346668067070`
 
-This error occurred in the `Alpha2` model modified to deliberately produce an increment error in the table:
+This error occurred in the `Alpha2` model modified to deliberately produce an increment error in the following table:
 
 ```cpp
 table Person IncrementTestTable
@@ -232,32 +235,13 @@ table Person IncrementTestTable
 };
 ```
 
-by assigning a non-numeric value to the `my_dbl` attribute 
-
-```cpp
-entity Person
-{
-    double my_dbl;
-    void update_funny_numbers(void);
-    hook update_funny_numbers, HappinessReversalEvent, 43;
-};
-
-void Person::update_funny_numbers(void)
-{
-    double x = 0.0;
-    my_dbl = std::log(x); // is -inf
-}
-
-```
-
-
 The root cause of an invalid increment usually occurs in a different event than the one responsible for pushing the increment.
-For example, in the error message above, the invalid increment was detected when the entity was leaving the simulation in `MortalityEvent`.
-The attribute `my_dbl` probably assumed a non-numeric value earlier in the simulation, which caused the invalid increment later.
+In the error message above, the invalid increment was detected when the entity was exiting the simulation after the `MortalityEvent`.
+The attribute `my_dbl` likely assumed a non-numeric value earlier in the simulation causing the invalid increment later.
 
 The root cause of an invalid increment can be probed using
 [Event Trace](Event-Trace)
-to examine the evolution of the attribute in the entity, using information from the error message.
+to examine the evolution of the specific attribute in the specific entity given in the runtime error message.
 
 The following `EventTrace` settings output all events in entity 208 and all changes of `my_dbl` during the simulation:
 
@@ -308,10 +292,48 @@ and produce the following trace file output:
     88.063467   Person  88.063467      208 EXIT                                          
 ```
 
-This shows that the `my_dbl` attribute first assumed the non-numeric value `-inf` during the `HappinessReversalEvent` at an early age,
+This output shows that the `my_dbl` attribute first assumed the non-numeric value `-inf` during the `HappinessReversalEvent` at an early age,
 before the entity became in scope of the table filter.
 
+Here's the model code responsible for the invalid increment error later in the simulation:
 
+```cpp
+entity Person
+{
+    double my_dbl;
+    void update_funny_numbers(void);
+    hook update_funny_numbers, HappinessReversalEvent, 43;
+};
+
+void Person::update_funny_numbers(void)
+{
+    double x = 0.0;
+    my_dbl = std::log(x); // is -inf
+}
+```
+
+If necessary, a Debug version of the model can be built and run, with a conditional break point added to the first line of code in the responsible event.
+In this case, the breakpoint condition would be `entity_id == 208`, and the break point set to the first line of `HappinessReversalEvent`:
+
+```cpp
+void Person::HappinessReversalEvent()
+{
+	happy = !happy;
+	if ( !happy && playing ) {
+		// stop playing if unhappy
+		playing = FALSE;
+	}
+    if (happy && my_first_happy_time == TIME_INFINITE) {
+        my_first_happy_time = time;
+    }
+	hook_HappinessReversalEvent();
+}
+```
+
+[[back to increment validity]](#increment-validity)  
+[[back to topic contents]](#topic-contents)
+
+#### Disabling table increment errors
 
 Normal handling of an invalid table increment can be controlled by the following option:
 
