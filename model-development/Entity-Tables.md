@@ -218,13 +218,100 @@ Specifically,
 In other words, an increment of one single entity, perhaps the result of a rarely occurring corner condition in model code, can cause an entire table cell to become empty.
 OpenM++ considers that to be an error in table design or model logic, halts the run, and writes a log message like
 
-`Simulation error: Invalid increment -inf in table IncrementTestTable with attribute my_log on or after event MortalityEvent in entity_id 1 in simulation member 0 with combined seed 1 when current time is 48.28895482810955`
+`Simulation error: Invalid increment -inf in table 'IncrementTestTable' using attribute 'my_dbl' on or after event 'MortalityEvent' in entity_id 208 in simulation member 0 with combined seed 1637697257 when current time is 88.06346668067070`
 
-If this error occurs, build and run a Debug version of the model with C++ exceptions enabled to suspend execution in the debugger when the error occurs.
-Suspension of execution will occur in the model code responsible for the error, because the error is raised immediately when the attribute assumes a non-numeric value at the beginning or end of an increment.
+This error occurred in the `Alpha2` model modified to deliberately produce an increment error in the table:
 
-This error can arise in model code using transcendental functions with extreme values drawn from a random distribution.
-That might only manifest in very large runs which increase the chances of rare occurrences.
+```cpp
+table Person IncrementTestTable
+[integer_age >= 50]
+{
+    {
+        value_out(my_dbl)
+    }
+};
+```
+
+by assigning a non-numeric value to the `my_dbl` attribute 
+
+```cpp
+entity Person
+{
+    double my_dbl;
+    void update_funny_numbers(void);
+    hook update_funny_numbers, HappinessReversalEvent, 43;
+};
+
+void Person::update_funny_numbers(void)
+{
+    double x = 0.0;
+    my_dbl = std::log(x); // is -inf
+}
+
+```
+
+
+The root cause of an invalid increment usually occurs in a different event than the one responsible for pushing the increment.
+For example, in the error message above, the invalid increment was detected when the entity was leaving the simulation in `MortalityEvent`.
+The attribute `my_dbl` probably assumed a non-numeric value earlier in the simulation, which caused the invalid increment later.
+
+The root cause of an invalid increment can be probed using
+[Event Trace](Event-Trace)
+to examine the evolution of the attribute in the entity, using information from the error message.
+
+The following `EventTrace` settings output all events in entity 208 and all changes of `my_dbl` during the simulation:
+
+```ini
+[OpenM]
+LogToFile = true
+TraceToFile = true
+
+[EventTrace]
+; format
+ReportStyle = readable
+NameColumnWidth = 20
+; filters
+SelectedEntities = 208
+; events
+ShowEvents = yes
+; attributes
+ShowAttributes = yes
+SelectedAttributes = my_dbl
+```
+
+and produce the following trace file output:
+
+```text
+         Time   Entity        Age       Id Trace               Value Name                     Remarks
+     0.000000   Person   0.000000      208 ENTER                                         
+     0.000000   Person   0.000000      208     attr                0   my_dbl                 initial
+     0.000000   Person   0.000000      208   EVENT                   SpawnEvent          
+     0.500000   Person   0.500000      208   EVENT                   EyeColourChangeEvent
+     1.000000   Person   1.000000      208   EVENT                   FirstBirthdayEvent  
+     2.632435   Person   2.632435      208   EVENT                   HappinessReversalEvent
+     2.632435   Person   2.632435      208     attr             -inf   my_dbl                 was 0
+    10.105425   Person  10.105425      208   EVENT                   MoveEvent           
+    25.755745   Person  25.755745      208   EVENT                   HappinessReversalEvent
+    26.741666   Person  26.741666      208   EVENT                   StartPlayingEvent   
+    30.141256   Person  30.141256      208   EVENT                   MoveEvent           
+    32.641206   Person  32.641206      208   EVENT                   MoveEvent           
+    34.927079   Person  34.927079      208   EVENT                   HappinessReversalEvent
+    54.778775   Person  54.778775      208   EVENT                   HappinessReversalEvent
+    59.496134   Person  59.496134      208   EVENT                   StartPlayingEvent   
+    60.500447   Person  60.500447      208   EVENT                   HappinessReversalEvent
+    68.935493   Person  68.935493      208   EVENT                   MoveEvent           
+    76.110163   Person  76.110163      208   EVENT                   HappinessReversalEvent
+    78.448787   Person  78.448787      208   EVENT                   StartPlayingEvent   
+    79.197382   Person  79.197382      208   EVENT                   MoveEvent           
+    87.282644   Person  87.282644      208   EVENT                   HappinessReversalEvent
+    88.063467   Person  88.063467      208   EVENT                   MortalityEvent      
+    88.063467   Person  88.063467      208 EXIT                                          
+```
+
+This shows that the `my_dbl` attribute first assumed the non-numeric value `-inf` during the `HappinessReversalEvent` at an early age,
+before the entity became in scope of the table filter.
+
+
 
 Normal handling of an invalid table increment can be controlled by the following option:
 
