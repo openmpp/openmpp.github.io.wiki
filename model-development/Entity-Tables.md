@@ -121,7 +121,7 @@ A floating point number can also hold one of three special non-numeric values: `
 
 Non-numeric values arise naturally from arithmetic operators or function calls, e.g.
 
-Expression   | Result
+ Expression  | Result
 -------------|---------
 `1.0 / 0.0`  | `+inf`
 `-1.0 / 0.0` | `-inf`
@@ -134,7 +134,7 @@ Note: The C++ specification guarantees that overflow occurs if the argument is g
 
 Numeric values can sometimes result from floating point operators or function calls using non-numeric values, e.g.
 
-Expression   | Result
+ Expression  | Result
 -------------|---------
 `1.0 / +inf` | `0.0`
 `atan(+inf)` | `pi/2`
@@ -142,7 +142,7 @@ Expression   | Result
 
 Logical comparison operators work with non-numeric values, e.g.
 
-Expression     | Result
+ Expression    | Result
 ---------------|---------
 `+inf > 42.0`  | `true`
 `-inf < +inf`  | `true`
@@ -153,7 +153,7 @@ Note: The C++ specification states that all operators with NaN return NaN, inclu
 
 Operations involving non-numeric values typically result in non-numeric values, e.g.
 
-Expression    | Result
+ Expression   | Result
 --------------|---------
 `+inf + 1.0`  | `+inf`
 `+inf - 1.0`  | `+inf`
@@ -162,7 +162,7 @@ Expression    | Result
 
 This is always the case for `NaN`, which propagates in all operations and functions, e.g.
 
-Expression    | Result
+ Expression   | Result
 --------------|---------
 `NaN + 1.0`   | `NaN`
 `+inf + NaN`  | `NaN`
