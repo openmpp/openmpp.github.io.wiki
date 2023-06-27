@@ -243,7 +243,15 @@ The root cause of an invalid increment can be probed using
 [Event Trace](Event-Trace)
 to examine the evolution of the specific attribute in the specific entity given in the runtime error message.
 
-The following `EventTrace` settings output all events in entity 208 and all changes of `my_dbl` during the simulation:
+To enable event trace in the model, the following statement needs to be added to model code:
+
+```cpp
+options event_trace = on;
+```
+
+and the model executable invoked with the argument `-OpenM.IniAnyKey`.
+
+The following `EventTrace` settings (in an `ini` file) output all events and all changes in `my_dbl` in entity 208:
 
 ```ini
 [OpenM]
@@ -263,7 +271,7 @@ ShowAttributes = yes
 SelectedAttributes = my_dbl
 ```
 
-and produce the following trace file output:
+This produces the following trace file output:
 
 ```text
          Time   Entity        Age       Id Trace               Value Name                     Remarks
@@ -312,8 +320,10 @@ void Person::update_funny_numbers(void)
 }
 ```
 
-If necessary, a Debug version of the model can be built and run, with a conditional break point added to the first line of code in the responsible event.
-In this case, the breakpoint condition would be `entity_id == 208`, and the break point set to the first line of `HappinessReversalEvent`:
+If necessary, a Debug version of the model can be built and run with a conditional break point added to the first line of code in the event identified by Event Trace.
+In this example, the break point would be set to the first line of `HappinessReversalEvent`,
+with condition `entity_id == 208`.
+Here's the model source code of that event.
 
 ```cpp
 void Person::HappinessReversalEvent()
@@ -329,6 +339,9 @@ void Person::HappinessReversalEvent()
 	hook_HappinessReversalEvent();
 }
 ```
+
+When the break point is hit,
+execution can be stepped line by line in the debugger until the code responsible for setting `my_dbl` to a non-numeric value is found.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
