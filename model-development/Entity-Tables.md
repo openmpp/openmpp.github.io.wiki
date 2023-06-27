@@ -199,12 +199,14 @@ Non-numeric values are used in several ways in OpenM++:
 Each cell of an entity table contains one or more accumulators specified in the expression dimension of the table.
 As attributes change value during a run,
 [increments](#increments)
-are _pushed_ to accumulators of the current cell of the table.
-An accumulator might be a running count of increments, the running sum, the current maximum value, or a collection of all pushed values. 
-When a run completes, statistics are _extracted_ from the table accumulators for each cell to produce final values for that table cell.
+are _pushed_ to
+[accumulators](#accumulators)
+of the current cell of the table.
+An accumulator might be a running count of increments, the running sum of increments, the current maximum value, or a collection of all pushed values. 
+When a run completes, statistics are _extracted_ from the table accumulators for each cell to compute final values for that table cell.
 For example, the median `P50` for an attribute in a table cell is extracted from the accumulator underlying `P50`,
 which is a collection of all increments pushed to the cell during the run.
-The `P50` statistic is computed by sorting the collection and finding the middle value
+The `P50` statistic is computed by sorting that collection and finding the middle value
 (or the average of the two middle values if the number of increments in the collection is even).
 
 [[back to increment validity]](#increment-validity)  
