@@ -6,7 +6,7 @@ Read a "page" of output table calculated values from model run.
 
 * Dimension(s) and enum-based parameters returned as enum codes. If dimension type or parameter type is simple (integer or boolean) then string value used (ex.: "true", "1234").
 
-* Values can be from output table **expressions, accumulators or derived accumulators**.
+* Calculations are done either on output table expressions or aggregated accumulators (see example below).
 
 * Method verb must be POST and Content-Type header "application/json".
 
