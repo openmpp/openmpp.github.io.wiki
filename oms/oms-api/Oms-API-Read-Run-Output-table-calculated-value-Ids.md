@@ -1,0 +1,305 @@
+Read a "page" of output table calculated values from model run.
+
+* Calculate one or more values from output table expressions or accumulators.
+
+* Page is part of output table values defined by zero-based "start" row number and row count. If row count <= 0 then all rows below start row number returned.
+
+* Dimension(s) returned as enum id, not enum codes.
+
+* Values can be from output table **expressions, accumulators or derived accumulators**.
+
+* Method verb must be POST and Content-Type header "application/json".
+
+JSON body POSTed to specify output table name, page size, row count, filters and row order.
+It is expected to be JSON representation of [db.ReadCalculteTableLayout structure from Go library](https://pkg.go.dev/github.com/openmpp/go/ompp/db#ReadCalculteTableLayout).
+See also: [db.ReadLayout structure from Go library](https://pkg.go.dev/github.com/openmpp/go/ompp/db#ReadLayout).
+
+**Method:**
+```
+POST /api/model/:model/run/:run/table/calc-id
+```
+For example:
+```
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/run/Default/table/calc-id -d @test.json
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998/table/calc-id -d @test.json
+```
+
+**Arguments:**
+```
+:model - (required) model digest or model name
+```
+Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model. It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
+```
+:run - (required) model run digest, run stamp or run name
+```
+Model run can be identified by run digest, run stamp or run name.
+It is recommended to use digest because it is uniquely identifies model run.
+Run stamp, if not explicitly specified as model run option,
+automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123.
+It is also possible to use name, which is more human readable than digest,
+but if there are multiple runs with same name in database than result is undefined.
+
+**JSON body arguments:**
+
+Example 1. Calculate two values using `modelOne` output table `salarySex`:
+* ratio of expressions: `expr1 / expr2`
+* standard error of `acc1` accumulator sub-values
+```
+{
+  "Name":      "salarySex",
+  "Calculation": [
+    {
+      "Calculate": "expr1 / expr2",
+      "CalcId":    201,
+      "IsAggr": false
+    },
+    {
+      "Calculate": "OM_SE(acc1)",
+      "CalcId":    301,
+      "IsAggr": true
+    }
+  ]
+}
+```
+Calcultion can be done over output table expressions if `IsAggr: false` or over accumulators if `IsAggr: true`.
+You cannot mix expressions and accumultors in the same calculation, it is mutually exclusive.
+Following aggregation functions avaliable for accumulators:
+* `OM_AVG  ` mean of accumulators sub-values
+* `OM_SUM  ` sum of accumulators sub-values
+* `OM_COUNT` count of accumulators sub-values (excluding NULL's)
+* `OM_MAX  ` maximum of accumulators sub-values
+* `OM_MIN  ` minimum of accumulators sub-values
+* `OM_VAR  ` variance of accumulators sub-values
+* `OM_SD   ` standard deviation of accumulators sub-values
+* `OM_SE   ` standard error of accumulators sub-values
+* `OM_CV   ` coefficient of variation of accumulators sub-values
+
+For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
+
+Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size: 100` and also apply WHERE filters and ORDER BY:
+```
+{
+  "Name": "salarySex",
+  "Calculation": [
+    {
+      "Calculate": "expr1 / expr2",
+      "CalcId":    201,
+      "IsAggr": false
+    },
+    {
+      "Calculate": "OM_SE(acc1)",
+      "CalcId":    301,
+      "IsAggr": true
+    }
+  ],
+  "Offset": 0,
+  "Size": 100,
+  "IsFullPage": true,
+  "IsSubId": true,
+  "SubId": 2,
+  "FilterById": [{
+      "Name": "AgeGroup",
+      "Op": "IN",
+      "EnumIds": [100, 300]
+    }, {
+      "Name": "Province",
+      "Op": "BETWEEN",
+      "EnumIds": [1, 800]
+    }
+  ],
+  "OrderBy": [{
+      "IndexOne": 2,
+      "IsDesc": true
+    }, {
+      "IndexOne": 3,
+      "IsDesc": true
+    }
+  ]
+}
+```
+```
+Name       - (required) output table name
+Offset     - (optional) zero-based start row to select output table values
+Size       - (optional) max row count to select output table values, if size <= 0 then all rows selected
+IsFullPage - (optional) if true then always return non-empty last page of data
+IsSubId    - (optional) if true then select only single sub-value, default: all sub-values
+SubId      - (optional) sub-value id to select if IsSubId is true
+FilterById - (optional) conditions to filter dimension enum id's
+OrderBy    - (optional) list of columns indexes (one based) to order by
+```
+
+Filter conditions joined by AND and can have following operations:
+```
+=       - enum id equal to:         AgeGroup = 20
+!=      - enum id not equal to:     AgeGroup <> 20
+>       - enum id greater than:     AgeGroup > 20
+>=      - enum id greater or equal: AgeGroup >= 20
+<       - enum id less than:        AgeGroup < 20
+<=      - enum id less or equal:    AgeGroup <= 20
+IN      - in the list of id's:      AgeGroup IN (20, 30, 40)
+BETWEEN - between min and max:      AgeGroup BETWEEN 20 AND 40
+IN_AUTO - automatically choose most suitable: = or != or IN or BETWEEN
+```
+
+Order by specified by one-based column(s) index(es) in result. Columns always contain enum id's, not enum codes and therefore result ordered by id's
+Order by specified by one-based column(s) index(es) in result. Columns always contain enum id's, not enum codes and therefore result ordered by id's.
+First two columns are `run_id, calc_id`:
+```
+  SELECT run_id, CalcId AS calc_id, dim0, dim1, ..., calc_value FROM .... ORDER BY 1, 2,...
+```
+
+**Example 1:**
+
+JSON body:
+```
+{
+  "Name":      "salarySex",
+  "Calculation": [
+    {
+      "Calculate": "expr1 / expr2",
+      "CalcId":    201,
+      "IsAggr": false
+    },
+    {
+      "Calculate": "OM_AVG(acc1)",
+      "CalcId":    301,
+      "IsAggr": true
+    }
+  ]
+}
+```
+
+Result:
+```
+> POST /api/model/modelOne/run/Default/table/calc-id HTTP/1.1
+> Host: localhost:4040
+> User-Agent: curl/8.0.1
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 227
+>
+< HTTP/1.1 200 OK
+< Content-Type: application/json
+< Date: Wed, 26 Jul 2023 05:05:30 GMT
+< Content-Length: 1461
+<
+{
+    "Page": [{
+            "DimIds": [100, 0],
+            "IsNull": false,
+            "Value": 0,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [100, 1],
+            "IsNull": false,
+            "Value": 0.016666666666666666,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [100, 800],
+            "IsNull": false,
+            "Value": 800,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [200, 0],
+            "IsNull": false,
+            "Value": 0.019379844961240313,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [200, 1],
+            "IsNull": false,
+            "Value": 0.03225806451612903,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [200, 800],
+            "IsNull": false,
+            "Value": 400.5,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [300, 0],
+            "IsNull": false,
+            "Value": 0.03759398496240601,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [300, 1],
+            "IsNull": false,
+            "Value": 0.046875,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [300, 800],
+            "IsNull": false,
+            "Value": 267.3333333333333,
+            "CalcId": 201,
+            "RunId": 201
+        }, {
+            "DimIds": [100, 0],
+            "IsNull": false,
+            "Value": 0,
+            "CalcId": 301,
+            "RunId": 201
+        }, {
+            "DimIds": [100, 1],
+            "IsNull": false,
+            "Value": 1,
+            "CalcId": 301,
+            "RunId": 201
+        }, {
+            "DimIds": [100, 800],
+            "IsNull": false,
+            "Value": 800,
+            "CalcId": 301,
+            "RunId": 201
+        }, {
+            "DimIds": [200, 0],
+            "IsNull": false,
+            "Value": 1,
+            "CalcId": 301,
+            "RunId": 201
+        }, {
+            "DimIds": [200, 1],
+            "IsNull": false,
+            "Value": 2,
+            "CalcId": 301,
+            "RunId": 201
+        }, {
+            "DimIds": [200, 800],
+            "IsNull": false,
+            "Value": 801,
+            "CalcId": 301,
+            "RunId": 201
+        }, {
+            "DimIds": [300, 0],
+            "IsNull": false,
+            "Value": 2,
+            "CalcId": 301,
+            "RunId": 201
+        }, {
+            "DimIds": [300, 1],
+            "IsNull": false,
+            "Value": 3,
+            "CalcId": 301,
+            "RunId": 201
+        }, {
+            "DimIds": [300, 800],
+            "IsNull": false,
+            "Value": 802,
+            "CalcId": 301,
+            "RunId": 201
+        }
+    ],
+    "Layout": {
+        "Offset": 0,
+        "Size": 18,
+        "IsLastPage": true,
+        "IsFullPage": false
+    }
+}
+```
+

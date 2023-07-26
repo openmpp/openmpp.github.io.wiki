@@ -131,6 +131,8 @@
 * [Read parameter values from model run (enum id's)](Oms-API-Read-Run-Parameter-value-Ids)
 * [Read output table values from model run](Oms-API-Read-Run-Output-table-value)
 * [Read output table values from model run (enum id's)](Oms-API-Read-Run-Output-table-value-Ids)
+* [Read output table calculated values from model run](Oms-API-Read-Run-Output-table-calculated-value)
+* [Read output table calculated values from model run (enum id's)](Oms-API-Read-Run-Output-table-calculated-value-Ids)
 * [Read microdata values from model run](Oms-API-Read-Run-Microdata-value)
 * [Read microdata values from model run (enum id's)](Oms-API-Read-Run-Microdata-value-Ids)
 
@@ -139,6 +141,7 @@
 * [GET parameter values from workset](Oms-API-GET-Workset-Parameter-value)
 * [GET parameter values from model run](Oms-API-GET-Run-Parameter-value)
 * [GET output table expression(s) from model run](Oms-API-GET-Run-Output-Table-expressions)
+* [GET output table calculated expression(s) from model run](Oms-API-GET-Run-Output-Table-calculated-expressions)
 * [GET output table accumulator(s) from model run](Oms-API-GET-Run-Output-Table-accumulators)
 * [GET output table all accumulators from model run](Oms-API-GET-Run-Output-Table-all-accumulators)
 * [GET microdata values from model run](Oms-API-GET-Run-Microdata-value)
@@ -155,6 +158,8 @@
 * [GET csv output table accumulators from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-accumulators-Ids)
 * [GET csv output table all accumulators from model run](Oms-API-GET-Run-Output-Table-csv-all-accumulators)
 * [GET csv output table all accumulators from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-all-accumulators-Ids)
+* [GET csv calculated table expressions from model run](Oms-API-GET-Run-Output-Table-csv-calculated-expressions)
+* [GET csv calculated table expressions from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-calculated-expressions-Ids)
 * [GET csv microdata values from model run](Oms-API-GET-Run-Microdata-csv-value)
 * [GET csv microdata values from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-value-Ids)
 

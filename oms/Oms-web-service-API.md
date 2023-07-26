@@ -125,6 +125,12 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [Read output table values from model run (enum id's)](Oms-API-Read-Run-Output-table-value-Ids)
     POST /api/model/:model/run/:run/table/value-id
 
+#### [Read output table calculated values from model run](Oms-API-Read-Run-Output-table-calculated-value)
+    POST /api/model/:model/run/:run/table/calc
+
+#### [Read output table calculated values from model run (enum id's)](Oms-API-Read-Run-Output-table-calculated-value-Ids)
+    POST /api/model/:model/run/:run/table/calc-id
+
 #### [Read microdata values from model run](Oms-API-Read-Run-Microdata-value)
     POST /api/model/:model/run/:run/microdata/value
 
@@ -148,6 +154,11 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/table/:name/expr
     GET /api/model/:model/run/:run/table/:name/expr/start/:start
     GET /api/model/:model/run/:run/table/:name/expr/start/:start/count/:count
+
+#### [GET output table calculated expression(s) from model run](Oms-API-GET-Run-Output-Table-calculated-expressions)
+    GET /api/model/:model/run/:run/table/:name/calc/:calc
+    GET /api/model/:model/run/:run/table/:name/calc/:calc/start/:start
+    GET /api/model/:model/run/:run/table/:name/calc/:calc/start/:start/count/:count
 
 #### [GET output table accumulator(s) from model run](Oms-API-GET-Run-Output-Table-accumulators)
     GET /api/model/:model/run/:run/table/:name/acc
@@ -190,6 +201,14 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET csv output table expressions from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-expressions-Ids)
     GET /api/model/:model/run/:run/table/:name/expr/csv-id
     GET /api/model/:model/run/:run/table/:name/expr/csv-id-bom
+
+#### [GET csv calculated table expressions from model run](Oms-API-GET-Run-Output-Table-csv-calculated-expressions)
+    GET /api/model/:model/run/:run/table/:name/calc/:calc/csv
+    GET /api/model/:model/run/:run/table/:name/calc/:calc/csv-bom
+
+#### [GET csv calculated table expressions from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-calculated-expressions-Ids)
+    GET /api/model/:model/run/:run/table/:name/calc/:calc/csv-id
+    GET /api/model/:model/run/:run/table/:name/calc/:calc/csv-id-bom
 
 #### [GET csv output table accumulators from model run](Oms-API-GET-Run-Output-Table-csv-accumulators)
     GET /api/model/:model/run/:run/table/:name/acc/csv
