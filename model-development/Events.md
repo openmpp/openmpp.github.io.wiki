@@ -11,6 +11,9 @@ This topic is under construction and consists mostly of stub subtopics.
 * [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
 
 #### Topic contents
+
+*under construction*
+
 * [Introduction and concepts](#introduction-and-concepts)
 * [Event time function](#event-time-function)
 
@@ -77,7 +80,7 @@ The scan is not based on the logic of the code in the event time function,
 only on the presence of names of attributes.
 The names can be attributes of the entity or attributes of another entity referenced directly through a link.
 
-*Modgen specific*: Modgen does not allow links to attributes in an event time function.
+*Modgen specific*: Modgen does not support event dependency on linked attributes and forbids links to attributes in event time functions.
 
 Consider the following code fragment (adapted from the `Alpha2` test model):
 
@@ -120,8 +123,8 @@ The associated time function `timeTwirlEvent`uses three attributes:
 * `twirls`, an attribute of `Thing` which counts the number of times the `Thing` has twirled, and  
 * `spawner->integer_age`, a self-scheduling attribute of `Person` which increases by 1 on each birthday.
 
-The OpenM++ compiler notes these three attributes,
-and will call `timeTwirlEvent` in a `Thing` entity if any of these three attributes changes value.
+The OpenM++ compiler notes the use of these three attributes,
+and generated run-time code to call `timeTwirlEvent` in a `Thing` entity if any of these three attributes changes value.
 
 Specifically, when `integer_age` of a `Person` is incremented on a birthday,
 the event time of `TwirlEvent` of all `Thing` entities spawned by that `Person` are recalculated.
@@ -129,7 +132,7 @@ The code in `timeTwirlEvent` causes the `TwirlEvent` to be scheduled immediately
 After `TwirlEvent` is implemented and the twirl performed,
 `timeTwirlEvent` is called to schedule the next occurrence and returns infinity.
 
-The OpenM++ compiler creates an output file showing all attribute event dependencies. 
+The OpenM++ compiler creates an output file which lists all attribute event dependencies. 
 It is named `GeneratedEventDependencies.ompp` and is located in the `src` output folder,
 which in Windows is `MODEL/ompp/src` and in Linux is `MODEL/ompp-linux/src`.
 
