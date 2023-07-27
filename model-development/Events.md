@@ -123,8 +123,8 @@ The associated time function `timeTwirlEvent`uses three attributes:
 * `twirls`, an attribute of `Thing` which counts the number of times the `Thing` has twirled, and  
 * `spawner->integer_age`, a self-scheduling attribute of `Person` which increases by 1 on each birthday.
 
-The OpenM++ compiler notes the use of these three attributes,
-and generated run-time code to call `timeTwirlEvent` in a `Thing` entity if any of these three attributes changes value.
+The OpenM++ compiler notes the use of these three attributes in the event time function
+and generates run-time code which calls `timeTwirlEvent` in a `Thing` entity if any of those three attributes changes value.
 
 Specifically, when `integer_age` of a `Person` is incremented on a birthday,
 the event time of `TwirlEvent` of all `Thing` entities spawned by that `Person` are recalculated.
@@ -161,6 +161,7 @@ entity Toy {
 ```
 
 `GeneratedEventDependencies.ompp` is formatted using an experimental syntax which is not implemented at this time.
+The name and format of this file are subject to change.
 
 [[back to event time function]](#event-time-function)  
 [[back to topic contents]](#topic-contents)
