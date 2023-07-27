@@ -83,9 +83,10 @@ entity Person
 };
 entity Thing
 {
-    //EN Celebratory birthday twirls for the Person who spawned this thing
+    //EN Count of celebratory birthday twirls performed
     int twirls = { 0 };
-    event timeTwirlEvent, TwirlEvent; //EN Do twirls for the Person who spawned this Thing
+    //EN Do a twirl for the Person who spawned this Thing
+    event timeTwirlEvent, TwirlEvent;
 };
 
 link Thing.spawner Person.things[];
@@ -119,8 +120,11 @@ and will call `timeTwirlEvent` in a `Thing` entity if any of these three attribu
 Specifically, when `integer_age` of a `Person` is incremented on a birthday,
 the event time of `TwirlEvent` of all `Thing` entities spawned by that `Person` are recalculated.
 The code in `timeTwirlEvent` causes the `TwirlEvent` to be scheduled immediately by returning `WAIT(0)`.
+After `TwirlEvent` is implemented and the twirl performed,
+`timeTwirlEvent` is called to schedule the next occurrence and returns infinity.
 
-The OpenM++ compiler creates a file `GeneratedEventDependencies.ompp` in the `src` output folder,
+The OpenM++ compiler creates an output file shows all attribute event dependencies. 
+The file is `GeneratedEventDependencies.ompp` and it is located in the `src` output folder,
 which in Windows is `MODEL/ompp/src` and in Linux is `MODEL/ompp-linux/src`.
 
 For the `Alpha2` test model,
@@ -147,7 +151,7 @@ entity Toy {
 };
 ```
 
-The file uses an experimental syntax to specify event dependencies in model code which is not implemented at this time.
+`GeneratedEventDependencies.ompp` is formatted using an experimental syntax which is not implemented at this time.
 
 [[back to event time function]](#event-time-function)  
 [[back to topic contents]](#topic-contents)
