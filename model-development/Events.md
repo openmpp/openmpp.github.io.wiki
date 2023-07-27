@@ -8,9 +8,11 @@ This topic is under construction and consists mostly of stub subtopics.
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Time-like and Event-like Attributes](time-like-and-event-like-attributes): Definition of time-like and event-like attributes, and restrictions on use
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
+* [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
 
 #### Topic contents
 * [Introduction and concepts](#introduction-and-concepts)
+* [Event time function](#event-time-function)
 
 ### Introduction and concepts
 
@@ -18,25 +20,119 @@ Content to follow.
 
 Declaration syntax
 
-#### Event time function
+Event life-cycle.
 
-No side-effect rule.
+### Event implement function
 
-Recalculated when attributes change.
+Changes attributes when the event occurs.
 
-The WAIT function.
+### Event time function
 
-#### Event implement function
+This subtopic contains the following sections:
 
-Changes attributes.
+* [Return value](return-value) 
+* [Attributes affecting event time](attributes-affecting-event-time) 
 
-#### Event scheduling
+[[back to topic contents]](#topic-contents)
 
-#### Tied events
+#### Return value
 
-#### The flow of time
+The return value of an event time function is the (conditional) time when the event will occur.
+It can be current time or future time.
+It can be infinity.
+If it is a time in the past of the entity a run-time error will occur.
 
-#### Event loops
+The `WAIT` function.
+`WAIT(0)` means now.  But other events may occur first, depending on event priority and event tie rules.
+
+Calling a time function must not influence the state of the simulation,
+because the associated event has not occurred (yet).
+Model code which attempts to change an attribute during an event time calculation will cause a run-time error.
+
+No side-effect means simulation framework can call freely.
+
+Clock-like events and hazard-like events.
+
+The event time is recalculated when specific attributes change.
+
+An attempt to use a time-like attribute in an event time function causes a build-time error.
+
+[[back to event time function]](#event-time-function)  
+[[back to topic contents]](#topic-contents)
+
+#### Attributes affecting event time
+
+When an attribute changes value,
+any event whose time depends on that attribute must have its time recalculated in order to remain valid.
+
+To determine which attributes affect which events,
+the OpenM++ compiler scans the C++ model code in the body of event time functions for attribute names.
+The scan is not based on the logic of the code in the event time function, 
+only on the presence of names of attributes.
+The names can be attributes in the entity, or attributes of events in another entity through a link.
+
+*Modgen specific*: Modgen does not allow links to attributes in an event time function.
+
+Consider the following code fragment (adapted from the `Alpha2` test model):
+
+```cpp
+entity Person
+{
+    //EN Integer age
+    int integer_age = self_scheduling_int(age);
+};
+entity Thing
+{
+    //EN Celebratory birthday twirls for the Person who spawned this thing
+    int twirls = { 0 };
+    event timeTwirlEvent, TwirlEvent; //EN Do twirls for the Person who spawned this Thing
+};
+
+link Thing.spawner Person.things[];
+
+TIME Thing::timeTwirlEvent()
+{
+    TIME event_time = TIME_INFINITE;
+    if (spawner && (twirls < spawner->integer_age)) {
+        event_time = WAIT(0); // twirl now!
+    }
+    return event_time;
+}
+
+void Thing::TwirlEvent()
+{
+    twirls++;
+}
+```
+
+The `TwirlEvent` causes a `Thing` entity to twirl once on each birthday of the `Person`  which spawned it.
+
+The associated time function `timeTwirlEvent`uses three attributes:
+
+`spawner`, a link attribute of `Thing` which connects it to the `Person` entity which spawned it,  
+`twirls`, an attribute of `Thing` which counts the number of times the `Thing` has twirled, and  
+`spawner->integer_age`, a self-scheduling attribute of `Person` which increases by 1 on each birthday.
+
+The OpenM++ compiler notes these three attributes, and will call `timeTwirlEvent` in a `Thing` entity if any of the three change value.
+
+
+
+[[back to event time function]](#event-time-function)  
+[[back to topic contents]](#topic-contents)
+
+### Event scheduling
+
+### Self-scheduling events
+
+Each entity has a built-in event which maintains all self-scheduling attributes in the entity.
+
+Hooking to a self-scheduling attribute.
+
+### Tied events
+
+### The flow of time
+
+### Event loops
 
 ### Attributes influencing an event
 
