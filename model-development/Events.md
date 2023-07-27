@@ -30,8 +30,8 @@ Changes attributes when the event occurs.
 
 This subtopic contains the following sections:
 
-* [Return value](return-value) 
-* [Attributes affecting event time](attributes-affecting-event-time) 
+* [Return value](#return-value) 
+* [Attributes affecting event time](#attributes-affecting-event-time) 
 
 [[back to topic contents]](#topic-contents)
 
@@ -69,7 +69,7 @@ To determine which attributes affect which events,
 the OpenM++ compiler scans the C++ model code in the body of event time functions for attribute names.
 The scan is not based on the logic of the code in the event time function, 
 only on the presence of names of attributes.
-The names can be attributes in the entity, or attributes of events in another entity through a link.
+The names can be attributes of the entity or attributes of another entity referenced directly through a link.
 
 *Modgen specific*: Modgen does not allow links to attributes in an event time function.
 
@@ -109,13 +109,45 @@ The `TwirlEvent` causes a `Thing` entity to twirl once on each birthday of the `
 
 The associated time function `timeTwirlEvent`uses three attributes:
 
-`spawner`, a link attribute of `Thing` which connects it to the `Person` entity which spawned it,  
-`twirls`, an attribute of `Thing` which counts the number of times the `Thing` has twirled, and  
-`spawner->integer_age`, a self-scheduling attribute of `Person` which increases by 1 on each birthday.
+* `spawner`, a link attribute of `Thing` which connects it to the `Person` entity which spawned it,  
+* `twirls`, an attribute of `Thing` which counts the number of times the `Thing` has twirled, and  
+* `spawner->integer_age`, a self-scheduling attribute of `Person` which increases by 1 on each birthday.
 
-The OpenM++ compiler notes these three attributes, and will call `timeTwirlEvent` in a `Thing` entity if any of the three change value.
+The OpenM++ compiler notes these three attributes,
+and will call `timeTwirlEvent` in a `Thing` entity if any of these three attributes changes value.
 
+Specifically, when `integer_age` of a `Person` is incremented on a birthday,
+the event time of `TwirlEvent` of all `Thing` entities spawned by that `Person` are recalculated.
+The code in `timeTwirlEvent` causes the `TwirlEvent` to be scheduled immediately by returning `WAIT(0)`.
 
+The OpenM++ compiler creates a file `GeneratedEventDependencies.ompp` in the `src` output folder,
+which in Windows is `MODEL/ompp/src` and in Linux is `MODEL/ompp-linux/src`.
+
+For the `Alpha2` test model,
+`GeneratedEventDependencies.ompp` looks like this:
+
+```cpp
+entity Person {
+    dependency(BlowHornEvent) = blow_horns_now;
+    dependency(EyeColourChangeEvent) = eye_colour_definitive;
+    dependency(FirstBirthdayEvent) = over_1;
+    dependency(MoveEvent) = city;
+    dependency(SpawnEvent) = spawning_done;
+    dependency(StartPlayingEvent) = happy;
+};
+entity Thing {
+    dependency(BeingGoodEvent) = making_trouble;
+    dependency(TwirlEvent) = spawner, twirls;
+    dependency(TwirlEvent) = spawner->integer_age;
+    dependency(TwirlSpecialEvent) = my_person1, twirls_special;
+    dependency(TwirlSpecialEvent) = my_person1->integer_age;
+};
+entity Toy {
+    dependency(DiscardEvent) = lifetime;
+};
+```
+
+The file uses an experimental syntax to specify event dependencies in model code which is not implemented at this time.
 
 [[back to event time function]](#event-time-function)  
 [[back to topic contents]](#topic-contents)
