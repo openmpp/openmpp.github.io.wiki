@@ -16,7 +16,7 @@ This topic is under construction and consists mostly of stub subtopics.
 
 ### Introduction and concepts
 
-Content to follow.
+*under construction*
 
 Declaration syntax
 
@@ -24,9 +24,13 @@ Event life-cycle.
 
 ### Event implement function
 
+*under construction*
+
 Changes attributes when the event occurs.
 
 ### Event time function
+
+*under construction*
 
 This subtopic contains the following sections:
 
@@ -36,6 +40,8 @@ This subtopic contains the following sections:
 [[back to topic contents]](#topic-contents)
 
 #### Return value
+
+*under construction*
 
 The return value of an event time function is the (conditional) time when the event will occur.
 It can be current time or future time.
@@ -63,7 +69,7 @@ An attempt to use a time-like attribute in an event time function causes a build
 #### Attributes affecting event time
 
 When an attribute changes value,
-any event whose time depends on that attribute must have its time recalculated in order to remain valid.
+any event whose time depends on that attribute must have its occurrence time recalculated in order to remain valid.
 
 To determine which attributes affect which events,
 the OpenM++ compiler scans the C++ model code in the body of event time functions for attribute names.
@@ -123,8 +129,8 @@ The code in `timeTwirlEvent` causes the `TwirlEvent` to be scheduled immediately
 After `TwirlEvent` is implemented and the twirl performed,
 `timeTwirlEvent` is called to schedule the next occurrence and returns infinity.
 
-The OpenM++ compiler creates an output file shows all attribute event dependencies. 
-The file is `GeneratedEventDependencies.ompp` and it is located in the `src` output folder,
+The OpenM++ compiler creates an output file showing all attribute event dependencies. 
+It is named `GeneratedEventDependencies.ompp` and is located in the `src` output folder,
 which in Windows is `MODEL/ompp/src` and in Linux is `MODEL/ompp-linux/src`.
 
 For the `Alpha2` test model,
@@ -158,7 +164,11 @@ entity Toy {
 
 ### Event scheduling
 
+*under construction*
+
 ### Self-scheduling events
+
+*under construction*
 
 Each entity has a built-in event which maintains all self-scheduling attributes in the entity.
 
@@ -166,14 +176,15 @@ Hooking to a self-scheduling attribute.
 
 ### Tied events
 
+*under construction*
+
 ### The flow of time
+
+*under construction*
 
 ### Event loops
 
-### Attributes influencing an event
-
-The OpenM++ compiler scans the model code of an event time function to determine ll event time functions
-
+*under construction*
 
 
 [[back to topic contents]](#topic-contents)
