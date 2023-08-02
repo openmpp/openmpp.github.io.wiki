@@ -227,35 +227,31 @@ Expected output:
 * setup Go envirnment as described at: [Setup Development Environment](OpenMpp-Setup-Development-Environment).
 * initial checkout:
 ```
-mkdir $HOME/ompp
-cd $HOME/ompp
-export GOPATH=$HOME/ompp
+mkdir $HOME/go-ompp
+cd $HOME/go-ompp
+export GOPATH=$HOME/go-ompp
 git clone https://github.com/openmpp/go ompp-go
 ```
 * build Go utilities:
 ```
 cd ompp-go
-go get github.com/openmpp/go/dbcopy
-go get github.com/openmpp/go/oms
+go install -tags sqlite_math_functions,sqlite_omit_load_extension ./dbcopy
+go install -tags sqlite_math_functions,sqlite_omit_load_extension ./oms
 ```
 
 * rebuild Go utilities if you change source code:
 ```
-cd $HOME/ompp/ompp-go
-go install github.com/openmpp/go/dbcopy
-go install github.com/openmpp/go/oms
+cd $HOME/go-ompp/ompp-go
+go install -tags sqlite_math_functions,sqlite_omit_load_extension ./dbcopy
+go install -tags sqlite_math_functions,sqlite_omit_load_extension ./oms
 ```
 
-After initial checkout first `go get` command can take ~30 seconds because go needs to get all dependencies.
-To see more deatils you can use:
-```
-go get -v github.com/openmpp/go/dbcopy
-```
+After initial checkout first `go install` command can take ~30 seconds because go needs to get all dependencies.
 
 By default only SQLite model databases supported by `dbcopy` and `oms`.
 If you want to use other databases vendors please compile `dbcopy` with ODBC enabled:
 ```
-go install -tags odbc github.com/openmpp/go/dbcopy
+go install -tags odbc,sqlite_math_functions,sqlite_omit_load_extension ./dbcopy
 ```
 Currently supported database vendors are: SQLite (default), Microsoft SQL Server, MySql, PostgreSQL, IBM DB2, Oracle.
 You can use dbcopy utility to copy model data between any of vendors above, for example copy from MySQL to MSSQL or from PostgeSQL to SQLite.
