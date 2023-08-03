@@ -1,5 +1,13 @@
 POST a request to pause or to resume model runs queue processing.
 
+**Important:** This method is pausing or resuming **all** jobs in the queue, not only the jobs coming from a particular web-service.
+
+For example if there are 3 web-services: `localhost:5050`, `localhost:4040`, `localhost:3030` are sharing the same job queue then:
+```
+curl -v -X POST http://localhost:4040/api/admin/jobs-pause/TRUE
+```
+would pause jobs from **all** 3 web-services, not only from `localhost:4040`.
+
 *This is a beta version and may change in the future.*
 
 **Method:**
