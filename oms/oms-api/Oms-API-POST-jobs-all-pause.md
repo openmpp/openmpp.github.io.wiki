@@ -1,6 +1,6 @@
-POST a request to pause or to resume all queues of model runs  processing.
+POST a request to pause or to resume model runs queue processing for all oms instances
 
-This method is pausing or resuming **all** jobs in the queue, not only the jobs coming from a particular web-service.
+This method is pausing or resuming jobs queue processing for  **all** `oms` web-service instances.
 
 For example if there are 3 web-services: `localhost:5050`, `localhost:4040`, `localhost:3030` are sharing the same job queue then:
 ```
