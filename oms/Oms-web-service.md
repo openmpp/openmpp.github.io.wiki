@@ -252,27 +252,29 @@ OpenM++ UI is using above variables as follow:
 
 Following options supported by oms:
 ```
--oms.Listen:        address to listen, default: localhost:4040
--l:                 address to listen (short form of -oms.Listen)
--OpenM.IniFile:     path to ini-file
--ini ini-file:      path to ini-file (short of OpenM.IniFile)
--oms.ApiOnly:       if true then API only web-service, no web UI
--oms.RootDir:       oms root directory, default: current directory
--oms.ModelDir:      models directory, if relative then must be relative to oms root directory, default: models/bin
--oms.ModelLogDir:   models log directory, if relative then must be relative to oms root directory: default: "models/log
--oms.HomeDir:       user personal home directory, if relative then must be relative to oms root directory
--oms.AllowDownload: if true then allow download from user home/io/download directory
--oms.AllowUpload:   if true then allow upload to user home/io/upload directory
--oms.HtmlDi:        front-end UI directory, if relative then must be relative to oms root directory, default: html
--oms.EtcDir:        configuration files directory, if relative then must be relative to oms root directory, default: etc
--oms.JobDir:        model run jobs directory, if relative then must be relative to oms root directory
--oms.Name:          oms instance name, used model run by jobs, automatically generated if empty
--oms.UrlSaveTo:     file path to save oms URL in form of: http://localhost:4040, if relative then must be relative to oms root directory
--oms.Languages:     comma-separated list of supported languages, default: en
--oms.CodePage:      code page to convert source file into utf-8, e.g.: windows-1252
--oms.DoubleFormat:  format to convert float or double value to string, default: %.15g
--oms.ArchiveDays:   if > 0 then number of days to keep model runs, input sets, downloads moving it into archive directory, default: 0
--oms.ArchiveDir:    archive directory, if relative then must be relative to oms root directory, default: home/io/download
+-oms.Listen:         address to listen, default: localhost:4040
+-l:                  address to listen (short form of -oms.Listen)
+-OpenM.IniFile:      path to ini-file
+-ini ini-file:       path to ini-file (short of OpenM.IniFile)
+-oms.ApiOnly:        if true then API only web-service, no web UI
+-oms.RootDir:        oms root directory, default: current directory
+-oms.ModelDir:       models directory, if relative then must be relative to oms root directory, default: models/bin
+-oms.ModelLogDir:    models log directory, if relative then must be relative to oms root directory: default: "models/log
+-oms.HomeDir:        user personal home directory, if relative then must be relative to oms root directory
+-oms.AllowDownload:  if true then allow download from user home/io/download directory
+-oms.AllowUpload:    if true then allow upload to user home/io/upload directory
+-oms.AllowMicrodata: if true then allow model run microdata
+-oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
+-oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
+-oms.JobDir:         model run jobs directory, if relative then must be relative to oms root directory
+-oms.Name:           oms instance name, used model run by jobs, automatically generated if empty
+-oms.UrlSaveTo:      file path to save oms URL in form of: http://localhost:4040, if relative then must be relative to oms root directory
+-oms.Languages:      comma-separated list of supported languages, default: en
+-oms.CodePage:       code page to convert source file into utf-8, e.g.: windows-1252
+-oms.DoubleFormat:   format to convert float or double value to string, default: %.15g
+-oms.ArchiveDays:    if > 0 then number of days to keep model runs, input sets, downloads moving it into archive directory, default: 0
+-oms.ArchiveDir:     archive directory, if relative then must be relative to oms root directory, default: home/io/download
+-oms.Admin           if true then allow global administrative routes: /admin-all/
 
 -OpenM.LogToConsole:     if true then log to standard output (default true)
 -v:                      if true then log to standard output (short of OpenM.LogToConsole)
@@ -333,6 +335,7 @@ Following options supported by oms:
 ; Languages      = en             # comma-separated list of supported languages
 ; CodePage       =                # code page to convert source file into utf-8, e.g.: windows-1252
 ; DoubleFormat   = %.15g          # format to convert float or double value to string, e.g. %.15g
+; Admin          = false          # if true then allow global administrative routes: /admin-all/
 
 [OpenM]
 ;

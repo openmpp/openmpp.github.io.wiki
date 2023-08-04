@@ -262,5 +262,6 @@
 
 * [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 * [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
-* [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
 * [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
+* [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
+* [POST a request to pause all queues of model runs](Oms-API-POST-jobs-all-pause)
