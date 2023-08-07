@@ -234,13 +234,6 @@ git clone https://github.com/openmpp/go ompp-go
 ```
 * build Go utilities:
 ```
-cd ompp-go
-go install -tags sqlite_math_functions,sqlite_omit_load_extension ./dbcopy
-go install -tags sqlite_math_functions,sqlite_omit_load_extension ./oms
-```
-
-* rebuild Go utilities if you change source code:
-```
 cd $HOME/go-ompp/ompp-go
 go install -tags sqlite_math_functions,sqlite_omit_load_extension ./dbcopy
 go install -tags sqlite_math_functions,sqlite_omit_load_extension ./oms
