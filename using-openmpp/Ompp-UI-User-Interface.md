@@ -13,6 +13,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Terminology and Concepts](#terminology-and-concepts)
 * [Screenshot: Chart](#screenshot-chart)
 * [Screenshot: Heat map](#screenshot-heat-map)
+* [Screenshot: Ad hoc measures](#screenshot-ad-hoc-measures)
 * [Screenshot: Model runs](#screenshot-model-runs)
 * [Screenshot: create new scenario or edit existing scenario](#screenshot-create-new-scenario-or-edit-existing-scenario)
 * [Screenshot: Create new scenario](#screenshot-create-new-scenario)
@@ -78,6 +79,11 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 ### Screenshot: Heat map
 
 ![OpenM++ UI: heat map](./images/ompp_ui/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI: heat map")
+[[back to topic contents]](#topic-contents)
+
+### Screenshot: Ad hoc measures
+
+![OpenM++ UI: ad hoc measures](./images/ompp_ui/omppUI_adhoc_measures_2023_08_03.png "OpenM++ UI: ad hoc measures")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Model runs
