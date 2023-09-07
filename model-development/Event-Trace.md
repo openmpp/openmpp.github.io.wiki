@@ -1193,8 +1193,9 @@ For reference, here is an extract of a model run `.ini` file with all event trac
 ;
 ; filters
 ;
+; SelectedEntityKinds = e1,e2,e3      ; comma separated list of entity kinds, if empty all entity kinds
 ; SelectedEntities = 1,2,3            ; comma separated list of integers, if empty all entities
-; SelectLinkedEntities = no             ; default: no
+; SelectLinkedEntities = no           ; default: no
 ; SelectedCaseSeeds = 1,2,3           ; comma separated list of case seeds, if empty all cases
 ; MinimumTime = 2025                  ; double value, default: -inf
 ; MaximumTime = 2025                  ; double value, default: +inf
@@ -1329,6 +1330,7 @@ Filter options pass or block _any_ kind of [event trace message](#event-trace-me
 
 Option                         | Type | Default | Description
 -------------------------------|------|---------|------------
+SelectedEntityKinds            | comma separated list | empty | Block any message if entity kind (e.g. `Person`) not in this list (unless list is empty).
 SelectedEntities               | comma separated list | empty | Block any message if entity not in this list (unless list is empty).
 SelectLinkedEntities           | yes/no | no | An active entity in `SelectedEntities` will add new linked entities to `SelectedEntities`. 
 SelectedCaseSeeds              | comma separated list | empty | Block any message if case seed not in this list (unless list is empty).
