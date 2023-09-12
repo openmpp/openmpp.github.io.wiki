@@ -133,35 +133,28 @@ After `TwirlEvent` is implemented and the twirl performed,
 `timeTwirlEvent` is called to schedule the next occurrence and returns infinity.
 
 The OpenM++ compiler creates an output file which lists all attribute event dependencies. 
-It is named `GeneratedEventDependencies.ompp` and is located in the `src` output folder,
+It is named `EventDependencies.csv` and is located in the `src` output folder,
 which in Windows is `MODEL/ompp/src` and in Linux is `MODEL/ompp-linux/src`.
 
 For the `Alpha2` test model,
-`GeneratedEventDependencies.ompp` looks like this:
+`EventDependencies.csv` looks like this:
 
-```cpp
-entity Person {
-    dependency(BlowHornEvent) = blow_horns_now;
-    dependency(EyeColourChangeEvent) = eye_colour_definitive;
-    dependency(FirstBirthdayEvent) = over_1;
-    dependency(MoveEvent) = city;
-    dependency(SpawnEvent) = spawning_done;
-    dependency(StartPlayingEvent) = happy;
-};
-entity Thing {
-    dependency(BeingGoodEvent) = making_trouble;
-    dependency(TwirlEvent) = spawner, twirls;
-    dependency(TwirlEvent) = spawner->integer_age;
-    dependency(TwirlSpecialEvent) = my_person1, twirls_special;
-    dependency(TwirlSpecialEvent) = my_person1->integer_age;
-};
-entity Toy {
-    dependency(DiscardEvent) = lifetime;
-};
-```
-
-`GeneratedEventDependencies.ompp` is formatted using an experimental syntax which is not implemented at this time.
-The name and format of this file are subject to change.
+entity | event | attribute
+-------|-------|----------
+Person|BlowHornEvent|blow_horns_now
+Person|EyeColourChangeEvent|eye_colour_definitive
+Person|FirstBirthdayEvent|over_1
+Person|MoveEvent|city
+Person|SpawnEvent|spawning_done
+Person|StartPlayingEvent|happy
+Thing|BeingGoodEvent|making_trouble
+Thing|TwirlEvent|spawner
+Thing|TwirlEvent|twirls
+Thing|TwirlEvent|spawner->integer_age
+Thing|TwirlSpecialEvent|my_person1
+Thing|TwirlSpecialEvent|twirls_special
+Thing|TwirlSpecialEvent|my_person1->integer_age
+Toy|DiscardEvent|lifetime
 
 [[back to event time function]](#event-time-function)  
 [[back to topic contents]](#topic-contents)
