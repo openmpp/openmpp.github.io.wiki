@@ -709,7 +709,7 @@ Example of model ini-file:
 ;
 ; ToCsv = false
 
-; Directory where microdata CSV file(s) should be created, must already exist
+; Directory where microdata CSV file(s) should be created, must be existing directory
 ; default value: current directory
 ;
 ; CsvDir = path/to/some/directory
@@ -728,11 +728,4 @@ Example of model ini-file:
 ;
 ; CsvEventColumn = true
 
-```
-
-Number of sub-values stored in `run_lst.sub_count` table:
-```
-run_id      model_id    run_name                           sub_count   sub_started  sub_completed  create_dt
-----------  ----------  ---------------------------------  ----------  -----------  -------------  ------------------------
-11           1           ModelOne 2013-05-30 22:50:29.0447  4           4            4              2013-05-30 22:50:29.0447
 ```
