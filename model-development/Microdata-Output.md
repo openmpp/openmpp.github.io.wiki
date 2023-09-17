@@ -1052,6 +1052,19 @@ options all_attributes_visible = on;
 *Under construction*
 
 Run time settings are specified as options, on the command line or in an `ini` file.
+In an `ini` file, microdata options are in a `[Microdata]` section.
+On the command line, they are preceded by the `Microdata` qualifier and followed by the value, e.g.
+`-Microdata.ToCsv true`.
+
+Here they are, with a short description of each
+Option | Example  | Default  | Description 
+-------|----------|----------|--------------
+`ToDb` | `true`   | `false`  | Write microdata entity attributes into database. Important: each microdata entity MUST have unique key 
+`ToCsv`| `true`   | `false`  | Write microdata entity attributes and events (if enabled) into CSV file(s). each microdata entity is written in its own file.
+
+
+
+
 Below are commented examples of all run-time microdata settings:
 
 ```ini
@@ -1082,6 +1095,11 @@ Below are commented examples of all run-time microdata settings:
 ; each microdata entity is written in it's own file
 ;
 ; ToCsv = false
+
+; Directory where microdata CSV file(s) should be created, must be existing directory
+; default value: current directory
+;
+; CsvDir = path/to/some/directory
 
 ; Write microdata entity(s) attributes and events (if enabled) into model Trace output
 ; Trace output must be enabled to produce any results;
