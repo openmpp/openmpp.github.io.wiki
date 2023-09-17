@@ -988,7 +988,7 @@ It also illustrates how microdata differences from a marginal change to a single
 
 *Under construction*
 
-Database mode:
+#### Database mode
 - Targeted primarily for use of a production model, to drill down to underlying microdata or to compare two runs at a microdata level. 
 - uniqueness of key is required
 - all microdata output, including from multiple instances and multiple threads, is merged into the model database.
@@ -997,7 +997,7 @@ Database mode:
 - `oms` can be used to extract microdata
 - will support future functionality for run-time tabulation, including microdata compare (winner-loser).
 
-Text mode:
+#### Text mode
 - Targeted primarily to probe a model during development, validation, and debugging
 - uniqueness of key is not required
 - to trace file or to entity-specific csv files
@@ -1006,7 +1006,7 @@ Text mode:
 - optional event context column
 - optional event filtering
 
-Text mode csv file names in multi-process runs:
+#### Text mode csv file names
 
 It is one file per process, all threads do write into the same file. As it is today file name can be:
 
