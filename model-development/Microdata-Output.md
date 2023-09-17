@@ -988,6 +988,15 @@ It also illustrates how microdata differences from a marginal change to a single
 
 *Under construction*
 
+Database mode:
+- Targeted primarily for use of a production model, to drill down to underlying microdata or to compare two runs at a microdata level. 
+- uniqueness of key is required
+- all microdata output, including from multiple instances and multiple threads, is merged into the model database.
+- no run-time event filtering (but can be done in model code with build-time settings).
+- `dbcopy` can be used to extract microdata to `csv` files, supports numeric id's or codes.
+- `oms` can be used to extract microdata
+- will support future functionality for run-time tabulation, including microdata compare (winner-loser).
+
 Text mode:
 - Targeted primarily to probe a model during development, validation, and debugging
 - uniqueness of key is not required
@@ -997,14 +1006,32 @@ Text mode:
 - optional event context column
 - optional event filtering
 
-Database mode:
-- Targeted primarily for use of a production model, to drill down to underlying microdata or to compare two runs at a microdata level. 
-- uniqueness of key is required
-- all microdata output, including from multiple instances and multiple threads, is merged into the model database.
-- no run-time event filtering (but can be done in model code with build-time settings).
-- `dbcopy` can be used to extract microdata to `csv` files, supports numeric id's or codes.
-- `oms` can be used to extract microdata
-- will support future functionality for run-time tabulation, including microdata compare (winner-loser).
+Text mode csv file names in multi-process runs:
+
+It is one file per process, all threads do write into the same file. As it is today file name can be:
+
+(a) typical developer / desktop use case: single process, single model run:
+
+ModelName.Entity.microdata.csv
+
+(b) MPI cluster / cloud use case: multiple processes, single model run:
+
+ModelName.Entity.07.microdata.csv 
+
+07 is an example of process rank, zero padded
+It is not limited to 00 - 99, it can be as large as cluster allow us to have, in ComputeCanada can be 5 digits
+
+(c) modelling task run, for example from R or Python using single process:
+
+ModelName.Entity.2022_12_31_22_33_44_981.microdata.csv 
+
+2022_12_31_22_33_44_981 is a model run timestamp, time when model run started.
+Because modelling task run include multiple model runs then each run creates it own microdata cvs file(s)
+
+(d) = c + b: modeling task run in cloud with MPI cluster, it is possible from R on our CPAC cloud:
+
+ModelName.Entity.2022_12_31_22_33_44_981.07.microdata.csv 
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -1063,7 +1090,7 @@ _entity_ | `Person = All` | Store all non-internal attributes of `Person` entiti
 `ToCsv`| `true`   | Write microdata entity attributes and events (if enabled) into `csv` file(s). each microdata entity is written in its own file. Default is `false`.
 `UseInternal` | `true` | Store all non-internal attributes of all entities. NOT recommended for production, use for debug only. Default is `false`.
 `CsvDir` | `path/to/some/directory` | Directory where microdata `csv` file(s) are written, must be an existing directory.  Default is the current directory.
-`ToTrace` | `true` | Write microdata entity(s) attributes and events (if enabled) to model Trace output. Trace output must be enabled to produce any output. Default is `false`.
+`ToTrace` | `true` | Write microdata entity(s) attributes and events (if enabled) to model Trace output. Trace must be enabled to produce any output. Default is `false`.
 `Events` | `Birth,Union,Death` | Write selected events into Trace or `csv` file.
 `CsvEventColumn` | `true` | If `true` then write event name into `csv` file. Default is `false`.
 
