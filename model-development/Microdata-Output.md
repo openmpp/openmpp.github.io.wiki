@@ -1051,19 +1051,24 @@ options all_attributes_visible = on;
 
 *Under construction*
 
-Run time settings are specified as options, on the command line or in an `ini` file.
+Run time settings are specified as options, either on the command line or in an `ini` file.
 In an `ini` file, microdata options are in a `[Microdata]` section.
-On the command line, they are preceded by the `Microdata` qualifier and followed by the value, e.g.
-`-Microdata.ToCsv true`.
+On the command line, they are given like `-Microdata.Person age`.
 
 Here they are, with a short description of each
 Option | Example  | Default  | Description 
 -------|----------|----------|--------------
+_entity_ | `Person = ageGroup,sex,age,income,isOldAge,pension` | |
+_entity_ | `Person = All` |  | Store all non-internal attributes of `Person` entity
+
+
 `ToDb` | `true`   | `false`  | Write microdata entity attributes into database. Important: each microdata entity MUST have unique key 
 `ToCsv`| `true`   | `false`  | Write microdata entity attributes and events (if enabled) into CSV file(s). each microdata entity is written in its own file.
-
-
-
+`UseInternal` | `false` | `false` | Store all non-internal attributes of all entities. NOT recommended for production, use for debug only.
+`CsvDir` | `path/to/some/directory` | current directory | Directory where microdata `csv` file(s) should be created, must be existing directory.
+`ToTrace` | `false` | `false` | | Write microdata entity(s) attributes and events (if enabled) into model Trace output. Trace output must be enabled to produce any results.
+`Events` | `Birth,Union,Death` | | 
+`CsvEventColumn = true` | `true` | `false` | If true then write event name into CSV file
 
 Below are commented examples of all run-time microdata settings:
 
