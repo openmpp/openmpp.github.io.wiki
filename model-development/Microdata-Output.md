@@ -1057,15 +1057,15 @@ The following table lists all microdata run-time settings with an example and a 
 
 Option | Example  |  Description 
 -------|----------|---------------
-_entity_ | `Person=ageGroup,sex,time` | Store the named attributes for the specified kind entity kind, e.g. the attributes `ageGroup`, `sex`, `time`, for `Person` entities.
-_entity_ | `Person=All` | Store all non-internal attributes of `Person` entity
-`ToDb` | `true`   | Write microdata entity attributes into database. Important: each microdata entity MUST have unique key. Default is `false`.
-`ToCsv`| `true`   | Write microdata entity attributes and events (if enabled) into CSV file(s). each microdata entity is written in its own file. Default is `false`.
+_entity_ | `Person`&nbsp;`=`&nbsp;`ageGroup,sex,time` | Store the named attributes for the specified entity kind, e.g. the attributes `ageGroup`, `sex`, and `time`, for `Person` entities.
+_entity_ | `Person = All` | Store all non-internal attributes of `Person` entities.
+`ToDb` | `true`   | Write microdata entity attributes into database. Important: each microdata entity *must* have a unique key. Default is `false`.
+`ToCsv`| `true`   | Write microdata entity attributes and events (if enabled) into `csv` file(s). each microdata entity is written in its own file. Default is `false`.
 `UseInternal` | `true` | Store all non-internal attributes of all entities. NOT recommended for production, use for debug only. Default is `false`.
-`CsvDir` | `path/to/some/directory` | Directory where microdata `csv` file(s) should be created, must be existing directory.  Default is current directory.
-`ToTrace` | `true` | Write microdata entity(s) attributes and events (if enabled) into model Trace output. Trace output must be enabled to produce any results. Default is `false`.
+`CsvDir` | `path/to/some/directory` | Directory where microdata `csv` file(s) are written, must be an existing directory.  Default is the current directory.
+`ToTrace` | `true` | Write microdata entity(s) attributes and events (if enabled) to model Trace output. Trace output must be enabled to produce any output. Default is `false`.
 `Events` | `Birth,Union,Death` | Write selected events into Trace or `csv` file.
-`CsvEventColumn | `true` | If true then write event name into CSV file. Default is `false`.
+`CsvEventColumn` | `true` | If `true` then write event name into `csv` file. Default is `false`.
 
 For a complete example of a run `ini` file, including the `[Microdata]` section, see
 [OpenM++ ini-file run options](Model-Run-Options-and-ini-file#openm-ini-file-run-options).
