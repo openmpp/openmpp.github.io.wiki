@@ -1006,7 +1006,7 @@ It also illustrates how microdata differences from a marginal change to a single
 - optional event context column
 - optional event filtering
 
-#### Text mode csv file names
+#### Text mode `csv` file names
 
 It is one file per process, all threads do write into the same file. As it is today file name can be:
 
