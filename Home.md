@@ -14,9 +14,9 @@ For a brief description of what OpenM++ can bring to a micro-simulation or agent
 * [Getting started](#getting-started)
 * [Model development](#model-development)
 * [Model use](#model-use)
-* [Model API](#model-api)
+* [Model API and how to run models in cloud](#model-api-and-how-to-run-models-in-cloud)
 * [Model scripting](#model-scripting)
-* [Cloud or cluster installation and Docker](#cloud-or-cluster-installation-and-docker)
+* [Docker](#docker)
 * [Features](#features)
 * *for programmers:* [OpenM++ development](#openm-development)
 * *for programmers:* [OpenM++ design](#openm-design)
@@ -93,7 +93,7 @@ This section describes how to use a model once built.
 
 [[back to contents]](#contents)
 
-### Model API and run models in cloud
+### Model API and how to run models in cloud
 
 The model API provides programmatic access to scenario management, model inputs, model runs, and model outputs.
 It is implemented by the OpenM++ `oms` web service, which uses standard JSON to communicate with a controlling application.
