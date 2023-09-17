@@ -1049,7 +1049,7 @@ options all_attributes_visible = on;
 
 ### Run-time settings
 
-Run time settings are specified as options, either on the model executable command line or in an `ini` file.
+Run time settings are specified as options, either on the model executable command line or in a model run `ini` file.
 In an `ini` file, microdata options are in the `[Microdata]` section.
 On the command line, they are given like `-Microdata.Person age`.
 
@@ -1057,8 +1057,8 @@ The following table lists all microdata run-time settings with an example and a 
 
 Option | Example  |  Description 
 -------|----------|---------------
-_entity_ | `Person&nbsp;=&nbsp;ageGroup,sex,time` | Store the named attributes for the specified kind entity kind, e.g. the attributes `ageGroup`, `sex`, `time`, for `Person` entities.
-_entity_ | `Person = All` | Store all non-internal attributes of `Person` entity
+_entity_ | `Person=ageGroup,sex,time` | Store the named attributes for the specified kind entity kind, e.g. the attributes `ageGroup`, `sex`, `time`, for `Person` entities.
+_entity_ | `Person=All` | Store all non-internal attributes of `Person` entity
 `ToDb` | `true`   | Write microdata entity attributes into database. Important: each microdata entity MUST have unique key. Default is `false`.
 `ToCsv`| `true`   | Write microdata entity attributes and events (if enabled) into CSV file(s). each microdata entity is written in its own file. Default is `false`.
 `UseInternal` | `true` | Store all non-internal attributes of all entities. NOT recommended for production, use for debug only. Default is `false`.
