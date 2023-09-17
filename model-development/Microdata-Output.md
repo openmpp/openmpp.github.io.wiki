@@ -1056,70 +1056,20 @@ In an `ini` file, microdata options are in a `[Microdata]` section.
 On the command line, they are given like `-Microdata.Person age`.
 
 Here they are, with a short description of each
-Option | Example  | Default  | Description 
--------|----------|----------|--------------
-_entity_ | `Person = ageGroup,sex,age,income,isOldAge,pension` | |
-_entity_ | `Person = All` |  | Store all non-internal attributes of `Person` entity
+Option | Example  |  Description 
+-------|----------|---------------
+_entity_ | `Person = ageGroup,sex,time` | | Store the named attributes for the specified kind entity kind, e.g. the attributes `ageGroup`, `sex`, `time`, for `Person` entities.
+_entity_ | `Person = All` | Store all non-internal attributes of `Person` entity
+`ToDb` | `true`   | Write microdata entity attributes into database. Important: each microdata entity MUST have unique key. Default is `false`.
+`ToCsv`| `true`   | Write microdata entity attributes and events (if enabled) into CSV file(s). each microdata entity is written in its own file. Default is `false`.
+`UseInternal` | `true` | Store all non-internal attributes of all entities. NOT recommended for production, use for debug only. Default is `false`.
+`CsvDir` | `path/to/some/directory` | Directory where microdata `csv` file(s) should be created, must be existing directory.  Default is current directory.
+`ToTrace` | `true` | Write microdata entity(s) attributes and events (if enabled) into model Trace output. Trace output must be enabled to produce any results. Default is `false`.
+`Events` | `Birth,Union,Death` | Write selected events into Trace or `csv` file.
+`CsvEventColumn | `true` | If true then write event name into CSV file. Default is `false`.
 
-
-`ToDb` | `true`   | `false`  | Write microdata entity attributes into database. Important: each microdata entity MUST have unique key 
-`ToCsv`| `true`   | `false`  | Write microdata entity attributes and events (if enabled) into CSV file(s). each microdata entity is written in its own file.
-`UseInternal` | `false` | `false` | Store all non-internal attributes of all entities. NOT recommended for production, use for debug only.
-`CsvDir` | `path/to/some/directory` | current directory | Directory where microdata `csv` file(s) should be created, must be existing directory.
-`ToTrace` | `false` | `false` | | Write microdata entity(s) attributes and events (if enabled) into model Trace output. Trace output must be enabled to produce any results.
-`Events` | `Birth,Union,Death` | | 
-`CsvEventColumn = true` | `true` | `false` | If true then write event name into CSV file
-
-Below are commented examples of all run-time microdata settings:
-
-```ini
-[Microdata]
-
-; Person = ageGroup,sex,age,income,isOldAge,pension
-
-; Store all non-internal attributes of Person entity
-;
-; Person = All
-
-; Store all non-internal attributes of all entities
-; NOT recommended for production, use for debug only
-;
-; All    = true
-
-; Allow to store entities internal attributes
-; NOT recommended for production, use for debug only
-;
-; UseInternal = true
-
-; Write microdata entity attributes into database
-; Important: each microdata entity MUST have unique key
-;
-; ToDb  = false
-
-; Write microdata entity attributes and events (if enabled) into CSV file(s)
-; each microdata entity is written in it's own file
-;
-; ToCsv = false
-
-; Directory where microdata CSV file(s) should be created, must be existing directory
-; default value: current directory
-;
-; CsvDir = path/to/some/directory
-
-; Write microdata entity(s) attributes and events (if enabled) into model Trace output
-; Trace output must be enabled to produce any results;
-; see Trace options in [OpenM] section above
-;
-; ToTrace = false
-
-; Write selected events into Trace or CSV file
-;
-; Events = Birth,Union,Death
-
-; If true then write event name into CSV file
-;
-; CsvEventColumn = true
-```
+For a complete example of a run `ini` file, including the `[Microdata]` section, see
+[OpenM++ ini-file run options](Model-Run-Options-and-ini-file#openm-ini-file-run-options).
 
 [[back to topic contents]](#topic-contents)
 
