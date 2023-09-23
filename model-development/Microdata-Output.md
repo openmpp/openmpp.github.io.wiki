@@ -1131,6 +1131,7 @@ Microdata can be written by calling the built-in entity function `write_microdat
 If a model is not enabled for microdata, calls to `write_microdata` have no effect.
 
 *modgen-specific:* The Modgen build of a cross-compatible model inserts a do-nothing version of `write_microdata()` into the Modgen-generated C++ code.
+This allows use of `write_microdata` in model code without producing C++ build errors in the Modgen build of x-compatible models.
 
 [[back to topic contents]](#topic-contents)
 
