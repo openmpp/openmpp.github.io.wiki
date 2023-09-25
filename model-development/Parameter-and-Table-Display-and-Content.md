@@ -135,6 +135,8 @@ It is computed by model code before the simulation starts using values of other 
 
 *Modgen-specific*: In Modgen, derived parameters are declared using the keyword `model_generated`.
 OpenM++ treats `model_generated` as a synonym of `derived`.
+In Modgen, derived tables are declared using the keyword `user_table`.
+OpenM++ treats `user_table` as a synonym of `derived_table`.
 
 For example, here's the declaration of the derived parameter `ImmigrantDonors` in the `OzProj` model:
 
