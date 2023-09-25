@@ -241,8 +241,8 @@ Specifically,
 2. Pushing an increment with value `NaN` to _any_ accumulator nullifies the effect of any previous or subsequent increments. 
 
 In other words,
-an increment of one single entity, perhaps the result of a rarely occurring corner condition in model code,
-can cause an entire table cell to become empty.
+_an increment of one single entity, perhaps the result of a rarely occurring corner condition in model code,
+can cause an entire table cell to become empty_.
 OpenM++ treats that as an error in table design or model logic,
 halts the run,
 and writes a log message like
