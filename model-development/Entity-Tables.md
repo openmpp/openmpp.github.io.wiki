@@ -120,7 +120,7 @@ It can hold an exact value like `123` or `0.5` or an approximation to a Real num
 
 A floating point number can also hold one of three special non-numeric values: `+inf`, `-inf`, or `NaN` (indeterminate).
 
-Non-numeric values arise naturally from arithmetic operators or function calls, e.g.
+Non-numeric values arise naturally from arithmetic operations or function calls, e.g.
 
  Expression  | Result
 -------------|---------
@@ -132,17 +132,18 @@ Non-numeric values arise naturally from arithmetic operators or function calls, 
 `sqrt(-1.0)` | `NaN`
 `exp(710.0)` | `+inf`
 
-Note: The C++ specification for `std::exp` guarantees that overflow occurs if the argument is greater than `709.8`. 
+Note: The C++ specification for `std::exp` guarantees a result of +inf if the argument is greater than `709.8`. 
 
-Numeric values can sometimes result from floating point operators or function calls with non-numeric arguments, e.g.
+Numeric values can sometimes result from floating point operations or function calls with non-numeric arguments, e.g.
 
- Expression  | Result
--------------|---------
-`1.0 / +inf` | `0.0`
-`atan(+inf)` | `pi/2`
-`exp(-inf)`  | `0.0`
+ Expression   | Result
+--------------|---------
+`1.0 / +inf`  | `0.0`
+`atan(+inf)`  | `pi/2`
+`exp(-inf)`   | `0.0`
+`exp(log(0.0))` | `0.0`
 
-Logical comparison operators work with non-numeric values, e.g.
+Logical comparison operators can have non-numeric arguments, e.g.
 
  Expression    | Result
 ---------------|---------
@@ -153,10 +154,10 @@ Logical comparison operators work with non-numeric values, e.g.
 `NaN` != `NaN` | `false`
 
 Note: The C++ specification states that all operators with NaN return NaN, including _all_ comparison operators,
-notably including the `==` operator in the preceding table.
+notably the `==` operator in the preceding table.
 The C++ library  function `std::isnan()` can be used to determine if a floating point value is NaN.
 
-Operations involving non-numeric values typically result in non-numeric values, e.g.
+Arithmetic operations involving +inf or -inf typically result in non-numeric values, e.g.
 
  Expression   | Result
 --------------|---------
@@ -164,6 +165,7 @@ Operations involving non-numeric values typically result in non-numeric values, 
 `+inf - 1.0`  | `+inf`
 `+inf + +inf` | `+inf`
 `sqrt(+inf)`  | `+inf`
+`inf / inf`   | `NaN`
 
 This is always the case for `NaN`, which propagates in all operations and functions, e.g.
 
@@ -180,6 +182,8 @@ Expression    | Result
 `+inf - +inf` | `NaN`
 `+inf / +inf` | `NaN`
 `+inf / 0.0`  | `NaN`
+
+A general rule of thumb is that non-numeric floating point values propagate to results in arithmetic operations and mathematical functions.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
