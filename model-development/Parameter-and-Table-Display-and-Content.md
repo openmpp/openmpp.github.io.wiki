@@ -173,12 +173,12 @@ parameters_to_tables
 Derived parameter metadata are propagated to the derived table created by `parameters_to_tables`.
 This includes the parameter label, note, dimension labels, and dimension names.
 
-Every parameter has a type for its value(s), e.g. `double`, `int`, `bool`, `REGION`, `AGE_GROUP`.
-Because the values of a table are always `double`,
-`parameters_to_tables` converts typed parameter values to `double` in the derived table.
+Every parameter specifies the type of its value(s), e.g. `double`, `int`, `bool`, `REGION`, `AGE_GROUP`.
+Because the value of a table cell is always `double`,
+`parameters_to_tables` may need to convert the parameter value type to `double` in the derived table.
 The conversion follows  normal C++ type conversion rules.
-A parameter of type `Classification` or `Partition` is converted to `{0,1,2,...}`,
-and a parameter of type `bool` is converted to `{0,1}`.
+This includes converting parameter values of type `Classification` or `Partition` to `{0,1,2,...}`,
+and parameter values of type `bool` to `{0,1}`, where `0` is `false` and `1` is `true`.
 
 Derived parameters transformed to derived tables can be members of a table group, e.g.
 
