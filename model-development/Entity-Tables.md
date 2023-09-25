@@ -357,15 +357,15 @@ Here's the model source code of the event which was the root cause of the invali
 ```cpp
 void Person::HappinessReversalEvent()
 {
-	happy = !happy;
-	if ( !happy && playing ) {
-		// stop playing if unhappy
-		playing = FALSE;
-	}
+    happy = !happy;
+    if ( !happy && playing ) {
+        // stop playing if unhappy
+        playing = FALSE;
+    }
     if (happy && my_first_happy_time == TIME_INFINITE) {
         my_first_happy_time = time;
     }
-	hook_HappinessReversalEvent();
+    hook_HappinessReversalEvent();
 }
 ```
 
