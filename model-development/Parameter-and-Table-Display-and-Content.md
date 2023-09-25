@@ -154,7 +154,7 @@ parameters
 The computation depends on the input parameter `MicroDataInputFile` which gives the name of the file containing input microdata.
 
 Derived parameters are not editable and are not present in the hierarchical display of parameters in the model UI.
-However, the `parameters_to_tables` statement make selected derived parameters visible in the UI by converting them to derived tables.
+However, `parameters_to_tables` makes selected derived parameters visible in the UI by converting them to derived tables.
 
 The following statement in `OzProj` makes the 8 derived parameters in `OzProj` visible as identically-named derived tables in the model UI.
 
@@ -170,12 +170,14 @@ parameters_to_tables
 ;
 ```
 
-Derived parameter metadata such as notes and dimension labels are propagated to the derived table created by `parameters_to_tables`.
+Derived parameter metadata are propagated to the derived table created by `parameters_to_tables`.
+This includes the parameter label, note, dimension labels, and dimension names.
 
 Every parameter has a type for its value(s), e.g. `double`, `int`, `bool`, `REGION`, `AGE_GROUP`.
 Because the values of a table are always `double`,
-`parameters_to_tables` converts typed parameter values to `double` in the derived table using normal C++ type conversion rules.
-Specifically, a parameter with type `Classification` or `Partition` is converted to `{0,1,2,...}`,
+`parameters_to_tables` converts typed parameter values to `double` in the derived table.
+The conversion follows  normal C++ type conversion rules.
+A parameter of type `Classification` or `Partition` is converted to `{0,1,2,...}`,
 and a parameter of type `bool` is converted to `{0,1}`.
 
 Derived parameters transformed to derived tables can be members of a table group, e.g.
@@ -196,6 +198,6 @@ table_group DerivedParameters //EN Derived Parameters
 A derived table created by `parameters_to_tables` acts just like a dervied table.
 It can be organized in the hierarchical display of tables in the model UI
 and exported in `csv` format for downstream analysis.
-It will also participate in model output comparisons in [`test_models`](test-models).
+It also participates in model output comparisons in [`test_models`](test-models).
 
 [[back to topic contents]](#topic-contents)
