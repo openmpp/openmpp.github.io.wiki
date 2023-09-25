@@ -171,7 +171,7 @@ Arithmetic operations involving +inf or -inf typically result in non-numeric val
 `sqrt(+inf)`  | `+inf`
 `inf / inf`   | `NaN`
 
-This is always the case for `NaN`, which propagates in all operations and functions, e.g.
+This is notably the case for `NaN`, which propagates in arithmetic operations and mathematical functions, e.g.
 
  Expression   | Result
 --------------|---------
@@ -212,9 +212,13 @@ As attributes change value during a run,
 are _pushed_ to
 [accumulators](#accumulators)
 of the current cell of the table.
-An accumulator might be a running count of increments, the running sum of increments, the current maximum value, or a collection of all pushed values. 
-When a run completes, statistics are _extracted_ from the table accumulators for each cell to compute final values for that table cell.
-For example, the median `P50` for an attribute in a table cell is extracted from the accumulator underlying `P50`,
+An accumulator might be a running count of increments, the running sum of increments,
+the current maximum value,
+or a collection of all pushed values. 
+When a run completes,
+statistics are _extracted_ from the table accumulators for each cell to compute final values for that table cell.
+For example,
+the median `P50` for an attribute in a table cell is extracted from the accumulator underlying `P50`,
 which is a collection of all increments pushed to the cell during the run.
 The `P50` statistic is computed by sorting that collection and finding the middle value
 (or the average of the two middle values if the number of increments in the collection is even).
@@ -224,18 +228,29 @@ The `P50` statistic is computed by sorting that collection and finding the middl
 
 #### Invalid table increments
 
-A non-numeric increment can cause an accumulator to become fixed at a non-numeric value.
+Some accumulators handle increments of +inf or -inf in an expected and natural way, e.g.
+an increment of +inf to a `maximum` accumulator,
+or an increment of +inf or -inf to a `P50` accumulator.
+
+However, a non-numeric increment can cause an accumulator to become pegged to a non-numeric value.
+This is particularly true for a NaN increment.
+
 Specifically,
 
-1. Pushing an increment with value `+inf` or `-inf` to the accumulator for `sum` or `gini` nullifies the effect of any previous or subsequent increment. 
+1. Pushing an increment with value `+inf` or `-inf` to a `sum` or `gini` accumulator nullifies the effect of any previous or subsequent increment. 
 2. Pushing an increment with value `NaN` to _any_ accumulator nullifies the effect of any previous or subsequent increments. 
 
-In other words, an increment of one single entity, perhaps the result of a rarely occurring corner condition in model code, can cause an entire table cell to become empty.
-OpenM++ considers that to be an error in table design or model logic, halts the run, and writes a log message like
+In other words,
+an increment of one single entity, perhaps the result of a rarely occurring corner condition in model code,
+can cause an entire table cell to become empty.
+OpenM++ treats that as an error in table design or model logic,
+halts the run,
+and writes a log message like
 
 `Simulation error: Invalid increment -inf in table 'IncrementTestTable' using attribute 'my_dbl' on or after event 'MortalityEvent' in entity_id 208 in simulation member 0 with combined seed 1637697257 when current time is 88.06346668067070`
 
-This error occurred in the `Alpha2` model modified to deliberately produce an increment error in the following table:
+This particular error message manifested in a version of the `Alpha2` model
+which was modified to deliberately produce an increment error in the table
 
 ```cpp
 table Person IncrementTestTable
@@ -247,7 +262,7 @@ table Person IncrementTestTable
 };
 ```
 
-The root cause of an invalid increment usually occurs in a different event than the one responsible for pushing the increment.
+The root cause of an invalid increment often occurs in a different event than the one responsible for pushing the increment.
 In the error message above, the invalid increment was detected when the entity was exiting the simulation after the `MortalityEvent`.
 The attribute `my_dbl` likely assumed a non-numeric value earlier in the simulation causing the invalid increment later.
 
@@ -312,8 +327,9 @@ This produces the following trace file output:
     88.063467   Person  88.063467      208 EXIT                                          
 ```
 
-This output shows that the `my_dbl` attribute first assumed the non-numeric value `-inf` during the `HappinessReversalEvent` at an early age,
-before the entity became in scope of the table filter.
+This trace output shows that the `my_dbl` attribute first assumed the non-numeric value `-inf`
+during the `HappinessReversalEvent` at an early age,
+before the entity was in scope of the table filter.
 
 Here's the model code responsible for the invalid increment error later in the simulation:
 
@@ -333,9 +349,9 @@ void Person::update_funny_numbers(void)
 ```
 
 If necessary, a Debug version of the model can be built and run with a conditional break point added to the first line of code in the event identified by Event Trace.
-In this example, the break point would be set to the first line of `HappinessReversalEvent`,
+In this example, the break point could be set to the first line of `HappinessReversalEvent`,
 with condition `entity_id == 208`.
-Here's the model source code of that event.
+Here's the model source code of the event which was the root cause of the invalid increment.
 
 ```cpp
 void Person::HappinessReversalEvent()
@@ -353,7 +369,8 @@ void Person::HappinessReversalEvent()
 ```
 
 When the break point is hit,
-execution can be stepped line by line in the debugger until the code responsible for setting `my_dbl` to a non-numeric value is found.
+execution can be stepped line by line in the debugger
+until the code responsible for setting `my_dbl` to a non-numeric value is found.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
