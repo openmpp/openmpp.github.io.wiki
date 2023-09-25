@@ -132,9 +132,9 @@ Non-numeric values arise naturally from arithmetic operators or function calls, 
 `sqrt(-1.0)` | `NaN`
 `exp(710.0)` | `+inf`
 
-Note: The C++ specification guarantees that overflow occurs if the argument is greater than 709.8. 
+Note: The C++ specification for `std::exp` guarantees that overflow occurs if the argument is greater than `709.8`. 
 
-Numeric values can sometimes result from floating point operators or function calls using non-numeric values, e.g.
+Numeric values can sometimes result from floating point operators or function calls with non-numeric arguments, e.g.
 
  Expression  | Result
 -------------|---------
@@ -152,7 +152,9 @@ Logical comparison operators work with non-numeric values, e.g.
 `NaN` == `NaN` | `false`
 `NaN` != `NaN` | `false`
 
-Note: The C++ specification states that all operators with NaN return NaN, including _all_ comparison operators.
+Note: The C++ specification states that all operators with NaN return NaN, including _all_ comparison operators,
+notably including the `==` operator in the preceding table.
+The C++ library  function `std::isnan()` can be used to determine if a floating point value is NaN.
 
 Operations involving non-numeric values typically result in non-numeric values, e.g.
 
