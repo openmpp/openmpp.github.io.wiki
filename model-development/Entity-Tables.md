@@ -155,7 +155,11 @@ Logical comparison operators can have non-numeric arguments, e.g.
 
 Note: The C++ specification states that all operators with NaN return NaN, including _all_ comparison operators,
 notably the `==` operator in the preceding table.
-The C++ library  function `std::isnan()` can be used to determine if a floating point value is NaN.
+The C++ library contains functions to determine non-numeric values:
+`std::isnan` determines if a floating point number is NaN,
+`std::isinf` if it is +inf or -inf,
+and
+`std::isfinite()` if it is finite, i.e. a garden variety floating point value.
 
 Arithmetic operations involving +inf or -inf typically result in non-numeric values, e.g.
 
