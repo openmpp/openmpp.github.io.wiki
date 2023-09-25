@@ -270,13 +270,13 @@ The root cause of an invalid increment can be probed using
 [Event Trace](Event-Trace)
 to examine the evolution of the specific attribute in the specific entity given in the runtime error message.
 
-To enable event trace in the model, the following statement needs to be added to model code:
+To enable event trace in the model, the following statement must be added to model code:
 
 ```cpp
 options event_trace = on;
 ```
 
-and the model executable invoked with the argument `-OpenM.IniAnyKey`.
+and the model executable must be invoked with the argument `-OpenM.IniAnyKey`.
 
 The following `EventTrace` settings (in an `ini` file) output all events and all changes in `my_dbl` in entity 208:
 
