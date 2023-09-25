@@ -351,6 +351,7 @@ void Person::update_funny_numbers(void)
 If necessary, a Debug version of the model can be built and run with a conditional break point added to the first line of code in the event identified by Event Trace.
 In this example, the break point could be set to the first line of `HappinessReversalEvent`,
 with condition `entity_id == 208`.
+
 Here's the model source code of the event which was the root cause of the invalid increment.
 
 ```cpp
