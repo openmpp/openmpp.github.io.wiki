@@ -136,7 +136,7 @@ A derived parameter is normally invisible in model inputs and outputs
 but can be made visible by exporting it as a derived table
 using the `parameters_to_tables` statement.
 
-The argument of `parameters_to_tables` is a comma separated list of derived parameters or groups.
+The argument of `parameters_to_tables` is a comma separated list of derived parameters or groups of derived parameters.
 Model code can contain multiple occurrences of `parameters_to_tables`.
 
 The corresponding derived table  
@@ -147,7 +147,7 @@ including parameter label, note, dimension labels, and dimension names
 with classifications, ranges, and partitions converted to `{0,1,2,...}`
 and `bool` converted to `{0,1}`, where `0` is `false` and `1` is `true`.
 - has an implicit dimension for sub/member/replicate for runs with multiple subs
-- computes, for overall run results, the average across subs (like normal derived tables)
+- computes, for overall run results, the average across subs (like other derived tables)
 
 A derived table created by `parameters_to_tables` acts like other derived tables and can be  
 - displayed in the UI as a multi-dimensional table
