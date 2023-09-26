@@ -130,6 +130,31 @@ During model development, a model is often modified, built, and run repeatedly w
 
 ### Derived parameters as tables
 
+#### Summary
+
+A derived parameter is normally invisible in model inputs and outputs
+but can be made visible by exporting it as a derived table
+using the `parameters_to_tables` statement.
+
+The corresponding derived table  
+- has the same name as the derived parameter
+- has the same metadata as the derived parameter
+including parameter label, note, dimension labels, and dimension names
+- contains parameter values converted to `double`
+- has an implicit dimension for sub/member/replicate for runs with multiple subs
+- computes, for overall run results, the average across subs (like normal derived tables)
+
+A derived table created by `parameters_to_tables` acts like other derived tables and can be  
+- displayed in the UI as a multi-dimensional table
+- organized in the hierarchical display of tables in the model UI using `table_group`
+- suppressed or retained in model outputs using `tables_suppress` or `tables_retain`
+- exported in `csv` format for downstream analysis
+- used in model output comparisons with [`test_models`](test-models)
+
+The argument to `parameters_to_tables` is a comma separated list of derived parameters or groups.
+
+#### Exposition and example
+
 A derived parameter (aka model-generated parameter) is declared using the `derived` keyword.
 It is computed by model code before the simulation starts using values of other parameters.
 
@@ -170,9 +195,6 @@ parameters_to_tables
 ;
 ```
 
-Derived parameter metadata are propagated to the derived table created by `parameters_to_tables`.
-This includes the parameter label, note, dimension labels, and dimension names.
-
 Every parameter specifies the type of its value(s), e.g. `double`, `int`, `bool`, `REGION`, `AGE_GROUP`.
 Because the value of a table cell is always `double`,
 `parameters_to_tables` may need to convert the parameter value type to `double` in the derived table.
@@ -195,9 +217,5 @@ table_group DerivedParameters //EN Derived Parameters
 };
 ```
 
-A derived table created by `parameters_to_tables` acts just like a dervied table.
-It can be organized in the hierarchical display of tables in the model UI
-and exported in `csv` format for downstream analysis.
-It also participates in model output comparisons in [`test_models`](test-models).
 
 [[back to topic contents]](#topic-contents)
