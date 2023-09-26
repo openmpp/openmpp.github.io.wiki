@@ -153,7 +153,7 @@ A derived table created by `parameters_to_tables` acts like other derived tables
 - displayed in the UI as a multi-dimensional table
 - organized in the hierarchical display of tables in the model UI using `table_group`
 - suppressed or retained in model outputs using `tables_suppress` or `tables_retain`
-- exported in `csv` format for downstream analysis from the UI or using `dbcopy`
+- exported in `csv` format for downstream analysis either from the UI or by using `dbcopy`
 - used in model output comparisons with [`test_models`](test-models)
 
 #### Exposition and example
