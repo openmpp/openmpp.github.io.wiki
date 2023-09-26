@@ -136,11 +136,16 @@ A derived parameter is normally invisible in model inputs and outputs
 but can be made visible by exporting it as a derived table
 using the `parameters_to_tables` statement.
 
+The argument of `parameters_to_tables` is a comma separated list of derived parameters or groups.
+Model code can contain multiple occurrences of `parameters_to_tables`.
+
 The corresponding derived table  
 - has the same name as the derived parameter
 - has the same metadata as the derived parameter
 including parameter label, note, dimension labels, and dimension names
-- contains parameter values converted to `double`
+- converts parameter values to `double`,
+with classifications, ranges, and partitions converted to `{0,1,2,...}`
+and `bool` converted to `{0,1}`, where `0` is `false` and `1` is `true`.
 - has an implicit dimension for sub/member/replicate for runs with multiple subs
 - computes, for overall run results, the average across subs (like normal derived tables)
 
@@ -148,10 +153,8 @@ A derived table created by `parameters_to_tables` acts like other derived tables
 - displayed in the UI as a multi-dimensional table
 - organized in the hierarchical display of tables in the model UI using `table_group`
 - suppressed or retained in model outputs using `tables_suppress` or `tables_retain`
-- exported in `csv` format for downstream analysis
+- exported in `csv` format for downstream analysis from the UI or using `dbcopy`
 - used in model output comparisons with [`test_models`](test-models)
-
-The argument to `parameters_to_tables` is a comma separated list of derived parameters or groups.
 
 #### Exposition and example
 
@@ -199,7 +202,7 @@ Every parameter specifies the type of its value(s), e.g. `double`, `int`, `bool`
 Because the value of a table cell is always `double`,
 `parameters_to_tables` may need to convert the parameter value type to `double` in the derived table.
 The conversion follows  normal C++ type conversion rules.
-This includes converting parameter values of type `Classification` or `Partition` to `{0,1,2,...}`,
+This includes converting parameter values of type `Range`, `Classification` or `Partition` to `{0,1,2,...}`,
 and parameter values of type `bool` to `{0,1}`, where `0` is `false` and `1` is `true`.
 
 Derived parameters transformed to derived tables can be members of a table group, e.g.
@@ -216,6 +219,7 @@ table_group DerivedParameters //EN Derived Parameters
     MortalityHazard
 };
 ```
-
+This allows them to be organized hierarchically in the UI,
+or suppressed/retained as a group using `tables_suppress` or `tables_retain`.
 
 [[back to topic contents]](#topic-contents)
