@@ -85,6 +85,7 @@ Run modelOne.exe with 2 sub-values (sub-value is similar to Modgen "sub-sample")
   }
 }
 ```
+Please notice: `Opts` values must be a "quoted string". In above JSON number of sub-values is `"2"`.
 ```
 curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/run -d @run_modelOne.json
 
