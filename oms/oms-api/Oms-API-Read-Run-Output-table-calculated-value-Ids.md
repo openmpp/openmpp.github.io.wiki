@@ -14,6 +14,39 @@ JSON body POSTed to specify output table name, page size, row count, filters and
 It is expected to be JSON representation of [db.ReadCalculteTableLayout structure from Go library](https://pkg.go.dev/github.com/openmpp/go/ompp/db#ReadCalculteTableLayout).
 See also: [db.ReadLayout structure from Go library](https://pkg.go.dev/github.com/openmpp/go/ompp/db#ReadLayout).
 
+```
+// ReadCalculteTableLayout describe table read layout and additional measures to calculte.
+type ReadCalculteTableLayout struct {
+	ReadLayout                         // output table name, run id, page size, where filters and order by
+	Calculation []CalculateTableLayout // additional measures to calculate
+}
+
+// CalculateLayout describes calculation to output table values.
+type CalculateTableLayout struct {
+	CalculateLayout      // expression to calculate and layout
+	IsAggr          bool // if true then select output table accumulator else expression
+}
+
+// CalculateLayout describes calculation to parameters or output table values.
+type CalculateLayout struct {
+	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
+	CalcId    int    // calculated expression id
+}
+
+// ReadLayout describes source and size of data page to read input parameter, output table values or microdata.
+//
+// Row filters combined by AND and allow to select dimension or attribute items,
+// it can be enum codes or enum id's, ex.: dim0 = 'CA' AND dim1 IN (2010, 2011, 2012)
+type ReadLayout struct {
+	Name           string           // parameter name, output table name or entity microdata name
+	FromId         int              // run id or set id to select input parameter, output table values or microdata from
+	ReadPageLayout                  // read page first row offset, size and last page flag
+	Filter         []FilterColumn   // dimension or attribute filters, final WHERE does join all filters by AND
+	FilterById     []FilterIdColumn // dimension or attribute filters by enum ids, final WHERE does join filters by AND
+	OrderBy        []OrderByColumn  // order by columnns, if empty then dimension id ascending order is used
+}
+```
+
 **Method:**
 ```
 POST /api/model/:model/run/:run/table/calc-id

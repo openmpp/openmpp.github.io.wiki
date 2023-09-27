@@ -131,6 +131,12 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [Read output table calculated values from model run (enum id's)](Oms-API-Read-Run-Output-table-calculated-value-Ids)
     POST /api/model/:model/run/:run/table/calc-id
 
+#### [Read output table values and compare model runs](Oms-API-Read-Run-Output-table-compare-runs)
+    POST /api/model/:model/run/:run/table/compare
+
+#### [Read output table values and compare model runs (enun id's)](Oms-API-Read-Run-Output-table-compare-runs-Ids)
+    POST /api/model/:model/run/:run/table/compare-id
+
 #### [Read microdata values from model run](Oms-API-Read-Run-Microdata-value)
     POST /api/model/:model/run/:run/microdata/value
 
@@ -159,6 +165,11 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/table/:name/calc/:calc
     GET /api/model/:model/run/:run/table/:name/calc/:calc/start/:start
     GET /api/model/:model/run/:run/table/:name/calc/:calc/start/:start/count/:count
+
+#### [GET output table values and compare model runs](Oms-API-GET-Run-Output-Table-compare-runs)
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/start/:start
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/start/:start/count/:count
 
 #### [GET output table accumulator(s) from model run](Oms-API-GET-Run-Output-Table-accumulators)
     GET /api/model/:model/run/:run/table/:name/acc
@@ -209,6 +220,14 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET csv calculated table expressions from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-calculated-expressions-Ids)
     GET /api/model/:model/run/:run/table/:name/calc/:calc/csv-id
     GET /api/model/:model/run/:run/table/:name/calc/:calc/csv-id-bom
+
+#### [GET csv model runs comparison table expressions](Oms-API-GET-Run-Output-Table-csv-compare-runs)
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv-bom
+
+#### [GET csv model runs comparison table expressions (enum id's)](Oms-API-GET-Run-Output-Table-csv-compare-runs-Ids)
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv-id
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv-id-bom
 
 #### [GET csv output table accumulators from model run](Oms-API-GET-Run-Output-Table-csv-accumulators)
     GET /api/model/:model/run/:run/table/:name/acc/csv

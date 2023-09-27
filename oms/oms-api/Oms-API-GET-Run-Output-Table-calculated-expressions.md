@@ -1,6 +1,10 @@
 Read a "page" of output table calculated expression(s) values from model run.
 
-Read output table expression(s) and calculate additrional measure for each expression.
+Read output table expression(s) and calculate additrional measures.
+Measures calculated as one of the following:
+- for each table expression calculate one of: avg, sum, count, max, min, var, sd, se, cv
+- as arbitrary aggreagated expressions provided as comma separated list
+
 Page is part of output table values defined by zero-based "start" row number and row count.
 If row count <= 0 then all rows returned.
 
@@ -43,6 +47,7 @@ Additional measure must be one of:
 * `sd   ` standard deviation of expression sub-values
 * `se   ` standard error of expression sub-values
 * `cv   ` coefficient of variation of expression sub-values
+Or a list of comma-separated aggreagated expressions, for example: OM_AVG(acc0) , 2 * SQRT(OM_SUM(acc1) - OM_SD(acc0))
 ```
 :start - (optional) start "page" row number, zero-based.
 :count - (optional) "page" size, number of rows to select, if count <= 0 then all rows selected.
@@ -65,12 +70,14 @@ http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/calc/var
 http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/calc/sd
 http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/calc/se
 http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/calc/cv
+
+http://localhost:4040/api/model/modelOne/run/Default-4/table/salarySex/calc/OM_AVG(acc0),2*SQRT(OM_SUM(acc1)-OM_SD(acc0))
 ```
 
 **Return example:**
 
-`CalcId` contains output table expression id's: `0 <= ExprId < 100` or id's of calculated values: `ExprId + 100`.
-For example, id of calculated value `SE(Expr2)` is: `CalcId = 102`
+`CalcId` contains output table expression id's: `0 <= ExprId < 1200` or id's of calculated values: `ExprId + 1200`.
+For example, id of calculated value `SE(Expr2)` is: `CalcId = 1202`
 
 ```
 [
@@ -121,7 +128,7 @@ For example, id of calculated value `SE(Expr2)` is: `CalcId = 102`
     ],
     "IsNull": true,
     "Value": 0,
-    "CalcId": 100,
+    "CalcId": 1200,
     "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
   },
   {
@@ -131,7 +138,7 @@ For example, id of calculated value `SE(Expr2)` is: `CalcId = 102`
     ],
     "IsNull": true,
     "Value": 0,
-    "CalcId": 100,
+    "CalcId": 1200,
     "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
   },
   {
@@ -141,7 +148,7 @@ For example, id of calculated value `SE(Expr2)` is: `CalcId = 102`
     ],
     "IsNull": true,
     "Value": 0,
-    "CalcId": 100,
+    "CalcId": 1200,
     "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
   },
   {
@@ -151,7 +158,7 @@ For example, id of calculated value `SE(Expr2)` is: `CalcId = 102`
     ],
     "IsNull": true,
     "Value": 0,
-    "CalcId": 100,
+    "CalcId": 1200,
     "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
   }
 ]
