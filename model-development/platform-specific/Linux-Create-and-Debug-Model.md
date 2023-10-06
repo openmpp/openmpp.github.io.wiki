@@ -299,7 +299,9 @@ To inspect model parameters add Watch variable:
 
 ![View RiskPaths model parameters in VSCode](./images/vscode/vs_code_linux_debug_parameter_value_2020_08_12.png "View RiskPaths model parameters in VSCode")
 
-It is convenient to see Doxygen comments in your model code when you hover:
+### View Doxygen comments on hover your Model code in Visual Studio Code ### 
+
+It is a convenient to see Doxygen comments in your model code when you hover:
 
 ![View Doxygen conments on hover in VSCode](./images/vscode/vscode_doxygen_hover_2023_10_05.png "View Doxygen conments on hover in VSCode")
 
@@ -311,7 +313,7 @@ It should open Microsoft C/C++ extension settings page. Add `"${workspaceFolder}
 
 ![VSCode: add openM++ include path](./images/vscode/vscode_include_cpp_settings_2023_10_05.png "VSCode: add openM++ include path")
 
-That can be done by adding `.vscode/c_cpp_properties.json` to your model folder, but such JSON maybe specific for particular version of VSCode:
+That can be done by adding `.vscode/c_cpp_properties.json` to your model folder, but such JSON maybe specific to the particular version of VSCode:
 ```json
 {
     "configurations": [
