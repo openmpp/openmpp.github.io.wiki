@@ -303,7 +303,7 @@ It is convenient to see Doxygen comments in your model code when you hover:
 
 ![View Doxygen conments on hover in VSCode](./images/vscode/vscode_doxygen_hover_2023_10_05.png "View Doxygen conments on hover in VSCode")
 
-If such fuctionality not working for then it maybe result from missing include path in your c++ model settings. To fix it find a missing (red undescore) include, for example `#include "omc/omSimulation.h"`, select `Quick Fix`, `Edit includePath settings`:
+If such functionality does not work for you then it maybe a result of missing include path in your c++ model settings. To fix it find a missing (red underscored) include, in example below it is `#include "omc/omSimulation.h"` and select `Quick Fix` -> `Edit includePath settings`:
 
 ![VSCode quick fix: Edit includePath settings](./images/vscode/vscode_include_fix_2023_10_05.png "VSCode quick fix: Edit includePath settings")
 
