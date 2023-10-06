@@ -69,7 +69,7 @@ Above command will create two input sets of parameters:
 
 To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#how-to-use-csv-or-tsv-files-for-input-parameters-values)
 
-### Use AddressSanitizer to catch memory violation bugs ### 
+### Use AddressSanitizer to catch memory violation bugs
 
 There is an excellent [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer) tool which allow to catch most of memory violation bugs.
 For example:
@@ -119,7 +119,7 @@ cd ompp-linux/bin
 ./RiskPathsD -Parameter.SimulationCases 1234
 ```
 
-### Debug your Model using Visual Studio Code ### 
+### Debug your Model using Visual Studio Code
 
 **Prerequisites:**
 * install [Visual Studio Code](https://code.visualstudio.com/download)
@@ -299,7 +299,7 @@ To inspect model parameters add Watch variable:
 
 ![View RiskPaths model parameters in VSCode](./images/vscode/vs_code_linux_debug_parameter_value_2020_08_12.png "View RiskPaths model parameters in VSCode")
 
-### View Doxygen comments on hover your Model code in Visual Studio Code ### 
+### View Doxygen comments on hover your Model code in Visual Studio Code
 
 It is a convenient to see Doxygen comments in your model code when you hover:
 
@@ -334,7 +334,7 @@ That can be done by adding `.vscode/c_cpp_properties.json` to your model folder,
 }
 ```
 
-### Model run options ### 
+### Model run options
 
 As described at [Linux Quick Start for Model Users](Linux-Quick-Start-User) you can run the model with different options.
 For example, you can calculate 8 sub-values (a.k.a. sub-samples, members, replicas), use 4 threads and simulate 8000 cases:
