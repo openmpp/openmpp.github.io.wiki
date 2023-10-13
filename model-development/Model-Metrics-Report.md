@@ -32,8 +32,6 @@ For information about a model run, see
 [Model Resource Use](Model-Resource-Use).
 
 The report begins with a title line like
-
-
 ```
 Model Metrics for RiskPaths 2023-10-13
 
@@ -49,9 +47,7 @@ The remainder of this topic describes each of the 6 tables in turn using the `Ri
 ### Code input
 
 The `CODE INPUT` table reports on the model code read by `omc`.
-
-It looks like this for `RiskPaths`:
-
+Here it is for `RiskPaths`:
 ```
 +-----------------------------------+
 | CODE INPUT (model source code)    |
@@ -70,17 +66,19 @@ It looks like this for `RiskPaths`:
 Note: Does not include parameter data.
 ```
 
-The table groups the model code source files into two categories
-* model-specific files, i.e. all `*.mpp` and `*.ompp` modules in the `MODEL/code` folder
-* shared files incorporated via `use` statements
+The `Lines` column in `CODE INPUT` counts blank lines and comments.
 
-The model-specific `RiskPaths` code consists of 1,504 lines in 14 `.mpp` and `.ompp` files.
+The table groups the model source code files into two categories:
+* model-specific files, i.e. all `*.mpp` and `*.ompp` modules in the `MODEL/code` folder
+* shared files implementing common functionality incorporated by `use` statements
+
+The model-specific `RiskPaths` source code consists of 1,504 lines in 14 `.mpp` and `.ompp` files.
 An example of one of those 14 files is
 `OM_ROOT/models/RiskPaths/code/PersonCore.mpp`
 which implements core functionality for the `Person` entity.
 
-The shared `use` `RiskPaths` model code consists of 1,707 lines
-in 9 `.ompp` files which were were incorporated when `RiskPaths` was built.
+The shared model code in `RiskPaths` consists of 1,707 lines
+in 9 `.ompp` files which were were incorporated when the model was built.
 An example of one of those 9 files is
 `OM_ROOT/use/random/random_lcg41.ompp`
 which implements a family of simple and fast random number generators.
@@ -96,8 +94,7 @@ Lines of model-specific code are grouped into two categories:
 * C++ code
 
 A syntactic island is a section of declarative code written in the ompp language,
-for example the declaration of the `T01_LifeExpectancy` table in `RiskPaths`:
-
+for example the following declaration of the table `T01_LifeExpectancy` in `RiskPaths`:
 ```cpp
 table Person T01_LifeExpectancy //EN Life Expectancy
 {
@@ -109,11 +106,11 @@ table Person T01_LifeExpectancy //EN Life Expectancy
 };
 ```
 
-A syntactic island starts with a keyword, e.g. `table`, and ends with a matching `;`.
+A syntactic island starts with a keyword, e.g. `table`, and ends with a matching `;`.  
 All code which is not part of a syntactic island is C++ code.
 
-C++ code model source code implements C++ functions,
-for example the following function which implements the `DeathEvent` in `RiskPaths`:
+C++ model source code typically implements C++ functions for events and initialization.
+For example, the following function implements the `DeathEvent` in `RiskPaths`:
 
 ```cpp
 void Person::DeathEvent()
@@ -124,8 +121,6 @@ void Person::DeathEvent()
 ```
 
 For more on model source code, see [Model Code](model-code).
-
-The `Lines` column in `CODE INPUT` counts blank lines and comments.
 
 The `CODE INPUT` table does not report on parameter value files read by `omc`
 to publish the starting Default scenario (set) for the model.
