@@ -21,6 +21,18 @@ type ReadCalculteTableLayout struct {
 	Calculation []CalculateTableLayout // additional measures to calculate
 }
 
+// CalculateLayout describes calculation to output table values.
+type CalculateTableLayout struct {
+	CalculateLayout      // expression to calculate and layout
+	IsAggr          bool // if true then select output table accumulator else expression
+}
+
+// CalculateLayout describes calculation to parameters or output table values.
+type CalculateLayout struct {
+	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
+	CalcId    int    // calculated expression id
+}
+
 // ReadLayout describes source and size of data page to read input parameter, output table values or microdata.
 //
 // Row filters combined by AND and allow to select dimension or attribute items,
