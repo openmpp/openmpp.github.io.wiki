@@ -9,23 +9,26 @@ The report shows compiler inputs and outputs, model inputs and outputs, selected
 
 #### Topic contents
 * [Introduction](#introduction)
-* [Code input and output](#code-input-and-output)
-* [Model input and output](#model-input-and-output)
+* [Code input](#code-input)
+* [Code output](#code-output)
+* [Model input](#model-input)
+* [Model output](#model-output)
 * [Selected objects](#selected-objects)
 * [Maintained dependencies](#maintained-dependencies)
 
 ### Introduction
 
 The OpenM++ compiler (`omc`) produces a Model Metrics report in the file `MODEL/ompp/src/ModelMetrics.txt`.
-The report consists of 6 tables with quantitative information about the model.
+The report consists of 6 tables containing quantitative information about the model.
 The information is general to the model, and not to a run of the model.
 It contains summary information related to the model specification, structure, and implementation.
 
-The Model Metrics report can be useful to assess the scale and complexity of a model,
-the information it presents to a model user, and the size of the model's implicit causative web.
+For metrics related to a model run, see
+[Model Resource Use](Model-Resource-Use).
 
-The remainder of this topic describes the 4 sections of the report,
-using as an example the Model Metrics report for the `RiskPaths` model (included in the OpenM++ distribution).
+The Model Metrics report can be useful to assess the size of a model,
+the information it presents to a model user in its interface,
+and the size/complexity of the model's implicit causative web.
 
 The report starts with a title giving the model name and the date the model was compiled by `omc`, e.g.
 
@@ -35,9 +38,12 @@ Model Metrics for RiskPaths 2023-10-13
 
 ```
 
+The remainder of this topic describes each of the 6 tables using the `RiskPaths` model as an example.
+
+
 [[back to topic contents]](#topic-contents)
 
-### Code input and output
+### Code input
 
 The first section of the report consists of two tables,
 one about the model code input to `omc`,
@@ -62,18 +68,22 @@ Note: Does not include parameter data.
 ```
 
 Input code to `omc` is split into two sections:
-* the model source code proper, which consists of all `*.mpp` and `*.ompp` files in the `MODEL/code` folder, and
+* the model source code proper, which consists of all `*.mpp` and `*.ompp` modules in the `MODEL/code` folder, and
 * common shared code incorporated via `use` statements in the model source code.
 
 The table shows that `RiskPaths` model code consists of 1,504 lines in 14 `.mpp` and `.ompp` files.
-An example of one the files is `OM_ROOT/models/RiskPaths/code/PersonCore.mpp`,
+An specific example of a model code input file in `RiskPaths` is
+`OM_ROOT/models/RiskPaths/code/PersonCore.mpp`,
+which implements code functionality of the `Person` entity.
 
 The table also shows that 1,707 lines of code in 9 `use` modules were included when `RiskPaths` was built.
-An example of a `use` module included in `RiskPaths` is `OM_ROOT/use/random/random_lcg41.ompp`,
+An example of a `use` module included in `RiskPaths` is
+`OM_ROOT/use/random/random_lcg41.ompp`,
 which implements a linear congruential random number generator (RNG).
-In `RiskPaths`, the `use` statements are in the model code module `RiskPaths/code/ompp_framework.ompp`.
+In `RiskPaths`, the `use` statements are in the model code module
+`OM_ROOT/models/RiskPaths/code/ompp_framework.ompp`.
 
-The model code is subdivided into two sections:
+Code in model modules is subdivided into two sections:
 * Syntactic islands
 * C++ code
 
@@ -97,11 +107,15 @@ For more on model source code, see [Model Code](model-code).
 The line counts in the table include blank lines and comments.
 
 `omc` also reads input files to publish a starting Default scenario (AKA set) for the model.
-For `RiskPaths` these consist of the two files `RiskPaths.dat` and `Framework.odat`,
-which are located in `OM_ROOT/RiskPaths/parameters/Default`.
+For `RiskPaths` these are the files `RiskPaths.dat` and `Framework.odat`,
+in the folder
+`OM_ROOT/models/RiskPaths/parameters/Default`.
 As per the note at the bottom of the table,
 these input parameter value files are not included in the `CODE INPUT` table.
 
+[[back to topic contents]](#topic-contents)
+
+### Code output
 
 `omc` parses the files reported in the `CODE INPUT` table to produce C++ code which implements the model specification.
 The `CODE OUTPUT` table contains summary information about those output C++ files.
@@ -122,11 +136,25 @@ For `RiskPaths`, it looks like this:
 Note: Does not include C++ initializers for burned-in parameter data.
 ```
 
-In effect, `omc` transforms the *declarative* model specification in model source syntactic islands to generated *procedural* C++ code which implements that model specification.
+In effect, `omc` transforms the
+ *declarative* model specification in model source syntactic islands to
+ *procedural* C++ code which implements the model specification.
 For `RiskPaths`,
-the 286 lines of model code in declarative syntactic islands were transformed to 5161 of (mostly procedural) C++ code.
+the 286 lines of model code in declarative syntactic islands were transformed to 5,161 of (mostly procedural) C++ code.
 
-Here's an example of a C++ function definition extracted from the output code generated by `omc` for `RiskPaths`:
+Here's an example of a C++ function extracted from the output code generated by `omc` for `RiskPaths`:
+
+Here's the C++ declaration from the generated header file:
+`OM_ROOT/models/RiskPahts/ompp/src/om_declarations.h`.
+
+```
+    /// Implement side effects of changing age_status in entity Person.
+    void om_side_effects_age_status(int om_old, int om_new);
+```
+
+And here's the C++ definition extracted from the generated implementation file
+`OM_ROOT/models/RiskPahts/ompp/src/om_definitions.cpp`:
+
 
 ```cpp
 void Person::om_side_effects_age_status(int om_old, int om_new)
@@ -153,23 +181,30 @@ void Person::om_side_effects_age_status(int om_old, int om_new)
 Without delving into details, this generated function handles the side-effects of a change in the `age_status` attribute of the `Person` entity.
 This function is called whenever the value of `age_status` changes during a run.
 It
-* Updates the identity attributes `formation_hazard` and `preg_hazard` because their declarations use `age_status`
+* Updates the identity attributes `formation_hazard` and `preg_hazard` because their declarations use `age_status`.
 * Causes times to the events `FirstPregEvent` and `UnionFormationEvent` to be recalculated
 because their time functions use the `age_status` attribute and the future times to these events may have been affected by the change to `age_status`.
 
-This example illustrates that the code generated by C++ may contain generated comments as well as code.
-This can be used to understand and document the generated code. 
-For model symbols, `omc` generates a doxygen label which an IDE like Visual Studio can use to display a popup about the symbol when hovering over it in the IDE editor.
-For example, `omc` generates a doxygen label describing the `age_status` attribute in one of its output files:
+This example illustrates that the C++ code generated by `omc` can contain generated comments as well as generated code,
+and that the generated C++ is formatted for readability.
+This can be used to help understand the generated code, if there's a need to look at it.
+For model symbols, `omc` generates a one-line doxygen brief description which an IDE like Visual Studio can use to
+display a popup about the symbol when hovering over it in the IDE editor.
+For example, `omc` generates a doxygen brief description of the `age_status` attribute in one of its output C++ files:
 
 ```cpp
     /// attribute(identity) int: Current age interval
     age_status_om_type age_status;
 ```
 
+For more on that, see
+[Doxygen brief descriptions for model symbols](#doxygen-brief-descriptions-for-model-symbols).
+
 [[back to topic contents]](#topic-contents)
 
-### Model input and output
+### Model input
+
+Content to follow.
 
 ```
 +----------------------------------+
@@ -186,6 +221,12 @@ For example, `omc` generates a doxygen label describing the `age_status` attribu
 +---------------+-------+----------+
 Note: Burned-in includes fixed and suppressed parameters.
 ```
+
+[[back to topic contents]](#topic-contents)
+
+### Model output
+
+Content to follow.
 
 ```
 +----------------------------------+
@@ -208,6 +249,8 @@ Note: Cells includes margins and expression dimension.
 [[back to topic contents]](#topic-contents)
 
 ### Selected objects
+
+Content to follow.
 
 ```
 +---------------------------+
@@ -237,6 +280,8 @@ Note: Cells includes margins and expression dimension.
 
 ### Maintained dependencies
 
+Content to follow.
+
 ```
 +---------------------------------+
 | MAINTAINED DEPENDENCIES         |
@@ -256,6 +301,5 @@ Note: Cells includes margins and expression dimension.
 | Total                   |    66 |
 +-------------------------+-------+
 ```
-
 
 [[back to topic contents]](#topic-contents)
