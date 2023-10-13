@@ -4,13 +4,43 @@ This topic describes and illustrates the Model Metrics Report produced by the Op
 The report shows compiler inputs and outputs, model inputs and outputs, selected objects, and maintained dependencies.
 
 #### Related topics
-* [Model Code](model-code)
+* [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
+* [Model Resource Use](Model-Resource-Use): Activating and interpreting information about model resource use
 
 #### Topic contents
-* [Subtopic #1](#subtopic-1) Short description of Subtopic 1
+* [Introduction](#introduction)
+* [Code input and output](#code-input-and-output)
+* [Model input and output](#model-input-and-output)
+* [Selected objects](#selected-objects)
+* [Maintained dependencies](#maintained-dependencies)
 
-### Subtopic 1
 
-Subtopic 1 content.
+### Introduction
+
+To follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Code input and output
+
+To follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Model input and output
+
+To follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Selected objects
+
+To follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Maintained dependencies
+
+To follow.
 
 [[back to topic contents]](#topic-contents)

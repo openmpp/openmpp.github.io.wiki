@@ -14,7 +14,7 @@ This topic contains links to model development topics which have not yet been in
 * [Illustrative Model `Align1`](Illustrative-Model-Align1): An experimental model which manipulates the event queue to align with external counts
 * [Local Random Streams](Local-Random-Streams): Random number generator streams for individual entities
 * [Memory Use](Memory-Use): A compendium of techniques to economize memory in time-based models
-* [Model Metrics Report](Model-Metrics-Report): Description and illustration of the Model Metrics Report produced by the OpenM++ compiler
+* [Model Metrics Report](Model-Metrics-Report): Description and illustration of the Model Metrics report produced by the OpenM++ compiler
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Documentation](model-documentation): Authoring, incorporating and using model documentation
 * [Model Localization](Model-Localization): Translation of model messages
