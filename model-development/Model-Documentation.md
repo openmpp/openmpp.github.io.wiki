@@ -31,7 +31,7 @@ Model documentation has several possible sources:
 * Symbol labels and notes in structured comments in model code
 * Symbol declarations and use in model code
 
-This topic focusses on the latter two of these sources.
+This topic focuses on the latter two of these sources.
 Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 [[back to topic contents]](#topic-contents)
