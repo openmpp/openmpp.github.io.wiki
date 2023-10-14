@@ -57,7 +57,7 @@ Here it is for `RiskPaths`:
 | Model-specific  |    14 |    1504 |
 |   Islands       |       |     286 |
 |   C++           |       |    1218 |
-| Shared          |     9 |    1707 |
+| Common          |     9 |    1707 |
 |   Islands       |       |      11 |
 |   C++           |       |    1696 |
 | Both            |    23 |    3211 |
@@ -66,7 +66,8 @@ Here it is for `RiskPaths`:
 +-----------------+-------+---------+
 | Total           |    23 |    3211 |
 +-----------------+-------+---------+
-Note: Does not include parameter data.```
+Note: Does not include parameter data.
+```
 
 The `Lines` column in `CODE INPUT` counts blank lines and comments.
 
@@ -79,17 +80,16 @@ An example of one of those 14 files is
 `OM_ROOT/models/RiskPaths/code/PersonCore.mpp`
 which implements core functionality for the `Person` entity.
 
-The shared model code in `RiskPaths` consists of 1,707 lines
+The common model code in `RiskPaths` consists of 1,707 lines
 in 9 `.ompp` files which were were incorporated when the model was built.
 An example of one of those 9 files is
 `OM_ROOT/use/random/random_lcg41.ompp`
 which implements a family of simple and fast random number generators.
 
-In `RiskPaths`, the `use` statements which incorporate shared modules are in the model-specific file
+Common model code is specified in `use` statements.
+The `use` statements in `RiskPaths` are in the model-specific file
 `OM_ROOT/models/RiskPaths/code/ompp_framework.ompp`.
-A shared file can include another,
-which is why the number of shared files in the report
-exceeds the number of `use` statements in `ompp_framework.ompp`.
+Common model code files can also contain `use` statements.
 
 Lines of model-specific code are grouped into two categories:
 * Syntactic islands
