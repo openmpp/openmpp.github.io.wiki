@@ -425,9 +425,9 @@ Note: Table > Dimension includes the expression dimension.
 
 The table shows that `RiskPaths` supplies labels for almost all published model symbols,
 which can help model users navigate and understand model inputs and outputs.
-It eschews the use of notes,
+`RiskPaths` eschews the use of notes,
 which had they been included would have been viewable with a click in the UI,
-providing more in-depth information about the model's parameters and tables.
+providing additional information about the model's parameters and tables.
 
 This table reveals a couple of minor issues in `RiskPaths`.
 First, human-language labels for the 2 languages declared in `RiskPaths` (`EN` and `FR`)
