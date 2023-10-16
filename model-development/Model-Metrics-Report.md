@@ -325,7 +325,7 @@ Some model symbols are given names in the model code,
 such as the table `T02_TotalPopulationByYear` in the example in [Code input](#code-input).
 Some model symbols are declared positionally in the model code with no name,
 such as the expression dimension of that table.
-Other model symbols are declared by use,
+Other model symbols are declared when used,
 such as the derived attribute `duration(parity_status,PS_CHILDLESS)`
 which automatically maintains a running sum of the time a `Person` has spent in the `PS_CHILDLESS` state.
  
@@ -355,7 +355,7 @@ Here's the `MODEL SYMBOLS` table for `RiskPaths`:
 |   Kind                  |     1 |     0 |     0 |
 |   Event                 |     7 |     0 |     0 |
 |   Attribute             |    38 |    13 |     0 |
-|     Builtin             |     6 |     0 |     0 |
+|     Built-in            |     6 |     0 |     0 |
 |     Simple              |     5 |     5 |     0 |
 |     Identity            |    13 |     8 |     0 |
 |     Derived             |    14 |       |       |
@@ -426,7 +426,7 @@ Note: Table > Dimension includes the expression dimension.
 The table shows that `RiskPaths` supplies labels for almost all published model symbols,
 which can help model users navigate and understand model inputs and outputs.
 `RiskPaths` eschews the use of notes,
-which had they been included would have been viewable with a click in the UI,
+which would have been viewable with a click in the UI,
 providing additional information about the model's parameters and tables.
 
 This table reveals a couple of minor issues in `RiskPaths`.
@@ -434,7 +434,7 @@ First, human-language labels for the 2 languages declared in `RiskPaths` (`EN` a
 are absent for the model's default human language.
 This causes OpenM++ to present language codes rather than language names in the UI for switching languages.
 Second, 7 table dimensions lack labels in the model's default language,
-which causes `omc` to generate substitute labels mechanically.
+which causes `omc` to generate fall-back labels mechanically.
 
 [[back to topic contents]](#topic-contents)
 
@@ -465,7 +465,6 @@ and recalculating the events `FirstPregEvent` and `Union1FormationEvent`.
 To implement the model specification,
 `omc` generates C++ code which maintains all such dependencies,
 both direct and indirect.
-
 The `MAINTAINED DEPENDENCIES` table groups and counts these dependencies by category.  
 Here's it is for `RiskPaths`:
 ```

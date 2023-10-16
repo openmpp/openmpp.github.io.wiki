@@ -8,7 +8,7 @@ These include parameter dimensions, table dimensions, table expressions, and enu
 
 #### Topic contents
 * [Default name](#default-name)
-* [Explicit name](#explicit-names)
+* [Explicit name](#explicit-name)
 * [Heuristic name](#heuristic-name)
 * [Name restrictions](#name-restrictions)
 * [All generated names](#all-generated-names)
