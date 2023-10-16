@@ -455,15 +455,15 @@ Whenever a `Person` has a birthday and `integer_age` changes,
 the cell in `T02_TotalPopulationByYear` to which they are contributing changes and the table must be updated.
 In other words, there is a dependency between `integer_age` and `T02_TotalPopulationByYear`.
 
-The example in [Code output](#code-output) illustrated other kinds of dependency,
-where changes in the `age_status` attribute required updating the identity attributes `formation_hazard` and `preg_hazard` and
-recalculating the events `FirstPregEvent` and `Union1FormationEvent`.
+The example in [Code output](#code-output) illustrates other kinds of dependency,
+where changes in the `age_status` attribute requires updating the identity attributes `formation_hazard` and `preg_hazard` and
+and recalculating the events `FirstPregEvent` and `Union1FormationEvent`.
 
 To implement the model specification,
-omc` generates C++ code which maintains all such dependencies,
+`omc` generates C++ code which maintains all such dependencies,
 both direct and indirect.
 
-The `MAINTAINED DEPENDENCIES` table groups and counts dependencies by category.
+The `MAINTAINED DEPENDENCIES` table groups and counts these dependencies by category.
 
 Here's the `MAINTAINED DEPENDENCIES` table for `RiskPaths`:
 ```
