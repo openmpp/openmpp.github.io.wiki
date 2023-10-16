@@ -423,11 +423,14 @@ Here's the `PUBLISHED SYMBOLS` table for `RiskPaths`:
 Note: Table > Dimension includes the expression dimension.
 ```
 
-The table shows that `RiskPaths` supplied labels for almost all published model symbols,
+The table shows that `RiskPaths` supplies labels for almost all published model symbols,
 which can help model users navigate and understand model inputs and outputs.
+It eschews the use of notes,
+which had they been included would have been viewable with a click in the UI,
+providing more in-depth information about the model's parameters and tables.
 
-This table reveals a couple of issues in `RiskPaths`.
-First, human-language labels for the 2 languages declared in `RiskPaths`
+This table reveals a couple of minor issues in `RiskPaths`.
+First, human-language labels for the 2 languages declared in `RiskPaths` (`EN` and `FR`)
 are absent for the model's default human language.
 This causes OpenM++ to present language codes rather than language names in the UI for switching languages.
 Second, 7 table dimensions lack labels in the model's default language,
@@ -463,9 +466,8 @@ To implement the model specification,
 `omc` generates C++ code which maintains all such dependencies,
 both direct and indirect.
 
-The `MAINTAINED DEPENDENCIES` table groups and counts these dependencies by category.
-
-Here's the `MAINTAINED DEPENDENCIES` table for `RiskPaths`:
+The `MAINTAINED DEPENDENCIES` table groups and counts these dependencies by category.  
+Here's it is for `RiskPaths`:
 ```
 +----------------------------+-------+
 | MAINTAINED DEPENDENCIES            |
