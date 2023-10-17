@@ -346,10 +346,11 @@ Here's the `MODEL SYMBOLS` table for `RiskPaths`:
 | Input/Output            |       |       |       |
 |   Parameter             |     9 |     9 |     0 |
 |     Dimension           |     7 |     7 |     0 |
+|     Group               |     3 |     3 |     0 |
 |   Table                 |     7 |     7 |     0 |
 |     Dimension           |    13 |     6 |     0 |
 |     Expression          |    13 |    13 |     0 |
-|   Group                 |     6 |     6 |     0 |
+|     Group               |     3 |     3 |     0 |
 |   Import                |     0 |     0 |     0 |
 | Entity                  |       |       |       |
 |   Kind                  |     1 |     0 |     0 |
@@ -412,10 +413,11 @@ Here's the `PUBLISHED SYMBOLS` table for `RiskPaths`:
 | Input/Output      |       |       |       |
 |   Parameter       |     9 |     9 |     0 |
 |     Dimension     |     7 |     7 |     0 |
+|     Group         |     3 |     3 |     0 |
 |   Table           |     7 |     7 |     0 |
 |     Dimension     |    13 |     6 |     0 |
 |     Expression    |    13 |    13 |     0 |
-|   Group           |     6 |     6 |     0 |
+|     Group         |     3 |     3 |     0 |
 |   Import          |     0 |     0 |     0 |
 +-------------------+-------+-------+-------+
 | Total             |    72 |    63 |     0 |
