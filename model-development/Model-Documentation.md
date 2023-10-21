@@ -197,7 +197,7 @@ The following table lists the available options, grouped by kind:
 
 Option                            | Scope
 ----------------------------------|------
-Labels - Model Code | 
+*Labels - Model Code* | 
 &nbsp;&nbsp;missing_label_warning_enumeration | 
   missing_label_warning_parameter | 
   missing_label_warning_table | 
