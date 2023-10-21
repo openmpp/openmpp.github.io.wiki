@@ -15,9 +15,28 @@ These include parameter dimensions, table dimensions, table expressions, and enu
 
 ### Default name
 
-Each dimension of a parameter or table, each expression of a table, and each enumerator of a classification has an associated *external name*.
-The OpenM++ compiler provides a default name for each *external name*.
-For example the 1-dimensional table
+Each dimension of a parameter or table, each expression of a table,
+and each enumerator of a classification has an associated *external name*.
+The OpenM++ compiler provides a *default name* for each *external name*.
+
+The default name for a parameter dimension has the form `ParameterName.DimN`,
+where `N` is `{0,1,..., rank-1}`,
+and `rank` is the number of parameter dimensions.
+
+The default name for a table dimension has the form `TableName.DimN`,
+where `N` is `{0,1,..., rank-2}`,
+and `rank` is the number of classificatory dimensions in the table.
+Note that `rank` excludes the expression dimension of a table.
+Put another way, the expression dimension is skipped over in the numbering of dimensions.  
+*Note:* The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE`.
+
+The default name for a table expression has the form `TableName.ExprN`,
+where N is `{0,1,...,expressions-1}`,
+and `expressions` is the number of expressions in the table.
+
+The default name of an enumerator of a classification is the same as the enumerator name in model code.
+
+Here's an example of default names for a 1-dimensional table:
 
 ```cpp
 table Person T02_TotalPopulationByYear  //EN Life table
@@ -31,8 +50,11 @@ table Person T02_TotalPopulationByYear  //EN Life table
 };
 ```
 
-has a single dimension with *default name* `Dim0` and two measures with default names `Expr0` and `Expr1`.
-These names are used to identify individual cells in the table.  If a run with this table is exported in `.csv` format, an extract of the file `T02_totalPopulationByYear.csv` might look like:
+This table has a single classificatory dimension with *default name* `Dim0`
+and two expressions with default names `Expr0` and `Expr1`.
+These names identify individual cells in the table.
+If a run with this table is exported in `.csv` format,
+an extract of the file `T02_totalPopulationByYear.csv` might look like this:
 
 expr_name|Dim0|expr_value
 ---------|----|----------
@@ -47,14 +69,18 @@ Expr1|1|5000
 Expr1|2|5000
 ...||
 
-Where `Dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the measure.
-The generated default names `Dim0`, `Expr0`, and `Expr1` are positional, not descriptive.  That can make downstream use of exported results difficult and error-prone.
+Where `Dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the expression.
+The generated default names `Dim0`, `Expr0`, and `Expr1` are positional, not descriptive.
+That can make downstream use of exported results difficult and error-prone.
 
-A dimension or measure name is a different kind of name from other names in model source code, for example the C++ name of an attribute of an entity.  Dimension or measure names are sometimes referred to as *short names* to make the distinction clear, since they are often deliberately shorter than C++ names to be compatible with downstream analysis packages or database systems.
+A dimension or measure name is a different kind of name from other names in model source code,
+for example the C++ name of an attribute of an entity.
+Dimension or measure names are sometimes referred to as *short names* to make the distinction clear,
+since they are often deliberately shorter than C++ names
+to be compatible with downstream analysis packages or database systems.
 
-The default name of an enumerator of a classification is the same as the enumerator code name in model code.
-For example, for default names of the enumerators in the classification
-
+Here's an example of the default names of the enumerators of a classification, from the `RiskPaths` model.  
+The `UNION_ORDER` classification has the following declaration in model code:
 ```cpp
 classification UNION_ORDER  //EN Union order
 {
@@ -62,9 +88,7 @@ classification UNION_ORDER  //EN Union order
     UO_SECOND    //EN Second union 				
 };
 ```
-
-are `UO_FIRST` and `UO_SECOND`.
-
+The default names of the the enumerators are the same as the codes in the declaration: `UO_FIRST` and `UO_SECOND`.
 
 [[back to topic contents]](#topic-contents)
 
@@ -99,7 +123,8 @@ py|1|5000
 py|2|5000
 ...||
 
-Explicit names can also be specified using a comment-based syntax.  The following lines have the same effect as the preceding example:
+An explicit name can also be specified with a comment-based syntax using the default name.
+The following lines have the same effect as the preceding example:
 
 ```cpp
 //NAME T02_TotalPopulationByYear.Dim0 age
