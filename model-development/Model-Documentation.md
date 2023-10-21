@@ -12,7 +12,7 @@ and how model users can access it.
 * [Introduction and outline](#introduction-and-outline) 
 * [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language descriptive information in model code
 * [Model user documentation](#model-user-documentation) How model users can access model documentation
-* [Warnings to identify missing symbol documentation](#warnings-to-identify-missing-symbol-documentation) Describes options to cause warnings on missing symbol documentation
+* [Identifying missing symbol documentation](#identifying-missing-symbol-documentation) Describes options to identify missing symbol documentation
 * [Model documentation produced by doxygen](#model-documentation-produced-by-doxygen) 
 
 ### Introduction and outline
@@ -159,7 +159,7 @@ This includes access to labels of enumerators of classifications and partitions.
 
 [[back to topic contents]](#topic-contents)
 
-### Warnings to identify missing symbol documentation
+### Identifying missing symbol documentation
 
 A common issue for model developers is to identify undocumented symbols,
 and, once identified, insert the missing documentation in the model source code.
@@ -174,6 +174,26 @@ navigates immediately to that model source code location in the IDE editor.
 
 By default these options are `off`.
 Multiple options can be turned `on` at the same time.
+For example, inserting the following line in `ompp_framework.ompp` in `RiskPaths`:
+
+```cpp
+options missing_note_warning_published_parameter = on;
+```
+
+causes the compiler to emit warnings like:
+```
+1>../code/Unions.mpp(39): warning : missing note for published parameter 'AgeBaselineForm1'
+1>../code/Fertility.mpp(21): warning : missing note for published parameter 'AgeBaselinePreg1'
+1>../code/Mortality.mpp(25): warning : missing note for published parameter 'CanDie'
+1>../code/Mortality.mpp(26): warning : missing note for published parameter 'ProbMort'
+1>../code/Unions.mpp(45): warning : missing note for published parameter 'SeparationDurationBaseline'
+1>../code/Unions.mpp(42): warning : missing note for published parameter 'UnionDurationBaseline'
+1>../code/Fertility.mpp(24): warning : missing note for published parameter 'UnionStatusPreg1'
+```
+
+The following table lists the available options:
+ 
+
 
 Option                            | Description      | Notes
 ----------------------------------|------------------|---------
@@ -187,9 +207,9 @@ missing_label_warning_published_parameter | |
 missing_label_warning_published_table | |
 missing_label_warning_published_attribute | |
  | |
-missing_label_warning_enumeration | |
-missing_label_warning_enumeration | |
-missing_label_warning_enumeration | |
+missing_note_warning_published_parameter | |
+missing_note_warning_published_table | |
+missing_note_warning_published_attribute | |
 
 
 
