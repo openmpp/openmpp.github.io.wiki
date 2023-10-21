@@ -211,7 +211,7 @@ Option                            | Scope
 &nbsp;&nbsp;missing_note_warning_published_parameter | published parameter
 &nbsp;&nbsp;missing_note_warning_published_table | published table
 &nbsp;&nbsp;missing_note_warning_published_attribute | published attribute
-**Translated Labels and Notes - Published** | 
+**Translated Labels and Notes - Published** (for&nbsp;models&nbsp;with&nbsp;2+&nbsp;languages)| 
 &nbsp;&nbsp;missing_translated_label_warning_published | any published symbol with a label in the model's default language
 &nbsp;&nbsp;missing_translated_note_warning_published | any published symbol with a note in the model's default language
 
