@@ -167,19 +167,19 @@ and, once identified, insert the missing documentation in the model source code.
 The OpenM++ compiler supports a family of options to aid that process.
 Each member of the family targets a specific kind of missing documentation.
 When an option is set to `on`,
-the compiler will generate a warning for each occurrence of missing documentation of that kind,
-including the source code module and line where the symbol was declared.
+the compiler will generate a warning for each occurrence of missing documentation of that kind.
+The warning includes the model code file and line where the symbol was declared.
 In an IDE like Visual Studio, double-clicking on the warning in the log window
 navigates immediately to that model source code location in the IDE editor.
 
 By default these options are `off`.
 Multiple options can be turned `on` at the same time.
-For example, inserting the following line in `ompp_framework.ompp` in `RiskPaths`:
 
+Here's an example using `RiskPaths`.
+Inserting the following line in `ompp_framework.ompp`
 ```cpp
 options missing_note_warning_published_parameter = on;
 ```
-
 causes the compiler to emit warnings like:
 ```
 1>../code/Unions.mpp(39): warning : missing note for published parameter 'AgeBaselineForm1'
@@ -191,25 +191,26 @@ causes the compiler to emit warnings like:
 1>../code/Fertility.mpp(24): warning : missing note for published parameter 'UnionStatusPreg1'
 ```
 
-The following table lists the available options:
- 
+The following table lists the available options, grouped by kind:
 
 
-Option                            | Description      | Notes
-----------------------------------|------------------|---------
-missing_label_warning_enumeration | |
-missing_label_warning_parameter | |
-missing_label_warning_table | |
-missing_label_warning_attribute | |
- | |
-missing_label_warning_published_enumeration | |
-missing_label_warning_published_parameter | |
-missing_label_warning_published_table | |
-missing_label_warning_published_attribute | |
- | |
-missing_note_warning_published_parameter | |
-missing_note_warning_published_table | |
-missing_note_warning_published_attribute | |
+
+Option                            | Scope
+----------------------------------|------
+Labels - Model Code | 
+  missing_label_warning_enumeration | 
+  missing_label_warning_parameter | 
+  missing_label_warning_table | 
+  missing_label_warning_attribute | 
+Labels - Published | 
+  missing_label_warning_published_enumeration | 
+  missing_label_warning_published_parameter | 
+  missing_label_warning_published_table | 
+  missing_label_warning_published_attribute | 
+Notes - Published | 
+  missing_note_warning_published_parameter | 
+  missing_note_warning_published_table | 
+  missing_note_warning_published_attribute | 
 
 
 
