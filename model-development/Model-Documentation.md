@@ -199,21 +199,21 @@ Option                            | Scope
 ----------------------------------|------
 **Labels - Model Code** | 
 &nbsp;&nbsp;missing_label_warning_enumeration | 
-  missing_label_warning_parameter | 
-  missing_label_warning_table | 
-  missing_label_warning_attribute | 
-Labels - Published | 
-  missing_label_warning_published_enumeration | 
-  missing_label_warning_published_parameter | 
-  missing_label_warning_published_table | 
-  missing_label_warning_published_attribute | 
-Notes - Published | 
-  missing_note_warning_published_parameter | 
-  missing_note_warning_published_table | 
-  missing_note_warning_published_attribute | 
-
-
-
+&nbsp;&nbsp;missing_label_warning_parameter | 
+&nbsp;&nbsp;missing_label_warning_table | 
+&nbsp;&nbsp;missing_label_warning_attribute | 
+**Labels - Published** | 
+&nbsp;&nbsp;missing_label_warning_published_enumeration | 
+&nbsp;&nbsp;missing_label_warning_published_parameter | 
+&nbsp;&nbsp;missing_label_warning_published_table | 
+&nbsp;&nbsp;missing_label_warning_published_attribute | 
+**Notes - Published** | 
+&nbsp;&nbsp;missing_note_warning_published_parameter | 
+&nbsp;&nbsp;missing_note_warning_published_table | 
+&nbsp;&nbsp;missing_note_warning_published_attribute | 
+**Translated - Published** | 
+&nbsp;&nbsp;missing_translated_label_warning_published | 
+&nbsp;&nbsp;missing_translated_note_warning_published | 
 
 [[back to topic contents]](#topic-contents)
 
