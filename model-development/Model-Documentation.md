@@ -191,13 +191,13 @@ causes the compiler to emit warnings like:
 1>../code/Fertility.mpp(24): warning : missing note for published parameter 'UnionStatusPreg1'
 ```
 
-The following table lists the available options, grouped by kind:
+The following table lists the available options, grouped by category:
 
 
 
 Option                            | Scope
 ----------------------------------|------
-*Labels - Model Code* | 
+**Labels - Model Code** | 
 &nbsp;&nbsp;missing_label_warning_enumeration | 
   missing_label_warning_parameter | 
   missing_label_warning_table | 
