@@ -198,22 +198,22 @@ The following table lists the available options, grouped by category:
 Option                            | Scope
 ----------------------------------|------
 **Labels - Model Code** | 
-&nbsp;&nbsp;missing_label_warning_enumeration | 
-&nbsp;&nbsp;missing_label_warning_parameter | 
-&nbsp;&nbsp;missing_label_warning_table | 
-&nbsp;&nbsp;missing_label_warning_attribute | 
+&nbsp;&nbsp;missing_label_warning_enumeration | classification, classification level, range, partition
+&nbsp;&nbsp;missing_label_warning_parameter | parameters, parameter groups
+&nbsp;&nbsp;missing_label_warning_table | tables, table expressions, table groups
+&nbsp;&nbsp;missing_label_warning_attribute | attributes
 **Labels - Published** | 
-&nbsp;&nbsp;missing_label_warning_published_enumeration | 
-&nbsp;&nbsp;missing_label_warning_published_parameter | 
-&nbsp;&nbsp;missing_label_warning_published_table | 
-&nbsp;&nbsp;missing_label_warning_published_attribute | 
+&nbsp;&nbsp;missing_label_warning_published_enumeration | as above, but only published symbols
+&nbsp;&nbsp;missing_label_warning_published_parameter |  as above, but only published symbols
+&nbsp;&nbsp;missing_label_warning_published_table |  as above, but only published symbols
+&nbsp;&nbsp;missing_label_warning_published_attribute |  as above, but only published symbols
 **Notes - Published** | 
-&nbsp;&nbsp;missing_note_warning_published_parameter | 
-&nbsp;&nbsp;missing_note_warning_published_table | 
-&nbsp;&nbsp;missing_note_warning_published_attribute | 
-**Translated - Published** | 
-&nbsp;&nbsp;missing_translated_label_warning_published | 
-&nbsp;&nbsp;missing_translated_note_warning_published | 
+&nbsp;&nbsp;missing_note_warning_published_parameter | parameters
+&nbsp;&nbsp;missing_note_warning_published_table | tables
+&nbsp;&nbsp;missing_note_warning_published_attribute | attributes
+**Translated Labels and Notes - Published** | 
+&nbsp;&nbsp;missing_translated_label_warning_published | any published symbol with a label in the model's default language
+&nbsp;&nbsp;missing_translated_note_warning_published | any published symbol with a note in the model's default language
 
 [[back to topic contents]](#topic-contents)
 
