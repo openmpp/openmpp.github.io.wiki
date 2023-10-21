@@ -12,7 +12,7 @@ and how model users can access it.
 * [Introduction and outline](#introduction-and-outline) 
 * [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language descriptive information in model code
 * [Model user documentation](#model-user-documentation) How model users can access model documentation
-* [Doxygen brief descriptions for model symbols](#doxygen-brief-descriptions-for-model-symbols) Generated content for model developers
+* [Warnings to identify missing symbol documentation](#warnings-to-identify-missing-symbol-documentation) Describes options to cause warnings on missing symbol documentation
 * [Model documentation produced by doxygen](#model-documentation-produced-by-doxygen) 
 
 ### Introduction and outline
@@ -141,13 +141,61 @@ options convert_modgen_note_syntax = off;
 
 ### Model user documentation
 
-When a model is built, model labels and notes for visible symbols are published to the database, for all human language languages in the model.  Model symbols which are not visible when the model is run are not published.  This includes parameters and tables suppressed from the model at build time and associated classifications, ranges, and partitions not used by other visible symbols.  Information on attributes is published only if the model was built with microdata output enabled.
+When a model is built,
+model labels and notes for visible symbols are published to the database,
+for all human language languages in the model.
+Model symbols which are not visible when the model is run are not published.
+This includes parameters and tables suppressed from the model at build time
+and associated classifications, ranges, and partitions not used by other visible symbols.
+Information on attributes is published only if the model was built with microdata output enabled.
 
-Labels are used extensively in the OpenM++ UI.  Notes for parameters and tables are available in the UI by clicking the  information icon.  These notes are rendered using markdown indicators in the note.
+Labels are used extensively in the OpenM++ UI.
+Notes for parameters and tables are available in the UI by clicking the  information icon.
+These notes are rendered using markdown indicators in the note.
 
-Label and note information for visible symbols can be accessed downstream using the `dbcopy` utility, or using `oms`.  This includes access to labels of enumerators of classifications and partitions.
+Label and note information for visible symbols can be accessed downstream using the `dbcopy` utility,
+or using `oms`.
+This includes access to labels of enumerators of classifications and partitions.
 
 [[back to topic contents]](#topic-contents)
+
+### Warnings to identify missing symbol documentation
+
+A common issue for model developers is to identify undocumented symbols,
+and, once identified, insert the missing documentation in the model source code.
+
+The OpenM++ compiler supports a family of options to aid that process.
+Each member of the family targets a specific kind of missing documentation.
+When an option is set to `on`,
+the compiler will generate a warning for each occurrence of missing documentation of that kind,
+including the source code module and line where the symbol was declared.
+In an IDE like Visual Studio, double-clicking on the warning in the log window
+navigates immediately to that model source code location in the IDE editor.
+
+By default these options are `off`.
+Multiple options can be turned `on` at the same time.
+
+Option                            | Description      | Notes
+----------------------------------|------------------|---------
+missing_label_warning_enumeration | |
+missing_label_warning_parameter | |
+missing_label_warning_table | |
+missing_label_warning_attribute | |
+ | |
+missing_label_warning_published_enumeration | |
+missing_label_warning_published_parameter | |
+missing_label_warning_published_table | |
+missing_label_warning_published_attribute | |
+ | |
+missing_label_warning_enumeration | |
+missing_label_warning_enumeration | |
+missing_label_warning_enumeration | |
+
+
+
+
+[[back to topic contents]](#topic-contents)
+
 
 ### Doxygen brief descriptions for model symbols
 
