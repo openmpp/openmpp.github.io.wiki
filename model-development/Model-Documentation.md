@@ -51,7 +51,12 @@ This subtopic contains the following sections:
 
 #### The `languages` statement
 
-Each human language supported by a model has an associated _language code_ given in the `languages` statement, for example
+Each human language supported by a model has an associated _language code_ given
+in the `languages` statement of the model.
+
+A model is required to have a `languages` statement which declares at least one language.
+
+For example,
 ```cpp
 languages
 {
@@ -62,9 +67,9 @@ languages
 //LABEL(EN,FR) English
 //LABEL(FR,EN) Français
 ```
-In this example,
-the model supports two languages which were given codes `EN` and `FR`.
-These codes can be used in model code to provide language-specific documentation of model symbols.
+declares two languages `EN` and `FR`.
+These codes can be used in model code
+to provide language-specific documentation of model symbols.
 
 The first language listed in the `languages` statement is the _default language_ of the model,
 which in this example is `EN`.
@@ -86,11 +91,12 @@ for the language code `EN` when the UI is displaying in French.
 The French translation of `English` is `Anglais`,
 and the English translation of `Français` is `French`.
 However, in the context of language switching in the UI,
-it makes sense to instead show human-language labels of languages
+it makes sense to instead show human-language labels
 which are recognized by a native user of that target language.
 For example, an English native speaker with no knowledge of French
 would recognize the word `English`
 in the language selection screen, whether it is displayed in English or in French.
+They might not recognize the word `Anglais` had it been used instead.
 
 For more details on specifying language specific labels, see [Symbol labels](#symbol-labels) below.
 
@@ -99,9 +105,9 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 
 #### Symbol labels
 
-A model symbol is declared in a syntactic island in model code.
+Model symbols are declared in syntactic islands in model code.
 A model symbol can have a _label_ for each human language
-declared in the `languages` statement in model code.
+declared in the `languages` statement.
 A symbol label can be provided where the symbol is declared, for example
 
 ```cpp
@@ -112,45 +118,59 @@ actor Person
 ...
 ```
 
+To be recognized as a language label,
+there must be no white space between `//` and the language code.
+
 In this example, a label is provided for the symbol `unions` by a comment
 on the line immediately preceding the symbol declaration.
-It can also be provided on the same line as the declaration in a trailing comment.
+It can also be provided on the same line as the declaration using a trailing `//` comment.
 
-A symbol label can also be provided in a `LABEL` comment in model code, for example
-
+A symbol label can also be provided in a `LABEL` comment in model code.
+This is particularly useful for models which support more than one language.  
+For example,
 ```cpp
-//LABEL ( Person.unions, FR ) Compteur d’unions
+//LABEL( Person.unions, FR ) Compteur d’unions
 ```
+provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
 
-This example provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
+To be recognized as a language label,
+there must be no white space between `//` and `LABEL`.
+Subsequent white space is optional.
 
-Model code sometimes declares a symbol positionally rather than with a name.
-A label can be associated with that symbol positionally.
+Model code sometimes declares a symbol positionally rather than using a name.
+A label can be provided for positional symbols on the same line
+or on the immediately preceding line,
+just like for symbols with names.  
 For example the table declaration
 ```cpp
 table Person T01_LifeExpectancy //EN Life Expectancy
 {
-    {
-        unit,           //EN Total simulated cases
-        duration(),     //EN Total duration
-        duration()/unit //EN Life expectancy decimals=3
-    }
+   {
+      unit,           //EN Total simulated cases
+      duration(),     //EN Total duration
+      duration()/unit //EN Life expectancy decimals=3
+   } //EN Quantities
 };
 ``` 
-provides a label for each of the the three expressions in the table declaration,
-in the `EN` language of the model.
+provides a label for the table itself,
+for each of the the three expressions in the table,
+and for the expression dimension of the table,
+all in the `EN` language of the model.
 
-The `//LABEL` syntax can provide a label to a dimension of a parameter or table,
-or to an expression of a table.
+Notice that the positional location of the table expression dimension is
+the trailing closing `}` of the expression dimension.
 
-A label for a parameter dimension has the form  
+The `//LABEL` syntax can also supply a label for the dimension of a parameter or table,
+or for an expression of a table.
+
+A `LABEL` comment for a parameter dimension has the form  
 `//LABEL(ParameterName.DimN,LANG) text`  
 where `N` is `{0,1,...,rank-1}`,
 `rank` is the number of parameter dimensions,
 `LANG` is the language code,
 and `text` is the label.
 
-A label for a table dimension has the form  
+A `LABEL` comment for a table dimension has the form  
 `//LABEL(TableName.DimN,LANG) text`  
 where `N` is `{0,1,...,rank}`,
 `rank` is the number of classificatory dimensions in the table,
@@ -160,7 +180,7 @@ and `text` is the label.
 [External Names](external-names).
 Unlike external names, it *includes* the expression dimension of the table in the numbering.
 
-A label for a table expression has the form  
+A `LABEL` comment for a table expression has the form  
 `//LABEL(TableName.ExprN,LANG) text`  
 where `N` is `{0,1,...,expressions}`,
 `expressions` is the number of expressions in the table,
@@ -170,7 +190,31 @@ and `text` is the label.
 [External Names](external-names).
 Unlike external names, it *includes* the expression dimension of the table in the numbering.
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+A `LABEL` comment for the expression dimension of a table has the form
+`TableName.expression_dimension`.
+
+Here's the French translation for the labels of the table in the previous example:
+```cpp
+//LABEL( T01_LifeExpectancy, FR ) Espérance de vie
+//LABEL( T01_LifeExpectancy.Expr0, FR ) Nombre total de cas simulés
+//LABEL( T01_LifeExpectancy.Expr1, FR ) Durée totale
+//LABEL( T01_LifeExpectancy.Expr2, FR ) Espérance de vie
+//LABEL( T01_LifeExpectancy.expression_dimension, FR ) Quantités
+```
+
+See the subtopic
+[identifying missing symbol documentation](#identifying-missing-symbol-documentation)
+in this topic for functionality to help identify missing labels or translations.
+
+The separator for two-part names in `LABEL` comments can be either `::` or `.`.
+
+*Modgen-specific*: Modgen recognizes only `.` as a separator of two-part names.  
+*Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or languages as an error,
+whereas OpenM++ does not.
+OpenM++ has other mechanisms to identify missing os mistyped labels described below in
+[identifying missing symbol documentation](#identifying-missing-symbol-documentation).
+
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol notes
