@@ -105,20 +105,21 @@ table Person T01_LifeExpectancy //EN Life Expectancy
     }
 };
 ``` 
-specifies a label for each of the the three expressions in the table declaration.
+provides a label for each of the the three expressions in the table declaration,
+in the `EN` language of the model.
 
 The `//LABEL` syntax can provide a label to a dimension of a parameter or table,
 or to an expression of a table.
 
 A label for a parameter dimension has the form  
-`//LABEL(ParameterName.DimN,LANG) text`
+`//LABEL(ParameterName.DimN,LANG) text`  
 where `N` is `{0,1,...,rank-1}`,
 `rank` is the number of parameter dimensions,
 `LANG` is the language code,
 and `text` is the label.
 
 A label for a table dimension has the form  
-`//LABEL(TableName.DimN,LANG) text`
+`//LABEL(TableName.DimN,LANG) text`  
 where `N` is `{0,1,...,rank}`,
 `rank` is the number of classificatory dimensions in the table,
 `LANG` is the language code,
@@ -128,7 +129,7 @@ and `text` is the label.
 Unlike external names, it *includes* the expression dimension of the table in the numbering.
 
 A label for a table expression has the form  
-`//LABEL(TableName.ExprN,LANG) text`
+`//LABEL(TableName.ExprN,LANG) text`  
 where `N` is `{0,1,...,expressions}`,
 `expressions` is the number of expressions in the table,
 `LANG` is the language code,
@@ -167,10 +168,11 @@ By default, the OpenM++ compiler identifies and converts Modgen formatting indic
 to equivalent markdown when it encounters a note in model code.
 
 If a model uses markdown exclusively in notes, this conversion can be disabled using the following statement:
-
 ```cpp
 options convert_modgen_note_syntax = off;
 ```
+In practice, markdown and Modgen formatting indicators
+can often co-exist in a `NOTE` comment without interfering.
 
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
