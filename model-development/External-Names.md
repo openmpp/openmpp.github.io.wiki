@@ -2,7 +2,7 @@
 
 This topic describes how to specify the names exposed to external software
 for parameter and table dimensions, table expressions, and enumerations of classifications.
-These names are used in `csv` files produced by `dbcopy`, or in downloads from the OpenM++ UI.
+These names are used in `csv` files produced by `dbcopy` and in downloads from the OpenM++ UI.
 
 #### Related topics
 * [Model Code](model-code)
@@ -77,8 +77,8 @@ Where `Dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify th
 The generated default names `Dim0`, `Expr0`, and `Expr1` are positional, not descriptive.
 That can make downstream use of exported results difficult and error-prone.
 
-Here's an example of the default names of the enumerators of a classification, from the `RiskPaths` model.  
-The `UNION_ORDER` classification has the following declaration in model code:
+Here's an example of the default names of the enumerators of a classification, taken from the `RiskPaths` model.
+The `UNION_ORDER` classification has the following declaration:
 ```cpp
 classification UNION_ORDER  //EN Union order
 {
@@ -86,14 +86,16 @@ classification UNION_ORDER  //EN Union order
     UO_SECOND    //EN Second union 				
 };
 ```
-The default names of the the enumerators are the same as the codes in the declaration: `UO_FIRST` and `UO_SECOND`.
+The default names of the two enumerators are the same as the codes in the declaration: `UO_FIRST` and `UO_SECOND`.
 
 [[back to topic contents]](#topic-contents)
 
 ### Explicit name
 
-An *explicit name* can be assigned to dimension and measures in model source code using the naming operator `=>`, in which case it replaces the default name.  The following example replaces the default names `Dim0`, `Expr1`, and `Expr2` with more descriptive names:
-
+An *explicit name* can be assigned to dimension and expressions
+in model source code using the naming operator `=>`,
+in which case it replaces the default name.
+The following example replaces the default names `Dim0`, `Expr1`, and `Expr2` with more descriptive names:
 ```cpp
 table Person T02_TotalPopulationByYear //EN Life table
 {
@@ -105,8 +107,8 @@ table Person T02_TotalPopulationByYear //EN Life table
     }
 };
 ```
-
-The table dimension is now named `age` and the measures are named `pop` and `py`.  The `.csv` file would now look something like:
+The table dimension is now named `age` and the measures are named `pop` and `py`.
+The `.csv` file would now look something like:
 
 expr_name|age|expr_value
 ---------|----|----------
@@ -133,29 +135,24 @@ The following lines have the same effect as the preceding example:
 *Modgen-specific*: The naming operator `=>` is not recognized by Modgen and will produce a syntax error.  For x-compatible model code, use the `//NAME` syntax.
 
 Explicit names can be specified for dimensions of a parameter.
-For the parameter declaration
-
+For example, the parameter declaration
 ```cpp
 double  UnionDurationBaseline[UNION_ORDER][UNION_DURATION];	
 ```
-explicit names can be specified using the naming operator before the dimension
-
+can incorporate explicit names using the naming operator before a dimension:
 ```cpp
 double  UnionDurationBaseline
     Order    => [UNION_ORDER]
     Duration => [UNION_DURATION];	
 ```
-
-or using the comment-based syntax
-
+or by using the comment-based syntax:
 ```cpp
 //NAME UnionDurationBaseline.Dim0 Order
 //NAME UnionDurationBaseline.Dim1 Duration
 ```
 
-Explicit names can be specified for enumerators of a classification.
+Explicit names can be specified for an enumerator of a classification.
 For the classification declaration
-
 ```cpp
 classification UNION_ORDER  //EN Union order
 {
@@ -163,8 +160,7 @@ classification UNION_ORDER  //EN Union order
     UO_SECOND    //EN Second union 				
 };
 ```
-
-explicit names can be specified using the naming operator before the enumerator
+an explicit name can be specified using the naming operator before the enumerator:
 
 ```cpp
 classification UNION_ORDER  //EN Union order
@@ -173,9 +169,7 @@ classification UNION_ORDER  //EN Union order
     Second => UO_SECOND		//EN Second union 				
 };
 ```
-
-or using the comment-based syntax
-
+or by using the comment-based syntax
 ```cpp
 //NAME UO_FIRST First
 //NAME UO_SECOND Second
