@@ -4,13 +4,13 @@ This topic contains links to model development topics which have not yet been in
 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
 * [Create Import Set](create-import-set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
-* [External Names](external-names): How to specify the external names of dimensions and enumerations
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
 * [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
 * [Entity Member Packing](Entity-Member-Packing): How to pack entity members to reduce memory use
 * [Entity Tables](Entity-Tables): Entity tables
 * [Events](Events): All about events (under construction)
 * [Event Trace](Event-Trace): Probe a model run at the micro level
+* [External Names](external-names): How to specify the external names of dimensions, expressions, and enumerators
 * [Illustrative Model `Align1`](Illustrative-Model-Align1): An experimental model which manipulates the event queue to align with external counts
 * [Local Random Streams](Local-Random-Streams): Random number generator streams for individual entities
 * [Memory Use](Memory-Use): A compendium of techniques to economize memory in time-based models

@@ -68,7 +68,8 @@ The first language listed in the `languages` statement is the _default language_
 #### Symbol labels
 
 A model symbol is declared in a syntactic island in model code.
-A model symbol can have a _label_ for each human language supported by the model.
+A model symbol can have a _label_ for each human language
+declared in the `languages` statement in model code.
 A symbol label can be provided where the symbol is declared, for example
 
 ```cpp
@@ -79,7 +80,8 @@ actor Person
 ...
 ```
 
-In this example, a label is provided for the symbol `unions` by a comment on the line immediately preceding thesymbol declaration.
+In this example, a label is provided for the symbol `unions` by a comment
+on the line immediately preceding the symbol declaration.
 It can also be provided on the same line as the declaration in a trailing comment.
 
 A symbol label can also be provided in a `LABEL` comment in model code, for example
@@ -90,9 +92,9 @@ A symbol label can also be provided in a `LABEL` comment in model code, for exam
 
 This example provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
 
-Sometimes a model code construct has no explicit name but can have a label.
+Model code sometimes declares a symbol positionally rather than with a name.
+A label can be associated with that symbol positionally.
 For example the table declaration
-
 ```cpp
 table Person T01_LifeExpectancy //EN Life Expectancy
 {
@@ -103,32 +105,66 @@ table Person T01_LifeExpectancy //EN Life Expectancy
     }
 };
 ``` 
-
 specifies a label for each of the the three expressions in the table declaration.
+
+The `//LABEL` syntax can provide a label to a dimension of a parameter or table,
+or to an expression of a table.
+
+A label for a parameter dimension has the form  
+`//LABEL(ParameterName.DimN,LANG) text`
+where `N` is `{0,1,...,rank-1}`,
+`rank` is the number of parameter dimensions,
+`LANG` is the language code,
+and `text` is the label.
+
+A label for a table dimension has the form  
+`//LABEL(TableName.DimN,LANG) text`
+where `N` is `{0,1,...,rank}`,
+`rank` is the number of classificatory dimensions in the table,
+`LANG` is the language code,
+and `text` is the label.
+*Note:* The naming scheme for table dimensions differs from that used for default
+[External Names](external-names).
+Unlike external names, it *includes* the expression dimension of the table in the numbering.
+
+A label for a table expression has the form  
+`//LABEL(TableName.ExprN,LANG) text`
+where `N` is `{0,1,...,expressions}`,
+`expressions` is the number of expressions in the table,
+`LANG` is the language code,
+and `text` is the label.
+*Note:* The naming scheme for table dimensions differs from that used for default
+[External Names](external-names).
+Unlike external names, it *includes* the expression dimension of the table in the numbering.
 
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol notes
 
-A model symbol can have an associated descriptive _note_, which is given by a `NOTE` comment in model code.  For example
-
+A model symbol can have an associated descriptive _note_,
+which is given by a `NOTE` comment in model code.
+For example
 ```cpp
 /*NOTE(Person.FirstPregEvent, EN)
     The first pregnancy event. This is the main event of analysis and
     censors all future union events.
 */
 ```
-
 provides a note in the human language `EN` for the event `FirstPregEvent` in the `Person` entity.
 
+Symbol names in `NOTE` comments are are the same as for
+[symbol labels](#symbol-labels).
+
 The text of a note can contain formatting indicators which control how the text is rendered.
-The OpenM++ UI recognizes markdown formatting indicators in a note when it displays it in the UI.
+The OpenM++ UI recognizes markdown formatting in a note when it displays it in the UI.
 For an overview of basic markdown syntax with examples, please see 
 [Markdown Basic Syntax](https://www.markdownguide.org/basic-syntax/)
 
-Modgen formatting indicators in notes are described in the Modgen Developer’s Guide in section “Formatting of symbol notes” on page 217.
-By default, the OpenM++ compiler identifies and converts Modgen formatting indicators to equivalent markdown indicators when it encounters a note in model code.
+Modgen formatting indicators in notes are described in the Modgen Developer’s Guide
+in section “Formatting of symbol notes” on page 217.
+By default, the OpenM++ compiler identifies and converts Modgen formatting indicators
+to equivalent markdown when it encounters a note in model code.
 
 If a model uses markdown exclusively in notes, this conversion can be disabled using the following statement:
 

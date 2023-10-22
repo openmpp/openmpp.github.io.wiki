@@ -33,6 +33,8 @@ Because `rank` excludes the expression dimension of a table,
 the expression dimension is skipped over in the numbering of a table dimension default name.  
 *Note:* The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE` comments,
 which count the expression dimension of the table in the numbering scheme.
+For more on labels and notes, see 
+[symbol labels](model-documentation#symbol-labels).
 
 The default name for a table expression has the form `TableName.ExprN`,
 where N is `{0,1,...,expressions-1}`,
