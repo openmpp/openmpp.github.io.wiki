@@ -50,17 +50,40 @@ It contains the following sections:
 #### The `languages` statement
 
 Each human language supported by a model has an associated _language code_ given in the `languages` statement, for example
-
 ```cpp
-languages
+languages								// Language options
 {
-    EN, // English
-    FR  // Français
+	EN, //EN English						
+	FR	//FR Français
 };
-```
 
-In this example, the model supports two languages with codes `EN` and `FR`.
-The first language listed in the `languages` statement is the _default language_ of the model, which in this example is `EN`.
+//LABEL(EN,FR) English
+//LABEL(FR,EN) Français
+```
+In this example,
+the model supports two languages which were given the codes `EN` and `FR`.
+These codes can be used in model code to provide language-specific documentation of model symbols.
+
+The first language listed in the `languages` statement is the _default language_ of the model,
+which in this example is `EN`.
+The default language of the model is usually the language in which the source code is written.
+The language presented initially in the UI might not be the default language,
+but instead the language of the locale on the end user's device.
+An end user can switch languages dynamically in the UI.
+
+The trailing single-line comments `//EN` and `//FR` after each code provide
+a language-specific version of that language name.
+The UI uses these strings to display human-language versions of the model's available languages
+in the screen where a user can select or change the language.
+
+The following single line comments starting with `//LABEL` are used to explicitly provide
+a language-specific version of each language name in the other language.
+Normally, the French translation of `English` is `Anglais`,
+and the English translation of `Français` is `French`.
+However, in the context of language switching in the UI,
+it makes sense to show the human-language name such that it will be recognized by a native user of that language.
+
+For more details on specifying language specific labels, see [Symbol labels](#symbol-labels) below.
 
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
