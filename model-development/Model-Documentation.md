@@ -38,8 +38,10 @@ Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 ### Symbol documentation in model code
 
-This subtopic describes how to specify human-readable documentation for model symbols in model code.
-It contains the following sections:
+This subtopic describes how to provide human-readable documentation for model symbols in model code.
+Some of this documentation becomes available in the model's UI.
+
+This subtopic contains the following sections:
 
 * [The `languages` statement](#the-languages-statement) 
 * [Symbol labels](#symbol-labels) 
@@ -51,17 +53,17 @@ It contains the following sections:
 
 Each human language supported by a model has an associated _language code_ given in the `languages` statement, for example
 ```cpp
-languages								// Language options
+languages
 {
-	EN, //EN English						
-	FR	//FR Français
+   EN, //EN English						
+   FR  //FR Français
 };
 
 //LABEL(EN,FR) English
 //LABEL(FR,EN) Français
 ```
 In this example,
-the model supports two languages which were given the codes `EN` and `FR`.
+the model supports two languages which were given codes `EN` and `FR`.
 These codes can be used in model code to provide language-specific documentation of model symbols.
 
 The first language listed in the `languages` statement is the _default language_ of the model,
@@ -71,17 +73,24 @@ The language presented initially in the UI might not be the default language,
 but instead the language of the locale on the end user's device.
 An end user can switch languages dynamically in the UI.
 
-The trailing single-line comments `//EN` and `//FR` after each code provide
-a language-specific version of that language name.
-The UI uses these strings to display human-language versions of the model's available languages
-in the screen where a user can select or change the language.
+The trailing single-line comment (`//EN` and `//FR`) after each language code provides
+a language-specific label for the language code declared previously in the line.
+The UI uses these labels to display human-language versions of the model's available languages
+when a user selects or changes the UI language.
 
 The following single line comments starting with `//LABEL` are used to explicitly provide
 a language-specific version of each language name in the other language.
-Normally, the French translation of `English` is `Anglais`,
+For example,
+`//LABEL(EN,FR)` provides the label to use in the UI
+for the language code `EN` when the UI is displaying in French.
+The French translation of `English` is `Anglais`,
 and the English translation of `Français` is `French`.
 However, in the context of language switching in the UI,
-it makes sense to show the human-language name such that it will be recognized by a native user of that language.
+it makes sense to instead show human-language labels of languages
+which are recognized by a native user of that target language.
+For example, an English native speaker with no knowledge of French
+would recognize the word `English`
+in the language selection screen, whether it is displayed in English or in French.
 
 For more details on specifying language specific labels, see [Symbol labels](#symbol-labels) below.
 
