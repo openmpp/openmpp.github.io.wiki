@@ -17,18 +17,21 @@ These include parameter dimensions, table dimensions, table expressions, and enu
 
 Each dimension of a parameter or table, each expression of a table,
 and each enumerator of a classification has an associated *external name*.
-The OpenM++ compiler provides a *default name* for each *external name*.
+The OpenM++ compiler provides a *default name* for each *external name*,
+which can be overridden by an `explicit name` or a `heuristic name`
 
 The default name for a parameter dimension has the form `ParameterName.DimN`,
 where `N` is `{0,1,..., rank-1}`,
 and `rank` is the number of parameter dimensions.
 
 The default name for a table dimension has the form `TableName.DimN`,
-where `N` is `{0,1,..., rank-2}`,
-and `rank` is the number of classificatory dimensions in the table.
-Note that `rank` excludes the expression dimension of a table.
-Put another way, the expression dimension is skipped over in the numbering of dimensions.  
-*Note:* The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE`.
+where `N` is `{0,1,..., rank-1}`,
+and `rank` is the number of classificatory dimensions in the table,
+i.e. the number of dimensions not counting the expression dimension.
+Because `rank` excludes the expression dimension of a table,
+the expression dimension is skipped in numbering of a table dimension default name.
+*Note:* The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE` comments,
+which count the expression dimension in the numbering scheme.
 
 The default name for a table expression has the form `TableName.ExprN`,
 where N is `{0,1,...,expressions-1}`,
