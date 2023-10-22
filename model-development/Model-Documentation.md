@@ -83,19 +83,19 @@ a language-specific label for the language code declared previously in the line.
 The UI uses these labels to display human-language versions of the model's available languages
 when a user selects or changes the UI language.
 
-The following single line comments starting with `//LABEL` are used to explicitly provide
-a language-specific version of each language name in the other language.
+The single line comments following the `languages` statement which start with `//LABEL` are optional.
+They are used to explicitly provide a language-specific version of each language name in the other language.
 For example,
 `//LABEL(EN,FR)` provides the label to use in the UI
-for the language code `EN` when the UI is displaying in French.
+for the language code `EN` when the UI is displaying in French (`FR`).
 The French translation of `English` is `Anglais`,
 and the English translation of `Français` is `French`.
 However, in the context of language switching in the UI,
 it makes sense to instead show human-language labels
-which are recognized by a native user of that target language.
+which are recognized by a native user of that language, rather than a translated version.
 For example, an English native speaker with no knowledge of French
 would recognize the word `English`
-in the language selection screen, whether it is displayed in English or in French.
+in the language selection screen, whether the current language of that screen is English or French.
 They might not recognize the word `Anglais` had it been used instead.
 
 For more details on specifying language specific labels, see [Symbol labels](#symbol-labels) below.
@@ -119,11 +119,12 @@ actor Person
 ```
 
 To be recognized as a language label,
-there must be no white space between `//` and the language code.
+there must be no white space between `//` and the language code,
+and white space is required between the language code and the label text.
 
 In this example, a label is provided for the symbol `unions` by a comment
 on the line immediately preceding the symbol declaration.
-It can also be provided on the same line as the declaration using a trailing `//` comment.
+It can also be provided on the same line as the declaration by placing the trailing `//` comment there.
 
 A symbol label can also be provided in a `LABEL` comment in model code.
 This is particularly useful for models which support more than one language.  
@@ -133,7 +134,7 @@ For example,
 ```
 provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
 
-To be recognized as a language label,
+To be recognized as a human-language label,
 there must be no white space between `//` and `LABEL`.
 Subsequent white space is optional.
 
@@ -155,10 +156,11 @@ table Person T01_LifeExpectancy //EN Life Expectancy
 provides a label for the table itself,
 for each of the the three expressions in the table,
 and for the expression dimension of the table,
-all in the `EN` language of the model.
+in the `EN` language of the model.
 
 Notice that the positional location of the table expression dimension is
-the trailing closing `}` of the expression dimension.
+the trailing closing `}` of the expression dimension,
+after all expressions.
 
 The `//LABEL` syntax can also supply a label for the dimension of a parameter or table,
 or for an expression of a table.
@@ -175,10 +177,11 @@ A `LABEL` comment for a table dimension has the form
 where `N` is `{0,1,...,rank}`,
 `rank` is the number of classificatory dimensions in the table,
 `LANG` is the language code,
-and `text` is the label.
-*Note:* The naming scheme for table dimensions differs from that used for default
+and `text` is the label.  
+**NB:** The naming scheme for table dimensions differs from that used for default
 [External Names](external-names).
 Unlike external names, it *includes* the expression dimension of the table in the numbering.
+This was to support Modgen's naming scheme for LABEL for table dimensions.  
 
 A `LABEL` comment for a table expression has the form  
 `//LABEL(TableName.ExprN,LANG) text`  
@@ -208,11 +211,11 @@ in this topic for functionality to help identify missing labels or translations.
 
 The separator for two-part names in `LABEL` comments can be either `::` or `.`.
 
-*Modgen-specific*: Modgen recognizes only `.` as a separator of two-part names.  
-*Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or languages as an error,
+*Modgen-specific*: Modgen recognizes only `.` as a separator in two-part names.  
+*Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or language as an error,
 whereas OpenM++ does not.
-OpenM++ has other mechanisms to identify missing os mistyped labels described below in
-[identifying missing symbol documentation](#identifying-missing-symbol-documentation).
+OpenM++ has other mechanisms to identify missing or mistyped labels described
+[below](#identifying-missing-symbol-documentation).
 
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
@@ -230,8 +233,12 @@ For example
 ```
 provides a note in the human language `EN` for the event `FirstPregEvent` in the `Person` entity.
 
-Symbol names in `NOTE` comments are are the same as for
+The rules for symbol names in `NOTE` comments are identical to those for
 [symbol labels](#symbol-labels).
+
+To be recognized as a human-language note,
+there must be no white space between `/*` and `NOTE`.
+Subsequent white space is optional.
 
 The text of a note can contain formatting indicators which control how the text is rendered.
 The OpenM++ UI recognizes markdown formatting in a note when it displays it in the UI.
@@ -256,20 +263,23 @@ can often co-exist in a `NOTE` comment without interfering.
 ### Model user documentation
 
 When a model is built,
-model labels and notes for visible symbols are published to the database,
+model labels and notes for selected symbols are published to the database,
 for all human language languages in the model.
-Model symbols which are not visible when the model is run are not published.
+Labels and notes for model symbols which are not available to the end user when the model is run are not published.
 This includes parameters and tables suppressed from the model at build time
-and associated classifications, ranges, and partitions not used by other visible symbols.
+and associated classifications, ranges, and partitions not used by other published symbols.
 Information on attributes is published only if the model was built with microdata output enabled.
 
-Labels are used extensively in the OpenM++ UI.
-Notes for parameters and tables are available in the UI by clicking the  information icon.
-These notes are rendered using markdown indicators in the note.
+Labels are used extensively in the OpenM++ UI, for example to label parameter and table names,
+dimensions,
+and the names of classification levels.
+Notes for parameters and tables are immediately available in the UI in contest by clicking the information icon.
+These notes are rendered in the UI using markdown indicators in the note text.
 
-Label and note information for visible symbols can be accessed downstream using the `dbcopy` utility,
-or using `oms`.
-This includes access to labels of enumerators of classifications and partitions.
+Label and note information for published symbols are in the model database and can be accessed outside of the model.
+This information can be extracted using the `dbcopy` utility,
+the `oms` application,
+or (perhaps) using user-written utility functions in a language like `R` (using `oms`).
 
 [[back to topic contents]](#topic-contents)
 
@@ -306,7 +316,7 @@ causes the compiler to emit warnings like:
 ```
 
 The following table lists the available options, grouped by category:
-
+The available options were chosen to target various use cases for model development, use and deployment.
 
 
 Option                            | Scope
