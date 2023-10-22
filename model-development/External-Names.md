@@ -243,16 +243,28 @@ This option has effect only if the option `use_heuristic_short_names` is `on`.
 
 ### Name restrictions
 
-Dimension and measure names in exported files facilitate direct use in downstream analysis.  For example, a `.csv` could be opened in Excel and used as a pivot table, or imported into R or SAS, with meaningful column names.  There are many ways to do downstream analysis, each with its own name restrictions.  OpenM++ uses the following restrictions to dimension and measure names to reduce potential problems in downstream analysis:
+Dimension and measure names in exported files facilitate direct use in downstream analysis.
+For example, a `.csv` could be opened in Excel and used as a pivot table,
+or imported into R or SAS, with meaningful column names.
+A wide variety of applications can be used to do downstream analysis,
+each with its own name restrictions.
+OpenM++ imposes the following restrictions to explicit names to reduce potential problems in downstream analysis:
 
 A name  
 * has a maximum length in characters given by the option `short_name_max_length`(default 32)
 * has characters in uppercase A-Z, lowercase a-z, digits 0-9, and the _ character
-* is unique within the dimensions or measures of the parameter or table
+* is unique within the dimensions or expressions of the parameter or table
 
-If a name does not meet these restrictions, the OpenM++ compiler will emit a warning and 'mangle' the name to meet the restrictions, e.g. by replacing forbidden characters by _, by truncating the name, or by appending a trailing numeric suffix to disambiguate identical names.
+If a name does not meet these restrictions,
+the OpenM++ compiler will emit a warning and 'mangle' the name to meet the restrictions,
+e.g. by replacing forbidden characters by _,
+by truncating the name,
+or by appending a trailing numeric suffix to disambiguate identical names.
 
-If Default values for a parameter are provided using a `.csv` file, any names in the file must correspond to names in the model source code, possibly 'mangled' to meet naming requirements.
+If `Default` values for a parameter are provided using a `.csv` file,
+any name used in the file must correspond to the corresponding *external name* in the model.
+The same applies to uploads of parameter data in `.csv` files,
+or to parameters supplied programmatically using an external script.
 
 [[back to topic contents]](#topic-contents)
 
