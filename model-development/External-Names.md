@@ -1,7 +1,8 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **External Names**
 
-This topic describes how to specify names used externally of dimensions and enumerations which become column names or codes in `csv` files produced by `dbcopy`.
-These include parameter dimensions, table dimensions, table expressions, and enumerators of classifications.
+This topic describes how to specify the names exposed to external software
+for parameter and table dimensions, table expressions, and enumerations of classifications.
+These names are used in `csv` files produced by `dbcopy`, or in downloads from the OpenM++ UI.
 
 #### Related topics
 * [Model Code](model-code)
@@ -18,20 +19,20 @@ These include parameter dimensions, table dimensions, table expressions, and enu
 Each dimension of a parameter or table, each expression of a table,
 and each enumerator of a classification has an associated *external name*.
 The OpenM++ compiler provides a *default name* for each *external name*,
-which can be overridden by an `explicit name` or a `heuristic name`
+which can be overridden by an *explicit name* or a *heuristic name*.
 
 The default name for a parameter dimension has the form `ParameterName.DimN`,
-where `N` is `{0,1,..., rank-1}`,
+where `N` is `{0,1,...,rank-1}`,
 and `rank` is the number of parameter dimensions.
 
 The default name for a table dimension has the form `TableName.DimN`,
-where `N` is `{0,1,..., rank-1}`,
+where `N` is `{0,1,...,rank-1}`,
 and `rank` is the number of classificatory dimensions in the table,
 i.e. the number of dimensions not counting the expression dimension.
 Because `rank` excludes the expression dimension of a table,
-the expression dimension is skipped in numbering of a table dimension default name.
+the expression dimension is skipped over in the numbering of a table dimension default name.  
 *Note:* The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE` comments,
-which count the expression dimension in the numbering scheme.
+which count the expression dimension of the table in the numbering scheme.
 
 The default name for a table expression has the form `TableName.ExprN`,
 where N is `{0,1,...,expressions-1}`,
@@ -39,7 +40,7 @@ and `expressions` is the number of expressions in the table.
 
 The default name of an enumerator of a classification is the same as the enumerator name in model code.
 
-Here's an example of default names for a 1-dimensional table:
+Here's an example of the default names for a 1-dimensional table:
 
 ```cpp
 table Person T02_TotalPopulationByYear  //EN Life table
@@ -75,12 +76,6 @@ Expr1|2|5000
 Where `Dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the expression.
 The generated default names `Dim0`, `Expr0`, and `Expr1` are positional, not descriptive.
 That can make downstream use of exported results difficult and error-prone.
-
-A dimension or measure name is a different kind of name from other names in model source code,
-for example the C++ name of an attribute of an entity.
-Dimension or measure names are sometimes referred to as *short names* to make the distinction clear,
-since they are often deliberately shorter than C++ names
-to be compatible with downstream analysis packages or database systems.
 
 Here's an example of the default names of the enumerators of a classification, from the `RiskPaths` model.  
 The `UNION_ORDER` classification has the following declaration in model code:
