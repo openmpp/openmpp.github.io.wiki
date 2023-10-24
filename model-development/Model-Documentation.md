@@ -293,7 +293,8 @@ The OpenM++ compiler supports a family of options to aid that process.
 Each member of the family targets a specific kind of missing documentation.
 When an option is set to `on`,
 the compiler will generate a warning for each occurrence of missing documentation of that kind.
-The warning includes the model code file and line where the symbol was declared.
+The warning includes the model code file and line where the symbol was declared,
+except for missing translation warnings which instead give the location of the untranslated text.
 In an IDE like Visual Studio, double-clicking on the warning in the log window
 navigates immediately to that model source code location in the IDE editor.
 
@@ -301,7 +302,7 @@ By default these options are `off`.
 Multiple options can be turned `on` at the same time.
 
 Here's an example to identify all published parameters in `RiskPaths`
-which have no descriptive note (in the default language).
+which have no descriptive note in the model's default language.
 Inserting the following line in `ompp_framework.ompp`
 ```cpp
 options missing_note_warning_published_parameter = on;
@@ -349,9 +350,8 @@ because there are no births, immigration, or deaths.
 Double-clicking the warning in an IDE navigates directly to that `NOTE` in the IDE editor.
 The associated parameter `NumberOfHosts` is declared elsewhere.
 
-The following table lists the available options, grouped by category.
-The available options target various use cases for model development, use and deployment.
-
+The following table lists the available options to emit warnings for missing symbol documentation,
+grouped by category.
 
 Option                            | Scope
 ----------------------------------|------
