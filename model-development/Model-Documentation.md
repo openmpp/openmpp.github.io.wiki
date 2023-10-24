@@ -281,6 +281,7 @@ This information can be extracted using the `dbcopy` utility,
 the `oms` application,
 or (perhaps) using user-written utility functions in a language like `R` (using `oms`).
 
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)
 
 ### Identifying missing symbol documentation
@@ -299,7 +300,8 @@ navigates immediately to that model source code location in the IDE editor.
 By default these options are `off`.
 Multiple options can be turned `on` at the same time.
 
-Here's an example using `RiskPaths`.
+Here's an example to identify all published parameters in `RiskPaths`
+which have no descriptive note (in the default language).
 Inserting the following line in `ompp_framework.ompp`
 ```cpp
 options missing_note_warning_published_parameter = on;
@@ -315,8 +317,38 @@ causes the compiler to emit warnings like:
 1>../code/Fertility.mpp(24): warning : missing note for published parameter 'UnionStatusPreg1'
 ```
 
-The following table lists the available options, grouped by category:
-The available options were chosen to target various use cases for model development, use and deployment.
+Here's an example which identifies all published symbols in `IDMM`
+which have a descriptive label or note in the default language,
+but whose translation is missing in the model's other languages.
+The source of `IDMM` was changed for this example to deliberately create missing translations.
+
+Inserting the following lines in `ompp_framework.ompp`
+```cpp
+options missing_translated_label_warning_published_any = on;
+options missing_translated_note_warning_published_any = on;
+```
+causes the compiler to emit warnings like: 
+```
+1>../code/HostCore.mpp(89): warning : missing 'FR' translated label for published symbol 'event_count'
+1>../code/HostCore.mpp(82): warning : missing 'FR' translated note for published symbol 'NumberOfHosts'
+```
+
+For missing translation warnings,
+the warning code location is the location of the label or note in the default language,
+not the location of the symbol declaration.
+So, the warning can be used to navigate to the text to be translated.
+
+The missing translated note warning above included the code location `HostCore.mpp(82)`.  
+Here's an extract of the code starting at that location (line 82):
+```cpp
+/*NOTE(NumberOfHosts,EN)
+This number does not change during the simulation
+because there are no births, immigration, or deaths.
+*/
+```
+
+The following table lists the available options, grouped by category.
+The available options target various use cases for model development, use and deployment.
 
 
 Option                            | Scope
