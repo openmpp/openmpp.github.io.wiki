@@ -319,7 +319,7 @@ causes the compiler to emit warnings like:
 
 Here's an example which identifies all published symbols in `IDMM`
 which have a descriptive label or note in the default language,
-but whose translation is missing in the model's other languages.
+but whose translation is missing in one of the model's other languages.
 The source of `IDMM` was changed for this example to deliberately create missing translations.
 
 Inserting the following lines in `ompp_framework.ompp`
@@ -336,9 +336,9 @@ causes the compiler to emit warnings like:
 For missing translation warnings,
 the warning code location is the location of the label or note in the default language,
 not the location of the symbol declaration.
-So, the warning can be used to navigate to the text to be translated.
+That's so the warning can be used to navigate to the text to be translated.
 
-The missing translated note warning above included the code location `HostCore.mpp(82)`.  
+The missing translated note warning above gave the code location `HostCore.mpp(82)`.  
 Here's an extract of the code starting at that location (line 82):
 ```cpp
 /*NOTE(NumberOfHosts,EN)
@@ -346,6 +346,7 @@ This number does not change during the simulation
 because there are no births, immigration, or deaths.
 */
 ```
+The associated parameter `NumberOfHosts` is declared elsewhere.
 
 The following table lists the available options, grouped by category.
 The available options target various use cases for model development, use and deployment.
@@ -367,9 +368,12 @@ Option                            | Scope
 &nbsp;&nbsp;missing_note_warning_published_parameter | published parameter
 &nbsp;&nbsp;missing_note_warning_published_table | published table
 &nbsp;&nbsp;missing_note_warning_published_attribute | published attribute
-**Translated Labels and Notes - Published** &nbsp;&nbsp;&nbsp;(for&nbsp;models&nbsp;with&nbsp;2+&nbsp;languages)| 
-&nbsp;&nbsp;missing_translated_label_warning_published_any | any published symbol with a label in the model's default language
-&nbsp;&nbsp;missing_translated_note_warning_published_any | any published symbol with a note in the model's default language
+**Translated Labels and Notes** | 
+&nbsp;&nbsp;missing_translated_label_warning_any | any symbol with an explicit label provided in the model's default language
+&nbsp;&nbsp;missing_translated_note_warning_any | any symbol with a note provided in the model's default language
+**Translated Labels and Notes - Published** | 
+&nbsp;&nbsp;missing_translated_label_warning_published_any | as above, but only for published symbols
+&nbsp;&nbsp;missing_translated_note_warning_published_any | as above, but only for published symbols
 
 [[back to topic contents]](#topic-contents)
 
