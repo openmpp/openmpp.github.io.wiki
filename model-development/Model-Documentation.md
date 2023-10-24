@@ -346,6 +346,7 @@ This number does not change during the simulation
 because there are no births, immigration, or deaths.
 */
 ```
+Double-clicking the warning in an IDE navigates directly to that `NOTE` in the IDE editor.
 The associated parameter `NumberOfHosts` is declared elsewhere.
 
 The following table lists the available options, grouped by category.
@@ -354,7 +355,7 @@ The available options target various use cases for model development, use and de
 
 Option                            | Scope
 ----------------------------------|------
-**Labels - Model Code** | 
+**Labels** | 
 &nbsp;&nbsp;missing_label_warning_enumeration | classification, classification level, range, partition
 &nbsp;&nbsp;missing_label_warning_parameter | parameter, parameter group
 &nbsp;&nbsp;missing_label_warning_table | table, table expression, table group
