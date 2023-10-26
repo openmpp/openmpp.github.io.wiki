@@ -30,7 +30,8 @@ type CalculateTableLayout struct {
 // CalculateLayout describes calculation to parameters or output table values.
 type CalculateLayout struct {
 	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
-	CalcId    int    // calculated expression id
+	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 1200, 2400
+	Name      string // calculated expression name, calc_name column in csv, ex.: Expr0, AVG_Expr0, RATIO_Expro0
 }
 
 // ReadLayout describes source and size of data page to read input parameter, output table values or microdata.
@@ -85,11 +86,13 @@ Example 1. Calculate two values using `modelOne` output table `salarySex`:
     {
       "Calculate": "expr1 / expr2",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2",
       "IsAggr": false
     },
     {
       "Calculate": "OM_SE(acc1)",
       "CalcId":    301,
+      "Name":      "Se_of_acc1",
       "IsAggr": true
     }
   ]
@@ -118,11 +121,13 @@ Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size
     {
       "Calculate": "expr1 / expr2",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2",
       "IsAggr": false
     },
     {
       "Calculate": "OM_SE(acc1)",
       "CalcId":    301,
+      "Name":      "Se_of_acc1",
       "IsAggr": true
     }
   ],
@@ -201,11 +206,13 @@ JSON body:
     {
       "Calculate": "expr1 / expr2",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2",
       "IsAggr": false
     },
     {
       "Calculate": "OM_AVG(acc1)",
       "CalcId":    301,
+      "Name":      "Se_of_acc1",
       "IsAggr": true
     }
   ]
@@ -214,16 +221,18 @@ JSON body:
 
 Result:
 ```
+*   Trying 127.0.0.1:4040...
+* Connected to localhost (127.0.0.1) port 4040 (#0)
 > POST /api/model/modelOne/run/Default/table/calc HTTP/1.1
 > Host: localhost:4040
 > User-Agent: curl/8.0.1
 > Accept: */*
 > Content-Type: application/json
-> Content-Length: 227
+> Content-Length: 296
 >
 < HTTP/1.1 200 OK
 < Content-Type: application/json
-< Date: Wed, 26 Jul 2023 04:54:01 GMT
+< Date: Thu, 26 Oct 2023 02:51:18 GMT
 < Transfer-Encoding: chunked
 <
 {
@@ -231,110 +240,110 @@ Result:
             "Dims": ["L", "M"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["L", "F"],
             "IsNull": false,
-            "Value": 0.016666666666666666,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "Value": 0.01639344262295082,
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["L", "all"],
             "IsNull": false,
-            "Value": 800,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "Value": 0.9987515605493134,
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "M"],
             "IsNull": false,
-            "Value": 0.019379844961240313,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "Value": 0.019011406844106467,
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "F"],
             "IsNull": false,
-            "Value": 0.03225806451612903,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "Value": 0.03125,
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "all"],
             "IsNull": false,
-            "Value": 400.5,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "Value": 0.9975093399750934,
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "M"],
             "IsNull": false,
-            "Value": 0.03759398496240601,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "Value": 0.036231884057971016,
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "F"],
             "IsNull": false,
-            "Value": 0.046875,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "Value": 0.04477611940298507,
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "all"],
             "IsNull": false,
-            "Value": 267.3333333333333,
-            "CalcId": 201,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "Value": 0.9962732919254659,
+            "CalcName": "Expr1_div_expr2",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["L", "M"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["L", "F"],
             "IsNull": false,
             "Value": 1,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["L", "all"],
             "IsNull": false,
             "Value": 800,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "M"],
             "IsNull": false,
             "Value": 1,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "F"],
             "IsNull": false,
             "Value": 2,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "all"],
             "IsNull": false,
             "Value": 801,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "M"],
             "IsNull": false,
             "Value": 2,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "F"],
             "IsNull": false,
             "Value": 3,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "all"],
             "IsNull": false,
             "Value": 802,
-            "CalcId": 301,
-            "RunDigest": "e98616d82178a6eaf8fc6026cd44b3a3"
+            "CalcName": "Se_of_acc1",
+            "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }
     ],
     "Layout": {

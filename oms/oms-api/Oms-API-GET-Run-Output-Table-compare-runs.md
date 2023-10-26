@@ -23,7 +23,7 @@ GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/sta
 Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model. It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
 ```
 :run     - (required) base model run digest, run stamp or run name
-:variant - (required) variant model run digest, run stamp or run name
+:variant - (required) variant model run(s): comma-separated list of digests, run stamps or run names
 ```
 Model run can be identified by run digest, run stamp or run name.
 It is recommended to use digest because it is uniquely identifies model run.
@@ -39,7 +39,7 @@ but if there are multiple runs with same name in database than result is undefin
 ```
 * `diff   ` differenece of values between variant and base run, e.g.: `Expr0[variant] - Expr0[base]`
 * `ratio  ` ratio of values between variant and base run, e.g.: `Expr0[variant] / Expr0[base]`
-* `percent` ratio multipled by 100
+* `percent` proportional difference multipled by 100, e.g.: `100 * (Expr0[variant] - Expr0[base]) / Expr0[base]`
 Or a list of comma-separated expressions, for example: `expr0, expr1[variant] + expr2[base]`
 ```
 :start - (optional) start "page" row number, zero-based.
@@ -61,660 +61,1811 @@ http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/exp
 
 **Example:**
 
-In output below `CalcId` contains output table expression id's: `0 <= ExprId < 1200` or id's of calculated values: `ExprId + 1200`.
-For example, id of calculated value `Expr2[variant] - Expr2[base]` is: `CalcId = 1202`
+```
+http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/percent/variant/Default-4,Sub-values_4
+```
 
 ```
-curl http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/ratio/variant/Default-4
-
-[{
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 50,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 60,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 51.599999999999994,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 62,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 2,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 53.2,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 64,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 3,
-        "CalcId": 0,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 0,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 800,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 2,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 801,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 2,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 3,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 802,
-        "CalcId": 1,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 50,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 61,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 801,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 52.599999999999994,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 64,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 803,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 55.2,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 67,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 805,
-        "CalcId": 2,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 0,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 60,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 800,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 51.599999999999994,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 124,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 1602,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 106.4,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 192,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 2406,
-        "CalcId": 3,
-        "RunDigest": "ca663651953bae94d0afdf71edba4c91"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 50,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 60,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 1201,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 51.599999999999994,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 62,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 1202,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 53.2,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 64,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 1203,
-        "CalcId": 0,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 6,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 10,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 3206,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 10,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 14,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 3210,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 14,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 18,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 3214,
-        "CalcId": 1,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 51.5,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 62.5,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 2002.5,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 54.099999999999994,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 65.5,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 2004.5,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 56.7,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 68.5,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 2006.5,
-        "CalcId": 2,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 75,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 150,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 963601.5,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 129,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 217,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 965605,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 186.2,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 288,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 967610.5,
-        "CalcId": 3,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 1201,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 601,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 1,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 401,
-        "CalcId": 1200,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": true,
-        "Value": 0,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 10,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 4.0075,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 10,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 7,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 4.007490636704119,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 7,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 6,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 4.007481296758105,
-        "CalcId": 1201,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": false,
-        "Value": 1.03,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 1.0245901639344261,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 2.5,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 1.0285171102661597,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 1.0234375,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 2.49626400996264,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 1.0271739130434783,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 1.0223880597014925,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 2.4925465838509315,
-        "CalcId": 1202,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "M"],
-        "IsNull": true,
-        "Value": 0,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "F"],
-        "IsNull": false,
-        "Value": 2.5,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["L", "all"],
-        "IsNull": false,
-        "Value": 1204.501875,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "M"],
-        "IsNull": false,
-        "Value": 2.5000000000000004,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "F"],
-        "IsNull": false,
-        "Value": 1.75,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["M", "all"],
-        "IsNull": false,
-        "Value": 602.7496878901374,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "M"],
-        "IsNull": false,
-        "Value": 1.7499999999999998,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "F"],
-        "IsNull": false,
-        "Value": 1.5,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }, {
-        "Dims": ["H", "all"],
-        "IsNull": false,
-        "Value": 402.1656275976725,
-        "CalcId": 1203,
-        "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
-    }
+[
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 50,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 60,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 1,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 51.599999999999994,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 62,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 2,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 53.2,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 64,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 3,
+    "CalcName": "expr0",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 1,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 800,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 1,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 2,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 801,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 2,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 3,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 802,
+    "CalcName": "expr1",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 50,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 61,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 801,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 52.599999999999994,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 64,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 803,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 55.2,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 67,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 805,
+    "CalcName": "expr2",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 60,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 800,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 51.599999999999994,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 124,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 1602,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 106.4,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 192,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 2406,
+    "CalcName": "expr3",
+    "RunDigest": "ca663651953bae94d0afdf71edba4c91"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 50,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 60,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 1201,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 51.599999999999994,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 62,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 1202,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 53.2,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 64,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 1203,
+    "CalcName": "expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 6,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 10,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 3206,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 10,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 14,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 3210,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 14,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 18,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 3214,
+    "CalcName": "expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 51.5,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 62.5,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 2002.5,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 54.099999999999994,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 65.5,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 2004.5,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 56.7,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 68.5,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 2006.5,
+    "CalcName": "expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 75,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 150,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 963601.5,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 129,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 217,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 965605,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 186.2,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 288,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 967610.5,
+    "CalcName": "expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 120000,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 60000,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 40000,
+    "CalcName": "percent_expr0",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 900,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 300.75,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 900,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 600,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 300.749063670412,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 600,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 500,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 300.74812967581045,
+    "CalcName": "percent_expr1",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 3,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 2.459016393442623,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 150,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 2.8517110266159698,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 2.34375,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 149.626400996264,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 2.717391304347826,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 2.2388059701492535,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 149.25465838509317,
+    "CalcName": "percent_expr2",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 150,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 120350.1875,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 150.00000000000003,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 75,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 60174.968789013736,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 74.99999999999999,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 50,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 40116.56275976725,
+    "CalcName": "percent_expr3",
+    "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 50,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 60,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 1201,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 51.599999999999994,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 62,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 1202,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 53.2,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 64,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 1203,
+    "CalcName": "expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 6,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 10,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 3206,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 10,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 14,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 3210,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 14,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 18,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 3214,
+    "CalcName": "expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 51.5,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 62.5,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 2002.5,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 54.099999999999994,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 65.5,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 2004.5,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 56.7,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 68.5,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 2006.5,
+    "CalcName": "expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 75,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 150,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 963601.5,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 129,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 217,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 965605,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 186.2,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 288,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 967610.5,
+    "CalcName": "expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 120000,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 60000,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 40000,
+    "CalcName": "percent_expr0",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 900,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 300.75,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 900,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 600,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 300.749063670412,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 600,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 500,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 300.74812967581045,
+    "CalcName": "percent_expr1",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 3,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 2.459016393442623,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 150,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 2.8517110266159698,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 2.34375,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 149.626400996264,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 2.717391304347826,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 2.2388059701492535,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 149.25465838509317,
+    "CalcName": "percent_expr2",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "M"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 150,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "L",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 120350.1875,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 150.00000000000003,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 75,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "M",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 60174.968789013736,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "M"
+    ],
+    "IsNull": false,
+    "Value": 74.99999999999999,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "F"
+    ],
+    "IsNull": false,
+    "Value": 50,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  },
+  {
+    "Dims": [
+      "H",
+      "all"
+    ],
+    "IsNull": false,
+    "Value": 40116.56275976725,
+    "CalcName": "percent_expr3",
+    "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
+  }
 ]
 ```

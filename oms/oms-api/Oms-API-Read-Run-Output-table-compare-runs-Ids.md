@@ -38,7 +38,8 @@ type CalculateTableLayout struct {
 // CalculateLayout describes calculation to parameters or output table values.
 type CalculateLayout struct {
 	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
-	CalcId    int    // calculated expression id
+	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 1200, 2400
+	Name      string // calculated expression name, calc_name column in csv, ex.: Expr0, AVG_Expr0, RATIO_Expro0
 }
 
 // ReadLayout describes source and size of data page to read input parameter, output table values or microdata.
@@ -92,11 +93,13 @@ Example 1. For `modelOne` output table `salarySex`:
     {
       "Calculate": "expr0",
       "CalcId":    0,
+      "Name":      "expr0",
       "IsAggr": false
     },
     {
       "Calculate": "expr0[variant] - expr0[base]",
       "CalcId":    1200,
+      "Name":      "Diff_of_expr0",
       "IsAggr": false
     }
   ],
@@ -127,11 +130,13 @@ Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size
     {
       "Calculate": "expr0",
       "CalcId":    0,
+      "Name":      "expr0",
       "IsAggr": false
     },
     {
       "Calculate": "expr0[variant] - expr0[base]",
       "CalcId":    1200,
+      "Name":      "Diff_of_expr0",
       "IsAggr": false
     }
   ],
@@ -208,11 +213,13 @@ JSON body (test.json):
     {
       "Calculate": "expr0",
       "CalcId":    0,
+      "Name":      "expr0",
       "IsAggr": false
     },
     {
       "Calculate": "expr0[variant] - expr0[base]",
       "CalcId":    1200,
+      "Name":      "Diff_of_expr0",
       "IsAggr": false
     }
   ],
@@ -225,18 +232,16 @@ JSON body (test.json):
 
 Result:
 ```
-*   Trying 127.0.0.1:4040...
-* Connected to localhost (127.0.0.1) port 4040 (#0)
 > POST /api/model/modelOne/run/Default/table/compare-id HTTP/1.1
 > Host: localhost:4040
 > User-Agent: curl/8.0.1
 > Accept: */*
 > Content-Type: application/json
-> Content-Length: 301
+> Content-Length: 363
 >
 < HTTP/1.1 200 OK
 < Content-Type: application/json
-< Date: Wed, 27 Sep 2023 02:46:41 GMT
+< Date: Thu, 26 Oct 2023 02:55:09 GMT
 < Transfer-Encoding: chunked
 <
 {

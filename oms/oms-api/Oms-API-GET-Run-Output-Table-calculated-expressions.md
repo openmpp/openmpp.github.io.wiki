@@ -74,62 +74,23 @@ http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/calc/cv
 http://localhost:4040/api/model/modelOne/run/Default-4/table/salarySex/calc/OM_AVG(acc0),2*SQRT(OM_SUM(acc1)-OM_SD(acc0))
 ```
 
-**Return example:**
+**Example:**
 
-`CalcId` contains output table expression id's: `0 <= ExprId < 1200` or id's of calculated values: `ExprId + 1200`.
-For example, id of calculated value `SE(Expr2)` is: `CalcId = 1202`
+```
+http://localhost:4040/api/model/RiskPaths/run/RiskPaths_Default_4/table/T04_FertilityRatesByAgeGroup/calc/se
+```
 
 ```
 [
   {
     "Dims": [
-      "[40,∞)",
-      "US_FIRST_UNION_PERIOD2"
-    ],
-    "IsNull": false,
-    "Value": 0,
-    "CalcId": 0,
-    "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
-  },
-  {
-    "Dims": [
-      "[40,∞)",
-      "US_AFTER_FIRST_UNION"
-    ],
-    "IsNull": false,
-    "Value": 0,
-    "CalcId": 0,
-    "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
-  },
-  {
-    "Dims": [
-      "[40,∞)",
-      "US_SECOND_UNION"
-    ],
-    "IsNull": false,
-    "Value": 0,
-    "CalcId": 0,
-    "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
-  },
-  {
-    "Dims": [
-      "[40,∞)",
-      "US_AFTER_SECOND_UNION"
-    ],
-    "IsNull": false,
-    "Value": 0,
-    "CalcId": 0,
-    "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
-  },
-  {
-    "Dims": [
       "(-∞,15)",
       "US_NEVER_IN_UNION"
     ],
-    "IsNull": true,
+    "IsNull": false,
     "Value": 0,
-    "CalcId": 1200,
-    "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
   },
   {
     "Dims": [
@@ -138,8 +99,8 @@ For example, id of calculated value `SE(Expr2)` is: `CalcId = 1202`
     ],
     "IsNull": true,
     "Value": 0,
-    "CalcId": 1200,
-    "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
   },
   {
     "Dims": [
@@ -148,8 +109,8 @@ For example, id of calculated value `SE(Expr2)` is: `CalcId = 1202`
     ],
     "IsNull": true,
     "Value": 0,
-    "CalcId": 1200,
-    "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
   },
   {
     "Dims": [
@@ -158,8 +119,1408 @@ For example, id of calculated value `SE(Expr2)` is: `CalcId = 1202`
     ],
     "IsNull": true,
     "Value": 0,
-    "CalcId": 1200,
-    "RunDigest": "3fc58673797ea1a7ebc4329c35c7676c"
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "(-∞,15)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "(-∞,15)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.01831399787736417,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.31524674743336684,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.05375412945398035,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.7131296479419359,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.27913884088946966,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.03403061129977049,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.6313567713962284,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.054454055397003744,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.8142261153929924,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.22599976710820624,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.02252894224790954,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.552801004995511,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.053909930664369304,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.8095822302661376,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.19515570806104682,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.04149012389398613,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.5994579474940404,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.041598506770988926,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.6024591444120154,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.18708044915078834,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.020349606948328054,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 1.0090672465971064,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.03146736899461647,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.4621989244428227,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.1378516298224034,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.022982490984116696,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.3622228137167969,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.057202677626031914,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.041649739660050096,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.549536875782365,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.1100888012811952,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.04683269746871016,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.33029219738801313,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.022147682759750396,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.24011920351426697,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.07322050511146887,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.3916092867847636,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.011848889031140083,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.13186273037645685,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.08309987275700664,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.022104741738314906,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.27986398799940426,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.11444275060810742,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.017525081049451968,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.1577477795548111,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.05727119253571546,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.16945519905993123,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "(-∞,15)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "(-∞,15)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "(-∞,15)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "(-∞,15)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "(-∞,15)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "(-∞,15)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.000973984611518573,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.024860412545759547,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[15,17.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.0021489962375885207,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.016185741408360488,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.04582070104311915,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.025795347742306313,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.7869023105120465,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[17.5,20)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.004127288570814012,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.02043658375123932,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.041408824916237076,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.012711616731356437,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.17542003779519497,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[20,22.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.003881467816107038,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.016193285699936572,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.026391425572356776,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.024820325593176193,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.3528132665325038,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[22.5,25)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": true,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.0036557290231329803,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.01959960089317563,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.02072720867372254,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.03151338138462493,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.5935067944778238,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[25,27.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.005196619763242931,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.011665634117207072,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.01945905164366974,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.029555729394609345,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.10422127860974977,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[27.5,30)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.02670576575482527,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.004163546631457847,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.07776769082434758,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.00807157824867373,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.04520648331822375,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.23240410935784928,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[30,32.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.002133413207162846,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.0522818322110285,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.01949087594847643,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.4087021371108991,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[32.5,35)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.004685194405920375,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.03917868926846236,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.012717967350323902,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.012339858333394415,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.14037654439621916,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[35,37.5)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.05343598681843709,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.003295964388970783,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0.019743934009037976,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0.01043050794857122,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0.11795500304906231,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[37.5,40)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_NEVER_IN_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_FIRST_UNION_PERIOD1"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_FIRST_UNION_PERIOD2"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_AFTER_FIRST_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
+  },
+  {
+    "Dims": [
+      "[40,∞)",
+      "US_AFTER_SECOND_UNION"
+    ],
+    "IsNull": false,
+    "Value": 0,
+    "CalcName": "OM_SE_Expr0",
+    "RunDigest": "b794d3399099035740e117378c523feb"
   }
 ]
 ```

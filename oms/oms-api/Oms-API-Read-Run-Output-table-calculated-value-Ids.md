@@ -30,7 +30,8 @@ type CalculateTableLayout struct {
 // CalculateLayout describes calculation to parameters or output table values.
 type CalculateLayout struct {
 	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
-	CalcId    int    // calculated expression id
+	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 1200, 2400
+	Name      string // calculated expression name, calc_name column in csv, ex.: Expr0, AVG_Expr0, RATIO_Expro0
 }
 
 // ReadLayout describes source and size of data page to read input parameter, output table values or microdata.
@@ -84,11 +85,13 @@ Example 1. Calculate two values using `modelOne` output table `salarySex`:
     {
       "Calculate": "expr1 / expr2",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2",
       "IsAggr": false
     },
     {
       "Calculate": "OM_SE(acc1)",
       "CalcId":    301,
+      "Name":      "Se_of_acc1",
       "IsAggr": true
     }
   ]
@@ -117,11 +120,13 @@ Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size
     {
       "Calculate": "expr1 / expr2",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2",
       "IsAggr": false
     },
     {
       "Calculate": "OM_SE(acc1)",
       "CalcId":    301,
+      "Name":      "Se_of_acc1",
       "IsAggr": true
     }
   ],
@@ -175,7 +180,6 @@ IN_AUTO - automatically choose most suitable: = or != or IN or BETWEEN
 ```
 
 Order by specified by one-based column(s) index(es) in result. Columns always contain enum id's, not enum codes and therefore result ordered by id's
-Order by specified by one-based column(s) index(es) in result. Columns always contain enum id's, not enum codes and therefore result ordered by id's.
 First two columns are `run_id, calc_id`:
 ```
   SELECT run_id, CalcId AS calc_id, dim0, dim1, ..., calc_value FROM .... ORDER BY 1, 2,...
@@ -191,11 +195,13 @@ JSON body:
     {
       "Calculate": "expr1 / expr2",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2",
       "IsAggr": false
     },
     {
       "Calculate": "OM_AVG(acc1)",
       "CalcId":    301,
+      "Name":      "Se_of_acc1",
       "IsAggr": true
     }
   ]
@@ -209,12 +215,12 @@ Result:
 > User-Agent: curl/8.0.1
 > Accept: */*
 > Content-Type: application/json
-> Content-Length: 227
+> Content-Length: 296
 >
 < HTTP/1.1 200 OK
 < Content-Type: application/json
-< Date: Wed, 26 Jul 2023 05:05:30 GMT
-< Content-Length: 1461
+< Date: Thu, 26 Oct 2023 02:52:01 GMT
+< Content-Length: 1489
 <
 {
     "Page": [{
@@ -226,49 +232,49 @@ Result:
         }, {
             "DimIds": [100, 1],
             "IsNull": false,
-            "Value": 0.016666666666666666,
+            "Value": 0.01639344262295082,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [100, 800],
             "IsNull": false,
-            "Value": 800,
+            "Value": 0.9987515605493134,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [200, 0],
             "IsNull": false,
-            "Value": 0.019379844961240313,
+            "Value": 0.019011406844106467,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [200, 1],
             "IsNull": false,
-            "Value": 0.03225806451612903,
+            "Value": 0.03125,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [200, 800],
             "IsNull": false,
-            "Value": 400.5,
+            "Value": 0.9975093399750934,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [300, 0],
             "IsNull": false,
-            "Value": 0.03759398496240601,
+            "Value": 0.036231884057971016,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [300, 1],
             "IsNull": false,
-            "Value": 0.046875,
+            "Value": 0.04477611940298507,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [300, 800],
             "IsNull": false,
-            "Value": 267.3333333333333,
+            "Value": 0.9962732919254659,
             "CalcId": 201,
             "RunId": 201
         }, {
