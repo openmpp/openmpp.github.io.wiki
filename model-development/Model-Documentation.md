@@ -205,6 +205,62 @@ Here's the French translation for the labels of the table in the previous exampl
 //LABEL( T01_LifeExpectancy.expression_dimension, FR ) Quantités
 ```
 
+A `//LABEL` can also use an
+[explicit short name](external-names#explicit-name)
+(if one was provided)
+to identify what's being labelled.
+
+The following example adapts a `RiskPaths` table declaration by supplying an explicit name for
+the table dimensions (only one in this table)
+and for each of the two table expressions.
+```cpp
+table Person TotalPopulationByYear //EN Life table
+{
+   //EN Curtate age
+   age => integer_age +
+   *
+   {
+      pop => unit,   //EN Population start of year
+      py => duration() //EN Average population in year
+   } //EN Quantity
+};
+//LABEL(TotalPopulationByYear,FR) Tableau de vie
+//LABEL(TotalPopulationByYear.expression_dimension,FR) Quantité
+```
+The following `//LABEL` statements provide a French language label
+for the table dimensions and expressions using their explicit names.
+```cpp
+//LABEL(TotalPopulationByYear.age,FR) Âge intègre
+//LABEL(TotalPopulationByYear.pop,FR) Population au début de l'année
+//LABEL(TotalPopulationByYear.py,FR) Population moyenne pendant l'année
+```
+
+Here's another example showing `//LABEL` comments with
+[explicit short name](external-names#explicit-name)
+to provide the translation for the dimensions
+of the parameter `UnionDurationBaseline` in `RiskPaths`
+```cpp
+   double UnionDurationBaseline
+      union_order => [UNION_ORDER]      //EN Union order
+      union_dur   => [UNION_DURATION];  //EN Union duration
+   //LABEL(UnionDurationBaseline.union_order,FR) Ordre d'union
+   //LABEL(UnionDurationBaseline.union_dur,FR) Durée d'union
+```
+
+Here's an example showing `//LABEL` comments with
+[explicit short name](external-names#explicit-name)
+to provide the translation for the levels (enumerators)
+of classification `UnionDurationBaseline` in `RiskPaths`.
+```cpp
+classification UNION_ORDER 		//EN Union order
+{
+   first => UO_FIRST,  //EN First union 				
+   second => UO_SECOND //EN Second union 				
+};
+//LABEL(UNION_ORDER.first,FR) Première
+//LABEL(UNION_ORDER.second,FR) Deuxième
+```
+
 See the subtopic
 [identifying missing symbol documentation](#identifying-missing-symbol-documentation)
 in this topic for functionality to help identify missing labels or translations.

@@ -1216,7 +1216,7 @@ For reference, here is an extract of a model run `.ini` file with all event trac
 ; attributes
 ;
 ; ShowAttributes = no                 ; default: no
-; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty no attributes
+; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty all attributes
 ; MinimumAttribute = 1                ; double value, default: -inf
 ; MaximumAttribute = 1                ; double value, default: +inf
 ```

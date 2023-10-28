@@ -18,8 +18,8 @@ These names are used in `csv` files produced by `dbcopy` and in downloads from t
 
 Each dimension of a parameter or table, each expression of a table,
 and each enumerator of a classification has an associated *external name*.
-The OpenM++ compiler provides a *default name* for each *external name*,
-which can be overridden by an *explicit name* or a *heuristic name*.
+The OpenM++ compiler provides a *default name* for each *external name*.
+The *default name* can be overridden by an *explicit name* or a *heuristic name*.
 
 The default name for a parameter dimension has the form `ParameterName.DimN`,
 where `N` is `{0,1,...,rank-1}`,
@@ -28,11 +28,12 @@ and `rank` is the number of parameter dimensions.
 The default name for a table dimension has the form `TableName.DimN`,
 where `N` is `{0,1,...,rank-1}`,
 and `rank` is the number of classificatory dimensions in the table,
-i.e. the number of dimensions not counting the expression dimension.
+i.e. the number of dimensions not counting the expression 'dimension'.
 Because `rank` excludes the expression dimension of a table,
 the expression dimension is skipped over in the numbering of a table dimension default name.  
-*Note:* The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE` comments,
-which count the expression dimension of the table in the numbering scheme.
+**Note:** The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE` documentation comments.
+For compatibility with Modgen models,
+documentation comments count the expression dimension of the table in the numbering scheme.
 For more on labels and notes, see 
 [symbol labels](model-documentation#symbol-labels).
 
