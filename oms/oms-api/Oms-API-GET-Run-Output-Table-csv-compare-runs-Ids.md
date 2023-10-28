@@ -22,7 +22,7 @@ GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv
 Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model. It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
 ```
 :run     - (required) base model run digest, run stamp or run name
-:variant - (required) variant model run digest, run stamp or run name
+:variant - (required) variant model run(s): comma-separated list of digests, run stamps or run names
 ```
 Model run can be identified by run digest, run stamp or run name.
 It is recommended to use digest because it is uniquely identifies model run.
@@ -36,6 +36,10 @@ but if there are multiple runs with same name in database than result is undefin
 ```
 :compare - (required) comparison to calculate
 ```
+* `diff   ` differenece of values between variant and base run, e.g.: `Expr0[variant] - Expr0[base]`
+* `ratio  ` ratio of values between variant and base run, e.g.: `Expr0[variant] / Expr0[base]`
+* `percent` proportional difference multipled by 100, e.g.: `100 * (Expr0[variant] - Expr0[base]) / Expr0[base]`
+Or a list of comma-separated expressions, for example: `expr0, expr1[variant] + expr2[base]`
 
 **Call examples:**
 ```
@@ -56,8 +60,10 @@ In output below `CalcId` contains output table expression id's: `0 <= ExprId < 1
 For example, id of calculated value `Expr2[variant] - Expr2[base]` is: `CalcId = 1202`
 
 ```
-curl http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/ratio/variant/Default-4/csv-id
+curl http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/ratio/variant/Default-4,Sub-values_4/csv-id
+```
 
+```
 run_id,calc_id,dim0,dim1,calc_value
 201,0,100,0,50
 201,0,100,1,60
@@ -167,4 +173,76 @@ run_id,calc_id,dim0,dim1,calc_value
 202,1203,300,0,1.75
 202,1203,300,1,1.5
 202,1203,300,800,402.165627597672
+208,0,100,0,50
+208,0,100,1,60
+208,0,100,800,1201
+208,0,200,0,51.6
+208,0,200,1,62
+208,0,200,800,1202
+208,0,300,0,53.2
+208,0,300,1,64
+208,0,300,800,1203
+208,1,100,0,6
+208,1,100,1,10
+208,1,100,800,3206
+208,1,200,0,10
+208,1,200,1,14
+208,1,200,800,3210
+208,1,300,0,14
+208,1,300,1,18
+208,1,300,800,3214
+208,2,100,0,51.5
+208,2,100,1,62.5
+208,2,100,800,2002.5
+208,2,200,0,54.1
+208,2,200,1,65.5
+208,2,200,800,2004.5
+208,2,300,0,56.7
+208,2,300,1,68.5
+208,2,300,800,2006.5
+208,3,100,0,75
+208,3,100,1,150
+208,3,100,800,963601.5
+208,3,200,0,129
+208,3,200,1,217
+208,3,200,800,965605
+208,3,300,0,186.2
+208,3,300,1,288
+208,3,300,800,967610.5
+208,1200,100,0,1
+208,1200,100,1,1
+208,1200,100,800,1201
+208,1200,200,0,1
+208,1200,200,1,1
+208,1200,200,800,601
+208,1200,300,0,1
+208,1200,300,1,1
+208,1200,300,800,401
+208,1201,100,0,null
+208,1201,100,1,10
+208,1201,100,800,4.0075
+208,1201,200,0,10
+208,1201,200,1,7
+208,1201,200,800,4.00749063670412
+208,1201,300,0,7
+208,1201,300,1,6
+208,1201,300,800,4.0074812967581
+208,1202,100,0,1.03
+208,1202,100,1,1.02459016393443
+208,1202,100,800,2.5
+208,1202,200,0,1.02851711026616
+208,1202,200,1,1.0234375
+208,1202,200,800,2.49626400996264
+208,1202,300,0,1.02717391304348
+208,1202,300,1,1.02238805970149
+208,1202,300,800,2.49254658385093
+208,1203,100,0,null
+208,1203,100,1,2.5
+208,1203,100,800,1204.501875
+208,1203,200,0,2.5
+208,1203,200,1,1.75
+208,1203,200,800,602.749687890137
+208,1203,300,0,1.75
+208,1203,300,1,1.5
+208,1203,300,800,402.165627597672
 ```

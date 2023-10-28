@@ -38,7 +38,8 @@ type CalculateTableLayout struct {
 // CalculateLayout describes calculation to parameters or output table values.
 type CalculateLayout struct {
 	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
-	CalcId    int    // calculated expression id
+	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 1200, 2400
+	Name      string // calculated expression name, calc_name column in csv, ex.: Expr0, AVG_Expr0, RATIO_Expro0
 }
 
 // ReadLayout describes source and size of data page to read input parameter, output table values or microdata.
@@ -92,11 +93,13 @@ Example 1. For `modelOne` output table `salarySex`:
     {
       "Calculate": "expr0",
       "CalcId":    0,
+      "Name":      "expr0",
       "IsAggr": false
     },
     {
       "Calculate": "expr0[variant] - expr0[base]",
       "CalcId":    1200,
+      "Name":      "Diff_of_expr0",
       "IsAggr": false
     }
   ],
@@ -127,11 +130,13 @@ Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size
     {
       "Calculate": "expr0",
       "CalcId":    0,
+      "Name":      "expr0",
       "IsAggr": false
     },
     {
       "Calculate": "expr0[variant] - expr0[base]",
       "CalcId":    1200,
+      "Name":      "Diff_of_expr0",
       "IsAggr": false
     }
   ],
@@ -217,11 +222,13 @@ JSON body (test.json):
     {
       "Calculate": "expr0",
       "CalcId":    0,
+      "Name":      "expr0",
       "IsAggr": false
     },
     {
       "Calculate": "expr0[variant] - expr0[base]",
       "CalcId":    1200,
+      "Name":      "Diff_of_expr0",
       "IsAggr": false
     }
   ],
@@ -234,18 +241,16 @@ JSON body (test.json):
 
 Result:
 ```
-*   Trying 127.0.0.1:4040...
-* Connected to localhost (127.0.0.1) port 4040 (#0)
 > POST /api/model/modelOne/run/Default/table/compare HTTP/1.1
 > Host: localhost:4040
 > User-Agent: curl/8.0.1
 > Accept: */*
 > Content-Type: application/json
-> Content-Length: 301
+> Content-Length: 363
 >
 < HTTP/1.1 200 OK
 < Content-Type: application/json
-< Date: Wed, 27 Sep 2023 02:24:32 GMT
+< Date: Thu, 26 Oct 2023 02:53:46 GMT
 < Transfer-Encoding: chunked
 <
 {
@@ -253,271 +258,271 @@ Result:
             "Dims": ["L", "M"],
             "IsNull": false,
             "Value": 50,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["L", "F"],
             "IsNull": false,
             "Value": 60,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["L", "all"],
             "IsNull": false,
             "Value": 1,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "M"],
             "IsNull": false,
             "Value": 51.599999999999994,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "F"],
             "IsNull": false,
             "Value": 62,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["M", "all"],
             "IsNull": false,
             "Value": 2,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "M"],
             "IsNull": false,
             "Value": 53.2,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "F"],
             "IsNull": false,
             "Value": 64,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["H", "all"],
             "IsNull": false,
             "Value": 3,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "ca663651953bae94d0afdf71edba4c91"
         }, {
             "Dims": ["L", "M"],
             "IsNull": false,
             "Value": 50,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["L", "F"],
             "IsNull": false,
             "Value": 60,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["L", "all"],
             "IsNull": false,
             "Value": 1201,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["M", "M"],
             "IsNull": false,
             "Value": 51.599999999999994,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["M", "F"],
             "IsNull": false,
             "Value": 62,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["M", "all"],
             "IsNull": false,
             "Value": 1202,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["H", "M"],
             "IsNull": false,
             "Value": 53.2,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["H", "F"],
             "IsNull": false,
             "Value": 64,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["H", "all"],
             "IsNull": false,
             "Value": 1203,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["L", "M"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["L", "F"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["L", "all"],
             "IsNull": false,
             "Value": 1200,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["M", "M"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["M", "F"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["M", "all"],
             "IsNull": false,
             "Value": 1200,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["H", "M"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["H", "F"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["H", "all"],
             "IsNull": false,
             "Value": 1200,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
         }, {
             "Dims": ["L", "M"],
             "IsNull": false,
             "Value": 225.6,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["L", "F"],
             "IsNull": false,
             "Value": 272,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["L", "all"],
             "IsNull": false,
             "Value": 1,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["M", "M"],
             "IsNull": false,
             "Value": 232,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["M", "F"],
             "IsNull": false,
             "Value": 280,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["M", "all"],
             "IsNull": false,
             "Value": 2,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["H", "M"],
             "IsNull": false,
             "Value": 238.39999999999998,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["H", "F"],
             "IsNull": false,
             "Value": 288,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["H", "all"],
             "IsNull": false,
             "Value": 3,
-            "CalcId": 0,
+            "CalcName": "expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["L", "M"],
             "IsNull": false,
             "Value": 175.6,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["L", "F"],
             "IsNull": false,
             "Value": 212,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["L", "all"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["M", "M"],
             "IsNull": false,
             "Value": 180.4,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["M", "F"],
             "IsNull": false,
             "Value": 218,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["M", "all"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["H", "M"],
             "IsNull": false,
             "Value": 185.2,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["H", "F"],
             "IsNull": false,
             "Value": 224,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }, {
             "Dims": ["H", "all"],
             "IsNull": false,
             "Value": 0,
-            "CalcId": 1200,
+            "CalcName": "Diff_of_expr0",
             "RunDigest": "9a1121a0392aa3eddd0932d269838e2d"
         }
     ],
