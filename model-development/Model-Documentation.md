@@ -105,7 +105,25 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 
 #### Symbol labels
 
-##### Symbol labels - introduction
+This section is organized as follows:
+
+* [Symbol labels - introduction](#symbol-labels---introduction)
+* [Symbol labels - using inline comments](#symbol-labels---introduction)
+* [Introduction](#symbol-labels---introduction)
+* [Introduction](#symbol-labels---introduction)
+* [Introduction](#symbol-labels---introduction)
+
+
+
+
+https://github.com/openmpp/openmpp.github.io/wiki/model-documentation#symbol-labels-using-inline-comments
+symbol-labels---introduction
+
+https://github.com/openmpp/openmpp.github.io/wiki/model-documentation#symbol-labels---introduction
+* [Identifying missing symbol documentation](#identifying-missing-symbol-documentation) Describes options to identify missing symbol documentation
+
+
+##### Symbol labels: introduction
 
 Labels for model symbols play an important role in the UI for a model,
 providing comprehensible human-language text for  
@@ -131,7 +149,7 @@ See the subtopic
 in this topic for functionality to help identify missing labels or translations.
 This can be helpful when publishing a model for external users.
 
-##### Symbol labels using inline comments
+##### Symbol labels: using inline comments
 
 Model symbols are declared in syntactic islands in model code.
 A model symbol can have a _label_ for each human language
@@ -154,7 +172,7 @@ In this example, a label is provided for the symbol `unions` by a comment
 on the line immediately preceding the symbol declaration.
 It can also be provided on the same line as the declaration by placing the trailing `//` comment there.
 
-##### Symbol labels with `//LABEL`
+##### Symbol labels: using `//LABEL`
 
 A symbol label can also be provided in a `LABEL` comment in model code.
 This is particularly useful for models which support more than one language.  
@@ -243,7 +261,7 @@ whereas OpenM++ does not.
 OpenM++ has other mechanisms to identify missing or mistyped labels described
 [below](#identifying-missing-symbol-documentation).
 
-##### Symbol labels with `//LABEL` and explicit short names
+##### Symbol labels: using `//LABEL` and explicit short names
 
 A symbol label can also be provide
 A `//LABEL` can also use an
