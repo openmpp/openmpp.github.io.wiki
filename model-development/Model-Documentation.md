@@ -105,6 +105,18 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 
 #### Symbol labels
 
+Labels for model symbols play an important role in the UI for a model,
+providing comprehensible human-language text for  
+* parameters,
+* parameter dimensions,
+* enumerations (classifications, ranges, partitions),
+* enumerators of enumerations,
+* tables,
+* table dimensions,
+* table expressions,
+* parameter groups (parameter hierarchy)
+* table groups (table hierarchy).
+
 Model symbols are declared in syntactic islands in model code.
 A model symbol can have a _label_ for each human language
 declared in the `languages` statement.
