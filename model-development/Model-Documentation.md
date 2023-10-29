@@ -108,9 +108,9 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 This section is organized into the following sub-sections:
 
 * [Symbol labels: introduction](#symbol-labels-introduction)
-* [Symbol labels: using inline comments](##symbol-labels-using-inline-comments)
-* [Symbol labels: using `//LABEL`](##symbol-labels-using-label)
-* [Symbol labels: using `//LABEL` and explicit short names](##symbol-labels-using-label-and-explicit-short-names)
+* [Symbol labels: using inline comments](#symbol-labels-using-inline-comments)
+* [Symbol labels: using `//LABEL`](#symbol-labels-using-label)
+* [Symbol labels: using `//LABEL` and explicit short names](#symbol-labels-using-label-and-explicit-short-names)
 
 ##### Symbol labels: introduction
 
