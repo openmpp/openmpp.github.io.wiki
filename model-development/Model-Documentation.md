@@ -417,7 +417,7 @@ can often co-exist in a `NOTE` comment without interfering.
 
 When a model is built,
 model labels and notes for selected symbols are published to the database,
-for all human language languages in the model.
+for all human languages declared in the model.
 Labels and notes for model symbols which are not available to the end user when the model is run are not published.
 This includes parameters and tables suppressed from the model at build time
 and associated classifications, ranges, and partitions not used by other published symbols.
@@ -426,7 +426,7 @@ Information on attributes is published only if the model was built with microdat
 Labels are used extensively in the OpenM++ UI, for example to label parameter and table names,
 dimensions,
 and the names of classification levels.
-Notes for parameters and tables are immediately available in the UI in contest by clicking the information icon.
+Notes for parameters and tables are immediately available in the UI in context by clicking the information icon.
 These notes are rendered in the UI using markdown indicators in the note text.
 
 Label and note information for published symbols are in the model database and can be accessed outside of the model.
@@ -505,6 +505,14 @@ The associated parameter `NumberOfHosts` is declared elsewhere.
 
 The following table lists the available options to emit warnings for missing symbol documentation,
 grouped by category.
+The Scope column shows what produces a warning for the given option.
+For example, the `missing_label_parameter` option produces a warning for
+a missing label for a parameter or for a parameter group.
+It does not produce a missing label warning for a parameter dimension.
+That's because the default label for a parameter dimension
+is copied from the label of the enumeration for the dimension,
+and is usually sufficient.
+The scope of each option is deliberately restricted to produce useful actionable warnings.
 
 Option                            | Scope
 ----------------------------------|------
