@@ -154,6 +154,7 @@ in this topic for functionality to help identify missing labels or translations.
 This can be helpful when publishing a model for external users.
 
 [[back to symbol labels]](#symbol-labels)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 ##### Symbol labels: inline with declaration, e.g. `//EN`
@@ -205,6 +206,7 @@ the trailing closing `}` of the expression dimension,
 after all expressions.
 
 [[back to symbol labels]](#symbol-labels)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 ##### Symbol labels: `//LABEL`
@@ -228,14 +230,14 @@ and the French language version of the label is provided elsewhere using `//LABE
 To be recognized as a human-language label,
 there must be no white space between `//` and `LABEL`.
 Subsequent white space is optional.
-The arguments to `//LABEL' are the symbol name and the language code,
+The arguments to `//LABEL` are the symbol name and the language code,
 which to be recognized must be one of those declared in the 
 [`languages` statement](#the-languages-statement).
 
-OpenM++ silently ignores unrecognized symbol names and language codes in `//LABEL` comments.
+OpenM++ silently ignores unrecognized symbol names and language codes in `//LABEL` comments.  
 *Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or language as an error.
-OpenM++ has other mechanisms to help model devs identify missing or mistyped labels which is described
-[below](#identifying-missing-symbol-documentation).
+Note that OpenM++ has other mechanisms to help model devs identify missing or mistyped labels described
+[here](#identifying-missing-symbol-documentation).
 
 [[back to symbol labels]](#symbol-labels)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
@@ -251,12 +253,12 @@ and for classification levels (enumerators).
 The first part of a two-part name is the name of the parameter, table, or classification.  
 The second part of a two-part name denotes the dimension, expression, or enumerator.
 
-There are two ways to specify the second part of a two-part name:  
-* using the explicit short name, or
-* using the Modgen naming scheme.
-
-The separator for two-part names in a `LABEL` comment can be either `::` or `.`.
+The separator for a two-part name in a `LABEL` comment can be either `::` or `.`.  
 *Modgen-specific*: Modgen recognizes only `.` as a separator in two-part names.  
+
+There are two ways to specify the second part of a two-part name:  
+* the explicit short name, or
+* the Modgen naming scheme.
 
 [[back to symbol labels]](#symbol-labels)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
@@ -265,7 +267,8 @@ The separator for two-part names in a `LABEL` comment can be either `::` or `.`.
 ##### Symbol labels: `//LABEL` with two-part name (explicit short name)
 
 In the following example,
-the dimensions and expressions of the table `TotalPopulationByYear` have been given explicit short names:
+the dimensions and expressions of the table `TotalPopulationByYear` have been given
+[explicit short names](external-names#explicit-name):
 ```cpp
 table Person TotalPopulationByYear //EN Life table
 {
@@ -286,14 +289,14 @@ for the table dimensions and expressions using their explicit short names `age`,
 //LABEL(TotalPopulationByYear.pop,FR) Population au début de l'année
 //LABEL(TotalPopulationByYear.py,FR) Population moyenne pendant l'année
 ```
-The second part of the two-part name for the expression dimension of a table is the fixed name `expression_dimension`.
+The expression dimension of a table is a special case.
+It uses the fixed name `expression_dimension` as the second part of the two-part name.
 
 Continuing the above example,
-a French version of the expression dimension of the table expression dimension is supplied by
+a French version of the expression dimension of the table is supplied by
 ```cpp
 //LABEL(T01_LifeExpectancy.expression_dimension,FR) Quantité
 ```
-
 This string is displayed in the UI in the header of the table's expressions.
 
 Here's another example showing `//LABEL` comments with
@@ -309,7 +312,7 @@ of the parameter `UnionDurationBaseline` in `RiskPaths`:
 ```
 
 Here's an example showing `//LABEL` comments with
-[explicit short name](external-names#explicit-name)
+[explicit short names](external-names#explicit-name)
 to provide the translation for the levels (enumerators)
 of the classification `UnionDurationBaseline` in `RiskPaths`:
 ```cpp
@@ -328,43 +331,41 @@ classification UNION_ORDER 		//EN Union order
 
 ##### Symbol labels: `//LABEL` with two-part name (Modgen scheme)
 
-The other method to specify the second part of a two-part name in a `//LABEL` comment uses the `//LABEL` naming scheme used in Modgen.
+The other method to specify the second part of a two-part name in a `//LABEL` comment uses the naming scheme used in Modgen for `//LABEL`.
 
-A `LABEL` comment for a parameter dimension has the form  
+In the Modgen naming scheme,
+a `LABEL` comment for a parameter dimension has the form  
 `//LABEL(ParameterName.DimN,LANG) text`  
 where `N` is `{0,1,...,rank-1}`,
 `rank` is the number of parameter dimensions,
 `LANG` is the language code,
 and `text` is the label.
 
-A `LABEL` comment for a table dimension has the form  
+and a `LABEL` comment for a table dimension has the form  
 `//LABEL(TableName.DimN,LANG) text`  
 where `N` is `{0,1,...,rank}`,
 `rank` is the number of classificatory dimensions in the table,
 `LANG` is the language code,
 and `text` is the label.  
 **NB:** The naming scheme for table dimensions differs from that used for default
-[External Names](external-names).
-Unlike external names, it *includes* the expression dimension of the table in the numbering.
-This was to support Modgen's naming scheme for LABEL for table dimensions.  
+[short names](external-names).
+Unlike a default short name, it *includes* the expression dimension of the table in the numbering.
 
-A `LABEL` comment for a table expression has the form  
+In the Modgen naming scheme,
+a `LABEL` comment for a table expression has the form  
 `//LABEL(TableName.ExprN,LANG) text`  
 where `N` is `{0,1,...,expressions}`,
 `expressions` is the number of expressions in the table,
 `LANG` is the language code,
 and `text` is the label.
-*Note:* The naming scheme for table dimensions differs from that used for default
-[External Names](external-names).
-Unlike external names, it *includes* the expression dimension of the table in the numbering.
 
-Here's the French translation for the labels of the table in the previous example:
+Here's the version of the French translation for the labels of the previous example
+using the Modgen naming scheme:
 ```cpp
-//LABEL( T01_LifeExpectancy, FR ) Espérance de vie
-//LABEL( T01_LifeExpectancy.Expr0, FR ) Nombre total de cas simulés
-//LABEL( T01_LifeExpectancy.Expr1, FR ) Durée totale
-//LABEL( T01_LifeExpectancy.Expr2, FR ) Espérance de vie
-//LABEL( T01_LifeExpectancy.expression_dimension, FR ) Quantités
+//LABEL(TotalPopulationByYear.Dim0,FR) Âge intègre
+//LABEL(TotalPopulationByYear.Expr0,FR) Nombre total de cas simulés
+//LABEL(TotalPopulationByYear.Expr1,FR) Durée totale
+//LABEL(TotalPopulationByYear.Expr2,FR) Espérance de vie
 ```
 
 [[back to symbol labels]](#symbol-labels)  
