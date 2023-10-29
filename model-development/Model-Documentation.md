@@ -105,23 +105,12 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 
 #### Symbol labels
 
-This section is organized as follows:
+This section is organized into the following sub-sections:
 
-* [Symbol labels - introduction](#symbol-labels---introduction)
-* [Symbol labels - using inline comments](#symbol-labels---introduction)
-* [Introduction](#symbol-labels---introduction)
-* [Introduction](#symbol-labels---introduction)
-* [Introduction](#symbol-labels---introduction)
-
-
-
-
-https://github.com/openmpp/openmpp.github.io/wiki/model-documentation#symbol-labels-using-inline-comments
-symbol-labels---introduction
-
-https://github.com/openmpp/openmpp.github.io/wiki/model-documentation#symbol-labels---introduction
-* [Identifying missing symbol documentation](#identifying-missing-symbol-documentation) Describes options to identify missing symbol documentation
-
+* [Symbol labels: introduction](#symbol-labels-introduction)
+* [Symbol labels: using inline comments](##symbol-labels-using-inline-comments)
+* [Symbol labels: using `//LABEL`](##symbol-labels-using-label)
+* [Symbol labels: using `//LABEL` and explicit short names](##symbol-labels-using-label-and-explicit-short-names)
 
 ##### Symbol labels: introduction
 
@@ -149,6 +138,9 @@ See the subtopic
 in this topic for functionality to help identify missing labels or translations.
 This can be helpful when publishing a model for external users.
 
+[[back to symbol labels]](#symbol-labels)  
+[[back to topic contents]](#topic-contents)  
+
 ##### Symbol labels: using inline comments
 
 Model symbols are declared in syntactic islands in model code.
@@ -171,6 +163,9 @@ and white space is required between the language code and the label text.
 In this example, a label is provided for the symbol `unions` by a comment
 on the line immediately preceding the symbol declaration.
 It can also be provided on the same line as the declaration by placing the trailing `//` comment there.
+
+[[back to symbol labels]](#symbol-labels)  
+[[back to topic contents]](#topic-contents)  
 
 ##### Symbol labels: using `//LABEL`
 
@@ -261,6 +256,9 @@ whereas OpenM++ does not.
 OpenM++ has other mechanisms to identify missing or mistyped labels described
 [below](#identifying-missing-symbol-documentation).
 
+[[back to symbol labels]](#symbol-labels)  
+[[back to topic contents]](#topic-contents)  
+
 ##### Symbol labels: using `//LABEL` and explicit short names
 
 A symbol label can also be provide
@@ -320,6 +318,7 @@ classification UNION_ORDER 		//EN Union order
 //LABEL(UNION_ORDER.second,FR) Deuxième
 ```
 
+[[back to symbol labels]](#symbol-labels)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
