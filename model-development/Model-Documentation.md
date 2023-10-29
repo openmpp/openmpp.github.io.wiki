@@ -70,10 +70,23 @@ languages
 declares two languages `EN` and `FR`.
 These codes can be used in model code
 to provide language-specific documentation of model symbols.
+OpenM++ imposes no limitations on language codes,
+but it is strongly recommended to use the two-letter prefix of standard locale codes,
+as in the example above.
+Using upper case language codes helps them stand out in model code.
+So, the suggested code for Spanish is `ES`,
+and for German `DE`.
+The OpenM++ UI renders model-independent text, e.g. the word `Run`,
+using a human-language specific library.
+Libraries for `EN` and `FR` are currently available.
+If there is no library for a language specified in a model,
+the UI will display model-specific content in that language,
+but will fall back to one of the available libraries for model-independent text.
 
 The first language listed in the `languages` statement is the _default language_ of the model,
 which in this example is `EN`.
-The default language of the model is usually the language in which the source code is written.
+The default language of the model is usually the language in which the source code is written,
+i.e. the choice of symbol names and the language of explanatory code comments.
 The language presented initially in the UI might not be the default language,
 but instead the language of the locale on the end user's device.
 An end user can switch languages dynamically in the UI.
@@ -108,9 +121,9 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 This section is organized into the following sub-sections:
 
 * [Symbol labels: introduction](#symbol-labels-introduction)
-* [Symbol labels: using inline comments](#symbol-labels-using-inline-comment)
-* [Symbol labels: using `//LABEL`](#symbol-labels-using-label)
-* [Symbol labels: using `//LABEL` and explicit short names](#symbol-labels-using-label-and-explicit-short-names)
+* [Symbol labels: inline with declaration, e.g. `//EN`](#symbol-labels-using-inline-comment)
+* [Symbol labels: `//LABEL`](#symbol-labels-using-label)
+* [Symbol labels: `//LABEL` with two-part names](#symbol-labels-using-label-with-two-part-name)
 
 ##### Symbol labels: introduction
 
@@ -158,14 +171,15 @@ actor Person
 
 To be recognized as a language label,
 there must be no white space between `//` and the language code,
-and white space is required between the language code and the label text.
+and some white space is required between the language code and the label text.
+OpenM++ silently ignores unrecognized language codes.
 
 In this example, a label is provided for the symbol `unions` by a comment
 on the line immediately preceding the symbol declaration.
 It can also be provided on the same line as the declaration by placing the trailing `//` comment there.
 
 Model code sometimes declares a symbol positionally rather than using a name.
-A label can be provided for positional symbols on the same line
+A label can be provided for a positionally-delcared symbol on the same line
 or on the immediately preceding line,
 just like for symbols with names.  
 For example the table declaration
@@ -182,7 +196,7 @@ table Person T01_LifeExpectancy //EN Life Expectancy
 provides a label for the table itself,
 for each of the the three expressions in the table,
 and for the expression dimension of the table,
-in the `EN` language of the model.
+all in the `EN` language of the model.
 
 Notice that the positional location of the table expression dimension is
 the trailing closing `}` of the expression dimension,
@@ -193,41 +207,113 @@ after all expressions.
 
 ##### Symbol labels: `//LABEL`
 
-A symbol label can also be provided in a `LABEL` comment in model code.
+A symbol label can also be provided by a `//LABEL` comment in model code.
 This is particularly useful for models which support more than one language.  
 
-For example, the label for the `RiskPaths` parameter `ProbMort` is provided in the model's default language with the declaration
-
+In the following example,
+the `EN` label for the `SimulationCases` parameter is provided where it is declared
 ```cpp
-parameters 									
-{
-   ...
-   double  ProbMort[LIFE]; //EN Death probabilities
+parameters {
+    //EN Number of cases in run (over all members)
+    long long SimulationCases;
 };
 ```
-
-The French language version of the label for `ProbMort` is provided elsewhere using `//LABEL`:
+and the French language version of the label is provided elsewhere using `//LABEL`
 ```cpp
-//LABEL ( ProbMort, FR ) Probabilités de décès
+//LABEL(SimulationCases,FR) Nombre de cas (dans tous les membres de l'execution)
 ```
-provides the label for the parameter `ProbMort` for the human language `FR`.
 
 To be recognized as a human-language label,
 there must be no white space between `//` and `LABEL`.
 Subsequent white space is optional.
+The arguments to `//LABEL' are the symbol name and the language code,
+which to be recognized must be one of those declared in the 
+[`languages` statement](#the-languages-statement).
 
-##### Symbol labels: `//LABEL` with 2-part name
+OpenM++ silently ignores unrecognized symbol names and language codes in `//LABEL` comments.
+*Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or language as an error.
+OpenM++ has other mechanisms to help model devs identify missing or mistyped labels which is described
+[below](#identifying-missing-symbol-documentation).
 
-For example,
+##### Symbol labels: `//LABEL` with two-part name
+
+The `//LABEL` syntax uses a two-part name to provide a label for the dimension of a parameter or table,
+for an expression of a table,
+for the expression dimension of a table,
+and for classification levels (enumerators).
+
+The first part of a two-part name is the name of the parameter, table, or classification.  
+The second part of a two-part name denotes the dimension, expression, or enumerator.
+
+There are two ways to specify the second part of a two-part name:  
+* using the explicit short name, or
+* using the Modgen naming scheme.
+
+The separator for two-part names in a `LABEL` comment can be either `::` or `.`.
+*Modgen-specific*: Modgen recognizes only `.` as a separator in two-part names.  
+
+##### Symbol labels: `//LABEL` with two-part name (explicit short name)
+
+In the following example,
+the dimensions and expressions of the table `TotalPopulationByYear` have been given explicit short names:
 ```cpp
-//LABEL( Person.unions, FR ) Compteur d’unions
+table Person TotalPopulationByYear //EN Life table
+{
+   //EN Curtate age
+   age => integer_age +
+   *
+   {
+      pop => unit,   //EN Population start of year
+      py => duration() //EN Average population in year
+   } //EN Quantity
+};
 ```
-provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
 
-##### Symbol labels: `//LABEL` for dimensions and expressions
+The following `//LABEL` statements provide a French language label
+for the table dimensions and expressions using their explicit short names `age`, `pop`, and `py`:
+```cpp
+//LABEL(TotalPopulationByYear.age,FR) Âge intègre
+//LABEL(TotalPopulationByYear.pop,FR) Population au début de l'année
+//LABEL(TotalPopulationByYear.py,FR) Population moyenne pendant l'année
+```
+The second part of the two-part name for the expression dimension of a table is the fixed name `expression_dimension`.
 
-The `//LABEL` syntax can also supply a label for the dimension of a parameter or table,
-or for an expression of a table.
+Continuing the above example,
+a French version of the expression dimension of the table expression dimension is supplied by
+```cpp
+//LABEL(T01_LifeExpectancy.expression_dimension,FR) Quantité
+```
+
+This string is displayed in the UI in the header of the table's expressions.
+
+Here's another example showing `//LABEL` comments with
+[explicit short names](external-names#explicit-name)
+to provide French versions for the dimensions
+of the parameter `UnionDurationBaseline` in `RiskPaths`:
+```cpp
+   double UnionDurationBaseline
+      union_order => [UNION_ORDER]      //EN Union order
+      union_dur   => [UNION_DURATION];  //EN Union duration
+   //LABEL(UnionDurationBaseline.union_order,FR) Ordre d'union
+   //LABEL(UnionDurationBaseline.union_dur,FR) Durée d'union
+```
+
+Here's an example showing `//LABEL` comments with
+[explicit short name](external-names#explicit-name)
+to provide the translation for the levels (enumerators)
+of the classification `UnionDurationBaseline` in `RiskPaths`:
+```cpp
+classification UNION_ORDER 		//EN Union order
+{
+   first => UO_FIRST,  //EN First union 				
+   second => UO_SECOND //EN Second union 				
+};
+//LABEL(UNION_ORDER.first,FR) Première
+//LABEL(UNION_ORDER.second,FR) Deuxième
+```
+##### Symbol labels: `//LABEL` with two-part name (modgen scheme)
+
+The other method to specify the second part of a two-part name in a `//LABEL` comment uses the `//LABEL` naming scheme used in Modgen.
 
 A `LABEL` comment for a parameter dimension has the form  
 `//LABEL(ParameterName.DimN,LANG) text`  
@@ -257,9 +343,6 @@ and `text` is the label.
 [External Names](external-names).
 Unlike external names, it *includes* the expression dimension of the table in the numbering.
 
-A `LABEL` comment for the expression dimension of a table has the form
-`TableName.expression_dimension`.
-
 Here's the French translation for the labels of the table in the previous example:
 ```cpp
 //LABEL( T01_LifeExpectancy, FR ) Espérance de vie
@@ -269,86 +352,16 @@ Here's the French translation for the labels of the table in the previous exampl
 //LABEL( T01_LifeExpectancy.expression_dimension, FR ) Quantités
 ```
 
-The separator for two-part names in `LABEL` comments can be either `::` or `.`.
-
-*Modgen-specific*: Modgen recognizes only `.` as a separator in two-part names.  
-*Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or language as an error,
-whereas OpenM++ does not.
-OpenM++ has other mechanisms to identify missing or mistyped labels described
-[below](#identifying-missing-symbol-documentation).
-
-[[back to symbol labels]](#symbol-labels)  
-[[back to topic contents]](#topic-contents)  
-
-##### Symbol labels: `//LABEL` for dimensions and expressions
-
-##### Symbol labels: using `//LABEL` and explicit short names
-
-A symbol label can also be provide
-A `//LABEL` can also use an
-[explicit short name](external-names#explicit-name)
-(if one was provided)
-to identify what's being labelled.
-
-The following example adapts a `RiskPaths` table declaration by supplying an explicit name for
-the table dimensions (only one in this table)
-and for each of the two table expressions.
-```cpp
-table Person TotalPopulationByYear //EN Life table
-{
-   //EN Curtate age
-   age => integer_age +
-   *
-   {
-      pop => unit,   //EN Population start of year
-      py => duration() //EN Average population in year
-   } //EN Quantity
-};
-//LABEL(TotalPopulationByYear,FR) Tableau de vie
-//LABEL(TotalPopulationByYear.expression_dimension,FR) Quantité
-```
-The following `//LABEL` statements provide a French language label
-for the table dimensions and expressions using their explicit names.
-```cpp
-//LABEL(TotalPopulationByYear.age,FR) Âge intègre
-//LABEL(TotalPopulationByYear.pop,FR) Population au début de l'année
-//LABEL(TotalPopulationByYear.py,FR) Population moyenne pendant l'année
-```
-
-Here's another example showing `//LABEL` comments with
-[explicit short name](external-names#explicit-name)
-to provide the translation for the dimensions
-of the parameter `UnionDurationBaseline` in `RiskPaths`
-```cpp
-   double UnionDurationBaseline
-      union_order => [UNION_ORDER]      //EN Union order
-      union_dur   => [UNION_DURATION];  //EN Union duration
-   //LABEL(UnionDurationBaseline.union_order,FR) Ordre d'union
-   //LABEL(UnionDurationBaseline.union_dur,FR) Durée d'union
-```
-
-Here's an example showing `//LABEL` comments with
-[explicit short name](external-names#explicit-name)
-to provide the translation for the levels (enumerators)
-of classification `UnionDurationBaseline` in `RiskPaths`.
-```cpp
-classification UNION_ORDER 		//EN Union order
-{
-   first => UO_FIRST,  //EN First union 				
-   second => UO_SECOND //EN Second union 				
-};
-//LABEL(UNION_ORDER.first,FR) Première
-//LABEL(UNION_ORDER.second,FR) Deuxième
-```
-
 [[back to symbol labels]](#symbol-labels)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol notes
 
-A model symbol can have an associated descriptive _note_,
-which is given by a `NOTE` comment in model code.
+A model symbol can have an associated descriptive _note_.
+The note for a published symbol can be viewed in the UI in context by clicking the information icon.
+
+The text for a note is given in model code using a `NOTE` comment.  
 For example
 ```cpp
 /*NOTE(Person.FirstPregEvent, EN)
@@ -358,8 +371,7 @@ For example
 ```
 provides a note in the human language `EN` for the event `FirstPregEvent` in the `Person` entity.
 
-The rules for symbol names in `NOTE` comments are identical to those for
-[symbol labels](#symbol-labels).
+The rules for two-part symbol names in `NOTE` comments are the same as those for `//LABEL` given above.
 
 To be recognized as a human-language note,
 there must be no white space between `/*` and `NOTE`.
