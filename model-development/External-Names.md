@@ -188,7 +188,7 @@ a downloaded parameter or table has column names like `Dim0` or `Dim2`,
 and table expressions like `Expr2` or `Expr5`,
 which are less than helpful for model users.
 An issue for model developers is to identify missing explicit names like these,
-and, once identified, to insert the missing explicit name in the model source code.
+and, once identified, to insert the missing explicit name in the model code.
 
 The OpenM++ compiler supports a family of options to aid that process.
 Each member of the family targets a specific kind of missing explicit name.
@@ -206,31 +206,18 @@ The following example identifies all dimensions and expressions of published tab
 which lack an explicit name.  
 Inserting the following line in `ompp_framework.ompp`
 ```cpp
-options missing_note_warning_published_parameter = on;
+options missing_name_warning_published_table = on;
 ```
 causes the compiler to emit warnings like:
 ```
-1>../code/Tables.mpp(30): warning : missing explicit name for expression 0 of published table 'T01_LifeExpectancy'
-1>../code/Tables.mpp(31): warning : missing explicit name for expression 1 of published table 'T01_LifeExpectancy'
-1>../code/Tables.mpp(32): warning : missing explicit name for expression 2 of published table 'T01_LifeExpectancy'
+...
 1>../code/Tables.mpp(40): warning : missing explicit name for dimension 0 of published table 'T02_TotalPopulationByYear'
 1>../code/Tables.mpp(42): warning : missing explicit name for expression 0 of published table 'T02_TotalPopulationByYear'
 1>../code/Tables.mpp(43): warning : missing explicit name for expression 1 of published table 'T02_TotalPopulationByYear'
-1>../code/Tables.mpp(68): warning : missing explicit name for dimension 0 of published table 'T03_FertilityByAge'
-1>../code/Tables.mpp(71): warning : missing explicit name for expression 0 of published table 'T03_FertilityByAge'
-1>../code/Tables.mpp(74): warning : missing explicit name for expression 1 of published table 'T03_FertilityByAge'
-1>../code/Tables.mpp(85): warning : missing explicit name for dimension 0 of published table 'T04_FertilityRatesByAgeGroup'
-1>../code/Tables.mpp(86): warning : missing explicit name for dimension 1 of published table 'T04_FertilityRatesByAgeGroup'
-1>../code/Tables.mpp(82): warning : missing explicit name for expression 0 of published table 'T04_FertilityRatesByAgeGroup'
-1>../code/Tables.mpp(93): warning : missing explicit name for expression 0 of published table 'T05_CohortFertility'
-1>../code/Tables.mpp(97): warning : missing explicit name for expression 1 of published table 'T05_CohortFertility'
-1>../code/Tables.mpp(100): warning : missing explicit name for expression 2 of published table 'T05_CohortFertility'
-1>../code/Tables.mpp(110): warning : missing explicit name for dimension 0 of published table 'T06_BirthsByUnion'
-1>../code/Tables.mpp(108): warning : missing explicit name for expression 0 of published table 'T06_BirthsByUnion'
-1>../code/Tables.mpp(117): warning : missing explicit name for dimension 0 of published table 'T07_FirstUnionFormation'
-1>../code/Tables.mpp(120): warning : missing explicit name for expression 0 of published table 'T07_FirstUnionFormation'```
+...
+```
 
-Double-clicking one of these warnings navigates directly to the model code line for the dimension or expression.
+Double-clicking one of these warnings navigates directly to the model code line of the dimension or expression.
 
 The following table lists the available options to emit warnings for missing explicit names,
 grouped by category.
