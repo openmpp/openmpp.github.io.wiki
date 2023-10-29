@@ -115,7 +115,12 @@ providing comprehensible human-language text for
 * table dimensions,
 * table expressions,
 * parameter groups (parameter hierarchy)
-* table groups (table hierarchy).
+* table groups (table hierarchy),
+* attributes.
+
+Labels for model symbols are also used to aid a model developer using those symbols in the IDE.
+The OpenM++ compiler uses a model's labels to construct doxygen comments in generated C++ code,
+which are used by the IDE to display contextutal pop-ups for symbols in the model C++ code.
 
 Model symbols are declared in syntactic islands in model code.
 A model symbol can have a _label_ for each human language
