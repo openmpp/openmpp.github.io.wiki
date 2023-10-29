@@ -108,7 +108,7 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 This section is organized into the following sub-sections:
 
 * [Symbol labels: introduction](#symbol-labels-introduction)
-* [Symbol labels: using inline comments](#symbol-labels-using-inline-comments)
+* [Symbol labels: using inline comments](#symbol-labels-using-inline-comment)
 * [Symbol labels: using `//LABEL`](#symbol-labels-using-label)
 * [Symbol labels: using `//LABEL` and explicit short names](#symbol-labels-using-label-and-explicit-short-names)
 
@@ -141,13 +141,13 @@ This can be helpful when publishing a model for external users.
 [[back to symbol labels]](#symbol-labels)  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol labels: using inline comments
+##### Symbol labels: inline with declaration, e.g. `//EN`
 
 Model symbols are declared in syntactic islands in model code.
 A model symbol can have a _label_ for each human language
 declared in the `languages` statement.
-A symbol label can be provided where the symbol is declared, for example
-
+A symbol label can be provided where the symbol is declared using an in-line comment,
+for example
 ```cpp
 actor Person 
 {
@@ -163,23 +163,6 @@ and white space is required between the language code and the label text.
 In this example, a label is provided for the symbol `unions` by a comment
 on the line immediately preceding the symbol declaration.
 It can also be provided on the same line as the declaration by placing the trailing `//` comment there.
-
-[[back to symbol labels]](#symbol-labels)  
-[[back to topic contents]](#topic-contents)  
-
-##### Symbol labels: using `//LABEL`
-
-A symbol label can also be provided in a `LABEL` comment in model code.
-This is particularly useful for models which support more than one language.  
-For example,
-```cpp
-//LABEL( Person.unions, FR ) Compteur d’unions
-```
-provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
-
-To be recognized as a human-language label,
-there must be no white space between `//` and `LABEL`.
-Subsequent white space is optional.
 
 Model code sometimes declares a symbol positionally rather than using a name.
 A label can be provided for positional symbols on the same line
@@ -204,6 +187,44 @@ in the `EN` language of the model.
 Notice that the positional location of the table expression dimension is
 the trailing closing `}` of the expression dimension,
 after all expressions.
+
+[[back to symbol labels]](#symbol-labels)  
+[[back to topic contents]](#topic-contents)  
+
+##### Symbol labels: `//LABEL`
+
+A symbol label can also be provided in a `LABEL` comment in model code.
+This is particularly useful for models which support more than one language.  
+
+For example, the label for the `RiskPaths` parameter `ProbMort` is provided in the model's default language with the declaration
+
+```cpp
+parameters 									
+{
+   ...
+   double  ProbMort[LIFE]; //EN Death probabilities
+};
+```
+
+The French language version of the label for `ProbMort` is provided elsewhere using `//LABEL`:
+```cpp
+//LABEL ( ProbMort, FR ) Probabilités de décès
+```
+provides the label for the parameter `ProbMort` for the human language `FR`.
+
+To be recognized as a human-language label,
+there must be no white space between `//` and `LABEL`.
+Subsequent white space is optional.
+
+##### Symbol labels: `//LABEL` with 2-part name
+
+For example,
+```cpp
+//LABEL( Person.unions, FR ) Compteur d’unions
+```
+provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
+
+##### Symbol labels: `//LABEL` for dimensions and expressions
 
 The `//LABEL` syntax can also supply a label for the dimension of a parameter or table,
 or for an expression of a table.
@@ -258,6 +279,8 @@ OpenM++ has other mechanisms to identify missing or mistyped labels described
 
 [[back to symbol labels]](#symbol-labels)  
 [[back to topic contents]](#topic-contents)  
+
+##### Symbol labels: `//LABEL` for dimensions and expressions
 
 ##### Symbol labels: using `//LABEL` and explicit short names
 
