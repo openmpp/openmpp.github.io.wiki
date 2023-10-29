@@ -10,6 +10,7 @@ These names are used in `csv` files produced by `dbcopy` and in downloads from t
 #### Topic contents
 * [Default name](#default-name)
 * [Explicit name](#explicit-name)
+* [Identifying missing explicit names](#identifying-missing-explicit-names)
 * [Heuristic name](#heuristic-name)
 * [Name restrictions](#name-restrictions)
 * [All generated names](#all-generated-names)
