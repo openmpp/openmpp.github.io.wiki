@@ -210,11 +210,9 @@ options missing_name_warning_published_table = on;
 ```
 causes the compiler to emit warnings like:
 ```
-...
 1>../code/Tables.mpp(40): warning : missing explicit name for dimension 0 of published table 'T02_TotalPopulationByYear'
 1>../code/Tables.mpp(42): warning : missing explicit name for expression 0 of published table 'T02_TotalPopulationByYear'
 1>../code/Tables.mpp(43): warning : missing explicit name for expression 1 of published table 'T02_TotalPopulationByYear'
-...
 ```
 
 Double-clicking one of these warnings navigates directly to the model code line of the dimension or expression.
