@@ -105,12 +105,14 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 
 #### Symbol labels
 
+##### Symbol labels - introduction
+
 Labels for model symbols play an important role in the UI for a model,
 providing comprehensible human-language text for  
 * parameters,
 * parameter dimensions,
 * enumerations (classifications, ranges, partitions),
-* enumerators of enumerations,
+* enumerators of classifications,
 * tables,
 * table dimensions,
 * table expressions,
@@ -120,7 +122,16 @@ providing comprehensible human-language text for
 
 Labels for model symbols are also used to aid a model developer using those symbols in the IDE.
 The OpenM++ compiler uses a model's labels to construct doxygen comments in generated C++ code,
-which are used by the IDE to display contextutal pop-ups for symbols in the model C++ code.
+which are used by the IDE to display contextual pop-ups for symbols in the model C++ code,
+as described 
+[below](model-documentation#doxygen-brief-descriptions-for-model-symbols).
+
+See the subtopic
+[identifying missing symbol documentation](#identifying-missing-symbol-documentation)
+in this topic for functionality to help identify missing labels or translations.
+This can be helpful when publishing a model for external users.
+
+##### Symbol labels using inline comments
 
 Model symbols are declared in syntactic islands in model code.
 A model symbol can have a _label_ for each human language
@@ -142,6 +153,8 @@ and white space is required between the language code and the label text.
 In this example, a label is provided for the symbol `unions` by a comment
 on the line immediately preceding the symbol declaration.
 It can also be provided on the same line as the declaration by placing the trailing `//` comment there.
+
+##### Symbol labels with `//LABEL`
 
 A symbol label can also be provided in a `LABEL` comment in model code.
 This is particularly useful for models which support more than one language.  
@@ -222,6 +235,17 @@ Here's the French translation for the labels of the table in the previous exampl
 //LABEL( T01_LifeExpectancy.expression_dimension, FR ) Quantités
 ```
 
+The separator for two-part names in `LABEL` comments can be either `::` or `.`.
+
+*Modgen-specific*: Modgen recognizes only `.` as a separator in two-part names.  
+*Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or language as an error,
+whereas OpenM++ does not.
+OpenM++ has other mechanisms to identify missing or mistyped labels described
+[below](#identifying-missing-symbol-documentation).
+
+##### Symbol labels with `//LABEL` and explicit short names
+
+A symbol label can also be provide
 A `//LABEL` can also use an
 [explicit short name](external-names#explicit-name)
 (if one was provided)
@@ -277,18 +301,6 @@ classification UNION_ORDER 		//EN Union order
 //LABEL(UNION_ORDER.first,FR) Première
 //LABEL(UNION_ORDER.second,FR) Deuxième
 ```
-
-See the subtopic
-[identifying missing symbol documentation](#identifying-missing-symbol-documentation)
-in this topic for functionality to help identify missing labels or translations.
-
-The separator for two-part names in `LABEL` comments can be either `::` or `.`.
-
-*Modgen-specific*: Modgen recognizes only `.` as a separator in two-part names.  
-*Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or language as an error,
-whereas OpenM++ does not.
-OpenM++ has other mechanisms to identify missing or mistyped labels described
-[below](#identifying-missing-symbol-documentation).
 
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
