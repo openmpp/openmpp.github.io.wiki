@@ -121,9 +121,11 @@ For more details on specifying language specific labels, see [Symbol labels](#sy
 This section is organized into the following sub-sections:
 
 * [Symbol labels: introduction](#symbol-labels-introduction)
-* [Symbol labels: inline with declaration, e.g. `//EN`](#symbol-labels-using-inline-comment)
-* [Symbol labels: `//LABEL`](#symbol-labels-using-label)
-* [Symbol labels: `//LABEL` with two-part names](#symbol-labels-using-label-with-two-part-name)
+* [Symbol labels: inline with declaration, e.g. `//EN`](#symbol-labels-inline-with-declaration-eg-en)
+* [Symbol labels: `//LABEL`](#symbol-labels-label)
+* [Symbol labels: `//LABEL` with two-part name](#symbol-labels-label-with-two-part-name)
+* [Symbol labels: `//LABEL` with two-part name (explicit short name)](#symbol-labels-label-with-two-part-name-explicit-short-name)
+* [Symbol labels: `//LABEL` with two-part name (Modgen scheme)](#symbol-labels-label-with-two-part-name-modgen-scheme)
 
 ##### Symbol labels: introduction
 
@@ -235,6 +237,10 @@ OpenM++ silently ignores unrecognized symbol names and language codes in `//LABE
 OpenM++ has other mechanisms to help model devs identify missing or mistyped labels which is described
 [below](#identifying-missing-symbol-documentation).
 
+[[back to symbol labels]](#symbol-labels)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
+[[back to topic contents]](#topic-contents)  
+
 ##### Symbol labels: `//LABEL` with two-part name
 
 The `//LABEL` syntax uses a two-part name to provide a label for the dimension of a parameter or table,
@@ -251,6 +257,10 @@ There are two ways to specify the second part of a two-part name:
 
 The separator for two-part names in a `LABEL` comment can be either `::` or `.`.
 *Modgen-specific*: Modgen recognizes only `.` as a separator in two-part names.  
+
+[[back to symbol labels]](#symbol-labels)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
+[[back to topic contents]](#topic-contents)  
 
 ##### Symbol labels: `//LABEL` with two-part name (explicit short name)
 
@@ -311,7 +321,12 @@ classification UNION_ORDER 		//EN Union order
 //LABEL(UNION_ORDER.first,FR) Première
 //LABEL(UNION_ORDER.second,FR) Deuxième
 ```
-##### Symbol labels: `//LABEL` with two-part name (modgen scheme)
+
+[[back to symbol labels]](#symbol-labels)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
+[[back to topic contents]](#topic-contents)  
+
+##### Symbol labels: `//LABEL` with two-part name (Modgen scheme)
 
 The other method to specify the second part of a two-part name in a `//LABEL` comment uses the `//LABEL` naming scheme used in Modgen.
 
