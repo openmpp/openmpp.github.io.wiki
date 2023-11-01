@@ -1165,11 +1165,10 @@ an increment will be pushed to 4 cells:
 one for the table body, one for each margin, and one for the crossed margins.
 
 The `INCREMENT` lines above are correct, but their timing in the `Person` timeline may be puzzling.
-That's because by design a table increments is pushed to an accumulator ‘lazily’.
+That's because by design a table increment is pushed to an accumulator ‘lazily’.
 The push happens only when an upcoming attribute change would invalidate the pending increment.
 Pushes can also happen when the entity exits the simulation.
 So, an increment may appear in the timeline later than might be expected.
-That can make interpretation of the increments in the timeline a bit tricky.
 You can see that in action in the event trace output above when an upcoming change
 to `union_status` at time `27.260999` causes the pending increment
 to be pushed immediately before `union_status` changes.
@@ -1179,7 +1178,7 @@ when the pregnancy occurred.
 Table increments are 'lazy' to ensure that changes in multiple classificatory dimensions
 and/or filter settle down before being treated as a single finalized and coherent table increment.
 
-For INCREMENT rows, the Value column is the value of the increment being pushed to an accumulator (always 1 in this example because ‘unit’).
+For `INCREMENT` rows, the Value column is the value of the increment being pushed to an accumulator (always 1 in this example because ‘unit’).
 There are two increments shown, one is for the body of the table, the other for the margin.
 Each cell of a table has an accumulator (more than one if table expressions use multiple accumulators).
 The cell indices of the increment/accumulator are shown in the Remarks column, as is the value of the accumulator after the increment (from all cases so far in the sub).
