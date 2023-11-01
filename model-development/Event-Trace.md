@@ -1546,8 +1546,8 @@ SelectedTables                 | comma separated list | empty | Block table incr
 
 If `SelectedTables` is not specified, _all_ push increment messages are passed.
 
-For an example, see  
-[Worked example 4](#worked-example-4) Tracing table increments  
+For an example, see
+[Worked example 4](#worked-example-4).  
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
