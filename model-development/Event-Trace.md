@@ -12,6 +12,7 @@ This topic describes a model developer feature which reports the evolution of in
 * [Worked example 1](#worked-example-1) Using filters
 * [Worked example 2](#worked-example-2) Tracing attributes
 * [Worked example 3](#worked-example-3) Tracing links and multilinks
+* [Worked example 4](#worked-example-4) Tracing table increments
 * [General information](#general-information) General information
 * [Event trace columns](#event-trace-columns) The seven columns of event trace output
 * [Event trace messages](#event-trace-messages) The different kinds of messages in event trace output
@@ -41,9 +42,11 @@ to facilitate use in external applications.
 The quick start is followed by several worked examples with illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models:  
 [Worked example 1](#worked-example-1) which illustrates tracing events,  
 [Worked example 2](#worked-example-2) which illustrates tracing attributes,  
-and [Worked example 3](#worked-example-3) which illustrates tracing links and multilinks.
+[Worked example 3](#worked-example-3) which illustrates tracing links and multilinks.
+and [Worked example 4](#worked-example-4) which illustrates tracing table increments.
 
-Please note that the output of the quick start and worked examples shown in this topic may differ slightly due to OpenM++ version differences.
+Please note that the output of the quick start and worked examples shown in this topic 
+may differ slightly due to OpenM++ version differences.
 
 The worked examples are followed by [general information](#general-information) about event trace.  
 
@@ -1051,6 +1054,85 @@ Subsequent messages include contributions from the three entities 1,2, and 13.
 Had entity 2 or 3 added links to other entities during the simulation, the set of selected entities would have been expanded to include them, too.
 
 [[back to worked example 3]](#worked-example-3)  
+[[back to topic contents]](#topic-contents)
+
+### Worked example 4
+
+This worked example illustrates Event Trace options which show `RiskPaths`
+pushing table increments to accumulators for the entity table `T06_BirthsByUnion`.
+Generally model developers don't need to probe the low-level mechanics of entity tabulation in OpenM++.
+
+```cpp
+table Person T06_BirthsByUnion  //EN Pregnancies by union status & order
+[trigger_entrances(parity_status, PS_PREGNANT)]
+{
+   {
+      unit    //EN Number of pregnancies
+   }
+	*union_status+  //EN Union Status at pregnancy
+};
+```
+
+One thing to note is that by design table increments are ‘lazy’.
+They occur only when an attribute change would invalidate the pending increment.
+So, an increment may appear in the timeline later than expected (but is still valid).
+That can make interpretation of the increments in the timeline a bit tricky.
+You can see that in action below when a forthcoming change to union_status causes the pending increments to be processed and appear in the timeline.
+
+Here’s a code comment from the runtime which explains that a bit more:
+
+    /**
+     * The value of the global event counter at the previous table update.
+     * 
+     * Table updates are lagged so that simultaneous changes in multiple classificatory dimensions
+     * and/or filter are processed together as a single table update.  This attribute together with
+     * the current value of the global event counter is used to detect that the previous table
+     * update is definitively finished and can be processed.
+     * 
+     * Because the global event counter is 1 for the first event, the default initialization value
+     * of zero for this attribute works as intended.
+     */
+    big_counter pending_event_counter;
+
+
+
+```ini
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 25
+MaximumLines = 20000
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowAttributes = yes
+SelectedAttributes = parity_status, union_status
+ShowEvents = yes
+ShowTableIncrements = yes
+SelectedTables = T06_BirthsByUnion
+```
+
+```
+         Time   Entity        Age       Id Trace               Value Name                          Remarks
+     0.000000   Person   0.000000        1 ENTER                                              
+     0.000000   Person   0.000000        1     attr                0   parity_status               initial
+     0.000000   Person   0.000000        1     attr                0   union_status                initial
+    24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent     
+    24.260999   Person  24.260999        1     attr                1   union_status                was 0
+    26.537813   Person  26.537813        1   EVENT                   FirstPregEvent           
+    26.537813   Person  26.537813        1     attr                1   parity_status               was 0
+    27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event        
+    27.260999   Person  27.260999        1   INCREMENT             1   T06_BirthsByUnion.acc0      cell=[1] accumulator=1
+    27.260999   Person  27.260999        1   INCREMENT             1   T06_BirthsByUnion.acc0      cell=[6] accumulator=1
+    27.260999   Person  27.260999        1     attr                2   union_status                was 1
+   100.000000   Person 100.000000        1   EVENT                   DeathEvent               
+   100.000000   Person 100.000000        1 EXIT                                               
+```
+
+For INCREMENT rows, the Value column is the value of the increment being pushed to an accumulator (always 1 in this example because ‘unit’).
+There are two increments shown, one is for the body of the table, the other for the margin.
+Each cell of a table has an accumulator (more than one if table expressions use multiple accumulators).
+The cell indices of the increment/accumulator are shown in the Remarks column, as is the value of the accumulator after the increment (from all cases so far in the sub).
+The two accumulators shown in the trace output are both 1 because the run had no other cases.
+
 [[back to topic contents]](#topic-contents)
 
 ### General information
