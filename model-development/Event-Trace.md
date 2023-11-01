@@ -1219,6 +1219,11 @@ For reference, here is an extract of a model run `.ini` file with all event trac
 ; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty all attributes
 ; MinimumAttribute = 1                ; double value, default: -inf
 ; MaximumAttribute = 1                ; double value, default: +inf
+;
+; table increments
+;
+; ShowTableIncrements = no            ; default: no
+; SelectedTables = t1,t2,t3           ; comma separated list of table names, if empty all tables
 ```
 
 [[back to topic contents]](#topic-contents)
