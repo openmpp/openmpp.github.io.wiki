@@ -1069,9 +1069,41 @@ table Person T06_BirthsByUnion  //EN Pregnancies by union status & order
    {
       unit    //EN Number of pregnancies
    }
-	*union_status+  //EN Union Status at pregnancy
+   * union_status+  //EN Union Status at pregnancy
 };
 ```
+
+With a 5,000 case run,
+this table looks like this:
+
+Union Status at pregnancy | Number of pregnancies
+----------|----------------------
+Never in union | 1,285
+First union < 3 years | 2,986
+First Union > 3 years | 293
+After first union | 11
+Second union | 57
+After second union | 1
+All | 4,633
+
+When analyzing table increments,
+it's generally best to restrict the table to a single entity of interest,
+because otherwise the output may be too voluminous.
+
+Here's what that table looks like in a run with only 1 case:
+
+Union Status at pregnancy | Number of pregnancies
+----------|----------------------
+Never in union | 0
+First union < 3 years | 1
+First Union > 3 years | 0
+After first union | 0
+Second union | 0
+After second union | 0
+All | 1
+
+
+
 
 One thing to note is that by design table increments are ‘lazy’.
 They occur only when an attribute change would invalidate the pending increment.
@@ -1097,6 +1129,12 @@ Here’s a code comment from the runtime which explains that a bit more:
 
 
 ```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 1
+
 [EventTrace]
 ReportStyle = readable
 NameColumnWidth = 25
