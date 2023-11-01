@@ -1060,8 +1060,9 @@ Had entity 2 or 3 added links to other entities during the simulation, the set o
 
 This worked example illustrates Event Trace options which show `RiskPaths`
 pushing table increments to accumulators for the entity table `T06_BirthsByUnion`.
-Generally model developers don't need to probe the low-level mechanics of entity tabulation in OpenM++.
-
+Generally model developers don't need to probe the low-level mechanics of entity tabulation in OpenM++,
+but it can sometimes be useful.  
+Here's the declaration of that table:
 ```cpp
 table Person T06_BirthsByUnion  //EN Pregnancies by union status & order
 [trigger_entrances(parity_status, PS_PREGNANT)]
@@ -1072,9 +1073,8 @@ table Person T06_BirthsByUnion  //EN Pregnancies by union status & order
    * union_status+  //EN Union Status at pregnancy
 };
 ```
-
 With a 5,000 case run,
-this table looks like this:
+that table looks like this:  
 
 Union Status at pregnancy | Number of pregnancies
 ----------|----------------------
@@ -1088,7 +1088,7 @@ All | 4,633
 
 When analyzing table increments,
 it's generally best to restrict the table to a single entity of interest,
-because otherwise the output may be too voluminous.
+because otherwise the output may be too voluminous to be useful.
 
 Here's what that table looks like in a run with only 1 case:
 
@@ -1101,6 +1101,53 @@ After first union | 0
 Second union | 0
 After second union | 0
 All | 1
+
+The table shows that the 1 `Person` in the run had one pregnancy
+which occurred in the first 3 years of a first union.
+The marginal total over all `union_status` categories is of course also 1.
+
+The following run settings trace events,
+increments to this table,
+and changes to the two attributes `parity_status` and `union_status` used in the table declaration:
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 1
+
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 25
+MaximumLines = 20000
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowAttributes = yes
+SelectedAttributes = parity_status, union_status
+ShowEvents = yes
+ShowTableIncrements = yes
+SelectedTables = T06_BirthsByUnion
+```
+
+With these settings,
+the trace output looks like this:
+```
+         Time   Entity        Age       Id Trace               Value Name                          Remarks
+     0.000000   Person   0.000000        1 ENTER                                              
+     0.000000   Person   0.000000        1     attr                0   parity_status               initial
+     0.000000   Person   0.000000        1     attr                0   union_status                initial
+    24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent     
+    24.260999   Person  24.260999        1     attr                1   union_status                was 0
+    26.537813   Person  26.537813        1   EVENT                   FirstPregEvent           
+    26.537813   Person  26.537813        1     attr                1   parity_status               was 0
+    27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event        
+    27.260999   Person  27.260999        1   INCREMENT             1   T06_BirthsByUnion.acc0      cell=[1] accumulator=1
+    27.260999   Person  27.260999        1   INCREMENT             1   T06_BirthsByUnion.acc0      cell=[6] accumulator=1
+    27.260999   Person  27.260999        1     attr                2   union_status                was 1
+   100.000000   Person 100.000000        1   EVENT                   DeathEvent               
+   100.000000   Person 100.000000        1 EXIT                                               
+```
 
 
 
@@ -1127,43 +1174,6 @@ Here’s a code comment from the runtime which explains that a bit more:
     big_counter pending_event_counter;
 
 
-
-```ini
-[OpenM]
-TraceToFile = true
-
-[Parameter]
-SimulationCases = 1
-
-[EventTrace]
-ReportStyle = readable
-NameColumnWidth = 25
-MaximumLines = 20000
-ShowEnterSimulation = yes
-ShowExitSimulation = yes
-ShowAttributes = yes
-SelectedAttributes = parity_status, union_status
-ShowEvents = yes
-ShowTableIncrements = yes
-SelectedTables = T06_BirthsByUnion
-```
-
-```
-         Time   Entity        Age       Id Trace               Value Name                          Remarks
-     0.000000   Person   0.000000        1 ENTER                                              
-     0.000000   Person   0.000000        1     attr                0   parity_status               initial
-     0.000000   Person   0.000000        1     attr                0   union_status                initial
-    24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent     
-    24.260999   Person  24.260999        1     attr                1   union_status                was 0
-    26.537813   Person  26.537813        1   EVENT                   FirstPregEvent           
-    26.537813   Person  26.537813        1     attr                1   parity_status               was 0
-    27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event        
-    27.260999   Person  27.260999        1   INCREMENT             1   T06_BirthsByUnion.acc0      cell=[1] accumulator=1
-    27.260999   Person  27.260999        1   INCREMENT             1   T06_BirthsByUnion.acc0      cell=[6] accumulator=1
-    27.260999   Person  27.260999        1     attr                2   union_status                was 1
-   100.000000   Person 100.000000        1   EVENT                   DeathEvent               
-   100.000000   Person 100.000000        1 EXIT                                               
-```
 
 For INCREMENT rows, the Value column is the value of the increment being pushed to an accumulator (always 1 in this example because ‘unit’).
 There are two increments shown, one is for the body of the table, the other for the margin.
