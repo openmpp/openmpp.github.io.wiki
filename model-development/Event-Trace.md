@@ -1102,9 +1102,9 @@ Second union | 0
 After second union | 0
 All | 1
 
-The table shows that the 1 `Person` in the run had one pregnancy
-which occurred in the first 3 years of a first union.
-The marginal total over all `union_status` categories is of course also 1.
+The table shows that the one `Person` in the run had a single pregnancy
+which occurred in the first 3 years of the first union.
+The marginal total over all `union_status` categories is necessarily also 1.
 
 The following run settings trace events,
 increments to this table,
@@ -1149,30 +1149,38 @@ the trace output looks like this:
    100.000000   Person 100.000000        1 EXIT                                               
 ```
 
+The trace output is coherent with the table showns above:
+The `Person` experienced a `FirstPregEvent` at age 26.53,
+when `union_status` was at its second level `First union < 3 years` (which has integer value 1).
 
+The event trace shows two `INCREMENT` lines.
+The first pushes an increment with value 1 to cell `[1]` of the table,
+which is correct (index `[1]` is the second cell, corresponding to `First union < 3 years`).
+The second pushes the same increment to cell `[6]` of the table.
+That's correct because `[6]` is the margin index for the table dimension.
+An increment is always pushed to the body and to all margin dimensions,
+and all crossings of margin dimensions.
+For example, if a table has two dimensions and both have a margin,
+an increment will be pushed to 4 cells:
+one for the table body, one for each margin, and one for the combined margin.
 
-
-One thing to note is that by design table increments are ‘lazy’.
-They occur only when an attribute change would invalidate the pending increment.
-So, an increment may appear in the timeline later than expected (but is still valid).
+The `INCREMENT` lines are correct, but their timing in the `Person` timeline may be puzzling.
+That's because by design table increments are pushed to accumulators ‘lazily’.
+The pushes occur only when an attribute change would invalidate the pending increment
+(or when the entity exits the simulation).
+That means that, although valid,
+an increment may appear in the timeline later than might be expected.
 That can make interpretation of the increments in the timeline a bit tricky.
-You can see that in action below when a forthcoming change to union_status causes the pending increments to be processed and appear in the timeline.
+You can see that in action in the event trace when an upcoming change
+to `union_status` at time `27.260999` causes the pending increment
+to be pushed immediately before `union_status` changes.
+That increment was originally created when the table filter flashed `true` at time `26.537813`
+when the pregnancy occurred.
 
-Here’s a code comment from the runtime which explains that a bit more:
-
-    /**
-     * The value of the global event counter at the previous table update.
-     * 
-     * Table updates are lagged so that simultaneous changes in multiple classificatory dimensions
-     * and/or filter are processed together as a single table update.  This attribute together with
-     * the current value of the global event counter is used to detect that the previous table
-     * update is definitively finished and can be processed.
-     * 
-     * Because the global event counter is 1 for the first event, the default initialization value
-     * of zero for this attribute works as intended.
-     */
-    big_counter pending_event_counter;
-
+Table increments are lagged so that simultaneous changes in multiple classificatory dimensions
+and/or filter are processed together as a single table update.  This attribute together with
+the current value of the global event counter is used to detect that the previous table
+update is definitively finished and can be processed.
 
 
 For INCREMENT rows, the Value column is the value of the increment being pushed to an accumulator (always 1 in this example because ‘unit’).
