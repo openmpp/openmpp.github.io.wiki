@@ -1060,7 +1060,7 @@ Had entity 2 or 3 added links to other entities during the simulation, the set o
 
 This worked example illustrates Event Trace options which show `RiskPaths`
 pushing table increments to accumulators for the entity table `T06_BirthsByUnion`.
-Generally model developers don't need to probe the low-level mechanics of entity tabulation in OpenM++,
+Generally, model developers don't need to probe the low-level mechanics of entity tabulation in OpenM++,
 but it can sometimes be useful.  
 Here's the declaration of that table:
 ```cpp
@@ -1149,8 +1149,8 @@ the trace output looks like this:
    100.000000   Person 100.000000        1 EXIT                                               
 ```
 
-The trace output is coherent with the table showns above:
-The `Person` experienced a `FirstPregEvent` at age 26.53,
+The trace output is coherent with the table shown above:
+The `Person` experienced a `FirstPregEvent` at age `26.537813`,
 when `union_status` was at its second level `First union < 3 years` (which has integer value 1).
 
 The event trace shows two `INCREMENT` lines.
@@ -1159,29 +1159,25 @@ which is correct (index `[1]` is the second cell, corresponding to `First union 
 The second pushes the same increment to cell `[6]` of the table.
 That's correct because `[6]` is the margin index for the table dimension.
 An increment is always pushed to the body and to all margin dimensions,
-and all crossings of margin dimensions.
+and to all crossings of margin dimensions.
 For example, if a table has two dimensions and both have a margin,
 an increment will be pushed to 4 cells:
-one for the table body, one for each margin, and one for the combined margin.
+one for the table body, one for each margin, and one for the crossed margins.
 
-The `INCREMENT` lines are correct, but their timing in the `Person` timeline may be puzzling.
-That's because by design table increments are pushed to accumulators ‘lazily’.
-The pushes occur only when an attribute change would invalidate the pending increment
-(or when the entity exits the simulation).
-That means that, although valid,
-an increment may appear in the timeline later than might be expected.
+The `INCREMENT` lines above are correct, but their timing in the `Person` timeline may be puzzling.
+That's because by design a table increments is pushed to an accumulator ‘lazily’.
+The push happens only when an upcoming attribute change would invalidate the pending increment.
+Pushes can also happen when the entity exits the simulation.
+So, an increment may appear in the timeline later than might be expected.
 That can make interpretation of the increments in the timeline a bit tricky.
-You can see that in action in the event trace when an upcoming change
+You can see that in action in the event trace output above when an upcoming change
 to `union_status` at time `27.260999` causes the pending increment
 to be pushed immediately before `union_status` changes.
 That increment was originally created when the table filter flashed `true` at time `26.537813`
 when the pregnancy occurred.
 
-Table increments are lagged so that simultaneous changes in multiple classificatory dimensions
-and/or filter are processed together as a single table update.  This attribute together with
-the current value of the global event counter is used to detect that the previous table
-update is definitively finished and can be processed.
-
+Table increments are 'lazy' to ensure that changes in multiple classificatory dimensions
+and/or filter settle down before being treated as a single finalized and coherent table increment.
 
 For INCREMENT rows, the Value column is the value of the increment being pushed to an accumulator (always 1 in this example because ‘unit’).
 There are two increments shown, one is for the body of the table, the other for the margin.
