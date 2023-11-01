@@ -1157,7 +1157,7 @@ Multilink - initial       | `multi`   |             | multilink name | A list of
 Multilink - add           | `multi++` | The `entity_id` of the added entity | multilink name |  A list of all entities in the multilink.
 Multilink - remove        | `multi--` | The `entity_id` of the removed entity | multilink name | A list of all entities in the multilink.
 Entity added to list of selected entities| `selected++` | The `entity_id` of the added entity | link or multilink name |
-Table increment/accumulator | `INCREMENT` | The value of the increment | table name and accumulator # | The table cell indices of the accumulator to which the increment was pushed, and the updated value of the accumulator.
+Table increment pushed to accumulator | `INCREMENT` | The value of the increment | table name and accumulator # | The table cell indices of the accumulator to which the increment was pushed, and the updated value of the accumulator.
 [[back to topic contents]](#topic-contents)
 
 ### Event trace options
