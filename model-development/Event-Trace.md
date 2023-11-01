@@ -1162,12 +1162,13 @@ Table increment pushed to accumulator | `INCREMENT` | The value of the increment
 
 ### Event trace options
 
-Event trace options fall into four broad categories which are described in the following sections.
+Event trace options fall into five broad categories which are described in the following sections.
 
 * [Format](#event-trace-options---format) `ReportStyle`, `MaximumLines`, `NameColumnWidth`  
 * [Filters](#event-trace-options---filters) Block/pass messages based on entity characteristics  
 * [Events](#event-trace-options---events) Block/pass messages on events and entity life cycle  
 * [Attributes](#event-trace-options---attributes) Block/pass messages on attribute changes
+* [Increments](#event-trace-options---table-increments) Block/pass messages on push table increment to accumulator
 
 For reference, here is an extract of a model run `.ini` file with all event trace options:
 
@@ -1396,6 +1397,24 @@ The value of an attribute of type classification or partition is `{0,1,2,...}`.
 For examples, see  
 [Worked example 2](#worked-example-2) Tracing attributes  
 [Worked example 3](#worked-example-3) Tracing links and multilinks  
+
+[[back to event trace options]](#event-trace-options)  
+[[back to topic contents]](#topic-contents)
+
+#### Event trace options - table increments
+
+Table increment options pass or block messages related to pushing table increments to accumulators.
+An entity produces a table increment message whenever it pushes a completed increment to an accumulator. 
+
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+ShowTableIncrements            | yes/no | no | Pass/block push increment message
+SelectedTables                 | comma separated list | empty | Block table increment message if table not in this list (unless list is empty).
+
+If `SelectedTables` is not specified, _all_ push increment messages are passed.
+
+For an example, see  
+[Worked example 4](#worked-example-4) Tracing table increments  
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)
