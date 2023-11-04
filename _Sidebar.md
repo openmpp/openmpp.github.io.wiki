@@ -36,6 +36,7 @@
 * [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
+* [UI: Compare model run results](Ompp-UI-Run-Compare)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 #### OpenM++ web-service: API and cloud setup
