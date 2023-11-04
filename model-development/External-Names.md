@@ -10,6 +10,7 @@ These names are used in `csv` files produced by `dbcopy` and in downloads from t
 #### Topic contents
 * [Default name](#default-name)
 * [Explicit name](#explicit-name)
+* [Identifying missing explicit names](#identifying-missing-explicit-names)
 * [Heuristic name](#heuristic-name)
 * [Name restrictions](#name-restrictions)
 * [All generated names](#all-generated-names)
@@ -18,8 +19,8 @@ These names are used in `csv` files produced by `dbcopy` and in downloads from t
 
 Each dimension of a parameter or table, each expression of a table,
 and each enumerator of a classification has an associated *external name*.
-The OpenM++ compiler provides a *default name* for each *external name*,
-which can be overridden by an *explicit name* or a *heuristic name*.
+The OpenM++ compiler provides a *default name* for each *external name*.
+The *default name* can be overridden by an *explicit name* or a *heuristic name*.
 
 The default name for a parameter dimension has the form `ParameterName.DimN`,
 where `N` is `{0,1,...,rank-1}`,
@@ -28,11 +29,12 @@ and `rank` is the number of parameter dimensions.
 The default name for a table dimension has the form `TableName.DimN`,
 where `N` is `{0,1,...,rank-1}`,
 and `rank` is the number of classificatory dimensions in the table,
-i.e. the number of dimensions not counting the expression dimension.
+i.e. the number of dimensions not counting the expression 'dimension'.
 Because `rank` excludes the expression dimension of a table,
 the expression dimension is skipped over in the numbering of a table dimension default name.  
-*Note:* The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE` comments,
-which count the expression dimension of the table in the numbering scheme.
+**Note:** The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE` documentation comments.
+For compatibility with Modgen models,
+documentation comments count the expression dimension of the table in the numbering scheme.
 For more on labels and notes, see 
 [symbol labels](model-documentation#symbol-labels).
 
@@ -179,9 +181,68 @@ or by using the comment-based syntax
 
 [[back to topic contents]](#topic-contents)
 
+### Identifying missing explicit names
+
+If a default name is being used,
+a downloaded parameter or table has column names like `Dim0` or `Dim2`,
+and table expressions like `Expr2` or `Expr5`,
+which are less than helpful for model users.
+An issue for model developers is to identify missing explicit names like these,
+and, once identified, to insert the missing explicit name in the model code.
+
+The OpenM++ compiler supports a family of options to aid that process.
+Each member of the family targets a specific kind of missing explicit name.
+When an option is set to `on`,
+the compiler will generate a warning for each missing explicit name of that kind.
+The warning includes the model code file and line where the symbol was declared.
+In an IDE like Visual Studio,
+double-clicking on the warning in the log window
+navigates immediately to that model source code location in the IDE editor.
+
+By default these options are `off`.
+Multiple options can be turned `on` at the same time.
+
+The following example identifies all dimensions and expressions of published tables in `RiskPaths`
+which lack an explicit name.  
+Inserting the following line in `ompp_framework.ompp`
+```cpp
+options missing_name_warning_published_table = on;
+```
+causes the compiler to emit warnings like:
+```
+1>../code/Tables.mpp(40): warning : missing explicit name for dimension 0 of published table 'T02_TotalPopulationByYear'
+1>../code/Tables.mpp(42): warning : missing explicit name for expression 0 of published table 'T02_TotalPopulationByYear'
+1>../code/Tables.mpp(43): warning : missing explicit name for expression 1 of published table 'T02_TotalPopulationByYear'
+```
+
+Double-clicking one of these warnings navigates directly to the model code line of the dimension or expression.
+
+The following table lists the available options to emit warnings for missing explicit names,
+grouped by category.
+The Scope column shows what produces a warning for the given option.
+
+Option                            | Scope
+----------------------------------|------
+**All** | 
+&nbsp;&nbsp;missing_name_warning_classification | classification level (enumerator)
+&nbsp;&nbsp;missing_name_warning_parameter | dimension
+&nbsp;&nbsp;missing_name_warning_table | dimension, expression
+**Published only** | 
+&nbsp;&nbsp;missing_name_warning_published_classification | as above, but only for published symbols
+&nbsp;&nbsp;missing_name_warning_published_parameter | as above, but only for published symbols
+&nbsp;&nbsp;missing_name_warning_published_table | as above, but only for published symbols
+
+[[back to topic contents]](#topic-contents)
+
 ### Heuristic name
 
-A *heuristic name* is a name which replaces a default name with a name generated by the OpenM++ compiler.  A heuristic name is generated based on contextual information about the dimension or measure, if no explicit name was provided in model code.
+A *heuristic name* is a name which replaces a default name with a name generated by the OpenM++ compiler.
+A heuristic name is generated based on contextual information about the dimension or expression,
+if no explicit name was provided in model code.
+Explicit names are generally preferable to heuristic names.
+Heuristic names can provide an immediate improvement in the usability
+of downloaded parameters and tables,
+replacing default names like `Dim2` or `Expr5` with something better.
 
 Heuristic names are not generated by default.  To generate heuristic names, include the following statement in model source code:
 
