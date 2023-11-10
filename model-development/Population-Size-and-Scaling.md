@@ -58,7 +58,7 @@ The following table shows the available choices to specify population scaling fo
 `use` module      | Description
 ----------------- | ----------
 `case_based/case_based_scaling_exogenous.ompp` | The simulated population in each sub/member/replicate is scaled to represent the real-world population given by the input parameter `SimulatedPopulation`, which is declared in this module.  Incorporates weights if model uses [weighted tabulation](weighted-tabulation).
-`case_based/case_based_scaling_endogenous.ompp` |  The simulated population in each sub/member/replicate is scaled to represent a real-world population provided by model code by a call to the global function SetPopulation().
+`case_based/case_based_scaling_endogenous.ompp` |  The simulated population in each sub/member/replicate is scaled to represent a real-world population provided by model code by a call to the global function SetPopulation().  Incorporates weights if model uses [weighted tabulation](weighted-tabulation).
 `case_based/case_based_scaling_none.ompp` | The simulated population in each sub/member/replicate is scaled to the number of cases in the run.  For a run with a single member, this is equivalent to no population scaling.  For a run with more than one member, each member is scaled up by the number of members in the run.
 `case_based/case_based_scaling_endogenous_or_none.ompp` | Acts like `case_based_scaling_endogenous` if the parameter `DisablePopulationScaling` is `false`, or like `case_based_scaling_none` if `true`.
 `case_based/case_based_scaling_disable.ompp` | Disables population scaling. Each sub is scaled up by the number of subs, which causes overall (average) run results to become the sums of the original (unscaled) subs.
