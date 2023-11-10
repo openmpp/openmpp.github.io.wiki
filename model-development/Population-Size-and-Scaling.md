@@ -7,8 +7,8 @@ This topic describes ways a model can specify the size of the simulation populat
 
 #### Topic contents
 * [Introduction](#introduction)
-* [Population size and scaling - case-based model](#population-size-and-scaling-case-based) 
-* [Population size and scaling - time-based model](#population-size-and-scaling-time-based) 
+* [Population size and scaling - case-based model](#population-size-and-scaling---case-based) 
+* [Population size and scaling - time-based model](#population-size-and-scaling---time-based) 
 
 ### Introduction
 
