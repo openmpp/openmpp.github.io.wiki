@@ -7,8 +7,8 @@ This topic describes ways a model can specify the size of the simulation populat
 
 #### Topic contents
 * [Introduction](#introduction)
-* [Population size and scaling for a case-based model](#population-size-and-scaling-for-a-case-based model) 
-* [Population size and scaling for a time-based model](#population-size-and-scaling-for-a-time-based model) 
+* [Population size and scaling - case-based model](#population-size-and-scaling-case-based) 
+* [Population size and scaling - time-based model](#population-size-and-scaling-time-based) 
 
 ### Introduction
 
@@ -31,7 +31,7 @@ To support different model frameworks OpenM++ includes a library of source code 
 
 [[back to topic contents]](#topic-contents)
 
-### Population size and scaling for a case-based model
+### Population size and scaling - case-based
 
 Population size and scaling is specified for a case-based model by selecting a pair of modules from the `use` library,
 one which determines population size and one which determines population scaling.
@@ -65,7 +65,7 @@ The following table shows the available choices to specify population scaling fo
 
 [[back to topic contents]](#topic-contents)
 
-### Population size and scaling for a time-based model
+### Population size and scaling - time-based
 
 Population size and scaling is specified for a time-based model by selecting a module from the `use` library which determines both population size and scaling.  All such modules declare a parameter `StartingPopulationSize` which gices the size of the starting population.  The size of the starting population is the same for all members of a time-based model run.
 
