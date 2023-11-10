@@ -7,6 +7,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Create new scenario or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [Run the Model](Ompp-UI-Run-the-Model)
+* [Compare model run results](Ompp-UI-Run-Compare)
 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background)
@@ -83,7 +84,7 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 
 ### Screenshot: Ad hoc measures
 
-![OpenM++ UI: ad hoc measures](./images/ompp_ui/omppUI_adhoc_measures_2023_08_03.png "OpenM++ UI: ad hoc measures")
+![OpenM++ UI: ad hoc measures](./images/ompp_ui/omppUI_ad_hoc_values_2023_11_03.png "OpenM++ UI: ad hoc measures")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Model runs

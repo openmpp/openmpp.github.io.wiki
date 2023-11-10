@@ -36,6 +36,7 @@
 * [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
+* [UI: Compare model run results](Ompp-UI-Run-Compare)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 #### OpenM++ web-service: API and cloud setup
@@ -49,13 +50,14 @@
 
 * [Use R to save output table into CSV file](Use-R-to-save-table-into-csv)
 * [Use R to save output table into Excel](Use-R-to-save-table-into-Excel)
+* [Run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
+* [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
+* [Run RiskPaths model in cloud from local PC](Run-RiskPaths-Model-from-local-PC-R-in-cloud)
+* [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
+* [Run model from R: simple loop over model parameter](Run-Model-from-R)
+* [Run RiskPaths model from R: advanced parameters scaling](Run-RiskPaths-Model-from-R)
 * [Run model from Python: simple loop over model parameter](Run-Model-from-Python)
 * [Run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
-* [Run model from R: simple loop over model parameter](Run-Model-from-R)
-* [Run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
-* [Run RiskPaths model from R: advanced parameters scaling](Run-RiskPaths-Model-from-R)
-* [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
-* [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
 
 #### Docker
 
