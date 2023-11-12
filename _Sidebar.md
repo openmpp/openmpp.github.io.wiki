@@ -39,6 +39,34 @@
 * [UI: Compare model run results](Ompp-UI-Run-Compare)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
+#### Model Development Topics
+
+* [Censor Event Time](censor-event-time)
+* [Create Import Set](create-import-set)
+* [Entity Attributes in C++](Entity-Attributes-in-Cpp)
+* [Entity Function Hooks](Entity-Function-Hooks)
+* [Entity Member Packing](Entity-Member-Packing)
+* [Entity Tables](Entity-Tables)
+* [Events](Events)
+* [Event Trace](Event-Trace)
+* [External Names](external-names)
+* [Illustrative Model `Align1`](Illustrative-Model-Align1)
+* [Local Random Streams](Local-Random-Streams)
+* [Memory Use](Memory-Use)
+* [Microdata Output](Microdata-Output)
+* [Model Metrics Report](Model-Metrics-Report)
+* [Model Code](model-code)
+* [Model Documentation](model-documentation)
+* [Model Localization](Model-Localization)
+* [Model Resource Use](Model-Resource-Use)
+* [OpenM++ Compiler](Omc-Run-Options)
+* [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content)
+* [Population Size and Scaling](Population-Size-and-Scaling)
+* [Test Models](Test-Models)
+* [Time-like and Event-like Attributes](time-like-and-event-like-attributes)
+* [Use Modules](Use-Modules)
+* [Weighted Tabulation](Weighted-Tabulation)
+
 #### OpenM++ web-service: API and cloud setup
 
 * [Oms: openM++ web-service](Oms-web-service)
