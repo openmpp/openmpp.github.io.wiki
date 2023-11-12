@@ -229,6 +229,13 @@ dbcopy -m modelOne -dbcopy.To csv-all
 ```
 In that case all model runs will be in "all_model_runs" sub-directory and all input sets are in "all_input_sets".
 
+You can suppress zero values and / or NULL (missing) values in output tables and microdata CSV files:
+```
+dbcopy -m modelOne -dbcopy.To csv -dbcopy.NoZeroCsv
+dbcopy -m modelOne -dbcopy.To csv -dbcopy.NoNullCsv
+dbcopy -m modelOne -dbcopy.To csv -dbcopy.NoNullCsv -dbcopy.NoZeroCsv
+```
+
 ### Use dbcopy: Export set of input parameters into text files
 
 ```
