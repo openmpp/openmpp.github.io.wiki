@@ -36,7 +36,7 @@ the expression dimension is skipped over in the numbering of a table dimension d
 For compatibility with Modgen models,
 documentation comments count the expression dimension of the table in the numbering scheme.
 For more on labels and notes, see 
-[symbol labels](model-documentation#symbol-labels).
+[symbol labels](Model-Documentation#symbol-labels).
 
 The default name for a table expression has the form `TableName.ExprN`,
 where N is `{0,1,...,expressions-1}`,

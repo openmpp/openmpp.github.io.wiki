@@ -43,7 +43,7 @@
 
 * [Censor Event Time](Censor-Event-Time)
 * [Create Import Set](Create-Import-Set)
-* [Entity Attributes in C++](Entity-attributes-in-Cpp)
+* [Entity Attributes in C++](Entity-Attributes-in-Cpp)
 * [Entity Function Hooks](Entity-Function-Hooks)
 * [Entity Member Packing](Entity-Member-Packing)
 * [Entity Tables](Entity-Tables)

@@ -88,7 +88,7 @@ Many of the named symbols declared in the OpenM++ code of a model are transforme
 
 There are some situations where the objects which implement entity attributes can produce unexpected C++ compiler error messages in C++ model code.
 For more on this issue and how to address it, see 
-[Entity attributes in C++](Entity-attributes-in-Cpp).
+[Entity Attributes in C++](Entity-Attributes-in-Cpp).
 
 #### Model functions in OpenM++ and C++ 
 
