@@ -146,7 +146,7 @@ Labels for model symbols are also used to aid a model developer using those symb
 The OpenM++ compiler uses a model's labels to construct doxygen comments in generated C++ code,
 which are used by the IDE to display contextual pop-ups for symbols in the model C++ code,
 as described 
-[below](model-documentation#doxygen-brief-descriptions-for-model-symbols).
+[below](Model-Documentation#doxygen-brief-descriptions-for-model-symbols).
 
 See the subtopic
 [identifying missing symbol documentation](#identifying-missing-symbol-documentation)

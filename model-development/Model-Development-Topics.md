@@ -17,7 +17,7 @@ This topic contains links to model development topics which have not yet been in
 * [Microdata Output](Microdata-Output): Allows a model to output records containing entity attributes
 * [Model Metrics Report](Model-Metrics-Report): Description and illustration of the Model Metrics report produced by the OpenM++ compiler
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
-* [Model Documentation](model-documentation): Authoring, incorporating and using model documentation
+* [Model Documentation](Model-Documentation): Authoring, incorporating and using model documentation
 * [Model Localization](Model-Localization): Translation of model messages
 * [Model Resource Use](Model-Resource-Use): Activating and interpreting information about model resource use
 * [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
