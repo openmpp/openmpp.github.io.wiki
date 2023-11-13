@@ -4,7 +4,7 @@ This topic contains links to model development topics which have not yet been in
 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
 * [Create Import Set](create-import-set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
-* [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
+* [Entity Attributes in C++](Entity-attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
 * [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
 * [Entity Member Packing](Entity-Member-Packing): How to pack entity members to reduce memory use
 * [Entity Tables](Entity-Tables): Entity tables
@@ -15,10 +15,10 @@ This topic contains links to model development topics which have not yet been in
 * [Local Random Streams](Local-Random-Streams): Random number generator streams for individual entities
 * [Memory Use](Memory-Use): A compendium of techniques to economize memory in time-based models
 * [Microdata Output](Microdata-Output): Allows a model to output records containing entity attributes
-* [Model Metrics Report](Model-Metrics-Report): Description and illustration of the Model Metrics report produced by the OpenM++ compiler
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Documentation](Model-Documentation): Authoring, incorporating and using model documentation
 * [Model Localization](Model-Localization): Translation of model messages
+* [Model Metrics Report](Model-Metrics-Report): Description and illustration of the Model Metrics report produced by the OpenM++ compiler
 * [Model Resource Use](Model-Resource-Use): Activating and interpreting information about model resource use
 * [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
 * [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content): Control parameter and table presence and display
