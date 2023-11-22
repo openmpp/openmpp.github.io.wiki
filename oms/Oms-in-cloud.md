@@ -254,15 +254,15 @@ Above assume following directory structure:
         models/
               bin/  -> Alice's model.exe and model.sqlite directory
               log/  -> Alice's directory for models run log files
-	            home/ -> Alice's personal home directory
-	              io/download  -> Alice's directory for download files
+	      home/ -> Alice's personal home directory
+	        io/download  -> Alice's directory for download files
                 io/upload    -> Alice's directory to upload files
     bob/     -> user Bob "root" directory
         models/
               bin/  -> Bob's model.exe and model.sqlite directory
               log/  -> Bob's directory for models run log files
-	            home/ -> Bob's personal home directory
-	              io/download  -> Bob's directory for download files
+	      home/ -> Bob's personal home directory
+	        io/download  -> Bob's directory for download files
                 io/upload    -> Bob's directory to upload files
     job/  -> model run jobs control directory, it must be shared between all users
           job.ini   -> (optional) job control settings
@@ -881,15 +881,15 @@ For that I am usually creating "user" `test`.
         models/
               bin/  -> Alice's model.exe and model.sqlite directory
               log/  -> Alice's directory for models run log files
-	            home/ -> Alice's personal home directory
-	              io/download  -> Alice's directory for download files
+	      home/ -> Alice's personal home directory
+	        io/download  -> Alice's directory for download files
                 io/upload    -> Alice's directory to upload files
     bob/     -> user Bob "root" directory
         models/
               bin/  -> Bob's model.exe and model.sqlite directory
               log/  -> Bob's directory for models run log files
-	            home/ -> Bob's personal home directory
-	              io/download  -> Bob's directory for download files
+	      home/ -> Bob's personal home directory
+	        io/download  -> Bob's directory for download files
                 io/upload    -> Bob's directory to upload files
     job/  -> model run jobs control directory, it must be shared between all users
           job.ini   -> (optional) job control settings
