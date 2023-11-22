@@ -16,8 +16,8 @@ Following directory structure expected:
     models/
           bin/  -> default model.exe and model.sqlite directory
           log/  -> default directory for models run log files
-	        home/ -> user personal home directory
-	            io/download  -> user directory for download files
+	  home/ -> user personal home directory
+	      io/download  -> user directory for download files
               io/upload    -> user directory to upload files
     job/  -> model run jobs control directory
           job.ini   -> job control settings
