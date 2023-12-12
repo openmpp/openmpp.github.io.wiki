@@ -26,6 +26,10 @@ Typically we are using SQLite database files to run the model and in that case y
 ```
 modelOne.exe -db C:\My-Model\m1.sqlite
 ```
+It is often SQLite database file is in the same directory as model.exe file and file name is ModelName.sqlite, you can run model as:
+```
+my/model/dir/model.exe -OpenM.SqliteFromBin
+```
 If database connection string is not specified then model try to open SQLite database OM_MODEL_NAME.sqlite (i.e.: `modelOne.sqlite`) in current working directory. Default database connection string is:
 ```
 Database=OM_MODEL_NAME.sqlite; Timeout=86400; OpenMode=ReadWrite;
@@ -119,6 +123,9 @@ to find out more about ini-file structure supported by openM++.
 Example of model ini-file:
 ```ini
 
+; Lines started with ; semicolon are just a comments
+# Lines started with # hash are just a comments
+
 ;#============================================================================
 ;#
 ;# model parameters
@@ -181,14 +188,24 @@ Example of model ini-file:
 ; NotOnRoot = false
 
 ;# database connection string
-;#    default database name: model_name.sqlite
+;#    default database name: ModelName.sqlite
 ;
-; Database = "Database=modelOne.sqlite; Timeout=86400; OpenMode=ReadWrite;"
+; Database = "Database=ModelName.sqlite; Timeout=86400; OpenMode=ReadWrite;"
 
 ;# path to SQLite database file
-;# If Database= option also specified then Sqlite= option ignored.
+;#
+;# If Database option (see above) specified then this SQLite option has no effect
+;# Database option has higher priority over this Sqlite option.
 ;
 ; Sqlite = /path/to/my-model.sqlite
+
+;# if SqliteFromBin is true the use model SQLite database file located next to model.exe
+;# model database file path: directory/of/model/exe/ModelName.sqlite
+;#
+;# If any of Database or SQLite options (see above) specified then this SqliteFromBin option has no effect
+;# Database and SQLite option has higher priority over this Sqlite option.
+;
+; SqliteFromBin = false
 
 ;# name of model run results
 ;# if not specified then automatically generated
