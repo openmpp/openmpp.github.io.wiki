@@ -22,6 +22,10 @@ modelOne.exe "-Parameter.StartingSeed" 123 "-ini" "small.ini"
 
 ### OpenM++ database connection
 
+Typically we are using SQLite database files to run the model and in that case you just specifiy a path to your sqlite file:
+```
+modelOne.exe -db C:\My-Model\m1.sqlite
+```
 If database connection string is not specified then model try to open SQLite database OM_MODEL_NAME.sqlite (i.e.: `modelOne.sqlite`) in current working directory. Default database connection string is:
 ```
 Database=OM_MODEL_NAME.sqlite; Timeout=86400; OpenMode=ReadWrite;
@@ -32,7 +36,6 @@ You can specify database connection string as command line argument, i.e.:
 ```
 modelOne.exe -OpenM.Database "Database=C:\My Model\m1.sqlite; Timeout=86400; OpenMode=ReadWrite;"
 ```
-
 Or, more convenient, by using ini-file
 ```
 modelOne.exe -ini C:\MyModel\small.ini
@@ -181,6 +184,11 @@ Example of model ini-file:
 ;#    default database name: model_name.sqlite
 ;
 ; Database = "Database=modelOne.sqlite; Timeout=86400; OpenMode=ReadWrite;"
+
+;# path to SQLite database file
+;# If Database= option also specified then Sqlite= option ignored.
+;
+; Sqlite = /path/to/my-model.sqlite
 
 ;# name of model run results
 ;# if not specified then automatically generated
