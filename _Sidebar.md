@@ -50,6 +50,7 @@
 * [Events](Events)
 * [Event Trace](Event-Trace)
 * [External Names](External-Names)
+* [Generated Model Documentation](Generated-Model-Documentation)
 * [Illustrative Model `Align1`](Illustrative-Model-Align1)
 * [Local Random Streams](Local-Random-Streams)
 * [Memory Use](Memory-Use)
@@ -66,6 +67,7 @@
 * [Time-like and Event-like Attributes](Time-Like-and-Event-like-Attributes)
 * [Use Modules](Use-Modules)
 * [Weighted Tabulation](Weighted-Tabulation)
+* [File-based Parameter Values](File-based-Parameter-Values)
 
 #### OpenM++ web-service: API and cloud setup
 

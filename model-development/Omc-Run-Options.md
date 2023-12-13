@@ -37,8 +37,9 @@ Following options are supported by omc command line:
 * `-Omc.SqliteDir`     output directory to create model SQLite database
 * `-Omc.SqlPublishTo`  create sql scripts to publish in `SQLite,MySQL,PostgreSQL,MSSQL,Oracle,DB2`, default: `SQLite`
 * `-OpenM.IniFile`     some/optional/omc.ini
-* `-OpenM.NoLineDirectives` suppress #line directives in generated C++, default: false
-* `-OpenM.NoMetadata` suppress production of model metadata (model cannot be run), default: false
+* `-Omc.ModelDoc`      generate human-readable model documentation, default: false
+* `-Omc.NoLineDirectives` suppress #line directives in generated C++, default: false
+* `-Omc.NoMetadata`    suppress production of model metadata (model cannot be run), default: false
 * `-Omc.TraceScanning` detailed tracing from scanner, default: false
 * `-Omc.TraceParsing`  detailed tracing from parser, default: false
 * `-Omc.MessageLanguage`    language to display output messages, default: user environment settings

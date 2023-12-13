@@ -11,6 +11,7 @@ This topic contains links to model development topics which have not yet been in
 * [Events](Events): All about events (under construction)
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [External Names](external-names): How to specify the external names of dimensions, expressions, and enumerators
+* [Generated Model Documentation](Generated-Model-Documentation): Human-readable reference documentation for a model
 * [Illustrative Model `Align1`](Illustrative-Model-Align1): An experimental model which manipulates the event queue to align with external counts
 * [Local Random Streams](Local-Random-Streams): Random number generator streams for individual entities
 * [Memory Use](Memory-Use): A compendium of techniques to economize memory in time-based models

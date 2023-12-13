@@ -5,8 +5,9 @@ how model developers can use it in an IDE or as doxygen-generated HTML content,
 and how model users can access it.
 
 #### Related topics
-* [Model Code](model-code)
+* [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Code - Hiding syntactic islands](model-code#hiding-syntactic-islands)
+* [Generated Model Documentation](Generated-Model-Documentation): Human-readable reference documentation for a model
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
