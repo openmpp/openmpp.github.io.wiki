@@ -32,7 +32,9 @@ This is followed by a description of how the generated output is organized, usin
 By default, the OpenM++ compiler does not produce stand-alone documentation.
 The command line option `-Omc.ModelDoc` or the corresponding `ini` option can be used to turn it on.
 
-In Visual Studio, the Model project OpenM++ property page contains a selectable option to activate it.
+In Visual Studio, the Model project OpenM++ property page contains a selectable option to activate it:
+
+![Model property page in Visual Studio](./images/generated_model_documentation_model_property_page_2023-12-13.png "Model property page in Visual Studio")
 
 The generated stand-alone documentation,
 in each of the model's supported languages,
