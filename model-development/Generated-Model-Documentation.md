@@ -13,7 +13,7 @@ using the OpenM++ compiler.
 
 ### Introduction and outline
 
-Human language labels and notes for model symbols can be supplied to the OpenM++ compiler,
+Human language labels and notes for model symbols can be supplied by a model developer to the OpenM++ compiler,
 as described in 
 [Model Documentation](Model-Documentation).
 These labels and notes are published as metadata when a model is built.
@@ -23,7 +23,7 @@ can be formatted and published by the OpenM++ compiler as stand-alone reference 
 
 This topic first describes how to tell the OpenM++ compiler to produce stand-alone human-readable reference documentation,
 and where the output is located.
-This is followed by a decription of how the generated output is organized, using `RiskPaths` as an example.
+This is followed by a description of how the generated output is organized, using `RiskPaths` as an example.
 
 [[back to topic contents]](#topic-contents)
 
@@ -33,6 +33,10 @@ By default, the OpenM++ compiler does not produce stand-alone documentation.
 The command line option `-Omc.ModelDoc` or the corresponding `ini` option can be used to turn it on.
 
 In Visual Studio, the Model project OpenM++ property page contains a selectable option to activate it.
+
+The generated stand-alone documentation,
+in each of the model's supported languages,
+is written to files in the folder...
 
 [[back to topic contents]](#topic-contents)
 
