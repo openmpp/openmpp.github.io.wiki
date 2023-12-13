@@ -69,7 +69,7 @@ Of course, you can also use 32bit version of OpenMPI or MPICH.
 Tested platforms:
 * Windows 10, Windows 7 (64 and 32 bits), 2016 (64 bit)
 * expected to work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, not regulary tested
-* Visual Studio 2019 or 2017 (VS 2017 not supported, but may work), including Community Edition
+* Visual Studio 2021 or 2019 (VS 2017 not supported, but may work), including Community Edition
 * (optional) Microsoft MPI SDK Redistributable Package
 
 To build **debug version** of openM++:

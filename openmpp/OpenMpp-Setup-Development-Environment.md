@@ -40,7 +40,7 @@ Apple clang version 11.0.0 (clang-1100.0.33.12)
 ```
 **MacOS:** install command line developer tools, if not installed already by Xcode: `xcode-select --install`
 
-**Windows:** Make sure you have Visual Studio 2019 or 2017 installed with latest update (VS 2017 is not supported but may work).
+**Windows:** Make sure you have Visual Studio 2021 or 2019 installed with latest update (VS 2017 is not supported but may work).
 
 If you are using different c++ vendor, i.e. Intel c++ then compile and run following test:
 ```cpp
