@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Generated Model Documentation**
 
-This topic describes hot to generate stand-alone human-readable reference documentation for a model
+This topic describes how to generate stand-alone human-readable reference documentation for a model
 using the OpenM++ compiler.
 
 #### Related topics
@@ -23,7 +23,7 @@ can be formatted and published by the OpenM++ compiler as stand-alone reference 
 
 This topic first describes how to tell the OpenM++ compiler to produce stand-alone human-readable reference documentation,
 and where the output is located.
-This is followed by an example.
+This is followed by a decription of how the generated output is organized, using `RiskPaths` as an example.
 
 [[back to topic contents]](#topic-contents)
 
