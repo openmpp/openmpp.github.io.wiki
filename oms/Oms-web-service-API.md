@@ -143,6 +143,18 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [Read microdata values from model run (enum id's)](Oms-API-Read-Run-Microdata-value-Ids)
     POST /api/model/:model/run/:run/microdata/value-id
 
+#### [Read aggregated microdata from model run](Oms-API-Read-Run-Microdata-aggregated)
+    POST /api/model/:model/run/:run/microdata/calc
+
+#### [Read aggregated microdata from model run (enum id's)](Oms-API-Read-Run-Microdata-aggregated-Ids)
+    POST /api/model/:model/run/:run/microdata/calc-id
+
+#### [Read  microdata run comparison](Oms-API-Read-Run-Microdata-compare-runs)
+    POST /api/model/:model/run/:run/microdata/compare
+
+#### [Read  microdata run comparison (enum id's)](Oms-API-Read-Run-Microdata-compare-runs-Ids)
+    POST /api/model/:model/run/:run/microdata/compare-id
+
 
 ### GET Parameters, Output Tables or Microdata values
 
@@ -185,6 +197,16 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/microdata/:name/value
     GET /api/model/:model/run/:run/microdata/:name/value/start/:start
     GET /api/model/:model/run/:run/microdata/:name/value/start/:start/count/:count
+
+#### [GET aggregated microdata from model run](Oms-API-GET-Run-Microdata-aggregated)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/start/:start
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/start/:start/count/:count
+
+#### [GET microdata run comparison](Oms-API-GET-Run-Microdata-compare-runs)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/start/:start
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/start/:start/count/:count
 
 
 ### GET Parameters, Output Tables or Microdata values as CSV
@@ -252,6 +274,22 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET csv microdata values from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-value-Ids)
     GET /api/model/:model/run/:run/microdata/:name/csv-id
     GET /api/model/:model/run/:run/microdata/:name/csv-id-bom
+
+#### [GET csv aggregated microdata from model run](Oms-API-GET-Run-Microdata-csv-aggregated)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/csv
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/csv-bom
+
+#### [GET csv aggregated microdata from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-aggregated-Ids)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/csv-id
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/csv-id-bom
+
+#### [GET csv microdata run comparison](Oms-API-GET-Run-Microdata-csv-compare)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/csv
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/csv-bom
+
+#### [GET csv microdata run comparison (enum id's)](Oms-API-GET-Run-Microdata-csv-compare-Ids)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/csv-id
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/csv-id-bom
 
 
 ### GET Modeling Task metadata and task run history
