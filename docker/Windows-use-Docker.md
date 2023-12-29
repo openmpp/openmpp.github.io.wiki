@@ -133,7 +133,8 @@ You should do "Switch to Windows containers":
 
 ![Switch to Windows containers done](./images/docker/docker_switch_to_win_20190216.png "Switch to Windows containers done")
 
-This menu can be accessed by right-clicking the Docker icon in the system tray.
+This menu can be accessed by right-clicking the Docker icon in the system tray,
+which is normally in the lower right corner of the display.
 
 Docker installation require Hyper-V Windows feature "On": 
 
