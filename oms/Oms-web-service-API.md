@@ -203,7 +203,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/start/:start
     GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/start/:start/count/:count
 
-#### [GET microdata run comparison](Oms-API-GET-Run-Microdata-compare-runs)
+#### [GET microdata run comparison](Oms-API-GET-Run-Microdata-compare)
     GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant
     GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/start/:start
     GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/start/:start/count/:count

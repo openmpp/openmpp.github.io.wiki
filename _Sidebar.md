@@ -182,7 +182,7 @@
 * [GET output table all accumulators from model run](Oms-API-GET-Run-Output-Table-all-accumulators)
 * [GET microdata values from model run](Oms-API-GET-Run-Microdata-value)
 * [GET aggregated microdata from model run](Oms-API-GET-Run-Microdata-aggregated)
-* [GET microdata run comparison](Oms-API-GET-Run-Microdata-compare-runs)
+* [GET microdata run comparison](Oms-API-GET-Run-Microdata-compare)
 
 **GET Parameters, Output Tables or Microdata as CSV**
 
