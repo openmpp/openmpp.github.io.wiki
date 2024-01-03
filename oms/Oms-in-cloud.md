@@ -57,10 +57,12 @@ Example of local network (LAN) cluster:
 
 ```
 [Common]
-LocalCpu      = 4       ; localhost CPU cores limit, localhost limits are applied only to non-MPI jobs
-LocalMemory   = 0       ; gigabytes, localhost memory limit, zero means no limits
-MpiMaxThreads = 8       ; max number of modelling threads per MPI process
-MaxErrors     = 10      ; errors threshold for compute server or cluster
+LocalCpu      = 4   ; localhost CPU cores limit, localhost limits are applied only to non-MPI jobs
+LocalMemory   = 0   ; gigabytes, localhost memory limit, zero means no limits
+MpiCpu        = 40  ; max MPI cpu cores available for each oms instance, zero means oms instances can use all cpu's available
+MpiMemory     = 0   ; gigabytes, max MPI memory available for each oms instance, zero means oms instances can use all memory available
+MpiMaxThreads = 8   ; max number of modelling threads per MPI process
+MaxErrors     = 10  ; errors threshold for compute server or cluster
 
 Servers   = cpc-1, cpc-2, cpc-3, cpc-4      ; computational servers or clusters
 
