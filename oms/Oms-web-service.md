@@ -481,6 +481,7 @@ Following directory structure expected:
           job.ini   -> (optional) job control settings
           active/   -> active model run state files
           history/  -> model run history files
+          past/     -> (optional) shadow copy of history folder, invisible to the end user
           queue/    -> model run queue files
           state/    -> jobs state and computational servers state files
                jobs.queue.paused      -> if such file exists then jobs queue is paused
