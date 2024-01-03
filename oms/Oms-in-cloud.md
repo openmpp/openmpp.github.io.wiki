@@ -25,7 +25,8 @@ Following directory structure expected:
           history/  -> model run history files
           queue/    -> model run queue files
           state/    -> jobs state and computational servers state files
-               jobs.queue.paused  -> if such file exists then jobs queue is paused
+               jobs.queue.paused      -> if such file exists then jobs queue is paused
+               jobs.queue.all.paused  -> if such file exists then all jobs in all queues are paused
 ```
 
 ### Model runs queue and computational resources (servers, nodes, clusters)
@@ -273,7 +274,8 @@ Above assume following directory structure:
           history/  -> model run history files
           queue/    -> model run queue files
           state/    -> jobs state and computational servers state files
-               jobs.queue.paused  -> if such file exists then jobs queue is paused
+               jobs.queue.paused      -> if such file exists then jobs queue is paused
+               jobs.queue.all.paused  -> if such file exists then all jobs in all queues are paused
 ```
 You don't have to follow that directory structure, it is flexible and can be customized through `oms` run options.
 
