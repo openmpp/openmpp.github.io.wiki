@@ -483,7 +483,8 @@ Following directory structure expected:
           history/  -> model run history files
           queue/    -> model run queue files
           state/    -> jobs state and computational servers state files
-               jobs.queue.paused  -> if such file exists then jobs queue is paused
+               jobs.queue.paused      -> if such file exists then jobs queue is paused
+               jobs.queue.all.paused  -> if such file exists then all jobs in all queues are paused
 ```
 
 Please visit following page to find out how to use [oms in cloud and manage model runs queue](Oms-in-cloud).
