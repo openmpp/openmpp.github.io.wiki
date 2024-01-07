@@ -15,12 +15,13 @@ This topic describes how to control the display and presence of parameters and t
 
 ### Parameter groups
 
-A parameter group is a named, ordered list of input parameters and other parameter groups.
-Parameter groups can be used to organize the input parameters of a model into a hierarchical structure for display and navigation in the model UI.  A parameter or parameter group can be a component of zero, one, or more than one parameter groups.
+A parameter group is a named, ordered list of parameters and other parameter groups.
+Parameter groups can be used to organize the parameters of a model into a hierarchical structure for display and navigation in the model UI.  A parameter or parameter group can be a component of zero, one, or more than one parameter groups.
 
-In the hierarchical display of parameters in the model UI, parameters and parameter groups which are not part of any other parameter group are displayed at the root level in lexicographical order by name.
+In the hierarchical display of input parameters in the model UI, parameters and parameter groups which are not part of any other parameter group are displayed at the root level in lexicographical order by name.
 
-Parameter groups are also used to identify groups of parameters in other model code statements such as `hide` or `parameters_retain`.
+Parameter groups can also be used to identify groups of parameters in other model code statements
+such as `hide`, `parameters_retain`, or (for derived parameters) `parameters_to_tables`.
 
 The following example declares a parameter group named `PG12_SchoolOneFate` which consists of the model input parameter `Educ1Model` followed by three other parameter groups.
 
