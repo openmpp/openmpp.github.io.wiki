@@ -201,7 +201,7 @@ The computation depends on the input parameter `MicroDataInputFile` which gives 
 Derived parameters are not editable and are not present in the hierarchical display of parameters in the model UI.
 However, `parameters_to_tables` makes selected derived parameters visible in the UI by converting them to derived tables.
 
-The following statement in `OzProj` makes the 8 derived parameters in `OzProj` visible as identically-named derived tables in the model UI.
+The following statement in `OzProj` makes the 7 derived parameters in `OzProj` visible as identically-named derived tables in the model UI.
 
 ```cpp
 parameters_to_tables
