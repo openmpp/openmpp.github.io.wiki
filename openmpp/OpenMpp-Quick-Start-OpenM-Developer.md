@@ -33,7 +33,7 @@ g++ (Debian 10.2.1-6) 10.2.1 20210110      # Debian 11 and MX Linux 21
 g++ (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0   # Ubuntu 20.04
 g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8, Rocky Linux, AlmaLinux
 ```
-*Note: Above output does not include all possible Linux versions and may be outdated, openM++ supports latest Linux distributions.*
+*Note: Above output does not include all possible Linux versions and may be outdated, openM++ supports almost any of modern Linux distribution.*
 
 To build **debug version** of openM++:
 ```
