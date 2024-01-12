@@ -27,7 +27,7 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 ### Build on Windows
 
 Tested platforms:
-* Windows 10, 11 (64 bit)
+* Windows 10, 11
 * Visual Studio 2022, including Community Edition, Visual Studio 2019 also works, but not tested regularly
 * (optional) Microsoft MPI SDK Redistributable Package
 
