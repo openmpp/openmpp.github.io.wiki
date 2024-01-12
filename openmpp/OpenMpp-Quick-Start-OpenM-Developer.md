@@ -14,14 +14,17 @@ OpenM++ is using [MPI](http://www.open-mpi.org/) to run the models on multiple c
 Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more details.
 
 ### Build on Linux
-
 Tested platforms:
-* Debian stable (12) 11 and 10, MX Linux 23, 21 and 19, Ubuntu 22.04, RedHat 9+, (Ubuntu 20.04 and RedHat 8 may also work but not tested regualry)Debian stable (12) 11 and 10, MX Linux 23, 21 and 19, Ubuntu 22.04, RedHat 9+, (Ubuntu 20.04 and RedHat 8 may also work but not tested regualry)
+* Debian stable (12) 11 and 10, MX Linux 23, 21 and 19, Ubuntu 22.04, RedHat 9+
 * g++ >= 8.3
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
 * (optional) OpenMPI >= 4.0 on RedHat >= 8.3 (OpenMPI was broken on RedHat 8.1)
 
-It is not supported, but may also work on older versions, for example Ubuntu 18.04.
+*Note: It does work on most of latest Linux distributions, we just not testing regularly on every Linux version.*
+
+It is also occasionally tested on openSUSE, Mint, Manjaro, Solus and others.
+
+It is not supported, but may also work on older versions, for example Ubuntu 20.04, Ubuntu 18.04 and RedHat 8.
 
 Check your `g++ --version`:
 ```
