@@ -5,7 +5,7 @@ group it by dimension attributes (enum-based or bool type attributes).
 
 * Compare one or more microdata value attributes (float of integer type attribute). For example, two comparisons: `OM_AVG(Income[variant] - Income[base]) , OM_MAX( 100 * (Salary[variant] + Pension[variant]) / Income[base])`.
 
-* It is also posiible to include aggreagted value attribute(s) for eeach single run, for example: `OM_MAX(Salary) , OM_MIN(Pension)`.
+* It is also posiible to include aggreagted value attribute(s) for each single run, for example: `OM_MAX(Salary) , OM_MIN(Pension)`.
 
 * Group by one or more dimension attributes (enum-based or bool type attribute). For example, group by two dimension attributes: `AgeGroup , Sex`.
 
@@ -16,15 +16,19 @@ group it by dimension attributes (enum-based or bool type attributes).
 * Method verb must be POST and Content-Type header "application/json".
 
 Following aggregation functions avaliable:
-* `OM_AVG  ` mean of accumulators sub-values
-* `OM_SUM  ` sum of accumulators sub-values
-* `OM_COUNT` count of accumulators sub-values (excluding NULL's)
-* `OM_MAX  ` maximum of accumulators sub-values
-* `OM_MIN  ` minimum of accumulators sub-values
-* `OM_VAR  ` variance of accumulators sub-values
-* `OM_SD   ` standard deviation of accumulators sub-values
-* `OM_SE   ` standard error of accumulators sub-values
-* `OM_CV   ` coefficient of variation of accumulators sub-values
+* `OM_AVG     ` mean of accumulators sub-values
+* `OM_SUM     ` sum of accumulators sub-values
+* `OM_COUNT   ` count of accumulators sub-values (excluding NULL's)
+* `OM_COUNT_IF` count values matching condition
+* `OM_MAX     ` maximum of accumulators sub-values
+* `OM_MIN     ` minimum of accumulators sub-values
+* `OM_VAR     ` variance of accumulators sub-values
+* `OM_SD      ` standard deviation of accumulators sub-values
+* `OM_SE      ` standard error of accumulators sub-values
+* `OM_CV      ` coefficient of variation of accumulators sub-values
+
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `OM_COUNT_IF((Income[variant - Income[base]) > param.High[base])`, where `param.High[base]` is a value of scalar parameter `High` in `[base]` model run.
 
 For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
 
@@ -131,8 +135,8 @@ Example 2.
 * compare `Person` entity
 * between `[base]` model run and `[variant]` model run: `Microdata other in database`
 * calculate two values: 
-   * `OM_AVG()` average `Income[variant] - Income[base]` value
-   * `OM_AVG()` average `Salary + Pension` value
+   * `OM_AVG()` average of `Income[variant] - Income[base]` value, adjusted by using parameter `StartingSeed` values
+   * `OM_AVG()` average of `Salary + Pension` value, adjusted by using parameter `StartingSeed` values
 * and group it by `AgeGroup , Sex` dimension attributes
 * filter only rows where:
    * enum id's  of dimension `AgeGroup IN [20, 40]`
@@ -141,13 +145,13 @@ Example 2.
 {
     "Name": "Person",
     "Calculation": [{
-            "Calculate": "OM_AVG(Income[variant] - Income[base])",
+            "Calculate": "OM_AVG((Income[variant] - Income[base]) * (param.StartingSeed[variant] - param.StartingSeed[base]))",
             "CalcId": 2401,
-            "Name": "Avg_Income"
+            "Name": "Avg_Income_adjusted"
         }, {
-            "Calculate": "OM_AVG(Salary + Pension)",
+            "Calculate": "param.StartingSeed + OM_AVG(Salary + Pension)"
             "CalcId": 2408,
-            "Name": "Avg_Salary_Pension"
+            "Name": "Avg_Salary_Pension_adjusted"
         }
     ],
     "GroupBy": [

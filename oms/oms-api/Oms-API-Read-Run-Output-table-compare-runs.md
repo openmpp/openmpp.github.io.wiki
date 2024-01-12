@@ -4,7 +4,7 @@ Read a "page" of output table values and compare model runs.
 
 * Comparison typically is a calculation between `[base]` and `[variant]` model runs, for example: `Expr0[variant] / Expr0[base]`.
 
-* It is also posiible to include calculation results for eeach single run, for example: `Expr0` or `100 * Expr0 / Expr1`.
+* It is also posiible to include calculation results for each single run, for example: `Expr0` or `100 * Expr0 / Expr1`.
 
 * Page is part of output table values defined by zero-based "start" row number and row count. If row count <= 0 then all rows below start row number returned.
 
@@ -85,7 +85,7 @@ but if there are multiple runs with same name in database than result is undefin
 
 Example 1. For `modelOne` output table `salarySex`:
 * read `expr0` values from `[base]` run and from `[variant]` runs: "Default-4", "First Task Run_modelOne_other"
-* calculate difference of `expr0` values between `[variant]` runs and `[base]` run
+* calculate difference of `expr0` values between `[variant]` runs and `[base]`
 ```
 {
   "Name":      "salarySex",
@@ -120,9 +120,16 @@ Calculation can include expression names, `+ - * /` operators and following func
 * `OM_IF    ` equivalent of `if .... then .... else ....`
 * `OM_DIV_BY` wrap denominator
 
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `(Expr1[variant] - Expr1[base]) * param.Scale[base]`, where `param.Scale` is a value of scalar parameter `Scale` in `[base]` model run.
+
 For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
 
-Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size: 100` and also apply WHERE filters and ORDER BY:
+Example 2.:
+* read `expr0` values from `[base]` run and from `[variant]` runs: "Default-4", "First Task Run_modelOne_other"
+* calculate difference of `expr0` values between `[variant]` runs and `[base]`, adjusted by using parameter `StartingSeed` value from `base` run
+* read only first 100 rows: `Offset: 0, Size: 100`
+* apply WHERE filters and ORDER BY
 ```
 {
   "Name":      "salarySex",
@@ -134,9 +141,9 @@ Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size
       "IsAggr": false
     },
     {
-      "Calculate": "expr0[variant] - expr0[base]",
+      "Calculate": "(expr0[variant] - expr0[base]) + param.StartingSeed[base] / 100",
       "CalcId":    1200,
-      "Name":      "Diff_of_expr0",
+      "Name":      "Diff_of_expr0_adjusted",
       "IsAggr": false
     }
   ],

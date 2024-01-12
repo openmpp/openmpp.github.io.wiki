@@ -9,18 +9,22 @@ Aggregated comparision(s) is a comma-separated list of [Model Output Expressions
 For example, two comparisions: `OM_AVG(Income[variant] - Income[base]) , OM_MAX( 100 * (Salary[variant] + Pension[variant]) / Income[base])`
 and group by two dimension attributes: `AgeGroup , Sex`.
 
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `OM_COUNT_IF((Income[variant - Income[base]) > param.High[base])`, where `param.High[base]` is a value of scalar parameter `High` in `[base]` model run.
+
 Enum-based microdata attributes returned as enum id, not enum codes.
 
 Following aggregation functions avaliable:
-* `OM_AVG  ` mean of accumulators sub-values
-* `OM_SUM  ` sum of accumulators sub-values
-* `OM_COUNT` count of accumulators sub-values (excluding NULL's)
-* `OM_MAX  ` maximum of accumulators sub-values
-* `OM_MIN  ` minimum of accumulators sub-values
-* `OM_VAR  ` variance of accumulators sub-values
-* `OM_SD   ` standard deviation of accumulators sub-values
-* `OM_SE   ` standard error of accumulators sub-values
-* `OM_CV   ` coefficient of variation of accumulators sub-values
+* `OM_AVG     ` mean of accumulators sub-values
+* `OM_SUM     ` sum of accumulators sub-values
+* `OM_COUNT   ` count of accumulators sub-values (excluding NULL's)
+* `OM_COUNT_IF` count values matching condition
+* `OM_MAX     ` maximum of accumulators sub-values
+* `OM_MIN     ` minimum of accumulators sub-values
+* `OM_VAR     ` variance of accumulators sub-values
+* `OM_SD      ` standard deviation of accumulators sub-values
+* `OM_SE      ` standard error of accumulators sub-values
+* `OM_CV      ` coefficient of variation of accumulators sub-values
 
 For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
 
@@ -60,10 +64,13 @@ but if there are multiple runs with same name in database than result is undefin
 http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D)/variant/Microdata%20other%20in%20database/csv-id
 http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D)/variant/Microdata%20other%20in%20database/csv-id-bom
 
-http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D),OM_AVG(Salary)/variant/Microdata%20other%20in%20database/-idcsv
-http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D),OM_AVG(Salary)/variant/Microdata%20other%20in%20database/-idcsv-bom
+http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D),OM_AVG(Salary)/variant/Microdata%20other%20in%20database/csv-id
+http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D),OM_AVG(Salary)/variant/Microdata%20other%20in%20database/csv-id-bom
+http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG((Income%5Bvariant%5D-Income%5Bbase%5D)%2Aparam.StartingSeed%5Bbase%5D)/variant/Microdata%20other%20in%20database/csv-id
 ```
-*Note:* above `OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D)` is URL encoded: `OM_AVG(Income[variant]-Income[base])`.
+*Note:*
+* `OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D)` is URL encoded: `OM_AVG(Income[variant]-Income[base])`
+* `OM_AVG((Income%5Bvariant%5D-Income%5Bbase%5D)%2Aparam.StartingSeed%5Bbase%5D)` is URL encoded: `OM_AVG((Income[variant]-Income[base])*param.StartingSeed)[base]`
 
 **Return example:**
 

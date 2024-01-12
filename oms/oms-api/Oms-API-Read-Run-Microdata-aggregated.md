@@ -11,15 +11,19 @@ Read a "page" of aggregated microdata values from model run.
 * Method verb must be POST and Content-Type header "application/json".
 
 Following aggregation functions avaliable:
-* `OM_AVG  ` mean of accumulators sub-values
-* `OM_SUM  ` sum of accumulators sub-values
-* `OM_COUNT` count of accumulators sub-values (excluding NULL's)
-* `OM_MAX  ` maximum of accumulators sub-values
-* `OM_MIN  ` minimum of accumulators sub-values
-* `OM_VAR  ` variance of accumulators sub-values
-* `OM_SD   ` standard deviation of accumulators sub-values
-* `OM_SE   ` standard error of accumulators sub-values
-* `OM_CV   ` coefficient of variation of accumulators sub-values
+* `OM_AVG     ` mean of accumulators sub-values
+* `OM_SUM     ` sum of accumulators sub-values
+* `OM_COUNT   ` count of accumulators sub-values (excluding NULL's)
+* `OM_COUNT_IF` count values matching condition
+* `OM_MAX     ` maximum of accumulators sub-values
+* `OM_MIN     ` minimum of accumulators sub-values
+* `OM_VAR     ` variance of accumulators sub-values
+* `OM_SD      ` standard deviation of accumulators sub-values
+* `OM_SE      ` standard error of accumulators sub-values
+* `OM_CV      ` coefficient of variation of accumulators sub-values
+
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `OM_COUNT_IF(Income > param.High)`, where `param.High` is a value of scalar parameter `High` in that model run.
 
 For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
 
@@ -112,8 +116,8 @@ Example 1: Aggregate `Person` entity to get `OM_AVG()` average `Income` value an
 Example 2. 
 * aggregate `Person` entity
 * calculate two values: 
-   * `OM_AVG()` average `Income` value
-   * `OM_AVG()` average `Salary + Pension` value
+   * `OM_AVG()` average of `Income` value, adjusted by using parameter `StartingSeed` values
+   * `OM_AVG()` average of `Salary + Pension` value, adjusted by using parameter `StartingSeed` values
 * and group it by `AgeGroup , Sex` dimension attributes
 * filter only rows where:
    * dimension `AgeGroup IN ["20-30", "40+"]`
@@ -122,13 +126,13 @@ Example 2.
 {
     "Name": "Person",
     "Calculation": [{
-            "Calculate": "OM_AVG(Income)",
+            "Calculate": "OM_AVG(Income) * (param.StartingSeed / 100)",
             "CalcId": 2401,
-            "Name": "Avg_Income"
+            "Name": "Avg_Income_adjusted"
         }, {
-            "Calculate": "OM_AVG(Salary + Pension)",
+            "Calculate": "OM_AVG(Salary + Pension + param.StartingSeed)",
             "CalcId": 2404,
-            "Name": "Avg_Salary_Pension"
+            "Name": "Avg_Salary_Pension_adjusted"
         }
     ],
     "GroupBy": [
