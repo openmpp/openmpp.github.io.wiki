@@ -10,7 +10,7 @@ Your development and runtime environment must meet following:
 
 * Support of c++17:
   * g++ >= 8.3+
-  * Visual Studio 2022, including Community Edition, Visual Studio 2019 also works, but not tested regualary
+  * Visual Studio 2022, including Community Edition, Visual Studio 2019 also works, but not tested regularly
   * Xcode 11.2+
 * (optional) if want to build omc (openM++ compiler) from sources:
   * bison 3.3+ and flex 2.6+
