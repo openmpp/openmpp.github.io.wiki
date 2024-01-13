@@ -149,7 +149,7 @@ Example 2.
             "CalcId": 2401,
             "Name": "Avg_Income_adjusted"
         }, {
-            "Calculate": "param.StartingSeed + OM_AVG(Salary + Pension)"
+            "Calculate": "param.StartingSeed + OM_AVG(Salary + Pension)",
             "CalcId": 2408,
             "Name": "Avg_Salary_Pension_adjusted"
         }
