@@ -394,7 +394,6 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE model run](Oms-API-DELETE-run)
     DELETE /api/model/:model/run/:run
-    DELETE /api/model/:model/unlink/run/:run
 
 #### [PATCH update run parameter(s) value notes](Oms-API-PATCH-update-run-parameter-value-notes)
     PATCH /api/model/:model/run/:run/parameter-text

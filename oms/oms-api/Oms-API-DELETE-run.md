@@ -3,14 +3,8 @@ Delete model run results from database, including output table values, input par
 **Method:**
 ```
 DELETE /api/model/:model/run/:run
-DELETE /api/model/:model/unlink/run/:run
 ```
-
-Both methods above produce identical results. First method is more safe to use, it does inside of one transaction.
-
-Second `/unlink/` method is more suitable for UI because it does delete in multiple smaller transactions.
-As result UI is more responsive but it can potentially lead to the data corruption in database.
-Also this method is asynchronous: it starts run delete return a response immediately.
+This method is asynchronous: it starts run delete return a response immediately.
 You need to check the results later by using [GET status of model run](Oms-API-GET-run-status)
 or [GET list of model runs](Oms-API-GET-run-list) or other methods to make sure that particular model run deleted
 and no longer exist in the list of model runs.
