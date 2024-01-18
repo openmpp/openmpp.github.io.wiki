@@ -5,6 +5,8 @@ There are two different R APIs which we can use for openM++ models:
 * openMpp package: simple and convenient specially for desktop users, upstream and downstream analysis;
 * `oms` JSON web-service API: preferable choice to run models on computational clusters and in cloud.
 
+There is also an excelent R package created by Matthew T. Warkentin available at: [oncology-outcomes/openmpp](https://github.com/oncology-outcomes/openmpp).
+
 Below is an example how to [run model in cloud and save results in CSV file](Run-Model-from-R-in-cloud) using `oms` JSON web-service.
 There is a similar example how to [run model on desktop and do simple loop over parameter](Run-Model-from-R) using openMpp R package.
 

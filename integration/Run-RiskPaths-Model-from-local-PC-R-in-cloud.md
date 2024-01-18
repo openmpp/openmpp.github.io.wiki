@@ -5,6 +5,8 @@ There are two different R APIs which we can use for openM++ models:
 * openMpp package: simple and convenient specially for desktop users, upstream and downstream analysis;
 * `oms` JSON web-service API: preferable choice to run models on computational clusters and in cloud.
 
+There is also an excelent R package created by Matthew T. Warkentin available at: [oncology-outcomes/openmpp](https://github.com/oncology-outcomes/openmpp).
+
 Below is an example of `oms` JSON web-service usage to run RiskPaths model on cloud grid from your local PC RStudio.
 There is an identical example to:
 * [run RiskPaths model in cloud](Run-RiskPaths-Model-from-R-in-cloud)
