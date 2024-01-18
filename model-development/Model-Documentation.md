@@ -411,11 +411,13 @@ For example, in the human language `EN`,
 `GetLabel(SimulationCases)` in the body of a Note will expand to
 `Number of cases in run (over all members)`.
 
-[Generated model documentation](Generated-Model-Documentation) contains a topic for published symbols in a model.
-A symbol note can contain links to those topics.
-A link in a note follows the markdown conventions commonly used in wikis: `[Text](#SymbolName)`.
+[Generated model documentation](Generated-Model-Documentation)
+contains a topic for each published symbol in a model,
+which can be the target of a _topic link_ elsewhere in the generated model documentation.
+A note can contain links to those topics.
+A topic link in a note follows the markdown conventions commonly used in wikis: `[Text](#SymbolName)`.
 The `Text` portion is displayed using link highlighting.
-The `SymbolName` portion gives the target of the link and is not displayed.
+The `SymbolName` portion gives the target of the topic link and is not displayed.
 
 Here's an example:
 
@@ -429,9 +431,13 @@ Here's an example:
 ...
 */
 ``` 
-This example contains two links.
-The text of the first link is `MortalityRate`.
-The text of the second link is the label of `MortalityRate`.
+This example contains two topic links.
+The text of the first topic link is `MortalityRate`.
+The text of the second topic link is the label of `MortalityRate`.
+
+When a note is displayed in the UI as context-sensitive help using the information button,
+the text of the topic link is displayed and highlighted as a link,
+but clicking on the link has no effect.
 
 Modgen formatting indicators in notes are described in the Modgen Developer’s Guide
 in section “Formatting of symbol notes” on page 217.
