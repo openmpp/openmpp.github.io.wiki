@@ -7,7 +7,7 @@
 
 ### Prerequisites
 
-* Tested on: MacOS 10.15 Catalina And Big Sur >= 11.1.
+* Tested on: latest MacOS, may work starting from Big Sur >= 11.1.
 * Install Xcode and command line developer tools, if not installed already by Xcode: `xcode-select --install`.
 * Check if clang, make and sqlite3 are installed on your computer:
 

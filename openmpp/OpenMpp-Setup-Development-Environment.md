@@ -2,15 +2,15 @@
 
 Your development and runtime environment must meet following:
 * OS: 64 or 32 bits version of:
-  * Linux (tested): Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat 8
-  * Windows (tested): 10, 7, 2016
-  * MacOS 10.15 Catalina and 11.1+ Big Sur, including new Apple Arm64 CPU (a.k.a. M1)
+  * Linux (tested): Debian stable (12) 11 and 10, MX Linux 23, 21 and 19, Ubuntu 22.04, RedHat 9+, (Ubuntu 20.04 and RedHat 8 may also work but not tested regualry)
+  * Windows (tested): 11, 10, may work on 7
+  * tested on MacOS latest, may work starting from Catalina 10.15 and Big Sur 11.1+, including new Apple Arm64 CPU (a.k.a. M1)
 
 *Note: It does work on most of latest Linux'es, any Windows 7+ or 2008R2+, 32 and 64 bits. We just not testing it regularly on every possible Windows / Linux version.*
 
 * Support of c++17:
-  * g++ 8.3+
-  * Visual Studio 2019 or 2017 (VS 2017 not supported but may work), including Community Edition
+  * g++ >= 8.3+
+  * Visual Studio 2022, including Community Edition, Visual Studio 2019 also works, but not tested regularly
   * Xcode 11.2+
 * (optional) if want to build omc (openM++ compiler) from sources:
   * bison 3.3+ and flex 2.6+
@@ -20,8 +20,8 @@ Your development and runtime environment must meet following:
   * expected to work: MPICH (MS-MPI is in fact MPICH redistributed by Microsoft)
 
 Optional development tools:
-* R 3.5+ (version 4 not tested)
-* Go 1.10+, on Windows required MinGw for g++ compiler
+* R 3.5+
+* Go 1.19+, on Windows required MinGw for g++ compiler
 * node.js LTS version
 
 ### Check c++17 capabilities
@@ -33,6 +33,7 @@ g++ (Debian 10.2.1-6) 10.2.1 20210110      # Debian 11 and MX Linux 21
 g++ (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0   # Ubuntu 20.04
 g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8, Rocky Linux, AlmaLinux
 ```
+*Note: Above output does not include all possible Linux versions and may be outdated, openM++ supports latest Linux distributions.*
 
 **MacOS:** To check c++ version type: `clang --version` or `g++ --version`, expected output:
 ```
@@ -40,7 +41,7 @@ Apple clang version 11.0.0 (clang-1100.0.33.12)
 ```
 **MacOS:** install command line developer tools, if not installed already by Xcode: `xcode-select --install`
 
-**Windows:** Make sure you have Visual Studio 2021 or 2019 installed with latest update (VS 2017 is not supported but may work).
+**Windows:** Make sure you have Visual Studio 2022 or 2019 installed with latest update (VS 2017 is not supported but may work).
 
 If you are using different c++ vendor, i.e. Intel c++ then compile and run following test:
 ```cpp

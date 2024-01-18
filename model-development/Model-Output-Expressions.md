@@ -15,6 +15,8 @@ model.exe -OpenM.Subvalues 16
 ```
 will create 16 sub-values for each accumulator in each output accumulator table.
 
+It is also possible to use parameter(s) in expressions, parameter must be a scalar of float or integer type (see example of `OM_COUNT_IF` below).
+
 ### Sub-values (accumulators) output tables
 
 During the simulation OpenM++ model collect the results in "accumulators" and, at the end, write it into output accumulators table(s).
@@ -83,6 +85,11 @@ Following OpenM++ sub-values aggregation functions are supported:
 * `OM_COUNT(...expr...)` - count of values across all sub-values, `OM_COUNT(acc0)` result in SQL:
 ```
     COUNT(acc0)
+```
+
+* `OM_COUNT_IF(...condition...)` - count of values matching condition, `OM_COUNT_IF(acc0 > param.High)` result in SQL:
+```
+    COUNT(CASE WHEN acc0 > (....sql to select value of High parameter...) THEN 1 ELSE NULL END)
 ```
 
 * `OM_SUM(...expr...)` - sum of values across all sub-values, `OM_SUM(acc0)` result in SQL:

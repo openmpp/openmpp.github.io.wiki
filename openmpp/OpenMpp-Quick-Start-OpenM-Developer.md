@@ -14,14 +14,17 @@ OpenM++ is using [MPI](http://www.open-mpi.org/) to run the models on multiple c
 Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more details.
 
 ### Build on Linux
-
 Tested platforms:
-* Debian 10 and 11, MX Linux 19 and 21, Ubuntu 20.04, RedHat 8
+* Debian stable (12) 11 and 10, MX Linux 23, 21 and 19, Ubuntu 22.04, RedHat 9+
 * g++ >= 8.3
 * (optional) MPI, i.e.: OpenMPI >= 3.1 or MPICH (other MPI implementations expected to work but not tested)
 * (optional) OpenMPI >= 4.0 on RedHat >= 8.3 (OpenMPI was broken on RedHat 8.1)
 
-It is not supported, but may also work on older versions, for example Ubuntu 18.04.
+*Note: It does work on most of latest Linux distributions, we just not testing regularly on every Linux version.*
+
+It is also occasionally tested on openSUSE, Mint, Manjaro, Solus and others.
+
+It is not supported, but may also work on older versions, for example Ubuntu 20.04, Ubuntu 18.04 and RedHat 8.
 
 Check your `g++ --version`:
 ```
@@ -30,6 +33,7 @@ g++ (Debian 10.2.1-6) 10.2.1 20210110      # Debian 11 and MX Linux 21
 g++ (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0   # Ubuntu 20.04
 g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8, Rocky Linux, AlmaLinux
 ```
+*Note: Above output does not include all possible Linux versions and may be outdated, openM++ supports almost any of modern Linux distribution.*
 
 To build **debug version** of openM++:
 ```
@@ -67,9 +71,9 @@ Of course, you can also use 32bit version of OpenMPI or MPICH.
 ### Build on Windows
 
 Tested platforms:
-* Windows 10, Windows 7 (64 and 32 bits), 2016 (64 bit)
+* Windows 11, 10, it may also work on Windows 7 (64 and 32 bits), 2016 (64 bit)
 * expected to work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, not regulary tested
-* Visual Studio 2021 or 2019 (VS 2017 not supported, but may work), including Community Edition
+* Visual Studio 2022 or 2019 (VS 2017 not supported, but may work), including Community Edition
 * (optional) Microsoft MPI SDK Redistributable Package
 
 To build **debug version** of openM++:
@@ -149,7 +153,7 @@ then do one of the following:
 
 ### Build on MacOS
 
-* Tested on MacOS 10.15 Catalina and 11.1+ Big Sur
+* Tested on MacOS latest, may work starting from Catalina 10.15 and 11.1+ Big Sur
 
 Check your clang, make, bison, SQLite version:
 

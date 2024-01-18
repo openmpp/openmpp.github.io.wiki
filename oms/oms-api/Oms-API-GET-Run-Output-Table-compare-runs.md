@@ -4,6 +4,9 @@ Comparison can be calculated as one of the following:
 - for each table expression use one of: `diff`, `ratio` or `percent` comparison between `[base]` and `[variant]` model runs.
 - use comma separated list of comparison expressions between `[base]` and `[variant]` or simple expression for each run.
 
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `(Expr1[variant] - Expr1[base]) * param.Scale[base]`, where `param.Scale` is a value of scalar parameter `Scale` in `[base]` model run.
+
 Page is part of output table values defined by zero-based "start" row number and row count.
 If row count <= 0 then all rows returned.
 
@@ -56,8 +59,11 @@ http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/rat
 http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/ratio/variant/Default-4/start/2/count/4
 
 http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/expr0%2Cexpr1%5Bvariant%5D%2Bexpr2%5Bbase%5D/variant/Default-4
+http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/%28expr1%5Bvariant%5D-expr1%5Bbase%5D%29%2Bparam.StartingSeed%5Bbase%5D/variant/Default-4
 ```
-*Note:* above `expr0%2Cexpr1%5Bvariant%5D%2Bexpr2%5Bbase%5D` is URL encoded: `expr0,expr1[variant]+expr2[base]`.
+*Note:* 
+* `expr0%2Cexpr1%5Bvariant%5D%2Bexpr2%5Bbase%5D` is URL encoded: `expr0,expr1[variant]+expr2[base]`.
+* `%28expr1%5Bvariant%5D-expr1%5Bbase%5D%29%2Bparam.StartingSeed%5Bbase%5D` is URL encoded: `(expr1[variant]-expr1[base])+param.StartingSeed[base]`.
 
 **Example:**
 

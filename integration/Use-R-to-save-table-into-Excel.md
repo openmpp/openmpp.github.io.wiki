@@ -5,6 +5,8 @@ There are two different R APIs which we can use for openM++ models:
 * openMpp package: simple and convenient specially for desktop users, upstream and downstream analysis;
 * `oms` JSON web-service API: preferable choice to run models on computational clusters and in cloud.
 
+There is also an excelent R package created by Matthew T. Warkentin available at: [oncology-outcomes/openmpp](https://github.com/oncology-outcomes/openmpp).
+
 Below is an example how to use `oms` JSON web-service to read multiple output table values from multiple model runs and save it into XLSX file:
 * using `RiskPaths` demo model
 * reading model run names and output table names from input Excel file as on screenshots below

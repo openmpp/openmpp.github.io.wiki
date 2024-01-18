@@ -41,6 +41,9 @@ but if there are multiple runs with same name in database than result is undefin
 * `percent` proportional difference multipled by 100, e.g.: `100 * (Expr0[variant] - Expr0[base]) / Expr0[base]`
 Or a list of comma-separated expressions, for example: `expr0, expr1[variant] + expr2[base]`
 
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `(Expr1[variant] - Expr1[base]) * param.Scale[base]`, where `param.Scale` is a value of scalar parameter `Scale` in `[base]` model run.
+
 **Call examples:**
 ```
 http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/diff/variant/Default-4/csv

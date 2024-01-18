@@ -47,6 +47,23 @@ Additional measure must be one of:
 * `cv   ` coefficient of variation of expression sub-values
 Or a list of comma-separated aggreagated expressions, for example: OM_AVG(acc0) , 2 * SQRT(OM_SUM(acc1) - OM_SD(acc0))
 
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `OM_COUNT_IF(acc1 > param.High)`, where `param.High` is a value of scalar parameter `High` in that model run.
+
+Following aggregation functions avaliable:
+* `OM_AVG     ` mean of accumulators sub-values
+* `OM_SUM     ` sum of accumulators sub-values
+* `OM_COUNT   ` count of accumulators sub-values (excluding NULL's)
+* `OM_COUNT_IF` count values matching condition
+* `OM_MAX     ` maximum of accumulators sub-values
+* `OM_MIN     ` minimum of accumulators sub-values
+* `OM_VAR     ` variance of accumulators sub-values
+* `OM_SD      ` standard deviation of accumulators sub-values
+* `OM_SE      ` standard error of accumulators sub-values
+* `OM_CV      ` coefficient of variation of accumulators sub-values
+
+For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
+
 **Call examples:**
 ```
 http://localhost:4040/api/model/RiskPaths/run/RiskPaths_Default/table/T04_FertilityRatesByAgeGroup/calc/avg/csv
@@ -55,7 +72,9 @@ http://localhost:4040/api/model/_201208171604590148_/run/f172e98da17beb058f30f11
 http://localhost:4040/api/model/_201208171604590148_/run/2019_01_17_19_59_52_998/table/salarySex/calc/cv/csv
 
 http://localhost:4040/api/model/modelOne/run/Default-4/table/salarySex/calc/OM_AVG(acc0),2*SQRT(OM_SUM(acc1)-OM_SD(acc0))/csv
+http://localhost:4040/api/model/modelOne/run/Default-4/table/salarySex/calc/OM_COUNT_IF(acc0%3Cparam.StartingSeed)/csv
 ```
+*Note:* `OM_COUNT_IF(acc0%3Cparam.StartingSeed)` is URL encoded: `OM_COUNT_IF(acc0<param.StartingSeed)`
 
 **Return example:**
 

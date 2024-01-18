@@ -11,18 +11,22 @@ and group by two dimension attributes: `AgeGroup , Sex`.
 Page is part of output table values defined by zero-based "start" row number and row count.
 If row count <= 0 then all rows returned.
 
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `OM_COUNT_IF((Income[variant - Income[base]) > param.High[base])`, where `param.High[base]` is a value of scalar parameter `High` in `[base]` model run.
+
 Enum-based microdata attributes returned as enum codes.
 
 Following aggregation functions avaliable:
-* `OM_AVG  ` mean of accumulators sub-values
-* `OM_SUM  ` sum of accumulators sub-values
-* `OM_COUNT` count of accumulators sub-values (excluding NULL's)
-* `OM_MAX  ` maximum of accumulators sub-values
-* `OM_MIN  ` minimum of accumulators sub-values
-* `OM_VAR  ` variance of accumulators sub-values
-* `OM_SD   ` standard deviation of accumulators sub-values
-* `OM_SE   ` standard error of accumulators sub-values
-* `OM_CV   ` coefficient of variation of accumulators sub-values
+* `OM_AVG     ` mean of accumulators sub-values
+* `OM_SUM     ` sum of accumulators sub-values
+* `OM_COUNT   ` count of accumulators sub-values (excluding NULL's)
+* `OM_COUNT_IF` count values matching condition
+* `OM_MAX     ` maximum of accumulators sub-values
+* `OM_MIN     ` minimum of accumulators sub-values
+* `OM_VAR     ` variance of accumulators sub-values
+* `OM_SD      ` standard deviation of accumulators sub-values
+* `OM_SE      ` standard error of accumulators sub-values
+* `OM_CV      ` coefficient of variation of accumulators sub-values
 
 For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
 
@@ -69,8 +73,11 @@ http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata
 http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D)/variant/Microdata%20other%20in%20database/start/2/count/4
 
 http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D),OM_AVG(Salary)/variant/Microdata%20other%20in%20database
+http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata/Person/group-by/AgeGroup,Sex/compare/OM_AVG((Income%5Bvariant%5D-Income%5Bbase%5D)+param.StartingSeed%5Bbase%5D)/variant/Microdata%20other%20in%20database
 ```
-*Note:* above `OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D)` is URL encoded: `OM_AVG(Income[variant]-Income[base])`.
+*Note:*
+* `OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D)` is URL encoded: `OM_AVG(Income[variant]-Income[base])`.
+* `OM_AVG((Income%5Bvariant%5D-Income%5Bbase%5D)+param.StartingSeed%5Bbase%5D)` is URL encoded: `OM_AVG((Income[variant]-Income[base])+param.StartingSeed[base])`.
 
 **Return example:**
 

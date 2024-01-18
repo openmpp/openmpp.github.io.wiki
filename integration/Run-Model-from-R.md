@@ -12,7 +12,7 @@ OpenM++ provides R package `openMpp` to simplify access to openM++ database for 
 * [openMpp package documentation](https://openmpp.org/r/html/00Index.html)
 * [installation ReadMe and source code](https://github.com/openmpp/R)
 
-As it is today openMpp package tested only with R up to version 3.6.3 and R version 4 has not been tested yet.
+There is also an excelent R package created by Matthew T. Warkentin available at: [oncology-outcomes/openmpp](https://github.com/oncology-outcomes/openmpp).
 
 Following R example is running openM++ "NewCaseBased" test model with 16 subsamples using mortality hazard data:
 

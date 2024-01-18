@@ -101,33 +101,41 @@ Example 1. Calculate two values using `modelOne` output table `salarySex`:
 Calcultion can be done over output table expressions if `IsAggr: false` or over accumulators if `IsAggr: true`.
 You cannot mix expressions and accumultors in the same calculation, it is mutually exclusive.
 Following aggregation functions avaliable for accumulators:
-* `OM_AVG  ` mean of accumulators sub-values
-* `OM_SUM  ` sum of accumulators sub-values
-* `OM_COUNT` count of accumulators sub-values (excluding NULL's)
-* `OM_MAX  ` maximum of accumulators sub-values
-* `OM_MIN  ` minimum of accumulators sub-values
-* `OM_VAR  ` variance of accumulators sub-values
-* `OM_SD   ` standard deviation of accumulators sub-values
-* `OM_SE   ` standard error of accumulators sub-values
-* `OM_CV   ` coefficient of variation of accumulators sub-values
+* `OM_AVG     ` mean of accumulators sub-values
+* `OM_SUM     ` sum of accumulators sub-values
+* `OM_COUNT   ` count of accumulators sub-values (excluding NULL's)
+* `OM_COUNT_IF` count values matching condition
+* `OM_MAX     ` maximum of accumulators sub-values
+* `OM_MIN     ` minimum of accumulators sub-values
+* `OM_VAR     ` variance of accumulators sub-values
+* `OM_SD      ` standard deviation of accumulators sub-values
+* `OM_SE      ` standard error of accumulators sub-values
+* `OM_CV      ` coefficient of variation of accumulators sub-values
+
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `OM_COUNT_IF(acc1 > param.High)`, where `param.High` is a value of scalar parameter `High` in that model run.
 
 For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
 
-Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size: 100` and also apply WHERE filters and ORDER BY:
+Example 2.:
+* ratio of expressions: `expr1 / expr2`, adjusted by using parameter `StartingSeed` values
+* standard error of `acc1` accumulator sub-values, adjusted by using parameter `StartingSeed` values
+* read only first 100 rows: `Offset: 0, Size: 100`
+* apply WHERE filters and ORDER BY
 ```
 {
   "Name": "salarySex",
   "Calculation": [
     {
-      "Calculate": "expr1 / expr2",
+      "Calculate": "expr1 / expr2 + param.StartingSeed / 100",
       "CalcId":    201,
-      "Name":      "Expr1_div_expr2",
+      "Name":      "Expr1_div_expr2_adjusted",
       "IsAggr": false
     },
     {
-      "Calculate": "OM_SE(acc1)",
+      "Calculate": "OM_SE(acc1 - param.StartingSeed) + param.StartingSeed",
       "CalcId":    301,
-      "Name":      "Se_of_acc1",
+      "Name":      "Se_of_acc1_adjusted",
       "IsAggr": true
     }
   ],
