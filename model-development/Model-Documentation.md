@@ -394,10 +394,43 @@ To be recognized as a human-language note,
 there must be no white space between `/*` and `NOTE`.
 Subsequent white space is optional.
 
+A note provided for the special symbol `model` will be displayed
+as introductory text in the model UI and in
+[Generated Model Documentation](Generated-Model-Documentation).
+
 The text of a note can contain formatting indicators which control how the text is rendered.
 The OpenM++ UI recognizes markdown formatting in a note when it displays it in the UI.
 For an overview of basic markdown syntax with examples, please see 
 [Markdown Basic Syntax](https://www.markdownguide.org/basic-syntax/)
+
+The text of a note can contain the special embedded construct `GetLabel(SymbolName)`
+where `SymbolName` is the name of a model symbol.
+The OpenM++ compiler will expand the embedded construct to the label of the named symbol
+in each human language version of the note.
+For example, in the human language `EN`,
+`GetLabel(SimulationCases)` in the body of a Note will be expanded to
+"Number of cases in run (over all members)".
+
+[Generated model documentation](Generated-Model-Documentation) contains a topic for visible symbols in a model.
+A symbol note can contain links to those topics.
+A link in a note follows the markdown conventions commonly used in wikis: `[Text](#SymbolName)`.
+The `SymbolName` portion gives the target of the link, and is not displayed.
+
+Here's an example:
+
+```
+/*NOTE(model, EN)
+  A series of OzProj model versions accompany the on-line course "Practical Microsimulation".
+...
+  Detailed mortality rates are given in the parameter [MortalityRate](#MortalityRate)
+  which has label "GetLabel(MortalityRate)"
+  and can also be linked from [GetLabel(MortalityRate)](#MortalityRate).
+...
+*/
+``` 
+This example contains two links.
+The text of the first link is `MortalityRate`.
+The text of the second link is the label of `MortalityRate`.
 
 Modgen formatting indicators in notes are described in the Modgen Developer’s Guide
 in section “Formatting of symbol notes” on page 217.
