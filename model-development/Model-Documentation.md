@@ -434,6 +434,8 @@ Here's an example:
 This example contains two topic links.
 The text of the first topic link is `MortalityRate`.
 The text of the second topic link is the label of `MortalityRate`.
+The target of both topic links is the same,
+namely the topic for the parameter `MortalityRate` in the generated model documentation.
 
 When a note is displayed in the UI as context-sensitive help using the information button,
 the text of a topic link is displayed and highlighted as a link,
