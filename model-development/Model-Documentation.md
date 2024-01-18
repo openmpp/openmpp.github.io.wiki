@@ -408,13 +408,14 @@ where `SymbolName` is the name of a model symbol.
 The OpenM++ compiler will expand the embedded construct to the label of the named symbol
 in each human language version of the note.
 For example, in the human language `EN`,
-`GetLabel(SimulationCases)` in the body of a Note will be expanded to
-"Number of cases in run (over all members)".
+`GetLabel(SimulationCases)` in the body of a Note will expand to
+`Number of cases in run (over all members)`.
 
-[Generated model documentation](Generated-Model-Documentation) contains a topic for visible symbols in a model.
+[Generated model documentation](Generated-Model-Documentation) contains a topic for published symbols in a model.
 A symbol note can contain links to those topics.
 A link in a note follows the markdown conventions commonly used in wikis: `[Text](#SymbolName)`.
-The `SymbolName` portion gives the target of the link, and is not displayed.
+The `Text` portion is displayed using link highlighting.
+The `SymbolName` portion gives the target of the link and is not displayed.
 
 Here's an example:
 
