@@ -412,10 +412,10 @@ For example, in the human language `EN`,
 `Number of cases in run (over all members)`.
 
 [Generated model documentation](Generated-Model-Documentation)
-contains a topic for each published symbol in a model,
+contains a topic for each published symbol in a model
 which can be the target of a _topic link_ elsewhere in the generated model documentation.
-A note can contain links to those topics.
-A topic link in a note follows the markdown conventions commonly used in wikis: `[Text](#SymbolName)`.
+A note can contain topic links.
+A topic link follows the markdown conventions commonly used in wikis: `[Text](#SymbolName)`.
 The `Text` portion is displayed using link highlighting.
 The `SymbolName` portion gives the target of the topic link and is not displayed.
 
@@ -436,7 +436,7 @@ The text of the first topic link is `MortalityRate`.
 The text of the second topic link is the label of `MortalityRate`.
 
 When a note is displayed in the UI as context-sensitive help using the information button,
-the text of the topic link is displayed and highlighted as a link,
+the text of a topic link is displayed and highlighted as a link,
 but clicking on the link has no effect.
 
 Modgen formatting indicators in notes are described in the Modgen Developer’s Guide
