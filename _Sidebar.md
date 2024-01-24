@@ -238,6 +238,7 @@
 * [PUT create or replace workset](Oms-API-PUT-replace-workset)
 * [PATCH create or merge workset](Oms-API-PATCH-merge-workset)
 * [DELETE workset](Oms-API-DELETE-workset)
+* [POST delete multiple worksets](Oms-API-POST-delete-multiple-worksets)
 * [DELETE parameter from workset](Oms-API-DELETE-workset-parameter)
 * [PATCH update workset parameter values](Oms-API-PATCH-update-workset-parameter-value)
 * [PATCH update workset parameter values (enum id's)](Oms-API-PATCH-update-workset-parameter-value-Ids)
@@ -251,6 +252,7 @@
 	
 * [PATCH update model run text (description and notes)](Oms-API-PATCH-update-run-text)
 * [DELETE model run](Oms-API-DELETE-run)
+* [POST delete model runs](Oms-API-POST-delete-runs)
 * [PATCH update run parameter(s) value notes](Oms-API-PATCH-update-run-parameter-value-notes)
 
 **Update Modeling Tasks**

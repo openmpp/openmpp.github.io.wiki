@@ -362,6 +362,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [DELETE workset](Oms-API-DELETE-workset)
     DELETE /api/model/:model/workset/:set
 
+#### [POST delete multiple worksets](Oms-API-POST-delete-multiple-worksets)
+    POST /api/model/:model/delete-worksets
+
 #### [DELETE parameter from workset](Oms-API-DELETE-workset-parameter)
     DELETE /api/model/:model/workset/:set/parameter/:name
 
@@ -394,6 +397,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE model run](Oms-API-DELETE-run)
     DELETE /api/model/:model/run/:run
+
+#### [POST delete model runs](Oms-API-POST-delete-runs)
+    POST /api/model/:model/delete-runs
 
 #### [PATCH update run parameter(s) value notes](Oms-API-PATCH-update-run-parameter-value-notes)
     PATCH /api/model/:model/run/:run/parameter-text
