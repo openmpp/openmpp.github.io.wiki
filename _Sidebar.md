@@ -238,6 +238,7 @@
 * [PUT create or replace workset](Oms-API-PUT-replace-workset)
 * [PATCH create or merge workset](Oms-API-PATCH-merge-workset)
 * [DELETE workset](Oms-API-DELETE-workset)
+* [POST delete multiple worksets](Oms-API-POST-delete-multiple-worksets)
 * [DELETE parameter from workset](Oms-API-DELETE-workset-parameter)
 * [PATCH update workset parameter values](Oms-API-PATCH-update-workset-parameter-value)
 * [PATCH update workset parameter values (enum id's)](Oms-API-PATCH-update-workset-parameter-value-Ids)
@@ -251,6 +252,7 @@
 	
 * [PATCH update model run text (description and notes)](Oms-API-PATCH-update-run-text)
 * [DELETE model run](Oms-API-DELETE-run)
+* [POST delete model runs](Oms-API-POST-delete-runs)
 * [PATCH update run parameter(s) value notes](Oms-API-PATCH-update-run-parameter-value-notes)
 
 **Update Modeling Tasks**
@@ -309,6 +311,6 @@
 
 * [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 * [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
-* [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
 * [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
 * [POST a request to pause all model runs queue](Oms-API-POST-jobs-all-pause)
+* [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)

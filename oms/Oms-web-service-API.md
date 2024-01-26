@@ -362,6 +362,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [DELETE workset](Oms-API-DELETE-workset)
     DELETE /api/model/:model/workset/:set
 
+#### [POST delete multiple worksets](Oms-API-POST-delete-multiple-worksets)
+    POST /api/model/:model/delete-worksets
+
 #### [DELETE parameter from workset](Oms-API-DELETE-workset-parameter)
     DELETE /api/model/:model/workset/:set/parameter/:name
 
@@ -394,6 +397,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE model run](Oms-API-DELETE-run)
     DELETE /api/model/:model/run/:run
+
+#### [POST delete model runs](Oms-API-POST-delete-runs)
+    POST /api/model/:model/delete-runs
 
 #### [PATCH update run parameter(s) value notes](Oms-API-PATCH-update-run-parameter-value-notes)
     PATCH /api/model/:model/run/:run/parameter-text
@@ -530,11 +536,11 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
     POST /api/admin/all-models/close
 
-#### [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
-    PUT /api/admin/shutdown
-
 #### [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
     POST /api/admin/jobs-pause/:pause
 
 #### [POST a request to pause all queues of model runs](Oms-API-POST-jobs-all-pause)
-    POST /api/admin-all/jobs-pause/:pause
+    POST /admin-all/jobs-pause/:pause
+
+#### [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
+    PUT /shutdown
