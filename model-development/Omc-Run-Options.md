@@ -38,7 +38,8 @@ Following options are supported by omc command line:
 * `-Omc.CodePage`      code page for converting source files, e.g. windows-1252
 * `-Omc.MessageLanguage`    language to display output messages, default: user environment settings
 * `-Omc.MessageFnc`     localized message functions, default: `LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit`
-* `-Omc.ModelDoc`      generate human-readable model documentation, default: false
+* `-Omc.ModelDoc`      generate human-readable model documentation (User Edition), default: false
+* `-Omc.ModelDevDoc`   generate human-readable model documentation (Developer Edition), default: false
 * `-Omc.NoLineDirectives` suppress #line directives in generated C++, default: false
 * `-Omc.NoMetadata`    suppress production of model metadata (model cannot be run), default: false
 * `-Omc.TraceScanning` detailed tracing from scanner, default: false
