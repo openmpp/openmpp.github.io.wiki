@@ -109,7 +109,15 @@ but instructs the UI to not display it.
 ### Model trim down
 
 
-A family of four model code statements can be used to trim down a model at build time by selectively suppressing parameters using `parameters_suppress` or tables using `suppress_tables`.  Suppression of parameters or tables does not affect the simulation.  The complementary statements `parameters_retain` and `tables_retain` specify that the model is only to contain specified parameters or tables, suppressing all others.  Suppress and retain are mutually exclusive: The OpenM++ compiler will raise an error if model code contains both `parameters_suppress` and `parameters_retain` statements, or both `tables_suppress` and `tables_retain` statements.
+A family of four model code statements can be used to trim down a model at build time
+by selectively suppressing parameters using `parameters_suppress` or tables using `tables_suppress`.
+Suppression of parameters or tables does not affect the simulation.
+The complementary statements `parameters_retain` and `tables_retain`
+specify that the model is only to contain specified parameters or tables,
+suppressing all others.
+Suppress and retain are mutually exclusive:
+The OpenM++ compiler will raise an error if model code contains both `parameters_suppress` and `parameters_retain` statements,
+or both `tables_suppress` and `tables_retain` statements.
 
 Suppressed parameters are burned into the executable using values published when the model is built.  Suppressed parameters are absent from the user interface and the model database, and from metadata in the database.  Large models can benefit both in build time and start-up time by suppressing parameters, because there is no need to read suppressed parameters from the database when launching the model.  Suppressing parameters can also simplify the UI of a deployed model.
 
