@@ -16,8 +16,9 @@ Following directory structure expected:
     models/
           bin/  -> default model.exe and model.sqlite directory
           log/  -> default directory for models run log files
-	  home/ -> user personal home directory
-	      io/download  -> user directory for download files
+          doc/  -> models documentation directory
+          home/ -> user personal home directory
+              io/download  -> user directory for download files
               io/upload    -> user directory to upload files
     job/  -> model run jobs control directory
           job.ini   -> job control settings
@@ -257,17 +258,19 @@ Above assume following directory structure:
         models/
               bin/  -> Alice's model.exe and model.sqlite directory
               log/  -> Alice's directory for models run log files
-	      home/ -> Alice's personal home directory
-	        io/download  -> Alice's directory for download files
-                io/upload    -> Alice's directory to upload files
+              doc/  -> models documentation directory
+              home/ -> Alice's personal home directory
+                  io/download  -> Alice's directory for download files
+                  io/upload    -> Alice's directory to upload files
     bob/     -> user Bob "root" directory
         log/     -> recommended Bob's log files directory
         models/
               bin/  -> Bob's model.exe and model.sqlite directory
               log/  -> Bob's directory for models run log files
-	      home/ -> Bob's personal home directory
-	        io/download  -> Bob's directory for download files
-                io/upload    -> Bob's directory to upload files
+              doc/  -> models documentation directory
+              home/ -> Bob's personal home directory
+                  io/download  -> Bob's directory for download files
+                  io/upload    -> Bob's directory to upload files
     job/  -> model run jobs control directory, it must be shared between all users
           job.ini   -> (optional) job control settings
           active/   -> active model run state files
@@ -887,17 +890,19 @@ For that I am usually creating "user" `test`.
         models/
               bin/  -> Alice's model.exe and model.sqlite directory
               log/  -> Alice's directory for models run log files
-	      home/ -> Alice's personal home directory
-	        io/download  -> Alice's directory for download files
-                io/upload    -> Alice's directory to upload files
+              doc/  -> models documentation directory
+              home/ -> Alice's personal home directory
+                  io/download  -> Alice's directory for download files
+                  io/upload    -> Alice's directory to upload files
     bob/     -> user Bob "root" directory
         log/     -> recommended Bob's log files directory
         models/
               bin/  -> Bob's model.exe and model.sqlite directory
               log/  -> Bob's directory for models run log files
-	      home/ -> Bob's personal home directory
-	        io/download  -> Bob's directory for download files
-                io/upload    -> Bob's directory to upload files
+              doc/  -> models documentation directory
+              home/ -> Bob's personal home directory
+                  io/download  -> Bob's directory for download files
+                  io/upload    -> Bob's directory to upload files
     job/  -> model run jobs control directory, it must be shared between all users
           job.ini   -> (optional) job control settings
           active/   -> active model run state files
