@@ -277,7 +277,7 @@
 * [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
 * [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
 * [DELETE download files](Oms-API-DELETE-download-files)
-* [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
+* [DELETE all download files](Oms-API-DELETE-all-download-files)
 
 **Upload model runs or worksets (input scenarios)**
 
@@ -288,7 +288,7 @@
 * [POST initiate model run upload](Oms-API-POST-upload-model-run-initiate)
 * [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
 * [DELETE upload files](Oms-API-DELETE-upload-files)
-* [DELETE upload files asynchronously](Oms-API-DELETE-upload-files-asynchronous)
+* [DELETE all upload files](Oms-API-DELETE-all-upload-files)
 
 **User: manage user settings and data**
 
