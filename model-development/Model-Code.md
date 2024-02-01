@@ -229,20 +229,17 @@ parameters
  Tools > Options > Text Editor > C/C++ > View  
  and modify the settings in 'Inactive Code' as desired.
   
- C++ code in model code files will not be considered valid by a C++ compiler or IDE if a required master header file is missing.  That's because C++ requires that a symbol be declared before being used in code.  That requirement can be met by including the master header file at the top of the model code file, as follows:
+C++ code in model code files will not be considered valid by a C++ compiler or IDE if a required master header file is missing.
+That's because C++ requires that a symbol be declared before being used in code.
+That requirement can be met by including the optional include file
+`omc/optional_IDE_helper.h`
+at the top of the model code file, as follows:
 
 ```cpp
-#include "omc/omSimulation.h" // For C++ compiler or IDE
+#include "omc/optional_IDE_helper.h" // help an IDE editor recognize model symbols
 ```
 
-*Modgen-specific*: In cross-compatible models one may want to disable this `#include` when compiling in the Modgen environment, to avoid passing erroneous declarations to the IDE in the Modgen project and getting spurious error messages referring to OpenM++ constructs.  Here's how:
-
-```cpp
-#if defined(OPENM)
-#include "omc/omSimulation.h" // For C++ compiler or IDE
-#endif
-```
-This works because the manifest constant `OPENM` is always defined in the OpenM++ build environment, and is not defined in the Modgen build environment.
+*Modgen-specific*: The optional helper include file `omc/optional_IDE_helper.h` is x-compatible and will not interfere with a Modgen build.
 
 [[back to topic contents]](#topic-contents)
 
