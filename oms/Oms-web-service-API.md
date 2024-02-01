@@ -455,10 +455,11 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE download files](Oms-API-DELETE-download-files)
     DELETE /api/download/delete/:folder
-
-#### [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
     DELETE /api/download/start/delete/:folder
 
+#### [DELETE all download files](Oms-API-DELETE-all-download-files)
+    DELETE /api/download/delete-all
+    DELETE /api/download/start/delete-all
 
 ### Upload model runs or worksets
 
@@ -484,9 +485,11 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE upload files](Oms-API-DELETE-upload-files)
     DELETE /api/upload/delete/:folder
-
-#### [DELETE upload files asynchronously](Oms-API-DELETE-upload-files-asynchronous)
     DELETE /api/upload/start/delete/:folder
+
+#### [DELETE all upload files](Oms-API-DELETE-all-upload-files)
+    DELETE /api/upload/delete-all
+    DELETE /api/upload/start/delete-all
 
 
 ### User: manage user settings and data
