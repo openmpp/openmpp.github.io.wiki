@@ -39,7 +39,6 @@ Following options are supported by omc command line:
 * `-Omc.MessageLanguage`    language to display output messages, default: user environment settings
 * `-Omc.MessageFnc`    localized message functions, default: `LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit`
 * `-Omc.ModelDoc`      generate human-readable model documentation (User Edition), default: false
-* `-Omc.ModelDevDoc`   generate human-readable model documentation (Developer Edition), default: false
 * `-Omc.InDocDir`      input/dir/to/find/authored/model/documentation/files/
 * `-Omc.OutDocDir`     output directory to create model documentation files, e.g.: `ompp/bin/doc`
 * `-Omc.NoLineDirectives` suppress #line directives in generated C++, default: false
@@ -212,17 +211,12 @@ Example of omc ini-file:
 ;
 ; TraceParsing = false
 
-; if true then generate model documentation (user version)
+; if true then generate model documentation
 ; default: false
 ;
 ; ModelDoc = false
 
-; if true then generate model documentation (model dev version)
-; default: false
-;
-; ModelDevDoc = false
-
-; input directrory to find authored model documentation files
+; input directory to find authored model documentation files
 ; default: ../doc
 ;
 ; InDocDir = ../doc

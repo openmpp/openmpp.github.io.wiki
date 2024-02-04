@@ -11,6 +11,8 @@ using the OpenM++ compiler.
 * [Generating model documentation](#generating-model-documentation)
 * [Structure of generated model documentation](#structure-of-generated-model-documentation)
 
+This topic is under construction.
+
 ### Introduction and outline
 
 Human language labels and notes for model symbols can be supplied by a model developer to the OpenM++ compiler,
@@ -39,6 +41,21 @@ In Visual Studio, the Model project OpenM++ property page contains a selectable 
 The generated stand-alone documentation,
 in each of the model's supported languages,
 is written to files in the folder...
+
+The following table lists each option which can affects the content of the User Edition of the Symbol Reference.
+
+Option                     | Default | Enabled content
+---------------------------|-------|---------------------------------
+symref_model_symbol        | `on`  | Topic for the unique `model` symbol, if declared in the model
+symref_parameters          | `on`  | Parameter topics, parameter alphabetic list, parameter hierarchical list, parameter cross-reference sections in other topics
+symref_tables              | `on`  | Tables
+symref_enumerations        | `on`  | Individual enumeration topics, enumeration alphabetic list, enumeration cross-reference sections in other topics
+symref_global_functions    | `off` | Global function cross-reference sections in other topics
+symref_entity_functions    | `off` | Entity function cross-reference sections in other topics
+symref_identity_attributes | `off` | Identity attribute cross-reference sections in other topics
+symref_model_modules       | `off` | Module topics for `code` modules, module cross-reference sections in other topics
+symref_use_modules         | `off` | Module topics for `use` modules, module cross-reference sections in other topics
+
 
 [[back to topic contents]](#topic-contents)
 
