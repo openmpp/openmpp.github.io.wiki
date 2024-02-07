@@ -29,7 +29,7 @@ http://localhost:4040/api/service/config
   "IsModelDoc": true,
   "IsDiskUse": true,
   "DiskUse": {
-      "ScanInterval": 11000,
+      "DiskScanMs": 11000,
       "Limit": 12884901888,
       "AllLimit": 85899345920
   },

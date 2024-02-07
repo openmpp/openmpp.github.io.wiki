@@ -20,7 +20,7 @@ http://localhost:4040/api/service/disk-use
   "IsDiskUse": true,
   "DiskUse": {
     "IsOver": false,
-    "ScanInterval": 11000,
+    "DiskScanMs": 11000,
     "Limit": 12884901888,
     "AllLimit": 85899345920,
     "AllSize": 11401120043,
