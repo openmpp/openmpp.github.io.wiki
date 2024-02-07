@@ -1,6 +1,6 @@
 GET web-service state.
 
-This method return web-service state, including model run state.
+This method return job service state: model runs queue, active runs and run history.
 
 *This is a beta version and may change in the future.*
 
@@ -241,6 +241,11 @@ http://localhost:4040/api/service/state
       "ErrorCount": 0,
       "LastUsedTs": 1663113117436
     }
-  ]
+    ],
+    "IsDiskUse": true,
+    "IsDiskOver": false,
+    "ScanInterval": 11000,
+    "Limit": 12884901888,
+    "AllLimit": 85899345920
 }
 ```

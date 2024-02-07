@@ -506,11 +506,14 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 ### Model run jobs and service state
 	
-#### [GET web-service configuration](Oms-API-GET-service-config)
+#### [GET service configuration](Oms-API-GET-service-config)
     GET /api/service/config
 
-#### [GET web-service state](Oms-API-GET-service-state)
+#### [GET job service state](Oms-API-GET-service-state)
     GET /api/service/state
+
+#### [GET disk usage state](Oms-API-GET-disk-use)
+    GET /api/service/disk-use
 
 #### [GET state of active model run job](Oms-API-GET-job-active-state)
     GET /api/service/job/active/:job
