@@ -301,6 +301,7 @@
 * [GET service configuration](Oms-API-GET-service-config)
 * [GET job service state](Oms-API-GET-service-state)
 * [GET disk usage state](Oms-API-GET-disk-use)
+* [POST refresh disk space usage info](Oms-API-POST-service-refresh-disk-use)
 * [GET state of active model run job](Oms-API-GET-job-active-state)
 * [GET state of model run job from queue](Oms-API-GET-job-queue-state)
 * [GET state of model run job from history](Oms-API-GET-job-history-state)

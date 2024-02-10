@@ -515,6 +515,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET disk usage state](Oms-API-GET-disk-use)
     GET /api/service/disk-use
 
+#### [POST refresh disk space usage info](Oms-API-POST-service-refresh-disk-use)
+    POST /api/service/disk-use/refersh
+
 #### [GET state of active model run job](Oms-API-GET-job-active-state)
     GET /api/service/job/active/:job
 
