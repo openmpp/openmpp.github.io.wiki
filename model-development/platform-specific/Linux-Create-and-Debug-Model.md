@@ -182,19 +182,19 @@ Create build task for your model using menu: Terminal -> Configure Tasks...
         {
             "label": "start-ui-RiskPaths",
             "type": "shell",
-            "command": "../start-ompp-ui-linux.sh",
+            "command": "../start-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
             "label": "start-ui-RiskPaths-release",
             "type": "shell",
-            "command": "RELEASE=1 ../start-ompp-ui-linux.sh",
+            "command": "RELEASE=1 ../start-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
             "label": "stop-ui-RiskPaths",
             "type": "shell",
-            "command": "../stop-ompp-ui-linux.sh",
+            "command": "../stop-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
