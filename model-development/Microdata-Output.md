@@ -1063,6 +1063,7 @@ Note : model is weight-enabled and microdata-enabled, include entity_weight in M
 
 as a reminder that the attribute `entity_weight` needs to be included in microdata output for downstream weighted tabulation.
 
+
 Some internal entity attributes are created by the OpenM++ compiler.
 For example, the compiler creates an identity attribute to implement the filter of an entity table.
 These internal entity attributes are normally hidden.
@@ -1071,6 +1072,40 @@ They can be made visible, including as microdata, using the following statement:
 ```cpp
 options all_attributes_visible = on;
 ```
+
+Attributes whose type is an enumeration with a large number of enumerators may not be eligible as microdata.
+Here's an example:
+
+The following code fragment declares the `Person` attribute `id_tracker` with type `ID_LIST`:
+```cpp
+
+range ID_LIST{0, 5000000};
+
+actor Person
+{ 
+    ID_LIST id_tracker; //EN Unique identifier of each actor
+};
+```
+
+If microdata output is enabled, the OpenM++ compiler will emit a warning like
+
+```
+PersonCore.mpp(254): warning - attribute 'id_tracker' has 5000001 enumerators making it ineligible as microdata - consider using int.
+```
+
+and the attribute `id_tracker` will not be available as microdata at runtime.
+
+However, if `id_tracker` is instead declared to be of type `int`,
+no warning will be issued and `id_tracker`, with the same integer values, will be available as microdata at runtime.
+
+The threshold which determines whether an attribute has too many enumerators is `1000`,
+but can be raised or lowered with the option `microdata_max_enumerators`.
+
+```cpp
+options microdata_max_enumerators = 500;
+```
+
+Attributes with very large numbers of enumerators can cause performance degradation or instability in the microdata viewer and the microdata tabulator, due to a large number of cells.
 
 [[back to topic contents]](#topic-contents)
 
