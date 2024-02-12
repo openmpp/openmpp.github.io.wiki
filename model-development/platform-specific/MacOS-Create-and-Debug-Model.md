@@ -201,19 +201,19 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
         {
             "label": "start-ui-RiskPaths",
             "type": "shell",
-            "command": "../start-ompp-ui-mac.sh",
+            "command": "../start-model-ui-mac.sh",
             "problemMatcher": []
         },
         {
             "label": "start-ui-RiskPaths-release",
             "type": "shell",
-            "command": "RELEASE=1 ../start-ompp-ui-mac.sh",
+            "command": "RELEASE=1 start-model-ui-mac.sh",
             "problemMatcher": []
         },
         {
             "label": "stop-ui-RiskPaths",
             "type": "shell",
-            "command": "../stop-ompp-ui-mac.sh",
+            "command": "../stop-model-ui-mac.sh",
             "problemMatcher": []
         },
         {
@@ -246,6 +246,7 @@ Configure build tasks by using menu: Terminal -> Configure Tasks...
     ]
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-mac/tasks.json`
 
 **Note:** Model default build task `make all publish run` does:
 * create Debug version of model executable
@@ -288,6 +289,7 @@ Create your model debug configuration by using menu Run -> Add Configuration...
     ]
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-mac/launch.json`
 
 Start model debugging by using menu Run -> Start Debugging or as shown below:
 
@@ -351,6 +353,7 @@ That can be done by adding `.vscode/c_cpp_properties.json` to your model folder,
     "version": 4
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-mac/c_cpp_properties.json`
 
 ### Model run options
 
