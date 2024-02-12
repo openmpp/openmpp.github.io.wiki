@@ -18,16 +18,21 @@ http://localhost:4040/api/service/config
 ```
 {
   "OmsName": "_4040",
-  "RowPageMaxSize": 100,
-  "RunHistoryMaxSize": 1000,
   "DoubleFmt": "%.15g",
   "LoginUrl": "",
   "LogoutUrl": "",
   "AllowUserHome": true,
   "AllowDownload": true,
   "AllowUpload": true,
-  "AllowMicrodata": false,
+  "AllowMicrodata": true,
   "IsJobControl": true,
+  "IsModelDoc": true,
+  "IsDiskUse": true,
+  "DiskUse": {
+      "DiskScanMs": 11000,
+      "Limit": 12884901888,
+      "AllLimit": 85899345920
+  },
   "Env": {
     "OM_CFG_INI_ALLOW": "true",
     "OM_CFG_INI_ANY_KEY": "true"

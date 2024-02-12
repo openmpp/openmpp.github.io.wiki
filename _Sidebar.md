@@ -297,15 +297,16 @@
 * [DELETE user views for the model](Oms-API-DELETE-user-view)
 
 **Model run jobs and service state**
-	
-* [GET web-service configuration](Oms-API-GET-service-config)
-* [GET web-service state](Oms-API-GET-service-state)
+
+* [GET service configuration](Oms-API-GET-service-config)
+* [GET job service state](Oms-API-GET-service-state)
+* [GET disk usage state](Oms-API-GET-disk-use)
+* [POST refresh disk space usage info](Oms-API-POST-service-refresh-disk-use)
 * [GET state of active model run job](Oms-API-GET-job-active-state)
 * [GET state of model run job from queue](Oms-API-GET-job-queue-state)
 * [GET state of model run job from history](Oms-API-GET-job-history-state)
 * [PUT model run job into other queue position](Oms-API-PUT-job-queue-position)
 * [DELETE state of model run job from history](Oms-API-DELETE-job-history-state)
-* [GET archive state](Oms-API-GET-archive-state)
 
 **Administrative: manage web-service state**
 
