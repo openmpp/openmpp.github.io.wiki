@@ -20,7 +20,7 @@ This topic describes microdata output from a model developer perspective.
 * [Worked example 3](#worked-example-3) Database output in a time-based model
 * [Worked example 4](#worked-example-4) Database output in a complex case-based model
 * [Microdata output modes](#microdata-output-modes) Text mode and database mode
-* [Enabling microdata output](#enabling-microdata-output) 
+* [Microdata output control](#microdata-output-control) Enabling microdata and microdata attributes
 * [Run-time settings](#run-time-settings) Run-time settings
 * [Build-time settings](#build-time-settings) Build-time settings
 * [Writing microdata from model code](#writing-microdata-from-model-code)
@@ -986,7 +986,11 @@ It also illustrates how microdata differences from a marginal change to a single
 
 ### Microdata output modes
 
-*Under construction*
+Two distinct modes are supported:
+[Database mode](#database-mode)  
+and 
+[Text mode](#text-mode).  
+
 
 #### Database mode
 - Targeted primarily for use of a production model, to drill down to underlying microdata or to compare two runs at a microdata level. 
@@ -1035,7 +1039,19 @@ ModelName.Entity.2022_12_31_22_33_44_981.07.microdata.csv
 
 [[back to topic contents]](#topic-contents)
 
-### Enabling microdata output
+### Microdata output control
+
+This subtopic is divided into the following sections:
+
+#### Microdata output control sections
+* [Enabling microdata and controlling warnings](#enabling-microdata-and-controlling-warnings) 
+* [Weight-enabled models](#weight-enabled-models) 
+* [Internal attributes](#internal-attributes)
+* [Attributes with many enumerators](#attributes-with-many-enumerators)
+
+[[back to topic contents]](#topic-contents)
+
+#### Enabling microdata and controlling warnings
 
 A model is capable of writing microdata if and only if model code contains the following statement:
 
@@ -1055,6 +1071,11 @@ If this is not a concern, for example if the model generates entities synthetica
 options microdata_output_warning = off;
 ``` 
 
+[[back to microdata output control sections]](#microdata-output-control-sections)  
+[[back to topic contents]](#topic-contents)
+
+#### Weight-enabled models
+
 A weight-enabled model which is also microdata-enabled will write the following message to the log when run
 
 ```
@@ -1063,6 +1084,7 @@ Note : model is weight-enabled and microdata-enabled, include entity_weight in M
 
 as a reminder that the attribute `entity_weight` needs to be included in microdata output for downstream weighted tabulation.
 
+#### Internal attributes
 
 Some internal entity attributes are created by the OpenM++ compiler.
 For example, the compiler creates an identity attribute to implement the filter of an entity table.
@@ -1073,10 +1095,11 @@ They can be made visible, including as microdata, using the following statement:
 options all_attributes_visible = on;
 ```
 
-Attributes whose type is an enumeration with a large number of enumerators may not be eligible as microdata.
-Here's an example:
+#### Attributes with many enumerators
 
-The following code fragment declares the `Person` attribute `id_tracker` with type `ID_LIST`:
+Attributes whose type is an enumeration with a large number of enumerators may not be eligible as microdata.
+For example, 
+the following code fragment declares the `Person` attribute `id_tracker` with type `ID_LIST`:
 ```cpp
 
 range ID_LIST{0, 5000000};
@@ -1101,13 +1124,15 @@ with the same integer values assigned in model code,
 will be available as microdata at runtime.
 
 The maximum number of enumerators for an attribute of type enumerator to be eligible as microdata is `1000`,
-but can be raised or lowered with the option `microdata_max_enumerators`.
+but can be raised or lowered with the option `microdata_max_enumerators`,
+for example
 
 ```cpp
 options microdata_max_enumerators = 500;
 ```
 
-Attributes with very large numbers of enumerators can cause performance degradation or instability in the microdata viewer and the microdata tabulator, due to a large number of cells.
+Attributes with large numbers of enumerators can cause performance degradation or instability in the microdata viewer and the microdata tabulator,
+due to the large number of cells being displayed or manipulated.
 
 [[back to topic contents]](#topic-contents)
 
