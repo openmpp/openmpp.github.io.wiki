@@ -1095,6 +1095,9 @@ They can be made visible, including as microdata, using the following statement:
 options all_attributes_visible = on;
 ```
 
+[[back to microdata output control sections]](#microdata-output-control-sections)  
+[[back to topic contents]](#topic-contents)
+
 #### Attributes with many enumerators
 
 Attributes whose type is an enumeration with a large number of enumerators may not be eligible as microdata.
@@ -1134,6 +1137,7 @@ options microdata_max_enumerators = 500;
 Attributes with large numbers of enumerators can cause performance degradation or instability in the microdata viewer and the microdata tabulator,
 due to the large number of cells being displayed or manipulated.
 
+[[back to microdata output control sections]](#microdata-output-control-sections)  
 [[back to topic contents]](#topic-contents)
 
 ### Run-time settings
