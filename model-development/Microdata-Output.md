@@ -1084,6 +1084,9 @@ Note : model is weight-enabled and microdata-enabled, include entity_weight in M
 
 as a reminder that the attribute `entity_weight` needs to be included in microdata output for downstream weighted tabulation.
 
+[[back to microdata output control sections]](#microdata-output-control-sections)  
+[[back to topic contents]](#topic-contents)
+
 #### Internal attributes
 
 Some internal entity attributes are created by the OpenM++ compiler.
