@@ -1096,9 +1096,11 @@ PersonCore.mpp(254): warning - attribute 'id_tracker' has 5000001 enumerators ma
 and the attribute `id_tracker` will not be available as microdata at runtime.
 
 However, if `id_tracker` is instead declared to be of type `int`,
-no warning will be issued and `id_tracker`, with the same integer values, will be available as microdata at runtime.
+no warning will be issued and `id_tracker`,
+with the same integer values assigned in model code,
+will be available as microdata at runtime.
 
-The threshold which determines whether an attribute has too many enumerators is `1000`,
+The maximum number of enumerators for an attribute of type enumerator to be eligible as microdata is `1000`,
 but can be raised or lowered with the option `microdata_max_enumerators`.
 
 ```cpp
