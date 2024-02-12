@@ -1105,7 +1105,7 @@ options all_attributes_visible = on;
 
 Attributes whose type is an enumeration with a large number of enumerators may not be eligible as microdata.
 For example, 
-the following code fragment declares the `Person` attribute `id_tracker` with type `ID_LIST`:
+the following code fragment declares the `Person` attribute `id_tracker` with type `ID_LIST` which has `5,000,001` possible values:
 ```cpp
 
 range ID_LIST{0, 5000000};
@@ -1137,12 +1137,12 @@ For example,
 options microdata_max_enumerators = 500;
 ```
 
-will restrict microdata attributes to those with 500 or fewer enumerators. 
+will restrict microdata attributes of enumeration type to those with 500 or fewer enumerators. 
 The threshold only applies to attributes declared with enumeration types like `range`.
 It does not apply to attributes declared with non-enumeration types such as `int`, `counter`, `big_counter`, etc.
 
 Attributes with large numbers of enumerators can cause performance degradation or instability in the microdata viewer and the microdata tabulator,
-due to the large number of cells being displayed or manipulated.
+due to the large number of cells being manipulated and displayed.
 
 [[back to microdata output control sections]](#microdata-output-control-sections)  
 [[back to topic contents]](#topic-contents)
