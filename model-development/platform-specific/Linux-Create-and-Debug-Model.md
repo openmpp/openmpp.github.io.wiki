@@ -148,7 +148,6 @@ dnf install git
 Start Visual Studio Code and go to: File -> Open Folder... -> ~/openmpp_debian_20210304/models/RiskPaths
 
 Create build task for your model using menu: Terminal -> Configure Tasks...
-You also can find file below at `~/openmpp_debian_20210304/models/RiskPaths./vscode/tasks.json`
 ```js
 {
     "version": "2.0.0",
@@ -228,6 +227,7 @@ You also can find file below at `~/openmpp_debian_20210304/models/RiskPaths./vsc
     ]
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/tasks.json`
 
 Some models may require special settings in order to run, for example, you may need to increase `ulimit` resources for OncSimX model:
 ```js
@@ -246,7 +246,6 @@ Some models may require special settings in order to run, for example, you may n
 ```
 
 Create model debug configuration using menu: Debug -> Add Configuration...:
-You also can find file below at `~/openmpp_debian_20210304/models/RiskPaths./vscode/launch.json`
 ```js
 {
     "version": "0.2.0",
@@ -275,9 +274,9 @@ You also can find file below at `~/openmpp_debian_20210304/models/RiskPaths./vsc
     ]
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/launch.json`
 
 In order to debug *.mpp and *.ompp files as c++ go to menu File -> Preferences -> Settings -> Text Editor -> Files -> Associations -> click on "Edit in settings.json" and add into `settings.json`:
-You also can find file below at `~/openmpp_debian_20210304/models/RiskPaths./vscode/settings.json`
 ```json
 {
     "files.associations": {
@@ -286,6 +285,7 @@ You also can find file below at `~/openmpp_debian_20210304/models/RiskPaths./vsc
     }
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/settings.json
 
 Build your model using Terminal -> Run Build Task...
 
@@ -317,7 +317,6 @@ It should open Microsoft C/C++ extension settings page. Add `"${workspaceFolder}
 ![VSCode: add openM++ include path](./images/vscode/vscode_include_cpp_settings_2023_10_05.png "VSCode: add openM++ include path")
 
 That can be done by adding `.vscode/c_cpp_properties.json` to your model folder, but such JSON maybe specific to the particular version of VSCode:
-You also can find file below at `~/openmpp_debian_20210304/models/RiskPaths./vscode/c_cpp_properties.json`
 ```json
 {
     "configurations": [
@@ -337,6 +336,7 @@ You also can find file below at `~/openmpp_debian_20210304/models/RiskPaths./vsc
     "version": 4
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/c_cpp_properties.json`
 
 ### Model run options
 
