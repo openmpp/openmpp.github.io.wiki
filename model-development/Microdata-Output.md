@@ -1105,7 +1105,7 @@ options all_attributes_visible = on;
 
 Attributes whose type is an enumeration with a large number of enumerators may not be eligible as microdata.
 For example, 
-the following code fragment declares the `Person` attribute `id_tracker` with type `ID_LIST` which has `5,000,001` possible values:
+the following code fragment declares the `Person` attribute `id_tracker` with type `ID_LIST` which has `5,000,001` possible values (enumerators):
 ```cpp
 
 range ID_LIST{0, 5000000};
@@ -1124,13 +1124,13 @@ PersonCore.mpp(254): warning - attribute 'id_tracker' has 5000001 enumerators ma
 
 and the attribute `id_tracker` will not be available as microdata at runtime.
 
-However, if `id_tracker` is instead declared to be of type `int` instead of `ID_LIST`,
+However, if `id_tracker` is instead declared to be of type `int` instead of type `ID_LIST`,
 no warning will be issued and `id_tracker`,
 with the same integer values assigned in model code,
 will be available as microdata at runtime.
 
-The maximum number of enumerators for an attribute (of type enumerator) to be eligible as microdata is `1000`,
-but can be raised or lowered with the option `microdata_max_enumerators`. 
+The maximum number of enumerators for an attribute (of type enumerator) to be eligible as microdata is `1,000`,
+but can be raised or lowered using the option `microdata_max_enumerators`. 
 For example,
 
 ```cpp
@@ -1141,7 +1141,7 @@ will restrict microdata attributes of enumeration type to those with 500 or fewe
 The threshold only applies to attributes declared with enumeration types like `range`.
 It does not apply to attributes declared with non-enumeration types such as `int`, `counter`, `big_counter`, etc.
 
-Attributes with large numbers of enumerators can cause performance degradation or instability in the microdata viewer and the microdata tabulator,
+Attributes with large numbers of enumerators can cause performance degradation or instability in the microdata viewer and the microdata tabulator
 due to the large number of cells being manipulated and displayed.
 
 [[back to microdata output control sections]](#microdata-output-control-sections)  
