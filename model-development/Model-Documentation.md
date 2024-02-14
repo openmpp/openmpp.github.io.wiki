@@ -32,24 +32,33 @@ Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 Model documentation has several different audiences: model users, model developers, and content developers.
 
-Model users use model documentation to understand how the model works,
-and the meaning and proper use of the 
+Model users need to understand the model in general, its
+* substance
+* methods
+* intended uses
+* limitations
+Users who run the model also need to understand the meaning and proper use of the 
 [model symbols](Model-Symbols) 
-exposed to them through the user interface, run downloads, or external tools like R or Python.  
+exposed through the user interface, run downloads, or through external tools like R or Python.
+Those symbols consist of exposed  
 * input parameters
 * output tables
 * entity attributes in microdata
 * enumerations associated with exposed parameters, tables, and attributes.
 Typically, only a subset of model symbols are exposed to model users.
-Model users typically access model documentation through the model UI.
+Model users typically access model documentation through the model UI, 
+or perhaps using a stand-alone PDF or HTML 'User Edition' file built and provided by a model developer.
 
-Model developers use model documentation to probe, understand, and develop all aspects of the model.
-They access model documentation through the model UI,
-using an IDE like Visual Studio,
-or directly from the model source code.
+Model developers need to understand all aspects of the model:
+* probe the model to understand or debug issues
+* understand internal relationships and dependencies among symbols and code
+* develop new functionality coherent with existing code
+They access model documentation through the model UI, 
+or perhaps by directly opening a previously built HTML 'Developer Edition' file. 
+The also access model documentation capabilities of an IDE like Visual Studio when working with the model source code.
 Typically, model developers access all of the models symbols,
-including symbols not directly relevant to model users such as entity sets or source code modules,
-and parameters, tables, entity attributes, and enumerations not visible to users.
+including symbols not directly relevant to model users such as entity sets, functions, and model code modules,
+as well as parameters, tables, entity attributes, and enumerations not visible to users.
 
 Content developers use model documentation to review and author model documentation,
 focusing on
