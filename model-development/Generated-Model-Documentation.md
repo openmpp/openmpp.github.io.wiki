@@ -1,7 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Generated Model Documentation**
 
-This topic describes how to generate stand-alone human-readable reference documentation for a model
-using the OpenM++ compiler.
+This topic describes the generated component of model documentation.
+Its main topic is named "Symbol Reference" in the model documentation.
 
 **This topic is under construction and/or revision.**
 
@@ -17,21 +17,16 @@ using the OpenM++ compiler.
 * [Customizing the Symbol Reference](#customizing-the-symbol-reference)
 * [Structure of generated model documentation](#structure-of-generated-model-documentation)
 
-This topic is under construction.
+**This topic is under construction.**
 
 ### Introduction and outline
 
-Human language labels and notes for model symbols can be supplied by a model developer to the OpenM++ compiler,
+Human language labels and notes for model symbols can be supplied by a model developer
 as described in 
-[Model Documentation](Model-Documentation).
-These labels and notes are published as metadata when a model is built.
-They are used extensively by the OpenM++ UI to present a human-readable interface in a model's supported languages.
-That same information, combined with other metadata,
-can be formatted and published by the OpenM++ compiler as stand-alone reference documentation when the model is built.
-
-This topic first describes how to tell the OpenM++ compiler to produce stand-alone human-readable reference documentation,
-and where the output is located.
-This is followed by a description of how the generated output is organized, using `RiskPaths` as an example.
+[Symbol Labels and Notes](Symbol-Labels-and-Notes).
+These labels and notes are combined with symbol metadata and cross-reference information to produce the model's "Symbol Reference".
+Two versions of the Symbol Reference,
+one targeted to model users and one to model developers.
 
 [[back to topic contents]](#topic-contents)
 
