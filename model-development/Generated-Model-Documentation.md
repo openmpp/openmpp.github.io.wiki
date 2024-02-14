@@ -46,12 +46,12 @@ Option                           | Default | Effect if changed from default
 `symref_main_topic`              | `on`  | Turns off the main topic including navigation aid links
 `symref_model_symbol`            | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model
 `symref_parameters_alphabetic`   | `on`  | Turns off the parameters alphabetic list topic
-`symref_parameter_major_groups`  | `on`  | Turns off the parameter major group section
-`symref_parameter_hierarchy`     | `on`  | Turns off the parameter hierarchy section and parameter hierarchy breadcrumbs in individual parameter topics.
+`symref_parameter_major_groups`  | `on`  | Turns off the parameter major group topic
+`symref_parameter_hierarchy`     | `on`  | Turns off the parameter hierarchy topic and parameter hierarchy breadcrumbs in individual parameter topics.
 `symref_topic_parameters`        | `on`  | Turns off individual parameter topics and parameter cross-reference sections in other topics
 `symref_tables_alphabetic`       | `on`  | Turns off the tables alphabetic list topic
-`symref_table_major_groups`      | `on`  | Turns off the table major group section
-`symref_table_hierarchy`         | `on`  | Turns off the table hierarchy section and table hierarchy breadcrumbs in individual table topics.
+`symref_table_major_groups`      | `on`  | Turns off the table major group topic
+`symref_table_hierarchy`         | `on`  | Turns off the table hierarchy topic and table hierarchy breadcrumbs in individual table topics.
 `symref_topic_tables`            | `on`  | Turns off individual table topics and table cross-reference sections in other topics
 `symref_enumerations_alphabetic` | `on`  | Turns off the enumerations alphabetic list topic
 `symref_topic_enumerations`      | `on`  | Turns off individual enumeration topics and enumeration cross-reference sections in other topics
@@ -59,7 +59,7 @@ Option                           | Default | Effect if changed from default
 `symref_entity_functions`        | `on`  | Turns off entity function cross-reference sections in other topics
 `symref_identity_attributes`     | `on`  | Turns off identity attribute cross-reference sections in other topics
 `symref_topic_modules`           | `on`  | Turns off module alphabetic list, module individual topics, and module cross-reference sections in other topics
-`symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules if modules are turned on
+`symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules (if modules are turned on).
 `symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics
 `symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics
 
