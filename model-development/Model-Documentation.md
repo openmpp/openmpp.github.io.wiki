@@ -87,7 +87,40 @@ focusing on
 
 ### Building documentation
 
-Content to follow.
+By default, model documentation is built as an intrinsic step in the model build process.
+Building model documentation for a large model can take noticeable time,
+so a model developer might want to turn it off to speed development cycles,
+and turn it back on from time to time to refresh the 'Developer Edition' for their own use,
+or to build a final 'User Edition' for deployment.
+
+In Visual Studio, the Model project OpenM++ property page contains an option to turn it on or off:
+
+![Model property page in Visual Studio](./images/model_development/generated_model_documentation_model_property_page_2023-12-13.png "Model property page in Visual Studio")
+
+In development environments using `make`, setting the `MODEL_DOC_DISABLE` variable will disable the model documentation build step.
+
+The most recently built version of model documentation will continue to be available from the model UI,
+even after the model is rebuilt.
+
+[Symbol Labels and Notes](Symbol-Labels-and-Notes) 
+for symbols exposed to the user are always published and used by the model UI to display context-specific information on exposed parameters, tables, and enumerations.
+
+Which 
+[documentation components](#documentation-components) 
+are built can be controlled using the following options in model code, e.g. in the model code module `code/ompp_options.ompp`:
+
+```code
+options authored_documentation = on;
+options generated_documentation = on;
+```
+
+
+
+
+The generated stand-alone documentation,
+in each of the model's supported languages,
+is written to files in the folder...
+
 
 [[back to topic contents]](#topic-contents)
 
