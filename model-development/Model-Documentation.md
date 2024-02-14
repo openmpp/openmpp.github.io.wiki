@@ -19,7 +19,7 @@ This topic describes how to author, build and access model documentation.
 * [Documentation components](#documentation-components) Authored and generated
 * [Documentation editions](#documentation-editions) User edition and developer edition
 * [Sources of documentation](#sources-of-documentation) Where documentation comes from
-* [Model documentation produced by doxygen](#model-documentation-produced-by-doxygen) Going down the rabbit hole of OpenM++ internals
+* [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
 
 ### Introduction and outline
 
@@ -109,7 +109,7 @@ Model documentation has several possible sources:
 
 [[back to topic contents]](#topic-contents)
 
-### Model documentation produced by doxygen
+### Exploring internals using doxygen
 
 The wiki subtopic [Background on doxygen](Model-Symbols#background-on-doxygen) mentions that the doxygen application can generate hyperlinked HTML documentation for a C++ project.  After the OpenM++ compiler has run and produced the C++ code to implement a model, a complete C++ project for that model exists.  Doxygen can be run with this project as input to create hyperlinked HTML documentation of the C++ code of the model.  An example doxygen input file for `RiskPaths` is located at `OM_ROOT/models/RiskPaths.doxyfile`.  Below is a screenshot of a browser displaying the C++ documentation produced by doxygen for `RiskPaths`: 
 
