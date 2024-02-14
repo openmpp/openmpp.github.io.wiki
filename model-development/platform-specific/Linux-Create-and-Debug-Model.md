@@ -182,19 +182,19 @@ Create build task for your model using menu: Terminal -> Configure Tasks...
         {
             "label": "start-ui-RiskPaths",
             "type": "shell",
-            "command": "../start-ompp-ui-linux.sh",
+            "command": "../start-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
             "label": "start-ui-RiskPaths-release",
             "type": "shell",
-            "command": "RELEASE=1 ../start-ompp-ui-linux.sh",
+            "command": "RELEASE=1 ../start-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
             "label": "stop-ui-RiskPaths",
             "type": "shell",
-            "command": "../stop-ompp-ui-linux.sh",
+            "command": "../stop-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
@@ -227,6 +227,7 @@ Create build task for your model using menu: Terminal -> Configure Tasks...
     ]
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/tasks.json`
 
 Some models may require special settings in order to run, for example, you may need to increase `ulimit` resources for OncSimX model:
 ```js
@@ -273,6 +274,7 @@ Create model debug configuration using menu: Debug -> Add Configuration...:
     ]
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/launch.json`
 
 In order to debug *.mpp and *.ompp files as c++ go to menu File -> Preferences -> Settings -> Text Editor -> Files -> Associations -> click on "Edit in settings.json" and add into `settings.json`:
 ```json
@@ -283,6 +285,7 @@ In order to debug *.mpp and *.ompp files as c++ go to menu File -> Preferences -
     }
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/settings.json
 
 Build your model using Terminal -> Run Build Task...
 
@@ -333,6 +336,7 @@ That can be done by adding `.vscode/c_cpp_properties.json` to your model folder,
     "version": 4
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/c_cpp_properties.json`
 
 ### Model run options
 
