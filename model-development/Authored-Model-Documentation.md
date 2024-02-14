@@ -5,6 +5,7 @@
 #### Related topics
 * [Model Documentation](Model-Documentation): Authoring, incorporating and using model documentation
 * [Generated Model Documentation](Generated-Model-Documentation): How to configure and use the symbol reference component of model documentation
+* [Symbol Labels and Notes](Symbol-Labels-and-Notes): How to provide human-language labels and notes for model symbols
 
 #### Topic contents
 * [Subtopic #1](#subtopic-1) Short description of Subtopic 1

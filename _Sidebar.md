@@ -64,6 +64,7 @@
 * [OpenM++ Compiler](Omc-Run-Options)
 * [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content)
 * [Population Size and Scaling](Population-Size-and-Scaling)
+* [Symbol Labels and Notes](Symbol-Labels-and-Notes)
 * [Test Models](Test-Models)
 * [Time-like and Event-like Attributes](Time-Like-and-Event-like-Attributes)
 * [Use Modules](Use-Modules)
