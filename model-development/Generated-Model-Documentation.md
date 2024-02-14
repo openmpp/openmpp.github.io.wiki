@@ -8,7 +8,6 @@ Its main topic is "Symbol Reference" in combined model documentation.
 #### Related topics
 * [Model Documentation](Model-Documentation): Home topic on model documentation
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
-* [Model Languages](Model-Languages): The human languages supported by a model
 * [Model Symbols](Model-Symbols): Symbols in model code and in the user interface
 * [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 
@@ -22,10 +21,9 @@ Its main topic is "Symbol Reference" in combined model documentation.
 
 ### Introduction and outline
 
-Human language labels and notes for model symbols can be supplied by a model developer
-as described in 
-[Symbol Labels and Notes](Symbol-Labels-and-Notes).
-These labels and notes are combined with symbol metadata and cross-reference information to produce a "Symbol Reference" for the model.
+Human-language 
+[Symbol Labels and Notes](Symbol-Labels-and-Notes) 
+are combined with symbol metadata and cross-reference information to produce a "Symbol Reference" for the model.
 There are two versions of the Symbol Reference,
 one targeted to model users and one to model developers.
 Both versions can be customized using `options` statements to include or remove specific portions.
