@@ -5,6 +5,7 @@ using the OpenM++ compiler.
 
 #### Related topics
 * [Model Documentation](Model-Documentation): Authoring, incorporating and using model documentation
+* [Authored Model Documentation](authored-model-documentation): How to organize, write, and incorporate the autonomous authored component of model documentation 
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 

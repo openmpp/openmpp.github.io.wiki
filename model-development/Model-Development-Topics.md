@@ -2,6 +2,7 @@
 
 This topic contains links to model development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
 
+* [Authored Model Documentation](authored-model-documentation): How to organize, write, and incorporate the autonomous authored component of model documentation 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
 * [Create Import Set](create-import-set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
@@ -11,7 +12,7 @@ This topic contains links to model development topics which have not yet been in
 * [Events](Events): All about events (under construction)
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [External Names](external-names): How to specify the external names of dimensions, expressions, and enumerators
-* [Generated Model Documentation](Generated-Model-Documentation): Human-readable reference documentation for a model
+* [Generated Model Documentation](Generated-Model-Documentation): How to configure and use the symbol reference component of model documentation
 * [Illustrative Model `Align1`](Illustrative-Model-Align1): An experimental model which manipulates the event queue to align with external counts
 * [Local Random Streams](Local-Random-Streams): Random number generator streams for individual entities
 * [Memory Use](Memory-Use): A compendium of techniques to economize memory in time-based models

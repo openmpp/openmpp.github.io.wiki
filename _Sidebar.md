@@ -41,6 +41,7 @@
 
 #### Model Development Topics
 
+* [Authored Model Documentation](authored-model-documentation)
 * [Censor Event Time](Censor-Event-Time)
 * [Create Import Set](Create-Import-Set)
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp)

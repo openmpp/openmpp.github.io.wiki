@@ -5,10 +5,10 @@ how model developers can use it in an IDE or as doxygen-generated HTML content,
 and how model users can access it.
 
 #### Related topics
+* [Authored Model Documentation](authored-model-documentation): How to organize, write, and incorporate authored material into a model's documentation
+* [Generated Model Documentation](Generated-Model-Documentation): How to configure and use the symbol reference component of model documentation
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Code - Hiding syntactic islands](model-code#hiding-syntactic-islands)
-* [Generated Model Documentation](Generated-Model-Documentation): Human-readable reference documentation for a model
-
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language descriptive information in model code
