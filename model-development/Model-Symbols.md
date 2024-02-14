@@ -6,7 +6,6 @@ Symbols in model code and in the user interface.
 
 #### Related topics
 * [Model Documentation](Model-Documentation): Home topic on model documentation
-* [Model Languages](Model-Languages): The human languages supported by a model
 * [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 
 #### Topic contents

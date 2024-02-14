@@ -1,10 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Documentation**
 
-This topic describes how to author, incorporate and use model documentation
-
-This topic describes how to incorporate documentation into model code,
-how model developers can use it in an IDE or as doxygen-generated HTML content,
-and how model users can access it.
+This topic describes how to author, build and access model documentation.
 
 **This topic is under construction and/or revision.**
 
@@ -17,39 +13,54 @@ and how model users can access it.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Model user documentation](#model-user-documentation) How model users can access model documentation
-* [Model documentation produced by doxygen](#model-documentation-produced-by-doxygen) 
+* [Target audiences](#target-audiences) Users and developers
+* [Building documentation](#building-documentation) 
+* [Accessing documentation](#accessing-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
+* [Documentation components](#documentation-components) Authored and generated
+* [Documentation editions](#documentation-editions) User edition and developer edition
+* [Sources of documentation](#sources-of-documentation) Where documentation comes from
+* [Model documentation produced by doxygen](#model-documentation-produced-by-doxygen) Going down the rabbit hole of OpenM++ internals
 
 ### Introduction and outline
-
-Model documentation has two different audiences: model developers and model users.
-
-Model developers use model documentation to navigate and understand model code.
-They can access model documentation through an IDE like Visual Studio, through stand-alone developer documentation, or directly from the model source code.
-
-Model users use model documentation to understand how the model works, and more specifically the meaning and proper use of a model's input parameters, output tables, and associated enumerations.
-They access model documentation through the model UI or through stand-alone user documentation.
-
-Model documentation has several possible sources:
-* Authored documents for developers
-* Authored documents for users
-* Symbol labels and notes in structured comments in model code
-* Symbol declarations and use in model code
 
 This topic focuses on the latter two of these sources.
 Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 [[back to topic contents]](#topic-contents)
 
-### Model user documentation
+### Target audiences
 
-When a model is built,
-model labels and notes for selected symbols are published to the database,
-for all human languages declared in the model.
-Labels and notes for model symbols which are not available to the end user when the model is run are not published.
-This includes parameters and tables suppressed from the model at build time
-and associated classifications, ranges, and partitions not used by other published symbols.
-Information on attributes is published only if the model was built with microdata output enabled.
+Model documentation has two different audiences: model users and model developers.
+
+Model users use model documentation to understand how the model works,
+and the meaning and proper use of the 
+[model symbols](Model-Symbols) 
+exposed to them through the user interface, run downloads, or external tools like R or Python.  
+* input parameters
+* output tables
+* entity attributes in microdata
+* enumerations associated with exposed parameters, tables, and attributes.
+Typically, only a subset of model symbols are exposed to model users.
+Model users typically access model documentation through the model UI.
+
+Model developers use model documentation to navigate and understand model code.
+They access model documentation through the model UI,
+using an IDE like Visual Studio,
+or directly from the model source code.
+Typically, model developers access all of the models symbols,
+including symbols not directly relevant to model users such as entity sets or source code modules.
+
+[[back to topic contents]](#topic-contents)
+
+### Building documentation
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Accessing documentation
+
+Content to follow.
 
 Labels are used extensively in the OpenM++ UI, for example to label parameter and table names,
 dimensions,
@@ -62,7 +73,40 @@ This information can be extracted using the `dbcopy` utility,
 the `oms` application,
 or (perhaps) using user-written utility functions in a language like `R` (using `oms`).
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+[[back to topic contents]](#topic-contents)
+
+### Documentation components
+
+Model documentation consists of two components which can work synergistically: 
+1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc.,
+2.	optional autonomous cross-linked authored model documentation which can include downloadable auxiliary material.
+
+[[back to topic contents]](#topic-contents)
+
+### Documentation editions
+
+There are two versions of Model Documentation: user-oriented or developer-oriented, selected at build time using an option.
+
+When a model is built,
+model labels and notes for selected symbols are published to the database,
+for all human languages declared in the model.
+Labels and notes for model symbols which are not available to the end user when the model is run are not published.
+This includes parameters and tables suppressed from the model at build time
+and associated classifications, ranges, and partitions not used by other published symbols.
+Information on attributes is published only if the model was built with microdata output enabled.
+
+[[back to topic contents]](#topic-contents)
+
+### Sources of documentation
+
+Content to follow.
+
+Model documentation has several possible sources:  
+* Authored documents for developers
+* Authored documents for users
+* Symbol labels and notes in structured comments in model code
+* Symbol declarations and use in model code
+
 [[back to topic contents]](#topic-contents)
 
 ### Model documentation produced by doxygen
