@@ -59,8 +59,9 @@ Option                           | Default | Effect if changed from default
 `symref_entity_functions`        | `on`  | Turns off entity function cross-reference sections in other topics
 `symref_identity_attributes`     | `on`  | Turns off identity attribute cross-reference sections in other topics
 `symref_topic_modules`           | `on`  | Turns off module alphabetic list, module individual topics, and module cross-reference sections in other topics
-`symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules
-`symref_topic_notes`             | `on`  | Turns off the note sections of all individual symbol topics modules
+`symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules if modules are turned on
+`symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics
+`symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics
 
 [[back to topic contents]](#topic-contents)
 
