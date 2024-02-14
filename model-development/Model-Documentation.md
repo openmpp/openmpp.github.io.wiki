@@ -23,20 +23,25 @@ This topic describes how to author, build and access model documentation.
 
 ### Introduction and outline
 
-This topic focuses on the latter two of these sources.
 Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 [[back to topic contents]](#topic-contents)
 
 ### Target audiences
 
-Model documentation has several different audiences: model users, model developers, and content developers.
+Model documentation has several different audiences: 
+* [model users](#model-users)
+* [model developers](#model-developers) 
+* [content developers](#content-developers)
 
-Model users need to understand the model in general, its
+#### Model users
+
+Model users need to understand the model in general, including its
 * substance
 * methods
 * intended uses
-* limitations
+* limitations 
+
 Users who run the model also need to understand the meaning and proper use of the 
 [model symbols](Model-Symbols) 
 exposed through the user interface, run downloads, or through external tools like R or Python.
@@ -45,9 +50,15 @@ Those symbols consist of exposed
 * output tables
 * entity attributes in microdata
 * enumerations associated with exposed parameters, tables, and attributes.
+
 Typically, only a subset of model symbols are exposed to model users.
 Model users typically access model documentation through the model UI, 
 or perhaps using a stand-alone PDF or HTML 'User Edition' file built and provided by a model developer.
+
+[[back to target audiences]](#target-audiences)  
+[[back to topic contents]](#topic-contents)
+
+#### Model developers
 
 Model developers need to understand all aspects of the model:
 * probe the model to understand or debug issues
@@ -60,12 +71,18 @@ Typically, model developers access all of the models symbols,
 including symbols not directly relevant to model users such as entity sets, functions, and model code modules,
 as well as parameters, tables, entity attributes, and enumerations not visible to users.
 
+[[back to target audiences]](#target-audiences)  
+[[back to topic contents]](#topic-contents)
+
+#### Content developers
+
 Content developers use model documentation to review and author model documentation,
 focusing on
 * introducing the model to new users
 * presenting the subject matter of the model
 * reviewing the coherence and coverage of model documentation
 
+[[back to target audiences]](#target-audiences)  
 [[back to topic contents]](#topic-contents)
 
 ### Building documentation
