@@ -2,8 +2,11 @@
 
 How to provide human-language labels and notes for model symbols.
 
+**This topic is under construction and/or revision.**
+
 #### Related topics
-* [Model Documentation](Model-Documentation): Authoring, incorporating and using model documentation
+* [Model Documentation](Model-Documentation): Home topic on model documentation
+* [Authored Model Documentation](authored-model-documentation): How to organize, write, and incorporate the autonomous authored component of model documentation 
 * [Generated Model Documentation](Generated-Model-Documentation): How to configure and use the symbol reference component of model documentation
 
 #### Topic contents

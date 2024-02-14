@@ -1,8 +1,11 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Documentation**
 
+This topic describes how to author, incorporate and using model documentation
 This topic describes how to incorporate documentation into model code,
 how model developers can use it in an IDE or as doxygen-generated HTML content,
 and how model users can access it.
+
+**This topic is under construction and/or revision.**
 
 #### Related topics
 * [Authored Model Documentation](authored-model-documentation): How to organize, write, and incorporate authored material into a model's documentation

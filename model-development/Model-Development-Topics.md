@@ -18,7 +18,7 @@ This topic contains links to model development topics which have not yet been in
 * [Memory Use](Memory-Use): A compendium of techniques to economize memory in time-based models
 * [Microdata Output](Microdata-Output): Allows a model to output records containing entity attributes
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
-* [Model Documentation](Model-Documentation): Authoring, incorporating and using model documentation
+* [Model Documentation](Model-Documentation): Home topic on model documentation
 * [Model Localization](Model-Localization): Translation of model messages
 * [Model Metrics Report](Model-Metrics-Report): Description and illustration of the Model Metrics report produced by the OpenM++ compiler
 * [Model Resource Use](Model-Resource-Use): Activating and interpreting information about model resource use

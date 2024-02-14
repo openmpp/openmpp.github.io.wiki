@@ -1,9 +1,11 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Authored Model Documentation**
 
  How to organize, write, and incorporate the autonomous authored component of model documentation.
+ 
+**This topic is under construction and/or revision.**
 
 #### Related topics
-* [Model Documentation](Model-Documentation): Authoring, incorporating and using model documentation
+* [Model Documentation](Model-Documentation): Home topic on model documentation
 * [Generated Model Documentation](Generated-Model-Documentation): How to configure and use the symbol reference component of model documentation
 * [Symbol Labels and Notes](Symbol-Labels-and-Notes): How to provide human-language labels and notes for model symbols
 
