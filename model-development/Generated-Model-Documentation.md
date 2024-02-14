@@ -1,7 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Generated Model Documentation**
 
 This topic describes the generated component of model documentation.
-Its main topic is named "Symbol Reference" in the model documentation.
+Its main topic is "Symbol Reference" in combined model documentation.
 
 **This topic is under construction and/or revision.**
 
@@ -14,8 +14,9 @@ Its main topic is named "Symbol Reference" in the model documentation.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
+* [Symbol Reference - User Edition](#symbol-reference--user-edition)
+* [Symbol Reference - Developer Edition](#symbol-reference--developer-edition)
 * [Customizing the Symbol Reference](#customizing-the-symbol-reference)
-* [Structure of generated model documentation](#structure-of-generated-model-documentation)
 
 **This topic is under construction.**
 
@@ -24,9 +25,22 @@ Its main topic is named "Symbol Reference" in the model documentation.
 Human language labels and notes for model symbols can be supplied by a model developer
 as described in 
 [Symbol Labels and Notes](Symbol-Labels-and-Notes).
-These labels and notes are combined with symbol metadata and cross-reference information to produce the model's "Symbol Reference".
-Two versions of the Symbol Reference,
+These labels and notes are combined with symbol metadata and cross-reference information to produce a "Symbol Reference" for the model.
+There are two versions of the Symbol Reference,
 one targeted to model users and one to model developers.
+Both versions can be customized using `options` statements to include or remove specific portions.
+
+[[back to topic contents]](#topic-contents)
+
+### Symbol Reference - User Edition
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Symbol Reference - Developer Edition
+
+Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
@@ -60,8 +74,3 @@ Option                           | Default | Effect if changed from default
 
 [[back to topic contents]](#topic-contents)
 
-### Structure of generated model documentation
-
-Content to follow.
-
-[[back to topic contents]](#topic-contents)
