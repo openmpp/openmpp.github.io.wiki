@@ -11,6 +11,8 @@ and how model users can access it.
 #### Related topics
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
 * [Generated Model Documentation](Generated-Model-Documentation): The symbol reference component of model documentation
+* [Model Languages](Model-Languages): The human languages supported by a model
+* [Model Symbols](Model-Symbols): Symbols in model code and in the user interface
 * [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 
 #### Topic contents

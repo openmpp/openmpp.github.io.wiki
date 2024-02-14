@@ -8,6 +8,8 @@ How to provide human-language labels and notes for model symbols.
 * [Model Documentation](Model-Documentation): Home topic on model documentation
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
 * [Generated Model Documentation](Generated-Model-Documentation): The symbol reference component of model documentation
+* [Model Languages](Model-Languages): The human languages supported by a model
+* [Model Symbols](Model-Symbols): Symbols in model code and in the user interface
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 

@@ -1,15 +1,17 @@
 [Home](home) > **Topic placeholder**
 
+**This topic is under construction and/or revision.**
+
 Topic summary, two sentences max.
 
 #### Related topics
 * [Model Code](model-code)
 
 #### Topic contents
-* [Subtopic #1](#subtopic-1) Short description of Subtopic 1
+* [Introduction and outline](#introduction-and-outline) 
 
-### Subtopic 1
+### Introduction and outline
 
-Subtopic 1 content.
+Content to follow.
 
 [[back to topic contents]](#topic-contents)
