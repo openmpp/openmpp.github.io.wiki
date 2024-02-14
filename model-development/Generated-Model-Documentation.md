@@ -14,7 +14,7 @@ using the OpenM++ compiler.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Symbol reference customization](#symbol-reference-customization)
+* [Customizing the Symbol Reference](#customizing-the-symbol-reference)
 * [Structure of generated model documentation](#structure-of-generated-model-documentation)
 
 This topic is under construction.
@@ -35,15 +35,17 @@ This is followed by a description of how the generated output is organized, usin
 
 [[back to topic contents]](#topic-contents)
 
-### Symbol reference customization
+### Customizing the Symbol Reference 
 
+The following table lists each option which can affect the content of the Symbol Reference.
 
-The following table lists each option which can affects the content of the User Edition of the Symbol Reference.
-
-Option                     | Default | Enabled content
+Option                     | Default | Enabled content if changed
 ---------------------------|-------|---------------------------------
-symref_model_symbol        | `on`  | Topic for the unique `model` symbol, if declared in the model
-symref_parameters          | `on`  | Parameter topics, parameter alphabetic list, parameter hierarchical list, parameter cross-reference sections in other topics
+symref_developer_edition   | `off` | Turns on symbols not exposed to users and appends "(Developer Edition)" to title
+symref_unpublished_symbols | `off` | Turns on unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` in model code.
+symref_main_topic          | `on`  | Turns off the main topic including navigation aid links
+symref_model_symbol        | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model
+symref_parameters          | `on`  | Turns off Parameter topics, parameter alphabetic list, parameter hierarchical list, parameter cross-reference sections in other topics
 symref_tables              | `on`  | Tables
 symref_enumerations        | `on`  | Individual enumeration topics, enumeration alphabetic list, enumeration cross-reference sections in other topics
 symref_global_functions    | `off` | Global function cross-reference sections in other topics
