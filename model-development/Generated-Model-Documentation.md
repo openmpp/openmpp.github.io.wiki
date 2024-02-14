@@ -45,15 +45,15 @@ Option                           | Default | Effect if changed from default
 `symref_unpublished_symbols`     | `off` | Turns on unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` statements in model code.
 `symref_main_topic`              | `on`  | Turns off the main topic including navigation aid links
 `symref_model_symbol`            | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model
-`symref_parameters_alphabetic`   | `on`  | Turns off the the parameters alphabetic list topic
-`symref_parameter_major_groups`  | `on`  | Turns off the the parameter major group section
-`symref_parameter_hierarchy`     | `on`  | Turns off the the parameter hierarchy section and parameter hierarchy breadcrumbs in individual parameter topics.
+`symref_parameters_alphabetic`   | `on`  | Turns off the parameters alphabetic list topic
+`symref_parameter_major_groups`  | `on`  | Turns off the parameter major group section
+`symref_parameter_hierarchy`     | `on`  | Turns off the parameter hierarchy section and parameter hierarchy breadcrumbs in individual parameter topics.
 `symref_topic_parameters`        | `on`  | Turns off individual parameter topics and parameter cross-reference sections in other topics
-`symref_tables_alphabetic`       | `on`  | Turns off the the tables alphabetic list topic
-`symref_table_major_groups`      | `on`  | Turns off the the table major group section
-`symref_table_hierarchy`         | `on`  | Turns off the the table hierarchy section and table hierarchy breadcrumbs in individual table topics.
+`symref_tables_alphabetic`       | `on`  | Turns off the tables alphabetic list topic
+`symref_table_major_groups`      | `on`  | Turns off the table major group section
+`symref_table_hierarchy`         | `on`  | Turns off the table hierarchy section and table hierarchy breadcrumbs in individual table topics.
 `symref_topic_tables`            | `on`  | Turns off individual table topics and table cross-reference sections in other topics
-`symref_enumerations_alphabetic` | `on`  | Turns off the the enumerations alphabetic list topic
+`symref_enumerations_alphabetic` | `on`  | Turns off the enumerations alphabetic list topic
 `symref_topic_enumerations`      | `on`  | Turns off individual enumeration topics and enumeration cross-reference sections in other topics
 `symref_global_functions`        | `on`  | Turns off global function cross-reference sections in other topics
 `symref_entity_functions`        | `on`  | Turns off entity function cross-reference sections in other topics
