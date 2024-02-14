@@ -13,7 +13,7 @@ This topic describes how to author, build and access model documentation.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Target audiences](#target-audiences) Users and developers
+* [Target audiences](#target-audiences) Users, model developers, content developers
 * [Building documentation](#building-documentation) 
 * [Accessing documentation](#accessing-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
 * [Documentation components](#documentation-components) Authored and generated
@@ -30,7 +30,7 @@ Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 ### Target audiences
 
-Model documentation has two different audiences: model users and model developers.
+Model documentation has several different audiences: model users, model developers, and content developers.
 
 Model users use model documentation to understand how the model works,
 and the meaning and proper use of the 
@@ -43,12 +43,19 @@ exposed to them through the user interface, run downloads, or external tools lik
 Typically, only a subset of model symbols are exposed to model users.
 Model users typically access model documentation through the model UI.
 
-Model developers use model documentation to navigate and understand model code.
+Model developers use model documentation to probe, understand, and develop all aspects of the model.
 They access model documentation through the model UI,
 using an IDE like Visual Studio,
 or directly from the model source code.
 Typically, model developers access all of the models symbols,
-including symbols not directly relevant to model users such as entity sets or source code modules.
+including symbols not directly relevant to model users such as entity sets or source code modules,
+and parameters, tables, entity attributes, and enumerations not visible to users.
+
+Content developers use model documentation to review and author model documentation,
+focusing on
+* introducing the model to new users
+* presenting the subject matter of the model
+* reviewing the coherence and coverage of model documentation
 
 [[back to topic contents]](#topic-contents)
 
