@@ -37,23 +37,30 @@ This is followed by a description of how the generated output is organized, usin
 
 ### Customizing the Symbol Reference 
 
-The following table lists each option which can affect the content of the Symbol Reference.
+The following table lists options which customize the content of the Symbol Reference.
 
-Option                       | Default | Effect if changed from default
------------------------------|-------|---------------------------------
-`symref_developer_edition`   | `off` | Turns on symbols not exposed to users and appends "(Developer Edition)" to title
-`symref_unpublished_symbols` | `off` | Turns on unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` in model code.
-`symref_main_topic`          | `on`  | Turns off the main topic including navigation aid links
-`symref_model_symbol`        | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model
-`symref_parameters`          | `on`  | Turns off Parameter topics, parameter alphabetic list, parameter hierarchical list, parameter cross-reference sections in other topics
-`symref_tables`              | `on`  | Tables
-`symref_enumerations`        | `on`  | Individual enumeration topics, enumeration alphabetic list, enumeration cross-reference sections in other topics
-`symref_global_functions`    | `off` | Global function cross-reference sections in other topics
-`symref_entity_functions`    | `off` | Entity function cross-reference sections in other topics
-`symref_identity_attributes` | `off` | Identity attribute cross-reference sections in other topics
-`symref_model_modules`       | `off` | Module topics for `code` modules, module cross-reference sections in other topics
-`symref_use_modules`         | `off` | Module topics for `use` modules, module cross-reference sections in other topics
-
+Option                           | Default | Effect if changed from default
+---------------------------------|-------|---------------------------------
+`symref_developer_edition`       | `off` | Turns on symbols not exposed to users and appends "(Developer Edition)" to title
+`symref_unpublished_symbols`     | `off` | Turns on unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` statements in model code.
+`symref_main_topic`              | `on`  | Turns off the main topic including navigation aid links
+`symref_model_symbol`            | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model
+`symref_parameters_alphabetic`   | `on`  | Turns off the the parameters alphabetic list topic
+`symref_parameter_major_groups`  | `on`  | Turns off the the parameter major group section
+`symref_parameter_hierarchy`     | `on`  | Turns off the the parameter hierarchy section and parameter hierarchy breadcrumbs in individual parameter topics.
+`symref_topic_parameters`        | `on`  | Turns off individual parameter topics and parameter cross-reference sections in other topics
+`symref_tables_alphabetic`       | `on`  | Turns off the the tables alphabetic list topic
+`symref_table_major_groups`      | `on`  | Turns off the the table major group section
+`symref_table_hierarchy`         | `on`  | Turns off the the table hierarchy section and table hierarchy breadcrumbs in individual table topics.
+`symref_topic_tables`            | `on`  | Turns off individual table topics and table cross-reference sections in other topics
+`symref_enumerations_alphabetic` | `on`  | Turns off the the enumerations alphabetic list topic
+`symref_topic_enumerations`      | `on`  | Turns off individual enumeration topics and enumeration cross-reference sections in other topics
+`symref_global_functions`        | `on`  | Turns off global function cross-reference sections in other topics
+`symref_entity_functions`        | `on`  | Turns off entity function cross-reference sections in other topics
+`symref_identity_attributes`     | `on`  | Turns off identity attribute cross-reference sections in other topics
+`symref_topic_modules`           | `on`  | Turns off module alphabetic list, module individual topics, and module cross-reference sections in other topics
+`symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules
+`symref_topic_notes`             | `on`  | Turns off the note sections of all individual symbol topics modules
 
 [[back to topic contents]](#topic-contents)
 
