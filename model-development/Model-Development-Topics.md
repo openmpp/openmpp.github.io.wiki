@@ -2,7 +2,7 @@
 
 This topic contains links to model development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
 
-* [Authored Model Documentation](authored-model-documentation): How to organize, write, and incorporate the autonomous authored component of model documentation 
+* [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
 * [Create Import Set](create-import-set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
@@ -12,20 +12,22 @@ This topic contains links to model development topics which have not yet been in
 * [Events](Events): All about events (under construction)
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [External Names](external-names): How to specify the external names of dimensions, expressions, and enumerators
-* [Generated Model Documentation](Generated-Model-Documentation): How to configure and use the symbol reference component of model documentation
+* [Generated Model Documentation](Generated-Model-Documentation): The symbol reference component of model documentation
 * [Illustrative Model `Align1`](Illustrative-Model-Align1): An experimental model which manipulates the event queue to align with external counts
 * [Local Random Streams](Local-Random-Streams): Random number generator streams for individual entities
 * [Memory Use](Memory-Use): A compendium of techniques to economize memory in time-based models
 * [Microdata Output](Microdata-Output): Allows a model to output records containing entity attributes
 * [Model Code](model-code): How model code is organized into modules, syntactic islands, and C++
 * [Model Documentation](Model-Documentation): Home topic on model documentation
+* [Model Languages](Model-Languages): The human languages supported by a model
 * [Model Localization](Model-Localization): Translation of model messages
 * [Model Metrics Report](Model-Metrics-Report): Description and illustration of the Model Metrics report produced by the OpenM++ compiler
 * [Model Resource Use](Model-Resource-Use): Activating and interpreting information about model resource use
+* [Model Symbols](Model-Symbols): Symbols in model code and in the user interface
 * [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
 * [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content): Control parameter and table presence and display
 * [Population Size and Scaling](Population-Size-and-Scaling): How a model specifies population size and population scaling
-* [Symbol Labels and Notes](Symbol-Labels-and-Notes): How to provide human-language labels and notes for model symbols
+* [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 * [Test Models](Test-Models): The test_models utility to build, run, and compare model results
 * [Time-like and Event-like Attributes](time-like-and-event-like-attributes): Definition of time-like and event-like attributes, and restrictions on use
 * [Use Modules](Use-Modules): The `use` statement and supplied library of `use` framework modules

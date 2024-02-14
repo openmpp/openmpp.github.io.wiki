@@ -9,14 +9,13 @@ and how model users can access it.
 **This topic is under construction and/or revision.**
 
 #### Related topics
-* [Authored Model Documentation](authored-model-documentation): How to organize, write, and incorporate the autonomous authored component of model documentation 
-* [Generated Model Documentation](Generated-Model-Documentation): How to configure and use the symbol reference component of model documentation
-* [Symbol Labels and Notes](Symbol-Labels-and-Notes): How to provide human-language labels and notes for model symbols
+* [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
+* [Generated Model Documentation](Generated-Model-Documentation): The symbol reference component of model documentation
+* [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Model languages](#model-languages)
-* [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language descriptive information in model code
 * [Model user documentation](#model-user-documentation) How model users can access model documentation
 * [Model documentation produced by doxygen](#model-documentation-produced-by-doxygen) 
 

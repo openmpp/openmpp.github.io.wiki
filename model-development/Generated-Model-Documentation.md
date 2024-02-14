@@ -7,8 +7,8 @@ using the OpenM++ compiler.
 
 #### Related topics
 * [Model Documentation](Model-Documentation): Home topic on model documentation
-* [Authored Model Documentation](authored-model-documentation): How to organize, write, and incorporate the autonomous authored component of model documentation 
-* [Symbol Labels and Notes](Symbol-Labels-and-Notes): How to provide human-language labels and notes for model symbols
+* [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
+* [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 

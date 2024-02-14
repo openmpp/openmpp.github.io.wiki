@@ -1,6 +1,8 @@
-[Home](home) > **Topic placeholder**
+[Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Languages**
 
-Topic summary, two sentences max.
+The human languages supported by a model.
+
+**This topic is under construction and/or revision.**
 
 #### Related topics
 * [Model Code](model-code)
