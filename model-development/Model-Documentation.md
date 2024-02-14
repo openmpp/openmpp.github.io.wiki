@@ -59,6 +59,7 @@ languages
    EN, // English						
    FR  // Français
 };
+```
 
 declares two languages `EN` and `FR`.
 These codes can be used in model code
