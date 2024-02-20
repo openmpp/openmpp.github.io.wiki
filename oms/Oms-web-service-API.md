@@ -27,7 +27,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/text/lang/:lang
 
 #### [GET model metadata including text in all languages](Oms-API-GET-model-text-all)
-    GET /api/model/:model/text/all
+    GET /api/model/:model/text-all
 
 
 ### GET Model Extras
@@ -78,7 +78,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/text/lang/:lang
 
 #### [GET model run including text in all languages](Oms-API-GET-run-text-all)
-    GET /api/model/:model/run/:run/text/all
+    GET /api/model/:model/run/:run/text-all
 
 
 ### GET Model Workset metadata: set of input parameters
@@ -102,7 +102,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/workset/:set/text/lang/:lang
 
 #### [GET workset including text in all languages](Oms-API-GET-workset-text-all)
-    GET /api/model/:model/workset/:set/text/all
+    GET /api/model/:model/workset/:set/text-all
 
 
 ### Read Parameters, Output Tables or Microdata values
@@ -327,7 +327,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/task/:task/text/lang/:lang
 
 #### [GET modeling task text in all languages](Oms-API-GET-task-text-all)
-    GET /api/model/:model/task/:task/text/all
+    GET /api/model/:model/task/:task/text-all
 
 
 ### Update Model Profile: set of key-value options
