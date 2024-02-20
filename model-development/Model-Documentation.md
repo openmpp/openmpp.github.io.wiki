@@ -90,8 +90,8 @@ focusing on
 By default, model documentation is built as an intrinsic step in the model build process.
 Building model documentation for a large model can take noticeable time,
 so a model developer might want to turn it off to speed development cycles,
-and turn it back on from time to time to refresh the 'Developer Edition' for their own use,
-or to build a final 'User Edition' for deployment.
+and turn it back on from time to time to refresh the 'Developer Edition' model documentation for their own use,
+or to build a final 'User Edition' of model documentation for deployment.
 
 In Visual Studio, the Model project OpenM++ property page contains an option to turn it on or off:
 
@@ -114,17 +114,55 @@ options authored_documentation = on;
 options generated_documentation = on;
 ```
 
-
-
-
-The generated stand-alone documentation,
-in each of the model's supported languages,
-is written to files in the folder...
-
+If a model has no autonomous authored component,
+model documentation consists of the only the generated component, the "Symbol Reference"
 
 [[back to topic contents]](#topic-contents)
 
 ### Accessing documentation
+
+For each model language, the two 
+[components of model documentation](#documentation-components) 
+are built and assembled into files to which the model UI links.
+
+Model documentation is available in the UI by clicking the 'book' icon in several places:  
+* the landing page listing the models
+* the title bar at the top of every page
+* the information page for a symbol
+
+On t
+
+
+
+ an HTML file in a sub-directory of the `bin` directory.
+For `RiskPaths`, the files are
+
+`RiskPaths/.../bin/doc/RiskPaths.doc.EN.html`  
+and
+`RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`  
+
+
+
+For generality, a `json` configuration file is also written to tell the OpenM++ UI which file is to be sued for which model language.
+The file is 
+
+and for RiskPaths is this
+
+```json
+{
+"ModelDoc": [
+   {
+   "LangCode": "EN",
+   "Link": "RiskPaths.doc.EN.html"
+   },
+   {
+   "LangCode": "FR",
+   "Link": "RiskPaths.doc.FR.html"
+   }
+]
+}
+```
+
 
 Content to follow.
 
@@ -138,6 +176,13 @@ Label and note information for published symbols are in the model database and c
 This information can be extracted using the `dbcopy` utility,
 the `oms` application,
 or (perhaps) using user-written utility functions in a language like `R` (using `oms`).
+
+
+The generated stand-alone documentation,
+in each of the model's supported languages,
+is written to files in the folder...
+
+
 
 [[back to topic contents]](#topic-contents)
 

@@ -13,8 +13,8 @@ Its main topic is "Symbol Reference" in combined model documentation.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Symbol Reference - User Edition](#symbol-reference--user-edition)
-* [Symbol Reference - Developer Edition](#symbol-reference--developer-edition)
+* [Symbol Reference - User Edition](#symbol-reference---user-edition)
+* [Symbol Reference - Developer Edition](#symbol-reference---developer-edition)
 * [Customizing the Symbol Reference](#customizing-the-symbol-reference)
 
 **This topic is under construction.**
@@ -22,8 +22,8 @@ Its main topic is "Symbol Reference" in combined model documentation.
 ### Introduction and outline
 
 Human-language 
-[Symbol Labels and Notes](Symbol-Labels-and-Notes) 
-are combined with symbol metadata and cross-reference information to produce a "Symbol Reference" for the model.
+[labels and notes](Symbol-Labels-and-Notes) 
+for model symbols are combined with symbol metadata and cross-reference information to produce a "Symbol Reference" for the model.
 There are two versions of the Symbol Reference,
 one targeted to model users and one to model developers.
 Both versions can be customized using `options` statements to include or remove specific portions.

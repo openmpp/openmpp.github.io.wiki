@@ -163,6 +163,42 @@ Toy|DiscardEvent|lifetime
 
 *under construction*
 
+Extract from `OM_ROOT/include/omc/Event.h`:
+```cpp
+    /**
+     * event comparison. This is a true observer function but is not declared as const due to issues
+     * with get_event_id().
+     *
+     * @param [in,out] rhs The right hand side.
+     *
+     * @return true if the right-hand side is less than the left-hand side (this object).
+     */
+    bool operator< ( BaseEvent& rhs )
+    {
+		// earlier event time wins
+		if ( event_time < rhs.event_time ) return true;
+		if ( event_time > rhs.event_time ) return false;
+
+		// higher event priority wins
+		int event_priority = get_event_priority();
+		int rhs_event_priority = rhs.get_event_priority();
+		if ( event_priority > rhs_event_priority ) return true;
+		if ( event_priority < rhs_event_priority ) return false;
+
+		// lower event_id wins (earlier in alphabetic order by event name)
+		int event_id = get_event_id();
+		int rhs_event_id = rhs.get_event_id();
+		if ( event_id < rhs_event_id ) return true;
+		if ( event_id > rhs_event_id ) return false;
+
+		// lower entity_id wins (created earlier)
+		int entity_id = get_entity_id();
+		int rhs_entity_id = rhs.get_entity_id();
+		if ( entity_id < rhs_entity_id ) return true;
+		else return false;
+    }
+```
+
 ### Self-scheduling events
 
 *under construction*
