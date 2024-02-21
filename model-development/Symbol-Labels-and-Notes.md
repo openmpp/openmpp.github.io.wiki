@@ -334,8 +334,8 @@ A symbol note can also be incorporated into
 [Generated Model Documentation](Generated-Model-Documentation) 
 in the Symbol Reference of the model.
 
-Note content can be provided in one of two ways: through a `NOTE` comment in model code, 
-or through a `.md` file in the `doc` sub-directory of the model. 
+Note content can be provided in one of two ways: through a `/*NOTE` comment in model code, 
+or through a `.md` markdown file in the `doc` sub-directory of the model. 
 
 This section is organized into the following sub-sections:
 
@@ -431,10 +431,10 @@ can often co-exist in a `NOTE` comment without interfering.
 A symbol note can be supplied as a `.md` file in the `doc` sub-directory of the model. 
 For example, the file 
 `RiskPaths/doc/NOTE.ProbMort.EN.md` 
-provides an English language version of the descriptive note of the `ProbMort` parameter. 
+provides the English language version of the descriptive note for the `ProbMort` parameter. 
 
-The file content uses the markdown syntax, which for that filw is
-
+The file content uses the markdown syntax,
+ which for `NOTE.ProbMort.EN.md` is:
 ```md
 * The values in `ProbMort` have no effect if [`CanDie`](#CanDie) is `false`.
 * The [GetLabel(Person::DeathEvent)](#DeathEvent) function in `RiskPaths`
