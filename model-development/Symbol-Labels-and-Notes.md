@@ -448,7 +448,7 @@ The file content uses the markdown syntax,
 
 and, depending on browser capabilities and environment, might render like this:
 
-![ProbMort in RiskPaths Symbol Reference](./images/model_development\symbol_labels_and_notes_1_2024-02-21.png "ProbMort in RiskPaths Symbol Reference")
+![ProbMort in RiskPaths Symbol Reference](./images/model_development/symbol_labels_and_notes_1_2024-02-21.png "ProbMort in RiskPaths Symbol Reference")
 
 [[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
