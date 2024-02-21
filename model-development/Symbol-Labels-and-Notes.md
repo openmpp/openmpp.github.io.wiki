@@ -153,6 +153,10 @@ The arguments to `//LABEL` are the symbol name and the language code,
 which to be recognized must be one of those declared in the 
 [`languages` statement](#the-languages-statement).
 
+A label supplied 
+[inline with the symbol declaration](#symbol-labels-inline-with-declaration-eg-en) 
+ in model code takes precedence over a label supplied through a `//LABEL` comment in model code.
+
 OpenM++ silently ignores unrecognized symbol names and language codes in `//LABEL` comments.  
 *Modgen-specific*: Modgen treats a `LABEL` comment with an unrecognized symbol or language as an error.
 Note that OpenM++ has other mechanisms to help model devs identify missing or mistyped labels described
@@ -296,7 +300,7 @@ using the Modgen naming scheme:
 A symbol label can be supplied as a `.txt` file in the `doc` sub-directory of the model. 
 For example, the file 
 `RiskPaths/doc/LABEL.ProbMort.FR.txt` 
-provides a French language version of the `ProbMort` parameter. 
+provides a French language version of the label of the `ProbMort` parameter. 
 The file contents is a single line, which in this example is
 
 ```
@@ -309,8 +313,11 @@ the filename must be named as in the example:
 with these parts separated by the `.` character.
 
 If both `//LABEL` and a `LABEL` text file are present,
-the `LABEL` text files takes precedence.
+the `LABEL` text file takes precedence.
 
+A label supplied 
+[inline with the symbol declaration](#symbol-labels-inline-with-declaration-eg-en) 
+ in model code takes precedence over a label supplied through a `LABEL` text file.
 
 [[back to symbol labels]](#symbol-labels)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
