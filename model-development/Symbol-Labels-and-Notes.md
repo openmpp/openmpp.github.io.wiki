@@ -44,7 +44,10 @@ This section is organized into the following sub-sections:
 * [Symbol labels: `//LABEL` with two-part name](#symbol-labels-label-with-two-part-name)
 * [Symbol labels: `//LABEL` with two-part name (explicit short name)](#symbol-labels-label-with-two-part-name-explicit-short-name)
 * [Symbol labels: `//LABEL` with two-part name (Modgen scheme)](#symbol-labels-label-with-two-part-name-modgen-scheme)
-* [Symbol labels: `LABEL` text file](#symbol-labels-LABEL-text-file)
+* [Symbol labels: `LABEL` text file](#symbol-labels-label-text-file)
+
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
+[[back to topic contents]](#topic-contents)  
 
 ##### Symbol labels: introduction
 
@@ -326,10 +329,26 @@ A label supplied
 #### Symbol notes
 
 A model symbol can have an associated descriptive _note_.
-The note for a published symbol can be viewed in the UI in context by clicking the information icon.
+The note for a published symbol can be viewed in the UI in context by clicking the information icon. 
+A symbol note can also be incorporated into 
+[Generated Model Documentation](Generated-Model-Documentation) 
+in the Symbol Reference of the model.
 
-The text for a note is given in model code using a `NOTE` comment.  
-For example
+Note content can be provided in one of two ways: through a `NOTE` comment in model code, 
+or through a `.md` file in the `doc` sub-directory of the model. 
+
+This section is organized into the following sub-sections:
+
+* [Symbol notes: `/*NOTE` in model code](#symbol-notes-note-in-model-code)
+* [Symbol notes: `NOTE` markdown file](#symbol-notes-note-markdown-file)
+
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
+[[back to topic contents]](#topic-contents)  
+
+##### Symbol notes: `/*NOTE` in model code
+
+The text for a note can be given in model code using a `NOTE` comment,
+For example, in `RiskPaths`, 
 ```cpp
 /*NOTE(Person.FirstPregEvent, EN)
     The first pregnancy event. This is the main event of analysis and
@@ -403,6 +422,31 @@ options convert_modgen_note_syntax = off;
 In practice, markdown and Modgen formatting indicators
 can often co-exist in a `NOTE` comment without interfering.
 
+[[back to symbol notes]](#symbol-notes)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+[[back to topic contents]](#topic-contents)  
+
+###### Symbol notes: `NOTE` markdown file
+
+A symbol note can be supplied as a `.md` file in the `doc` sub-directory of the model. 
+For example, the file 
+`RiskPaths/doc/NOTE.ProbMort.EN.md` 
+provides an English language version of the descriptive note of the `ProbMort` parameter. 
+
+The file content uses the markdown syntax, which for that filw is
+
+```md
+* The values in `ProbMort` have no effect if [`CanDie`](#CanDie) is `false`.
+* The [GetLabel(Person::DeathEvent)](#DeathEvent) function in `RiskPaths`
+ treats the values in `ProbMort` as though they are hazards.
+ Arguably, the annual probabilities of death in `ProbMort` should be converted to hazards
+ using the formula 
+    \(h_{x}=-\ln(1-q_{x})\).
+ where 
+ \(h_{x}\) is the hazard of death and \(q_{x}\) is the annual mortality rate.
+```
+
+[[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
