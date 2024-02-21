@@ -293,7 +293,23 @@ using the Modgen naming scheme:
 
 ##### Symbol labels: `LABEL` text file
 
-content to follow
+A symbol label can be supplied as a `.txt` file in the `doc` sub-directory of the model. 
+For example, the file 
+`RiskPaths/doc/LABEL.ProbMort.FR.txt` 
+provides a French language version of the `ProbMort` parameter. 
+The file contents is a single line, which in this example is
+
+```
+Probabilités de décès
+```
+
+To be recognized as a `LABEL` text file,
+the filename must be named as in the example: 
+`LABEL`, followed by the symbol name, followed by the code of a model language, followed by `txt`, 
+with these parts separated by the `.` character.
+
+If both `//LABEL` and a `LABEL` text file are present,
+the `LABEL` text files takes precedence.
 
 
 [[back to symbol labels]](#symbol-labels)  
