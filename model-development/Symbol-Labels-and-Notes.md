@@ -44,6 +44,7 @@ This section is organized into the following sub-sections:
 * [Symbol labels: `//LABEL` with two-part name](#symbol-labels-label-with-two-part-name)
 * [Symbol labels: `//LABEL` with two-part name (explicit short name)](#symbol-labels-label-with-two-part-name-explicit-short-name)
 * [Symbol labels: `//LABEL` with two-part name (Modgen scheme)](#symbol-labels-label-with-two-part-name-modgen-scheme)
+* [Symbol labels: `LABEL` text file](#symbol-labels-LABEL-text-file)
 
 ##### Symbol labels: introduction
 
@@ -285,6 +286,15 @@ using the Modgen naming scheme:
 //LABEL(TotalPopulationByYear.Expr1,FR) Durée totale
 //LABEL(TotalPopulationByYear.Expr2,FR) Espérance de vie
 ```
+
+[[back to symbol labels]](#symbol-labels)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
+[[back to topic contents]](#topic-contents)  
+
+##### Symbol labels: `LABEL` text file
+
+content to follow
+
 
 [[back to symbol labels]](#symbol-labels)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
