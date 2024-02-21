@@ -428,7 +428,7 @@ can often co-exist in a `NOTE` comment without interfering.
 
 ###### Symbol notes: `NOTE` markdown file
 
-A symbol note can be supplied as a `.md` file in the `doc` sub-directory of the model. 
+A symbol note can be supplied as a `.md` markdown file in the `doc` sub-directory of the model. 
 For example, the file 
 `RiskPaths/doc/NOTE.ProbMort.EN.md` 
 provides the English language version of the descriptive note for the `ProbMort` parameter. 
@@ -445,6 +445,10 @@ The file content uses the markdown syntax,
  where 
  \(h_{x}\) is the hazard of death and \(q_{x}\) is the annual mortality rate.
 ```
+
+and, depending on browser capabilities and environment, might render like this:
+
+![ProbMort in RiskPaths Symbol Reference](./images/model_development\symbol_labels_and_notes_1_2024-02-21.png "ProbMort in RiskPaths Symbol Reference")
 
 [[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
