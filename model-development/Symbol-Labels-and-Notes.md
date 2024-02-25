@@ -346,8 +346,6 @@ This section is organized into the following sub-sections:
 * [Symbol notes: `NOTE` markdown file](#symbol-notes-note-markdown-file)
 * [Symbol notes: The special `model` symbol](#symbol-notes-the-special-model-symbol)
 * [Symbol notes: Modgen formatting indicators](#symbol-notes-modgen-formatting-indicators)
-* [Symbol notes: The `GetLabel()` embedded construct](#symbol-notes-the-getlabel-embedded-construct)
-* [Symbol notes: Topic links](#symbol-notes-topic-links)
 
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
@@ -409,26 +407,6 @@ A note provided for the special symbol `model` will be displayed
 as introductory text in the model UI and in
 [Generated Model Documentation](Generated-Model-Documentation).
 
-The text of a note can contain formatting indicators which control how the text is rendered.
-The OpenM++ UI recognizes markdown formatting in a note when it displays it in the UI.
-For an overview of basic markdown syntax with examples, please see 
-[Markdown Basic Syntax](https://www.markdownguide.org/basic-syntax/)
-
-The text of a note can contain the special embedded construct `GetLabel(SymbolName)`
-where `SymbolName` is the name of a model symbol.
-The OpenM++ compiler will expand the embedded construct to the label of the named symbol
-in each human language version of the note.
-For example, in the human language `EN`,
-`GetLabel(SimulationCases)` in the body of a Note will expand to
-`Number of cases in run (over all members)`.
-
-[Generated model documentation](Generated-Model-Documentation)
-contains a topic for each published symbol in a model
-which can be the target of a _topic link_ elsewhere in the generated model documentation.
-A note can contain topic links.
-A topic link follows the markdown conventions commonly used in wikis: `[Text](#SymbolName)`.
-The `Text` portion is displayed using link highlighting.
-The `SymbolName` portion gives the target of the topic link and is not displayed.
 
 Here's an example:
 
@@ -461,14 +439,17 @@ but clicking on the link has no effect.
 Modgen formatting indicators in notes are described in the Modgen Developer’s Guide
 in section “Formatting of symbol notes” on page 217.
 By default, the OpenM++ compiler identifies and converts Modgen formatting indicators
-to equivalent markdown when it encounters a note in model code.
+to equivalent markdown when it encounters a note in model code
+in `/*NOTE`. 
 
-If a model uses markdown exclusively in notes, this conversion can be disabled using the following statement:
+If a model uses markdown exclusively in notes in model code, this conversion can be disabled using the following statement:
 ```cpp
 options convert_modgen_note_syntax = off;
 ```
 In practice, markdown and Modgen formatting indicators
-can often co-exist in a `NOTE` comment without interfering.
+can co-exist in a `/*NOTE` comment without interfering.
+
+Modgen formatting indicators are ignored and not converted in `NOTE` markdown files.
 
 [[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
