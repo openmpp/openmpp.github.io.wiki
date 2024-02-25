@@ -17,7 +17,6 @@ This topic describes how to author, build and access model documentation.
 * [Model documentation components and structure](#model-documentation-components-and-structure) Autonomous authored documentation and the generated Symbol Reference
 * [Building model documentation](#building-model-documentation) How to build model documentation and control its content
 * [Using model documentation](#using-model-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
-* [Sources of documentation](#sources-of-documentation) Where documentation comes from
 * [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
 
 ### Introduction and outline
@@ -89,10 +88,15 @@ focusing on
 
 Model documentation consists of two components which can work synergistically: 
 1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
-2.	Optional autonomous cross-linked authored model documentation which can include downloadable auxiliary material.
+2.	Optional autonomous cross-linked authored model documentation which can link to topics in the Symbol Reference or to downloadable auxiliary material.
 
 Both components consist of a collection of topics,
 where each topic can be the target of a link from elsewhere in the model documentation.
+
+A topic in the Symbol Reference is either a model symbol (the link target is the symbol name), 
+or one of several fixed topics used to navigate the Symbol Reference. 
+
+A topic in the autonomous authored documentation is a `.md` markdown file in the model's `doc` sub-directory (the link target is the stem of the filename).
 
 [[back to topic contents]](#topic-contents)
 
@@ -145,8 +149,8 @@ For each model language, the two
 [components of model documentation](#documentation-components) 
 are built and assembled into one `.html` file for each model language, to which the model UI links when a user requests model documentation by clicking the 'book' icon.
 The 'book' icon is available in several places in the UI:  
-* the landing page which lists the available models
-* the title bar displayed at the top of the UI page
+* the landing page which lists available models
+* the title bar displayed at the top of the page
 * the information pop-up for a symbol
 
 From a browser, the entire model documentation can be searched using the browser's `Find on page` command or `Ctrl-F` key combination to identify all occurrences of a word or phrase.
@@ -165,18 +169,6 @@ and
 Label and note information for symbols exposed in the UI are always written to the model database for access by the UI, external utilities like `dbcopy`,
 the `oms` business layer,
 and (possibly) external packages written `R` or `python` using `oms`.
-
-[[back to topic contents]](#topic-contents)
-
-### Sources of documentation
-
-Content to follow.
-
-Model documentation has several possible sources:  
-* Authored documents for developers
-* Authored documents for users
-* Symbol labels and notes in structured comments in model code
-* Symbol declarations and use in model code
 
 [[back to topic contents]](#topic-contents)
 
