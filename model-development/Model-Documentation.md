@@ -14,7 +14,7 @@ This topic describes how to author, build and access model documentation.
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Target audiences](#target-audiences) Use cases for model documentation: end users, model developers, content developers
-* [Model documentation components and structure](#model-documentation-components-and-structure) Autonomous authored documentation and the generated Symbol Reference
+* [The two components of model documentation](#the-two-components-of-model-documentation) Autonomous authored and the generated Symbol Reference
 * [Building model documentation](#building-model-documentation) How to build model documentation and control its content
 * [Using model documentation](#using-model-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
 * [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
@@ -97,7 +97,7 @@ where each topic can be the target of a link from elsewhere in the model documen
 
 A topic in the Symbol Reference is either a model symbol (the topic name / link target is the symbol name), 
 or one of several fixed topics used to navigate the Symbol Reference. 
-The main topic of the Symbol Reference contains some tombstone information about the model and a table of links to a several navigation aid topics. 
+The main topic of the Symbol Reference contains some tombstone information about the model and a table of links to several navigation aid topics. 
 By default, the Symbol Reference is targeted to a model user, 
 so it documents only those symbols which are exposed in the model UI.
 
