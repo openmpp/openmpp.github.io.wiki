@@ -415,16 +415,17 @@ A note provided for the special symbol `model` will be displayed
 as introductory text in the model UI and in
 the model's [generated Symbol Reference](Generated-Model-Documentation).
 
-For example, the `Info.mpp` module in the `OzProj` model provides the following note:
+For example, the `Info.mpp` module in the `OzProj` model provides the following note for the `model` symbol:
 
 ```
 /*NOTE(model, EN)
   A series of OzProj model versions accompany the on-line course "Practical Microsimulation".
-...
-  Detailed mortality rates are given in the parameter [MortalityRate](#MortalityRate)
-  which has label "GetLabel(MortalityRate)"
-  and can also be linked from [GetLabel(MortalityRate)](#MortalityRate).
-...
+  That course presents how to use Modgen to construct a microsimulation model
+  to produce detailed demographic projections from a large heterogenous microdata population.
+
+  The course content also teaches how to use Modgen through concrete self-contained examples.
+
+  The model is based on data from the web site of the Australian Bureau of Statistics.
 */
 ``` 
 
@@ -433,10 +434,11 @@ Clicking the information icon for the `OzProj` model in the UI will display a po
 ![Model Information for OzProj](./images/model_development/symbol_labels_and_notes_2_2024-02-25.png "model information for OzProj")
 
 If provided, the note for the `model` symbol is incorporated into the model's Symbol Reference, 
-but this can be controlled using the 
-`` option, as described in 
-.
-
+but this can be disabled using the 
+`symref_model_symbol` option, as described in 
+[customizing the symbol reference](generated-model-documentation#customizing-the-symbol-reference). 
+If the model has autonomous authored documentation with a home page, 
+a note for the `model` symbol may be redundant in model documentation.
 
 [[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
