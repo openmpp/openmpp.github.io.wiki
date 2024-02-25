@@ -88,21 +88,22 @@ focusing on
 
 Model documentation consists of two components which can work independently or synergistically: 
 1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
-2.	Optional autonomous cross-linked authored model documentation which can link to topics in the Symbol Reference or to downloadable auxiliary material.
+2.	Optional autonomous authored model documentation, organized as a collection of distinct topics, which can link to each other, to topics in the Symbol Reference, or to optional downloadable supporting files.
 
-Model documentation can consist of one of the two components, or both.
+Model documentation can consist of one of these two components, or both.
 
 Each component consists of a collection of topics,
 where each topic can be the target of a link from elsewhere in the model documentation.
 
-A topic in the Symbol Reference is either a model symbol (the link target is the symbol name), 
+A topic in the Symbol Reference is either a model symbol (the topic name / link target is the symbol name), 
 or one of several fixed topics used to navigate the Symbol Reference. 
-The main topic of the Symbol Reference contains some tombstone information about the model and a table of links to navigation aid topics. 
-By default, the Symbol Reference documents only the symbols which are exposed in the model UI.
+The main topic of the Symbol Reference contains some tombstone information about the model and a table of links to a several navigation aid topics. 
+By default, the Symbol Reference is targeted to a model user, 
+so it documents only those symbols which are exposed in the model UI.
 
-A topic in autonomous authored documentation is a `.md` markdown file in the model's `doc` sub-directory (the link target is the stem of the filename). 
+A topic in autonomous authored documentation is a `.md` markdown file in the model's `doc` sub-directory (the topic name / link target is the stem of the filename of the corresponding `.md` markdown file). 
 If present, the `Home` authored document becomes the main (first) topic of model documentation. 
-Other autonomous authored topics follow in order based on topic name.
+Other autonomous authored topics follow in lexicographic order by topic name (same order as filename).
 
 [[back to topic contents]](#topic-contents)
 
