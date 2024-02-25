@@ -14,9 +14,9 @@ This topic describes how to author, build and access model documentation.
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Target audiences](#target-audiences) Use cases for model documentation: end users, model developers, content developers
-* [The two documentation components](#the-two-documentation-components) Autonomous authored documentation and the generated Symbol Reference
+* [Model documentation components and structure](#model-documentation-components-and-structure) Autonomous authored documentation and the generated Symbol Reference
 * [Building model documentation](#building-model-documentation) How to build model documentation and control its content
-* [Accessing model documentation](#accessing-model-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
+* [Using model documentation](#using-model-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
 * [Sources of documentation](#sources-of-documentation) Where documentation comes from
 * [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
 
@@ -85,11 +85,14 @@ focusing on
 [[back to target audiences]](#target-audiences)  
 [[back to topic contents]](#topic-contents)
 
-### The two documentation components
+### Model documentation components and structure
 
 Model documentation consists of two components which can work synergistically: 
 1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
 2.	Optional autonomous cross-linked authored model documentation which can include downloadable auxiliary material.
+
+Both components consist of a collection of topics,
+where each topic can be the target of a link from elsewhere in the model documentation.
 
 [[back to topic contents]](#topic-contents)
 
@@ -136,24 +139,28 @@ The content of the generated Symbol Reference, including the choice of User Edit
 
 [[back to topic contents]](#topic-contents)
 
-### Accessing model documentation
+### Using model documentation
 
 For each model language, the two 
 [components of model documentation](#documentation-components) 
-are built and assembled into one `.html` file for each model language, to which the model UI links when a user requests model documentation, 
-theough the 'book' icon.
+are built and assembled into one `.html` file for each model language, to which the model UI links when a user requests model documentation by clicking the 'book' icon.
 The 'book' icon is available in several places in the UI:  
-* the landing page which lists the models published in the database
-* the title bar which is always displayed at the top of the UI
+* the landing page which lists the available models
+* the title bar displayed at the top of the UI
 * the information pop-up for a symbol
 
-The `.html` files containing the model documentation can be accessed directly. 
-They are located in a sub-directory of the `bin` directory of the model.
+From a browser, the entire model documentation can be searched using the browser's `Find on page` command or `Ctrl-F` key combination to identify all occurrences of a word or phrase.
+
+From a browser, the model documentation can be converted from `.html` to `.pdf` format by invoking  the browser's `Print` command or `Ctrl-P` key combination and selecting `pdf` as the target printer. 
+Model documentation is designed so that each topic starts on a new page in the resulting `.pdf` file (only tested on the Microsoft Edge browser).
+
+The output `.html` files containing the model documentation can also be accessed directly in the file system used to build the model. 
+They are located in a `doc` sub-directory of the `bin` directory of the model (not to be confused with the `doc` sub-directory of the model root used for authored content).
 For `RiskPaths`, the files are
 
-`RiskPaths/.../bin/doc/RiskPaths.doc.EN.html`  
-and
-`RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`  
+`RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` (English)  
+and  
+`RiskPaths/.../bin/doc/RiskPaths.doc.FR.html` (French)
 
 The model documentation build also writes a `json` configuration file to tell the OpenM++ UI which file is to be used for which model language when a user requests model documentation.
 For `RiskPaths`, the file is `RiskPaths/.../bin/RiskPaths.extra.json`, 
