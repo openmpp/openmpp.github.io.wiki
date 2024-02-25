@@ -332,7 +332,7 @@ A model symbol can have an associated descriptive _note_.
 The note for a published symbol can be viewed in the UI in context by clicking the information icon. 
 A symbol note can also be incorporated into 
 [Generated Model Documentation](Generated-Model-Documentation) 
-in the Symbol Reference of the model.
+in the model's Symbol Reference.
 
 The content of a note can be provided in one of two ways: through a `/*NOTE` comment in model code, 
 or through a `.md` markdown file in the `doc` sub-directory of the model. 
@@ -364,7 +364,7 @@ For example, in `RiskPaths`,
     censors all future union events.
 */
 ```
-provides a note in the human language `EN` for the event `FirstPregEvent` in the `Person` entity.
+in the `Fertility.mpp` model code module provides a note in the human language `EN` for the event `FirstPregEvent` in the `Person` entity.
 
 The rules for two-part symbol names in `NOTE` comments are the same as those for `//LABEL` given in 
 [symbol labels](#symbol-labels). 
@@ -401,6 +401,10 @@ and, depending on browser capabilities and environment, might render like this i
 
 ![ProbMort in RiskPaths Symbol Reference](./images/model_development/symbol_labels_and_notes_1_2024-02-21.png "ProbMort in RiskPaths Symbol Reference")
 
+See 
+[writing content](authored-model-documentation#writing-content) 
+for more information about note content and rendering. 
+
 [[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
@@ -409,10 +413,9 @@ and, depending on browser capabilities and environment, might render like this i
 
 A note provided for the special symbol `model` will be displayed
 as introductory text in the model UI and in
-[Generated Model Documentation](Generated-Model-Documentation).
+the model's [generated Symbol Reference](Generated-Model-Documentation).
 
-
-Here's an example:
+For example, the `Info.mpp` module in the `OzProj` model provides the following note:
 
 ```
 /*NOTE(model, EN)
@@ -424,15 +427,16 @@ Here's an example:
 ...
 */
 ``` 
-This example contains two topic links.
-The text of the first topic link is `MortalityRate`.
-The text of the second topic link is the label of `MortalityRate`.
-The target of both topic links is the same,
-namely the topic for the parameter `MortalityRate` in the generated model documentation.
 
-When a note is displayed in the UI as context-sensitive help using the information button,
-the text of a topic link is displayed and highlighted as a link,
-but clicking on the link has no effect.
+Clicking the information icon for the `OzProj` model in the UI will display a pop-up like
+
+![Model Information for OzProj](./images/model_development/symbol_labels_and_notes_2_2024-02-25.png "model information for OzProj")
+
+If provided, the note for the `model` symbol is incorporated into the model's Symbol Reference, 
+but this can be controlled using the 
+`` option, as described in 
+.
+
 
 [[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
