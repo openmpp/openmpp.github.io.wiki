@@ -86,17 +86,23 @@ focusing on
 
 ### Model documentation components and structure
 
-Model documentation consists of two components which can work synergistically: 
+Model documentation consists of two components which can work independently or synergistically: 
 1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
 2.	Optional autonomous cross-linked authored model documentation which can link to topics in the Symbol Reference or to downloadable auxiliary material.
 
-Both components consist of a collection of topics,
+Model documentation can consist of one of the two components, or both.
+
+Each component consists of a collection of topics,
 where each topic can be the target of a link from elsewhere in the model documentation.
 
 A topic in the Symbol Reference is either a model symbol (the link target is the symbol name), 
 or one of several fixed topics used to navigate the Symbol Reference. 
+The main topic of the Symbol Reference contains some tombstone information about the model and a table of links to navigation aid topics. 
+By default, the Symbol Reference documents only the symbols which are exposed in the model UI.
 
-A topic in the autonomous authored documentation is a `.md` markdown file in the model's `doc` sub-directory (the link target is the stem of the filename).
+A topic in autonomous authored documentation is a `.md` markdown file in the model's `doc` sub-directory (the link target is the stem of the filename). 
+If present, the `Home` authored document becomes the main (first) topic of model documentation. 
+Other autonomous authored topics follow in order based on topic name.
 
 [[back to topic contents]](#topic-contents)
 
@@ -147,13 +153,14 @@ The content of the generated Symbol Reference, including the choice of User Edit
 
 For each model language, the two 
 [components of model documentation](#documentation-components) 
-are built and assembled into one `.html` file for each model language, to which the model UI links when a user requests model documentation by clicking the 'book' icon.
+are built and assembled into one `.html` file for each model language. 
+The UI links to this file when a user requests model documentation by clicking the 'book' icon.
 The 'book' icon is available in several places in the UI:  
 * the landing page which lists available models
-* the title bar displayed at the top of the page
+* the title bar displayed at the top of all pages
 * the information pop-up for a symbol
 
-From a browser, the entire model documentation can be searched using the browser's `Find on page` command or `Ctrl-F` key combination to identify all occurrences of a word or phrase.
+From a browser, the entire model documentation can be searched using the browser's `Find on page` command or `Ctrl-F` key combination to identify all occurrences of a word or phrase in the model documentation.
 
 From a browser, the model documentation can be converted from `.html` to `.pdf` format by invoking  the browser's `Print` command or `Ctrl-P` key combination and selecting `pdf` as the target printer. 
 Model documentation is designed so that each topic starts on a new page in the resulting `.pdf` file (only tested on the Microsoft Edge browser).
