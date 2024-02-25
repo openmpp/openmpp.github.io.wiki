@@ -1,8 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Documentation**
 
-This topic describes how to author, build and access model documentation.
-
-**This topic is under construction and/or revision.**
+This is the main topic on model documentation.
 
 #### Related topics
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
@@ -15,8 +13,8 @@ This topic describes how to author, build and access model documentation.
 * [Introduction and outline](#introduction-and-outline) 
 * [Use cases](#use-cases) Use cases for model documentation: end users, model developers, content developers
 * [The two components of model documentation](#the-two-components-of-model-documentation) Autonomous authored and the generated Symbol Reference
-* [Building model documentation](#building-model-documentation) How to build model documentation and control its content
-* [Using model documentation](#using-model-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
+* [Building model documentation](#building-model-documentation) How to build (or not) model documentation and control its content
+* [Using model documentation](#using-model-documentation) UI access, stand-alone file, searching, printing
 * [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
 
 ### Introduction and outline
