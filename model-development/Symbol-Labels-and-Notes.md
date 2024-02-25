@@ -337,10 +337,17 @@ in the Symbol Reference of the model.
 Note content can be provided in one of two ways: through a `/*NOTE` comment in model code, 
 or through a `.md` markdown file in the `doc` sub-directory of the model. 
 
+Model notes are authored using markdown, 
+with some augmentations and limitations. 
+
 This section is organized into the following sub-sections:
 
 * [Symbol notes: `/*NOTE` in model code](#symbol-notes-note-in-model-code)
 * [Symbol notes: `NOTE` markdown file](#symbol-notes-note-markdown-file)
+* [Symbol notes: The special `model` symbol](#symbol-notes-the-special-model-symbol)
+* [Symbol notes: Modgen formatting indicators](#symbol-notes-modgen-formatting-indicators)
+* [Symbol notes: The `GetLabel()` embedded construct](#symbol-notes-the-getlabel-embedded-construct)
+* [Symbol notes: Topic links](#symbol-notes-topic-links)
 
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
@@ -357,11 +364,46 @@ For example, in `RiskPaths`,
 ```
 provides a note in the human language `EN` for the event `FirstPregEvent` in the `Person` entity.
 
-The rules for two-part symbol names in `NOTE` comments are the same as those for `//LABEL` given above.
+The rules for two-part symbol names in `NOTE` comments are the same as those for `//LABEL` given in 
+[symbol labels](#symbol-labels). 
 
 To be recognized as a human-language note,
 there must be no white space between `/*` and `NOTE`.
 Subsequent white space is optional.
+
+[[back to symbol notes]](#symbol-notes)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+[[back to topic contents]](#topic-contents)  
+
+###### Symbol notes: `NOTE` markdown file
+
+A symbol note can be supplied as a `.md` markdown file in the `doc` sub-directory of the model. 
+For example, the file 
+`RiskPaths/doc/NOTE.ProbMort.EN.md` 
+provides the English language version of the descriptive note for the `ProbMort` parameter. 
+
+The file content uses the markdown syntax,
+ which for `NOTE.ProbMort.EN.md` is:
+```md
+* The values in `ProbMort` have no effect if [`CanDie`](#CanDie) is `false`.
+* The [GetLabel(Person::DeathEvent)](#DeathEvent) function in `RiskPaths`
+ treats the values in `ProbMort` as though they are hazards.
+ Arguably, the annual probabilities of death in `ProbMort` should be converted to hazards
+ using the formula 
+    \(h_{x}=-\ln(1-q_{x})\).
+ where 
+ \(h_{x}\) is the hazard of death and \(q_{x}\) is the annual mortality rate.
+```
+
+and, depending on browser capabilities and environment, might render like this in the `RiskPaths` Symbol Reference, after the final cross-reference table:
+
+![ProbMort in RiskPaths Symbol Reference](./images/model_development/symbol_labels_and_notes_1_2024-02-21.png "ProbMort in RiskPaths Symbol Reference")
+
+[[back to symbol notes]](#symbol-notes)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+[[back to topic contents]](#topic-contents)  
+
+###### Symbol notes: The special `model` symbol
 
 A note provided for the special symbol `model` will be displayed
 as introductory text in the model UI and in
@@ -410,6 +452,12 @@ When a note is displayed in the UI as context-sensitive help using the informati
 the text of a topic link is displayed and highlighted as a link,
 but clicking on the link has no effect.
 
+[[back to symbol notes]](#symbol-notes)  
+[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
+[[back to topic contents]](#topic-contents)  
+
+###### Symbol notes: Modgen formatting indicators
+
 Modgen formatting indicators in notes are described in the Modgen Developer’s Guide
 in section “Formatting of symbol notes” on page 217.
 By default, the OpenM++ compiler identifies and converts Modgen formatting indicators
@@ -421,34 +469,6 @@ options convert_modgen_note_syntax = off;
 ```
 In practice, markdown and Modgen formatting indicators
 can often co-exist in a `NOTE` comment without interfering.
-
-[[back to symbol notes]](#symbol-notes)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
-[[back to topic contents]](#topic-contents)  
-
-###### Symbol notes: `NOTE` markdown file
-
-A symbol note can be supplied as a `.md` markdown file in the `doc` sub-directory of the model. 
-For example, the file 
-`RiskPaths/doc/NOTE.ProbMort.EN.md` 
-provides the English language version of the descriptive note for the `ProbMort` parameter. 
-
-The file content uses the markdown syntax,
- which for `NOTE.ProbMort.EN.md` is:
-```md
-* The values in `ProbMort` have no effect if [`CanDie`](#CanDie) is `false`.
-* The [GetLabel(Person::DeathEvent)](#DeathEvent) function in `RiskPaths`
- treats the values in `ProbMort` as though they are hazards.
- Arguably, the annual probabilities of death in `ProbMort` should be converted to hazards
- using the formula 
-    \(h_{x}=-\ln(1-q_{x})\).
- where 
- \(h_{x}\) is the hazard of death and \(q_{x}\) is the annual mortality rate.
-```
-
-and, depending on browser capabilities and environment, might render like this in the `RiskPaths` Symbol Reference, after the final cross-reference table:
-
-![ProbMort in RiskPaths Symbol Reference](./images/model_development/symbol_labels_and_notes_1_2024-02-21.png "ProbMort in RiskPaths Symbol Reference")
 
 [[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
