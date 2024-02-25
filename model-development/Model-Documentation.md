@@ -100,8 +100,8 @@ focusing on
 ### The two components of model documentation
 
 Model documentation consists of two components which can work independently or synergistically: 
-1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
-2.	Optional autonomous authored model documentation, organized as a collection of distinct topics, which can link to each other, to topics in the Symbol Reference, or to optional downloadable supporting files.
+1.	A configurable [Symbol Reference](generated-model-documentation) of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
+2.	Optional autonomous [authored model documentation](authored-model-documentation), organized as a collection of distinct topics, which can link to each other, to topics in the Symbol Reference, or to optional downloadable supporting files.
 
 Model documentation can consist of one of these two components, or both.
 
