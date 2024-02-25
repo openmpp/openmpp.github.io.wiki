@@ -41,7 +41,6 @@ This subtopic is organized into the following sections:
 * [Symbol labels: `//LABEL` with two-part name (Modgen scheme)](#symbol-labels-label-with-two-part-name-modgen-scheme)
 * [Symbol labels: `LABEL` text file](#symbol-labels-label-text-file)
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol labels: introduction
@@ -75,7 +74,6 @@ if that content uses `GetLabel`, as described
 [here](authored-model-documentation#writing-content-using-getlabel).
 
 [[back to symbol labels]](#symbol-labels)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol labels: inline with declaration, e.g. `//EN`
@@ -127,7 +125,6 @@ the trailing closing `}` of the expression dimension,
 after all expressions.
 
 [[back to symbol labels]](#symbol-labels)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol labels: `//LABEL`
@@ -165,7 +162,6 @@ Note that OpenM++ has other mechanisms to help model devs identify missing or mi
 [here](#identifying-missing-symbol-documentation).
 
 [[back to symbol labels]](#symbol-labels)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol labels: `//LABEL` with two-part name
@@ -186,7 +182,6 @@ There are two ways to specify the second part of a two-part name:
 * the Modgen naming scheme.
 
 [[back to symbol labels]](#symbol-labels)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol labels: `//LABEL` with two-part name (explicit short name)
@@ -251,7 +246,6 @@ classification UNION_ORDER 		//EN Union order
 ```
 
 [[back to symbol labels]](#symbol-labels)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol labels: `//LABEL` with two-part name (Modgen scheme)
@@ -294,7 +288,6 @@ using the Modgen naming scheme:
 ```
 
 [[back to symbol labels]](#symbol-labels)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol labels: `LABEL` text file
@@ -322,7 +315,6 @@ A label supplied
  in model code takes precedence over a label supplied through a `LABEL` text file.
 
 [[back to symbol labels]](#symbol-labels)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 ### Symbol notes
@@ -349,7 +341,6 @@ This subtopic is organized into the following sections:
 * [Symbol notes: The special `model` symbol](#symbol-notes-the-special-model-symbol)
 * [Symbol notes: Modgen formatting indicators](#symbol-notes-modgen-formatting-indicators)
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol notes: `/*NOTE` in model code
@@ -372,7 +363,6 @@ there must be no white space between `/*` and `NOTE`.
 Subsequent white space is optional.
 
 [[back to symbol notes]](#symbol-notes)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
 #### Symbol notes: `NOTE` markdown file
@@ -404,7 +394,6 @@ See
 for more information about note content and rendering. 
 
 [[back to symbol notes]](#symbol-notes)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
 ##### Symbol notes: The special `model` symbol
@@ -439,7 +428,6 @@ If the model has autonomous authored documentation with a home page,
 a note for the `model` symbol might be redundant in model documentation.
 
 [[back to symbol notes]](#symbol-notes)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
 ##### Symbol notes: Modgen formatting indicators
@@ -460,7 +448,6 @@ can co-exist in a `/*NOTE` comment without interfering.
 Modgen formatting indicators are ignored and not converted in `NOTE` markdown files.
 
 [[back to symbol notes]](#symbol-notes)  
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
 ### Identifying missing symbol documentation
