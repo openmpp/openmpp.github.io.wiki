@@ -130,9 +130,9 @@ options authored_documentation = on;
 options generated_documentation = on;
 ```
 
-By default, both options are `on`. 
-If a model has no autonomous authored content,
-by default model documentation consists of only the generated Symbol Reference component.
+By default, both options are `on`, 
+and if the model has no autonomous authored content,
+model documentation will consist of only the generated Symbol Reference component.
 
 The content of the generated Symbol Reference, including the choice of User Edition or Developer Edition, can be controlled through options in model code, as described in 
 [customizing the Symbol Reference](Generated-Model-Documentation#customizing-the-symbol-reference).
@@ -146,7 +146,7 @@ For each model language, the two
 are built and assembled into one `.html` file for each model language, to which the model UI links when a user requests model documentation by clicking the 'book' icon.
 The 'book' icon is available in several places in the UI:  
 * the landing page which lists the available models
-* the title bar displayed at the top of the UI
+* the title bar displayed at the top of the UI page
 * the information pop-up for a symbol
 
 From a browser, the entire model documentation can be searched using the browser's `Find on page` command or `Ctrl-F` key combination to identify all occurrences of a word or phrase.
@@ -154,51 +154,17 @@ From a browser, the entire model documentation can be searched using the browser
 From a browser, the model documentation can be converted from `.html` to `.pdf` format by invoking  the browser's `Print` command or `Ctrl-P` key combination and selecting `pdf` as the target printer. 
 Model documentation is designed so that each topic starts on a new page in the resulting `.pdf` file (only tested on the Microsoft Edge browser).
 
-The output `.html` files containing the model documentation can also be accessed directly in the file system used to build the model. 
-They are located in a `doc` sub-directory of the `bin` directory of the model (not to be confused with the `doc` sub-directory of the model root used for authored content).
+The `.html` files containing the model documentation can be accessed directly in the file system used to build the model. 
+They are located in a `doc` sub-directory of the `bin` directory of the model (not to be confused with the `doc` sub-directory of the model root, which contains authored content).
 For `RiskPaths`, the files are
 
 `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` (English)  
 and  
 `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html` (French)
 
-The model documentation build also writes a `json` configuration file to tell the OpenM++ UI which file is to be used for which model language when a user requests model documentation.
-For `RiskPaths`, the file is `RiskPaths/.../bin/RiskPaths.extra.json`, 
-and its contents look like this:
-```json
-{
-"ModelDoc": [
-   {
-   "LangCode": "EN",
-   "Link": "RiskPaths.doc.EN.html"
-   },
-   {
-   "LangCode": "FR",
-   "Link": "RiskPaths.doc.FR.html"
-   }
-]
-}
-```
-
-Content to follow.
-
-Labels are used extensively in the OpenM++ UI, for example to label parameter and table names,
-dimensions,
-and the names of classification levels.
-Notes for parameters and tables are immediately available in the UI in context by clicking the information icon.
-These notes are rendered in the UI using markdown indicators in the note text.
-
-Label and note information for published symbols are in the model database and can be accessed outside of the model.
-This information can be extracted using the `dbcopy` utility,
-the `oms` application,
-or (perhaps) using user-written utility functions in a language like `R` (using `oms`).
-
-
-The generated stand-alone documentation,
-in each of the model's supported languages,
-is written to files in the folder...
-
-
+Label and note information for symbols exposed in the UI are always written to the model database for access by the UI, external utilities like `dbcopy`,
+the `oms` business layer,
+and (possibly) external packages written `R` or `python` using `oms`.
 
 [[back to topic contents]](#topic-contents)
 
