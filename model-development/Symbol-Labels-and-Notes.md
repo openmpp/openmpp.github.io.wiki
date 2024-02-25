@@ -24,8 +24,8 @@ and in the model's
 generated [Symbol Reference](Generated-Model-Documentation).
 
 Labels and notes are described in separate subtopics. 
-A final subtopic describes options to the OpenM++ compiler 
-to help dientify missing labels, notes, or translations.
+A final subtopic describes a family of options understood by the OpenM++ compiler 
+which can help identify missing labels, notes, or translations.
 
 [[back to topic contents]](#topic-contents)
 
@@ -436,7 +436,7 @@ but this can be disabled using the
 `symref_model_symbol` option, as described in 
 [customizing the symbol reference](generated-model-documentation#customizing-the-symbol-reference). 
 If the model has autonomous authored documentation with a home page, 
-a note for the `model` symbol may be redundant in model documentation.
+a note for the `model` symbol might be redundant in model documentation.
 
 [[back to symbol notes]](#symbol-notes)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
