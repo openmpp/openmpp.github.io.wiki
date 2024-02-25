@@ -22,7 +22,8 @@ This is the main topic on model documentation.
 For an immediate hands-on tour of model documentation, 
 build the `RiskPaths` model, open the model UI, and click on the 'book' icon.
 For a model or content developer perspective, 
-open the `RiskPaths` project and explore the contents of the `doc` sub-directory containing markdown content.
+open the `RiskPaths` project and explore the contents of the `doc` sub-directory containing markdown content. 
+The example `RiskPaths` model documentation is configured for model and content developers.
 
 Model documentation has multiple audiences and multiple use-cases, 
 and a one-size-fits-all approach is unlikely to match all of these needs well. 
