@@ -14,9 +14,9 @@ This topic describes how to author, build and access model documentation.
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Target audiences](#target-audiences) Use cases for model documentation: end users, model developers, content developers
-* [Building documentation](#building-documentation) How to build the model documentation and control its content
+* [The two documentation components](#the-two-documentation-components) Autonomous authored documentation and the generated Symbol Reference
+* [Building documentation](#building-documentation) How to build model documentation and control its content
 * [Accessing documentation](#accessing-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
-* [Documentation components](#documentation-components) Authored and generated
 * [Sources of documentation](#sources-of-documentation) Where documentation comes from
 * [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
 
@@ -85,13 +85,21 @@ focusing on
 [[back to target audiences]](#target-audiences)  
 [[back to topic contents]](#topic-contents)
 
+### The two documentation components
+
+Model documentation consists of two components which can work synergistically: 
+1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
+2.	Optional autonomous cross-linked authored model documentation which can include downloadable auxiliary material.
+
+[[back to topic contents]](#topic-contents)
+
 ### Building documentation
 
-By default, model documentation is built as an intrinsic step in the model build process.
+By default, model documentation is built as an intrinsic step in the model build. 
 Building model documentation for a large model can take noticeable time,
 so a model developer might want to turn it off to speed development cycles,
-and turn it back on from time to time to refresh the 'Developer Edition' model documentation for their own use,
-or to build a final 'User Edition' of model documentation for deployment.
+and turn it back on from time to time to refresh the Developer Edition of the Symbol Reference for their own use,
+or to build a final User Edition version of model documentation for a model release.
 
 In Visual Studio, the Model project OpenM++ property page contains an option to turn building model documentation on or off:
 
@@ -123,18 +131,22 @@ By default, both options are `on`.
 If a model has no autonomous authored content,
 model documentation consists of just the generated Symbol Reference component.
 
+The content of the generated Symbol Reference, including the choice of User Edition or Developer Edition, can be controlled through options in model code, as described in 
+[customizing the Symbol Reference](Generated-Model-Documentation#customizing-the-symbol-reference).
+
 [[back to topic contents]](#topic-contents)
 
 ### Accessing documentation
 
 For each model language, the two 
 [components of model documentation](#documentation-components) 
-are built and assembled into files to which the model UI links.
+are built and assembled into `.html` files to which the model UI links.
 
-Model documentation is available in the UI by clicking the 'book' icon in several places:  
-* the landing page listing the models
-* the title bar at the top of every page
-* the information page for a symbol
+Model documentation is available in the UI by clicking the 'book' icon, 
+which is displayed in several places:  
+* the landing page listing published models in the database
+* the title bar at the top of the UI
+* the information pop-up for a symbol
 
 On t
 
@@ -149,7 +161,7 @@ and
 
 
 
-For generality, a `json` configuration file is also written to tell the OpenM++ UI which file is to be sued for which model language.
+For generality, a `json` configuration file is also written to tell the OpenM++ UI which file is to be used for which model language.
 The file is 
 
 and for RiskPaths is this
@@ -189,14 +201,6 @@ in each of the model's supported languages,
 is written to files in the folder...
 
 
-
-[[back to topic contents]](#topic-contents)
-
-### Documentation components
-
-Model documentation consists of two components which can work synergistically: 
-1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
-2.	Optional autonomous cross-linked authored model documentation which can include downloadable auxiliary material.
 
 [[back to topic contents]](#topic-contents)
 
