@@ -95,7 +95,7 @@ Model documentation consists of two components which can work synergistically:
 
 ### Building model documentation
 
-By default, model documentation is built as an intrinsic step in the model build. 
+By default, model documentation is built and assembled as an intrinsic step in the model build. 
 Building model documentation for a large model can take a noticeable amount of time,
 so a model developer might want to turn it off to speed development cycles,
 and turn it back on from time to time to refresh the Developer Edition of the Symbol Reference for their own use,
@@ -129,7 +129,7 @@ options generated_documentation = on;
 
 By default, both options are `on`. 
 If a model has no autonomous authored content,
-by default model documentation consists of just the generated Symbol Reference component.
+by default model documentation consists of only the generated Symbol Reference component.
 
 The content of the generated Symbol Reference, including the choice of User Edition or Developer Edition, can be controlled through options in model code, as described in 
 [customizing the Symbol Reference](Generated-Model-Documentation#customizing-the-symbol-reference).
@@ -140,32 +140,24 @@ The content of the generated Symbol Reference, including the choice of User Edit
 
 For each model language, the two 
 [components of model documentation](#documentation-components) 
-are built and assembled into `.html` files to which the model UI links.
-
-Model documentation is available in the UI by clicking the 'book' icon, 
-which is displayed in several places:  
-* the landing page listing published models in the database
-* the title bar at the top of the UI
+are built and assembled into one `.html` file for each model language, to which the model UI links when a user requests model documentation, 
+theough the 'book' icon.
+The 'book' icon is available in several places in the UI:  
+* the landing page which lists the models published in the database
+* the title bar which is always displayed at the top of the UI
 * the information pop-up for a symbol
 
-On t
-
-
-
- an HTML file in a sub-directory of the `bin` directory.
+The `.html` files containing the model documentation can be accessed directly. 
+They are located in a sub-directory of the `bin` directory of the model.
 For `RiskPaths`, the files are
 
 `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html`  
 and
 `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`  
 
-
-
-For generality, a `json` configuration file is also written to tell the OpenM++ UI which file is to be used for which model language.
-The file is 
-
-and for RiskPaths is this
-
+The model documentation build also writes a `json` configuration file to tell the OpenM++ UI which file is to be used for which model language when a user requests model documentation.
+For `RiskPaths`, the file is `RiskPaths/.../bin/RiskPaths.extra.json`, 
+and its contents look like this:
 ```json
 {
 "ModelDoc": [
@@ -180,7 +172,6 @@ and for RiskPaths is this
 ]
 }
 ```
-
 
 Content to follow.
 
