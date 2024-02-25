@@ -334,11 +334,15 @@ A symbol note can also be incorporated into
 [Generated Model Documentation](Generated-Model-Documentation) 
 in the Symbol Reference of the model.
 
-Note content can be provided in one of two ways: through a `/*NOTE` comment in model code, 
+The content of a note can be provided in one of two ways: through a `/*NOTE` comment in model code, 
 or through a `.md` markdown file in the `doc` sub-directory of the model. 
 
 Model notes are authored using markdown, 
-with some augmentations and limitations. 
+with some augmentations and limitations, 
+as described in the 
+[writing content](authored-model-documentation#writing-content) 
+subtopic of 
+[Authored model documentation](authored-model-documentation). 
 
 This section is organized into the following sub-sections:
 
