@@ -6,18 +6,17 @@ This topic describes how to author, build and access model documentation.
 
 #### Related topics
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
-* [Generated Model Documentation](Generated-Model-Documentation): The symbol reference component of model documentation
+* [Generated Model Documentation](Generated-Model-Documentation): The Symbol Reference component of model documentation
 * [Model Languages](Model-Languages): The human languages supported by a model
 * [Model Symbols](Model-Symbols): Symbols in model code and in the user interface
 * [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Target audiences](#target-audiences) Users, model developers, content developers
-* [Building documentation](#building-documentation) 
+* [Target audiences](#target-audiences) Use cases for model documentation: end users, model developers, content developers
+* [Building documentation](#building-documentation) How to build the model documentation and control its content
 * [Accessing documentation](#accessing-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
 * [Documentation components](#documentation-components) Authored and generated
-* [Documentation editions](#documentation-editions) User edition and developer edition
 * [Sources of documentation](#sources-of-documentation) Where documentation comes from
 * [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
 
@@ -105,7 +104,7 @@ even after the model is rebuilt.
 [Symbol Labels and Notes](Symbol-Labels-and-Notes) 
 for symbols exposed to the user are always published and used by the model UI to display context-specific information on exposed parameters, tables, and enumerations.
 
-Which 
+Which of the two 
 [documentation components](#documentation-components) 
 are built can be controlled using the following options in model code, e.g. in the model code module `code/ompp_options.ompp`:
 
@@ -114,8 +113,10 @@ options authored_documentation = on;
 options generated_documentation = on;
 ```
 
-If a model has no autonomous authored component,
-model documentation consists of the only the generated component, the "Symbol Reference"
+By default, both options are `on`.
+
+If a model has no autonomous authored content,
+model documentation consists of just the generated Symbol Reference component.
 
 [[back to topic contents]](#topic-contents)
 
@@ -189,22 +190,8 @@ is written to files in the folder...
 ### Documentation components
 
 Model documentation consists of two components which can work synergistically: 
-1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc.,
-2.	optional autonomous cross-linked authored model documentation which can include downloadable auxiliary material.
-
-[[back to topic contents]](#topic-contents)
-
-### Documentation editions
-
-There are two versions of Model Documentation: user-oriented or developer-oriented, selected at build time using an option.
-
-When a model is built,
-model labels and notes for selected symbols are published to the database,
-for all human languages declared in the model.
-Labels and notes for model symbols which are not available to the end user when the model is run are not published.
-This includes parameters and tables suppressed from the model at build time
-and associated classifications, ranges, and partitions not used by other published symbols.
-Information on attributes is published only if the model was built with microdata output enabled.
+1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
+2.	Optional autonomous cross-linked authored model documentation which can include downloadable auxiliary material.
 
 [[back to topic contents]](#topic-contents)
 

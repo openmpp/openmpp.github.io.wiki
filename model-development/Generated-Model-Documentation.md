@@ -1,7 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Generated Model Documentation**
 
-This topic describes the generated component of model documentation.
-Its main topic is "Symbol Reference" in combined model documentation.
+This topic describes one of the two components of model documentation: 
+the generated Symbol Reference.
 
 **This topic is under construction and/or revision.**
 
@@ -17,22 +17,27 @@ Its main topic is "Symbol Reference" in combined model documentation.
 * [Symbol Reference - Developer Edition](#symbol-reference---developer-edition)
 * [Customizing the Symbol Reference](#customizing-the-symbol-reference)
 
-**This topic is under construction.**
-
 ### Introduction and outline
 
 Human-language 
 [labels and notes](Symbol-Labels-and-Notes) 
-for model symbols are combined with symbol metadata and cross-reference information to produce a "Symbol Reference" for the model.
+for model symbols are combined with symbol metadata and cross-reference information to produce a Symbol Reference for a model.
 There are two versions of the Symbol Reference,
 one targeted to model users and one to model developers.
 Both versions can be customized using `options` statements to include or remove specific portions.
+
+Independent of the Symbol Reference, labels and notes for all symbols accessible from the model UI are published to the database,
+for all human languages declared in the model.
 
 [[back to topic contents]](#topic-contents)
 
 ### Symbol Reference - User Edition
 
-Content to follow.
+By default, a model's Symbol Reference documents only symbols which are visible to end users. 
+Labels and notes for model symbols which are not available to the end user when the model is run are not published. 
+This includes parameters and tables suppressed from the model at build time
+and associated classifications, ranges, and partitions not used by other published symbols. 
+Information on attributes is published only if the model was built with microdata output enabled. 
 
 [[back to topic contents]](#topic-contents)
 
