@@ -1,8 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Symbol Labels and Notes**
 
-How to provide human-language labels and notes for model symbols.
-
-**This topic is under construction and/or revision.**
+This topic describes human-language labels and notes associated with model symbols.
+These labels and notes are used in a model's UI, documentation, and the IDE.
 
 #### Related topics
 * [Model Documentation](Model-Documentation): Home topic on model documentation
@@ -13,32 +12,26 @@ How to provide human-language labels and notes for model symbols.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language descriptive information in model code
+* [Symbol labels](#symbol-labels) A label provides a one-line short description of a model symbol
+* [Symbol notes](#symbol-notes) A note provides in-depth information about a model symbol
 * [Identifying missing symbol documentation](#identifying-missing-symbol-documentation) Describes options to identify missing symbol documentation
 
 ### Introduction and outline
 
-Content to follow.
-
-[[back to topic contents]](#topic-contents)
-
-### Symbol documentation in model code
-
-This subtopic describes how to provide human-readable documentation for model symbols using labels and notes. 
+This topic describes how to provide human-readable documentation for model symbols using labels and notes. 
 Symbol labels and notes are used in the model's UI 
 and in the model's 
 generated [Symbol Reference](Generated-Model-Documentation).
 
-This subtopic contains the following sections:
-
-* [Symbol labels](#symbol-labels) 
-* [Symbol notes](#symbol-notes) 
+Labels and notes are described in separate subtopics. 
+A final subtopic describes options to the OpenM++ compiler 
+to help dientify missing labels, notes, or translations.
 
 [[back to topic contents]](#topic-contents)
 
-#### Symbol labels
+### Symbol labels
 
-This section is organized into the following sub-sections:
+This subtopic is organized into the following sections:
 
 * [Symbol labels: introduction](#symbol-labels-introduction)
 * [Symbol labels: inline with declaration, e.g. `//EN`](#symbol-labels-inline-with-declaration-eg-en)
@@ -51,7 +44,7 @@ This section is organized into the following sub-sections:
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol labels: introduction
+#### Symbol labels: introduction
 
 Labels for model symbols play an important role in the UI for a model,
 providing comprehensible human-language text for  
@@ -78,14 +71,14 @@ in this topic for functionality to help identify missing labels or translations.
 This can be helpful when publishing a model for external users.
 
 A symbol label can also be used in the authored component of model documentation 
-if it uses `GetLabel`, as described 
+if that content uses `GetLabel`, as described 
 [here](authored-model-documentation#writing-content-using-getlabel).
 
 [[back to symbol labels]](#symbol-labels)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol labels: inline with declaration, e.g. `//EN`
+#### Symbol labels: inline with declaration, e.g. `//EN`
 
 Model symbols are declared in syntactic islands in model code.
 A model symbol can have a _label_ for each human language
@@ -137,7 +130,7 @@ after all expressions.
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol labels: `//LABEL`
+#### Symbol labels: `//LABEL`
 
 A symbol label can also be provided by a `//LABEL` comment in model code.
 This is particularly useful for models which support more than one language.  
@@ -175,7 +168,7 @@ Note that OpenM++ has other mechanisms to help model devs identify missing or mi
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol labels: `//LABEL` with two-part name
+#### Symbol labels: `//LABEL` with two-part name
 
 The `//LABEL` syntax uses a two-part name to provide a label for the dimension of a parameter or table,
 for an expression of a table,
@@ -196,7 +189,7 @@ There are two ways to specify the second part of a two-part name:
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol labels: `//LABEL` with two-part name (explicit short name)
+#### Symbol labels: `//LABEL` with two-part name (explicit short name)
 
 In the following example,
 the dimensions and expressions of the table `TotalPopulationByYear` have been given
@@ -261,7 +254,7 @@ classification UNION_ORDER 		//EN Union order
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol labels: `//LABEL` with two-part name (Modgen scheme)
+#### Symbol labels: `//LABEL` with two-part name (Modgen scheme)
 
 The other method to specify the second part of a two-part name in a `//LABEL` comment uses the naming scheme used in Modgen for `//LABEL`.
 
@@ -304,7 +297,7 @@ using the Modgen naming scheme:
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol labels: `LABEL` text file
+#### Symbol labels: `LABEL` text file
 
 A symbol label can be supplied as a `.txt` file in the `doc` sub-directory of the model. 
 For example, the file 
@@ -332,7 +325,7 @@ A label supplied
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-#### Symbol notes
+### Symbol notes
 
 A model symbol can have an associated descriptive _note_.
 The note for a published symbol such as a parameter, table, or classification 
@@ -349,7 +342,7 @@ with some augmentations and limitations,
 as described in 
 [writing content](authored-model-documentation#writing-content). 
 
-This section is organized into the following sub-sections:
+This subtopic is organized into the following sections:
 
 * [Symbol notes: `/*NOTE` in model code](#symbol-notes-note-in-model-code)
 * [Symbol notes: `NOTE` markdown file](#symbol-notes-note-markdown-file)
@@ -359,7 +352,7 @@ This section is organized into the following sub-sections:
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
 [[back to topic contents]](#topic-contents)  
 
-##### Symbol notes: `/*NOTE` in model code
+#### Symbol notes: `/*NOTE` in model code
 
 The text for a note can be given in model code using a `NOTE` comment,
 For example, in `RiskPaths`, 
@@ -382,7 +375,7 @@ Subsequent white space is optional.
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
-###### Symbol notes: `NOTE` markdown file
+#### Symbol notes: `NOTE` markdown file
 
 A symbol note can be supplied as a `.md` markdown file in the `doc` sub-directory of the model. 
 For example, the file 
@@ -414,7 +407,7 @@ for more information about note content and rendering.
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
-###### Symbol notes: The special `model` symbol
+##### Symbol notes: The special `model` symbol
 
 A note provided for the special symbol `model` will be displayed
 as introductory text in the model UI and in
@@ -449,7 +442,7 @@ a note for the `model` symbol may be redundant in model documentation.
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
 [[back to topic contents]](#topic-contents)  
 
-###### Symbol notes: Modgen formatting indicators
+##### Symbol notes: Modgen formatting indicators
 
 Modgen formatting indicators in notes are described in the Modgen Developer’s Guide
 in section “Formatting of symbol notes” on page 217.
