@@ -30,11 +30,11 @@ and a one-size-fits-all approach is unlikely to match all of these needs well.
 The architecture of Model Documentation in OpenM++ is designed for flexibility and easy reconfiguration to meet one need or another, for the same model.
 
 This topic starts with a general exposition on the principal use cases for model documentation. 
-It then describes the two main components of model documentation, 
+It then describes the two main components of model documentation 
 and how they are structured into topics.
 The next two subtopics describe how to build and use model documentation.
-A final stand-alone subtopic describes how doxygen can be used to explore model internals, 
-including components normally hidden (thankfully) from model developers.
+A final stand-alone subtopic describes how `doxygen` can be used to explore model internals, 
+including components normally hidden from model developers.
 
 [[back to topic contents]](#topic-contents)
 
