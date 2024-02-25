@@ -51,8 +51,8 @@ Those symbols consist of exposed
 * enumerations associated with exposed parameters, tables, and attributes.
 
 Typically, only a subset of model symbols are exposed to model users.
-Model users typically access model documentation through the model UI, 
-or perhaps using a stand-alone PDF or HTML 'User Edition' file built and provided by a model developer.
+Model users access model documentation through the model UI, 
+or perhaps through a stand-alone PDF or HTML 'User Edition' file built and provided by a model developer.
 
 [[back to target audiences]](#target-audiences)  
 [[back to topic contents]](#topic-contents)
@@ -61,14 +61,15 @@ or perhaps using a stand-alone PDF or HTML 'User Edition' file built and provide
 
 Model developers need to understand all aspects of the model:
 * probe the model to understand or debug issues
-* understand internal relationships and dependencies among symbols and code
-* develop new functionality coherent with existing code
-They access model documentation through the model UI, 
+* understand internal relationships and dependencies among symbols and model code
+* develop new functionality coherent with existing code 
+
+Model developers access model documentation through the model UI, 
 or perhaps by directly opening a previously built HTML 'Developer Edition' file. 
-The also access model documentation capabilities of an IDE like Visual Studio when working with the model source code.
+They may also access model documentation through an IDE when working with the model source code.
 Typically, model developers access all of the models symbols,
 including symbols not directly relevant to model users such as entity sets, functions, and model code modules,
-as well as parameters, tables, entity attributes, and enumerations not visible to users.
+as well as parameters, tables, entity attributes, and enumerations not visible to users in the UI.
 
 [[back to target audiences]](#target-audiences)  
 [[back to topic contents]](#topic-contents)
@@ -92,17 +93,21 @@ so a model developer might want to turn it off to speed development cycles,
 and turn it back on from time to time to refresh the 'Developer Edition' model documentation for their own use,
 or to build a final 'User Edition' of model documentation for deployment.
 
-In Visual Studio, the Model project OpenM++ property page contains an option to turn it on or off:
+In Visual Studio, the Model project OpenM++ property page contains an option to turn building model documentation on or off:
 
 ![Model property page in Visual Studio](./images/model_development/generated_model_documentation_model_property_page_2023-12-13.png "Model property page in Visual Studio")
 
 In development environments using `make`, setting the `MODEL_DOC_DISABLE` variable will disable the model documentation build step.
 
 The most recently built version of model documentation will continue to be available from the model UI,
-even after the model is rebuilt.
+even after the model is rebuilt. 
+If model documentation is disabled in the build, 
+it may not reflect the model code, or context-sensitive help displayed in the UI.
 
-[Symbol Labels and Notes](Symbol-Labels-and-Notes) 
-for symbols exposed to the user are always published and used by the model UI to display context-specific information on exposed parameters, tables, and enumerations.
+[Symbol labels and notes](Symbol-Labels-and-Notes) 
+for symbols exposed to the user through the UI are always published,
+independent of build settings for model documentation. 
+The model UI uses those labels and notes to display up-to-date context-specific information on parameters, tables, attributes, and enumerations used by them.
 
 Which of the two 
 [documentation components](#documentation-components) 
