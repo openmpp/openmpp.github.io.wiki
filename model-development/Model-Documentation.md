@@ -13,7 +13,7 @@ This topic describes how to author, build and access model documentation.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Target audiences](#target-audiences) Use cases for model documentation: end users, model developers, content developers
+* [Use cases](#use-cases) Use cases for model documentation: end users, model developers, content developers
 * [The two components of model documentation](#the-two-components-of-model-documentation) Autonomous authored and the generated Symbol Reference
 * [Building model documentation](#building-model-documentation) How to build model documentation and control its content
 * [Using model documentation](#using-model-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
@@ -21,11 +21,25 @@ This topic describes how to author, build and access model documentation.
 
 ### Introduction and outline
 
-Examples use the `RiskPaths` model which is included in OpenM++ distributions.
+For an immediate hands-on tour of model documentation, 
+build the `RiskPaths` model, open the model UI, and click on the 'book' icon.
+For a model or content developer perspective, 
+open the `RiskPaths` project and explore the contents of the `doc` sub-directory containing markdown content.
+
+Model documentation has multiple audiences and multiple use-cases, 
+and a one-size-fits-all approach is unlikely to match all of these needs well. 
+The architecture of Model Documentation in OpenM++ is designed for flexibility and easy reconfiguration to meet one need or another, for the same model.
+
+This topic starts with a general exposition on the principal use cases for model documentation. 
+It then describes the two main components of model documentation, 
+and how they are structured into topics.
+The next two subtopics describe how to build and use model documentation.
+A final stand-alone subtopic describes how doxygen can be used to explore model internals, 
+including components normally hidden (thankfully) from model developers.
 
 [[back to topic contents]](#topic-contents)
 
-### Target audiences
+### Use cases
 
 Model documentation has several different audiences: 
 * [model users](#model-users)
@@ -53,7 +67,7 @@ Typically, only a subset of model symbols are exposed to model users.
 Model users access model documentation through the model UI, 
 or perhaps through a stand-alone PDF or HTML 'User Edition' file built and provided by a model developer.
 
-[[back to target audiences]](#target-audiences)  
+[[back to use cases]](#use-cases)  
 [[back to topic contents]](#topic-contents)
 
 #### Model developers
@@ -70,7 +84,7 @@ Typically, model developers access all of the models symbols,
 including symbols not directly relevant to model users such as entity sets, functions, and model code modules,
 as well as parameters, tables, entity attributes, and enumerations not visible to users in the UI.
 
-[[back to target audiences]](#target-audiences)  
+[[back to use cases]](#use-cases)  
 [[back to topic contents]](#topic-contents)
 
 #### Content developers
@@ -81,10 +95,10 @@ focusing on
 * presenting the subject matter of the model
 * reviewing the coherence and coverage of model documentation
 
-[[back to target audiences]](#target-audiences)  
+[[back to use cases]](#use-cases)  
 [[back to topic contents]](#topic-contents)
 
-### Model documentation components and structure
+### The two components of model documentation
 
 Model documentation consists of two components which can work independently or synergistically: 
 1.	A configurable Symbol Reference of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
