@@ -24,8 +24,10 @@ Content to follow.
 
 ### Symbol documentation in model code
 
-This subtopic describes how to provide human-readable documentation for model symbols in model code.
-Some of this documentation becomes available in the model's UI.
+This subtopic describes how to provide human-readable documentation for model symbols using labels and notes. 
+Symbol labels and notes are used in the model's UI 
+and in the model's 
+generated [Symbol Reference](Generated-Model-Documentation).
 
 This subtopic contains the following sections:
 
@@ -64,9 +66,9 @@ providing comprehensible human-language text for
 * table groups (table hierarchy),
 * attributes.
 
-Labels for model symbols are also used to aid a model developer using those symbols in the IDE.
+Labels for model symbols are also used to aid a model developer using C++ symbols in an IDE.
 The OpenM++ compiler uses a model's labels to construct doxygen comments in generated C++ code,
-which are used by the IDE to display contextual pop-ups for symbols in the model C++ code,
+which can be used by an IDE to display contextual pop-ups for symbols in the model's C++ code,
 as described 
 [below](Model-Documentation#doxygen-brief-descriptions-for-model-symbols).
 
@@ -74,6 +76,10 @@ See the subtopic
 [identifying missing symbol documentation](#identifying-missing-symbol-documentation)
 in this topic for functionality to help identify missing labels or translations.
 This can be helpful when publishing a model for external users.
+
+A symbol label can also be used in the authored component of model documentation 
+if it uses `GetLabel`, as described 
+[here](authored-model-documentation#writing-content-using-getlabel).
 
 [[back to symbol labels]](#symbol-labels)  
 [[back to symbol documentation in model code]](#symbol-documentation-in-model-code).  
@@ -329,8 +335,9 @@ A label supplied
 #### Symbol notes
 
 A model symbol can have an associated descriptive _note_.
-The note for a published symbol can be viewed in the UI in context by clicking the information icon. 
-A symbol note can also be incorporated into 
+The note for a published symbol such as a parameter, table, or classification 
+can be viewed in the UI in context by clicking the information icon. 
+A symbol note may also be incorporated into 
 [Generated Model Documentation](Generated-Model-Documentation) 
 in the model's Symbol Reference.
 
@@ -339,10 +346,8 @@ or through a `.md` markdown file in the `doc` sub-directory of the model.
 
 Model notes are authored using markdown, 
 with some augmentations and limitations, 
-as described in the 
-[writing content](authored-model-documentation#writing-content) 
-subtopic of 
-[Authored model documentation](authored-model-documentation). 
+as described in 
+[writing content](authored-model-documentation#writing-content). 
 
 This section is organized into the following sub-sections:
 
@@ -413,7 +418,7 @@ for more information about note content and rendering.
 
 A note provided for the special symbol `model` will be displayed
 as introductory text in the model UI and in
-the model's [generated Symbol Reference](Generated-Model-Documentation).
+the model's generated [Symbol Reference](Generated-Model-Documentation).
 
 For example, the `Info.mpp` module in the `OzProj` model provides the following note for the `model` symbol:
 
@@ -429,7 +434,7 @@ For example, the `Info.mpp` module in the `OzProj` model provides the following 
 */
 ``` 
 
-Clicking the information icon for the `OzProj` model in the UI will display a pop-up like
+Clicking the information icon for the `OzProj` model in the UI displays a pop-up like
 
 ![Model Information for OzProj](./images/model_development/symbol_labels_and_notes_2_2024-02-25.png "model information for OzProj")
 
