@@ -15,8 +15,8 @@ This topic describes how to author, build and access model documentation.
 * [Introduction and outline](#introduction-and-outline) 
 * [Target audiences](#target-audiences) Use cases for model documentation: end users, model developers, content developers
 * [The two documentation components](#the-two-documentation-components) Autonomous authored documentation and the generated Symbol Reference
-* [Building documentation](#building-documentation) How to build model documentation and control its content
-* [Accessing documentation](#accessing-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
+* [Building model documentation](#building-model-documentation) How to build model documentation and control its content
+* [Accessing model documentation](#accessing-model-documentation) Through the user interface, OpenM++ utilities, or a stand-alone file
 * [Sources of documentation](#sources-of-documentation) Where documentation comes from
 * [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
 
@@ -93,10 +93,10 @@ Model documentation consists of two components which can work synergistically:
 
 [[back to topic contents]](#topic-contents)
 
-### Building documentation
+### Building model documentation
 
 By default, model documentation is built as an intrinsic step in the model build. 
-Building model documentation for a large model can take noticeable time,
+Building model documentation for a large model can take a noticeable amount of time,
 so a model developer might want to turn it off to speed development cycles,
 and turn it back on from time to time to refresh the Developer Edition of the Symbol Reference for their own use,
 or to build a final User Edition version of model documentation for a model release.
@@ -110,33 +110,33 @@ In development environments using `make`, setting the `MODEL_DOC_DISABLE` variab
 The most recently built version of model documentation will continue to be available from the model UI,
 even after the model is rebuilt. 
 If model documentation is disabled in the build, 
-it may not reflect the model code, or context-sensitive help displayed in the UI.
+its content may not reflect the model code, 
+and it may differ from context-sensitive help displayed in the UI.
 
 [Symbol labels and notes](Symbol-Labels-and-Notes) 
 for symbols exposed to the user through the UI are always published,
 independent of build settings for model documentation. 
-The model UI uses those labels and notes to display up-to-date context-specific information on parameters, tables, attributes, and enumerations used by them.
+The model UI uses those labels and notes to display up-to-date context-specific information on exposed parameters, tables, attributes, and for any enumerations used by those exposed symbols.
 
 Which of the two 
 [documentation components](#documentation-components) 
-are built can be controlled using the following options in model code, e.g. in the model code module `code/ompp_options.ompp`:
+are built and assembled into the final model documentation can be controlled using the following options in model code, e.g. in the model code module `code/ompp_options.ompp`:
 
 ```code
 options authored_documentation = on;
 options generated_documentation = on;
 ```
 
-By default, both options are `on`.
-
+By default, both options are `on`. 
 If a model has no autonomous authored content,
-model documentation consists of just the generated Symbol Reference component.
+by default model documentation consists of just the generated Symbol Reference component.
 
 The content of the generated Symbol Reference, including the choice of User Edition or Developer Edition, can be controlled through options in model code, as described in 
 [customizing the Symbol Reference](Generated-Model-Documentation#customizing-the-symbol-reference).
 
 [[back to topic contents]](#topic-contents)
 
-### Accessing documentation
+### Accessing model documentation
 
 For each model language, the two 
 [components of model documentation](#documentation-components) 
