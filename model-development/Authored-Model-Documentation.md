@@ -41,7 +41,7 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
 * [Topic walk-through #1: RiskPaths Home](#topic-walk-through-1-riskpaths-home)
   - [home topic](#walk-through-1-home-topic)
   - [external link](#walk-through-1-external-link)
-  - [heading](#walk-through-1-link-to-symbol-reference)
+  - [heading](#walk-through-1-heading-and-link-to-symbol-reference)
   - [link to Symbol Reference](#walk-through-1-heading-and-link-to-symbol-reference)
   - [block indent](#walk-through-1-link-to-navigation-aids)
   - [link to navigation aids](#walk-through-1-link-to-navigation-aids)
@@ -73,10 +73,14 @@ the browser should look like:
 This topic is the Home topic of the model documentation of `RiskPaths`, 
 which is the topic displayed when a user clicks the 'book' icon in the model selection page or on the title bar at the top of the UI.
 The content file for the Home topic in the model `doc` directory must be named `Home` to be recognized as such. 
-For `RiskPaths`, the file is `RiskPaths/doc/Home.EN.md`. 
+For `RiskPaths`, the English-language file is `RiskPaths/doc/Home.EN.md`. 
 The language code in the filename is required, as is the `.md` markdown filename extension.
 
-#### Walk-through #1: External link
+[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
+##### Walk-through #1: External link
 
 The first paragraph contains three external links. 
 The third renders as `OpenM++ wiki documentation` with hyperlink highlighting and mouse-over behaviour.
@@ -91,7 +95,7 @@ uses RiskPaths extensively in examples.
 The text in brackets is displayed as the link, 
 and the target of the link follows immediately after in parentheses.
 
-#### Walk-through #1: Link to Symbol Reference
+##### Walk-through #1: Heading and link to Symbol Reference
 
 Immediately below the first paragraph is the heading `Symbol Reference`, 
 which is not only a heading but also an internal link to a topic elsewhere in the `RiskPaths` model documentation.
@@ -113,7 +117,7 @@ It's generally a good idea to include a link to the Symbol Reference
 in the Home page of autonomous authored documentation 
 so that it's only one click away for users.
 
-#### Walk-through #1: Link to navigation aids
+##### Walk-through #1: Link to navigation aids
 
 The immediately following paragraph starting with `Cross-referenced information...` is block-indented with respect to the `Symbol Reference` heading, using a leading `>` character.
 Here's the associated markdown:
@@ -130,7 +134,7 @@ and
 That extract illustrates internal links to the three main navigation aids in the Symbol Reference. 
 Those links were included to make Symbol Reference navigation aids only one click away for a returning user.
 
-#### Walk-through #1: Link to authored topic
+##### Walk-through #1: Link to authored topic
 
 Moving down the page, the next heading `Introduction` is an internal link to a different topic in the autonomous authored documentation.
 Here's the associated markdown source, 
@@ -149,7 +153,7 @@ The [next screenshot](#walk-through-introduction) shows that topic.
 
 Two other headings `Model Substance` and `Model Implementation` follow to serve as a clickable table of contents to the authored `RiskPaths` documentation.
 
-#### Walk-through #1: Link to downloadable content
+##### Walk-through #1: Link to downloadable content
 
 Towards the bottom of the page is a section `Additional Resources', whose markdown source is:
 
@@ -174,7 +178,7 @@ For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded 
 `[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
 This can be a convenient way to make stand-alone `.pdf` documents available for download from the model UI, without staging the file on a web site.
 
-#### Walk-through #1: Links for navigation
+##### Walk-through #1: Links for navigation
 
 At the bottom of the page is a single link to move to the next authored topic.
 The markdown source is:
