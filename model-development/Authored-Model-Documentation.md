@@ -41,13 +41,13 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
 * [Topic walk-through #1: RiskPaths Home](#topic-walk-through-1-riskpaths-home)
   - [home topic](#walk-through-1-home-topic)
   - [external link](#walk-through-1-external-link)
-  - heading
-  - link to Symbol Reference
-  - block indent
-  - link to navigation aid
-  - link to authored topic
-  - link to downloadable content
-  - link to navigation controls
+  - [heading](#walk-through-1-link-to-symbol-reference)
+  - [link to Symbol Reference](#walk-through-1-heading-and-link-to-symbol-reference)
+  - [block indent](#walk-through-1-link-to-navigation-aids)
+  - [link to navigation aids](#walk-through-1-link-to-navigation-aids)
+  - [link to authored topic](#walk-through-1-link-to-authored-topic)
+  - [link to downloadable content](#walk-through-1-link-to-downloadable-content)
+  - [links for navigation](#walk-through-1-links-for-navigation)
 * [Walk-through: Introduction](#walk-through-introduction)
   - internal link - navigation controls (Home, Next)
 * [Walk-through: General Description (top)](#walk-through-general-description-top)
@@ -76,7 +76,7 @@ The content file for the Home topic in the model `doc` directory must be named `
 For `RiskPaths`, the file is `RiskPaths/doc/Home.EN.md`. 
 The language code in the filename is required, as is the `.md` markdown filename extension.
 
-#### Topic walk-through #1: External link
+#### Walk-through #1: External link
 
 The first paragraph contains three external links. 
 The third renders as `OpenM++ wiki documentation` with hyperlink highlighting and mouse-over behaviour.
@@ -90,6 +90,8 @@ uses RiskPaths extensively in examples.
 
 The text in brackets is displayed as the link, 
 and the target of the link follows immediately after in parentheses.
+
+#### Walk-through #1: Link to Symbol Reference
 
 Immediately below the first paragraph is the heading `Symbol Reference`, 
 which is not only a heading but also an internal link to a topic elsewhere in the `RiskPaths` model documentation.
@@ -111,6 +113,8 @@ It's generally a good idea to include a link to the Symbol Reference
 in the Home page of autonomous authored documentation 
 so that it's only one click away for users.
 
+#### Walk-through #1: Link to navigation aids
+
 The immediately following paragraph starting with `Cross-referenced information...` is block-indented with respect to the `Symbol Reference` heading, using a leading `>` character.
 Here's the associated markdown:
 
@@ -125,6 +129,8 @@ and
 
 That extract illustrates internal links to the three main navigation aids in the Symbol Reference. 
 Those links were included to make Symbol Reference navigation aids only one click away for a returning user.
+
+#### Walk-through #1: Link to authored topic
 
 Moving down the page, the next heading `Introduction` is an internal link to a different topic in the autonomous authored documentation.
 Here's the associated markdown source, 
@@ -142,6 +148,8 @@ which the OpenM++ compiler recognized as the English-language markdown content f
 The [next screenshot](#walk-through-introduction) shows that topic.
 
 Two other headings `Model Substance` and `Model Implementation` follow to serve as a clickable table of contents to the authored `RiskPaths` documentation.
+
+#### Walk-through #1: Link to downloadable content
 
 Towards the bottom of the page is a section `Additional Resources', whose markdown source is:
 
@@ -165,6 +173,18 @@ They were copied during documentation build to a location suitable for subsequen
 For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded by a model user by clicking on the link 
 `[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
 This can be a convenient way to make stand-alone `.pdf` documents available for download from the model UI, without staging the file on a web site.
+
+#### Walk-through #1: Links for navigation
+
+At the bottom of the page is a single link to move to the next authored topic.
+The markdown source is:
+```md
+[[Next >>](#001-Introduction)]
+```
+
+The style chosen was to enclose these navigation links in brackets, 
+so the entire link is enclosed. 
+The next topic in `RiskPaths` authored documentation is `Introduction`, whose screenshot is below.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
