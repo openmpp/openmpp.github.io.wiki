@@ -68,7 +68,7 @@ the browser should look like:
 ![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
 
 
-##### Walk-through #1 - home topic
+##### Walk-through #1: home topic
 
 This topic is the Home topic of the model documentation of `RiskPaths`, 
 which is the topic displayed when a user clicks the 'book' icon in the model selection page or on the title bar at the top of the UI.
