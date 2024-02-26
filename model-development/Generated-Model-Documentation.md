@@ -34,6 +34,14 @@ for all human languages declared in the model.
 
 ### Symbol Reference - User Edition
 
+The User Edition of the Symbol Reference is best understood by exploring it interactively. 
+To do so, open the `RiskPaths` project, turn off Developer Edition by commenting the following 2 lines in `RiskPaths/code/ompp_options.ompp`, rebuild, run, and click the 'book' icon.
+
+```cpp
+//options symref_developer_edition = on;       // Comment this line for production models.
+//options symref_unpublished_symbols = on;     // Comment this line for production models.
+```
+
 By default, a model's Symbol Reference documents only symbols which are exposed to users. 
 Labels and notes for model symbols which are not available to users when the model is run are not published, and are not present in the Symbol Reference.
 This includes parameters and tables suppressed from the model at build time
@@ -59,6 +67,9 @@ attribute    | incomplete
 
 ### Symbol Reference - Developer Edition
 
+The Developer Edition of the Symbol Reference is best understood by exploring it interactively. 
+To do so, open the `RiskPaths` project, build, run, and click the 'book' icon.
+
 The Developer Edition version of the Symbol Reference is activated by including the following option statement in model code, for example in the model code module `code/ompp_options.ompp`:
 
 ```cpp
@@ -71,7 +82,7 @@ The Developer Edition of the Symbol Reference includes all content in the User E
 * For each symbol topic, the summary line includes the module in which the symbol was declared.
 * For each symbol topic, three cross-reference tables listing entity functions, global functions, and identity attributes which use the symbol.
 
-The Developer Edition of the Symbol Reference does not include unpublished parameters, tables, and enumerations, i.e. those which are not exposed to users.
+The Developer Edition of the Symbol Reference does not, by default, include unpublished parameters, tables, and enumerations, i.e. those which are not exposed to users.
 To include them, add the following option statement to model code:
 
 ```cpp
