@@ -13,7 +13,7 @@
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Annotated walk-through](#annotated-walk---through) 
+* [Annotated walk-through](#annotated-walk-through) 
 * [Organizing content](#organizing-content) 
 * [Writing content](#writing-content) 
 
@@ -34,7 +34,7 @@ Autonomous authored model documentation is best understood by exploring it inter
 To do so, open the `RiskPaths` project, build, run, and click the 'book' icon. 
 The browser should look like the following:
 
-![RiskPaths Home](./images/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
+![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
 
 
 ### Organizing content
