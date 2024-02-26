@@ -39,7 +39,7 @@ This subtopic has the following sections:
 * [Walk-through: Introduction](#walk-through-introduction)
 * [Walk-through: General Description (top)](#walk-through-general-description-top)
 * [Walk-through: General Description (bottom)](#walk-through-general-description-bottom)
-* [Walk-through: First pregnancy](#walk-through-general-first-pregnancy)
+* [Walk-through: First pregnancy](#walk-through-first-pregnancy)
 
 #### Walk-through: Home topic
 
