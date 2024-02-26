@@ -27,18 +27,33 @@ There are two versions of the Symbol Reference,
 one targeted to model users and one to model developers.
 Both versions can be customized using `options` statements to include or remove specific portions.
 
-Independent of the Symbol Reference, labels and notes for all symbols accessible from the model UI are published to the database,
+Independent of the Symbol Reference, labels and notes for all symbols exposed to the model UI are published to the database,
 for all human languages declared in the model.
 
 [[back to topic contents]](#topic-contents)
 
 ### Symbol Reference - User Edition
 
-By default, a model's Symbol Reference documents only symbols which are exposed to end users. 
-Labels and notes for model symbols which are not available to the end user when the model is run are not published. 
+By default, a model's Symbol Reference documents only symbols which are exposed to users. 
+Labels and notes for model symbols which are not available to users when the model is run are not published, and are not present in the Symbol Reference.
 This includes parameters and tables suppressed from the model at build time
 and associated classifications, ranges, and partitions not used by other published symbols. 
-Information on attributes is published only if the model was built with microdata output enabled. 
+Information on attributes is published only if the model was built with microdata output enabled,
+i.e. mode code contains the statement
+
+```cpp
+options microdata_output = on;
+```
+
+Status of symbol topics in the User Edition of the Symbol Reference:
+
+Symbol kind  | Status
+-------------|--------------------------------
+parameter    | Complete
+table        | Complete
+enumeration  | Complete
+attribute    | incomplete
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -50,12 +65,18 @@ The Developer Edition version of the Symbol Reference is activated by including 
 options symref_developer_edition = on;       // Comment this line for production models.
 ```
 
-The Developer Edition of the SYmbol Reference includes all content in the User Edition as well as
-* An alphabetic list of model source code modules in the Navigation Aids table in the main topic.
+The Developer Edition of the Symbol Reference includes all content in the User Edition as well as
+* A topic for each model code module, with a table listing all symbols declared in the module.
+* An alphabetic list of model code modules in the Navigation Aids table in the main topic.
 * For each symbol topic, the summary line includes the module in which the symbol was declared.
-* For each symbol topic, cross-reference tables listing all entity functions, global functions, and identity attributes which use the symbol.
-* A topic for each model source module, with a table listing all symbols declared in the module.
+* For each symbol topic, three cross-reference tables listing entity functions, global functions, and identity attributes which use the symbol.
 
+The Developer Edition of the Symbol Reference does not include unpublished parameters, tables, and enumerations, i.e. those which are not exposed to users.
+To include them, add the following option statement to model code:
+
+```cpp
+options symref_unpublished_symbols = on;       // Comment this line for production models.
+```
 
 [[back to topic contents]](#topic-contents)
 
