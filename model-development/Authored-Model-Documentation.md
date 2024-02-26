@@ -36,10 +36,21 @@ To do so, open the `RiskPaths` project, build, run, and click the 'book' icon.
 This subtopic has the following sections:
 
 * [Walk-through: Home topic](#walk-through-home-topic)
+  - external link
+  - internal link - Symbol Reference
+  - internal link - Symbol Reference navigation aid
+  - block indent
+  - internal link - Authored topic
+  - downloadable content
+  - internal link - navigation controls (Next)
 * [Walk-through: Introduction](#walk-through-introduction)
+  - internal link - navigation controls (Home, Next)
 * [Walk-through: General Description (top)](#walk-through-general-description-top)
+  - bulleted list
 * [Walk-through: General Description (bottom)](#walk-through-general-description-bottom)
+  - internal link - navigation controls (Home, Prev, Next)
 * [Walk-through: First pregnancy](#walk-through-first-pregnancy)
+  - table
 
 #### Walk-through: Home topic
 
