@@ -40,7 +40,7 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
 
 * [Topic walk-through #1: RiskPaths Home](#topic-walk-through-1-riskpaths-home)
   - [home topic](#walk-through-1-home-topic)
-  - external link
+  - [external link](#walk-through-1-external-link)
   - heading
   - link to Symbol Reference
   - block indent
@@ -75,6 +75,8 @@ which is the topic displayed when a user clicks the 'book' icon in the model sel
 The content file for the Home topic in the model `doc` directory must be named `Home` to be recognized as such. 
 For `RiskPaths`, the file is `RiskPaths/doc/Home.EN.md`. 
 The language code in the filename is required, as is the `.md` markdown filename extension.
+
+#### Topic walk-through #1: External link
 
 The first paragraph contains three external links. 
 The third renders as `OpenM++ wiki documentation` with hyperlink highlighting and mouse-over behaviour.
