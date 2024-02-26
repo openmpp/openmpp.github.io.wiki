@@ -21,10 +21,9 @@
 
 Autonomous authored model documentation is one of the two components of model documentation, 
 the other being the generated [Symbol Reference](Generated-Model-Documentation). 
-It is an optional component, and becomes active when associated content files are present in the model `doc` sub-directory. 
+It is an optional component, and becomes active when appropriately-named content files are present in the model `doc` sub-directory. 
 
 Examples use the `RiskPaths` model which is included in OpenM++ distributions.
-
 
 [[back to topic contents]](#topic-contents)
 
@@ -33,10 +32,16 @@ Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 Autonomous authored model documentation is best understood by exploring it interactively. 
 To do so, open the `RiskPaths` project, build, run, and click the 'book' icon. 
 
-This subtopic has the following sections:
+This subtopic walks through the autonomous authored documentation of `RiskPaths`, topic by topic, using a series of screenshots. 
+After each screenshot selected features are explained using the associated content files in the `RiskPaths/doc` sub-directory.
+
+The annotated walk-through contains the following sections. 
+The aspects discussed in the annotation of each RiskPaths topic are listed after each topic.
 
 * [Walk-through: Home topic](#walk-through-home-topic)
+  - model documentation home topic
   - external link
+  - heading
   - internal link - Symbol Reference
   - internal link - Symbol Reference navigation aid
   - block indent
@@ -56,11 +61,53 @@ This subtopic has the following sections:
 
 #### Walk-through: Home topic
 
-The browser should look like the following:
+After opening the `RiskPaths` UI and clisking the 'book' icon, 
+or opening the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` directly,
+the browser should be similar to the following screenshot:
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
 
-content to follow.
+This topic is the Home topic of the model documentation of `RiskPaths`, 
+which is the topic displayed when a user clicks the 'book' icon in the model selection page or on the title bar at the top of the UI.
+The content file for the Home topic must be named `Home` to be recognized as such. 
+For `RiskPaths`, the file is `RiskPaths/doc/Home.EN.md`. 
+The language code in the filename is required, as is the `.md` markdown filename extension.
+
+The first paragraph contains three external links. 
+The third renders as `OpenM++ wiki documentation` with hyperlink highlighting and mouse-over behaviour.
+Here's the associated markdown source extracted from `RiskPaths/doc/Home.EN.md`:
+
+```md
+The 
+[OpenM++ wiki documentation](https://github.com/openmpp/openmpp.github.io/wiki) 
+uses RiskPaths extensively in examples.
+```
+
+The text in brackets is displayed as the link, 
+and the target of the link follows immediately after in parentheses.
+
+Immediately below that paragraph is the heading `Symbol Reference`, 
+which is not only a heading but also an internal link to a topic in the model documentation.
+
+Here's the associated source in `RiskPaths/doc/Home.EN.md`:
+
+```md
+#### [Symbol Reference](#symbol-reference)
+```
+
+The 4 leading `#` characters indicate a level-4 heading. 
+The internal link which follows displays as `Symbol Reference`, 
+followed by the target of the link in parentheses.
+Note that the target of the internal link contains no protocol or path, and starts with the `#` character, 
+followed by the topic name. 
+The target of the internal link is the special topic `symbol-reference`, 
+which is the main page of the Symbol Reference for the model.
+It's generally a good idea to include a link to the Symbol Reference in the Home page 
+so that it's only one click away for users.
+
+
+
+
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
