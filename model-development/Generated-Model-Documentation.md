@@ -86,7 +86,7 @@ The following table lists all possible navigation aid topics in the Symbol Refer
 Navigation aid                   | Topic name                | Description and notes
 ---------------------------------|---------------------------|--------------
 Symbol Reference                 | `symbol-reference`        | The Symbol Reference main topic.
-Parameters in alphabetic order   | `parameters&#8209;alphabetic`   | 
+Parameters in alphabetic order   | `parameters&#x2011;alphabetic`   | 
 Parameter hierarchy              | `parameter-hierarchy`     | Present if the model has at least one parameter group.  Can contain a trailing 'Orphan parameters' group.
 Parameter Major Groups           | `parameter-major_groups`  | Present if parameter hierarchy present.
 Tables in alphabetic order       | `tables-alphabetic`       | 
