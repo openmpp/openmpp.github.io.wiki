@@ -16,6 +16,7 @@ the generated Symbol Reference.
 * [Symbol Reference - User Edition](#symbol-reference---user-edition)
 * [Symbol Reference - Developer Edition](#symbol-reference---developer-edition)
 * [Customizing the Symbol Reference](#customizing-the-symbol-reference)
+* [Navigation Aid Topics](#navigation-aid-topics)
 
 ### Introduction and outline
 
@@ -76,4 +77,32 @@ Option                           | Default | Effect if changed from default
 `symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics
 
 [[back to topic contents]](#topic-contents)
+
+
+### Navigation Aid Topics
+
+The following table lists all possible navigation aid topics in the Symbol Reference.
+
+Navigation aid                   | Topic name                | Description and notes
+---------------------------------|---------------------------|--------------
+Symbol Reference                 | `symbol-reference`        | The Symbol Reference main topic.
+Parameters in alphabetic order   | `parameters-alphabetic`   | 
+Parameter hierarchy              | `parameter-hierarchy`     | Present if the model has at least one parameter group.  Can contain a trailing 'Orphan parameters' group.
+Parameter Major Groups           | `parameter-major_groups`  | Present if parameter hierarchy present.
+Tables in alphabetic order       | `tables-alphabetic`       | 
+Table hierarchy                  | `table-hierarchy`         | Present if the model has at least one table group. Can contain a trailing 'Orphan tables' group.
+Table Major Groups               | `table-major-groups`      |  Present if table hierarchy present.
+Enumerations in alphabetic order | `enumerations-alphabetic` | 
+Modules in alphabetic order      | `modules-alphabetic`      | 
+
+Note that derived parameters published as tables group with tables in the navigation aid topics, not with parameters.
+
+
+
+
+
+
+[[back to topic contents]](#topic-contents)
+
+
 
