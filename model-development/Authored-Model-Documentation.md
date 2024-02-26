@@ -133,7 +133,7 @@ The topic name is `001-Introduction`.
 That internal topic name was created when the OpenM++ compiler processed documentation files in the `RiskPaths/doc` directory. 
 The `doc` directory contained the file `001-Introduction.EN.md`. 
 That file has the extension `.EN.md`, 
-which the OpenM++ compiler recognized as the markdown content for an internal topic to be named `001-Introduction`.
+which the OpenM++ compiler recognized as the English-language markdown content for an internal topic to be named `001-Introduction`.
 The [next screenshot](#walk-through-introduction) shows that topic.
 
 Two other headings `Model Substance` and `Model Implementation` follow to serve as a clickable table of contents to the authored `RiskPaths` documentation.
@@ -153,8 +153,12 @@ Towards the bottom of the page is a section `Additional Resources', whose markdo
 This documentation is based on extracts from chapters 3 and 4.
 ```
 
-
-
+Notice that the target of the 4 links have no protocol or path, 
+and *do not* start with the `#` character. 
+These are copies of `.pdf` files in the `RiskPaths/doc` directory which were copied during documentation build to a location from which they can be downloaded by a model user. 
+For example, the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded by a model user by clicking on the link 
+`[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
+This can be a convenient way to make stand-alone `.pdf` documents available for download without setting up a special web site to do so.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
