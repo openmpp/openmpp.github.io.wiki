@@ -95,6 +95,10 @@ uses RiskPaths extensively in examples.
 The text in brackets is displayed as the link, 
 and the target of the link follows immediately after in parentheses.
 
+[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
 ##### Walk-through #1: Heading and link to Symbol Reference
 
 Immediately below the first paragraph is the heading `Symbol Reference`, 
@@ -117,6 +121,10 @@ It's generally a good idea to include a link to the Symbol Reference
 in the Home page of autonomous authored documentation 
 so that it's only one click away for users.
 
+[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
 ##### Walk-through #1: Link to navigation aids
 
 The immediately following paragraph starting with `Cross-referenced information...` is block-indented with respect to the `Symbol Reference` heading, using a leading `>` character.
@@ -133,6 +141,10 @@ and
 
 That extract illustrates internal links to the three main navigation aids in the Symbol Reference. 
 Those links were included to make Symbol Reference navigation aids only one click away for a returning user.
+
+[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
 
 ##### Walk-through #1: Link to authored topic
 
@@ -152,6 +164,10 @@ which the OpenM++ compiler recognized as the English-language markdown content f
 The [next screenshot](#walk-through-introduction) shows that topic.
 
 Two other headings `Model Substance` and `Model Implementation` follow to serve as a clickable table of contents to the authored `RiskPaths` documentation.
+
+[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
 
 ##### Walk-through #1: Link to downloadable content
 
@@ -178,6 +194,10 @@ For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded 
 `[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
 This can be a convenient way to make stand-alone `.pdf` documents available for download from the model UI, without staging the file on a web site.
 
+[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
 ##### Walk-through #1: Links for navigation
 
 At the bottom of the page is a single link to move to the next authored topic.
@@ -186,10 +206,12 @@ The markdown source is:
 [[Next >>](#001-Introduction)]
 ```
 
-The style chosen was to enclose these navigation links in brackets, 
-so the entire link is enclosed. 
-The next topic in `RiskPaths` authored documentation is `Introduction`, whose screenshot is below.
+The page navigation links are displayed with enclosing brackets as a visual aid, 
+so the entire link is enclosed in brackets in the mardown source. 
+The next authored topic in `RiskPaths` is `Introduction`, 
+whose screenshot is below.
 
+[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
