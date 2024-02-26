@@ -31,6 +31,7 @@ Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 Autonomous authored model documentation is best understood by exploring it interactively. 
 To do so, open the `RiskPaths` project, build, run, and click the 'book' icon. 
+Or, open the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` directly after building `RiskPaths`.
 
 This subtopic walks through the autonomous authored documentation of `RiskPaths`, topic by topic, using a series of screenshots. 
 After each screenshot selected features are explained using the associated content files in the `RiskPaths/doc` sub-directory.
@@ -61,9 +62,16 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
 
 #### Topic walk-through #1: RiskPaths Home
 
-After opening the `RiskPaths` UI and clicking the 'book' icon, 
-or opening the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` directly,
-the browser should look like:
+Features discussed:
+  - [home topic](#walk-through-1-home-topic)
+  - [external link](#walk-through-1-external-link)
+  - [heading](#walk-through-1-heading-and-link-to-symbol-reference)
+  - [link to Symbol Reference](#walk-through-1-heading-and-link-to-symbol-reference)
+  - [block indent](#walk-through-1-link-to-navigation-aids)
+  - [link to navigation aids](#walk-through-1-link-to-navigation-aids)
+  - [link to authored topic](#walk-through-1-link-to-authored-topic)
+  - [link to downloadable content](#walk-through-1-link-to-downloadable-content)
+  - [links for navigation](#walk-through-1-links-for-navigation)
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
 
