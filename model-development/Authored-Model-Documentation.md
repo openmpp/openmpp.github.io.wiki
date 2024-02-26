@@ -52,21 +52,41 @@ content to follow.
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
+#### Walk-through: Introduction
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_2_2024-02-26.png "RiskPaths Home")
 
 content to follow.
 
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
+#### Walk-through: General Description (top)
+
 ![RiskPaths Home](./images/model_development/authored-model-documentation_3_2024-02-26.png "RiskPaths Home")
 
 content to follow.
+
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
+#### Walk-through: General Description (bottom)
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_4_2024-02-26.png "RiskPaths Home")
 
 content to follow.
 
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
+#### Walk-through: First pregnancy
+
 ![RiskPaths Home](./images/model_development/authored-model-documentation_5_2024-02-26.png "RiskPaths Home")
 
+content to follow.
+
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
 
 ### Organizing content
 
