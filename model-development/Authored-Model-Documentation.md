@@ -43,8 +43,8 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
   - external link
   - heading
   - internal link - Symbol Reference
-  - internal link - Symbol Reference navigation aid
   - block indent
+  - internal link - Symbol Reference navigation aid
   - internal link - Authored topic
   - downloadable content
   - internal link - navigation controls (Next)
@@ -63,19 +63,19 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
 
 After opening the `RiskPaths` UI and clisking the 'book' icon, 
 or opening the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` directly,
-the browser should be similar to the following screenshot:
+the browser should display something like:
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
 
 This topic is the Home topic of the model documentation of `RiskPaths`, 
 which is the topic displayed when a user clicks the 'book' icon in the model selection page or on the title bar at the top of the UI.
-The content file for the Home topic must be named `Home` to be recognized as such. 
+The content file for the Home topic in the model `doc` directory must be named `Home` to be recognized as such. 
 For `RiskPaths`, the file is `RiskPaths/doc/Home.EN.md`. 
 The language code in the filename is required, as is the `.md` markdown filename extension.
 
 The first paragraph contains three external links. 
 The third renders as `OpenM++ wiki documentation` with hyperlink highlighting and mouse-over behaviour.
-Here's the associated markdown source extracted from `RiskPaths/doc/Home.EN.md`:
+Here's the associated markdown source from `RiskPaths/doc/Home.EN.md`:
 
 ```md
 The 
@@ -86,8 +86,8 @@ uses RiskPaths extensively in examples.
 The text in brackets is displayed as the link, 
 and the target of the link follows immediately after in parentheses.
 
-Immediately below that paragraph is the heading `Symbol Reference`, 
-which is not only a heading but also an internal link to a topic in the model documentation.
+Immediately below the first paragraph is the heading `Symbol Reference`, 
+which is not only a heading but also an internal link to a topic elsewhere in the `RiskPaths` model documentation.
 
 Here's the associated source in `RiskPaths/doc/Home.EN.md`:
 
@@ -102,9 +102,56 @@ Note that the target of the internal link contains no protocol or path, and star
 followed by the topic name. 
 The target of the internal link is the special topic `symbol-reference`, 
 which is the main page of the Symbol Reference for the model.
-It's generally a good idea to include a link to the Symbol Reference in the Home page 
+It's generally a good idea to include a link to the Symbol Reference 
+in the Home page of autonomous authored documentation 
 so that it's only one click away for users.
 
+The immediately following paragraph starting with `Cross-referenced information...` is block-indented with respect to the `Symbol Reference` heading, using a leading `>` character.
+Here's the associated markdown:
+
+```md
+#### [Symbol Reference](#symbol-reference)
+> Cross-referenced information about the symbols of Riskpaths, including its 
+[parameters](#parameter-hierarchy), 
+[tables](#table-hierarchy), 
+and 
+[enumerations](#enumerations-alphabetic).
+```
+
+That extract illustrates internal links to the three main navigation aids in the Symbol Reference. 
+Those links were included to make Symbol Reference navigation aids only one click away for a returning user.
+
+Moving down the page, the next heading `Introduction` is an internal link to a different topic in the autonomous authored documentation.
+Here's the associated markdown source, 
+again from `RiskPaths/doc/Home.EN.md`:
+
+```md
+#### [Introduction](#001-Introduction)
+```
+
+The topic name is `001-Introduction`. 
+That internal topic name was created when the OpenM++ compiler processed documentation files in the `RiskPaths/doc` directory. 
+The `doc` directory contained the file `001-Introduction.EN.md`. 
+That file has the extension `.EN.md`, 
+which the OpenM++ compiler recognized as the markdown content for an internal topic to be named `001-Introduction`.
+The [next screenshot](#walk-through-introduction) shows that topic.
+
+Two other headings `Model Substance` and `Model Implementation` follow to serve as a clickable table of contents to the authored `RiskPaths` documentation.
+
+Towards the bottom of the page is a section `Additional Resources', whose markdown source is:
+
+```md
+#### Additional resources
+
+> A discussion of microsimulation by the author of RiskPaths, Martin Spielauer, c. 2008, in PDF format:
+
+* [Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)
+* [Chapter 2: Microsimulation Approaches](chap2-eng.pdf)
+* [Chapter 3: Exploring the Model RiskPaths](chap3-eng.pdf)
+* [Chapter 4: RiskPaths from the Model Developer's View](chap4-eng.pdf)
+
+This documentation is based on extracts from chapters 3 and 4.
+```
 
 
 
