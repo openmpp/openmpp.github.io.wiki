@@ -155,10 +155,11 @@ This documentation is based on extracts from chapters 3 and 4.
 
 Notice that the target of the 4 links have no protocol or path, 
 and *do not* start with the `#` character. 
-These are copies of `.pdf` files in the `RiskPaths/doc` directory which were copied during documentation build to a location from which they can be downloaded by a model user. 
-For example, the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded by a model user by clicking on the link 
+These links are to downloadable copies of `.pdf` files whose originals are located in the `RiskPaths/doc` directory. 
+They were copied during documentation build to a location suitable for download by a model user. 
+For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded by a model user by clicking on the link 
 `[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
-This can be a convenient way to make stand-alone `.pdf` documents available for download without setting up a special web site to do so.
+This can be a convenient way to make stand-alone `.pdf` documents available for download without setting up a special web site.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
