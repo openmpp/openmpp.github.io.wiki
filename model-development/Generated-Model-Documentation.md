@@ -34,7 +34,7 @@ for all human languages declared in the model.
 
 ### Symbol Reference - User Edition
 
-By default, a model's Symbol Reference documents only symbols which are visible to end users. 
+By default, a model's Symbol Reference documents only symbols which are exposed to end users. 
 Labels and notes for model symbols which are not available to the end user when the model is run are not published. 
 This includes parameters and tables suppressed from the model at build time
 and associated classifications, ranges, and partitions not used by other published symbols. 
@@ -44,7 +44,18 @@ Information on attributes is published only if the model was built with microdat
 
 ### Symbol Reference - Developer Edition
 
-Content to follow.
+The Developer Edition version of the Symbol Reference is activated by including the following option statement in model code, for example in the model code module `code/ompp_options.ompp`:
+
+```cpp
+options symref_developer_edition = on;       // Comment this line for production models.
+```
+
+The Developer Edition of the SYmbol Reference includes all content in the User Edition as well as
+* An alphabetic list of model source code modules in the Navigation Aids table in the main topic.
+* For each symbol topic, the summary line includes the module in which the symbol was declared.
+* For each symbol topic, cross-reference tables listing all entity functions, global functions, and identity attributes which use the symbol.
+* A topic for each model source module, with a table listing all symbols declared in the module.
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -54,27 +65,27 @@ The following table lists options which customize the content of the Symbol Refe
 
 Option                           | Default | Effect if changed from default
 ---------------------------------|-------|---------------------------------
-`symref_developer_edition`       | `off` | Turns on symbols not exposed to users and appends "(Developer Edition)" to title
+`symref_developer_edition`       | `off` | Turns on symbols not exposed to users and appends "(Developer Edition)" to title in main topic.
 `symref_unpublished_symbols`     | `off` | Turns on unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` statements in model code.
-`symref_main_topic`              | `on`  | Turns off the main topic including navigation aid links
-`symref_model_symbol`            | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model
-`symref_parameters_alphabetic`   | `on`  | Turns off the parameters alphabetic list topic
-`symref_parameter_major_groups`  | `on`  | Turns off the parameter major group topic
+`symref_main_topic`              | `on`  | Turns off the main topic including navigation aid table.
+`symref_model_symbol`            | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model.
+`symref_parameters_alphabetic`   | `on`  | Turns off the parameters alphabetic list topic.
+`symref_parameter_major_groups`  | `on`  | Turns off the parameter major groups topic.
 `symref_parameter_hierarchy`     | `on`  | Turns off the parameter hierarchy topic and parameter hierarchy breadcrumbs in individual parameter topics.
-`symref_topic_parameters`        | `on`  | Turns off individual parameter topics and parameter cross-reference sections in other topics
-`symref_tables_alphabetic`       | `on`  | Turns off the tables alphabetic list topic
-`symref_table_major_groups`      | `on`  | Turns off the table major group topic
+`symref_topic_parameters`        | `on`  | Turns off individual parameter topics and parameter cross-reference sections in other topics.
+`symref_tables_alphabetic`       | `on`  | Turns off the tables alphabetic list topic.
+`symref_table_major_groups`      | `on`  | Turns off the table major groups topic.
 `symref_table_hierarchy`         | `on`  | Turns off the table hierarchy topic and table hierarchy breadcrumbs in individual table topics.
-`symref_topic_tables`            | `on`  | Turns off individual table topics and table cross-reference sections in other topics
-`symref_enumerations_alphabetic` | `on`  | Turns off the enumerations alphabetic list topic
-`symref_topic_enumerations`      | `on`  | Turns off individual enumeration topics and enumeration cross-reference sections in other topics
-`symref_global_functions`        | `on`  | Turns off global function cross-reference sections in other topics
-`symref_entity_functions`        | `on`  | Turns off entity function cross-reference sections in other topics
-`symref_identity_attributes`     | `on`  | Turns off identity attribute cross-reference sections in other topics
-`symref_topic_modules`           | `on`  | Turns off module alphabetic list, module individual topics, and module cross-reference sections in other topics
+`symref_topic_tables`            | `on`  | Turns off individual table topics and table cross-reference sections in other topics.
+`symref_enumerations_alphabetic` | `on`  | Turns off the enumerations alphabetic list topic.
+`symref_topic_enumerations`      | `on`  | Turns off individual enumeration topics and enumeration cross-reference sections in other topics.
+`symref_global_functions`        | `on`  | Turns off global function cross-reference sections in other topics.
+`symref_entity_functions`        | `on`  | Turns off entity function cross-reference sections in other topics.
+`symref_identity_attributes`     | `on`  | Turns off identity attribute cross-reference sections in other topics.
+`symref_topic_modules`           | `on`  | Turns off module alphabetic list, module individual topics, and module cross-reference sections in other topics.
 `symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules (if modules are turned on).
-`symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics
-`symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics
+`symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics.
+`symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics.
 
 [[back to topic contents]](#topic-contents)
 
@@ -83,15 +94,15 @@ Option                           | Default | Effect if changed from default
 
 The following table lists all possible navigation aid topics in the Symbol Reference.
 
-Navigation aid                   | Topic name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                 | Description and notes
+Navigation aid                   | Topic name                | Description and notes
 ---------------------------------|---------------------------|--------------
 Symbol Reference                 | `symbol-reference`        | The Symbol Reference main topic.
 Parameters in alphabetic order   | `parameters-alphabetic`   | 
-Parameter hierarchy              | `parameter-hierarchy`     | Present if the model has at least one parameter group.  Can contain a trailing 'Orphan parameters' group.
-Parameter Major Groups           | `parameter-major_groups`  | Present if parameter hierarchy present.
+Parameter hierarchy              | `parameter-hierarchy`     | Present if the model has at least one published parameter group. May contain a trailing 'Orphan parameters' group.
+Parameter major groups           | `parameter-major_groups`  | Present if parameter hierarchy present.
 Tables in alphabetic order       | `tables-alphabetic`       | 
-Table hierarchy                  | `table-hierarchy`         | Present if the model has at least one table group. Can contain a trailing 'Orphan tables' group.
-Table Major Groups               | `table-major-groups`      |  Present if table hierarchy present.
+Table hierarchy                  | `table-hierarchy`         | Present if the model has at least one published table group. May contain a trailing 'Orphan tables' group.
+Table major groups               | `table-major-groups`      |  Present if table hierarchy present.
 Enumerations in alphabetic order | `enumerations-alphabetic` | 
 Modules in alphabetic order      | `modules-alphabetic`      | 
 
