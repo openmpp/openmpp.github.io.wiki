@@ -35,7 +35,8 @@ for all human languages declared in the model.
 ### Symbol Reference - User Edition
 
 The User Edition of the Symbol Reference is best understood by exploring it interactively. 
-To do so, open the `RiskPaths` project, turn off Developer Edition by commenting the following 2 lines in `RiskPaths/code/ompp_options.ompp`, rebuild, run, and click the 'book' icon.
+To do so, open the `RiskPaths` project, turn off Developer Edition by commenting the following 2 lines in `RiskPaths/code/ompp_options.ompp`, rebuild, run, and click the 'book' icon. 
+From the `RiskPaths Home` topic, click `Symbol Reference`.
 
 ```cpp
 //options symref_developer_edition = on;       // Comment this line for production models.
@@ -69,6 +70,7 @@ attribute    | incomplete
 
 The Developer Edition of the Symbol Reference is best understood by exploring it interactively. 
 To do so, open the `RiskPaths` project, build, run, and click the 'book' icon.
+From the `RiskPaths Home` topic, click `Symbol Reference`.
 
 The Developer Edition version of the Symbol Reference is activated by including the following option statement in model code, for example in the model code module `code/ompp_options.ompp`:
 
@@ -124,7 +126,7 @@ Option                           | Default | Effect if changed from default
 
 ### Navigation Aid Topics
 
-The following table lists all possible navigation aid topics in the Symbol Reference.
+The following table lists navigation aid topics in the Symbol Reference.
 
 Navigation aid                   | Topic name                | Description and notes
 ---------------------------------|---------------------------|--------------

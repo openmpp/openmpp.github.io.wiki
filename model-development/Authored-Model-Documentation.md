@@ -6,32 +6,45 @@
 
 #### Related topics
 * [Model Documentation](Model-Documentation): Home topic on model documentation
-* [Generated Model Documentation](Generated-Model-Documentation): The symbol reference component of model documentation
+* [Generated Model Documentation](Generated-Model-Documentation): The Symbol Reference component of model documentation
 * [Model Languages](Model-Languages): The human languages supported by a model
 * [Model Symbols](Model-Symbols): Symbols in model code and in the user interface
 * [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [authored topics](#authored-topics) 
-* [symbol reference topics](#symbol-reference-topics) 
-* [writing content](#writing-content) 
+* [Annotated walk-through](#annotated-walk---through) 
+* [Organizing content](#organizing-content) 
+* [Writing content](#writing-content) 
 
 ### Introduction and outline
 
+Autonomous authored model documentation is one of the two components of model documentation, 
+the other being the generated [Symbol Reference](Generated-Model-Documentation). 
+It is an optional component, and becomes active when associated content files are present in the model `doc` sub-directory. 
+
 Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
-[[back to topic contents]](#topic-contents)
-
-### Authored topics
-
-content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-### Symbol reference topics
+### Annotated walk-through
 
-content to follow.
+Autonomous authored model documentation is best understood by exploring it interactively. 
+To do so, open the `RiskPaths` project, build, run, and click the 'book' icon. 
+The browser should look like the following:
+
+![RiskPaths Home](./images/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
+
+
+### Organizing content
+
+The 
+
+A topic in autonomous authored documentation is a `.md` markdown file in the model's `doc` sub-directory (the topic name / link target is the stem of the filename of the corresponding `.md` markdown file). 
+If present, the `Home` authored document becomes the main (first) topic of model documentation. 
+Other autonomous authored topics follow in lexicographic order by topic name (same order as filename).
+
 
 [[back to topic contents]](#topic-contents)
 
