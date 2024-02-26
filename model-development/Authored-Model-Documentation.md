@@ -32,11 +32,26 @@ Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 Autonomous authored model documentation is best understood by exploring it interactively. 
 To do so, open the `RiskPaths` project, build, run, and click the 'book' icon. 
+
+This subtopic has the following sections:
+
+* [Walk-through: Home topic](#walk-through-home-topic)
+* [Walk-through: Introduction](#walk-through-introduction)
+* [Walk-through: General Description (top)](#walk-general-description-top)
+* [Walk-through: General Description (bottom)](#walk-general-description-bottom)
+* [Walk-through: First pregnancy](#walk-general-first-pregnancy)
+
+#### Walk-through: Home topic
+
 The browser should look like the following:
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
 
 content to follow.
+
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_2_2024-02-26.png "RiskPaths Home")
 
