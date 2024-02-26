@@ -83,7 +83,7 @@ Option                           | Default | Effect if changed from default
 
 The following table lists all possible navigation aid topics in the Symbol Reference.
 
-Navigation aid                   | Topic name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                | Description and notes
+Navigation aid                   | Topic name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                 | Description and notes
 ---------------------------------|---------------------------|--------------
 Symbol Reference                 | `symbol-reference`        | The Symbol Reference main topic.
 Parameters in alphabetic order   | `parameters-alphabetic`   | 
