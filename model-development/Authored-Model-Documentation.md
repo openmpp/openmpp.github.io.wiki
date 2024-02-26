@@ -51,6 +51,8 @@ This subtopic has the following sections:
   - internal link - navigation controls (Home, Prev, Next)
 * [Walk-through: First pregnancy](#walk-through-first-pregnancy)
   - table
+* [Walk-through: Acceuil : RiskPaths](#walk-through-acceuil-riskpaths)
+  - translation
 
 #### Walk-through: Home topic
 
@@ -93,6 +95,15 @@ content to follow.
 #### Walk-through: First pregnancy
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_5_2024-02-26.png "RiskPaths Home")
+
+content to follow.
+
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
+#### Walk-through: Acceuil : RiskPaths
+
+![RiskPaths Home](./images/model_development/authored-model-documentation_6_2024-02-26.png "RiskPaths Home")
 
 content to follow.
 
