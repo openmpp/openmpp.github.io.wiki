@@ -67,7 +67,7 @@ content to follow.
 
 #### Walk-through: Introduction
 
-![RiskPaths Home](./images/model_development/authored-model-documentation_2_2024-02-26.png "RiskPaths Home")
+![RiskPaths Introduction](./images/model_development/authored-model-documentation_2_2024-02-26.png "RiskPaths Introduction")
 
 content to follow.
 
@@ -76,7 +76,7 @@ content to follow.
 
 #### Walk-through: General Description (top)
 
-![RiskPaths Home](./images/model_development/authored-model-documentation_3_2024-02-26.png "RiskPaths Home")
+![RiskPaths General Description (top)](./images/model_development/authored-model-documentation_3_2024-02-26.png "RiskPaths General Description (top)")
 
 content to follow.
 
@@ -85,7 +85,7 @@ content to follow.
 
 #### Walk-through: General Description (bottom)
 
-![RiskPaths Home](./images/model_development/authored-model-documentation_4_2024-02-26.png "RiskPaths Home")
+![General Description (bottom)](./images/model_development/authored-model-documentation_4_2024-02-26.png "General Description (bottom)")
 
 content to follow.
 
@@ -94,7 +94,7 @@ content to follow.
 
 #### Walk-through: First pregnancy
 
-![RiskPaths Home](./images/model_development/authored-model-documentation_5_2024-02-26.png "RiskPaths Home")
+![RiskPaths First pregnancy](./images/model_development/authored-model-documentation_5_2024-02-26.png "RiskPaths First pregnancy")
 
 content to follow.
 
@@ -103,7 +103,7 @@ content to follow.
 
 #### Walk-through: Acceuil : RiskPaths
 
-![RiskPaths Home](./images/model_development/authored-model-documentation_6_2024-02-26.png "RiskPaths Home")
+![RiskPaths Acceuil](./images/model_development/authored-model-documentation_6_2024-02-26.png "RiskPaths Acceuil")
 
 content to follow.
 
