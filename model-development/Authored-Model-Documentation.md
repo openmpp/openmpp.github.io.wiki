@@ -51,7 +51,7 @@ This subtopic has the following sections:
   - internal link - navigation controls (Home, Prev, Next)
 * [Walk-through: First pregnancy](#walk-through-first-pregnancy)
   - table
-* [Walk-through: Acceuil : RiskPaths](#walk-through-acceuil-riskpaths)
+* [Walk-through: Acceuil : RiskPaths](#walk-through-acceuil--riskpaths)
   - translation
 
 #### Walk-through: Home topic
