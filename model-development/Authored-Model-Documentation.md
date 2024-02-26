@@ -38,16 +38,16 @@ After each screenshot selected features are explained using the associated conte
 The annotated walk-through contains the following sections. 
 The aspects discussed in the annotation of each RiskPaths topic are listed after each topic.
 
-* [Walk-through: Home topic](#walk-through-home-topic)
-  - model documentation home topic
+* [Topic walk-through #1: RiskPaths Home](#topic-walk-through-1-riskpaths-home)
+  - [home topic](#walk-through-1-home-topic)
   - external link
   - heading
-  - internal link - Symbol Reference
+  - link to Symbol Reference
   - block indent
-  - internal link - Symbol Reference navigation aid
-  - internal link - Authored topic
-  - downloadable content
-  - internal link - navigation controls (Next)
+  - link to navigation aid
+  - link to authored topic
+  - link to downloadable content
+  - link to navigation controls
 * [Walk-through: Introduction](#walk-through-introduction)
   - internal link - navigation controls (Home, Next)
 * [Walk-through: General Description (top)](#walk-through-general-description-top)
@@ -59,13 +59,16 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
 * [Walk-through: Acceuil : RiskPaths](#walk-through-acceuil--riskpaths)
   - translation
 
-#### Walk-through: Home topic
+#### Topic walk-through #1: RiskPaths Home
 
-After opening the `RiskPaths` UI and clisking the 'book' icon, 
+After opening the `RiskPaths` UI and clicking the 'book' icon, 
 or opening the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` directly,
-the browser should display something like:
+the browser should look like:
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
+
+
+##### Walk-through #1 - home topic
 
 This topic is the Home topic of the model documentation of `RiskPaths`, 
 which is the topic displayed when a user clicks the 'book' icon in the model selection page or on the title bar at the top of the UI.
@@ -156,10 +159,10 @@ This documentation is based on extracts from chapters 3 and 4.
 Notice that the target of the 4 links have no protocol or path, 
 and *do not* start with the `#` character. 
 These links are to downloadable copies of `.pdf` files whose originals are located in the `RiskPaths/doc` directory. 
-They were copied during documentation build to a location suitable for download by a model user. 
+They were copied during documentation build to a location suitable for subsequent download by a model user. 
 For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded by a model user by clicking on the link 
 `[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
-This can be a convenient way to make stand-alone `.pdf` documents available for download without setting up a special web site.
+This can be a convenient way to make stand-alone `.pdf` documents available for download from the model UI, without staging the file on a web site.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
