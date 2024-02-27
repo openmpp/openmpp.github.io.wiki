@@ -236,7 +236,7 @@ The 3-digit number prefix in the topic name / filename aids in constructing the 
 
 ##### Walk-through #3: bulleted list
 
-A bulleted list with 5 items appears partway down the topic. 
+A bulleted list with 4 items appears partway down the topic. 
 The associated markdown content in `RiskPaths/doc/002-General-description.EN.md` is:
 
 ```md
@@ -249,11 +249,11 @@ For unions, we distinguish four possible state levels:
 
 ```
 
+In markdown, items in a bulleted list can start with `-`, `*`, or `+`. 
+
 Note the empty line between the preceding paragraph and the first entry in the list. 
 This is required for the list to be recognized as such. 
 Otherwise, markdown would consider the line `- single` to be a continuation of the previous paragraph.
-
-
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
