@@ -31,10 +31,11 @@ Examples use the `RiskPaths` model which is included in OpenM++ distributions.
 
 Autonomous authored model documentation is best understood by exploring it interactively. 
 To do so, open the `RiskPaths` project, build, run, and click the 'book' icon. 
-Or, open the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` directly after building `RiskPaths`.
+Or, after building `RiskPaths`, 
+open the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html`.
 
 This subtopic walks through the autonomous authored documentation of `RiskPaths`, topic by topic, using a series of screenshots. 
-After each screenshot selected features are explained using the associated content files in the `RiskPaths/doc` sub-directory.
+After each screenshot selected aspects are explained using the associated content files in the `RiskPaths/doc` sub-directory.
 
 The annotated walk-through contains the following sections. 
 The aspects discussed in the annotation of each RiskPaths topic are listed after each topic.
@@ -57,7 +58,7 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
   - internal link - navigation controls (Home, Prev, Next)
 * [Topic walk-through #5: RiskPaths First pregnancy](#topic-walk-through-5-riskpaths-first-pregnancy)
   - table
-* [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-riskpaths-acceuil--riskpaths)
+* [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-acceuil--riskpaths)
   - translation
 
 #### Topic walk-through #1: RiskPaths Home
