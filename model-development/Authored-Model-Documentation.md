@@ -288,7 +288,7 @@ The 3-digit number prefix in the topic name / filename aids in constructing the 
 
 This `RiskPaths` topic contains two tables. 
 
-The markdown content in `RiskPaths/doc/003-First-pregnancy.EN.md` is:
+The markdown content for the first table (in `RiskPaths/doc/003-First-pregnancy.EN.md`) is:
 
 ```md
 **Table 1: First pregnancy risks**
@@ -310,20 +310,22 @@ The markdown content in `RiskPaths/doc/003-First-pregnancy.EN.md` is:
 
 ```
 
-The markdown syntax for tables differs from typical markdown syntax, following the 
+The markdown syntax for tables differs from typical markdown syntax.  
+It follows the syntax of the 
 [maddy](https://github.com/progsource/maddy/blob/master/docs/definitions.md#markdown-definitions) 
 component used in OpenM++. 
 In particular 
 
 - A table starts with the exact string `|table>`, on its own line.
-- The separator between table heading rows and the table body rows is the exact string `- | - | -`, on its own line.
+- The separator between table heading rows and table body rows is the exact string `- | - | -`, on its own line.
 - The table ends with the exact string `|<table`, on its own line.
 
 Note that in header and body rows, 
 the `|` character is a column separator, 
 not a column delimiter. 
-In other words, there are no leading `|` at the start or end of a row. 
-If one is included, an additinal empty column will be created.
+In other words, there are no leading `|` at the start of a row, 
+and no trailing `|` at the end of a row. 
+If one is included, an additional empty column will be created.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
