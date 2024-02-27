@@ -57,7 +57,6 @@ Links are provided to each annotation.
   - [links for navigation](#walk-through-2-links-for-navigation)
 * [Topic walk-through #3: RiskPaths General Description (top)](#topic-walk-through-3-riskpaths-general-description-top)
   - [bulleted list](#walk-through-3-bulleted-list)
-  - bulleted list
 * [Topic walk-through #4: RiskPaths General Description (bottom)](#topic-walk-through-4-riskpaths-general-description-bottom)
   - [links for navigation](#walk-through-4-links-for-navigation)
 * [Topic walk-through #5: RiskPaths First pregnancy](#topic-walk-through-5-riskpaths-first-pregnancy)
@@ -249,7 +248,9 @@ For unions, we distinguish four possible state levels:
 
 ```
 
-In markdown, items in a bulleted list can start with `-`, `*`, or `+`. 
+Items in a bulleted list can start with `-`, `*`, or `+`, 
+but are handled identically. 
+Bulleted lists can be nested using leading spaces (not illustrated here).
 
 Note the empty line between the preceding paragraph and the first entry in the list. 
 This is required for the list to be recognized as such. 
