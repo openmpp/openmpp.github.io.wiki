@@ -23,23 +23,25 @@ Autonomous authored model documentation is one of the two components of model do
 the other being the generated [Symbol Reference](Generated-Model-Documentation). 
 It is an optional component, and becomes active when appropriately-named content files are present in the model `doc` sub-directory. 
 
-Examples use the `RiskPaths` model which is included in OpenM++ distributions.
+Examples use the `RiskPaths` model which is included in OpenM++ distributions. 
+The autonomous authored documentation content for `RiskPaths` is also included in the distribution, 
+for both English and French.
 
 [[back to topic contents]](#topic-contents)
 
 ### Annotated walk-through
 
-Autonomous authored model documentation is best understood by exploring it interactively. 
+Autonomous authored model documentation is perhaps best understood by exploring it interactively. 
 To do so, open the `RiskPaths` project, build, run, and click the 'book' icon. 
 Or, after building `RiskPaths`, 
 open the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html`.
 
-This subtopic walks through the autonomous authored documentation of `RiskPaths`, topic by topic, using a series of screenshots. 
-After each screenshot selected aspects are explained using the associated content files in the `RiskPaths/doc` sub-directory. 
-These files are part of the OpenM++ distribution and can be opened and viewed in an IDE.
+This subtopic walks through the autonomous authored documentation of `RiskPaths`, topic by topic, using a series of screenshots from a browser session. 
+Selected aspects of each screenshot are explained using the associated content files in the `RiskPaths/doc` sub-directory. 
+These authored content files are part of the OpenM++ distribution and can be opened and viewed in an IDE.
 
-The annotated walk-through uses the following `RiskPaths` authored topics. 
-Links are provided to the annotations of the `RiskPaths` topic.
+The annotated walk-through is based on 6 browser screenshots from `RiskPaths` authored topics. 
+Links are provided to each annotation.
 
 * [Topic walk-through #1: RiskPaths Home](#topic-walk-through-1-riskpaths-home)
   - [home topic](#walk-through-1-home-topic)
@@ -54,6 +56,7 @@ Links are provided to the annotations of the `RiskPaths` topic.
 * [Topic walk-through #2: RiskPaths Introduction](#topic-walk-through-2-riskpaths-introduction)
   - [links for navigation](#walk-through-2-links-for-navigation)
 * [Topic walk-through #3: RiskPaths General Description (top)](#topic-walk-through-3-riskpaths-general-description-top)
+  - [bulleted list](#walk-through-3-bulleted-list)
   - bulleted list
 * [Topic walk-through #4: RiskPaths General Description (bottom)](#topic-walk-through-4-riskpaths-general-description-bottom)
   - [links for navigation](#walk-through-4-links-for-navigation)
@@ -231,7 +234,26 @@ The 3-digit number prefix in the topic name / filename aids in constructing the 
 
 ![RiskPaths General Description (top)](./images/model_development/authored-model-documentation_3_2024-02-26.png "RiskPaths General Description (top)")
 
-content to follow.
+##### Walk-through #3: bulleted list
+
+A bulleted list with 5 items appears partway down the topic. 
+The associated markdown content in `RiskPaths/doc/002-General-description.EN.md` is:
+
+```md
+For unions, we distinguish four possible state levels:  
+
+- single  
+- the first three years in a first union  
+- the following years in a first union  
+- all the years in a second union  
+
+```
+
+Note the empty line between the preceding paragraph and the first entry in the list. 
+This is required for the list to be recognized as such. 
+Otherwise, markdown would consider the line `- single` to be a continuation of the previous paragraph.
+
+
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
