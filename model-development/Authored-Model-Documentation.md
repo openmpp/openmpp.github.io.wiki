@@ -62,7 +62,7 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
 
 #### Topic walk-through #1: RiskPaths Home
 
-Features discussed:
+Features discussed in Topic walk-through #1:
   - [home topic](#walk-through-1-home-topic)
   - [external link](#walk-through-1-external-link)
   - [heading](#walk-through-1-heading-and-link-to-symbol-reference)
@@ -200,7 +200,7 @@ These links are to downloadable copies of `.pdf` files whose originals are locat
 They were copied during documentation build to a location suitable for subsequent download by a model user. 
 For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded by a model user by clicking on the link 
 `[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
-This can be a convenient way to make stand-alone `.pdf` documents available for download from the model UI, without staging the file on a web site.
+This can be a convenient way to make stand-alone `.pdf` documents available for download from the model UI, without needing to stage the file to a web site.
 
 [[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
