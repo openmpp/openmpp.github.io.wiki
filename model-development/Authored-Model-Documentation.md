@@ -60,7 +60,7 @@ Links are provided to each annotation.
 * [Topic walk-through #4: RiskPaths General Description (bottom)](#topic-walk-through-4-riskpaths-general-description-bottom)
   - [links for navigation](#walk-through-4-links-for-navigation)
 * [Topic walk-through #5: RiskPaths First pregnancy](#topic-walk-through-5-riskpaths-first-pregnancy)
-  - table
+  - [table](#walk-through-5-table)
 * [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-acceuil--riskpaths)
   - translation
 
@@ -249,7 +249,7 @@ For unions, we distinguish four possible state levels:
 ```
 
 Items in a bulleted list can start with `-`, `*`, or `+`, 
-but are handled identically. 
+which are treated identically. 
 Bulleted lists can be nested using leading spaces (not illustrated here).
 
 Note the empty line between the preceding paragraph and the first entry in the list. 
@@ -284,7 +284,35 @@ The 3-digit number prefix in the topic name / filename aids in constructing the 
 
 ![RiskPaths First pregnancy](./images/model_development/authored-model-documentation_5_2024-02-26.png "RiskPaths First pregnancy")
 
-content to follow.
+##### Walk-through #5: table
+
+This `RiskPaths` topic contains two tables. 
+
+The markdown content in `RiskPaths/doc/003-First-pregnancy.EN.md` is:
+
+```md
+**Table 1: First pregnancy risks**
+
+|table>
+        | Bulgaria | Russia 
+- | - | -
+15-17.5 | 0.2869 | 0.2120 
+17.5-20 | 0.7591 | 0.7606 
+20-22.5 | 0.8458 | 0.8295 
+22.5-25 | 0.8167 | 0.6505 
+25-27.5 | 0.6727 | 0.5423 
+27.5-30 | 0.5105 | 0.5787 
+30-32.5 | 0.4882 | 0.4884 
+32.5-35 | 0.2562 | 0.3237 
+35-37.5 | 0.2597 | 0.3089 
+37.5-40 | 0.1542 | 0.0909 
+|<table
+
+```
+
+The syntax for tables is idiosyncratic. 
+
+
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
