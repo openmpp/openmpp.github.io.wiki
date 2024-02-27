@@ -51,28 +51,17 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
   - [link to downloadable content](#walk-through-1-link-to-downloadable-content)
   - [links for navigation](#walk-through-1-links-for-navigation)
 * [Topic walk-through #2: RiskPaths Introduction](#topic-walk-through-2-riskpaths-introduction)
-  - internal link - navigation controls (Home, Next)
+  - [links for navigation](#walk-through-2-links-for-navigation)
 * [Topic walk-through #3: RiskPaths General Description (top)](#topic-walk-through-3-riskpaths-general-description-top)
   - bulleted list
 * [Topic walk-through #4: RiskPaths General Description (bottom)](#topic-walk-through-4-riskpaths-general-description-bottom)
-  - internal link - navigation controls (Home, Prev, Next)
+  - [links for navigation](#walk-through-4-links-for-navigation)
 * [Topic walk-through #5: RiskPaths First pregnancy](#topic-walk-through-5-riskpaths-first-pregnancy)
   - table
 * [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-acceuil--riskpaths)
   - translation
 
 #### Topic walk-through #1: RiskPaths Home
-
-Features discussed in Topic walk-through #1:
-  - [home topic](#walk-through-1-home-topic)
-  - [external link](#walk-through-1-external-link)
-  - [heading](#walk-through-1-heading-and-link-to-symbol-reference)
-  - [link to Symbol Reference](#walk-through-1-heading-and-link-to-symbol-reference)
-  - [block indent](#walk-through-1-link-to-navigation-aids)
-  - [link to navigation aids](#walk-through-1-link-to-navigation-aids)
-  - [link to authored topic](#walk-through-1-link-to-authored-topic)
-  - [link to downloadable content](#walk-through-1-link-to-downloadable-content)
-  - [links for navigation](#walk-through-1-links-for-navigation)
 
 ![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
 
@@ -85,7 +74,6 @@ The content file for the Home topic in the model `doc` directory must be named `
 For `RiskPaths`, the English-language file is `RiskPaths/doc/Home.EN.md`. 
 The language code in the filename is required, as is the `.md` markdown filename extension.
 
-[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
@@ -104,7 +92,6 @@ uses RiskPaths extensively in examples.
 The text in brackets is displayed as the link, 
 and the target of the link follows immediately after in parentheses.
 
-[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
@@ -130,7 +117,6 @@ It's generally a good idea to include a link to the Symbol Reference
 in the Home page of autonomous authored documentation 
 so that it's only one click away for users.
 
-[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
@@ -151,7 +137,6 @@ and
 That extract illustrates internal links to the three main navigation aids in the Symbol Reference. 
 Those links were included to make Symbol Reference navigation aids only one click away for a returning user.
 
-[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
@@ -174,7 +159,6 @@ The [next screenshot](#walk-through-introduction) shows that topic.
 
 Two other headings `Model Substance` and `Model Implementation` follow to serve as a clickable table of contents to the authored `RiskPaths` documentation.
 
-[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
@@ -203,13 +187,12 @@ For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded 
 `[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
 This can be a convenient way to make stand-alone `.pdf` documents available for download from the model UI, without needing to stage the file to a web site.
 
-[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
 ##### Walk-through #1: Links for navigation
 
-At the bottom of the page is a single link to move to the next authored topic.
+At the bottom of the page is a single link to move to the `Next` authored topic.
 The markdown source is:
 ```md
 [[Next >>](#001-Introduction)]
@@ -220,7 +203,6 @@ so the entire link is enclosed in brackets in the markdown source.
 The next authored topic in `RiskPaths` is `Introduction`, 
 whose screenshot is below.
 
-[[back to walk-through #1]](#topic-walk-through-1-riskpaths-home)  
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
@@ -228,7 +210,22 @@ whose screenshot is below.
 
 ![RiskPaths Introduction](./images/model_development/authored-model-documentation_2_2024-02-26.png "RiskPaths Introduction")
 
-content to follow.
+##### Walk-through #2: Links for navigation
+
+At the bottom of the page are two links, 
+one for `Home` and one for `Next`.
+The markdown source is:
+```md
+[[Home](#Home)] [[Next >>](#002-General-description)]
+```
+
+The current topic name is `001-Introduction`, 
+so the next topic is `002-General-description`. 
+The 3-digit number prefix in the topic name / filename aids in constructing the navigation links correctly.
+
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
@@ -246,7 +243,19 @@ content to follow.
 
 ![General Description (bottom)](./images/model_development/authored-model-documentation_4_2024-02-26.png "General Description (bottom)")
 
-content to follow.
+##### Walk-through #4: Links for navigation
+
+At the bottom of the page are three links, 
+one for `Home`, one for `Prev`, and one for `Next`. 
+The markdown source is:
+```md
+[[Home](#Home)] [[<< Prev](#001-Introduction)] [[Next >>](#003-First-pregnancy)]
+```
+
+The current topic name is `002-General-description`, 
+so the previous topic is `001-Introduction`, 
+and the next topic is `003-First-pregnancy`.
+The 3-digit number prefix in the topic name / filename aids in constructing the navigation links correctly.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
