@@ -62,7 +62,7 @@ Links are provided to each annotation.
 * [Topic walk-through #5: RiskPaths First pregnancy](#topic-walk-through-5-riskpaths-first-pregnancy)
   - [table](#walk-through-5-table)
 * [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-acceuil--riskpaths)
-  - translation
+  - [translation](walk-through-6-translation)
 
 #### Topic walk-through #1: RiskPaths Home
 
@@ -323,7 +323,7 @@ In particular
 Note that in header and body rows, 
 the `|` character is a column separator, 
 not a column delimiter. 
-In other words, there are no leading `|` at the start of a row, 
+In other words, there is no leading `|` at the start of a row, 
 and no trailing `|` at the end of a row. 
 If one is included, an additional empty column will be created.
 
@@ -332,9 +332,18 @@ If one is included, an additional empty column will be created.
 
 #### Topic walk-through #6: Acceuil : RiskPaths
 
+To display the French language version of the `RiskPaths` autonomous model documentation, 
+return to the UI, switch languages using the drop-down menu in the upper right, 
+and select `Français`, 
+then click the `book` icon on the title bar. 
+Alternatively, 
+open the file `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`.
+
 ![RiskPaths Acceuil](./images/model_development/authored-model-documentation_6_2024-02-26.png "RiskPaths Acceuil")
 
-content to follow.
+##### Walk-through #6: Translation
+
+Content to follow.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
