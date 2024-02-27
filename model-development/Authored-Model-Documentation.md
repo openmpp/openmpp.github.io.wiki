@@ -35,10 +35,11 @@ Or, after building `RiskPaths`,
 open the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html`.
 
 This subtopic walks through the autonomous authored documentation of `RiskPaths`, topic by topic, using a series of screenshots. 
-After each screenshot selected aspects are explained using the associated content files in the `RiskPaths/doc` sub-directory.
+After each screenshot selected aspects are explained using the associated content files in the `RiskPaths/doc` sub-directory. 
+These files are part of the OpenM++ distribution and can be opened and viewed in an IDE.
 
-The annotated walk-through contains the following sections. 
-The aspects discussed in the annotation of each RiskPaths topic are listed after each topic.
+The annotated walk-through uses the following `RiskPaths` authored topics. 
+Links are provided to the annotations of the `RiskPaths` topic.
 
 * [Topic walk-through #1: RiskPaths Home](#topic-walk-through-1-riskpaths-home)
   - [home topic](#walk-through-1-home-topic)
@@ -222,10 +223,6 @@ The markdown source is:
 The current topic name is `001-Introduction`, 
 so the next topic is `002-General-description`. 
 The 3-digit number prefix in the topic name / filename aids in constructing the navigation links correctly.
-
-[[back to annotated walk-through]](#annotated-walk-through)  
-[[back to topic contents]](#topic-contents)  
-
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
