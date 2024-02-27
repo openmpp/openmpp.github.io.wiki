@@ -49,15 +49,15 @@ The aspects discussed in the annotation of each RiskPaths topic are listed after
   - [link to authored topic](#walk-through-1-link-to-authored-topic)
   - [link to downloadable content](#walk-through-1-link-to-downloadable-content)
   - [links for navigation](#walk-through-1-links-for-navigation)
-* [Walk-through: Introduction](#walk-through-introduction)
+* [Topic walk-through #2: RiskPaths Introduction](#topic-walk-through-2-riskpaths-introduction)
   - internal link - navigation controls (Home, Next)
-* [Walk-through: General Description (top)](#walk-through-general-description-top)
+* [Topic walk-through #3: RiskPaths General Description (top)](#topic-walk-through-3-riskpaths-general-description-top)
   - bulleted list
-* [Walk-through: General Description (bottom)](#walk-through-general-description-bottom)
+* [Topic walk-through #4: RiskPaths General Description (bottom)](#topic-walk-through-4-riskpaths-general-description-bottom)
   - internal link - navigation controls (Home, Prev, Next)
-* [Walk-through: First pregnancy](#walk-through-first-pregnancy)
+* [Topic walk-through #5: RiskPaths First pregnancy](#topic-walk-through-5-riskpaths-first-pregnancy)
   - table
-* [Walk-through: Acceuil : RiskPaths](#walk-through-acceuil--riskpaths)
+* [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-riskpaths-acceuil--riskpaths)
   - translation
 
 #### Topic walk-through #1: RiskPaths Home
@@ -215,7 +215,7 @@ The markdown source is:
 ```
 
 The page navigation links are displayed with enclosing brackets as a visual aid, 
-so the entire link is enclosed in brackets in the mardown source. 
+so the entire link is enclosed in brackets in the markdown source. 
 The next authored topic in `RiskPaths` is `Introduction`, 
 whose screenshot is below.
 
@@ -223,7 +223,7 @@ whose screenshot is below.
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
-#### Walk-through: Introduction
+#### Topic walk-through #2: RiskPaths Introduction
 
 ![RiskPaths Introduction](./images/model_development/authored-model-documentation_2_2024-02-26.png "RiskPaths Introduction")
 
@@ -232,7 +232,7 @@ content to follow.
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
-#### Walk-through: General Description (top)
+#### Topic walk-through #3: RiskPaths General Description (top)
 
 ![RiskPaths General Description (top)](./images/model_development/authored-model-documentation_3_2024-02-26.png "RiskPaths General Description (top)")
 
@@ -241,7 +241,7 @@ content to follow.
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
-#### Walk-through: General Description (bottom)
+#### Topic walk-through #4: RiskPaths General Description (bottom)
 
 ![General Description (bottom)](./images/model_development/authored-model-documentation_4_2024-02-26.png "General Description (bottom)")
 
@@ -250,7 +250,7 @@ content to follow.
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
-#### Walk-through: First pregnancy
+#### Topic walk-through #5: RiskPaths First pregnancy
 
 ![RiskPaths First pregnancy](./images/model_development/authored-model-documentation_5_2024-02-26.png "RiskPaths First pregnancy")
 
@@ -259,7 +259,7 @@ content to follow.
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
-#### Walk-through: Acceuil : RiskPaths
+#### Topic walk-through #6: Acceuil : RiskPaths
 
 ![RiskPaths Acceuil](./images/model_development/authored-model-documentation_6_2024-02-26.png "RiskPaths Acceuil")
 
