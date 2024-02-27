@@ -310,9 +310,20 @@ The markdown content in `RiskPaths/doc/003-First-pregnancy.EN.md` is:
 
 ```
 
-The syntax for tables is idiosyncratic. 
+The markdown syntax for tables differs from typical markdown syntax, following the 
+[maddy](https://github.com/progsource/maddy/blob/master/docs/definitions.md#markdown-definitions) 
+component used in OpenM++. 
+In particular 
 
+- A table starts with the exact string `|table>`, on its own line.
+- The separator between table heading rows and the table body rows is the exact string `- | - | -`, on its own line.
+- The table ends with the exact string `|<table`, on its own line.
 
+Note that in header and body rows, 
+the `|` character is a column separator, 
+not a column delimiter. 
+In other words, there are no leading `|` at the start or end of a row. 
+If one is included, an additinal empty column will be created.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
