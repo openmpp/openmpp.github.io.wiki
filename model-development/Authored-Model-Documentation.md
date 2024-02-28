@@ -352,8 +352,8 @@ For example, the English language version of the link to the `RiskPaths` Symbol 
 [parameters](#parameter-hierarchy), 
 [tables](#table-hierarchy), 
 and 
-[enumerations](#enumerations-alphabetic).```
-
+[enumerations](#enumerations-alphabetic).
+```
 and the French language version in 
 `RiskPaths/doc/Home.FR.md` is:
 ```md
@@ -364,7 +364,6 @@ and the French language version in
 et 
 [énumerations](#enumerations-alphabetic).
 ```
-
 Note that the internal link targets are identical in both languages. 
 All that differs is the text displayed for the links. 
 
