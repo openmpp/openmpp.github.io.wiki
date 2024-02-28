@@ -334,7 +334,7 @@ If one is included, an additional empty column will be created.
 
 To display the French language version of the `RiskPaths` autonomous model documentation, 
 return to the UI, switch languages using the drop-down menu in the upper right, 
-and select `Français`, 
+select `Français`, 
 then click the `book` icon on the title bar. 
 Alternatively, 
 open the file `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`.
@@ -343,7 +343,33 @@ open the file `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`.
 
 ##### Walk-through #6: Translation
 
-Content to follow.
+The markdown content of the French language version of the `RiskPaths` Home topic is nearly identical to the English language version. 
+For example, the English language version of the link to the `RiskPaths` Symbol reference is
+
+```md
+#### [Symbol Reference](#symbol-reference)
+> Cross-referenced information about the symbols of Riskpaths, including its 
+[parameters](#parameter-hierarchy), 
+[tables](#table-hierarchy), 
+and 
+[enumerations](#enumerations-alphabetic).```
+
+and the French language version is 
+
+```md
+#### [Recueil des symboles](#symbol-reference)
+> Renseignements recoupés sur les symboles de Riskpaths, y compris les 
+[paramètres](#parameter-hierarchy), 
+[tableaux](#table-hierarchy), 
+et 
+[énumerations](#enumerations-alphabetic).
+```
+
+Note that the internal link targets are identical in both languages. 
+All that differs is the text displayed for the links.
+
+
+
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
