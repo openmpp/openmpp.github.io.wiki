@@ -347,24 +347,25 @@ open the file `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`.
 
 The names of autonomous authored topics can be identical for all the languages of a model. 
 For example, the `Home` topic of RiskPaths is named `Home` in both the English and French versions of the documentation. 
-This does not impact the fidelity or completeness of language versions of autonomous authored model documentation, 
-because the topic names are not rendered on the browser page (they are only visible in the URL target). 
-For example, the English version of the "First Union Formation" topic is in the file 
-`RiskPaths/doc/004-First-union-formation.EN.md` 
-and the French language version is in the file 
-`RiskPaths/doc/004-First-union-formation.FR.md`. 
-For both languages, that topic is named 
-`004-First-union-formation` 
-and that's what's used for link targets in both languages, for example on the `RiskPaths` Home topic. 
-Other approaches are possible, 
-but maintaining identical topic names across languages, aids maintenance of translation (the filenames in the `doc` directory sort together, 
-and link strucutre (the link targets are identical in all languages).
+This does not impact the fidelity or completeness of human-language versions of autonomous authored model documentation, 
+because topic names are not rendered on the browser page (they are only visible in the URL target). 
 
+For example, the English version of the "First Union Formation" topic is in the file  
+`RiskPaths/doc/004-First-union-formation.EN.md`  
+and the French language version is in the file  
+`RiskPaths/doc/004-First-union-formation.FR.md`.  
+For both languages, that topic is named  
+`004-First-union-formation`  
+and that's what's used for link targets in both languages, 
+for example in the `RiskPaths` Home topic. 
+Other approaches to naming autonomous authored topics are possible, 
+but maintaining identical topic names across languages aids maintenance of A) translation (the filenames in the `doc` directory sort together, 
+and B) the link structure (the link targets are identical in all languages).
 
 It is important to have a translated version of each authored markdown file in the model `doc` directory.  
-Otherwise, links in authored content may be 'dead', 
-i.e. clicking them does nothing.
-`RiskPaths/doc`, for example contains 
+Otherwise, links in autonomous authored content may be 'dead', 
+i.e. clicking them does nothing. 
+The directory `RiskPaths/doc`, for example contains  
 `001-Introduction.EN.md`, `001-Introduction.FR.md`,  
 `002-General-description.EN.md`, `002-General-description.FR.md`,  
 etc.
@@ -401,7 +402,6 @@ Note that the internal link targets are identical in both languages.
 All that differs is the text displayed for the links. 
 The OpenM++ compiler uses the appropriate language-specific content 
 when it builds the two language-specific versions of model documentation.
-
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
