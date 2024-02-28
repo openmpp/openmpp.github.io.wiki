@@ -343,9 +343,9 @@ open the file `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`.
 
 ##### Walk-through #6: Translation
 
-The markdown content of the French language version of the `RiskPaths` Home topic is nearly identical to the English language version. 
-For example, the English language version of the link to the `RiskPaths` Symbol reference is
-
+The non-linguistic markdown content of the French language version of the `RiskPaths` Home topic is nearly identical to the English language version. 
+For example, the English language version of the link to the `RiskPaths` Symbol reference in 
+`RiskPaths/doc/Home.EN.md` is:
 ```md
 #### [Symbol Reference](#symbol-reference)
 > Cross-referenced information about the symbols of Riskpaths, including its 
@@ -354,8 +354,8 @@ For example, the English language version of the link to the `RiskPaths` Symbol 
 and 
 [enumerations](#enumerations-alphabetic).```
 
-and the French language version is 
-
+and the French language version in 
+`RiskPaths/doc/Home.FR.md` is:
 ```md
 #### [Recueil des symboles](#symbol-reference)
 > Renseignements recoupés sur les symboles de Riskpaths, y compris les 
@@ -366,8 +366,41 @@ et
 ```
 
 Note that the internal link targets are identical in both languages. 
-All that differs is the text displayed for the links.
+All that differs is the text displayed for the links. 
 
+It may be appropriate to change *external links* to be language-specific. 
+For example, the "Additionalonal Resources" section of the Home topic in English is:
+```md
+#### Additional resources
+
+> A discussion of microsimulation by the author of RiskPaths, Martin Spielauer, c. 2008, in PDF format:
+
+* [Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)
+* [Chapter 2: Microsimulation Approaches](chap2-eng.pdf)
+* [Chapter 3: Exploring the Model RiskPaths](chap3-eng.pdf)
+* [Chapter 4: RiskPaths from the Model Developer's View](chap4-eng.pdf)
+
+This documentation is based on extracts from chapters 3 and 4.
+
+The original source of this material was a 
+[section of the Statistics Canada web site](https://www.statcan.gc.ca/en/microsimulation/modgen/modgen). 
+```
+and the French version is:
+```md
+#### Ressources additionelles
+
+> Un discours sur la microsimulation par l'auteur de RiskPaths, Martin Spielauer, c. 2008, en format PDF :
+
+* [Chapitre 1 : Qu’est-ce la microsimulation dynamique en sciences sociales ?](chap1-fra.pdf)
+* [Chapitre 2 : Approches de microsimulation ](chap2-fra.pdf)
+* [Chapitre 3 : Exploration du modèle RiskPaths](chap3-fra.pdf)
+* [Chapitre 4 : RiskPaths du point de vue du développeur de modèles](chap4-fra.pdf)
+
+Cette documentation est fondée sur des extraits des chapitres 3 et 4.
+
+La source d'origine de ce materiel est une  
+[section du site web de Statistiques Canada](https://www.statcan.gc.ca/fr/microsimulation/modgen/modgen). 
+```
 
 
 
