@@ -345,7 +345,7 @@ open the file `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`.
 ##### Walk-through #6: Translation
 
 The non-linguistic markdown content of the French language version of the `RiskPaths` Home topic is nearly identical to the English language version. 
-For example, the English language version of the link to the `RiskPaths` Symbol reference in 
+For example, the English language version of the link to the `RiskPaths` Symbol Reference in 
 `RiskPaths/doc/Home.EN.md` is:
 ```md
 #### [Symbol Reference](#symbol-reference)
@@ -369,6 +369,8 @@ et
 
 Note that the internal link targets are identical in both languages. 
 All that differs is the text displayed for the links. 
+The OpenM++ compiler uses the appropriate language-specific content 
+when it builds the two language-specific versions of model documentation.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
@@ -414,15 +416,15 @@ La source d'origine de ce materiel est une
 
 Notice that the link to the "Chapter 1" downloadable resource in the English Home topic is  
 `chap1-eng.pdf` 
-and in the French Home topic is 
+while in the French Home topic it is 
 `chap1-fra.pdf`. 
 Both files are present in the `RiskPaths/doc` directory, and both are staged for possible download when the model is built. 
 The language-specific versions of the `RiskPaths` Home topic 
 `RiskPaths/doc/Home.EN.md` and 
 `RiskPaths/doc/Home.FR.md` 
-have been customized to link to the downloadable resource in the current language.
+have been customized to link to the downloadable resource based on the language of the Home topic.
 
-The same was done for the external web link to the Modgen page on the StatCan website. 
+Language customization was also done for the external web link to the Modgen page on the StatCan website. 
 In the English-language `RiskPaths` Home page, the link is
 
 ```
@@ -435,7 +437,11 @@ and in the French-language version the link is
 [section du site web de Statistiques Canada](https://www.statcan.gc.ca/fr/microsimulation/modgen/modgen)
 ```
 
-Notice the slight difference in the two URLs: in English `/en/` and in French `/fr/`.
+Notice the slight difference in the two URLs: in English `/en/` and in French `/fr/`. 
+If the user clicks the link from the English Home topic, 
+it will direct to the English-language Modgen page on the StatCan web site. 
+If the user clicks the link from the French Home topic, 
+it will direct to the French-language Modgen page on the StatCan web site, 
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
