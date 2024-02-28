@@ -37,7 +37,7 @@ Or, after building `RiskPaths`,
 open the file `RiskPaths/.../bin/doc/RiskPaths.doc.EN.html`.
 
 This subtopic walks through the autonomous authored documentation of `RiskPaths`, topic by topic, using a series of screenshots from a browser session. 
-Selected aspects of each screenshot are explained using the associated content files in the `RiskPaths/doc` sub-directory. 
+Selected aspects of each screenshot are explained using extracts from the associated markdown content files in the `RiskPaths/doc` sub-directory. 
 These authored content files are part of the OpenM++ distribution and can be opened and viewed in an IDE.
 
 The annotated walk-through is based on 6 browser screenshots from `RiskPaths` authored topics. 
@@ -160,7 +160,9 @@ That internal topic name was created when the OpenM++ compiler processed documen
 The `doc` directory contained the file `001-Introduction.EN.md`. 
 That file has the extension `.EN.md`, 
 which the OpenM++ compiler recognized as the English-language markdown content for an internal topic to be named `001-Introduction`.
-The [next screenshot](#walk-through-introduction) shows that topic.
+The 
+[next screenshot](#topic-walk-through-2-riskpaths-introduction) 
+shows that topic.
 
 Two other headings `Model Substance` and `Model Implementation` follow to serve as a clickable table of contents to the authored `RiskPaths` documentation.
 
@@ -188,8 +190,9 @@ Notice that the target of the 4 links have no protocol or path,
 and *do not* start with the `#` character. 
 These links are to downloadable copies of `.pdf` files whose originals are located in the `RiskPaths/doc` directory. 
 They were copied during documentation build to a location suitable for subsequent download by a model user. 
-For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded by a model user by clicking on the link 
-`[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)` in model documentation.
+For example, a copy of the file `RiskPaths/doc/chap1-eng.pdf` can be downloaded by a model user by clicking on the link  
+`[Chapter 1: What is Dynamic Social Science Microsimulation?](chap1-eng.pdf)`  
+in model documentation.
 This can be a convenient way to make stand-alone `.pdf` documents available for download from the model UI, without needing to stage the file to a web site.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
