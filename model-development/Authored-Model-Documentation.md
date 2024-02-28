@@ -62,8 +62,8 @@ Links are provided to each annotation.
 * [Topic walk-through #5: RiskPaths First pregnancy](#topic-walk-through-5-riskpaths-first-pregnancy)
   - [table](#walk-through-5-table)
 * [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-acceuil--riskpaths)
-  - [translation](walk-through-6-translation)
-  - [translation external links](walk-through-6-translation-external-links)
+  - [translation](#walk-through-6-translation)
+  - [translation external links](#walk-through-6-translation-external-links)
 
 #### Topic walk-through #1: RiskPaths Home
 
