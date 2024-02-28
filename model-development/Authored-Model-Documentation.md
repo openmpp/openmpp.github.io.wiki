@@ -347,24 +347,24 @@ open the file `RiskPaths/.../bin/doc/RiskPaths.doc.FR.html`.
 
 The names of autonomous authored topics can be identical for all the languages of a model. 
 For example, the `Home` topic of RiskPaths is named `Home` in both the English and French versions of the documentation. 
-This does not impact the fidelity or completeness of human-language versions of autonomous authored model documentation, 
-because topic names are not rendered on the browser page (they are only visible in the URL target). 
+This does not impact the fidelity or completeness of human-language versions of autonomous authored model documentation 
+because topic names are not rendered on the browser page. 
 
 For example, the English version of the "First Union Formation" topic is in the file  
 `RiskPaths/doc/004-First-union-formation.EN.md`  
 and the French language version is in the file  
 `RiskPaths/doc/004-First-union-formation.FR.md`.  
-For both languages, that topic is named  
+For both languages, the topic is named  
 `004-First-union-formation`  
 and that's what's used for link targets in both languages, 
 for example in the `RiskPaths` Home topic. 
 Other approaches to naming autonomous authored topics are possible, 
-but maintaining identical topic names across languages aids maintenance of A) translation (the filenames in the `doc` directory sort together, 
+but maintaining identical topic names across languages aids maintenance of A) translation (the filenames in the `doc` directory sort together), 
 and B) the link structure (the link targets are identical in all languages).
 
-It is important to have a translated version of each authored markdown file in the model `doc` directory.  
+It is important to have a translated version of each autonomous authored markdown file in the model `doc` directory.  
 Otherwise, links in autonomous authored content may be 'dead', 
-i.e. clicking them does nothing. 
+i.e. clicking them does nothing because the link target is absent in the `.html` document. 
 The directory `RiskPaths/doc`, for example contains  
 `001-Introduction.EN.md`, `001-Introduction.FR.md`,  
 `002-General-description.EN.md`, `002-General-description.FR.md`,  
@@ -401,7 +401,7 @@ et
 Note that the internal link targets are identical in both languages. 
 All that differs is the text displayed for the links. 
 The OpenM++ compiler uses the appropriate language-specific content 
-when it builds the two language-specific versions of model documentation.
+when it builds the two language-specific versions of model documentation in separate `.html` files.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
@@ -427,7 +427,7 @@ The original source of this material was a
 [section of the Statistics Canada web site](https://www.statcan.gc.ca/en/microsimulation/modgen/modgen). 
 ```
 
-and the French version is:
+and in French is:
 
 ```md
 #### Ressources additionelles
@@ -446,14 +446,15 @@ La source d'origine de ce materiel est une
 ```
 
 Notice that the link to the "Chapter 1" downloadable resource in the English Home topic is  
-`chap1-eng.pdf` 
-while in the French Home topic it is 
-`chap1-fra.pdf`. 
+`chap1-eng.pdf`  
+while in the French Home topic it is  
+`chap1-fra.pdf`.  
 Both files are present in the `RiskPaths/doc` directory, and both are staged for possible download when the model is built. 
 The language-specific versions of the `RiskPaths` Home topic 
 `RiskPaths/doc/Home.EN.md` and 
 `RiskPaths/doc/Home.FR.md` 
-have been customized to link to the downloadable resource based on the language of the Home topic.
+have been customized to link to the downloadable resource based on the language of the Home topic. 
+This works for `RiskPaths` because there are language-specific versions of those downloadable resources.
 
 Language customization was also done for the external web link to the Modgen page on the StatCan website. 
 In the English-language `RiskPaths` Home page, the link is
