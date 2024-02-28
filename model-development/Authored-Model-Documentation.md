@@ -359,12 +359,12 @@ For both languages, the topic is named
 and that's what's used for link targets in both languages, 
 for example in the `RiskPaths` Home topic. 
 Other approaches to naming autonomous authored topics are possible, 
-but maintaining identical topic names across languages aids maintenance of A) translation (the filenames in the `doc` directory sort together), 
+but maintaining identical topic names across languages aids maintenance of A) the translation (the filenames in the `doc` directory sort together), 
 and B) the link structure (the link targets are identical in all languages).
 
 It is important to have a translated version of each autonomous authored markdown file in the model `doc` directory.  
 Otherwise, links in autonomous authored content may be 'dead', 
-i.e. clicking them does nothing because the link target is absent in the `.html` document. 
+i.e. clicking them does nothing because the link target is absent in the `.html`. 
 The directory `RiskPaths/doc`, for example contains  
 `001-Introduction.EN.md`, `001-Introduction.FR.md`,  
 `002-General-description.EN.md`, `002-General-description.FR.md`,  
@@ -401,7 +401,8 @@ et
 Note that the internal link targets are identical in both languages. 
 All that differs is the text displayed for the links. 
 The OpenM++ compiler uses the appropriate language-specific content 
-when it builds the two language-specific versions of model documentation in separate `.html` files.
+when it builds the two language-specific versions of model documentation 
+in the two distinct language-specific `.html` files.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
@@ -450,13 +451,13 @@ Notice that the link to the "Chapter 1" downloadable resource in the English Hom
 while in the French Home topic it is  
 `chap1-fra.pdf`.  
 Both files are present in the `RiskPaths/doc` directory, and both are staged for possible download when the model is built. 
-The language-specific versions of the `RiskPaths` Home topic 
-`RiskPaths/doc/Home.EN.md` and 
-`RiskPaths/doc/Home.FR.md` 
+The language-specific versions of the `RiskPaths` Home topic  
+`RiskPaths/doc/Home.EN.md` and  
+`RiskPaths/doc/Home.FR.md`  
 have been customized to link to the downloadable resource based on the language of the Home topic. 
 This works for `RiskPaths` because there are language-specific versions of those downloadable resources.
 
-Language customization was also done for the external web link to the Modgen page on the StatCan website. 
+Language customization is also done in the `RiskPaths` Home topic for the external web link to the Modgen page on the StatCan website. 
 In the English-language `RiskPaths` Home page, the link is
 
 ```
