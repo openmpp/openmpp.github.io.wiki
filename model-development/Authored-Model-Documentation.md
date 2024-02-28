@@ -63,6 +63,7 @@ Links are provided to each annotation.
   - [table](#walk-through-5-table)
 * [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-acceuil--riskpaths)
   - [translation](walk-through-6-translation)
+  - [translation external links](walk-through-6-translation-external-links)
 
 #### Topic walk-through #1: RiskPaths Home
 
@@ -356,6 +357,7 @@ and
 ```
 and the French language version in 
 `RiskPaths/doc/Home.FR.md` is:
+
 ```md
 #### [Recueil des symboles](#symbol-reference)
 > Renseignements recoupés sur les symboles de Riskpaths, y compris les 
@@ -364,11 +366,18 @@ and the French language version in
 et 
 [énumerations](#enumerations-alphabetic).
 ```
+
 Note that the internal link targets are identical in both languages. 
 All that differs is the text displayed for the links. 
 
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
+##### Walk-through #6: Translation external links
+
 It may be appropriate to change *external links* to be language-specific. 
-For example, the "Additionalonal Resources" section of the Home topic in English is:
+For example, the "Additional Resources" section of the Home topic in English is:
+
 ```md
 #### Additional resources
 
@@ -384,7 +393,9 @@ This documentation is based on extracts from chapters 3 and 4.
 The original source of this material was a 
 [section of the Statistics Canada web site](https://www.statcan.gc.ca/en/microsimulation/modgen/modgen). 
 ```
+
 and the French version is:
+
 ```md
 #### Ressources additionelles
 
@@ -401,7 +412,30 @@ La source d'origine de ce materiel est une
 [section du site web de Statistiques Canada](https://www.statcan.gc.ca/fr/microsimulation/modgen/modgen). 
 ```
 
+Notice that the link to the "Chapter 1" downloadable resource in the English Home topic is  
+`chap1-eng.pdf` 
+and in the French Home topic is 
+`chap1-fra.pdf`. 
+Both files are present in the `RiskPaths/doc` directory, and both are staged for possible download when the model is built. 
+The language-specific versions of the `RiskPaths` Home topic 
+`RiskPaths/doc/Home.EN.md` and 
+`RiskPaths/doc/Home.FR.md` 
+have been customized to link to the downloadable resource in the current language.
 
+The same was done for the external web link to the Modgen page on the StatCan website. 
+In the English-language `RiskPaths` Home page, the link is
+
+```
+[section of the Statistics Canada web site](https://www.statcan.gc.ca/en/microsimulation/modgen/modgen)
+```
+
+and in the French-language version the link is
+
+```md
+[section du site web de Statistiques Canada](https://www.statcan.gc.ca/fr/microsimulation/modgen/modgen)
+```
+
+Notice the slight difference in the two URLs: in English `/en/` and in French `/fr/`.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
