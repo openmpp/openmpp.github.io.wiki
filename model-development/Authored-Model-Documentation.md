@@ -60,6 +60,7 @@ Links are provided to each annotation.
 * [Topic walk-through #4: RiskPaths General Description (bottom)](#topic-walk-through-4-riskpaths-general-description-bottom)
   - [links for navigation](#walk-through-4-links-for-navigation)
 * [Topic walk-through #5: RiskPaths First pregnancy](#topic-walk-through-5-riskpaths-first-pregnancy)
+  - [bold](#walk-through-5-table)
   - [table](#walk-through-5-table)
 * [Topic walk-through #6: Acceuil : RiskPaths](#topic-walk-through-6-acceuil--riskpaths)
   - [translation topic names](#walk-through-6-translation-topic-names)
@@ -314,6 +315,9 @@ The markdown content for the first table (in `RiskPaths/doc/003-First-pregnancy.
 |<table
 
 ```
+
+The table title is enclosed in `**`, 
+which in markdown means to bold it.
 
 The markdown syntax for tables differs from typical markdown syntax.  
 It follows the syntax of the 
