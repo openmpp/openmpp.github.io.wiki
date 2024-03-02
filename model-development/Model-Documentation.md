@@ -174,6 +174,9 @@ The 'book' icon is available in several places in the UI:
 * the title bar displayed at the top of all pages
 * the information pop-up for a symbol
 
+Model documentation can take a noticeable time to load in a browser 
+if the model is large and complex, and if the Developer Edition of the Symbol Reference is selected.
+
 From a browser, the entire model documentation can be searched using the browser's `Find on page` command or `Ctrl-F` key combination to identify all occurrences of a word or phrase in the model documentation.
 
 From a browser, the model documentation can be converted from `.html` to `.pdf` format by invoking  the browser's `Print` command or `Ctrl-P` key combination and selecting `pdf` as the target printer. 

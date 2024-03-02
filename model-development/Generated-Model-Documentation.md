@@ -119,6 +119,9 @@ Option                           | Default | Effect if changed from default
 `symref_topic_modules`           | `on`  | Turns off module alphabetic list, module individual topics, and module cross-reference sections in other topics.
 `symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules (if modules are turned on).
 `symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics.
+`symref_attributes_alphabetic`   | `on`  | Turns off the attributes alphabetic list topic.
+`symref_topic_attributes`        | `on`  | Turns off attribute individual topics, and attribute cross-reference sections in other topics.
+`symref_topic_attributes_internal` | `off`  | Turns on attribute individual topics for internally-generated attributes.
 `symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics.
 
 [[back to topic contents]](#topic-contents)
@@ -139,6 +142,7 @@ Table hierarchy                  | `table-hierarchy`         | Present if the mo
 Table major groups               | `table-major-groups`      |  Present if table hierarchy present.
 Enumerations in alphabetic order | `enumerations-alphabetic` | 
 Modules in alphabetic order      | `modules-alphabetic`      | 
+Attributes in alphabetic order   | `attributes-alphabetic`   | 
 
 Note that derived parameters published as tables group with tables in the navigation aid topics, not with parameters.
 
