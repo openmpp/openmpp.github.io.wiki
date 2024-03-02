@@ -120,7 +120,7 @@ Option                           | Default | Effect if changed from default
 `symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules (if modules are turned on).
 `symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics.
 `symref_attributes_alphabetic`   | `on`  | Turns off the attributes alphabetic list topic.
-`symref_topic_attributes`        | `on`  | Turns off attribute individual topics, and attribute cross-reference sections in other topics.
+`symref_topic_attributes`        | `on`  | Turns off attribute individual topics.
 `symref_topic_attributes_internal` | `off`  | Turns on attribute individual topics for internally-generated attributes.
 `symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics.
 
