@@ -124,6 +124,7 @@ Option                           | Default | Effect if changed from default
 `symref_topic_attributes_internal` | `off`  | Turns on attribute individual topics for internally-generated attributes.
 `symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics.
 `symref_topic_notes_early`       | `on`  | Places notes after other sections in individual symbol topics.
+`symref_topic_note_heading`      | `on`  | Suppresses the Note: heading in individual symbol topics.
 
 [[back to topic contents]](#topic-contents)
 
