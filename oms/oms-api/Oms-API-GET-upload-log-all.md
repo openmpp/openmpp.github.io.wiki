@@ -44,12 +44,12 @@ As result of workset upload `oms` service does:
 
 **Method:**
 ```
-GET /api/upload/log/all
+GET /api/upload/log-all
 ```
 
 **Call example from browser:**
 ```
-http://localhost:4040/api/upload/log/all
+http://localhost:4040/api/upload/log-all
 ```
 
 **Return example:**
