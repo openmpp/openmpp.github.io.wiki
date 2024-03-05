@@ -20,19 +20,55 @@ the generated Symbol Reference.
 
 ### Introduction and outline
 
+[Model Documentation](Model-Documentation) 
+has two components: 
+An 
+[autonomous authored](authored-model-documentation) 
+component 
+and a Symbol Reference generated component. 
+This topic describes the latter.
+
 Human-language 
 [labels and notes](Symbol-Labels-and-Notes) 
 for model symbols are combined with symbol metadata and cross-reference information to produce a Symbol Reference for a model.
-There are two versions of the Symbol Reference,
+There are two versions of the Symbol Reference, 
 one targeted to model users and one to model developers.
-Both versions can be customized using `options` statements to include or remove specific portions.
+Each version can be customized using `options` statements in model code.
 
-Independent of the Symbol Reference, labels and notes for all symbols exposed to the model UI are published to the database,
+The 
+[User Edition](#symbol-reference---user-edition) 
+of the Symbol Reference is targeted to model users.
+It documents all symbols exposed in the UI 
+and deliberately excludes symbols not exposed in the UI. 
+For example, a parameter deliberately suppressed from the UI by its absence in `parameters_retain` statements 
+in model code will be absent in the User Edition of the Symbol Reference.
+Symbols which are used only in model code are also absent, 
+as are cross reference sections to such symbols. 
+
+The 
+[Developer Edition](#symbol-reference---developer-edition) 
+of the Symbol Reference is targeted to model developers.
+It includes all content in the User Edition, 
+and adds symbols and topics not exposed in the UI. 
+For example, the Developer Edition includes a topic which lists all model code modules, 
+and includes a topic for each module.
+
+Independent of the Symbol Reference, labels and notes for all symbols exposed in the model UI are published to the model database, 
 for all human languages declared in the model.
+
+The Symbol Reference component of Model Documentation can be disabled by an option in model code: 
+
+```cpp
+options generated_documentation = off;
+```
 
 [[back to topic contents]](#topic-contents)
 
 ### Symbol Reference - User Edition
+
+By default, The generated model doucmeDefault settings produce the User Edition of the Symbol Reference is best understood by exploring it interactively. 
+
+Settings in the model code of `RiskPaths` turn on Developer Edition
 
 The User Edition of the Symbol Reference is best understood by exploring it interactively. 
 To do so, open the `RiskPaths` project, turn off Developer Edition by commenting the following 2 lines in `RiskPaths/code/ompp_options.ompp`, rebuild, run, and click the 'book' icon. 

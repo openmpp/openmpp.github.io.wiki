@@ -23,6 +23,12 @@ Autonomous authored model documentation is one of the two components of model do
 the other being the generated [Symbol Reference](Generated-Model-Documentation). 
 It is an optional component, and becomes active when appropriately-named content files are present in the model `doc` sub-directory. 
 
+The autonomous authored component of Model Documentation can be explicitly disabled by an option in model code: 
+
+```cpp
+options authored_documentation = off;
+```
+
 Examples use the `RiskPaths` model which is included in OpenM++ distributions. 
 The autonomous authored documentation content for `RiskPaths` is also included in the distribution, 
 for both English and French.
