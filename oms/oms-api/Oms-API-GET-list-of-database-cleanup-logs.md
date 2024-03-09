@@ -1,7 +1,7 @@
 User can reduce database file size by invoking database cleanup script.
 Console output from cleanup script captured into the log file.
 This method allow to get the list of database cleanup log files.
-Use [GET database cleanup log file(s)](Oms-API-GET-database-cleanup-log) method to get the content of the log file by name.
+Use [GET database cleanup log file](Oms-API-GET-database-cleanup-log) method to get the content of the log file by name.
 
 **Method:**
 ```
