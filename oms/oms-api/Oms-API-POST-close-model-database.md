@@ -1,5 +1,5 @@
 User can close model database connection, for example, to cleanup database file and reduce storage space.
-After database connection is closed model would not be avaliable until it is opened again
+After database connection is closed model would not be available until it is opened again
 by [POST a request to open database file](Oms-API-POST-open-database-file)
 or [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog).
 
