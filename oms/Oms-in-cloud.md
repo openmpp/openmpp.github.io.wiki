@@ -294,9 +294,9 @@ sudo -u oms OM_ROOT=/shared/alice bash -c 'source ~/.bashrc; bin/oms -l localhos
 sudo -u oms OM_ROOT=/shared/bob   bash -c 'source ~/.bashrc; bin/oms -l localhost:4060 -oms.RootDir bob   -oms.Name bob   -ini oms.ini &'
 ```
 
-### Cloud disks usage: set storage qoutas for cloud users
+### Cloud disks usage: limit storage space usage
 
-You may want to set quotas on disk space usage for cloud users to enforce storage cleanup. It can be done through `job/disk.ini` file.
+You may want to set a limuts on disk space usage and enforce storage cleanup by users. It can be done through `job/disk.ini` file.
 If `job/disk.ini` exists then `oms` web-service will monitor and report disk usage by user(s) and may set a limit on storage space.
 You can set a limit for individual user, group of users and grand total space limit on storage space used by all users.
 If user exceeding disk space quotas then she/he cannot run the model or upload files to cloud, only download is available.
