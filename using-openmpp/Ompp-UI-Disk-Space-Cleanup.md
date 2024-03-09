@@ -4,7 +4,7 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.
 
 It is a common practice to set a limit (quota) on storage space for cloud users.
-If your models data exceed storage quota then you would no longer able to run the models or upload input scenarios until cleanup is done.
+If your models data exceeded storage quota then you no longer able to run the models or upload input scenarios until cleanup is done.
 
 ![OpenM++ UI: View and cleanup storage space](./images/ompp_ui/omppUI_disk_use_1_2024-03-06.png "OpenM++ UI: View and cleanup storage space")
 
