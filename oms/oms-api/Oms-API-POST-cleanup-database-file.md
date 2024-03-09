@@ -1,4 +1,4 @@
-User can reduce database file size by inviking database cleanup script.
+User can reduce database file size by invoking database cleanup script.
 
 **Method:**
 ```
@@ -14,7 +14,7 @@ POST /api/admin/db-cleanup/:path/name/:name/digest/:digest
 :digest - (optional) model digest
 ```
 Path must be relative to `models/bin` folder.
-If there any subfolders in the path then `/` slashes must be replaced with `*` stars.
+If there any sub-folders in the path then `/` slashes must be replaced with `*` stars.
 
 Path, model name and model digest are passed as an arguments to the database cleanup script, for example: [Linux script to cleanup database file](https://github.com/openmpp/go/blob/master/etc/db-cleanup_linux.sh).
 
