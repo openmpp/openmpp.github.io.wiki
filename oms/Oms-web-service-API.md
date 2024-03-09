@@ -556,10 +556,10 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     POST /api/admin/db-cleanup/:path/name/:name
     POST /api/admin/db-cleanup/:path/name/:name/digest/:digest
 
-#### [GET the list of database cleanup log(s)](Oms-API-GET-list-of-database-cleanup-logs)
+#### [GET the list of database cleanup logs](Oms-API-GET-list-of-database-cleanup-logs)
     GET /api/db-cleanup/log-all
 
-#### [GET database cleanup log file(s)](Oms-API-GET-database-cleanup-log)
+#### [GET database cleanup log file](Oms-API-GET-database-cleanup-log)
     GET /api/db-cleanup/log/:name
 
 #### [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
