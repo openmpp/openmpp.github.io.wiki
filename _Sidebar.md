@@ -37,7 +37,7 @@
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
 * [UI: Compare model run results](Ompp-UI-Run-Compare)
-* [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup.md)
+* [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 #### Model Development Topics
