@@ -22,8 +22,10 @@ Following directory structure expected:
               io/upload    -> user directory to upload files
     job/  -> model run jobs control directory
           job.ini   -> job control settings
+          disk.ini  -> (optional) disk usage control settings to set storage quotas
           active/   -> active model run state files
           history/  -> model run history files
+          past/     -> (optional) shadow copy of history folder, invisible to the end user
           queue/    -> model run queue files
           state/    -> jobs state and computational servers state files
                jobs.queue.paused      -> if such file exists then jobs queue is paused
@@ -273,8 +275,10 @@ Above assume following directory structure:
                   io/upload    -> Bob's directory to upload files
     job/  -> model run jobs control directory, it must be shared between all users
           job.ini   -> (optional) job control settings
+          disk.ini  -> (optional) disk usage control settings to set storage quotas for Bob and Alice
           active/   -> active model run state files
           history/  -> model run history files
+          past/     -> (optional) shadow copy of history folder, invisible to the end user
           queue/    -> model run queue files
           state/    -> jobs state and computational servers state files
                jobs.queue.paused      -> if such file exists then jobs queue is paused
@@ -288,6 +292,64 @@ You don't need to create OS users, e.g. Alice and Bob does not need a login acco
 ```bash
 sudo -u oms OM_ROOT=/shared/alice bash -c 'source ~/.bashrc; bin/oms -l localhost:4050 -oms.RootDir alice -oms.Name alice -ini oms.ini &'
 sudo -u oms OM_ROOT=/shared/bob   bash -c 'source ~/.bashrc; bin/oms -l localhost:4060 -oms.RootDir bob   -oms.Name bob   -ini oms.ini &'
+```
+
+### Cloud disks usage: set storage qoutas for cloud users
+
+You may want to set quotas on disk space usage for cloud users to enforce storage cleanup. It can be done through `job/disk.ini` file.
+If `job/disk.ini` exists then `oms` web-service will monitor and report disk usage by user(s) and may set a limit on storage space.
+You can set a limit for individual user, group of users and grand total space limit on storage space used by all users.
+If user exceeding disk space quotas then she/he cannot run the model or upload files to cloud, only download is available.
+User can [Cleanup Disk Space through UI](Ompp-UI-Disk-Space-Cleanup).
+
+Example of `disk.ini`:
+```
+; Example of storage usage control settings
+;   "user" term below means oms instance
+;   "user name" is oms instance name, for example: "localhost_4040"
+;
+; if job/disk.ini file exists then storage usage control is active
+
+[Common]
+
+; seconds, storage scan interval, if too small then default value used
+;
+ScanInterval  =   0
+
+; GBytes, user storage quota, default: 0 (unlimited)
+;
+UserLimit     =   0
+
+; GBytes, total storage quota for all users, default: 0 (unlimited)
+;   if non-zero then it restricts the total storage size of all users
+;
+AllUsersLimit = 128
+
+; Database cleanup script:
+;   creates new model.sqlite database and copy model data
+;
+DbCleanup = etc/db-cleanup_linux.sh
+
+; user groups can be created to simplify settings
+;
+Groups = Low, High, Others
+
+[Low]
+Users      = localhost_4040, bob, alice
+UserLimit  = 2
+
+[High]
+Users      = king, boss, cheif
+UserLimit  = 20
+
+[king]
+UserLimit  = 100 ; override storage settings for oms instance "king"
+
+; "me" is not a member of any group
+;
+[me]
+UserLimit  = 0 ; unlimited
+
 ```
 
 #### Google cloud: front-end server and and auto scale of multiple back-end servers
@@ -905,8 +967,10 @@ For that I am usually creating "user" `test`.
                   io/upload    -> Bob's directory to upload files
     job/  -> model run jobs control directory, it must be shared between all users
           job.ini   -> (optional) job control settings
+          disk.ini  -> (optional) disk usage control settings to set storage quotas Bob and Alice
           active/   -> active model run state files
           history/  -> model run history files
+          past/     -> (optional) shadow copy of history folder, invisible to the end user
           queue/    -> model run queue files
           state/    -> jobs state and computational servers state files
     oms/    -> oms init.d files, see examples on our GitHub

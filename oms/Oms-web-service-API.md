@@ -545,6 +545,23 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
     POST /api/admin/all-models/close
 
+#### [POST a request to close model database](Oms-API-POST-close-model-database)
+    POST /api/admin/model/:model/close
+
+#### [POST a request to open database file](Oms-API-POST-open-database-file)
+    POST /api/admin/db-file-open/:path
+
+#### [POST a request to cleanup database file](Oms-API-POST-cleanup-database-file)
+    POST /api/admin/db-cleanup/:path
+    POST /api/admin/db-cleanup/:path/name/:name
+    POST /api/admin/db-cleanup/:path/name/:name/digest/:digest
+
+#### [GET the list of database cleanup log(s)](Oms-API-GET-list-of-database-cleanup-logs)
+    GET /api/db-cleanup/log-all
+
+#### [GET database cleanup log file(s)](Oms-API-GET-database-cleanup-log)
+    GET /api/db-cleanup/log/:name
+
 #### [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
     POST /api/admin/jobs-pause/:pause
 
