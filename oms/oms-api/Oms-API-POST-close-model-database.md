@@ -12,7 +12,7 @@ POST /api/admin/model/:model/close
 ```
 :model - (required) model digest or model name
 ```
-Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model. It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database than result is undefined.
+Model can be identified by digest or by model name. It is recommended to use digest because it is uniquely identifies model. It is possible to use model name, which is more human readable than digest, but if there are multiple models with same name in database then result is undefined.
 
 **Call examples:**
 
