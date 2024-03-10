@@ -25,7 +25,7 @@ has two components:
 An 
 [autonomous authored](authored-model-documentation) 
 component 
-and a Symbol Reference generated component. 
+and a generated Symbol Reference component. 
 This topic describes the latter.
 
 Human-language 
@@ -137,7 +137,7 @@ The following table lists options which customize the content of the Symbol Refe
 Option                           | Default | Effect if changed from default
 ---------------------------------|-------|---------------------------------
 `symref_developer_edition`       | `off` | Turns on symbols not exposed to users and appends "(Developer Edition)" to title in main topic.
-`symref_unpublished_symbols`     | `off` | Turns on unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` statements in model code.
+`symref_unpublished_symbols`     | `on`  | Turns off unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` statements in model code.
 `symref_main_topic`              | `on`  | Turns off the main topic including navigation aid table.
 `symref_model_symbol`            | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model.
 `symref_parameters_alphabetic`   | `on`  | Turns off the parameters alphabetic list topic.
