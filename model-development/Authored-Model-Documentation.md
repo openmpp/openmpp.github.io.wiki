@@ -51,9 +51,11 @@ Links are provided to each annotation.
 
 * [Topic walk-through #1: RiskPaths Home](#topic-walk-through-1-riskpaths-home)
   - [home topic](#walk-through-1-home-topic)
+  - [level 1 heading](#walk-through-1-level-1-heading)
+  - [paragraph](#walk-through-1-paragraph)
   - [external link](#walk-through-1-external-link)
-  - [heading](#walk-through-1-heading-and-link-to-symbol-reference)
-  - [link to Symbol Reference](#walk-through-1-heading-and-link-to-symbol-reference)
+  - [level 4 heading](#walk-through-1-level-4-heading-and-link-to-symbol-reference)
+  - [link to Symbol Reference](#walk-through-1-level-4-heading-and-link-to-symbol-reference)
   - [block indent](#walk-through-1-link-to-navigation-aids)
   - [link to navigation aids](#walk-through-1-link-to-navigation-aids)
   - [link to authored topic](#walk-through-1-link-to-authored-topic)
@@ -89,6 +91,42 @@ The language code in the filename is required, as is the `.md` markdown filename
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
+##### Walk-through #1: Level 1 Heading
+
+The first 2 lines of the Home topic `RiskPaths/doc/Home.EN.md` look like this:
+
+```md
+# RiskPaths Home
+
+```
+
+The leading `#` followed by a space indicates that the line is a Level 1 Heading, 
+which will be rendered using a large font in the browser.
+The second line is blank.  
+In markdown, a blank line separates one rendered portion from another.
+
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
+##### Walk-through #1: Paragraph
+
+The next lihnes of the Home topic look like this:
+
+```md
+RiskPaths is a simple, competing risk, case-based continuous time microsimulation model. Its main use is as a teaching tool, introducing microsimulation to social scientists and demonstrating how dynamic microsimulation models can be efficiently programmed using
+[Modgen](https://www.statcan.gc.ca/microsimulation/modgen/modgen-eng.htm) 
+or 
+[OpenM++](https://openmpp.org/) 
+.  
+The 
+[OpenM++ wiki documentation](https://github.com/openmpp/openmpp.github.io/wiki) 
+uses RiskPaths extensively in examples.
+```
+
+
+[[back to annotated walk-through]](#annotated-walk-through)  
+[[back to topic contents]](#topic-contents)  
+
 ##### Walk-through #1: External link
 
 The first paragraph contains three external links. 
@@ -107,7 +145,7 @@ and the target of the link follows immediately after in parentheses.
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
-##### Walk-through #1: Heading and link to Symbol Reference
+##### Walk-through #1: Level 4 Heading and link to Symbol Reference
 
 Immediately below the first paragraph is the heading `Symbol Reference`, 
 which is not only a heading but also an internal link to a topic elsewhere in the `RiskPaths` model documentation.
