@@ -446,7 +446,8 @@ Following directory structure expected:
               io/download  -> user directory for download files
               io/upload    -> user directory to upload files
     job/  -> model run jobs control directory
-          job.ini   -> (optional) job control settings
+          job.ini   -> (optional) job control settings to restrict storage size
+          disk.ini  -> (optional) disk usage control settings to set storage quotas
           active/   -> active model run state files
           history/  -> model run history files
           past/     -> (optional) shadow copy of history folder, invisible to the end user

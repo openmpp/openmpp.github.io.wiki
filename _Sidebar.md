@@ -37,6 +37,7 @@
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
 * [UI: Compare model run results](Ompp-UI-Run-Compare)
+* [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 #### Model Development Topics
@@ -315,6 +316,11 @@
 
 * [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 * [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
+* [POST a request to close model database](Oms-API-POST-close-model-database)
+* [POST a request to open database file](Oms-API-POST-open-database-file)
+* [POST a request to cleanup database file](Oms-API-POST-cleanup-database-file)
+* [GET the list of database cleanup log(s)](Oms-API-GET-list-of-database-cleanup-logs)
+* [GET database cleanup log file(s)](Oms-API-GET-database-cleanup-log)
 * [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
 * [POST a request to pause all model runs queue](Oms-API-POST-jobs-all-pause)
 * [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)

@@ -21,10 +21,13 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [GET model definition metadata](Oms-API-GET-model)
     GET /api/model/:model
+    GET /api/model/:model/pack
 
 #### [GET model metadata including text (description and notes)](Oms-API-GET-model-text)
     GET /api/model/:model/text
     GET /api/model/:model/text/lang/:lang
+    GET /api/model/:model/pack/text
+    GET /api/model/:model/pack/text/lang/:lang
 
 #### [GET model metadata including text in all languages](Oms-API-GET-model-text-all)
     GET /api/model/:model/text-all
@@ -439,7 +442,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/download/log/model/:model
 
 #### [GET all download log files](Oms-API-GET-download-log-all)
-    GET /api/download/log/all
+    GET /api/download/log-all
 
 #### [GET download files tree](Oms-API-GET-download-file-tree)
     GET /api/download/file-tree/:folder
@@ -470,7 +473,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/upload/log/model/:model
 
 #### [GET all upload log files](Oms-API-GET-upload-log-all)
-    GET /api/upload/log/all
+    GET /api/upload/log-all
 
 #### [GET upload files tree](Oms-API-GET-upload-file-tree)
     GET /api/upload/file-tree/:folder
@@ -541,6 +544,23 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
     POST /api/admin/all-models/close
+
+#### [POST a request to close model database](Oms-API-POST-close-model-database)
+    POST /api/admin/model/:model/close
+
+#### [POST a request to open database file](Oms-API-POST-open-database-file)
+    POST /api/admin/db-file-open/:path
+
+#### [POST a request to cleanup database file](Oms-API-POST-cleanup-database-file)
+    POST /api/admin/db-cleanup/:path
+    POST /api/admin/db-cleanup/:path/name/:name
+    POST /api/admin/db-cleanup/:path/name/:name/digest/:digest
+
+#### [GET the list of database cleanup logs](Oms-API-GET-list-of-database-cleanup-logs)
+    GET /api/db-cleanup/log-all
+
+#### [GET database cleanup log file](Oms-API-GET-database-cleanup-log)
+    GET /api/db-cleanup/log/:name
 
 #### [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
     POST /api/admin/jobs-pause/:pause

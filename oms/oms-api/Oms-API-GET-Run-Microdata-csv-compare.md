@@ -69,7 +69,7 @@ http://localhost:4040/api/model/modelOne/run/Microdata%20in%20database/microdata
 ```
 *Note:*
 * `OM_AVG(Income%5Bvariant%5D-Income%5Bbase%5D)` is URL encoded: `OM_AVG(Income[variant]-Income[base])`
-* `OM_AVG((Income%5Bvariant%5D-Income%5Bbase%5D)%2Aparam.StartingSeed%5Bbase%5D)` is URL encoded: `OM_AVG((Income[variant]-Income[base])*param.StartingSeed)[base]`
+* `OM_AVG((Income%5Bvariant%5D-Income%5Bbase%5D)%2Aparam.StartingSeed%5Bbase%5D)` is URL encoded: `OM_AVG((Income[variant]-Income[base])*param.StartingSeed)`
 
 **Return example:**
 
