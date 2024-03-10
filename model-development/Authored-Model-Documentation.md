@@ -52,7 +52,8 @@ Links are provided to each annotation.
 * [Topic walk-through #1: RiskPaths Home](#topic-walk-through-1-riskpaths-home)
   - [home topic](#walk-through-1-home-topic)
   - [level 1 heading](#walk-through-1-level-1-heading)
-  - [paragraph](#walk-through-1-paragraph)
+  - [paragraph](#walk-through-1-paragraph-and-line-break)
+  - [line break](#walk-through-1-paragraph-and-line-break)
   - [external link](#walk-through-1-external-link)
   - [level 4 heading](#walk-through-1-level-4-heading-and-link-to-symbol-reference)
   - [link to Symbol Reference](#walk-through-1-level-4-heading-and-link-to-symbol-reference)
@@ -102,15 +103,16 @@ The first 2 lines of the Home topic `RiskPaths/doc/Home.EN.md` look like this:
 
 The leading `#` followed by a space indicates that the line is a Level 1 Heading, 
 which will be rendered using a large font in the browser.
-The second line is blank.  
-In markdown, a blank line separates one rendered portion from another.
+The second line is blank. 
+In markdown a blank line can signal the end of one rendered portion and the beginning of the next.
+Inserting a blank line between different syntactic portions can be helpful to obtain the desired result.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
 
-##### Walk-through #1: Paragraph
+##### Walk-through #1: Paragraph and line break
 
-The next lihnes of the Home topic look like this:
+The next lines of the Home topic look like this:
 
 ```md
 RiskPaths is a simple, competing risk, case-based continuous time microsimulation model. Its main use is as a teaching tool, introducing microsimulation to social scientists and demonstrating how dynamic microsimulation models can be efficiently programmed using
@@ -123,6 +125,17 @@ The
 uses RiskPaths extensively in examples.
 ```
 
+The content of the paragraph is split into several lines in the markdown source.
+The first line is long.
+The remainder of the paragraph was split into several lines to make it easier to see and edit the hyperlinks in the paragraph (described below).
+All of these lines are assembled and rendered in the browser as a single paragraph.
+
+The line which starts with `.` illustrates a forced line break in markdown.
+It is not apparent above, but that line actually consists  of 3 characters,
+a `.` followed by 2 spaces.
+In markdown, a line which ends with 2 or more spaces forces the following text to start on a new line.
+Markdown syntax usually renders content appropriately in the browser, 
+so hard line breaks are rarely needed.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
