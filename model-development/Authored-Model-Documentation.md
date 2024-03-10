@@ -75,7 +75,7 @@ Links are provided to each annotation.
 
 #### Topic walk-through #1: RiskPaths Home
 
-![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-02-26.png "RiskPaths Home")
+![RiskPaths Home](./images/model_development/authored-model-documentation_1_2024-03-10.png "RiskPaths Home")
 
 
 ##### Walk-through #1: home topic
