@@ -102,10 +102,11 @@ The first 2 lines of the Home topic `RiskPaths/doc/Home.EN.md` look like this:
 ```
 
 The leading `#` followed by a space indicates that the line is a Level 1 Heading, 
-which will be rendered using a large font in the browser.
+which will be rendered using a large font in the browser, as seen above.
 The second line is blank. 
 In markdown a blank line can signal the end of one rendered portion and the beginning of the next.
-Inserting a blank line between different syntactic portions can be helpful to obtain the desired result.
+Inserting a blank line between different syntactic portions can be important to obtain the desired rendering.
+For example, a line which starts with `####` may be treated as just a portion of a preceding paragraph instead of a heading if it is not preceded by a  blank line.
 
 [[back to annotated walk-through]](#annotated-walk-through)  
 [[back to topic contents]](#topic-contents)  
