@@ -387,6 +387,7 @@ The file content uses the markdown syntax,
 
 and, depending on browser capabilities and environment, 
 might render like this in the `RiskPaths` Symbol Reference, towards the top of the topic, 
+after the hierarchy and 
 before the dimensions table:
 
 ![ProbMort in RiskPaths Symbol Reference](./images/model_development/symbol_labels_and_notes_1_2024-03-10.png "ProbMort in RiskPaths Symbol Reference")

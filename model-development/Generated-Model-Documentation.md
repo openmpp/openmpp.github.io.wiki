@@ -70,11 +70,10 @@ options generated_documentation = off;
 The User Edition of the Symbol Reference is perhaps best explored interactively. 
 The model code options in `RiskPaths` model turn Developer Edition on, 
 so those options must be turned off to explore the User Edition version of the Symbol Reference.
-To do that, open the `RiskPaths` project and turn off Developer Edition by commenting the following 2 lines in `RiskPaths/code/ompp_options.ompp`:
+To do that, open the `RiskPaths` project and turn off Developer Edition by commenting the following line in `RiskPaths/code/ompp_options.ompp`:
 
 ```cpp
-options symref_developer_edition = on;       // Comment this line to produce the User Edition.
-options symref_unpublished_symbols = on;     // Comment this line to remove symbols which are absent from the UI.
+//options symref_developer_edition = on;  // Uncomment to produce the Developer Edition instead of the User Edition.
 ```
 
 Next, rebuild, run, and click the 'book' icon, 
@@ -84,8 +83,8 @@ By default, a model's Symbol Reference documents only symbols which are exposed 
 Labels and notes for model symbols which are not available to users when the model is run are not published, and are not present in the Symbol Reference.
 This includes parameters and tables suppressed from the model at build time
 and associated classifications, ranges, and partitions not used by other published symbols. 
-Information on attributes is published only if the model was built with microdata output enabled,
-i.e. mode code contains the statement
+Information on attributes is published only if the model was built with microdata output enabled
+using the statement:
 
 ```cpp
 options microdata_output = on;
