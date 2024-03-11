@@ -38,18 +38,23 @@ Each version can be customized using `options` statements in model code.
 The 
 [User Edition](#symbol-reference---user-edition) 
 of the Symbol Reference is targeted to model users.
-It documents all symbols exposed in the UI 
-and deliberately excludes symbols not exposed in the UI. 
-For example, a parameter deliberately suppressed from the UI by its absence in `parameters_retain` statements 
-in model code will be absent in the User Edition of the Symbol Reference.
-Symbols which are used only in model code are also absent, 
-as are cross references for such symbols. 
+It documents all symbols exposed to users 
+and deliberately excludes aspects of a model not exposed to users. 
+Here are some examples of aspects excluded in the User Edition:
+
+* Parameters deliberately suppressed from the UI using `parameters_retain`.
+* Derived parameters
+* Enumerations used only in model code
+* Entity Table filters
+* Attributes not exposed to users
+* Modules
+* cross-reference information on symbol use in model code
 
 The 
 [Developer Edition](#symbol-reference---developer-edition) 
 of the Symbol Reference is targeted to model developers.
 It includes all content in the User Edition, 
-and adds symbols and topics not exposed in the UI. 
+and adds symbols, topics and topic sections for aspects of a model not exposed to users. 
 For example, the Developer Edition includes a topic which lists all model code modules, 
 as well as a topic for each module.
 
