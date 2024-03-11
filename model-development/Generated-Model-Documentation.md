@@ -71,10 +71,10 @@ To explore the User Edition of the Symbol Reference for `RiskPaths`,
 turn off Developer Edition by commenting the following line in `RiskPaths/code/ompp_options.ompp` so that it looks like this:
 
 ```cpp
-//options symref_developer_edition = on;  // Uncomment to produce the Developer Edition instead of the User Edition.
+//options symref_developer_edition = on;
 ```
 
-NExt, rebuild the model, run it, click the 'book' icon, 
+Next, rebuild the model, run it, click the 'book' icon, 
 and from the `RiskPaths Home` topic click `Symbol Reference`.
 
 The browser should look like this:
@@ -105,6 +105,20 @@ attribute    | incomplete
 [[back to topic contents]](#topic-contents)
 
 ### Symbol Reference - Developer Edition
+
+To explore the Developer Edition of the Symbol Reference for `RiskPaths`, 
+turn on Developer Edition by uncommenting the following line in `RiskPaths/code/ompp_options.ompp` so that it looks like this:
+
+```cpp
+options symref_developer_edition = on;
+```
+
+Next, rebuild the model, run it, click the 'book' icon, 
+and from the `RiskPaths Home` topic click `Symbol Reference`.
+
+The browser should look like this:
+
+![RiskPaths Symbol Reference (Developer Edition)](./images/model_development/generated-model-documentation_1_2024-03-10.png "RiskPaths Symbol Reference (Developer Edition)")
 
 The Developer Edition of the Symbol Reference is best understood by exploring it interactively. 
 To do so, open the `RiskPaths` project, build, run, and click the 'book' icon.
