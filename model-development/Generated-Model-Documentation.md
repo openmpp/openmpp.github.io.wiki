@@ -132,39 +132,38 @@ The Developer Edition of the Symbol Reference augments the User Edition as follo
 
 Option                           | Default | Effect if changed from default
 ---------------------------------|-------|---------------------------------
-`symref_main_topic`              | `on`  | Turns off the main topic including the navigation aid table.
-`symref_model_symbol`            | `on`  | Turns off the topic for the unique `model` symbol, if declared in the model.
+`symref_main_topic`              | `on`  | Removes the main topic including the navigation aid table.
+`symref_model_symbol`            | `on`  | Removes the topic for the unique `model` symbol, if declared in the model.
 
 **Options which suppress navigation aids:**
 
 Option                           | Default | Effect if changed from default
 ---------------------------------|-------|---------------------------------
-`symref_parameters_alphabetic`   | `on`  | Turns off the parameters alphabetic list topic.
-`symref_parameter_major_groups`  | `on`  | Turns off the parameter major groups topic.
-`symref_parameter_hierarchy`     | `on`  | Turns off the parameter hierarchy topic and parameter hierarchy breadcrumbs in individual parameter topics.
-`symref_tables_alphabetic`       | `on`  | Turns off the tables alphabetic list topic.
-`symref_table_major_groups`      | `on`  | Turns off the table major groups topic.
-`symref_table_hierarchy`         | `on`  | Turns off the table hierarchy topic and table hierarchy breadcrumbs in individual table 
-`symref_attributes_alphabetic`   | `on`  | Turns off the attributes alphabetic list topic.
-`symref_enumerations_alphabetic` | `on`  | Turns off the enumerations alphabetic list topic.
+`symref_parameters_alphabetic`   | `on`  | Removes the parameters alphabetic list topic.
+`symref_parameter_major_groups`  | `on`  | Removes the parameter major groups topic.
+`symref_parameter_hierarchy`     | `on`  | Removes the parameter hierarchy topic and parameter hierarchy breadcrumbs.
+`symref_tables_alphabetic`       | `on`  | Removes the tables alphabetic list topic.
+`symref_table_major_groups`      | `on`  | Removes the table major groups topic.
+`symref_table_hierarchy`         | `on`  | Removes the table hierarchy topic and table hierarchy breadcrumbs. 
+`symref_attributes_alphabetic`   | `on`  | Removes the attributes alphabetic list topic.
+`symref_enumerations_alphabetic` | `on`  | Removes the enumerations alphabetic list topic.
 
 **Options which suppress individual topics:**
 
 Option                           | Default | Effect if changed from default
 ---------------------------------|-------|---------------------------------
-`symref_topic_parameters`        | `on`  | Turns off individual parameter topics and parameter cross-reference sections in other topics.
-topics.
-`symref_topic_tables`            | `on`  | Turns off individual table topics and table cross-reference sections in other topics.
-`symref_topic_attributes`        | `on`  | Turns off attribute individual topics.
-`symref_topic_enumerations`      | `on`  | Turns off individual enumeration topics and enumeration cross-reference sections in other topics.
+`symref_topic_parameters`        | `on`  | Removes parameter topics and parameter cross-reference sections in other topics.
+`symref_topic_tables`            | `on`  | Removes table topics and table cross-reference sections in other topics.
+`symref_topic_attributes`        | `on`  | Removes attribute topics.
+`symref_topic_enumerations`      | `on`  | Removes enumeration topics and enumeration cross-reference sections in other topics.
 
 **Options controlling symbol notes:**
 
 Option                           | Default | Effect if changed from default
 ---------------------------------|-------|---------------------------------
-`symref_topic_notes`             | `on`  | Turns off the note sections of *all* individual symbol topics.
-`symref_topic_notes_early`       | `on`  | Places notes after other sections in individual symbol topics.
-`symref_topic_note_heading`      | `on`  | Suppresses the Note: heading in individual symbol topics.
+`symref_topic_notes`             | `on`  | Removes the note sections of *all* symbol topics.
+`symref_topic_notes_early`       | `on`  | Places notes after other sections in symbol topics.
+`symref_topic_note_heading`      | `on`  | Suppresses the Note: heading in symbol topics.
 
 **Options affecting only the Developer Edition:**
 
@@ -175,10 +174,10 @@ Option                           | Default | Effect if changed from default
 `symref_global_functions`        | `on`  | Turns off global function cross-reference sections in other topics.
 `symref_entity_functions`        | `on`  | Turns off entity function cross-reference sections in other topics.
 `symref_identity_attributes`     | `on`  | Turns off identity attribute cross-reference sections in other topics.
-`symref_topic_modules`           | `on`  | Turns off module alphabetic list, module individual topics, and module cross-reference sections in other topics.
+`symref_topic_modules`           | `on`  | Turns off module alphabetic list, module topics, and module cross-reference sections in other topics.
 `symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules (if modules are turned on).
 `symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics.
-`symref_topic_attributes_internal` | `off`  | Turns on attribute individual topics for internally-generated attributes.
+`symref_topic_attributes_internal` | `off`  | Turns on attribute topics for internally-generated attributes.
 
 [[back to topic contents]](#topic-contents)
 
@@ -200,11 +199,6 @@ Modules in alphabetic order      | `modules-alphabetic`      |
 Attributes in alphabetic order   | `attributes-alphabetic`   | 
 
 Note that derived parameters published as tables group with tables in the navigation aid topics, not with parameters.
-
-
-
-
-
 
 [[back to topic contents]](#topic-contents)
 
