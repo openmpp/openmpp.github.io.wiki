@@ -5,7 +5,7 @@ Use [GET the list of database cleanup log(s)](Oms-API-GET-list-of-database-clean
 
 **Method:**
 ```
-GET /api/db-cleanup/log/:name
+GET /api/admin/db-cleanup/log/:name
 ```
 
 **Arguments:**
@@ -16,7 +16,7 @@ GET /api/db-cleanup/log/:name
 **Example:**
 
 ```
-curl http://localhost:4040/api/db-cleanup/log/db-cleanup.2024_03_09_00_15_49_684.RiskPaths.sqlite.console.txt
+curl http://localhost:4040/api/admin/db-cleanup/log/db-cleanup.2024_03_09_00_15_49_684.RiskPaths.sqlite.console.txt
 ```
 
 ```

@@ -272,7 +272,9 @@ Following options supported by oms:
 -oms.Languages:      comma-separated list of supported languages, default: en
 -oms.CodePage:       code page to convert source file into utf-8, e.g.: windows-1252
 -oms.DoubleFormat:   format to convert float or double value to string, default: %.15g
--oms.Admin           if true then allow global administrative routes: /admin-all/
+-oms.AdminAll        if true then allow global administrative routes: /admin-all/
+-oms.NoAdmin         if true then disable loca administrative routes: /admin/
+-oms.NoShutdown      if true then disable shutdown route: /shutdown/
 
 -OpenM.LogToConsole:     if true then log to standard output (default true)
 -v:                      if true then log to standard output (short of OpenM.LogToConsole)
