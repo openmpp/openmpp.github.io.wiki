@@ -67,17 +67,19 @@ options generated_documentation = off;
 
 ### Symbol Reference - User Edition
 
-The User Edition of the Symbol Reference is perhaps best explored interactively. 
-The model code options in `RiskPaths` model turn Developer Edition on, 
-so those options must be turned off to explore the User Edition version of the Symbol Reference.
-To do that, open the `RiskPaths` project and turn off Developer Edition by commenting the following line in `RiskPaths/code/ompp_options.ompp`:
+To explore the User Edition of the Symbol Reference for `RiskPaths`, 
+turn off Developer Edition by commenting the following line in `RiskPaths/code/ompp_options.ompp` so that it looks like this:
 
 ```cpp
 //options symref_developer_edition = on;  // Uncomment to produce the Developer Edition instead of the User Edition.
 ```
 
-Next, rebuild, run, and click the 'book' icon, 
+NExt, rebuild the model, run it, click the 'book' icon, 
 and from the `RiskPaths Home` topic click `Symbol Reference`.
+
+The browser should look like this:
+
+
 
 By default, a model's Symbol Reference documents only symbols which are exposed to users. 
 Labels and notes for model symbols which are not available to users when the model is run are not published, and are not present in the Symbol Reference.

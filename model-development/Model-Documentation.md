@@ -130,7 +130,7 @@ or to build a final User Edition version of model documentation for a model rele
 
 In Visual Studio, the Model project OpenM++ property page contains an option to turn building model documentation on or off:
 
-![Model property page in Visual Studio](./images/model_development/generated_model_documentation_model_property_page_2023-12-13.png "Model property page in Visual Studio")
+![Model property page in Visual Studio](./images/model_development/model_documentation_1_2023-12-13.png "Model property page in Visual Studio")
 
 In development environments using `make`, setting the `MODEL_DOC_DISABLE` variable will disable the model documentation build step.
 
