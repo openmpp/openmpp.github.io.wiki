@@ -385,9 +385,9 @@ The file content uses the markdown syntax,
  \(h_{x}\) is the hazard of death and \(q_{x}\) is the annual mortality rate.
 ```
 
-and, depending on browser capabilities and environment, might render like this in the `RiskPaths` Symbol Reference, after the final cross-reference table:
+and, depending on browser capabilities and environment, might render like this in the `RiskPaths` Symbol Reference, towards the top of the topic, before the dimensions table:
 
-![ProbMort in RiskPaths Symbol Reference](./images/model_development/symbol_labels_and_notes_1_2024-02-21.png "ProbMort in RiskPaths Symbol Reference")
+![ProbMort in RiskPaths Symbol Reference](./images/model_development/symbol_labels_and_notes_1_2024-03-10.png "ProbMort in RiskPaths Symbol Reference")
 
 See 
 [writing content](authored-model-documentation#writing-content) 
