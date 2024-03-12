@@ -5,13 +5,13 @@ Use [GET database cleanup log file](Oms-API-GET-database-cleanup-log) method to 
 
 **Method:**
 ```
-GET /api/db-cleanup/log-all
+GET /api/admin/db-cleanup/log-all
 ```
 
 **Example:**
 
 ```
-curl http://localhost:4040/api/db-cleanup/log-all
+curl http://localhost:4040/api/admin/db-cleanup/log-all
 ```
 
 ```
