@@ -175,12 +175,12 @@ Option                           | Default | Effect if changed from default
 Option                           | Default | Effect if changed from default
 ---------------------------------|-------|---------------------------------
 `symref_developer_edition`       | `off` | Turns on symbols not exposed to users and appends "(Developer Edition)" to title in main topic.
-`symref_unpublished_symbols`     | `on`  | Turns off unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` statements in model code.
-`symref_global_functions`        | `on`  | Turns off global function cross-reference sections in other topics.
-`symref_entity_functions`        | `on`  | Turns off entity function cross-reference sections in other topics.
-`symref_identity_attributes`     | `on`  | Turns off identity attribute cross-reference sections in other topics.
-`symref_topic_modules`           | `on`  | Turns off module alphabetic list, module topics, and module cross-reference sections in other topics.
-`symref_topic_modules_use`       | `off` | Includes `use` modules as well as model `code` modules (if modules are turned on).
+`symref_unpublished_symbols`     | `on`  | Removes unpublished symbols, e.g. those absent due to `parameters_retain` or `tables_retain` statements in model code.
+`symref_global_functions`        | `on`  | Removes global function cross-reference sections in symbol topics.
+`symref_entity_functions`        | `on`  | Removes entity function cross-reference sections in symbol topics.
+`symref_identity_attributes`     | `on`  | Removes identity attribute cross-reference sections in symbol topics.
+`symref_topic_modules`           | `on`  | Removes module alphabetic list, module topics, and module cross-reference sections in symbol topics.
+`symref_topic_modules_use`       | `off`  | Includes `use` module topics.
 `symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics.
 `symref_topic_attributes_internal` | `on`  | Turns off attribute topics for internally-generated attributes, including derived attributes.
 
@@ -192,14 +192,14 @@ The following table lists navigation aid topics in the Symbol Reference.
 
 Navigation aid                   | Topic name                | Description and notes
 ---------------------------------|---------------------------|--------------
-Symbol Reference                 | `symbol-reference`        | The Symbol Reference main topic.
+Symbol Reference                 | `symbol&ndash;reference`        | The Symbol Reference main topic.
 Parameters in alphabetic order   | `parameters-alphabetic`   | 
 Parameter hierarchy              | `parameter-hierarchy`     | Present if the model has at least one published parameter group. May contain a trailing 'Orphan parameters' group.
 Parameter major groups           | `parameter-major_groups`  | Present if parameter hierarchy present.
 Tables in alphabetic order       | `tables-alphabetic`       | 
 Table hierarchy                  | `table-hierarchy`         | Present if the model has at least one published table group. May contain a trailing 'Orphan tables' group.
 Table major groups               | `table-major-groups`      |  Present if table hierarchy present.
-Enumerations in alphabetic order | `enumerations-alphabetic` | 
+Enumerations in alphabetic order | `enumerations&ndash;alphabetic` | 
 Modules in alphabetic order      | `modules-alphabetic`      | 
 Attributes in alphabetic order   | `attributes-alphabetic`   | 
 
