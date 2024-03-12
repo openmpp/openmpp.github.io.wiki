@@ -199,7 +199,7 @@ Parameter major groups           | `parameter-major_groups`  | Present if parame
 Tables in alphabetic order       | `tables-alphabetic`       | 
 Table hierarchy                  | `table-hierarchy`         | Present if the model has at least one published table group. May contain a trailing 'Orphan tables' group.
 Table major groups               | `table-major-groups`      |  Present if table hierarchy present.
-Enumerations in alphabetic order | enumerations&ndash;alphabetic | 
+Enumerations in alphabetic order | enumerations&#8209;alphabetic | 
 Modules in alphabetic order      | `modules-alphabetic`      | 
 Attributes in alphabetic order   | `attributes-alphabetic`   | 
 
