@@ -195,7 +195,7 @@ Navigation aid                   | Topic name                | Description and n
 Symbol Reference                 | symbol-reference        | The Symbol Reference main topic.
 Parameters in alphabetic order   | parameters-alphabetic   | 
 Parameter hierarchy              | parameter-hierarchy     | Present if the model has at least one published parameter group. May contain a trailing 'Orphan parameters' group.
-Parameter major groups           | parameter-major-groups  | Present if parameter hierarchy present.
+Parameter major groups           | parameter&#8209;major&#8209;groups  | Present if parameter hierarchy present.
 Tables in alphabetic order       | tables-alphabetic       | 
 Table hierarchy                  | table-hierarchy         | Present if the model has at least one published table group. May contain a trailing 'Orphan tables' group.
 Table major groups               | table-major-groups      |  Present if table hierarchy present.
