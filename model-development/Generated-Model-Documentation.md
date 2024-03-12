@@ -192,14 +192,14 @@ The following table lists navigation aid topics in the Symbol Reference.
 
 Navigation aid                   | Topic name                | Description and notes
 ---------------------------------|---------------------------|--------------
-Symbol Reference                 | `symbol&ndash;reference`        | The Symbol Reference main topic.
+Symbol Reference                 | `symbol-reference`        | The Symbol Reference main topic.
 Parameters in alphabetic order   | `parameters-alphabetic`   | 
 Parameter hierarchy              | `parameter-hierarchy`     | Present if the model has at least one published parameter group. May contain a trailing 'Orphan parameters' group.
 Parameter major groups           | `parameter-major_groups`  | Present if parameter hierarchy present.
 Tables in alphabetic order       | `tables-alphabetic`       | 
 Table hierarchy                  | `table-hierarchy`         | Present if the model has at least one published table group. May contain a trailing 'Orphan tables' group.
 Table major groups               | `table-major-groups`      |  Present if table hierarchy present.
-Enumerations in alphabetic order | `enumerations&ndash;alphabetic` | 
+Enumerations in alphabetic order | enumerations&ndash;alphabetic | 
 Modules in alphabetic order      | `modules-alphabetic`      | 
 Attributes in alphabetic order   | `attributes-alphabetic`   | 
 
