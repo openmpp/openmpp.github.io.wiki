@@ -566,7 +566,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     POST /api/admin/jobs-pause/:pause
 
 #### [POST a request to pause all queues of model runs](Oms-API-POST-jobs-all-pause)
-    POST /admin-all/jobs-pause/:pause
+    POST /api/admin-all/jobs-pause/:pause
 
 #### [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
     PUT /shutdown
