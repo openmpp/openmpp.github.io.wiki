@@ -179,8 +179,8 @@ Option                           | Default | Effect if changed from default
 `symref_global_functions`        | `on`  | Removes global function cross-reference sections in symbol topics.
 `symref_entity_functions`        | `on`  | Removes entity function cross-reference sections in symbol topics.
 `symref_identity_attributes`     | `on`  | Removes identity attribute cross-reference sections in symbol topics.
-`symref_topic_entity_sets`       | `on`  | Removes entity set alphabetic list, entity set topics, and entity set cross-reference sections in symbol topics.
-`symref_topic_modules`           | `on`  | Removes module alphabetic list, module topics, and module cross-reference sections in symbol topics.
+`symref_topic_entity_sets`       | `on`  | Removes entity set alphabetic list, topics, and cross-reference sections in symbol topics.
+`symref_topic_modules`           | `on`  | Removes module alphabetic list, topics, and cross-reference sections in symbol topics.
 `symref_topic_modules_use`       | `off`  | Includes `use` module topics.
 `symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics.
 `symref_topic_attributes_internal` | `on`  | Turns off attribute topics for internally-generated attributes, including derived attributes.
@@ -203,6 +203,7 @@ Table major groups               | table-major-groups      |  Present if table h
 Enumerations in alphabetic order | enumerations&#8209;alphabetic | 
 Modules in alphabetic order      | modules-alphabetic      | 
 Attributes in alphabetic order   | attributes-alphabetic   | 
+Entity sets in alphabetic order  | entity-sets-alphabetic  | 
 
 Note that derived parameters published as tables group with tables in the navigation aid topics, not with parameters.
 
