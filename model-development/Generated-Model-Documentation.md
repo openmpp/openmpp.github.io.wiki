@@ -179,6 +179,7 @@ Option                           | Default | Effect if changed from default
 `symref_global_functions`        | `on`  | Removes global function cross-reference sections in symbol topics.
 `symref_entity_functions`        | `on`  | Removes entity function cross-reference sections in symbol topics.
 `symref_identity_attributes`     | `on`  | Removes identity attribute cross-reference sections in symbol topics.
+`symref_topic_entity_sets`       | `on`  | Removes entity set alphabetic list, entity set topics, and entity set cross-reference sections in symbol topics.
 `symref_topic_modules`           | `on`  | Removes module alphabetic list, module topics, and module cross-reference sections in symbol topics.
 `symref_topic_modules_use`       | `off`  | Includes `use` module topics.
 `symref_topic_modules_symbols_declared`  | `on` | Turns off the alphabetic "symbols declared" section in individual module topics.
