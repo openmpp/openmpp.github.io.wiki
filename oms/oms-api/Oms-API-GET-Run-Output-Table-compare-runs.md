@@ -43,6 +43,7 @@ but if there are multiple runs with same name in database than result is undefin
 * `diff   ` differenece of values between variant and base run, e.g.: `Expr0[variant] - Expr0[base]`
 * `ratio  ` ratio of values between variant and base run, e.g.: `Expr0[variant] / Expr0[base]`
 * `percent` proportional difference multipled by 100, e.g.: `100 * (Expr0[variant] - Expr0[base]) / Expr0[base]`
+
 Or a list of comma-separated expressions, for example: `expr0, expr1[variant] + expr2[base]`
 ```
 :start - (optional) start "page" row number, zero-based.
