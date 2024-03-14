@@ -45,6 +45,7 @@ Additional measure must be one of:
 * `sd   ` standard deviation of expression sub-values
 * `se   ` standard error of expression sub-values
 * `cv   ` coefficient of variation of expression sub-values
+
 Or a list of comma-separated aggreagated expressions, for example: OM_AVG(acc0) , 2 * SQRT(OM_SUM(acc1) - OM_SD(acc0))
 
 It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
