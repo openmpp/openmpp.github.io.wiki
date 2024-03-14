@@ -75,8 +75,8 @@ Accumulators are low level simulation results and useful mostly to analyze simul
 
 ### Aggregated output values
 
-On top of accumulator values for each sub-value model can produce more meaningful output results by using OpenM++ output expressions, i.e.: median value across all sub-values.
-To do that model developer (or model user) can specify output aggregation expression, for example, median value is: `OM_AVG(acc0)`.
+On top of accumulator values for each sub-value model can produce more meaningful output results by using OpenM++ output expressions, i.e.: average value across all sub-values.
+To do that model developer (or model user) can specify output aggregation expression, for example, average value is: `OM_AVG(acc0)`.
 
 Each "value" output table can contain unlimited (reasonably unlimited) amount of aggregation expressions.
 Each expression must include aggregation function(s) with accumulators as argument(s) and, optionally, other arithmetic operators and basic SQL functions, such as `ABS` or `SQRT`.
@@ -159,7 +159,7 @@ It is possible, as you can see, combine and nest aggregation functions in the ex
 * accumulators always must be inside some aggregation function, i.e. this is an error: `acc0 + OM_SUM(acc1)` because `acc0` is not aggregated.
 
 If you want to aggregate simulation results in your own way then it is always possible to combine openM++ and standard SQL functions in some custom expression.
-For example, if sub-values of your model is parts of large population then your may want to collect count and sum in separate accumulators and instead of `OM_AVG(...)` use custom median expression, like:
+For example, if sub-values of your model is parts of large population then your may want to collect count and sum in separate accumulators and instead of `OM_AVG(...)` use custom average expression, like:
 ```
 OM_SUM(acc0) / OM_SUM(acc1)
 ```
