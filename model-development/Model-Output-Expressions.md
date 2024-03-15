@@ -162,8 +162,8 @@ Accumulators always must be inside some aggregation function, i.e. this is an er
 For example:
 * `OM_SUM( acc1 + acc0 )` is correct
 * `OM_SUM( acc1 ) + acc0` incorrect
-* `OM_SUM(acc2 / OM_DIV_BY(acc0) )` is correct
-* `OM_SUM(acc2) / OM_DIV_BY(acc0) ` incorrect
+* `OM_SUM( acc2 / OM_DIV_BY(acc0) )` is correct
+* `OM_SUM(acc2) / OM_DIV_BY(acc0)  ` incorrect
 * `OM_AVG(acc2) + OM_SUM( OM_AVG(acc1) + acc0 )` is correct
 * `OM_AVG(acc2) + OM_SUM( OM_AVG(acc1) ) + acc0` incorrect
 
