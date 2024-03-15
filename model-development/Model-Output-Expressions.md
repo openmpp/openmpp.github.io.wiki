@@ -144,7 +144,7 @@ There are also non-aggregation functions available:
     CASE WHEN ABS(acc0) > 1.0e-37 THEN acc0 ELSE NULL END
 ```
 
-If your expression include divide by operator then it is strongly recommended to wrap a denominator into `OM_DIV_BY()` function to prevent an error when divisor is zero or very small value. For example, if your expression is `acc1 / acc0` then use do `acc1 / OM_DIV_BY(acc0)`.
+If your expression include divide by operator then it is recommended to wrap a denominator into `OM_DIV_BY()` function to prevent an error when divisor is zero or very small value. For example, if your expression is `acc1 / acc0` then use do `acc1 / OM_DIV_BY(acc0)`.
 
 Aggregation expression can be more complex than a single function, for example:
 `OM_SUM(acc0) / OM_COUNT(acc0)` is equivalent of `OM_AVG(acc0)`. And `OM_SD(acc1)` can be written as:
@@ -153,10 +153,19 @@ SQRT(OM_SUM( (acc1 - OM_AVG(acc1) * (acc1 - OM_AVG(acc1) ) / ( OM_COUNT(acc1) - 
 ```
 It is possible, as you can see, combine and nest aggregation functions in the expression.
 
-**It is important** to understand:
+**Important**:
 * openM++ does aggregation across the sub-values, or other word, COUNT() is (almost) always number of sub-values.
 * aggregation done by underlying SQL database, so, only non-NULL accumulator values are aggregated, so, COUNT() is number of non-NULL accumultor values across sub-values.
-* accumulators always must be inside some aggregation function, i.e. this is an error: `acc0 + OM_SUM(acc1)` because `acc0` is not aggregated.
+
+**Important**:
+Accumulators always must be inside some aggregation function, i.e. this is an error: `acc0 + OM_SUM(acc1)` because `acc0` is not aggregated. This is also an error: `OM_SUM(acc1) / OM_DIV_BY(acc0)` because `OM_DIV_BY` and `OM_IF` are non-aggregation functions. Output table expression is a single value produced as aggregation over sub-values and therefore accumulators must be wrapped into aggregation functions.
+For example:
+* `OM_SUM( acc1 + acc0 )` is correct
+* `OM_SUM( acc1 ) + acc0` incorrect
+* `OM_SUM(acc2 / OM_DIV_BY(acc0) )` is correct
+* `OM_SUM(acc2) / OM_DIV_BY(acc0) ` incorrect
+* `OM_AVG(acc2) + OM_SUM( OM_AVG(acc1) + acc0 )` is correct
+* `OM_AVG(acc2) + OM_SUM( OM_AVG(acc1) ) + acc0` incorrect
 
 If you want to aggregate simulation results in your own way then it is always possible to combine openM++ and standard SQL functions in some custom expression.
 For example, if sub-values of your model is parts of large population then your may want to collect count and sum in separate accumulators and instead of `OM_AVG(...)` use custom average expression, like:
