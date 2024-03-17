@@ -5,6 +5,7 @@ This topic contains links to model development topics which have not yet been in
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
 * [Create Import Set](create-import-set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
+* [Derived Tables](Derived-Tables): Derived tables
 * [Entity Attributes in C++](Entity-Attributes-in-Cpp): Resolving C++ errors in statements using entity attributes
 * [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
 * [Entity Member Packing](Entity-Member-Packing): How to pack entity members to reduce memory use
@@ -28,6 +29,7 @@ This topic contains links to model development topics which have not yet been in
 * [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content): Control parameter and table presence and display
 * [Population Size and Scaling](Population-Size-and-Scaling): How a model specifies population size and population scaling
 * [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
+* [Tables](Tables): Output tables
 * [Test Models](Test-Models): The test_models utility to build, run, and compare model results
 * [Time-like and Event-like Attributes](time-like-and-event-like-attributes): Definition of time-like and event-like attributes, and restrictions on use
 * [Use Modules](Use-Modules): The `use` statement and supplied library of `use` framework modules
