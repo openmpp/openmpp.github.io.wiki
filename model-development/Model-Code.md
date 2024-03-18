@@ -5,6 +5,7 @@ This topic contains general information about the source code of an OpenM++ mode
 #### Topic contents
 * [Coding a model](#coding-a-model)
 * [Code folder and source files](#code-folder-and-source-files)
+* [Doc folder and documentation files](#doc-folder-and-documentation-files)
 * [Source file content](#source-file-content)
 * [Default scenario](#default-scenario)
 * [Model build](#model-build)
@@ -127,6 +128,24 @@ Some source files in the OpenM++ model code folder have fixed names and fixed co
 * `case_based.h` Model-independent declaration of a structure present in case-based models, included in `custom.h`.
 * *Modgen-specific*: `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based Modgen model.
 * *Modgen-specific*: `modgen_time_based.mpp` Model-independent implementation of the simulation core of a time-based Modgen model.
+
+[[back to topic contents]](#topic-contents)
+
+### Doc folder and documentation files
+
+The human language documentation of an OpenM++ model is embedded in the model source code in Label and Note comments and in a single model documentation folder, e.g. `RiskPaths/doc` for the `RiskPaths` model. 
+Each model documentation file has a name and extensions which determine its language and role when model documentation is built, for example:
+
+* `NOTE.SymbolName.EN.md` Markdown file documenting the model symbol `SymbolName` in English.
+* `NOTE.SymbolName.FR.md` Markdown file documenting the model symbol `SymbolName` in French.
+* `LABEL.SymbolName.EN.txt` Text file containing the label of the model symbol `SymbolName` in English.
+* `LABEL.SymbolName.FR.txt` Text file containing the label of the model symbol `SymbolName` in French.
+* `NOTE.SymbolName.FR.md` Markdown file documenting the model symbol `SymbolName` in French.
+* `Home.EN.md` Markdown file containing the home topic of the Authored Model Documentation in English.
+* `Home.FR.md` Markdown file containing the home topic of the Authored Model Documentation in French.
+* `TopicName.EN.md` Markdown file containing the autonomous authored topic `TopicName` in English.
+* `TopicName.FR.md` Markdown file containing the autonomous authored topic `TopicName` in English.
+* `AuxiliaryInformation.pdf` Auxiliary downloadable PDF documentation file.
 
 [[back to topic contents]](#topic-contents)
 
