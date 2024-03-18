@@ -120,6 +120,7 @@ The following model-specific source files must be present:
 The following model source file is present, by convention:
 
 * `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of framework source code modules to be incorporated when the model is built. Framework source code modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.  For more information, see [OpenM++ Framework Library](topic-placeholder).
+* `ompp_options.ompp` Model-specific source file containing `options` statements which specify commonly modified model options, such as Model Documentation options.
 
 Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically a model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, for example from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.  They are:
 
