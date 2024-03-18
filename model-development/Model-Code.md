@@ -117,7 +117,7 @@ The following model-specific source files must be present:
 * `custom.h` C++ header file containing model-specific declarations.
 * `custom_early.h` C++ header file containing model-specific declarations early in header file inclusion order.
 
-The following model source file is present, by convention:
+The following model source files are present, by convention:
 
 * `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of framework source code modules to be incorporated when the model is built. Framework source code modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.  For more information, see [OpenM++ Framework Library](topic-placeholder).
 * `ompp_options.ompp` Model-specific source file containing `options` statements which specify commonly modified model options, such as Model Documentation options.
