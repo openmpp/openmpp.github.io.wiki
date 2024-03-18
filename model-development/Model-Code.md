@@ -133,19 +133,20 @@ Some source files in the OpenM++ model code folder have fixed names and fixed co
 
 ### Doc folder and documentation files
 
-The human language documentation of an OpenM++ model is embedded in the model source code in Label and Note comments and in a single model documentation folder, e.g. `RiskPaths/doc` for the `RiskPaths` model. 
-Each model documentation file has a name and extensions which determine its language and role when model documentation is built, for example:
+The human language documentation of an OpenM++ model can be embedded in the model source code in Label and Note comments or in files in a single model documentation folder, e.g. `RiskPaths/doc` for the `RiskPaths` model. 
+Each model documentation file has a name and extension which determine its language and role when model documentation is built, for example:
 
 * `NOTE.SymbolName.EN.md` Markdown file documenting the model symbol `SymbolName` in English.
 * `NOTE.SymbolName.FR.md` Markdown file documenting the model symbol `SymbolName` in French.
 * `LABEL.SymbolName.EN.txt` Text file containing the label of the model symbol `SymbolName` in English.
 * `LABEL.SymbolName.FR.txt` Text file containing the label of the model symbol `SymbolName` in French.
-* `NOTE.SymbolName.FR.md` Markdown file documenting the model symbol `SymbolName` in French.
-* `Home.EN.md` Markdown file containing the home topic of the Authored Model Documentation in English.
-* `Home.FR.md` Markdown file containing the home topic of the Authored Model Documentation in French.
+* `Home.EN.md` Markdown file containing the Home topic of the Authored Model Documentation in English.
+* `Home.FR.md` Markdown file containing the Home topic of the Authored Model Documentation in French.
 * `TopicName.EN.md` Markdown file containing the autonomous authored topic `TopicName` in English.
 * `TopicName.FR.md` Markdown file containing the autonomous authored topic `TopicName` in English.
-* `AuxiliaryInformation.pdf` Auxiliary downloadable PDF documentation file.
+* `*.pdf` Auxiliary downloadable PDF documentation file
+
+See [Model Documentation](Model-Documentation) for more about model documentation.
 
 [[back to topic contents]](#topic-contents)
 
