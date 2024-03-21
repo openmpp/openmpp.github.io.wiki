@@ -130,7 +130,7 @@ Run-level formula   | `OM_SUM(acc1) / OM_DIV_BY(acc2)` | `OM_AVG(acc1)` | `OM_AV
 Run-level value     | 0.66666 | 1.0 | 1.5
 
 In words, the override formula computes `E0` by summing the numerators over the subs, 
-summing the denominators over the subs, and computing the quotient.  
+summing the denominators over the subs, and then computing the quotient.  
 The run result for `E0` is  
 ```
 E0 = (1+1)/(1+2)
