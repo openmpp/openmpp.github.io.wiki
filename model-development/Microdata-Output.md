@@ -1280,6 +1280,7 @@ This definition might be used in a model which outputs a microdata record for ea
 if the number of entities might vary from one run to another due to parameter differences (e.g. fertility).
 
 For a model based on a microdata input file where each input record has a unique personal identification number `person_id`, 
+and in which only a single microdata record is output for each `Person`, 
 a suitable definition might look like:
 
 ```cpp
