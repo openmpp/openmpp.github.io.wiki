@@ -16,7 +16,7 @@ Topic summary, two sentences max.
 
 ### Introduction and outline
 
-Content to follow.
+**Under construction**: content to follow...
 
 [[back to topic contents]](#topic-contents)
 
@@ -27,6 +27,8 @@ The aggregation method depends on the kind of model (case-based or time-based),
 the `measures_method` option, 
 the kind of table (entity or derived), 
 and for entity tables the measure statistic (count, sum, etc.).
+
+**Under construction**: content to follow...
 
 Model code computes the values of a derived table, 
 so for derived tables, OpenM++ sets the run-level aggregated result to the average of the sub values.
