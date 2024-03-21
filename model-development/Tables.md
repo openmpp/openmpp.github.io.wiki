@@ -66,10 +66,10 @@ For this example, model code populates the cells mechanically for each sub as fo
 
 Here are the values of this table for each sub for a 2-sub run:
 
-Sub   | `E0`    | `E1`      | `E2`
-------|---------|-----------|-----------
-0     | 1.0     |  1.0      | 1.0
-1     | 0.5     |  1.0      | 2.0
+Sub   | E0    | E1   | E2
+------|-------|------|-----
+0     | 1.0   |  1.0 | 1.0
+1     | 0.5   |  1.0 | 2.0
 
 <details>
 <summary>Here's the model code which populates `T00_Test` for each sub:</summary>
@@ -88,14 +88,15 @@ void UserTables()
 ```
 </details>
 
-The run-level table result is normally calculated using the `OM_AVG()` aggregation function:
+Because `T00_Test` is a derived table, 
+the run-level value is normally calculated using the `OM_AVG()` aggregation function, as follows:
 
  Sub  | E0      | E1        | E2
 ------|---------|-----------|-----------
 0     | 1.0     |  1.0      | 1.0
 1     | 0.5     |  1.0      | 2.0
-run formula   | `OM_AVG(acc0)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
-run value     | 0.75 | 1.0 | 1.5
+Run-level formula   | `OM_AVG(acc0)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
+Run-level value     | 0.75 | 1.0 | 1.5
 
 With the override formula
 
@@ -103,14 +104,14 @@ With the override formula
 //EXPR T00_Test.E0 OM_SUM(acc1) / OM_DIV_BY(acc2)
 ```
 
-The calculation becomes
+The calculation instead becomes
 
  Sub  | E0      | E1        | E2
 ------|---------|-----------|-----------
 0     | 1.0     |  1.0      | 1.0
 1     | 0.5     |  1.0      | 2.0
-run formula   | `OM_SUM(acc1) / OM_DIV_BY(acc2)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
-run value     | 0.66666 | 1.0 | 1.5
+Run-level formula   | `OM_SUM(acc1) / OM_DIV_BY(acc2)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
+Run-level value     | 0.66666 | 1.0 | 1.5
 
 [[back to topic contents]](#topic-contents)
 
