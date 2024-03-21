@@ -1257,27 +1257,38 @@ A model run-time error will occur if uniqueness of the microdata key is violated
  The line `Error at microdata: 2100, 100, 3` indicates that the record `{2100, 100,3}` violated key uniqueness.  The first value is the non-unique `key` value, which is `2100` in this example.
 The following values are the other attributes of the microdata record with the non-unique `key`
 
-The default implementation of `get_entity_key` returns `entity_id` which is guaranteed to be unique for every entity in a run, but that key may not be suitable for matching microdata output records between two runs.
-In particular, it would not be suitable as a unique key for microdata output records if multiple multiple records are written for an entity, for example if `microdata_write_on_event` is `on`.
-
-The case-based model in [Example 4](#worked-example-4) requires a custom implementation of `get_microdata_key` to correctly match `Person` microdata results between two runs, because in that model the number of secondary entities in a case can vary between two runs.
-The time-based model in [Example 3](#worked-example-3) can use the standard implementation of `get_microdata_key` because there are no additions to the starting population of `Host` entities created at the beginning of a run,
+The case-based model in [Example 4](#worked-example-4) supplies a custom implementation of `get_microdata_key()` to correctly match `Person` microdata results between two runs, because in that model the number of secondary entities in a case can vary between two runs.
+The time-based model in [Example 3](#worked-example-3) uses the standard implementation of `get_microdata_key()` because there are no additions to the starting population of `Host` entities created at the beginning of a run,
 and runs of equal size are being compared.
 
-The following hypothetical definition of `get_microdata_key()` uses the helper function `xz_crc64` to combine the starting value of `entity_id` and `report_time` to create the microdata key.
+The following hypothetical definition of `get_microdata_key()` uses the helper function `xz_crc64` to combine the value of `get_entity_key()` and `report_time` to create the microdata key.
 `xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together using successive calls.
 
 ```cpp
 uint64_t Host::get_microdata_key()
 {
 	uint64_t key64 = 0;
-	key64 = xz_crc64((uint8_t*)&entity_id, sizeof(entity_id), key64);
+    auto entity_key = get_entity_key();
+	key64 = xz_crc64((uint8_t*)&entity_key, sizeof(entity_key), key64);
 	key64 = xz_crc64((uint8_t*)&report_time, sizeof(report_time), key64);
 	return key64;
 }
 ```
 
-This definition would be appropriate for a model which outputs a microdata record for each entity at each `report_time`.
+This definition might be used in a model which outputs a microdata record for each entity at each `report_time`, 
+if the number of entities might vary from one run to another due to parameter differences (e.g. fertility).
+
+If the model is based on a microdata input file where each input record has a unique personal identification number `person_id`, 
+a suitable definition might look like:
+
+```cpp
+uint64_t Host::get_microdata_key()
+{
+	uint64_t key64;
+	key64 = person_id;
+	return key64;
+}
+```
 
 [[back to topic contents]](#topic-contents)
 
