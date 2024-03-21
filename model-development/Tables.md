@@ -98,13 +98,16 @@ the run-level value is normally calculated using the `OM_AVG()` aggregation func
 Run-level formula   | `OM_AVG(acc0)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
 Run-level value     | 0.75 | 1.0 | 1.5
 
-With the override formula
+In words, the default formula computes `E0` by averaging the ratios in `E0` over the subs.  
+The run result for `E0` is `((1/1) + (1/2))/2 = 0.75`
+
+Using the override formula for `E0`
 
 ```
 //EXPR T00_Test.E0 OM_SUM(acc1) / OM_DIV_BY(acc2)
 ```
 
-The calculation instead becomes
+the calculation instead becomes
 
  Sub  | E0      | E1        | E2
 ------|---------|-----------|-----------
@@ -112,6 +115,11 @@ The calculation instead becomes
 1     | 0.5     |  1.0      | 2.0
 Run-level formula   | `OM_SUM(acc1) / OM_DIV_BY(acc2)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
 Run-level value     | 0.66666 | 1.0 | 1.5
+
+In words, the override formula computes `E0` by summing the numerators over the subs, 
+summing the denominators over the subs, and computing the quotient.  
+The run result for `E0` is `(1+1)/(1+2) = 0.66666`
+
 
 [[back to topic contents]](#topic-contents)
 
