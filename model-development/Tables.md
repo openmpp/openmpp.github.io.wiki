@@ -72,7 +72,7 @@ Sub   | `E0`    | `E1`      | `E2`
 1     | 0.5     |  1.0      | 2.0
 
 <details>
-<summary>The model code which populates `T00_Test` for each sub:</summary>
+<summary>Here's the model code which populates `T00_Test` for each sub:</summary>
 
 ```cpp
 void UserTables()
@@ -107,8 +107,6 @@ The calculation becomes
 
  Sub  | E0      | E1        | E2
 ------|---------|-----------|-----------
-      | `acc0`  | `acc1`    | `acc2`
-      | quotient| numerator | denominator
 0     | 1.0     |  1.0      | 1.0
 1     | 0.5     |  1.0      | 2.0
 run formula   | `OM_SUM(acc1) / OM_DIV_BY(acc2)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
