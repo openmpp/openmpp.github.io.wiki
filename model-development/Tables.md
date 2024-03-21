@@ -46,7 +46,8 @@ The syntax has three parts:
 2. The two-part name of a table measure 
 3. The expression used to compute the run-level value for that measure, in [model output expression](Model-Output-Expressions) syntax using the table's accumulators.
 
-Here's the declaration of the derived table used in the above example:
+Here's a worked example, 
+using the derived table `T00_Test`:
 
 ```cpp
 derived_table T00_Test
@@ -59,8 +60,8 @@ derived_table T00_Test
 };
 ```
 
-This table has no enumeration dimensions.
-The measure dimension has 3 values, `E0`, `E1`, and `E2`.
+This table has no enumeration dimensions, and consists of a single cell (not counting the measure dimension). 
+The measure dimension has 3 measures/expressions: `E0`, `E1`, and `E2`.
 As with all derived tables, 
 each measure has an implicit associated 'fake' accumulator which for this table are named `acc0`, `acc1`, and `acc2`.
 
@@ -105,9 +106,15 @@ Run-level value     | 0.75 | 1.0 | 1.5
 
 In words, the default formula computes `E0` by averaging the ratios in `E0` over the subs.  
 The run result for `E0` is 
-`((1/1) + (1/2))/2 = (1.0 + 0.5) / 2 = 1.5 / 2 = 0.75`
+```
+E0 = ((1/1) + (1/2))/2
+   = (1.0 + 0.5) / 2
+   = 1.5 / 2
+   = 0.75
+``` 
 
-If the formula for `E0` is overidden using
+
+If the formula to compute `E0` at the run-level is overridden by
 
 ```
 //EXPR T00_Test.E0 OM_SUM(acc1) / OM_DIV_BY(acc2)
@@ -125,8 +132,11 @@ Run-level value     | 0.66666 | 1.0 | 1.5
 In words, the override formula computes `E0` by summing the numerators over the subs, 
 summing the denominators over the subs, and computing the quotient.  
 The run result for `E0` is  
-`(1+1)/(1+2) = 2.0 / 3.0 = 0.66666`
-
+```
+E0 = (1+1)/(1+2)
+   = 2.0 / 3.0
+   = 0.66666
+```
 
 [[back to topic contents]](#topic-contents)
 
