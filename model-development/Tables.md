@@ -44,7 +44,7 @@ The formula to compute run-level results can be specified explicitly for a table
 The syntax has three parts:
 1. The introductory `//EXPR` single-line comment
 2. The two-part name of a table measure 
-3. The expression used to compute the run-level value for that measure, using the table accumulators.
+3. The expression used to compute the run-level value for that measure, in [model output expression](Model-Output-Expressions) syntax using the table's accumulators.
 
 Here's the declaration of the derived table used in the above example:
 
