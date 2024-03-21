@@ -1226,7 +1226,8 @@ If this function is not defined in model code, the OpenM++ compiler will provide
 ```
 
 where `om_microdata_counter` is an internally-maintained counter of output microdata records for each individual entity. 
-This formula assures that the microdata key is unique because it combines the unique `entity_id` with an entity-specific counter of microdata records output for that entity.
+This formula produces unique microdata keys because it combines the unique `entity_id` with an entity-specific counter of microdata records output for that entity. 
+Uniqueness is guaranteed provided that fewer than 10,000 microdata records are output for a single entity.
 
 For example, if microdata is output at each event using the `microdata_write_on_event` option, 
 the default microdata key would be 
