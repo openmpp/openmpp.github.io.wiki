@@ -35,7 +35,7 @@ so for derived tables, OpenM++ sets the run-level aggregated result to the avera
 
 ### Overriding run-level results
 
-The aggregation method can be specified explicitly for a table measure by providing an expression illustrated by the following example:
+The formula to compute run-level results can be specified explicitly for a table measure by providing an expression in model code, as illustrated by the following example:
 
 ```cpp
 //EXPR T00_Test.E0 OM_SUM(acc1) / OM_DIV_BY(acc2)
@@ -43,8 +43,8 @@ The aggregation method can be specified explicitly for a table measure by provid
 
 The syntax has three parts:
 1. The introductory `//EXPR` single-line comment
-2. The two-part name of a table measure (see 
-3. The expression used to compute the run-level value for that measure.
+2. The two-part name of a table measure 
+3. The expression used to compute the run-level value for that measure, using the table accumulators.
 
 Here's the declaration of the derived table used in the above example:
 
@@ -64,7 +64,7 @@ The measure dimension has 3 values, `E0`, `E1`, and `E2`.
 As with all derived tables, 
 each measure has an implicit associated 'fake' accumulator which for this table are named `acc0`, `acc1`, and `acc2`.
 
-For this example, model code populates the cells mechanically for each sub as follows:
+In this example, model code populates the cells mechanically for each sub as follows:
 * The cell `E1` is always set to `1.0`.
 * The cell `E2` is set to the number of the sub `{0,1,2, ...}`.
 * The cell `E0` is set to the quotient `E1 / E2`.
@@ -104,9 +104,10 @@ Run-level formula   | `OM_AVG(acc0)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
 Run-level value     | 0.75 | 1.0 | 1.5
 
 In words, the default formula computes `E0` by averaging the ratios in `E0` over the subs.  
-The run result for `E0` is `((1/1) + (1/2))/2 = 0.75`
+The run result for `E0` is 
+`((1/1) + (1/2))/2 = (1.0 + 0.5) / 2 = 1.5 / 2 = 0.75`
 
-Using the override formula for `E0`
+If the formula for `E0` is overidden using
 
 ```
 //EXPR T00_Test.E0 OM_SUM(acc1) / OM_DIV_BY(acc2)
@@ -123,7 +124,8 @@ Run-level value     | 0.66666 | 1.0 | 1.5
 
 In words, the override formula computes `E0` by summing the numerators over the subs, 
 summing the denominators over the subs, and computing the quotient.  
-The run result for `E0` is `(1+1)/(1+2) = 0.66666`
+The run result for `E0` is  
+`(1+1)/(1+2) = 2.0 / 3.0 = 0.66666`
 
 
 [[back to topic contents]](#topic-contents)
