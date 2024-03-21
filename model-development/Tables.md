@@ -30,7 +30,7 @@ and for entity tables the measure statistic (count, sum, etc.).
 
 ### Overriding the aggregation method
 
-The aggregation method can be specified explicitly for a table measure by providing an expression using syntax like:
+The aggregation method can be specified explicitly for a table measure by providing an expression illustrated by the following example:
 
 ```cpp
 //EXPR T00_Test.E0 OM_SUM(acc1) / OM_DIV_BY(acc2)
@@ -39,7 +39,7 @@ The aggregation method can be specified explicitly for a table measure by provid
 The syntax has three parts:
 1. The introductory `//EXPR` single-line comment
 2. The two-part name of a table measure (see 
-3. The expression used to compute the run-level value.
+3. The expression used to compute the run-level value for that measure.
 
 Here's the declaration of the derived table used in the above example:
 
@@ -57,9 +57,24 @@ derived_table T00_Test
 This table has no enumeration dimensions.
 The measure dimension has 3 values, `E0`, `E1`, and `E2`.
 As with all derived tables, 
-each measure has an implicit associated accumulator which for this table are named `acc0`, `acc1`, and `acc2`.
+each measure has an implicit associated 'fake' accumulator which for this table are named `acc0`, `acc1`, and `acc2`.
 
-Here's the model code which computes the table value for each sub:
+For this example, model code populates the cells mechanically for each sub: 
+* The cell `E1` is always set to `1.0`.
+* The cell `E2` is set to the number of the sub `{0,1,2, ...}`.
+* The cell `E3` is set to the quotient `E1 / E2`.
+
+Here are the values of this table for each sub if a 2-sub run:
+
+      | `E0`    | `E1`      | `E2`
+------|---------|-----------|-----------
+      | `acc0`  | `acc1`    | `acc2`
+ Sub  | quotient| numerator | denominator
+0     | 1.0     |  1.0      | 1.0
+1     | 0.5     |  1.0      | 2.0
+
+<details>
+<summary>Here's the model code which does that</details>
 
 ```cpp
 void UserTables()
@@ -73,22 +88,14 @@ void UserTables()
     SetTableValue("T00_Test.E2", denominator);
 }
 ```
-
-Here are the values of this table each sub of a 2-sub run:
-
-      | `E0`    | `E1`      | `E2`
-      | `acc0`  | `acc1`    | `acc2`
- Sub  | quotient| numerator | denominator
-------|---------|-----------|-----------
-0     | 1.0     |  1.0      | 1.0
-1     | 0.5     |  1.0      | 2.0
+</details>
 
 The run-level table result is normally calculated using the `OM_AVG()` aggregation function:
 
  Sub  | E0      | E1        | E2
+------|---------|-----------|-----------
       | `acc0`  | `acc1`    | `acc2`
       | quotient| numerator | denominator
-------|---------|-----------|-----------
 0     | 1.0     |  1.0      | 1.0
 1     | 0.5     |  1.0      | 2.0
 run formula   | `OM_AVG(acc0)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
@@ -103,12 +110,13 @@ With the override formula
 The calculation becomes
 
  Sub  | E0      | E1        | E2
+------|---------|-----------|-----------
       | `acc0`  | `acc1`    | `acc2`
       | quotient| numerator | denominator
-------|---------|-----------|-----------
 0     | 1.0     |  1.0      | 1.0
 1     | 0.5     |  1.0      | 2.0
 run formula   | `OM_SUM(acc1) / OM_DIV_BY(acc2)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
 run value     | 0.66666 | 1.0 | 1.5
 
+[[back to topic contents]](#topic-contents)
 
