@@ -47,7 +47,7 @@ The syntax has three parts:
 3. The expression used to compute the run-level value for that measure, in [model output expression](Model-Output-Expressions) syntax using the table's accumulators.
 
 Here's a worked example, 
-using the derived table `T00_Test`:
+using a derived table named `T00_Test`:
 
 ```cpp
 derived_table T00_Test
@@ -60,7 +60,7 @@ derived_table T00_Test
 };
 ```
 
-This table has no enumeration dimensions, and consists of a single cell (not counting the measure dimension). 
+This table has no enumeration dimensions, so consists of a single cell (not counting the measure dimension). 
 The measure dimension has 3 measures/expressions: `E0`, `E1`, and `E2`.
 As with all derived tables, 
 each measure has an implicit associated 'fake' accumulator which for this table are named `acc0`, `acc1`, and `acc2`.
@@ -70,7 +70,7 @@ In this example, model code populates the cells mechanically for each sub as fol
 * The cell `E2` is set to the number of the sub `{0,1,2, ...}`.
 * The cell `E0` is set to the quotient `E1 / E2`.
 
-Here are the values of this table for each sub for a 2-sub run:
+Here are the values of `T00_Test` for each sub for a 2-sub run:
 
 Sub   | E0    | E1   | E2
 ------|-------|------|-----
