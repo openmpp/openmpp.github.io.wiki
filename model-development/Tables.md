@@ -11,6 +11,8 @@ Topic summary, two sentences max.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
+* [Run-level result](#run--level-results) 
+* [Overriding run-level results](#overriding-run--level-results) 
 
 ### Introduction and outline
 
@@ -18,7 +20,7 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-### Run level results
+### Run-level results
 
 OpenM++ computes the run-level value of a table cell by aggregating the values of the table cell over the subs/replicates/members of the run. 
 The aggregation method depends on the kind of model (case-based or time-based), 
@@ -28,7 +30,7 @@ and for entity tables the measure statistic (count, sum, etc.).
 
 [[back to topic contents]](#topic-contents)
 
-### Overriding the aggregation method
+### Overriding run-level results
 
 The aggregation method can be specified explicitly for a table measure by providing an expression illustrated by the following example:
 
