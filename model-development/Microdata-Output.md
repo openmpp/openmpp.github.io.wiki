@@ -1218,14 +1218,15 @@ If this function is not defined in model code, the OpenM++ compiler will provide
 The entity key is described further
 [here](local-random-streams#entity-key).
 
-The *key for a microdata output record* is produced by the entity member function `get_microdata_key()`
+The *key for a microdata output record* is produced by the entity member function `get_microdata_key()`. 
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which computes and returns the following value:
 
 ```cpp
 10000 * get_entity_key() + om_microdata_counter
 ```
 
-where `om_microdata_counter` is an internally-maintained counter of microdata records written for each entity. 
+where `om_microdata_counter` is an internally-maintained counter of output microdata records for each individual entity. 
+This formula assures that the microdata key is unique because it combines the unique `entity_id` with an entity-specific counter of microdata records output for that entity.
 
 For example, if microdata is output at each event using the `microdata_write_on_event` option, 
 the default microdata key would be 
@@ -1267,26 +1268,26 @@ The following hypothetical definition of `get_microdata_key()` uses the helper f
 ```cpp
 uint64_t Host::get_microdata_key()
 {
-	uint64_t key64 = 0;
+    uint64_t key64 = 0;
     auto entity_key = get_entity_key();
-	key64 = xz_crc64((uint8_t*)&entity_key, sizeof(entity_key), key64);
-	key64 = xz_crc64((uint8_t*)&report_time, sizeof(report_time), key64);
-	return key64;
+    key64 = xz_crc64((uint8_t*)&entity_key, sizeof(entity_key), key64);
+    key64 = xz_crc64((uint8_t*)&report_time, sizeof(report_time), key64);
+    return key64;
 }
 ```
 
 This definition might be used in a model which outputs a microdata record for each entity at each `report_time`, 
 if the number of entities might vary from one run to another due to parameter differences (e.g. fertility).
 
-If the model is based on a microdata input file where each input record has a unique personal identification number `person_id`, 
+For a model based on a microdata input file where each input record has a unique personal identification number `person_id`, 
 a suitable definition might look like:
 
 ```cpp
-uint64_t Host::get_microdata_key()
+uint64_t Person::get_microdata_key()
 {
-	uint64_t key64;
-	key64 = person_id;
-	return key64;
+    uint64_t key64;
+    key64 = person_id;
+    return key64;
 }
 ```
 
