@@ -66,6 +66,7 @@ For this example, model code populates the cells mechanically for each sub:
 
 Here are the values of this table for each sub if a 2-sub run:
 
+
       | `E0`    | `E1`      | `E2`
 ------|---------|-----------|-----------
       | `acc0`  | `acc1`    | `acc2`
@@ -74,7 +75,7 @@ Here are the values of this table for each sub if a 2-sub run:
 1     | 0.5     |  1.0      | 2.0
 
 <details>
-<summary>Here's the model code which does that</details>
+<summary>Here's the model code which does that</summary>
 
 ```cpp
 void UserTables()
