@@ -59,23 +59,20 @@ The measure dimension has 3 values, `E0`, `E1`, and `E2`.
 As with all derived tables, 
 each measure has an implicit associated 'fake' accumulator which for this table are named `acc0`, `acc1`, and `acc2`.
 
-For this example, model code populates the cells mechanically for each sub: 
+For this example, model code populates the cells mechanically for each sub as follows:
 * The cell `E1` is always set to `1.0`.
 * The cell `E2` is set to the number of the sub `{0,1,2, ...}`.
-* The cell `E3` is set to the quotient `E1 / E2`.
+* The cell `E0` is set to the quotient `E1 / E2`.
 
-Here are the values of this table for each sub if a 2-sub run:
+Here are the values of this table for each sub for a 2-sub run:
 
-
-      | `E0`    | `E1`      | `E2`
+Sub   | `E0`    | `E1`      | `E2`
 ------|---------|-----------|-----------
-      | `acc0`  | `acc1`    | `acc2`
- Sub  | quotient| numerator | denominator
 0     | 1.0     |  1.0      | 1.0
 1     | 0.5     |  1.0      | 2.0
 
 <details>
-<summary>Here's the model code which does that</summary>
+<summary>The model code which populates `T00_Test` for each sub:</summary>
 
 ```cpp
 void UserTables()
@@ -95,8 +92,6 @@ The run-level table result is normally calculated using the `OM_AVG()` aggregati
 
  Sub  | E0      | E1        | E2
 ------|---------|-----------|-----------
-      | `acc0`  | `acc1`    | `acc2`
-      | quotient| numerator | denominator
 0     | 1.0     |  1.0      | 1.0
 1     | 0.5     |  1.0      | 2.0
 run formula   | `OM_AVG(acc0)` | `OM_AVG(acc1)` | `OM_AVG(acc2)`
