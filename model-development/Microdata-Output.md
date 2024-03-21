@@ -1213,15 +1213,34 @@ This allows use of `write_microdata` in model code without producing C++ build e
 A key is a unique identifier used to match entities or microdata records across runs.
 It is a 64-bit value of C++ type `uint64_t`.
 
-The *key for an entity* is returned by the entity member function `get_entity_key`.
+The *key for an entity* is returned by the entity member function `get_entity_key()`.
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the built-in attribute `entity_id`.
 The entity key is described further
 [here](local-random-streams#entity-key).
 
-The *key for a microdata output record* is produced by the entity member function `get_microdata_key`
-If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the function `get_entity_key`.
+The *key for a microdata output record* is produced by the entity member function `get_microdata_key()`
+If this function is not defined in model code, the OpenM++ compiler will provide a definition which computes and returns the following value:
 
-This design allows sharing an entity key for microdata and for
+```cpp
+10000 * get_entity_key() + om_microdata_counter
+```
+
+where `om_microdata_counter` is an internally-maintained counter of microdata records written for each entity. 
+
+For example, if microdata is output at each event using the `microdata_write_on_event` option, 
+the default microdata key would be 
+
+`entity_id` | Event  | `get_microdata_key()`
+------------|--------|            ---:
+42          | first  | 420001
+42          | second | 420002
+101         | first  | 1010001
+101         | second | 1010001
+
+The OpenM++ compiler generates C++ code to create and maintain `om_microdata_counter` 
+only if the `get_microdata_key()` function has not been defined for that kind of entity in model code.
+
+Note that the entity key from `get_entity_key()` can be used both to calculate the result of `get_microdata_key()` and to support 
 [local random streams](local-random-streams)
 in model architectures which use both.
 
