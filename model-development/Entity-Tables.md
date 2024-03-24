@@ -34,12 +34,12 @@ Several methods specified by the option `measures_method` are available to do th
 
 `measures_method` | Description of run result
 ------------------|-------------
-`average`           | Measures are averaged across subs.<br>ex #1: measure `income` `AVG(income)`<br>ex #2:  measure: `income/count` run: `AVG(income/count)`
-`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex #1:  measure: `income` run: `AVG(income)`<br>ex #2:  measure: `income/count` run: `AVG(income)/(AVG(count)`
-`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex #1:  measure: `income` run: `SUM(income)`<br>ex #2:  measure: `income/count` run: `SUM(income)/SUM(count)`
+`average`           | Measures are averaged across subs.<br>ex #1: measure `count` run: `AVG(count)`<br>ex #2: measure `income` run: `AVG(income)`<br>ex #3:  measure: `income/count` run: `AVG(income/count)`
+`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex #1:  measure: `count` run: `AVG(count)`<br>ex #2:  measure: `income` run: `AVG(income)`<br>ex #3:  measure: `income/count` run: `AVG(income)/(AVG(count)`
+`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex #1:  measure: `count` run: `SUM(count)`<br>ex #2:  measure: `income` run: `SUM(income)`<br>ex #2:  measure: `income/count` run: `SUM(income)/SUM(count)`
 
 In these examples, `income` and `count` are sums which vary over subs, 
-and the run result shows the operations performed on those subs to give the run result.
+and the run result shows the operations performed on those subs to produce the run result.
 
 
 ### Increments
