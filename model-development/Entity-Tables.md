@@ -34,9 +34,9 @@ Several methods specified by the option `measures_method` are available to do th
 
 `measures_method` | Description
 ------------------|-------------
-`average`           | measures are averaged across subs<br>ex #1: measure `income` `AVG(income)`
-`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex #1:  measure `income` `AVG(income)`
-`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex #1:  measure `income` `SUM(income)`
+`average`           | measures are averaged across subs<br>ex #1: measure `income` `AVG(income)`<br>ex #2:  measure: `income/count` run: `AVG(income/count)
+`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex #1:  measure: `income` run: `AVG(income)`<br>ex #2:  measure: `income/count` run: `AVG(income)/(AVG(count)
+`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex #1:  measure: `income` run: `SUM(income)`<br>ex #2:  measure: `income/count` run: `SUM(income)/SUM(count)
 
 
 ### Increments
