@@ -34,9 +34,9 @@ Several methods specified by the option `measures_method` are available to do th
 
 `measures_method` | Description
 ------------------|-------------
-`average`           | measures are averaged across subs<br>ex1: `OM_AVG(acc0)`
-`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex1: `OM_AVG(acc0)`
-`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex1: `OM_SUM(acc0)`
+`average`           | measures are averaged across subs<br>ex #1: measure `income` `AVG(income)`
+`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex #1:  measure `income` `AVG(income)`
+`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex #1:  measure `income` `SUM(income)`
 
 
 ### Increments
