@@ -32,11 +32,14 @@ Entity tables are computed for each sub,
 and run-level results computed from the sub-level results.
 Several methods specified by the option `measures_method` are available to do this, as follows:
 
-`measures_method` | Description
+`measures_method` | Description of run result
 ------------------|-------------
-`average`           | measures are averaged across subs<br>ex #1: measure `income` `AVG(income)`<br>ex #2:  measure: `income/count` run: `AVG(income/count)
-`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex #1:  measure: `income` run: `AVG(income)`<br>ex #2:  measure: `income/count` run: `AVG(income)/(AVG(count)
-`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex #1:  measure: `income` run: `SUM(income)`<br>ex #2:  measure: `income/count` run: `SUM(income)/SUM(count)
+`average`           | Measures are averaged across subs.<br>ex #1: measure `income` `AVG(income)`<br>ex #2:  measure: `income/count` run: `AVG(income/count)`
+`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex #1:  measure: `income` run: `AVG(income)`<br>ex #2:  measure: `income/count` run: `AVG(income)/(AVG(count)`
+`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex #1:  measure: `income` run: `SUM(income)`<br>ex #2:  measure: `income/count` run: `SUM(income)/SUM(count)`
+
+In these examples, `income` and `count` are sums which vary over subs, 
+and the run result shows the operations performed on those subs to give the run result.
 
 
 ### Increments
