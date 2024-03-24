@@ -8,7 +8,7 @@ This topic is under construction and consists mostly of stub subtopics.
 
 #### Topic contents
 * [Introduction and concepts](#introduction-and-concepts)
-* [Flash tables](#flash-tables)
+* [Snapshot tables](#snapshot-tables)
 * [Duration tables](#duration-tables)
 * [Increments](#increments)
 * [Accumulators](#accumulators)
@@ -24,6 +24,20 @@ The only complete subtopic is
 [Increment Validity](#increment-validity).
 
 [[back to topic contents]](#topic-contents)
+
+
+### Run-level results
+
+Entity tables are computed for each sub, 
+and run-level results computed from the sub-level results.
+Several methods specified by the option `measures_method` are available to do this, as follows:
+
+`measures_method` | Description
+------------------|-------------
+`average`           | measures are averaged across subs<br>ex1: `OM_AVG(acc0)`
+`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex1: `OM_AVG(acc0)`
+`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex1: `OM_SUM(acc0)`
+
 
 ### Increments
 
