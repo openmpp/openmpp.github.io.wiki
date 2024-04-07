@@ -50,11 +50,12 @@ The OpenM++ compiler deduces whether an attribute is event-like or time-like.
 The 
 [Symbol Reference](Generated-Model-Documentation) 
 of a model can be consulted to determine if an attribute is time-like.  
-For example 
+For example, 
+the individual topic for the `age` attribute in `RiskPaths` 
 
 ![age in RiskPaths Symbol Reference](./images/model_development/time-like-and-event-like-attributes_1_2024-04-06.png "age in RiskPaths Symbol Reference")
 
-shows after **Kind:** that the `age` attribute in `RiskPaths` is time-like.
+shows after **Kind:** that t is time-like.
 
 [[back to topic contents]](#topic-contents)
 
