@@ -9,10 +9,15 @@ Built-in entity attributes like `time` and `age` are created by the compiler rat
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [`time`](#time) 
 * [`age`](#age) 
-* [`lifecycle_event`](lifecycle_event) 
+* [`case_id`](#case_id) 
+* [`case_seed`](#case_seed) 
+* [`censor_time`](#censor_time) 
+* [`entity_id`](#entity_id) 
+* [`entity_weight`](#entity_weight) 
 * [`lifecycle_counter`](lifecycle_counter) 
+* [`lifecycle_event`](lifecycle_event) 
+* [`time`](#time) 
 
 ### Introduction and outline
 
@@ -20,25 +25,55 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-### `time`
+#### `age`
 
 Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-### `age`
+#### `case_id`
 
 Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-### `lifecycle_event`
+#### `case_seed`
 
 Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-### `lifecycle_counter`
+#### `censor_time`
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+#### `entity_id`
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+#### `entity_weight`
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+#### `lifecycle_event`
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+#### `lifecycle_counter`
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+#### `time`
 
 Content to follow.
 
