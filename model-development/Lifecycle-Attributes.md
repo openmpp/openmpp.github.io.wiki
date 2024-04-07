@@ -134,7 +134,7 @@ But even if the same event occurs in succession, `lifecycle_counter` will change
 So, for example, the self-scheduling derived attribute `trigger_changes(lifecycle_counter)` is guaranteed to note all events in the entity, whereas `trigger_changes(lifecycle_event`) may  not.
 
 Entity tables process increments only after all attribute changes in an event have completed. 
-So, attribute values tabulated using `lifecycle_counter` or `lifecycle_event` reflect the values of attributes *after* all event-related model code has completed. 
+So, attribute values tabulated using `lifecycle_counter` or `lifecycle_event` reflect the values of attributes *after* all event-related model code has executed. 
 
 In models with entity links, 
 an event in entity A can change the attributes of a different entity B. 
@@ -145,6 +145,31 @@ They retain the values they had at the most recent event which occurred in entit
 
 ### Worked example 2
 
-Content to follow.
+This example shows how to tabulate event counts by event. 
+It continues the previous 
+[worked example 1](#worked-example-1) 
+and assumes that the code modification of that example was done.
+
+In `RiskPaths`, copy/paste the following code to `code/Tables.mpp`:
+
+```cpp
+table snapshot untransformed Person X01_Events
+[ trigger_changes(lifecycle_counter) ]
+{
+    lifecycle_event //EN Event
+  * {
+        unit //EN N
+    } //EN Statistic
+};
+```
+
+Build and run the model, requesting that output table `X01_Events`.  
+
+The browser should look like:
+
+![RiskPaths X01_Events](./images/model_development/lifecycle-attributes_6_2024-04-07.png "RiskPaths X01_Events")
+
+
+
 
 [[back to topic contents]](#topic-contents)
