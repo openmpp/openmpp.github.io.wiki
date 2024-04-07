@@ -13,6 +13,7 @@ which can be used to probe events in the entity.
 * [Worked example 1](#worked-example-1) Activating lifecycle attributes in `RiskPaths`
 * [Lifecycle attribute maintenance](#lifecycle-attribute-maintenance)
 * [Worked example 2](#worked-example-2) Tabulating lifecycle events
+* [Worked example 3](#worked-example-3) Tabulating lifecycle events by age
 
 ### Introduction and outline
 
@@ -146,10 +147,12 @@ They retain the values they had at the most recent event which occurred in entit
 ### Worked example 2
 
 This example shows how to tabulate event counts by event. 
-It continues the previous 
-[worked example 1](#worked-example-1) 
-and assumes that the code modification of that example was done.
 
+Ensure that lifecycle attributes are enabled by inserting the following statement in model code:
+
+```
+options lifecycle_attributes = Ticker;
+```
 In `RiskPaths`, copy/paste the following code to `code/Tables.mpp`:
 
 ```cpp
@@ -169,9 +172,44 @@ The browser should look like:
 
 ![RiskPaths X01_Events](./images/model_development/lifecycle-attributes_6_2024-04-07.png "RiskPaths X01_Events")
 
-The filter of this snapshot table is instantaneously `true` when any event occurs. 
-The analysis dimension consists only of `unit`, which sums increments which always  have the value `1`.
-The table thus counts events by event. 
-
+The filter of this snapshot table 
+`trigger_changes(lifecycle_counter)` 
+is instantaneously `true` when any event occurs, and is `false` otherwise. 
+The analysis dimension consists of the single expression `unit`, which sums increments whose values are always `1`.
+The table thus counts events by event type. 
 
 [[back to topic contents]](#topic-contents)
+
+### Worked example 3
+
+This example shows how to tabulate event counts by event and age group.
+
+Ensure that lifecycle attributes are enabled by inserting the following statement in model code:
+
+```
+options lifecycle_attributes = Ticker;
+```
+In `RiskPaths`, copy/paste the following code to `code/Tables.mpp`:
+
+```cpp
+table snapshot untransformed Person X02_Events //EN Events by age
+[ trigger_changes(lifecycle_counter) ]
+{
+    {
+        unit //EN N
+    } //EN Statistic
+  * lifecycle_event //EN Event
+  * self_scheduling_split(age,AGE_FERTILEYEARS) + //EN Age
+};
+```
+
+Build and run the model, selecting the output table `X02_Events`.  
+
+The browser should look like:
+
+![RiskPaths X02_Events](./images/model_development/lifecycle-attributes_6_2024-04-07.png "RiskPaths X02_Events")
+
+This table is like 
+[example 2](#worked-example-2)
+except that it adds an additional classification dimension example 2 and permutes dimensions for a desired look in the UI.
+
