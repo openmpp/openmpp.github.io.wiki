@@ -182,7 +182,7 @@ The table thus counts events by event type.
 
 ### Worked example 3
 
-This example shows how to tabulate event counts by event and age group.
+This example shows how to tabulate event counts by event and another characteristic (integer age).
 
 Ensure that lifecycle attributes are enabled by inserting the following statement in model code:
 
@@ -207,7 +207,7 @@ Build and run the model, selecting the output table `X02_Events`.
 
 The browser should look like:
 
-![RiskPaths X02_Events](./images/model_development/lifecycle-attributes_6_2024-04-07.png "RiskPaths X02_Events")
+![RiskPaths X02_Events](./images/model_development/lifecycle-attributes_7_2024-04-07.png "RiskPaths X02_Events")
 
 This table is like 
 [example 2](#worked-example-2)
