@@ -148,10 +148,10 @@ They retain the values they had at the most recent event which occurred in entit
 
 This example shows how to tabulate event counts by event. 
 
-Ensure that lifecycle attributes are enabled by inserting the following statement in model code:
+Ensure that lifecycle attributes are enabled by the following statement in model code:
 
 ```
-options lifecycle_attributes = Ticker;
+options lifecycle_attributes = Person;
 ```
 In `RiskPaths`, copy/paste the following code to `code/Tables.mpp`:
 
@@ -184,10 +184,10 @@ The table thus counts events by event type.
 
 This example shows how to tabulate event counts by event and another characteristic (integer age).
 
-Ensure that lifecycle attributes are enabled by inserting the following statement in model code:
+Ensure that lifecycle attributes are enabled by the following statement in model code:
 
 ```
-options lifecycle_attributes = Ticker;
+options lifecycle_attributes = Person;
 ```
 In `RiskPaths`, copy/paste the following code to `code/Tables.mpp`:
 
@@ -211,5 +211,6 @@ The browser should look like:
 
 This table is like 
 [example 2](#worked-example-2)
-except that it adds an additional classification dimension example 2 and permutes dimensions for a desired look in the UI.
+except for an additional classification dimension and a minor permutation of dimension order. 
+Note that the marginal total over age produces the same total event counts as the previous example.
 
