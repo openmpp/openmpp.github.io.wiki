@@ -43,6 +43,7 @@
 #### Model Development Topics
 
 * [Authored Model Documentation](authored-model-documentation)
+* [Built-in Attributes](built-in-attributes)
 * [Censor Event Time](Censor-Event-Time)
 * [Create Import Set](Create-Import-Set)
 * [Derived Tables](Derived-Tables)
@@ -55,6 +56,7 @@
 * [External Names](External-Names)
 * [Generated Model Documentation](Generated-Model-Documentation)
 * [Illustrative Model `Align1`](Illustrative-Model-Align1)
+* [Lifecycle Attributes](Lifecycle-Attributes)
 * [Local Random Streams](Local-Random-Streams)
 * [Memory Use](Memory-Use)
 * [Microdata Output](Microdata-Output)
