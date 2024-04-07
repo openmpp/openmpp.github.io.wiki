@@ -69,12 +69,30 @@ The browser should display something like:
 ![RiskPaths Symbol Reference](./images/model_development/lifecycle-attributes_1_2024-04-07.png "RiskPaths Symbol Reference")
 
 Next, click the Attributes link under Lists. 
-The browser should display something like:
+The browser should look like:
 
 ![RiskPaths Symbol Reference Attributes List](./images/model_development/lifecycle-attributes_2_2024-04-07.png "RiskPaths Symbol Reference Attributes List")
 
+Scroll down if necessary to see the two attributes `lifecycle_counter` and `lifecycle_events`Click the link for `lifecycle_counter`.  
+The browser should look like:
+
+![RiskPaths Symbol Reference lifecycle_counter](./images/model_development/lifecycle-attributes_3_2024-04-07.png "RiskPaths Symbol Reference lifecycle_counter")
+
+The built-in `lifecycle_counter` attribute is present and has type `short`, 
+which is a C++ integer type. 
+The Symbol Reference shows that `lifecycle_counter` is currently unused in `RiskPaths` model code.
+
+Return to the Attributes List by clicking the browser back button, 
+or by clicking the Symbol Reference link, then the link to the Attributes list as before. 
+
+Click the link for `lifecycle_events`.  
+The browser should look like:
 
 
+
+
+
+ 
 
 ### Worked example: Activating lifecycle attributes
 
