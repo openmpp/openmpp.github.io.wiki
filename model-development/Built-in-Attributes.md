@@ -61,13 +61,13 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-#### `lifecycle_event`
+#### `lifecycle_counter`
 
 Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-#### `lifecycle_counter`
+#### `lifecycle_event`
 
 Content to follow.
 
