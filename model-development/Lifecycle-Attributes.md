@@ -9,6 +9,12 @@ which can be used to probe events in the entity.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
+* [Activating lifecycle attributes](#activating-lifecycle-attributes)
+* [Worked example 1](#worked-example-1) Lifecycle attributes in `RiskPaths`
+* [The `lifecycle_event` attribute](#the-lifecycle-event-attribute)
+* [The `lifecycle_counter` attribute](#the-lifecycle-counter-attribute)
+* [Worked example 2](#worked-example-2) Tabulating lifecycle events
+
 
 ### Introduction and outline
 
@@ -29,10 +35,10 @@ for the `Person` entity,
 the built-in attributes `lifecycle_event` and `lifecycle_counter`, 
 and the supporting built-in classification `LIFECYCLE_Person`.
 
-Lifecycle attributes are activated on an entity by entity basis.
+Lifecycle attributes are activated on an entity-by-entity basis.
 For example, 
 assuming that the model also contains the `Ticker` entity, 
-lifecycle attributes would be enabled for `Ticker` entities by a second option statement
+lifecycle attributes can be enabled for `Ticker` entities as well as `Person` entities using a second option statement:
 
 ```
 options lifecycle_attributes = Ticker;
@@ -42,6 +48,27 @@ This statement would cause OpenM++ compiler to create,
 for the `Ticker` entity, 
 the built-in attributes `lifecycle_event` and `lifecycle_counter`, 
 and the supporting built-in classification `LIFECYCLE_Ticker`.
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 1
+
+This section shows how to create and examine lifecycle attributes for the `RiskPaths` model. 
+`RiskPaths` contains a single kind of entity, `Person`. 
+Request the creation of lifecycle attributes for `Person` by adding the following statement to `ompp_options.ompp`:
+
+```
+options lifecycle_attributes = Person;
+```
+
+Build the model, open the UI, click the book icon, then click Symbol Reference. 
+The browser should display something like this:
+
+![RiskPaths Symbol Reference](./images/model_development/lifecycle-attributes_1_2024-04-07.png "RiskPaths Symbol Reference")
+
+
+### Worked example: Activating lifecycle attributes
+
 
 
 [[back to topic contents]](#topic-contents)
