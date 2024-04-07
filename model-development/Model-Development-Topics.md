@@ -3,6 +3,7 @@
 This topic contains links to model development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
 
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
+* [Built-in Attributes](built-in-attributes): Entity attributes like `time` and `age` created by the compiler
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
 * [Create Import Set](create-import-set): The create_import_set utility which creates a parameter set with output from an upstream model for use in a downstream model
 * [Derived Tables](Derived-Tables): Derived tables
