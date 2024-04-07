@@ -15,7 +15,6 @@ which can be used to probe events in the entity.
 * [The `lifecycle_counter` attribute](#the-lifecycle-counter-attribute)
 * [Worked example 2](#worked-example-2) Tabulating lifecycle events
 
-
 ### Introduction and outline
 
 Content to follow.
