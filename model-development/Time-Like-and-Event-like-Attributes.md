@@ -47,14 +47,14 @@ value_at_first_entrance(is_alive, false, age)
 which records age at death is event-like because it observes the value of `age` when `is_alive` transitions to `false` during the Mortality event.
 
 The OpenM++ compiler deduces whether an attribute is event-like or time-like. 
-Individual attribute topics in the 
+The 
 [Symbol Reference](Generated-Model-Documentation) 
-of a model indicate if the attribute is time-like.  
+of a model can be consulted to determine if an attribute is time-like.  
 For example 
 
 ![age in RiskPaths Symbol Reference](./images/model_development/time-like-and-event-like-attributes_1_2024-04-06.png "age in RiskPaths Symbol Reference")
 
-states after **Kind:** that the `age` attribute in `RiskPaths` is time-like.
+shows after **Kind:** that the `age` attribute in `RiskPaths` is time-like.
 
 [[back to topic contents]](#topic-contents)
 
