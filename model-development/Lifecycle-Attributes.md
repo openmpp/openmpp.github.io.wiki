@@ -104,7 +104,7 @@ The `LC_` portion of the prefix is a mnemonic for 'lifecycle'.
 
 The first enumerator `LC_Person_enter_simulation` notes when a `Person` entity enters the simulation.  The remaining `7` enumerators note the occurrence of the `7` `Person` events in `RiskPaths`, in alphabetic order by event name. 
 
-This concludes Worked example 1. 
+This concludes worked example 1. 
 [Worked example 2](#worked-example-2) involves additional modifications to model code. 
 To prepare for it, 
 close the browser window for `RiskPaths` model documentation, 
