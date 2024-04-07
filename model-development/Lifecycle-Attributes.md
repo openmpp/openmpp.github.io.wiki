@@ -37,7 +37,7 @@ and the supporting built-in classification `LIFECYCLE_Person`.
 Lifecycle attributes are activated on an entity-by-entity basis.
 For example, 
 assuming that the model also contains the `Ticker` entity, 
-lifecycle attributes can be enabled for `Ticker` entities as well as `Person` entities using a second option statement:
+lifecycle attributes can be enabled for `Ticker` entities as well as `Person` entities using a second option statement like
 
 ```
 options lifecycle_attributes = Ticker;
@@ -47,6 +47,9 @@ This statement would cause OpenM++ compiler to create,
 for the `Ticker` entity, 
 the built-in attributes `lifecycle_event` and `lifecycle_counter`, 
 and the supporting built-in classification `LIFECYCLE_Ticker`.
+
+Model code should not contain clashing explicit declarations of lifecycle attributes or the supporting classification. 
+If it does, a build error will ensure.
 
 [[back to topic contents]](#topic-contents)
 
@@ -61,9 +64,16 @@ options lifecycle_attributes = Person;
 ```
 
 Build the model, open the UI, click the book icon, then click Symbol Reference. 
-The browser should display something like this:
+The browser should display something like:
 
 ![RiskPaths Symbol Reference](./images/model_development/lifecycle-attributes_1_2024-04-07.png "RiskPaths Symbol Reference")
+
+Next, click the Attributes link under Lists. 
+The browser should display something like:
+
+![RiskPaths Symbol Reference Attributes List](./images/model_development/lifecycle-attributes_2_2024-04-07.png "RiskPaths Symbol Reference Attributes List")
+
+
 
 
 ### Worked example: Activating lifecycle attributes
