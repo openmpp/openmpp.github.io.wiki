@@ -15,8 +15,8 @@ Built-in entity attributes like `time` and `age` are created by the compiler rat
 * [`censor_time`](#censor_time) 
 * [`entity_id`](#entity_id) 
 * [`entity_weight`](#entity_weight) 
-* [`lifecycle_counter`](lifecycle_counter) 
-* [`lifecycle_event`](lifecycle_event) 
+* [`lifecycle_counter`](#lifecycle_counter) 
+* [`lifecycle_event`](#lifecycle_event) 
 * [`time`](#time) 
 
 ### Introduction and outline
