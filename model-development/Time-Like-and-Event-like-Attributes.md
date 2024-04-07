@@ -49,9 +49,12 @@ which records age at death is event-like because it observes the value of `age` 
 The OpenM++ compiler deduces whether an attribute is event-like or time-like. 
 Individual attribute topics in the 
 [Symbol Reference](Generated-Model-Documentation) 
-of a model indicate if the attribute is  time-like, e.g. 
+of a model indicate if the attribute is time-like.  
+For example 
 
 ![age in RiskPaths Symbol Reference](./images/model_development/time-like-and-event-like-attributes_1_2024-04-06.png "age in RiskPaths Symbol Reference")
+
+states after **Kind:** that the `age` attribute in `RiskPaths` is time-like.
 
 [[back to topic contents]](#topic-contents)
 
