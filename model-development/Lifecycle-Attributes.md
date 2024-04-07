@@ -153,7 +153,7 @@ and assumes that the code modification of that example was done.
 In `RiskPaths`, copy/paste the following code to `code/Tables.mpp`:
 
 ```cpp
-table snapshot untransformed Person X01_Events
+table snapshot untransformed Person X01_Events //EN All Events
 [ trigger_changes(lifecycle_counter) ]
 {
     lifecycle_event //EN Event
@@ -163,13 +163,15 @@ table snapshot untransformed Person X01_Events
 };
 ```
 
-Build and run the model, requesting that output table `X01_Events`.  
+Build and run the model, selecting the output table `X01_Events`.  
 
 The browser should look like:
 
 ![RiskPaths X01_Events](./images/model_development/lifecycle-attributes_6_2024-04-07.png "RiskPaths X01_Events")
 
-
+The filter of this snapshot table is instantaneously `true` when any event occurs. 
+The analysis dimension consists only of `unit`, which sums increments which always  have the value `1`.
+The table thus counts events by event. 
 
 
 [[back to topic contents]](#topic-contents)
