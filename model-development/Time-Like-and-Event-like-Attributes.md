@@ -56,7 +56,7 @@ the Symbol Reference topic for the `age` attribute in `RiskPaths` looks like
 ![age in RiskPaths Symbol Reference](./images/model_development/time-like-and-event-like-attributes_1_2024-04-06.png "age in RiskPaths Symbol Reference")
 
 and indicates, after **Kind:**, that it is time-like. 
-Attributes not indicated as time-like in the SYmbol Reference are event-like.
+Attributes not indicated as time-like in the Symbol Reference are event-like.
 
 [[back to topic contents]](#topic-contents)
 
