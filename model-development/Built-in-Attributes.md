@@ -23,6 +23,20 @@ Built-in entity attributes like `time` and `age` are created by the compiler rat
 
 Content to follow.
 
+Attribute   | Label
+------------|-----------
+[`age`](#age) | Age
+[`case_id`](#case_id) | Case identifier
+[`case_seed`](#case_seed) | Case seed for random number generators
+[`censor_time`](#censor_time) | 
+[`entity_id`](#entity_id) | Entity identifier
+[`entity_weight`](#entity_weight) | Weight
+[`lifecycle_counter`](#lifecycle_counter) | Lifecycle counter
+[`lifecycle_event`](#lifecycle_event) | Lifecycle event
+[`time`](#time) | Time
+
+
+
 [[back to topic contents]](#topic-contents)
 
 #### `age`

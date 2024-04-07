@@ -97,17 +97,6 @@ using the statement:
 options microdata_output = on;
 ```
 
-
-
-Status of symbol topics in the User Edition of the Symbol Reference:
-
-Symbol kind  | Status
--------------|--------------------------------
-parameter    | Complete
-table        | Complete
-enumeration  | Complete
-attribute    | incomplete
-
 ### Symbol Reference - Developer Edition
 
 To explore the Developer Edition of the Symbol Reference for `RiskPaths`, 
