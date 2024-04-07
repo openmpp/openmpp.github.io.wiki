@@ -10,9 +10,8 @@ which can be used to probe events in the entity.
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Activating lifecycle attributes](#activating-lifecycle-attributes)
-* [Worked example 1](#worked-example-1) Lifecycle attributes in `RiskPaths`
-* [The `lifecycle_event` attribute](#the-lifecycle-event-attribute)
-* [The `lifecycle_counter` attribute](#the-lifecycle-counter-attribute)
+* [Worked example 1](#worked-example-1) Activating lifecycle attributes in `RiskPaths`
+* [Lifecycle attribute maintenance](#lifecycle-attribute-maintenance)
 * [Worked example 2](#worked-example-2) Tabulating lifecycle events
 
 ### Introduction and outline
@@ -100,10 +99,10 @@ The browser should look like:
 
 The classification `LIFECYCLE_Person` created by the OpenM++ compiler has 8 enumerators, 
 all with the prefix `LC_Person_`.  
-This prefix is designed to minimize chances of clashes with other symbols in model code. 
+This prefix is intended to minimize the chance of a clash with other symbols in model code. 
 The `LC_` portion of the prefix is a mnemonic for 'lifecycle'.
 
-The first enumerator `LC_Person_enter_simulation` notes when a `Person` entity entiers the simulation.  The remaining `7` enumerators note the occurrence of the `7` `Person` events in `RiskPaths`, in alphabetic order by event name. 
+The first enumerator `LC_Person_enter_simulation` notes when a `Person` entity enters the simulation.  The remaining `7` enumerators note the occurrence of the `7` `Person` events in `RiskPaths`, in alphabetic order by event name. 
 
 This concludes Worked example 1. 
 [Worked example 2](#worked-example-2) involves additional modifications to model code. 
@@ -114,8 +113,14 @@ and the `oms` instance which supported the `RiskPaths` UI, if necessary.
 
 [[back to topic contents]](#topic-contents)
 
-### Worked example: Activating lifecycle attributes
+### Lifecycle attribute maintenance
 
+Content to follow.
 
+[[back to topic contents]](#topic-contents)
+
+### Worked example 2
+
+Content to follow.
 
 [[back to topic contents]](#topic-contents)
