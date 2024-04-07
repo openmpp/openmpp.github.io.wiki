@@ -133,6 +133,9 @@ Note that an event can occur with no change to `lifecycle_event` if the same eve
 But even if the same event occurs in succession, `lifecycle_counter` will change. 
 So, for example, the self-scheduling derived attribute `trigger_changes(lifecycle_counter)` is guaranteed to note all events in the entity, whereas `trigger_changes(lifecycle_event`) may  not.
 
+Entity tables process increments only after all attribute changes in an event have completed. 
+So, attribute values tabulated using `lifecycle_counter` or `lifecycle_event` reflect the values of attributes *after* all event-related model code has completed. 
+
 In models with entity links, 
 an event in entity A can change the attributes of a different entity B. 
 However, the value of `lifecycle_counter` and `lifecycle_event` in entity B do not change due to the event in entity A. 
