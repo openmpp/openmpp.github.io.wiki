@@ -92,16 +92,25 @@ The browser should look like:
 ![RiskPaths Symbol Reference lifecycle_event](./images/model_development/lifecycle-attributes_4_2024-04-07.png "RiskPaths Symbol Reference lifecycle_event")
 
 The built-in `lifecycle_event` attribute is present and has type `LIFECYCLE_Person`, 
-which is a classification created by the OpenM++ compiler to support the `lifecycle_event` attribute. 
+which is a classification created by the OpenM++ compiler to support the `lifecycle_event` attribute and its use in model code. 
 Click the link `LIFECYCLE_Person` after **Type:**. 
 The browser should look like:
 
 ![RiskPaths Symbol Reference LIFECYCLE_Person](./images/model_development/lifecycle-attributes_5_2024-04-07.png "RiskPaths Symbol Reference LIFECYCLE_Person")
 
+The `LIFECYCLE_Person` classification has 8 enumerators created by the OpenM++ compiler, 
+all with the prefix `LC_Person_`.  
 
+The first enumerator `LC_Person_enter_simulation` notes when a `Person` entity entiers the simulation.  The remaining `7` enumerators note the occurrence of the `7` `Person` events in `RiskPaths`, in alphabetic order by event name. 
 
+This concludes Worked example 1.  
+[Worked example 2](#worked-example-2) involves additional modifcations to model code. 
+To prepare for it, 
+close the browser window for `RiskPaths` model documentation, 
+the browser window for the `RiskPaths` UI, 
+and the `oms` instance whcih supported the `RiskPaths` UI, if necessary.
 
- 
+[[back to topic contents]](#topic-contents)
 
 ### Worked example: Activating lifecycle attributes
 
