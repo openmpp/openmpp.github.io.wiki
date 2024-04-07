@@ -30,7 +30,7 @@ The only complete subtopic is
 
 Entity tables are computed for each sub, 
 and run-level results computed from the sub-level results.
-Several methods are available to perform this computation 
+Several methods are available to compute run-level results 
 through the `measures_method` option, as follows:
 
 `measures_method` | Description of run result
