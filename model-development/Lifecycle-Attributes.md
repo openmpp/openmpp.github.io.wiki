@@ -73,7 +73,8 @@ The browser should look like:
 
 ![RiskPaths Symbol Reference Attributes List](./images/model_development/lifecycle-attributes_2_2024-04-07.png "RiskPaths Symbol Reference Attributes List")
 
-Scroll down if necessary to see the two attributes `lifecycle_counter` and `lifecycle_events`Click the link for `lifecycle_counter`.  
+Scroll down if necessary to see the two attributes `lifecycle_counter` and `lifecycle_events`.  
+Click the link for `lifecycle_counter`.  
 The browser should look like:
 
 ![RiskPaths Symbol Reference lifecycle_counter](./images/model_development/lifecycle-attributes_3_2024-04-07.png "RiskPaths Symbol Reference lifecycle_counter")
@@ -82,12 +83,20 @@ The built-in `lifecycle_counter` attribute is present and has type `short`,
 which is a C++ integer type. 
 The Symbol Reference shows that `lifecycle_counter` is currently unused in `RiskPaths` model code.
 
-Return to the Attributes List by clicking the browser back button, 
+Return to the Attributes list by clicking the browser back button, 
 or by clicking the Symbol Reference link, then the link to the Attributes list as before. 
 
-Click the link for `lifecycle_events`.  
+Next, click the link for `lifecycle_event`.  
 The browser should look like:
 
+![RiskPaths Symbol Reference lifecycle_event](./images/model_development/lifecycle-attributes_4_2024-04-07.png "RiskPaths Symbol Reference lifecycle_event")
+
+The built-in `lifecycle_event` attribute is present and has type `LIFECYCLE_Person`, 
+which is a classification created by the OpenM++ compiler to support the `lifecycle_event` attribute. 
+Click the link `LIFECYCLE_Person` after **Type:**. 
+The browser should look like:
+
+![RiskPaths Symbol Reference LIFECYCLE_Person](./images/model_development/lifecycle-attributes_5_2024-04-07.png "RiskPaths Symbol Reference LIFECYCLE_Person")
 
 
 
