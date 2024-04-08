@@ -265,6 +265,7 @@ Ensure that lifecycle attributes are enabled by the following statement in model
 ```
 options lifecycle_attributes = Person;
 ```
+
 In `RiskPaths`, copy/paste the following code:
 
 ```cpp
