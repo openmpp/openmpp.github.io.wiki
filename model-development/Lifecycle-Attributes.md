@@ -258,7 +258,7 @@ This same approach could be used to cross-tabulate a population at a specific ev
 
 ### Worked example 5
 
-This example shows how to output microdata when an event occurs. 
+This example shows how lifecycle attributes can be used to output microdata when an event occurs. 
 
 Ensure that lifecycle attributes are enabled by the following statement in model code:
 
