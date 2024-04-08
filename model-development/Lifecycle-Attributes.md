@@ -12,8 +12,9 @@ which can be used to probe events in the entity.
 * [Activating lifecycle attributes](#activating-lifecycle-attributes)
 * [Worked example 1](#worked-example-1) Activating lifecycle attributes in `RiskPaths`
 * [Lifecycle attribute maintenance](#lifecycle-attribute-maintenance)
-* [Worked example 2](#worked-example-2) Tabulating lifecycle events
-* [Worked example 3](#worked-example-3) Tabulating lifecycle events by age
+* [Worked example 2](#worked-example-2) Event counts
+* [Worked example 3](#worked-example-3) Event counts by age
+* [Worked example 4](#worked-example-4) Descriptive statistics of age at an event
 
 ### Introduction and outline
 
@@ -212,5 +213,50 @@ The browser should look like:
 This table is like 
 [example 2](#worked-example-2)
 except for an additional classification dimension and a minor permutation of dimension order. 
-Note that the marginal total over age produces the same total event counts as the previous example.
+The table shows the evolution of event frequencies over the life course. 
+As expected, the margin over age has the same total event counts as 
+[example 2](#worked-example-2).
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 4
+
+This example shows how to tabulate descriptive statistics for an attribute (age) for occurrences of a specific event (.
+
+Ensure that lifecycle attributes are enabled by the following statement in model code:
+
+```
+options lifecycle_attributes = Person;
+```
+In `RiskPaths`, copy/paste the following code to `code/Tables.mpp`:
+
+```cpp
+table snapshot untransformed Person X03_Events //EN Selected statistics for age at FirstPregEvent
+[ trigger_changes(lifecycle_counter) && (lifecycle_event == LC_Person_FirstPregEvent) ]
+{
+    {
+        unit, //EN N
+        sum(age) / unit, //EN Mean
+        minimum(age), //EN Min
+        P5(age),  //EN P5
+        P25(age), //EN Q1
+        P50(age), //EN Median
+        P75(age), //EN Q3
+        P95(age), //EN P95
+        maximum(age) //EN Max
+    } //EN Statistic for age at FirstPregEvent
+};
+```
+
+Build and run the model, selecting the output table `X03_Events`.  
+
+The browser should look like:
+
+![RiskPaths X03_Events](./images/model_development/lifecycle-attributes_8_2024-04-07.png "RiskPaths X03_Events")
+
+The filter of this table restricts event snapshots to one specific kind of event.
+
+[[back to topic contents]](#topic-contents)
+
+
 
