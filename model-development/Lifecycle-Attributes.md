@@ -276,7 +276,7 @@ entity Person
 };
 ```
 
-This code fragment writes microdata when the `Union1DissolutionEvent` occurs.
+This code fragment writes a microdata record when the `Union1DissolutionEvent` occurs.
 
 Build the model.
 In the run model screen, request microdata attributes `age` and `case_id`.
@@ -287,13 +287,15 @@ The browser display should look like this:
 
 ![RiskPaths microdata](./images/model_development/lifecycle-attributes_9_2024-04-07.png "RiskPaths microdata")
 
-The screenshot shows `160` Person keys, which is hte number of microdata records. 
+The screenshot shows `160` Person keys, which is the number of microdata records. 
 This is the same as the number of `Union1DissolutionEvent` events shown in 
 [example 2](#worked-example-2).
 
 Microdata can be output by hooking `write_microdata()` directly to an event implement function. 
 The approach illustrated in this example can nevertheless be useful if the event implement function has multiple function return paths, 
-or does not contain the required function call to implement function hooks.
+or does not contain the required function call to implement function hooks. 
+This approach also guarantees that `write_microdata()` is called only after all model code associated with the event has completed, 
+which might include other entity functions hooked to the event implement function.
 
 [[back to topic contents]](#topic-contents)
 
