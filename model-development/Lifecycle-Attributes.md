@@ -25,7 +25,7 @@ They can be created for a specified kind of entity using the following statement
 options lifecycle_attributes = Person;
 ```
 
-This example assumes that the model declares the `Person` entity. 
+This example assumes that the model has a `Person` entity. 
 This statement causes the OpenM++ compiler to create, 
 for the `Person` entity, 
 the built-in attributes `lifecycle_event` and `lifecycle_counter`, 
@@ -33,8 +33,8 @@ and the supporting built-in classification `LIFECYCLE_Person`.
 
 Lifecycle attributes are activated on an entity-by-entity basis.
 For example, 
-assuming that the model also contains the `Ticker` entity, 
-lifecycle attributes can be enabled for `Ticker` entities as well as `Person` entities using a second option statement like
+if the model also has a `Ticker` entity, 
+lifecycle attributes can be enabled for `Ticker` entities as well as `Person` entities by including a second option statement
 
 ```
 options lifecycle_attributes = Ticker;
