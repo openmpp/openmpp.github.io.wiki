@@ -221,7 +221,7 @@ As expected, the margin over age has the same total event counts as
 
 ### Worked example 4
 
-This example shows how to tabulate descriptive statistics for an attribute (age) for occurrences of a specific event (.
+This example shows how to tabulate descriptive statistics for an attribute (`age`) at occurrences of a specific event (`FirstPregEvent`).
 
 Ensure that lifecycle attributes are enabled by the following statement in model code:
 
@@ -250,7 +250,7 @@ table snapshot untransformed Person X03_Events //EN Selected statistics for age 
 
 Build and run the model, selecting the output table `X03_Events`.  
 
-The browser should look like:
+The browser should look like this, after moving expressions to rows and reducing display precision to two decimals:
 
 ![RiskPaths X03_Events](./images/model_development/lifecycle-attributes_8_2024-04-07.png "RiskPaths X03_Events")
 
