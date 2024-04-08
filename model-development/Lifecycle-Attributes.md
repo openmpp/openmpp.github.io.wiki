@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Lifecycle Attributes**
 
-An entity can optionally include a pair of related built-in attributes, 
+An OpenM++ option can create a pair of built-in attributes, 
 `lifecycle_event` and `lifecycle_counter`, 
 which can be used to probe events in the entity.
 
@@ -8,28 +8,24 @@ which can be used to probe events in the entity.
 * [Model Code](model-code)
 
 #### Topic contents
-* [Introduction and outline](#introduction-and-outline) 
 * [Activating lifecycle attributes](#activating-lifecycle-attributes)
 * [Worked example 1](#worked-example-1) Activating lifecycle attributes in `RiskPaths`
 * [Lifecycle attribute maintenance](#lifecycle-attribute-maintenance)
 * [Worked example 2](#worked-example-2) Event counts
 * [Worked example 3](#worked-example-3) Cross-tabulated event counts
 * [Worked example 4](#worked-example-4) Statistics at an event
-
-### Introduction and outline
-
-Content to follow.
+* [Worked example 5](#worked-example-5) Microdata output at an event
 
 ### Activating lifecycle attributes
 
 The lifecycle attributes are not present by default. 
-They can be created for a specific kind of entity using an option like:
+They can be created for a specified kind of entity using the following statement:
 
 ```
 options lifecycle_attributes = Person;
 ```
 
-assuming that the model declares the `Person` entity. 
+This example assumes that the model declares the `Person` entity. 
 This statement causes the OpenM++ compiler to create, 
 for the `Person` entity, 
 the built-in attributes `lifecycle_event` and `lifecycle_counter`, 
@@ -49,8 +45,8 @@ for the `Ticker` entity,
 the built-in attributes `lifecycle_event` and `lifecycle_counter`, 
 and the supporting built-in classification `LIFECYCLE_Ticker`.
 
-Model code should not contain clashing explicit declarations of lifecycle attributes or the supporting classification. 
-If it does, a build error will ensure.
+Model code should not contain clashing explicit declarations of lifecycle attributes or the supporting classification or enumerators. 
+If it does, a build error will occur.
 
 [[back to topic contents]](#topic-contents)
 
@@ -260,4 +256,44 @@ This same approach could be used to cross-tabulate a population at a specific ev
 [[back to topic contents]](#topic-contents)
 
 
+### Worked example 5
+
+This example shows how to output microdata when an event occurs. 
+
+Ensure that lifecycle attributes are enabled by the following statement in model code:
+
+```
+options lifecycle_attributes = Person;
+```
+In `RiskPaths`, copy/paste the following code:
+
+```cpp
+options microdata_output = on;
+entity Person
+{
+    hook write_microdata,
+        trigger_entrances(lifecycle_event, LC_Person_Union1DissolutionEvent);
+};
+```
+
+This code fragment writes microdata when the `Union1DissolutionEvent` occurs.
+
+Build the model.
+In the run model screen, request microdata `age` and `case_id`.
+Run the model and click the `Person` microdata tab.
+In the drop-down for microdata size, select `all`.
+
+The browser display should look like this:
+
+![RiskPaths microdata](./images/model_development/lifecycle-attributes_9_2024-04-07.png "RiskPaths microdata")
+
+The display shows that number of microdata records is `160`, 
+which is the same as number of `Union1DissolutionEvent` events shown in 
+[example 2](#worked-example-2).
+
+Microdata can be output by hooking `write_microdata()` directly to an event implement function. 
+The approach illustrated in this example can nevertheless be useful if the event implement function has multiple function return paths, 
+or does not contain the required function call to implement function hooks.
+
+[[back to topic contents]](#topic-contents)
 
