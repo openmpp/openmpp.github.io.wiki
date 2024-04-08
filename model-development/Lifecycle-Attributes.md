@@ -279,16 +279,16 @@ entity Person
 This code fragment writes microdata when the `Union1DissolutionEvent` occurs.
 
 Build the model.
-In the run model screen, request microdata `age` and `case_id`.
-Run the model and click the `Person` microdata tab.
-In the drop-down for microdata size, select `all`.
+In the run model screen, request microdata attributes `age` and `case_id`.
+Run the model and open the `Person` microdata tab.
+In the drop-down for size, select `All`.
 
 The browser display should look like this:
 
 ![RiskPaths microdata](./images/model_development/lifecycle-attributes_9_2024-04-07.png "RiskPaths microdata")
 
-The display shows that number of microdata records is `160`, 
-which is the same as number of `Union1DissolutionEvent` events shown in 
+The screenshot shows `160` Person keys, which is hte number of microdata records. 
+This is the same as the number of `Union1DissolutionEvent` events shown in 
 [example 2](#worked-example-2).
 
 Microdata can be output by hooking `write_microdata()` directly to an event implement function. 
