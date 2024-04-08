@@ -13,8 +13,8 @@ which can be used to probe events in the entity.
 * [Worked example 1](#worked-example-1) Activating lifecycle attributes in `RiskPaths`
 * [Lifecycle attribute maintenance](#lifecycle-attribute-maintenance)
 * [Worked example 2](#worked-example-2) Event counts
-* [Worked example 3](#worked-example-3) Event counts by age
-* [Worked example 4](#worked-example-4) Descriptive statistics of age at an event
+* [Worked example 3](#worked-example-3) Cross-tabulated event counts
+* [Worked example 4](#worked-example-4) Statistics at an event
 
 ### Introduction and outline
 
@@ -254,7 +254,8 @@ The browser should look like this, after moving expressions to rows and reducing
 
 ![RiskPaths X03_Events](./images/model_development/lifecycle-attributes_8_2024-04-07.png "RiskPaths X03_Events")
 
-The filter of this table restricts event snapshots to one specific kind of event.
+The filter of this snapshot table restricts event snapshots to a specific kind of event, using the C++ `&&` operator. 
+This same approach could be used to cross-tabulate a population at a specific event.
 
 [[back to topic contents]](#topic-contents)
 
