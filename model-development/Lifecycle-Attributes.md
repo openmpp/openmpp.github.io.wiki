@@ -16,6 +16,7 @@ which can be used to probe events in the entity.
 * [Worked example 4](#worked-example-4) Statistics at an event
 * [Worked example 5](#worked-example-5) Microdata output at an event
 * [Worked example 6](#worked-example-6) Event context for microdata output
+* [Worked example 7](#worked-example-7) Filtering microdata output by event
 
 ### Activating lifecycle attributes
 
@@ -339,16 +340,37 @@ It's purpose in this example is just to produce some arbitrary microdata.
 
 Build the model.
 In the run model screen, request microdata attributes `age` and `lifecycle_event`.
-Set the parameter `SimulationCases` to 1.
 Run the model and open the `Person` microdata tab.
-Drag `Person keys` so that it comes first in the row categorical list on the left, before `lifecycle_event`.
-This sorts the microdata records by entity and timeline order.
+Drag `Person keys` so that it comes first in the row categorical list on the left, just before `lifecycle_event` (see screenshot below).
+Putting `Person keys` first sorts the microdata records by entity and timeline order.
 
 The browser should display:
 
 ![RiskPaths microdata context](./images/model_development/lifecycle-attributes_10_2024-04-14.png "RiskPaths microdata context")
 
 The column `lifecycle_event` in the display provides context for other microdata attributes (in this example, the `age` attribute).
+
+The next example continues directly from this one, with no need to modify, rebuild, or rerun `RiskPaths`.
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 7
+
+This example shows how lifecycle attributes can be used to filter microdata output in the UI. 
+
+It continues directly from the 
+[preceding example](#worked-example-6).
+
+In the UI microdata viewer, 
+click the `x` in the `Lifecycle event` drop-down to deselect all events, 
+then open the drop-down and click `Union1FormationEvent` and `Union2FormationEvent`. 
+Increase the `Size` to 100. 
+
+The browser should display:
+
+![RiskPaths microdata filtering by event](./images/model_development/lifecycle-attributes_11_2024-04-14.png "RiskPaths microdata filtering by event")
+
+The microdata viewer displays age for all union formation events, in entity and timeline order.
 
 [[back to topic contents]](#topic-contents)
 
