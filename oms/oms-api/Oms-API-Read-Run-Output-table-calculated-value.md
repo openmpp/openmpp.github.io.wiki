@@ -30,7 +30,7 @@ type CalculateTableLayout struct {
 // CalculateLayout describes calculation to parameters or output table values.
 type CalculateLayout struct {
 	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
-	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 1200, 2400
+	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 12000, 24000
 	Name      string // calculated expression name, calc_name column in csv, ex.: Expr0, AVG_Expr0, RATIO_Expro0
 }
 

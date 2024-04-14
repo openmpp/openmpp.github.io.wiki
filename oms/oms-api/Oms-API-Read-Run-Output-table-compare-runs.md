@@ -38,7 +38,7 @@ type CalculateTableLayout struct {
 // CalculateLayout describes calculation to parameters or output table values.
 type CalculateLayout struct {
 	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
-	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 1200, 2400
+	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 12000, 24000
 	Name      string // calculated expression name, calc_name column in csv, ex.: Expr0, AVG_Expr0, RATIO_Expro0
 }
 
@@ -98,7 +98,7 @@ Example 1. For `modelOne` output table `salarySex`:
     },
     {
       "Calculate": "expr0[variant] - expr0[base]",
-      "CalcId":    1200,
+      "CalcId":    12000,
       "Name":      "Diff_of_expr0",
       "IsAggr": false
     }
@@ -142,7 +142,7 @@ Example 2.:
     },
     {
       "Calculate": "(expr0[variant] - expr0[base]) + param.StartingSeed[base] / 100",
-      "CalcId":    1200,
+      "CalcId":    12000,
       "Name":      "Diff_of_expr0_adjusted",
       "IsAggr": false
     }
@@ -234,7 +234,7 @@ JSON body (test.json):
     },
     {
       "Calculate": "expr0[variant] - expr0[base]",
-      "CalcId":    1200,
+      "CalcId":    12000,
       "Name":      "Diff_of_expr0",
       "IsAggr": false
     }

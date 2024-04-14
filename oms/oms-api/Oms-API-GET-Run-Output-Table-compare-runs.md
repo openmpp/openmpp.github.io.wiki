@@ -820,7 +820,7 @@ http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/per
       "all"
     ],
     "IsNull": false,
-    "Value": 120000,
+    "Value": 1200,
     "CalcName": "percent_expr0",
     "RunDigest": "c519fc5869f244ac4c80ae44695a4272"
   },
@@ -1540,7 +1540,7 @@ http://localhost:4040/api/model/modelOne/run/Default/table/salarySex/compare/per
       "all"
     ],
     "IsNull": false,
-    "Value": 120000,
+    "Value": 1200,
     "CalcName": "percent_expr0",
     "RunDigest": "ffad6e8ed4449dafe11b82c7aea82f74"
   },

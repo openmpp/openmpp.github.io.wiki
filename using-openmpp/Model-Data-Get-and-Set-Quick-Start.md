@@ -197,6 +197,11 @@ It will create modelOne directory and modelOne.Zip file with:
 * csv files with sets of model input parameters
 * csv files with model run results, input parameters and microdata
 
+You can create .tsv output files instead of .tsv:
+```
+dbcopy -m modelOne -dbcopy.IntoTsv
+dbcopy -m modelOne -dbcopy.IntoTsv -dbcopy.Zip
+```
 Model run microdata can be huge and if you are not intersted in it then use `-dbcopy.NoMicrodata` to suppress it:
 ```
 dbcopy -m modelOne -dbcopy.NoMicrodata
@@ -223,9 +228,15 @@ It will create modelOne directory and modelOne.Zip file with:
 Each model run result and each input parameters set will be in separate sub-directory.
 Use `-dbcopy.NoAccumulatorsCsv` option to get your results faster by suppressing accumulators (a.k.a sub-sanples) output to CSV files.
 
+You can create .tsv output files instead of .tsv:
+```
+dbcopy -m modelOne -dbcopy.To csv -dbcopy.IntoTsv
+dbcopy -m modelOne -dbcopy.To csv -dbcopy.IntoTsv -dbcopy.Zip
+```
 Other variation of csv output is:
 ```
 dbcopy -m modelOne -dbcopy.To csv-all
+dbcopy -m modelOne -dbcopy.To csv-all -dbcopy.IntoTsv
 ```
 In that case all model runs will be in "all_model_runs" sub-directory and all input sets are in "all_input_sets".
 
