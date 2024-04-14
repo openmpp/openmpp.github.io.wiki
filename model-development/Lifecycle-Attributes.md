@@ -305,6 +305,10 @@ or does not contain the required function call to implement function hooks.
 This approach also guarantees that `write_microdata()` is called only after all model code associated with the event has completed, 
 which might include other entity functions hooked to the event implement function.
 
+The technique of hooking `write_microdata` to `trigger_entrances` does not work for an event which causes the entity to exit the simulation. 
+That's because once the entity has exited the simulation no further events occur in it, 
+including the internal self-scheduling event to which `write_microdata` is hooked. 
+
 [[back to topic contents]](#topic-contents)
 
 ### Worked example 6

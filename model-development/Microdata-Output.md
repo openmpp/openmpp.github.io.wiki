@@ -541,6 +541,10 @@ key|age|union_status|parity_status
 
 The microdata output contains a snapshot of the attributes at each integer age.
 
+The technique of hooking `write_microdata` to a self-scheduling or a trigger attribute will not output microdata if the current event causes the entity to exit the simulation. 
+That's because once the entity has exited the simulation no further events occur in it, 
+including the internal self-scheduling event to which `write_microdata` is hooked. 
+
 [[back to topic contents]](#topic-contents)
 
 ### Worked example 2c
