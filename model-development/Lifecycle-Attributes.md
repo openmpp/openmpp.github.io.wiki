@@ -363,7 +363,7 @@ It continues directly from the
 
 In the UI microdata viewer, 
 click the `x` in the `Lifecycle event` drop-down to deselect all events, 
-then open the drop-down and click `Union1FormationEvent` and `Union2FormationEvent`. 
+then open the drop-down and click `Union1FormationEvent` and `Union2FormationEvent` to select just them. 
 Increase the `Size` to 100. 
 
 The browser should display:
