@@ -61,18 +61,18 @@ options lifecycle_attributes = Person;
 ```
 
 Build the model, open the UI, click the book icon, then click Symbol Reference. 
-The browser should display something like:
+The browser should display:
 
 ![RiskPaths Symbol Reference](./images/model_development/lifecycle-attributes_1_2024-04-07.png "RiskPaths Symbol Reference")
 
 Next, click the Attributes link under Lists. 
-The browser should look like:
+The browser should display:
 
 ![RiskPaths Symbol Reference Attributes List](./images/model_development/lifecycle-attributes_2_2024-04-07.png "RiskPaths Symbol Reference Attributes List")
 
 Scroll down if necessary or click the letter 'l' (lower case 'L') at the top of the Attributes list to see the two attributes `lifecycle_counter` and `lifecycle_events`.  
 Click the link for `lifecycle_counter`.  
-The browser should look like:
+The browser should display:
 
 ![RiskPaths Symbol Reference lifecycle_counter](./images/model_development/lifecycle-attributes_3_2024-04-07.png "RiskPaths Symbol Reference lifecycle_counter")
 
@@ -84,23 +84,26 @@ Return to the Attributes list by clicking the browser back button,
 or by clicking the Symbol Reference link, then the link to the Attributes list as before. 
 
 Next, click the link for `lifecycle_event`.  
-The browser should look like:
+The browser should display:
 
 ![RiskPaths Symbol Reference lifecycle_event](./images/model_development/lifecycle-attributes_4_2024-04-07.png "RiskPaths Symbol Reference lifecycle_event")
 
 The built-in attribute `lifecycle_event` created by the OpenM++ compiler has type `LIFECYCLE_Person`, 
 which is a classification created by the OpenM++ compiler to support `lifecycle_event` and its use in model code. 
 Click the link `LIFECYCLE_Person` after **Type:**. 
-The browser should look like:
+The browser should display:
 
 ![RiskPaths Symbol Reference LIFECYCLE_Person](./images/model_development/lifecycle-attributes_5_2024-04-14.png "RiskPaths Symbol Reference LIFECYCLE_Person")
 
-The classification `LIFECYCLE_Person` created by the OpenM++ compiler has 8 enumerators, 
+The classification `LIFECYCLE_Person` created by the OpenM++ compiler has 9 enumerators, 
 all with the prefix `LC_Person_`.  
 This prefix is intended to minimize the chance of a clash with other symbols in model code. 
 The `LC_` portion of the prefix is a mnemonic for 'lifecycle'.
 
-The first enumerator `LC_Person_enter_simulation` notes when a `Person` entity enters the simulation.  The remaining `7` enumerators note the occurrence of the `7` `Person` events in `RiskPaths`, in alphabetic order by event name. 
+The first enumerator `LC_Person_enter_simulation` notes when a `Person` entity enters the simulation.  
+The second enumerator `LC_Person_exit_simulation_external` notes when a `Person` entity exits the simulation not caused by an event in that `Person` entity, 
+for example due to an event in some other entity.  
+The remaining `7` enumerators note the occurrence of the `7` `Person` events in `RiskPaths`, in alphabetic order by event name. 
 
 This concludes worked example 1. 
 [Worked example 2](#worked-example-2) involves additional modifications to model code. 
