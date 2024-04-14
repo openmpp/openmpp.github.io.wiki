@@ -341,7 +341,8 @@ Build the model.
 In the run model screen, request microdata attributes `age` and `lifecycle_event`.
 Set the parameter `SimulationCases` to 1.
 Run the model and open the `Person` microdata tab.
-Drag `Person key` so that it is leftmost.
+Drag `Person keys` so that it comes first in the row categorical list on the left, before `lifecycle_event`.
+This sorts the microdata records by entity and timeline order.
 
 The browser should display:
 
