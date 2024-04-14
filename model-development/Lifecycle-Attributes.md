@@ -60,12 +60,12 @@ Request the creation of lifecycle attributes for `Person` by adding the followin
 options lifecycle_attributes = Person;
 ```
 
-Build the model, open the UI, click the book icon, then click Symbol Reference. 
+Build the model, open the UI, click the book icon, then click Symbol Reference.  
 The browser should display:
 
 ![RiskPaths Symbol Reference](./images/model_development/lifecycle-attributes_1_2024-04-07.png "RiskPaths Symbol Reference")
 
-Next, click the Attributes link under Lists. 
+Next, click the Attributes link under Lists.  
 The browser should display:
 
 ![RiskPaths Symbol Reference Attributes List](./images/model_development/lifecycle-attributes_2_2024-04-07.png "RiskPaths Symbol Reference Attributes List")
@@ -90,7 +90,7 @@ The browser should display:
 
 The built-in attribute `lifecycle_event` created by the OpenM++ compiler has type `LIFECYCLE_Person`, 
 which is a classification created by the OpenM++ compiler to support `lifecycle_event` and its use in model code. 
-Click the link `LIFECYCLE_Person` after **Type:**. 
+Click the link `LIFECYCLE_Person` after **Type:**.  
 The browser should display:
 
 ![RiskPaths Symbol Reference LIFECYCLE_Person](./images/model_development/lifecycle-attributes_5_2024-04-14.png "RiskPaths Symbol Reference LIFECYCLE_Person")
