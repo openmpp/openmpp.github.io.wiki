@@ -15,6 +15,7 @@ which can be used to probe events in the entity.
 * [Worked example 3](#worked-example-3) Cross-tabulated event counts
 * [Worked example 4](#worked-example-4) Statistics at an event
 * [Worked example 5](#worked-example-5) Microdata output at an event
+* [Worked example 6](#worked-example-6) Event context for microdata output
 
 ### Activating lifecycle attributes
 
@@ -290,7 +291,7 @@ In the run model screen, request microdata attributes `age` and `case_id`.
 Run the model and open the `Person` microdata tab.
 In the drop-down for size, select `All`.
 
-The browser display should look like this:
+The browser should display:
 
 ![RiskPaths microdata](./images/model_development/lifecycle-attributes_9_2024-04-07.png "RiskPaths microdata")
 
@@ -303,6 +304,46 @@ The approach illustrated in this example can nevertheless be useful if the event
 or does not contain the required function call to implement function hooks. 
 This approach also guarantees that `write_microdata()` is called only after all model code associated with the event has completed, 
 which might include other entity functions hooked to the event implement function.
+
+[[back to topic contents]](#topic-contents)
+
+### Worked example 6
+
+This example shows how lifecycle attributes can help provide context in microdata output. 
+
+Ensure that lifecycle attributes are enabled by the following statement in model code:
+
+```
+options lifecycle_attributes = Person;
+```
+
+In `RiskPaths`, copy/paste the following code (replacing code in the previous example):
+
+```cpp
+options microdata_output = on;
+options microdata_write_on_exit = on;
+entity Person
+{
+    hook write_microdata,
+        trigger_changes(lifecycle_counter);
+};
+```
+
+This code fragment writes a microdata record on simulation enter and on every event,   
+and when a `Person` exits the simulation. 
+It's purpose in this example is just to produce some arbitrary microdata.
+
+Build the model.
+In the run model screen, request microdata attributes `age` and `lifecycle_event`.
+Set the parameter `SimulationCases` to 1.
+Run the model and open the `Person` microdata tab.
+Drag `Person key` so that it is leftmost.
+
+The browser should display:
+
+![RiskPaths microdata context](./images/model_development/lifecycle-attributes_10_2024-04-14.png "RiskPaths microdata context")
+
+The column `lifecycle_event` in the display provides context for other microdata attributes (in this example, the `age` attribute).
 
 [[back to topic contents]](#topic-contents)
 
