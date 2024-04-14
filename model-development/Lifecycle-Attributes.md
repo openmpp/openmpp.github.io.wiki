@@ -101,8 +101,8 @@ This prefix is intended to minimize the chance of a clash with other symbols in 
 The `LC_` portion of the prefix is a mnemonic for 'lifecycle'.
 
 The first enumerator `LC_Person_enter_simulation` notes when a `Person` entity enters the simulation.  
-The second enumerator `LC_Person_exit_simulation_external` notes when a `Person` entity exits the simulation not caused by an event in that `Person` entity, 
-for example due to an event in some other entity.  
+The second enumerator `LC_Person_exit_simulation_external` notes when a `Person` entity exits the simulation not from an event in that `Person` entity, 
+for example from an event in some other entity.  
 The remaining `7` enumerators note the occurrence of the `7` `Person` events in `RiskPaths`, in alphabetic order by event name. 
 
 This concludes worked example 1. 
