@@ -171,7 +171,7 @@ table snapshot untransformed Person X01_Events //EN All Events
 
 Build and run the model, selecting the output table `X01_Events`.  
 
-The browser should look like:
+The browser should display:
 
 ![RiskPaths X01_Events](./images/model_development/lifecycle-attributes_6_2024-04-14.png "RiskPaths X01_Events")
 
@@ -208,9 +208,9 @@ table snapshot untransformed Person X02_Events //EN Events by age
 
 Build and run the model, selecting the output table `X02_Events`.  
 
-The browser should look like:
+The browser should display (with 7 of 28 age categories selected):  
 
-![RiskPaths X02_Events](./images/model_development/lifecycle-attributes_7_2024-04-07.png "RiskPaths X02_Events")
+![RiskPaths X02_Events](./images/model_development/lifecycle-attributes_7_2024-04-14.png "RiskPaths X02_Events")
 
 This table is like 
 [example 2](#worked-example-2)
