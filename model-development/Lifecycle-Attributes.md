@@ -173,7 +173,7 @@ Build and run the model, selecting the output table `X01_Events`.
 
 The browser should look like:
 
-![RiskPaths X01_Events](./images/model_development/lifecycle-attributes_6_2024-04-07.png "RiskPaths X01_Events")
+![RiskPaths X01_Events](./images/model_development/lifecycle-attributes_6_2024-04-14.png "RiskPaths X01_Events")
 
 The filter of this snapshot table 
 `trigger_changes(lifecycle_counter)` 
