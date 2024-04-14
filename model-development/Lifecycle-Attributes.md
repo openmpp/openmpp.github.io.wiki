@@ -19,7 +19,7 @@ which can be used to probe events in the entity.
 ### Activating lifecycle attributes
 
 The lifecycle attributes are not present by default. 
-They can be created for a specified kind of entity using the following statement:
+They can be created for a specified kind of entity using a statement like
 
 ```
 options lifecycle_attributes = Person;
@@ -33,8 +33,8 @@ and the supporting built-in classification `LIFECYCLE_Person`.
 
 Lifecycle attributes are activated on an entity-by-entity basis.
 For example, 
-if the model also has a `Ticker` entity, 
-lifecycle attributes can be enabled for `Ticker` entities as well as `Person` entities by including a second option statement
+if the model also had a `Ticker` entity, 
+lifecycle attributes could be enabled for `Ticker` entities as well as `Person` entities by including a second `options` statement
 
 ```
 options lifecycle_attributes = Ticker;
@@ -54,7 +54,7 @@ If it does, a build error will occur.
 
 This section shows how to create and examine lifecycle attributes for the `RiskPaths` model. 
 `RiskPaths` contains a single kind of entity, `Person`. 
-Request the creation of lifecycle attributes for `Person` by adding the following statement to `ompp_options.ompp`:
+Request the creation of lifecycle attributes for `Person` by adding the following statement to `ompp_options.ompp`, if not already present:
 
 ```
 options lifecycle_attributes = Person;
@@ -70,7 +70,7 @@ The browser should look like:
 
 ![RiskPaths Symbol Reference Attributes List](./images/model_development/lifecycle-attributes_2_2024-04-07.png "RiskPaths Symbol Reference Attributes List")
 
-Scroll down if necessary or click the letter 'l' at the top of the Attributes list to see the two attributes `lifecycle_counter` and `lifecycle_events`.  
+Scroll down if necessary or click the letter 'l' (lower case 'L') at the top of the Attributes list to see the two attributes `lifecycle_counter` and `lifecycle_events`.  
 Click the link for `lifecycle_counter`.  
 The browser should look like:
 
@@ -93,7 +93,7 @@ which is a classification created by the OpenM++ compiler to support `lifecycle_
 Click the link `LIFECYCLE_Person` after **Type:**. 
 The browser should look like:
 
-![RiskPaths Symbol Reference LIFECYCLE_Person](./images/model_development/lifecycle-attributes_5_2024-04-07.png "RiskPaths Symbol Reference LIFECYCLE_Person")
+![RiskPaths Symbol Reference LIFECYCLE_Person](./images/model_development/lifecycle-attributes_5_2024-04-14.png "RiskPaths Symbol Reference LIFECYCLE_Person")
 
 The classification `LIFECYCLE_Person` created by the OpenM++ compiler has 8 enumerators, 
 all with the prefix `LC_Person_`.  
