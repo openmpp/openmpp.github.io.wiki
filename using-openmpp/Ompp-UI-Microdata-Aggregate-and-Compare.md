@@ -64,7 +64,7 @@ If standard aggregation and comparison menu does not cover your needs then it is
 
 You can use any [Output Expressions](Model-Output-Expressions) but top level must be an aggregation function or combination of. For example, it can be: `OM_AVG(Income) + OM_AVG(Tax)` but cannot be: `Income + OM_AVG(Tax)`.
 
-To edit existing measures, remove to add more click on `Edit...` menu button:
+To edit existing measures, remove or add more click on `Edit...` menu button:
 
 ![OpenM++ UI: Edit button in microdata aggregation menu](./images/ompp_ui/microdata_compare/micro_compare_9_cmp_edit_2024-04-21.png "OpenM++ UI: Edit button in microdata aggregation menu")
 
