@@ -37,7 +37,10 @@ In order to compare microdata from `Base` run you need to select one or more `Va
 
 After that you will need to:
 * click on `Aggregate microdata` button to open the menu
-* select desired comparison, on screenshots example below it is `Percent`, calculated as: `100 * (Variant Measure Value - Base Measure Value) / Base Measure Value`
+* select desired comparison, on screenshots example below it is `Percent`, calculated as:
+```
+100 * (Variant Measure Value - Base Measure Value) / Base Measure Value
+```
 * select desired aggregation, for example: `Average`
 * select one or more dimension attributes to group microdata, for example: `Age Group`, `Gender`
 * select one or more measure attributes, for example: `Income`
@@ -66,8 +69,8 @@ To edit existing measures, remove to add more click on `Edit...` menu button:
 
 ![OpenM++ UI: edit microdata aggregation and comparison](./images/ompp_ui/microdata_compare/micro_compare_10_cmp_edit_1_2024-04-21.png "OpenM++ UI: edit microdata aggregation and comparison")
 
-For example if there are two model runs: `Base case` and `Tax changes` then we can find how many `Person` are winners and losers in each `Age Group` and `Gender`. In order to do it:
-* select `Base case` and `Tax changes` model runs for comaprison
+For example if there are two model runs: `Base_values` and `Tax changes` then we can find how many `Person` are winners and losers in each `Age Group` and `Gender`. In order to do it:
+* select `Base_values` and `Tax changes` model runs for comaprison
 * in `Person` microdata `Edit...` comparison measures and enter:
 ** `Winners 125%` is count of `Person`s who have `Variant Income > 125% of Base Income`:
 ```
