@@ -8,8 +8,8 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [Run the Model](Ompp-UI-Run-the-Model)
 * [Compare model run results](Ompp-UI-Run-Compare)
-* [Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare.md)
-* [Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup.md)
+* [Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
+* [Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background)
