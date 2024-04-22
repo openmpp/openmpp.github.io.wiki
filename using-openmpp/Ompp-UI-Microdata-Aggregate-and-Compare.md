@@ -73,13 +73,11 @@ To edit existing measures, remove or add more click on `Edit...` menu button:
 For example to compare `Base case` and `Tax changes` then we can find how many `Person` are winners and losers in each `Age Group` and `Gender`. In order to do it:
 * select `Base_values` and `TaxChanges` model runs for comparison
 * in `Person` microdata `Edit...` comparison measures and enter:
-** `Winners 125%` is count of `Person`s who have `Variant Income > 125% of Base Income`:
+  * Label `Winners 125%` is count of `Person`s who have `Tax changes` model run income > 125% of `Base case` income
+  * Label `Losers   75%` is count of `Person`s who have `Tax changes` model run income < 75% of `Base case` income
 ```
 OM_COUNT_IF( (100.0 * Income[variant] / Income[base]) > 125)
-```
-** `Losers   75%` is count of `Person`s who have `Variant Income <  75% of Base Income`
-```
-OM_COUNT_IF( (100.0 * Income[variant] / Income[base]) < 75)
+OM_COUNT_IF( (100.0 * Income[variant] / Income[base]) <  75)
 ```
 * click on `Apply` dialog button
 
