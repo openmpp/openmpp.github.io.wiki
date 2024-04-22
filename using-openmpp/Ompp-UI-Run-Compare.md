@@ -2,6 +2,7 @@
 
 This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.
+If you want to compare model runs microdata please see: [Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
 
 User can select multiple runs to compare results:
 * select Base run first
@@ -14,10 +15,12 @@ Click on the Base run Info icon to view runs comparison summary:
 * list of different parameters
 * list of different output tables
 * list of missing (suppressed tables)
-* list of different micorodata entities
-* list of missing micorodata entities
+* list of different microdata entities
+* list of missing microdata entities
 
 ![OpenM++ UI: model runs comparison summary](./images/ompp_ui/omppUI_run_compare_1_summary_2023_11_03.png "OpenM++ UI: model runs comparison summary")
+
+### Compare output tables
 
 **Imporatnt:** It is strongly recommended to drag Measure dimension on columns or rows:
 
@@ -32,7 +35,7 @@ Select how you want to compare run values:
 
 See the relust:
 * run values side by side
-* calculated comaprison values
+* calculated comparison values
 
 ![OpenM++ UI: see comparison result](./images/ompp_ui/omppUI_run_compare_4_values_2023_11_03.png "OpenM++ UI: see comparison result")
 

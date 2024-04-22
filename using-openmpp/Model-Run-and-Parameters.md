@@ -7,7 +7,7 @@ Model run (execution of the model) consists of the following steps:
 * reading model input parameters
 * simulation of sub-values
 * writing output sub-values to output tables in database
-* aggregating sub-values using [Output Expressios](Model-Output-Expressions)
+* aggregating sub-values using [Output Expressions](Model-Output-Expressions)
 
 Results of model run stored in database within unique integer "run_id" and include all model parameters, options and output result tables.
 **You always can find full set of model input and output by run id.**
