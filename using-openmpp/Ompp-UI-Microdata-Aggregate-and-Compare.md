@@ -54,7 +54,7 @@ Results below:
 
 **Important:** It is strongly recommended to drag Measure dimension on columns or rows.
 
-**Important:** You may need to increase "page size" (number of rows to display), default value is 10 only, in example below it it 40.
+**Important:** You may need to increase "page size" (number of rows to display), default value is 10 only, in example below it is 40.
 
 ![OpenM++ UI: microdata comparison view](./images/ompp_ui/microdata_compare/micro_compare_8_cmp_view_2024-04-21.png "OpenM++ UI: microdata comparison view")
 
