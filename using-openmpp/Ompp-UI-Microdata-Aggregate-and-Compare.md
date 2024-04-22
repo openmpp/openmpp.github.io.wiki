@@ -48,11 +48,12 @@ After that you will need to:
 
 ![OpenM++ UI: select microdata model runs comparison](./images/ompp_ui/microdata_compare/micro_compare_7_cmp_calc_2024-04-21.png "OpenM++ UI: select microdata model runs comparison")
 
-See the result:
+Results below:
 * `Average` `Income` grouped by `Age Group` and `Gender` side by side for `Base` and `Variant` model runs
 * Calculated comparison values: `Average` `Percent` of `Income` difference for each `Variant` model runs
 
 **Important:** It is strongly recommended to drag Measure dimension on columns or rows.
+
 **Important:** You may need to increase "page size" (number of rows to display), default value is 10 only, in example below it it 40.
 
 ![OpenM++ UI: microdata comparison view](./images/ompp_ui/microdata_compare/micro_compare_8_cmp_view_2024-04-21.png "OpenM++ UI: microdata comparison view")
