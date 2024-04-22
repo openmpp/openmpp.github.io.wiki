@@ -54,7 +54,7 @@ Results below:
 
 **Important:** It is strongly recommended to drag Measure dimension on columns or rows.
 
-**Important:** You may need to increase "page size" (number of rows to display), default value is 10 only, in example below it is 40.
+**Important:** You may need to increase "page size" (number of rows to display), default value is 10 only, below it is 40.
 
 ![OpenM++ UI: microdata comparison view](./images/ompp_ui/microdata_compare/micro_compare_8_cmp_view_2024-04-21.png "OpenM++ UI: microdata comparison view")
 
@@ -62,7 +62,7 @@ Results below:
 
 If standard aggregation and comparison menu does not cover your needs then it is possible to `Edit`, add or remove aggregation and comparison measures.
 
-You can use any [Output Expressions](Model-Output-Expressions) but top level must be of aggregation function or combination of. For example, it can be; `OM_AVG(Income) + OM_AVG(Tax)` but cannot be: `Income + OM_AVG(Tax)`.
+You can use any [Output Expressions](Model-Output-Expressions) but top level must be an aggregation function or combination of. For example, it can be: `OM_AVG(Income) + OM_AVG(Tax)` but cannot be: `Income + OM_AVG(Tax)`.
 
 To edit existing measures, remove to add more click on `Edit...` menu button:
 
@@ -70,8 +70,8 @@ To edit existing measures, remove to add more click on `Edit...` menu button:
 
 ![OpenM++ UI: edit microdata aggregation and comparison](./images/ompp_ui/microdata_compare/micro_compare_10_cmp_edit_1_2024-04-21.png "OpenM++ UI: edit microdata aggregation and comparison")
 
-For example if there are two model runs: `Base_values` and `Tax changes` then we can find how many `Person` are winners and losers in each `Age Group` and `Gender`. In order to do it:
-* select `Base_values` and `Tax changes` model runs for comaprison
+For example to compare `Base case` and `Tax changes` then we can find how many `Person` are winners and losers in each `Age Group` and `Gender`. In order to do it:
+* select `Base_values` and `TaxChanges` model runs for comparison
 * in `Person` microdata `Edit...` comparison measures and enter:
 ** `Winners 125%` is count of `Person`s who have `Variant Income > 125% of Base Income`:
 ```
