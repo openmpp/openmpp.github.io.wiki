@@ -25,7 +25,7 @@ To aggregate microdata do following:
 
 ![OpenM++ UI: select microdata aggregation measures](./images/ompp_ui/microdata_compare/micro_compare_4_aggr_measure_2024-04-21.png "OpenM++ UI: select microdata aggregation measures")
 
-As result you will an `Average` `Income` grouped by `Age Group` and `Gender`:
+As result you will see an `Average` `Income` grouped by `Age Group` and `Gender`:
 
 ![OpenM++ UI: microdata aggregation view](./images/ompp_ui/microdata_compare/micro_compare_5_aggr_view_2024-04-21.png "OpenM++ UI: microdata aggregation view")
 
@@ -41,16 +41,16 @@ After that you will need to:
 * select desired aggregation, for example: `Average`
 * select one or more dimension attributes to group microdata, for example: `Age Group`, `Gender`
 * select one or more measure attributes, for example: `Income`
-* click on `Apply` button to se the results
+* click on `Apply` button to see the results
 
 ![OpenM++ UI: select microdata model runs comparison](./images/ompp_ui/microdata_compare/micro_compare_7_cmp_calc_2024-04-21.png "OpenM++ UI: select microdata model runs comparison")
 
-See the relust:
+See the result:
 * `Average` `Income` grouped by `Age Group` and `Gender` side by side for `Base` and `Variant` model runs
 * Calculated comparison values: `Average` `Percent` of `Income` difference for each `Variant` model runs
 
-**Imporatnt:** It is strongly recommended to drag Measure dimension on columns or rows.
-**Imporatnt:** You may need to increase "page size" (number of rows to display), default value is 10 only, in example below it it 40.
+**Important:** It is strongly recommended to drag Measure dimension on columns or rows.
+**Important:** You may need to increase "page size" (number of rows to display), default value is 10 only, in example below it it 40.
 
 ![OpenM++ UI: microdata comparison view](./images/ompp_ui/microdata_compare/micro_compare_8_cmp_view_2024-04-21.png "OpenM++ UI: microdata comparison view")
 
