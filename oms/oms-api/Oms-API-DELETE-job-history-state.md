@@ -1,9 +1,8 @@
 DELETE state of model run job from history.
 
-There are 3 method to delete a history records of model run job:
+There are 2 method to delete a history records of model run job:
 - delete a single job history record by specific model run submission time stamp
-- delete all history records of successfuly completed jobs
-- delete all history records of jobs which are not completed successfuly
+- delete all history records of successfuly completed jobs or history of not successful jobs
 
 It does NOT delete actual model run data, output tables and run parameters are NOT deleted from database.
 Only history record of model run job is deleted.
@@ -12,13 +11,13 @@ Only history record of model run job is deleted.
 ```
 DELETE /api/service/job/delete/history/:job
 
-DELETE /api/service/job/delete/history-all-success
-DELETE /api/service/job/delete/history-all-not-success
+DELETE /api/service/job/delete/history-all/:success
 ```
 
 **Arguments:**
 ```
 :job - (required) model run submission time stamp
+:success - (required) `true` of `false` boolean flag, use `true` to delete history successfuly completed jobs
 ```
 
 **Call examples:**
@@ -43,33 +42,18 @@ curl -v -X DELETE http://localhost:4040/api/service/job/delete/history/2022_09_1
 
 Delete all history records of successfuly completed jobs:
 ````
-curl -v -X DELETE http://localhost:4040/api/service/job/delete/history-all-success
+curl -v -X DELETE http://localhost:4040/api/service/job/delete/history-all/true
 
 *   Trying [::1]:4040...
 * Connected to localhost (::1) port 4040
-> DELETE /api/service/job/delete/history-all-success HTTP/1.1
+> DELETE /api/service/job/delete/history-all/true HTTP/1.1
 > Host: localhost:4040
 > User-Agent: curl/8.4.0
 > Accept: */*
 >
 < HTTP/1.1 200 OK
-< Content-Location: /api/service/job/delete/history-all/4
-< Date: Sat, 04 May 2024 01:13:52 GMT
+< Content-Location: /api/service/job/delete/history-all-success/1
+< Date: Mon, 06 May 2024 18:46:02 GMT
 < Content-Length: 0
 ````
-Delete all history records of jobs which are not completed successfuly:
-````
-curl -v -X DELETE http://localhost:4040/api/service/job/delete/history-all-not-success
 
-*   Trying [::1]:4040...
-* Connected to localhost (::1) port 4040
-> DELETE /api/service/job/delete/history-all-not-success HTTP/1.1
-> Host: localhost:4040
-> User-Agent: curl/8.4.0
-> Accept: */*
->
-< HTTP/1.1 200 OK
-< Content-Location: /api/service/job/delete/history-all-not-success/0
-< Date: Sat, 04 May 2024 01:20:30 GMT
-< Content-Length: 0
-````
