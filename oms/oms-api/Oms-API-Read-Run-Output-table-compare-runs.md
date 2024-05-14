@@ -129,7 +129,12 @@ Example 2.:
 * read `expr0` values from `[base]` run and from `[variant]` runs: "Default-4", "First Task Run_modelOne_other"
 * calculate difference of `expr0` values between `[variant]` runs and `[base]`, adjusted by using parameter `StartingSeed` value from `base` run
 * read only first 100 rows: `Offset: 0, Size: 100`
-* apply WHERE filters and ORDER BY
+* apply ORDER BY
+* filter only rows where:
+   * dimension Salary `dim0 IN ["L", "H"]`
+   * and dimension Sex `dim1 BETWEEN "F" AND "all"`
+   * and value of `expr0                  > 200`
+   * and value of `Diff_of_expr0_adjusted > 300`
 ```
 {
   "Name":      "salarySex",
@@ -162,6 +167,14 @@ Example 2.:
       "Name": "dim1",
       "Op": "BETWEEN",
       "Values": ["F", "all"]
+    }, {
+      "Name": "expr0",
+      "Op": ">",
+      "Values": ["200"]
+    }, {
+      "Name": "Diff_of_expr0_adjusted",
+      "Op": ">",
+      "Values": ["300"]
     }
   ],
   "OrderBy": [{
@@ -216,7 +229,7 @@ First two columns are `run_id, calc_id`:
 }
 ```
 
-**Example:**
+**Example 1:**
 ```
 curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/run/Default/table/compare -d @test.json
 ```
@@ -248,18 +261,6 @@ JSON body (test.json):
 
 Result:
 ```
-> POST /api/model/modelOne/run/Default/table/compare HTTP/1.1
-> Host: localhost:4040
-> User-Agent: curl/8.0.1
-> Accept: */*
-> Content-Type: application/json
-> Content-Length: 363
->
-< HTTP/1.1 200 OK
-< Content-Type: application/json
-< Date: Thu, 26 Oct 2023 02:53:46 GMT
-< Transfer-Encoding: chunked
-<
 {
     "Page": [{
             "Dims": ["L", "M"],
@@ -539,5 +540,120 @@ Result:
         "IsLastPage": true,
         "IsFullPage": false
     }
+}
+```
+
+**Example 1:**
+```
+curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/model/modelOne/run/Default/table/compare -d @test2.json
+```
+
+JSON body (test2.json):
+```
+{
+  "Name":      "salarySex",
+  "Calculation": [
+    {
+      "Calculate": "expr0",
+      "CalcId":    0,
+      "Name":      "expr0",
+      "IsAggr": false
+    },
+    {
+      "Calculate": "(expr0[variant] - expr0[base]) + param.StartingSeed[base] / 100",
+      "CalcId":    12000,
+      "Name":      "Diff_of_expr0_adjusted",
+      "IsAggr": false
+    }
+  ],
+  "Runs": [
+    "Default-4",
+    "First Task Run_modelOne_other"
+  ],
+  "Offset": 0,
+  "Size": 100,
+  "IsFullPage": true,
+  "Filter": [{
+      "Name": "dim0",
+      "Op": "IN",
+      "Values": ["L", "H"]
+    }, {
+      "Name": "dim1",
+      "Op": "BETWEEN",
+      "Values": ["F", "all"]
+    }, {
+      "Name": "expr0",
+      "Op": ">",
+      "Values": ["200"]
+    }, {
+      "Name": "Diff_of_expr0_adjusted",
+      "Op": ">",
+      "Values": ["300"]
+    }
+  ],
+  "OrderBy": [{
+      "IndexOne": 2,
+      "IsDesc": true
+    }, {
+      "IndexOne": 3,
+      "IsDesc": true
+    }
+  ]
+}
+```
+
+Result:
+```
+{
+  "Page": [{
+      "Dims": ["H", "all"],
+      "IsNull": false,
+      "Value": 1281.91,
+      "CalcName": "Diff_of_expr0_adjusted",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["H", "F"],
+      "IsNull": false,
+      "Value": 305.90999999999997,
+      "CalcName": "Diff_of_expr0_adjusted",
+      "RunDigest": "4f141ef2cb9e16bf6b753d21f7dfd8b9"
+    }, {
+      "Dims": ["L", "all"],
+      "IsNull": false,
+      "Value": 1281.91,
+      "CalcName": "Diff_of_expr0_adjusted",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["H", "all"],
+      "IsNull": false,
+      "Value": 1203,
+      "CalcName": "expr0",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["H", "F"],
+      "IsNull": false,
+      "Value": 288,
+      "CalcName": "expr0",
+      "RunDigest": "4f141ef2cb9e16bf6b753d21f7dfd8b9"
+    }, {
+      "Dims": ["L", "all"],
+      "IsNull": false,
+      "Value": 1201,
+      "CalcName": "expr0",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["L", "F"],
+      "IsNull": false,
+      "Value": 272,
+      "CalcName": "expr0",
+      "RunDigest": "4f141ef2cb9e16bf6b753d21f7dfd8b9"
+    }
+  ],
+  "Layout": {
+    "Offset": 0,
+    "Size": 7,
+    "IsLastPage": true,
+    "IsFullPage": true
+  }
 }
 ```

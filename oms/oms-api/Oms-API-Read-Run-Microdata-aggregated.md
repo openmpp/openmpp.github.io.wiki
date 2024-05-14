@@ -113,7 +113,8 @@ Example 1: Aggregate `Person` entity to get `OM_AVG()` average `Income` value an
 }
 ```
 
-Example 2. 
+Example 2.
+
 * aggregate `Person` entity
 * calculate two values: 
    * `OM_AVG()` average of `Income` value, adjusted by using parameter `StartingSeed` values
@@ -122,6 +123,8 @@ Example 2.
 * filter only rows where:
    * dimension `AgeGroup IN ["20-30", "40+"]`
    * and dimension `Sex = "F"`
+   * and value of `Avg_Income_adjusted         > 8500000`
+   * and value of `Avg_Salary_Pension_adjusted <   85000`
 ```
 {
     "Name": "Person",
@@ -150,6 +153,14 @@ Example 2.
             "Name": "Sex",
             "Op": "=",
             "Values": ["F"]
+        }, {
+            "Name": "Avg_Income_adjusted",
+            "Op": ">",
+            "Values": ["8500000"]
+        }, {
+            "Name": "Avg_Salary_Pension_adjusted",
+            "Op": "<",
+            "Values": ["85000"]
         }
     ],
     "OrderBy": [{
@@ -207,84 +218,42 @@ First two columns are `run_id, calc_id`:
 
 Result:
 ```
-*   Trying [::1]:4040...
-* Connected to localhost (::1) port 4040
-> POST /api/model/modelOne/run/Microdata%20in%20database/microdata/calc HTTP/1.1
-> Host: localhost:4040
-> User-Agent: curl/8.4.0
-> Accept: */*
-> Content-Type: application/json
-> Content-Length: 702
->
-< HTTP/1.1 200 OK
-< Content-Type: application/json
-< Date: Fri, 29 Dec 2023 03:36:38 GMT
-< Content-Length: 830
-<
 {
-    "Page": [{
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "40+"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": 57665830.54215979
-                }
-            ],
-            "CalcName": "Avg_Salary_Pension",
-            "RunDigest": "a59c91359c4cd98f6275529c798d2485"
+  "Page": [{
+      "Attr": [{
+          "IsNull": false,
+          "Value": "40+"
         }, {
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "20-30"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": 100657151.25
-                }
-            ],
-            "CalcName": "Avg_Salary_Pension",
-            "RunDigest": "a59c91359c4cd98f6275529c798d2485"
+          "IsNull": false,
+          "Value": "F"
         }, {
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "40+"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": 71069306.57187325
-                }
-            ],
-            "CalcName": "Avg_Income",
-            "RunDigest": "a59c91359c4cd98f6275529c798d2485"
-        }, {
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "20-30"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": 134209535
-                }
-            ],
-            "CalcName": "Avg_Income",
-            "RunDigest": "a59c91359c4cd98f6275529c798d2485"
+          "IsNull": false,
+          "Value": 69934.18
         }
-    ],
-    "Layout": {
-        "Offset": 0,
-        "Size": 4,
-        "IsLastPage": true,
-        "IsFullPage": false
+      ],
+      "CalcName": "Avg_Salary_Pension_adjusted",
+      "RunDigest": "703d8b78039d69b795ab2e601c32b789"
+    }, {
+      "Attr": [{
+          "IsNull": false,
+          "Value": "20-30"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 8897709.41
+        }
+      ],
+      "CalcName": "Avg_Income_adjusted",
+      "RunDigest": "703d8b78039d69b795ab2e601c32b789"
     }
+  ],
+  "Layout": {
+    "Offset": 0,
+    "Size": 2,
+    "IsLastPage": true,
+    "IsFullPage": true
+  }
 }
 ```

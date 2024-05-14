@@ -141,6 +141,8 @@ Example 2.
 * filter only rows where:
    * dimension `AgeGroup IN ["20-30", "40+"]`
    * and dimension `Sex = "F"`
+   * and value of `Avg_Income_adjusted         > 65000`
+   * and value of `Avg_Salary_Pension_adjusted < 75000`
 ```
 {
     "Name": "Person",
@@ -172,6 +174,14 @@ Example 2.
             "Name": "Sex",
             "Op": "=",
             "Values": ["F"]
+        }, {
+            "Name": "Avg_Income_adjusted",
+            "Op": ">",
+            "Values": ["65000"]
+        }, {
+            "Name": "Avg_Salary_Pension_adjusted",
+            "Op": "<",
+            "Values": ["75000"]
         }
     ]
 }
@@ -220,112 +230,56 @@ First two columns are `run_id, calc_id`:
 
 Result:
 ```
-*   Trying [::1]:4040...
-* Connected to localhost (::1) port 4040
-> POST /api/model/modelOne/run/Microdata%20in%20database/microdata/compare HTTP/1.1
-> Host: localhost:4040
-> User-Agent: curl/8.4.0
-> Accept: */*
-> Content-Type: application/json
-> Content-Length: 689
->
-< HTTP/1.1 200 OK
-< Content-Type: application/json
-< Date: Fri, 29 Dec 2023 04:20:36 GMT
-< Content-Length: 1214
-<
 {
-    "Page": [{
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "20-30"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": 100657151.25
-                }
-            ],
-            "CalcName": "Avg_Salary_Pension",
-            "RunDigest": "a59c91359c4cd98f6275529c798d2485"
+  "Page": [{
+      "Attr": [{
+          "IsNull": false,
+          "Value": "40+"
         }, {
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "40+"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": 57665830.54215979
-                }
-            ],
-            "CalcName": "Avg_Salary_Pension",
-            "RunDigest": "a59c91359c4cd98f6275529c798d2485"
+          "IsNull": false,
+          "Value": "F"
         }, {
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "20-30"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": -67112960
-                }
-            ],
-            "CalcName": "Avg_Income",
-            "RunDigest": "86135ceed94d1239937a42e088a7fcb7"
-        }, {
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "40+"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": -35538991.09092548
-                }
-            ],
-            "CalcName": "Avg_Income",
-            "RunDigest": "86135ceed94d1239937a42e088a7fcb7"
-        }, {
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "20-30"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": 50322431.25
-                }
-            ],
-            "CalcName": "Avg_Salary_Pension",
-            "RunDigest": "86135ceed94d1239937a42e088a7fcb7"
-        }, {
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "40+"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": 28829395.64922502
-                }
-            ],
-            "CalcName": "Avg_Salary_Pension",
-            "RunDigest": "86135ceed94d1239937a42e088a7fcb7"
+          "IsNull": false,
+          "Value": 69934.18659670698
         }
-    ],
-    "Layout": {
-        "Offset": 0,
-        "Size": 6,
-        "IsLastPage": true,
-        "IsFullPage": true
+      ],
+      "CalcName": "Avg_Salary_Pension_adjusted",
+      "RunDigest": "703d8b78039d69b795ab2e601c32b789"
+    }, {
+      "Attr": [{
+          "IsNull": false,
+          "Value": "20-30"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 920051.7871559632
+        }
+      ],
+      "CalcName": "Avg_Income_adjusted",
+      "RunDigest": "c8382ce22a004bf86d83000aa022d45b"
+    }, {
+      "Attr": [{
+          "IsNull": false,
+          "Value": "40+"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 65848.00593810345
+        }
+      ],
+      "CalcName": "Avg_Salary_Pension_adjusted",
+      "RunDigest": "c8382ce22a004bf86d83000aa022d45b"
     }
+  ],
+  "Layout": {
+    "Offset": 0,
+    "Size": 3,
+    "IsLastPage": true,
+    "IsFullPage": true
+  }
 }
 ```

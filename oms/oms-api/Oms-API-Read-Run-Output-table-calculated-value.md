@@ -121,7 +121,12 @@ Example 2.:
 * ratio of expressions: `expr1 / expr2`, adjusted by using parameter `StartingSeed` values
 * standard error of `acc1` accumulator sub-values, adjusted by using parameter `StartingSeed` values
 * read only first 100 rows: `Offset: 0, Size: 100`
-* apply WHERE filters and ORDER BY
+* apply ORDER BY
+* filter only rows where:
+   * dimension Salary `dim0 IN ["L", "H"]`
+   * and dimension Sex `dim1 BETWEEN "F" AND "all"`
+   * and value of `Expr1_div_expr2_adjusted < 11`
+   * and value of `Se_of_acc1_adjusted      > 1023`
 ```
 {
   "Name": "salarySex",
@@ -150,6 +155,14 @@ Example 2.:
       "Name": "dim1",
       "Op": "BETWEEN",
       "Values": ["F", "all"]
+    }, {
+      "Name": "Expr1_div_expr2_adjusted",
+      "Op": "<",
+      "Values": ["11"]
+    }, {
+      "Name": "Se_of_acc1_adjusted",
+      "Op": ">",
+      "Values": ["1023"]
     }
   ],
   "OrderBy": [{
@@ -204,7 +217,7 @@ First two columns are `run_id, calc_id`:
 }
 ```
 
-**Example:**
+**Example 1:**
 
 JSON body:
 ```
@@ -229,20 +242,6 @@ JSON body:
 
 Result:
 ```
-*   Trying 127.0.0.1:4040...
-* Connected to localhost (127.0.0.1) port 4040 (#0)
-> POST /api/model/modelOne/run/Default/table/calc HTTP/1.1
-> Host: localhost:4040
-> User-Agent: curl/8.0.1
-> Accept: */*
-> Content-Type: application/json
-> Content-Length: 296
->
-< HTTP/1.1 200 OK
-< Content-Type: application/json
-< Date: Thu, 26 Oct 2023 02:51:18 GMT
-< Transfer-Encoding: chunked
-<
 {
     "Page": [{
             "Dims": ["L", "M"],
@@ -360,5 +359,107 @@ Result:
         "IsLastPage": true,
         "IsFullPage": false
     }
+}
+```
+
+**Example 2:**
+
+JSON body:
+```
+{
+  "Name": "salarySex",
+  "Calculation": [
+    {
+      "Calculate": "expr1 / expr2 + param.StartingSeed / 100",
+      "CalcId":    201,
+      "Name":      "Expr1_div_expr2_adjusted",
+      "IsAggr": false
+    },
+    {
+      "Calculate": "OM_SE(acc1 - param.StartingSeed) + param.StartingSeed",
+      "CalcId":    301,
+      "Name":      "Se_of_acc1_adjusted",
+      "IsAggr": true
+    }
+  ],
+  "Offset": 0,
+  "Size": 100,
+  "IsFullPage": true,
+  "Filter": [{
+      "Name": "dim0",
+      "Op": "IN",
+      "Values": ["L", "H"]
+    }, {
+      "Name": "dim1",
+      "Op": "BETWEEN",
+      "Values": ["F", "all"]
+    }, {
+      "Name": "Expr1_div_expr2_adjusted",
+      "Op": "<",
+      "Values": ["11"]
+    }, {
+      "Name": "Se_of_acc1_adjusted",
+      "Op": ">",
+      "Values": ["1023"]
+    }
+  ],
+  "OrderBy": [{
+      "IndexOne": 2,
+      "IsDesc": true
+    }, {
+      "IndexOne": 3,
+      "IsDesc": true
+    }
+  ]
+}
+```
+
+Result:
+```
+{
+  "Page": [{
+      "Dims": ["H", "F"],
+      "IsNull": false,
+      "Value": 1023.6454972243679,
+      "CalcName": "Se_of_acc1_adjusted",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["H", "all"],
+      "IsNull": false,
+      "Value": 1023.6454972243679,
+      "CalcName": "Se_of_acc1_adjusted",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["L", "F"],
+      "IsNull": false,
+      "Value": 1023.6454972243679,
+      "CalcName": "Se_of_acc1_adjusted",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["L", "all"],
+      "IsNull": false,
+      "Value": 1023.6454972243679,
+      "CalcName": "Se_of_acc1_adjusted",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["H", "F"],
+      "IsNull": false,
+      "Value": 10.492773722627737,
+      "CalcName": "Expr1_div_expr2_adjusted",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }, {
+      "Dims": ["L", "F"],
+      "IsNull": false,
+      "Value": 10.39,
+      "CalcName": "Expr1_div_expr2_adjusted",
+      "RunDigest": "cdc58c932f4a5d3a90b2932f94dc41b7"
+    }
+  ],
+  "Layout": {
+    "Offset": 0,
+    "Size": 6,
+    "IsLastPage": true,
+    "IsFullPage": true
+  }
 }
 ```

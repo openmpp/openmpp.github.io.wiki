@@ -141,12 +141,6 @@ JSON body:
 
 Result:
 ```
-< HTTP/1.1 200 OK
-< Access-Control-Allow-Origin: *
-< Content-Type: application/json
-< Date: Tue, 19 Dec 2017 18:43:54 GMT
-< Transfer-Encoding: chunked
-<
 {"Layout":{"Offset":0,"Size":36,"IsFullPage":false,"IsLastPage":true}
 ,"Page":[{"Dims":["L","M"],"Value":50,"IsNull":false,"ExprId":0}
 ,{"Dims":["L","F"],"Value":60,"IsNull":false,"ExprId":0}
@@ -257,6 +251,11 @@ Result:
 
 **Example 4:**
 
+There are 3 filters applied to `salarySex` output table accumulator `acc1`, sub-value id = 2:
+- salary level dimension: `dim0 IN ["L", "H"]`
+- AND sex dimension: `dim1 BETWEEN ["F", "all"]`
+- AND values of second sub-value of accumulator `acc1 > 5`
+
 JSON body:
 ```
 {
@@ -271,6 +270,10 @@ JSON body:
       "Name": "dim1",
       "Op": "BETWEEN",
       "Values": ["F", "all"]
+    }, {
+      "Name": "acc1",
+      "Op": ">",
+      "Values": ["5"]
     }
   ],
   "OrderBy": [{
@@ -285,17 +288,20 @@ JSON body:
   "SubId": 2,
   "ValueName": "acc1",
   "IsAccum": true,
-  "IsAllAccum": true
+  "IsAllAccum": false
 }
 ```
 
 Result:
 ```
-{"Page":[{"Dims":["H","all"],"SubId":2,"IsNull":[false],"Value":[804]}
-,{"Dims":["H","F"],"SubId":2,"IsNull":[false],"Value":[5]}
-,{"Dims":["L","all"],"SubId":2,"IsNull":[false],"Value":[802]}
-,{"Dims":["L","F"],"SubId":2,"IsNull":[false],"Value":[3]}],
-"Layout":{"Offset":0,"Size":4,"IsLastPage":true,"IsFullPage":false}}
+{
+"Page":
+[
+{"Dims":["H","all"],"IsNull":false,"Value":804,"AccId":1,"SubId":2}
+,{"Dims":["L","all"],"IsNull":false,"Value":802,"AccId":1,"SubId":2}
+],
+"Layout":{"Offset":0,"Size":2,"IsLastPage":true,"IsFullPage":false}
+}
 ```
 
 
