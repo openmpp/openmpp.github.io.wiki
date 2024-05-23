@@ -68,6 +68,10 @@ same = "\
        text with spaces\
        "
 
+c-prog-win = C:\ \              ; expected result: C:\Program Files \Windows
+             Program Files \ \
+	     Windows
+
 ; General settings
 [General]
 StartingSeed=16807
