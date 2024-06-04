@@ -11,11 +11,11 @@ Below is output table Fertility rates by age group of RiskPaths model filtered b
 * exclude from `Age Interval` dimension first 3 age groups, where age is below 20;
 * apply filter to see only data where `Fertility > 0.5`.
 
-![OpenM++ UI: filter by Fertility value](./images/ompp_ui/microdata_compare/value_filter_1_table_2024_06_04.png "OpenM++ UI: filter by Fertility value")
+![OpenM++ UI: filter by Fertility value](./images/ompp_ui/filters/value_filter_1_table_2024_06_04.png "OpenM++ UI: filter by Fertility value")
 
 After user click on `Apply` button result is:
 
-![OpenM++ UI: Fertility filtered by value](./images/ompp_ui/microdata_compare/value_filter_2_table_2024_06_04.png "OpenM++ UI: Fertility filtered by value")
+![OpenM++ UI: Fertility filtered by value](./images/ompp_ui/filters/value_filter_2_table_2024_06_04.png "OpenM++ UI: Fertility filtered by value")
 
 Filter conditions joined by AND and can be:
 ```
@@ -31,7 +31,7 @@ BETWEEN - between min and max:  Age BETWEEN 30, 50
 
 Numeric values has to be in "C" standard format and if you need to enter multiple values it must be comma separated. For example: `12.5, 2345.67` and cannot be: `12,5; 234 5,67`.
 
-![OpenM++ UI: filter by multiple conditions](./images/ompp_ui/microdata_compare/value_filter_3_table_2024_06_04.png "OpenM++ UI: filter by multiple conditions")
+![OpenM++ UI: filter by multiple conditions](./images/ompp_ui/filters/value_filter_3_table_2024_06_04.png "OpenM++ UI: filter by multiple conditions")
 
 It is also possible to fiter microdata by attribute values. For example below is [Microdata compariosn](Ompp-UI-Microdata-Aggregate-and-Compare):
 * compare two model runs: `Default` and `New Tax Policy`
@@ -41,4 +41,4 @@ It is also possible to fiter microdata by attribute values. For example below is
   ** average income increase > 130%
   ** person age is one of: `44, 45, 46`
 
-![OpenM++ UI: compare and filter microdata by values](./images/ompp_ui/microdata_compare/vvalue_filter_4_microdata_2024_06_04.png "OpenM++ UI: compare and filter microdata by values")
+![OpenM++ UI: compare and filter microdata by values](./images/ompp_ui/filters/vvalue_filter_4_microdata_2024_06_04.png "OpenM++ UI: compare and filter microdata by values")
