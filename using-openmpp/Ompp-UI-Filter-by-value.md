@@ -5,17 +5,17 @@ The UI can also be explored by hovering over elements to display short descripti
 
 Related topics: [Compare model run results](Ompp-UI-Run-Compare) and [Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare).
 
-In openM++ UI user can filter model data by selecting only some dimension items, for example, to see only `Age Group = [20, 25]` and `Province = Quebec`. It is also possible to select only data values matching certain coditions, for example, to see Persons only with `Income between 22000 and 33000`.
+In openM++ UI user can filter model data by selecting certain dimension items, for example, to see only `Age Group = [20, 25]` and `Province = Quebec`. It is also possible to select only data values matching certain conditions, for example, to see Persons only with `Income between 22000 and 33000`.
 
-Below is output table Fertility rates by age group of RiskPaths model filterd by:
+Below is output table Fertility rates by age group of RiskPaths model filtered by:
 * exclude from `Age Interval` dimension first 3 age groups, where age is below 20;
-* apply filter to see only data where `Fertilty > 0.5`.
+* apply filter to see only data where `Fertility > 0.5`.
 
-![OpenM++ UI: filter by Fertilty value](./images/ompp_ui/microdata_compare/value_filter_1_table_2024_06_04.png "OpenM++ UI: filter by Fertilty value")
+![OpenM++ UI: filter by Fertility value](./images/ompp_ui/microdata_compare/value_filter_1_table_2024_06_04.png "OpenM++ UI: filter by Fertility value")
 
 After user click on `Apply` button result is:
 
-![OpenM++ UI: Fertilty filtered by value](./images/ompp_ui/microdata_compare/value_filter_2_table_2024_06_04.png "OpenM++ UI: Fertilty filtered by value")
+![OpenM++ UI: Fertility filtered by value](./images/ompp_ui/microdata_compare/value_filter_2_table_2024_06_04.png "OpenM++ UI: Fertility filtered by value")
 
 Filter conditions joined by AND and can be:
 ```
@@ -29,7 +29,7 @@ IN      - in the list of:       Age IN 20, 30, 40, 50
 BETWEEN - between min and max:  Age BETWEEN 30, 50
 ```
 
-Numeric values has to be in "C" standard format and if you need to enter multiple values it must be comma seperated. For example: `12.5, 2345.67` and cannot be: `12,5; 234 5,67`.
+Numeric values has to be in "C" standard format and if you need to enter multiple values it must be comma separated. For example: `12.5, 2345.67` and cannot be: `12,5; 234 5,67`.
 
 ![OpenM++ UI: filter by multiple conditions](./images/ompp_ui/microdata_compare/value_filter_3_table_2024_06_04.png "OpenM++ UI: filter by multiple conditions")
 
