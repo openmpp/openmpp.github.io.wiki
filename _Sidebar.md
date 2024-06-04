@@ -38,6 +38,7 @@
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
 * [UI: Compare model run results](Ompp-UI-Run-Compare)
 * [UI: Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
+* [UI: Filter run results by value](Ompp-UI-Filter-by-value)
 * [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
