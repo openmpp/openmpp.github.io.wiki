@@ -39,6 +39,7 @@ It is also possible to fiter microdata by attribute values. For example below is
 * calculate average percent of `Income` change: `AVG( 100 * ( Income[Variant] - Income[Base] ) / Income[Base] )`
 * view only data where:
   * average income increase > 130%
+  * and
   * person age is one of: `44, 45, 46`
 
 ![OpenM++ UI: compare and filter microdata by values](./images/ompp_ui/filters/value_filter_4_microdata_2024_06_04.png "OpenM++ UI: compare and filter microdata by values")
