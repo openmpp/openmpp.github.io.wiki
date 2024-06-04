@@ -7,8 +7,8 @@ Related topics: [Compare model run results](Ompp-UI-Run-Compare) and [Aggregate 
 
 In openM++ UI user can filter model data by selecting certain dimension items, for example, to see only `Age Group = [20, 25]` and `Province = Quebec`. It is also possible to select only data values matching certain conditions, for example, to see Persons only with `Income between 22000 and 33000`.
 
-Below is output table Fertility rates by age group of RiskPaths model filtered by:
-* exclude from `Age Interval` dimension first 3 age groups, where age is below 20;
+Below is output table `Fertility rates by age group` of RiskPaths model filtered by:
+* excluding from `Age Interval` dimension first 3 age groups, where age is below 20;
 * apply filter to see only data where `Fertility > 0.5`.
 
 ![OpenM++ UI: filter by Fertility value](./images/ompp_ui/filters/value_filter_1_table_2024_06_04.png "OpenM++ UI: filter by Fertility value")
