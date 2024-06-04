@@ -52,6 +52,7 @@
 * [Entity Function Hooks](Entity-Function-Hooks)
 * [Entity Member Packing](Entity-Member-Packing)
 * [Entity Tables](Entity-Tables)
+* [Enumerations](Enumerations)
 * [Events](Events)
 * [Event Trace](Event-Trace)
 * [External Names](External-Names)
