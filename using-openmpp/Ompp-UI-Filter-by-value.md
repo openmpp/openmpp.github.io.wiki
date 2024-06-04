@@ -29,7 +29,7 @@ IN      - in the list of:       Age IN 20, 30, 40, 50
 BETWEEN - between min and max:  Age BETWEEN 30, 50
 ```
 
-Numeric values has to be in "C" standard format and if you need to enter multiple values it must be comma separated. For example: `12.5, 2345.67` and cannot be: `12,5; 234 5,67`.
+Numeric values has to be in "C" standard format and if you need to enter multiple values then it must be comma separated. For example: `12.5, 2345.67`, but not: `12,5; 234 5,67`.
 
 ![OpenM++ UI: filter by multiple conditions](./images/ompp_ui/filters/value_filter_3_table_2024_06_04.png "OpenM++ UI: filter by multiple conditions")
 
