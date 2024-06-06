@@ -258,11 +258,12 @@ Following options supported by oms:
 -oms.ApiOnly:        if true then API only web-service, no web UI
 -oms.RootDir:        oms root directory, default: current directory
 -oms.ModelDir:       models directory, if relative then must be relative to oms root directory, default: models/bin
--oms.ModelLogDir:    models log directory, if relative then must be relative to oms root directory: default: "models/log
--oms.ModelDocDir:    models documentation directory, if relative then must be relative to oms root directory: default: "models/doc
+-oms.ModelLogDir:    models log directory, if relative then must be relative to oms root directory: default: models/log
+-oms.ModelDocDir:    models documentation directory, if relative then must be relative to oms root directory: default: models/doc
 -oms.HomeDir:        user personal home directory, if relative then must be relative to oms root directory
 -oms.AllowDownload:  if true then allow download from user home/io/download directory
 -oms.AllowUpload:    if true then allow upload to user home/io/upload directory
+-oms.AllowFiles:     if true then allow file system access to user files directory home/io and all sub-directories, including home/io/download and home/io/upload
 -oms.AllowMicrodata: if true then allow model run microdata
 -oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
 -oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
@@ -288,9 +289,6 @@ Following options supported by oms:
 ```
 
 *There are many common options, e.g.: `-OpenM.LogToFile` which can be used with any openM++ executable: models, compiler, dbcopy and oms.*
-
-It is highly recomended to put model documentation in `doc/` subdirectory, e.g.: `C:\any-dir\doc` or `/home/me/any/path/doc`.
-UI expect model documentation URL similar to: `https://your-domain-name.here/doc/ModelName.doc.FR.html`.
 
 #### Example of oms.ini
 
@@ -326,6 +324,7 @@ UI expect model documentation URL similar to: `https://your-domain-name.here/doc
 ; HomeDir        = models/home    # user personal home directory, if relative then must be relative to oms root directory
 ; AllowDownload  = false          # if true then allow download from user home sub-directory: home/io/download
 ; AllowUpload    = false          # if true then allow upload to user home sub-directory: home/io/upload
+; AllowFiles     = false          # if true then allow file system access to user files directory home/io and all sub-directories
 ; AllowMicrodata = false          # if true then allow model run microdata
 ; UrlSaveTo      =                # file path to save oms URL, if relative then must be relative to oms root directory
 ; LogRequest     = false          # if true then log HTTP requests
@@ -389,7 +388,7 @@ oms -oms.ApiOnly
 
 You can explicitly specify oms log files location, models and models log directory, e.g.:
 ```bash
-oms -oms.ModelDir /my-models -oms.ModelLogDir /my-models-log -oms.ModelDocDir /my-models/doc
+oms -oms.ModelDir /my-models -oms.ModelLogDir /my-models-log -oms.ModelDocDir /my-models/doc2
 ```
 
 If you want to use log file and no console messages:
@@ -406,10 +405,13 @@ oms -OpenM.LogUseDailyStamp -OpenM.LogFilePath log/oms.log
 
 #### User home directory
 
-You can enable user home directory to store home directory for user personal settings, downloads of model model run results or upload input scenarios:
+You can enable user home directory to store home directory for user personal settings, model ini-files, downloads of model model run results or upload input scenarios:
 ```
-oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload
+oms -oms.HomeDir models/home -oms.AllowDownload
+oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.AllowFiles
 ```
+Please keep in mind, if files access allowed by `-oms.AllowFiles` then user would be able to see content of `download` and `upload` sub-directories too and download files from it.
+You can avoid it by deleting `home/io/io/download` or `home/io/io/uplodload` directories from your server.
 
 Above command assume directory structure with `home`, `download` and `upload` sub-folders of `models`:
 ```
