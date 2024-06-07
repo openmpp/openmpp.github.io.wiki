@@ -263,7 +263,7 @@ Following options supported by oms:
 -oms.HomeDir:        user personal home directory, if relative then must be relative to oms root directory
 -oms.AllowDownload:  if true then allow download from user home/io/download directory
 -oms.AllowUpload:    if true then allow upload to user home/io/upload directory
--oms.AllowFiles:     if true then allow file system access to user files directory home/io and all sub-directories, including home/io/download and home/io/upload
+-oms.AllowFiles:     user files directory, if home directory path specified then files directory is: home/io
 -oms.AllowMicrodata: if true then allow model run microdata
 -oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
 -oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
@@ -324,7 +324,7 @@ Following options supported by oms:
 ; HomeDir        = models/home    # user personal home directory, if relative then must be relative to oms root directory
 ; AllowDownload  = false          # if true then allow download from user home sub-directory: home/io/download
 ; AllowUpload    = false          # if true then allow upload to user home sub-directory: home/io/upload
-; AllowFiles     = false          # if true then allow file system access to user files directory home/io and all sub-directories
+; FilesDir       = io             # user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
 ; AllowMicrodata = false          # if true then allow model run microdata
 ; UrlSaveTo      =                # file path to save oms URL, if relative then must be relative to oms root directory
 ; LogRequest     = false          # if true then log HTTP requests
