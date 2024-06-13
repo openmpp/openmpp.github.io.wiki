@@ -237,6 +237,7 @@ OM_CFG_LOGOUT_URL=/login?logout=true
 OM_CFG_DEFAULT_RUN_TMPL=run.Win32.Debug.template.txt
 OM_CFG_INI_ALLOW=true
 OM_CFG_INI_ANY_KEY=true
+OM_CFG_TYPE_MAX_LEN=366
 ```
 OpenM++ UI is using above variables as follow:
 * `OM_CFG_LOGIN_URL` : display user login button linked to the URL
@@ -244,6 +245,7 @@ OpenM++ UI is using above variables as follow:
 * `OM_CFG_DEFAULT_RUN_TMPL` : use this template to run the model, e.g.: to debug from IDE
 * `OM_CFG_INI_ALLOW` : allow user to run the model with ini-file, e.g.: `RiskPaths.ini`
 * `OM_CFG_INI_ANY_KEY` : allow to use model development options from ini-file
+* `OM_CFG_TYPE_MAX_LEN` : type size limit, if dimension type exceed this size then UI would not show parameter or output table with that dimension
 
 *Note: Model ini-files and model development options described at: [Model Run Options and ini file](Model-Run-Options-and-ini-file.md).*
 
