@@ -263,7 +263,7 @@ Following options supported by oms:
 -oms.HomeDir:        user personal home directory, if relative then must be relative to oms root directory
 -oms.AllowDownload:  if true then allow download from user home/io/download directory
 -oms.AllowUpload:    if true then allow upload to user home/io/upload directory
--oms.AllowFiles:     user files directory, if home directory path specified then files directory is: home/io
+-oms.FilesDir:       user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
 -oms.AllowMicrodata: if true then allow model run microdata
 -oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
 -oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
@@ -408,10 +408,15 @@ oms -OpenM.LogUseDailyStamp -OpenM.LogFilePath log/oms.log
 You can enable user home directory to store home directory for user personal settings, model ini-files, downloads of model model run results or upload input scenarios:
 ```
 oms -oms.HomeDir models/home -oms.AllowDownload
-oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.AllowFiles
+oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload
 ```
-Please keep in mind, if files access allowed by `-oms.AllowFiles` then user would be able to see content of `download` and `upload` sub-directories too and download files from it.
-You can avoid it by deleting `home/io/io/download` or `home/io/io/uplodload` directories from your server.
+Please keep in mind, if home directory specified then user files directory by default `models/home/io`. If `home/io` directory exists then user would be able to download and upload  is  access allowed by `-oms.AllowFiles` then user would be able to download and upload files on your server.
+You can avoid it by deleting `home/io` directory from your server, which will also disable downloads and uploads.
+If you want to enable download or upload and disable user files then specify non-existing directory for user files.
+For example, below downloads is enabled, uploads and user files are disabled:
+````
+oms -oms.HomeDir models/home -oms.AllowDownload -oms.FilesDir missing-dir
+````
 
 Above command assume directory structure with `home`, `download` and `upload` sub-folders of `models`:
 ```
