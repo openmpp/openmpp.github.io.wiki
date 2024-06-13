@@ -157,24 +157,6 @@ curl -v http://localhost:4040/api/model/modelOne/task/taskOne/text/lang=fr_CA
 Modelling task consists of multiple input data sets (a.k.a. worksets or scenarios in Modgen).
 Task can be used to run the model in batch mode.
 
-#### :profile - set of key-value options
-
-Method examples:
-```
-GET /api/model/:model/profile/:profile
-POST /api/model/:model/profile/:profile/key/:key/value/:value
-```
-
-Call examples:
-```
-http://localhost:4040/api/model/modelOne/profile/modelOne
-curl -v -X POST http://localhost:4040/api/model/modelOne/profile/m1/key/Parameter.StartingSeed/value/4095
-```
-
-Profile is a set of key-value options and it used to run the model.
-Each profile uniquely identified by profile name.
-Each profile can include multiple key-value options.
-
 ### Results of web-service methods
 
 #### Run status

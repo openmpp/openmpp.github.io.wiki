@@ -301,6 +301,14 @@
 * [DELETE upload files](Oms-API-DELETE-upload-files)
 * [DELETE all upload files](Oms-API-DELETE-all-upload-files)
 
+**Download and upload user files**
+
+* [GET user files tree](Oms-API-GET-user-files-tree)
+* [POST upload to user files](Oms-API-POST-upload-to-user-files)
+* [PUT create user files folder](Oms-API-PUT-create-user-files-folder)
+* [DELETE file or folder from user files](Oms-API-DELETE-from-user-files)
+* [DELETE all user files](Oms-API-DELETE-all-user-files)
+
 **User: manage user settings and data**
 
 * [GET user views for the model](Oms-API-GET-user-view)
