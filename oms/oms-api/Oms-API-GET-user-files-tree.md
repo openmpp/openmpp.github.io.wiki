@@ -7,22 +7,26 @@ If user files access enabled in server configuration then user can upload or dow
 This method retruns files and folders tree under user files server directory.
 
 **Method:**
-```
-GET /api/files/file-tree/:path
-GET /api/files/file-tree?path=....
-GET /api/files/file-tree
-```
+````
+GET /api/files/file-tree/:ext/path/:path
+GET /api/files/file-tree/:ext/path/
+GET /api/files/file-tree/:ext/path
+GET /api/files/file-tree/:ext/path?path=....
+````
 
 **Arguments:**
 ```
+:ext -  (required) files extension, for example: ini, use _ underscore or * to get all files, with any extension.
 :path - (optional) if not empty then return list of the files in specified folder, else entire tree of user files.
 ```
 
 **Call examples from browser:**
 ```
-http://localhost:4040/api/files/file-tree
-http://localhost:4040/api/files/file-tree/download
-http://localhost:4040/api/files/file-tree?path=upload%2FmodelOne.set.New
+http://localhost:4040/api/files/file-tree/ini/path
+http://localhost:4040/api/files/file-tree/.INI/path
+http://localhost:4040/api/files/file-tree/_/path
+http://localhost:4040/api/files/file-tree/log/path/download
+http://localhost:4040/api/files/file-tree/_/path?path=upload%2FmodelOne.set.New
 ```
 Please notice URL query parameters: `?path=upload%2FmodelOne.set.New` which is used to specify `upload/modelOne.set.New` path.
 

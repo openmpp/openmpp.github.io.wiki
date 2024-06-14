@@ -499,9 +499,10 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 ### Download and upload user files
 
 #### [GET user files tree](Oms-API-GET-user-files-tree)
-    GET /api/files/file-tree/:path
-    GET /api/files/file-tree?path=....
-    GET /api/files/file-tree
+    GET /api/files/file-tree/:ext/path/:path
+    GET /api/files/file-tree/:ext/path/
+    GET /api/files/file-tree/:ext/path
+    GET /api/files/file-tree/:ext/path?path=....
 
 #### [POST upload to user files](Oms-API-POST-upload-to-user-files)
     POST /api/files/file/:path
