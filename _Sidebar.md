@@ -309,7 +309,7 @@
 * [DELETE file or folder from user files](Oms-API-DELETE-from-user-files)
 * [DELETE all user files](Oms-API-DELETE-all-user-files)
 
-**User: manage user settings and data**
+**User: manage user settings**
 
 * [GET user views for the model](Oms-API-GET-user-view)
 * [PUT user views for the model](Oms-API-PUT-user-view)

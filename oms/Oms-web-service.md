@@ -394,14 +394,7 @@ You can enable user home directory to store home directory for user personal set
 oms -oms.HomeDir models/home -oms.AllowDownload
 oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload
 ```
-**Important:** Please keep in mind, if `-oms.HomeDir` specified then user files directory by default is `home/io`. If `home/io` directory exists then user would be able to download and upload files on your server, which may create a **security** risk.
-
-You can avoid it by deleting `home/io` directory from your server, which will also disable downloads and uploads.
-If you want to enable downloads or uploads and disable user files then specify non-existing directory for user files.
-For example, below download is enabled, upload and user files are disabled:
-````
-oms -oms.HomeDir models/home -oms.AllowDownload -oms.FilesDir missing-dir
-````
+**Important:** Please keep in mind, if you allow users to download or upload files on your server then it may create a security risk.
 
 Above command assume directory structure with `home`, `download` and `upload` sub-folders of `models`:
 ```

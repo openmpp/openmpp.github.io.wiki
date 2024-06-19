@@ -520,7 +520,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     DELETE /api/files/delete-all
 
 
-### User: manage user settings and data
+### User: manage user settings
 
 #### [GET user views for the model](Oms-API-GET-user-view)
     GET /api/user/view/model/:model
