@@ -40,7 +40,7 @@ OpenM++ parameters can also contain sub-values.
 Parameters sub-values are not required, it is a user choice to run the model and supply sub-values for some parameters. 
 
 For example, if user wants to describe statistical uncertanty of parameter `SalaryByYearByProvince`
-then csv file with 16 sub-values can be supplied to run the model:
+then .csv or .tsv file with 16 sub-values can be supplied to run the model:
 ```
 model.exe -OpenM.SubValues 16 -SubFrom.SalaryByYearByProvince csv -OpenM.ParamDir C:\MyCsv\
 ```
@@ -111,17 +111,17 @@ OrLogical   = true     ; boolean parameter
 Anumber     = 9.876e5  ; float parameter
 ```
 
-### Parameters: Csv files
+### Parameters: CSV  or TSV files
 
-It is also possible to supply some (or even all) model parameters as csv-file(s). For example:
+It is also possible to supply some (or even all) model parameters as CSV or TSV file(s). For example:
 ```
 model.exe -OpenM.ParamDir C:\my_csv
 ```
 
-If directory `C:\my_csv\` exist and contains `parameterName.csv` files then model will use it parameter values.
+If directory `C:\my_csv\` exist and contains `ParameterName.csv` or `ParameterName.tsv` file then model will use it parameter values.
 
 It is important to describe your parameter values to make sure model users clearly understand scenario data.
-In order to do that you can supply `parameterName.LANG-CODE.md` file(s).
+In order to do that you can supply `ParameterName.LANG-CODE.md` file(s).
 
 For example, `C:\my_csv\Sex.csv` values of "Sex" parameter:
 ```
@@ -133,9 +133,8 @@ And parameter value notes `C:\my_csv\Sex.EN.md`:
 ```
 Sex parameter values in this scenario contain indicators of increased gender-specific hazards.
 ```
-**Note:** _As it is today Markdown content of parameter value notes may not always display correctly in openM++ UI._
 
-### Parameters: Csv files with multiple sub-values
+### Parameters: CSV or TSV files with multiple sub-values
 
 If user want to supply up to 32 sub-values of "Sex" parameter:
 ```
@@ -149,7 +148,7 @@ sub_id,dim0,param_value
 31,    M,   true
 ```
 
-**Important:** Presence of multiple sub-values in csv file (or in database) does not mean model will use all parameter sub-values.
+**Important:** Presence of multiple sub-values in csv or tsv file (or in database) does not mean model will use all parameter sub-values.
 Only explicitly specified parameter(s) receiving sub-values.
 
 For example, if user run the model 3 times:
@@ -159,8 +158,8 @@ model.exe -OpenM.SubValues 16 -OpenM.ParamDir C:\my_csv
 model.exe -OpenM.SubValues 16 -OpenM.ParamDir C:\my_csv -SubFrom.Sex csv
 ```
 * "Sex" parameter expected to be in database and no sub-values used
-* "Sex" parameter value is sub-value 0 from `C:\my_csv\Sex.csv`
-* "Sex" parameter using sub-values [0, 15] from `C:\my_csv\Sex.csv`
+* "Sex" parameter value is sub-value 0 from `C:\my_csv\Sex.csv` or `C:\my_csv\Sex.tsv`
+* "Sex" parameter using sub-values [0, 15] from `C:\my_csv\Sex.csv` or `C:\my_csv\Sex.tsv`
 
 ### Output Tables: Suppress output tables
 
@@ -228,12 +227,12 @@ It will create modelOne directory and modelOne.Zip file with:
 Each model run result and each input parameters set will be in separate sub-directory.
 Use `-dbcopy.NoAccumulatorsCsv` option to get your results faster by suppressing accumulators (a.k.a sub-sanples) output to CSV files.
 
-You can create .tsv output files instead of .tsv:
+You can create .tsv output files by using `-dbcopy.IntoTsv` option:
 ```
 dbcopy -m modelOne -dbcopy.To csv -dbcopy.IntoTsv
 dbcopy -m modelOne -dbcopy.To csv -dbcopy.IntoTsv -dbcopy.Zip
 ```
-Other variation of csv output is:
+Other variation of csv or tsv output is:
 ```
 dbcopy -m modelOne -dbcopy.To csv-all
 dbcopy -m modelOne -dbcopy.To csv-all -dbcopy.IntoTsv
@@ -273,11 +272,11 @@ Use `-dbcopy.NoAccumulatorsCsv` option to get your results faster by suppressing
 ### Use dbcopy: Import parameters from csv files into database
 
 ```
-dbcopy -m myModel -s MyInput -dbcopy.ParamDir P -dbcopy.ToSqlite myModel.sqlite
+dbcopy -m myModel -s MyInput -dbcopy.ParamDir Any -dbcopy.ToSqlite myModel.sqlite
 ```
-If any `parameterName.csv` file(s) exist in directory `P` then it will be loaded into `MyInput` set of input parameters.
+If any `ParameterName.csv` file(s) exist in directory `Any` then it will be loaded into `MyInput` set of input parameters.
 
-It is recommended to run `dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir P` to get familiar how csv files look like.
+It is recommended to run `dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir Any` to get familiar how csv files look like.
 
 ### Use dbcopy: Import parameters, description and notes from text files into database
 
@@ -286,9 +285,9 @@ dbcopy -m myModel -s MyInput -dbcopy.ToSqlite myModel.sqlite
 ```
 It will insert or update MyInput set of input parameters in database with:
 * if json metadata file exist then input set description, notes and parameter value note updated
-* if any parameterName.csv files exist then it will be loaded into database
+* if any ParameterName.csv files exist then it will be loaded into database
 
-It is recommended to run `dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir P` to get familiar how json and csv files look like.
+It is recommended to run `dbcopy -m modelOne -s modelOne_other -dbcopy.ParamDir Any` to get familiar how json and csv files look like.
 
 Example of json metadata file for "ageSexData" input set of parameters with description, notes and `ageSex` parameter value notes:
 ```json

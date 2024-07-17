@@ -123,8 +123,9 @@ to find out more about ini-file structure supported by openM++.
 Example of model ini-file:
 ```ini
 
-; Lines started with ; semicolon are just a comments
-# Lines started with # hash are just a comments
+;  Lines started with ; semicolon are just a comments
+#  Lines started with # hash are just a comments
+;# Lines started with ;# are just a comments
 
 ;#============================================================================
 ;#
@@ -281,7 +282,8 @@ Example of model ini-file:
 ; DoubleFormat = %.15g
 
 ;# path to parameters csv file(s) directory
-;# if specified then for each parameter where exist param/dir/parameterName.csv
+;# if specified then for each parameter where exist param/dir/ParameterName.csv
+;# "csv" can be any of: .csv .tsv .id.csv .id.tsv file.
 ;# values from csv file are used to run the model
 ;
 ; ParamDir = ./csv
@@ -289,6 +291,10 @@ Example of model ini-file:
 ;# if true then parameter(s) csv file(s) contain enum id's, default: enum code
 ;# default value: false
 ;# empty value:   true
+;#
+;# if IdCsv is true or parameter csv file is one of: ParameterName.id.csv or ParameterName.id.tsv
+;# then file contains enum id's 
+;# else enum code(s).
 ;
 ; IdCsv = false
 
@@ -302,12 +308,16 @@ Example of model ini-file:
 ;
 ; IdParameterValue = false
 
+; OBSOLETE, for backward compatibility only
+;
 ;# if true then use sparse output to database, default: false
 ;# default value: false
 ;# empty value:   true
 ;
 ; SparseOutput = false
 
+; OBSOLETE, for backward compatibility only
+;
 ;# if use sparse and abs(value) <= SparseNullValue then value not stored
 ;# default = FLT_MIN
 ;
@@ -454,12 +464,13 @@ Example of model ini-file:
 ; baseSalary = db
 
 ;# where to find sub-values for "salaryFull" parameter
-;# "csv" means read all sub-values from parameter.csv file
+;# "csv" means read all sub-values from parameter csv file
+;# "csv" can be any of: .csv .tsv .id.csv .id.tsv file.
 ;# by default only one sub-value read from csv file
 ;
 ; salaryFull = csv
 
-;# sub-value for all members of "age_sex_parameters" group coming from .csv files:
+;# sub-value for all members of "age_sex_parameters" group coming from csv files:
 ;#
 ;# age_sex_parameters = csv
 ;#
@@ -690,10 +701,14 @@ Example of model ini-file:
 ; attributes
 ;
 ; ShowAttributes = no                 ; default: no
-; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty no attributes
+; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty all attributes
 ; MinimumAttribute = 1                ; double value, default: -inf
 ; MaximumAttribute = 1                ; double value, default: +inf
 ;
+; table increments
+;
+; ShowTableIncrements = no            ; default: no
+; SelectedTables = t1,t2,t3           ; comma separated list of table names, if empty all tables
 
 ;#============================================================================
 ;#
