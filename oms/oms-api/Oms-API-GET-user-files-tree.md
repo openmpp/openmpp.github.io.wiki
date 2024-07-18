@@ -16,7 +16,7 @@ GET /api/files/file-tree/:ext/path?path=....
 
 **Arguments:**
 ```
-:ext -  (required) files extension, for example: ini, use _ underscore or * to get all files, with any extension.
+:ext -  (required) comma separated list of files extension, for example: `ini` or `csv,tsv`. Use `_  or `*` to get all files, with any extension.
 :path - (optional) if not empty then return list of the files in specified folder, else entire tree of user files.
 ```
 
@@ -24,11 +24,12 @@ GET /api/files/file-tree/:ext/path?path=....
 ```
 http://localhost:4040/api/files/file-tree/ini/path
 http://localhost:4040/api/files/file-tree/.INI/path
+http://localhost:4040/api/files/file-tree/csv%2Ctsv/path/upload
 http://localhost:4040/api/files/file-tree/_/path
 http://localhost:4040/api/files/file-tree/log/path/download
 http://localhost:4040/api/files/file-tree/_/path?path=upload%2FmodelOne.set.New
 ```
-Please notice URL query parameters: `?path=upload%2FmodelOne.set.New` which is used to specify `upload/modelOne.set.New` path.
+Please notice URL encoded: `csv%2Ctsv` which is `csv,tsv` and `?path=upload%2FmodelOne.set.New` is used to specify `upload/modelOne.set.New` `path` query parameter.
 
 **Return example:**
 ````
