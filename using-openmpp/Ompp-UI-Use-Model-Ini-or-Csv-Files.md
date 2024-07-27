@@ -16,7 +16,7 @@ If user files space enabled on server *(it enabled by default in local desktop U
 * use uploaded INI file to run the model
 * use uploaded CSV and TSV parameter files to run the model
 
-In order to upload, download and manage user files please select your model and then open `Downloads and Uploads` page:
+In order to upload, download and manage user files please select your model, open `Downloads and Uploads` page and go to `Files` section at the bottom:
 
 ![OpenM++ UI: upload, download and manage user files](./images/ompp_ui/files_ui/files_1_view_2024_07_25.png "OpenM++ UI: upload, download and manage user files")
 
