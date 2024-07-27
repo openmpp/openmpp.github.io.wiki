@@ -20,7 +20,7 @@ In order to upload, download and manage user files please select your model, ope
 
 ![OpenM++ UI: upload, download and manage user files](./images/ompp_ui/files_ui/files_1_view_2024_07_25.png "OpenM++ UI: upload, download and manage user files")
 
-Click on `upload` button next to folder name to upload file into that folder. You can upload multiple files using zip archive and it will be automatically unpacked.
+Click on `upload` button next to the folder name to upload file into that folder. You can upload zip archive with multiple files and it will be unpacked automatically.
 
 ![OpenM++ UI: upload file into user space](./images/ompp_ui/files_ui/files_2_upload_select_2024_07_25.png "OpenM++ UI: upload file into user space folder")
 
