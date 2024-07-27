@@ -16,7 +16,7 @@ If user files space enabled on server *(it enabled by default in local desktop U
 * use uploaded INI file to run the model
 * use uploaded CSV and TSV parameter files to run the model
 
-In order to upload, download and manage user files space please select your model and then open `Downloads and Uploads` page:
+In order to upload, download and manage user files please select your model and then open `Downloads and Uploads` page:
 
 ![OpenM++ UI: upload, download and manage user files](./images/ompp_ui/files_ui/files_1_view_2024_07_25.png "OpenM++ UI: upload, download and manage user files")
 
@@ -28,7 +28,7 @@ Click on `upload` button next to folder name to upload file into that folder. Yo
 
 ![OpenM++ UI: uploaded zip archive unpacked automatically](./images/ompp_ui/files_ui/files_4_zip_unpacked_2024_07_25.png "uploaded zip archive unpacked automatically")
 
-In order to use model run INI file or parameters CSV / TSV files please go to `Advnced Run Options` section of `Run the Model` page:
+In order to use model run INI file or parameters CSV / TSV files please go to `Advanced Run Options` section of `Run the Model` page:
 
 ![OpenM++ UI Advanced options: ini-file and parameters directory](./images/ompp_ui/files_ui/files_5_run_model_2024_07_25.png "OpenM++ UI Advanced options: ini-file and parameters directory")
 
