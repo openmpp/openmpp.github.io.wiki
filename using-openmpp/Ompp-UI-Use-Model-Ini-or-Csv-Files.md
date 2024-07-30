@@ -18,15 +18,15 @@ If user files space enabled on server *(it enabled by default in local desktop U
 
 In order to upload, download and manage user files please select your model, open `Downloads and Uploads` page and go to `Files` section at the bottom:
 
-![OpenM++ UI: upload, download and manage user files](./images/ompp_ui/files_ui/files_1_view_2024_07_25.png "OpenM++ UI: upload, download and manage user files")
+![OpenM++ UI: upload, download and manage user files](./images/ompp_ui/files_ui/files_1_view_2024_07_28.png "OpenM++ UI: upload, download and manage user files")
 
 Click on `upload` button next to the folder name to upload file into that folder. You can upload zip archive with multiple files and it will be unpacked automatically.
 
-![OpenM++ UI: upload file into user space](./images/ompp_ui/files_ui/files_2_upload_select_2024_07_25.png "OpenM++ UI: upload file into user space folder")
+![OpenM++ UI: upload file into user space](./images/ompp_ui/files_ui/files_2_upload_select_2024_07_28.png "OpenM++ UI: upload file into user space folder")
 
-![OpenM++ UI: upload zip archive into user space](./images/ompp_ui/files_ui/files_3_zip_select_2024_07_25.png "OpenM++ UI: upload zip archive into user space")
+![OpenM++ UI: upload zip archive into user space](./images/ompp_ui/files_ui/files_3_zip_select_2024_07_28.png "OpenM++ UI: upload zip archive into user space")
 
-![OpenM++ UI: uploaded zip archive unpacked automatically](./images/ompp_ui/files_ui/files_4_zip_unpacked_2024_07_25.png "uploaded zip archive unpacked automatically")
+![OpenM++ UI: uploaded zip archive unpacked automatically](./images/ompp_ui/files_ui/files_4_zip_unpacked_2024_07_28.png "uploaded zip archive unpacked automatically")
 
 In order to use model run INI file or parameters CSV / TSV files please go to `Advanced Run Options` section of `Run the Model` page:
 
@@ -34,4 +34,4 @@ In order to use model run INI file or parameters CSV / TSV files please go to `A
 
 ![OpenM++ UI Advanced options: use model run ini-file](./images/ompp_ui/files_ui/files_6_run_model_ini_2024_07_25.png "OpenM++ UI Advanced options: use model run ini-file")
 
-![OpenM++ UI Advanced options: use input CSV and TSV parameter files](./images/ompp_ui/files_ui/files_7_run_model_csv_2024_07_25.png "OpenM++ UI Advanced options: use input CSV and TSV parameter files")
+![OpenM++ UI Advanced options: use input CSV and TSV parameter files](./images/ompp_ui/files_ui/files_7_run_model_csv_2024_07_28.png "OpenM++ UI Advanced options: use input CSV and TSV parameter files")
