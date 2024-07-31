@@ -25,8 +25,8 @@ To avoid terminology discussion openM++ uses "sub-value" as equivalent of all ab
 #### Model output tables: sub-values, accumulators and expressions
 
 There are two kind of model output tables:
-* accumulators table: output sub-values (similar to Modgen sub-samples)
 * expressions table: [model output value](Model-Output-Expressions) calculated as accumulators aggregated across sub-values (e.g. `mean` or `CV` or `SE`)
+* accumulators table: output sub-values (similar to Modgen sub-samples)
 
 All output accumulator tables always contain same number of sub-values, for example model run:
 ```
@@ -182,6 +182,111 @@ For example, this model run would fail:
 ```
 model.exe -Tables.Suppress ageSexIncome -Tables.Retain fullAgeSalary
 ```
+
+### Use dbget: Export model run results into text files
+
+*Please notice: development of `dbget` utility is not finished and additional functionality will be added.*
+
+Dbget is a command line tool to export OpenM++ model metadata, input parameters and run results.
+It is reading from model database and produce CSV, TSV or JSON output.
+
+Output all `modelOne` model runs input parameters and output tables into CSV or TSV files:
+```
+dbget -m modelOne -do all-runs
+dbget -m modelOne -do all-runs -csv
+dbget -m modelOne -do all-runs -tsv
+```
+By default dbget produces language specific output based and language is determined by matching of user OS language to model languages.
+Dimension labels in CSV or TSV files are language specific, for example it can be Männlich, Weiblich for Deutsche OS version.
+If teher is no match between user OS language and model languages in database then default model language is used.
+User can explicitly specify a language for `dbget` output:
+```
+dbget -m modelOne -do all-runs -lang FR
+dbget -m modelOne -do all-runs -lang en-CA
+```
+Sometime you may want to have dimension item codes instead of language specific labels, e.g.: `M`, `F` instead of `Male`, `Female`.
+It can be achived by using `-dbget.NoLanguage` option:
+```
+dbget -m modelOne -do all-runs -dbget.NoLanguage
+```
+You can suppress zero values or NULL values in output tables:
+```
+dbget -m modelOne -do all-runs -dbget.NoZeroCsv
+dbget -m modelOne -do all-runs -dbget.NoNullCsv
+dbget -m modelOne -do all-runs -dbget.NoZeroCsv -dbget.NoNullCsv
+```
+To redirect CSV files into a specific directory use:
+```
+dbget -m modelOne -do all-runs -dir my/output/dir
+```
+To use `dbget` output in commands pipe do:
+```
+dbget -m modelOne -do all-runs -pipe
+```
+**Important:** by using `-pipe` option you suppressing all error messages. Please always check exit code to avoid errors.
+
+If model SQLite database file located outside of current directory then you use `-db` option:
+```
+dbget -db /some/dir/my.sqlite -m RiskPaths -do all-runs
+```
+To get only a specific run results and not all model runs please specifiy model run digest, run name, run stamp or run ID or special `-dbget.LastRun`, `-dbget.FirstRun` options:
+```
+dbget -m modelOne -do run -dbget.FirstRun
+dbget -m modelOne -do run -dbget.LastRun
+dbget -m modelOne -do run -r "My special run"
+dbget -m modelOne -do run -r "abcd12345efgh789eca"
+dbget -m modelOne -do run -r "2024_07_16_18_34_42_038"
+dbget -m modelOne -do run -dbget.RunId "1234"
+```
+To get only one parameter or one output table use `-parameter` or `-table` option:
+```
+dbget -m modelOne -dbget.LastRun -parameter ageSex
+dbget -m modelOne -dbget.LastRun -table salarySex
+```
+It may be convinient for you to use Modgen compatibilty views to get output from openM++ model databse compatible with old Modgen tools.
+**Important: We are trying to mimic old Modgen database views as close as possible, however it is never be identical.***
+To get Modgen comaptible model metadata:
+```
+dbget -m modelOne -do old-model
+dbget -m modelOne -do old-model -csv
+dbget -m modelOne -do old-model -tsv
+dbget -m modelOne -do old-model -json
+dbget -m modelOne -do old-model -pipe
+```
+Get model run parameters and output tables values from Modgen compatibility views:
+```
+dbget -m modelOne -do old-run
+dbget -m modelOne -do old-run -csv
+dbget -m modelOne -do old-run -tsv
+dbget -m modelOne -do old-run -lang fr-CA
+dbget -m modelOne -do old-run -dbget.NoLanguage
+dbget -m modelOne -do old-run -pipe
+dbget -m modelOne -do old-run -dir my/dir
+dbget -m modelOne -do old-run -dbget.NoZeroCsv
+dbget -m modelOne -do old-run -dbget.NoNullCsv
+```
+Get parameter run values from compatibility (Modgen) views:
+```
+dbget -m modelOne -do old-parameter -dbget.Parameter ageSex
+dbget -m modelOne -do old-parameter -dbget.Parameter ageSex -csv
+dbget -m modelOne -do old-parameter -dbget.Parameter ageSex -tsv
+dbget -m modelOne -do old-parameter -dbget.Parameter ageSex -lang fr-CA
+dbget -m modelOne -do old-parameter -dbget.Parameter ageSex -dbget.NoLanguage
+dbget -m modelOne -do old-parameter -dbget.Parameter ageSex -pipe
+```
+Get output table values from compatibility (Modgen) views:
+```
+dbget -m modelOne -do old-table -dbget.Table salarySex
+dbget -m modelOne -do old-table -dbget.Table salarySex -csv
+dbget -m modelOne -do old-table -dbget.Table salarySex -tsv
+dbget -m modelOne -do old-table -dbget.Table salarySex -lang fr-CA
+dbget -m modelOne -do old-table -dbget.Table salarySex -dbget.NoLanguage
+dbget -m modelOne -do old-table -dbget.Table salarySex -pipe
+dbget -m modelOne -do old-table -dbget.Table salarySex -dbget.NoZeroCsv
+dbget -m modelOne -do old-table -dbget.Table salarySex -dbget.NoNullCsv
+```
+There are more features avaliable in `dbget`, for example you can do microdata run comparison.
+And also additional functionality will be added because `dbget` is still under active development.
 
 ### Use dbcopy: Export entire model into text files
 
