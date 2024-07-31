@@ -185,7 +185,7 @@ model.exe -Tables.Suppress ageSexIncome -Tables.Retain fullAgeSalary
 
 ### Use dbget: Export model run results into text files
 
-*Please notice: development of `dbget` utility is not finished and additional functionality will be added.*
+*Please notice: development of `dbget` utility is not completed, additional functionality coming.*
 
 Dbget is a command line tool to export OpenM++ model metadata, input parameters and run results.
 It is reading from model database and produce CSV, TSV or JSON output.
