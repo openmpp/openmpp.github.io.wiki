@@ -189,9 +189,9 @@ profile_name  option_key             option_value
 MyProfile     Parameter.RandomSeed   4095
 ```
 
-### How model finds input parameters: Csv file
+### How model finds input parameters: Csv or Tsv file
 
-It is also possible to supply some (or even all) model parameters as csv-file(s). For example:
+It is also possible to supply some (or even all) model parameters as csv or tsv file(s). For example:
 ```
 model.exe -OpenM.ParamDir C:\my_csv
 ```
