@@ -129,6 +129,12 @@ sub_id,dim0,param_value
 0,     F,   true
 0,     M,   false
 ```
+or it can be TSV file: `C:\my_csv\Sex.tsv`:
+```
+sub_id	dim0	param_value
+0	F	true
+0	M	false
+```
 And parameter value notes `C:\my_csv\Sex.EN.md`:
 ```
 Sex parameter values in this scenario contain indicators of increased gender-specific hazards.
