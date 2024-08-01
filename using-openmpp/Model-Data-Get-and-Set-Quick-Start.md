@@ -111,7 +111,7 @@ OrLogical   = true     ; boolean parameter
 Anumber     = 9.876e5  ; float parameter
 ```
 
-### Parameters: CSV  or TSV files
+### Parameters: CSV or TSV files
 
 It is also possible to supply some (or even all) model parameters as CSV or TSV file(s). For example:
 ```
