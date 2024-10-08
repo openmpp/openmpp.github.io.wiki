@@ -248,6 +248,7 @@ Following options supported by oms:
 -oms.AllowDownload:  if true then allow download from user home/io/download directory
 -oms.AllowUpload:    if true then allow upload to user home/io/upload directory
 -oms.FilesDir:       user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
+-oms.DiskUsage:      if true then control disk space usage, by default its enabled if job/disk.ini exists
 -oms.AllowMicrodata: if true then allow model run microdata
 -oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
 -oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
@@ -258,7 +259,7 @@ Following options supported by oms:
 -oms.CodePage:       code page to convert source file into utf-8, e.g.: windows-1252
 -oms.DoubleFormat:   format to convert float or double value to string, default: %.15g
 -oms.AdminAll        if true then allow global administrative routes: /admin-all/
--oms.NoAdmin         if true then disable loca administrative routes: /admin/
+-oms.NoAdmin         if true then disable local administrative routes: /admin/
 -oms.NoShutdown      if true then disable shutdown route: /shutdown/
 
 -OpenM.LogToConsole:     if true then log to standard output (default true)
@@ -308,7 +309,7 @@ Following options supported by oms:
 ; HomeDir        = models/home    # user personal home directory, if relative then must be relative to oms root directory
 ; AllowDownload  = false          # if true then allow download from user home sub-directory: home/io/download
 ; AllowUpload    = false          # if true then allow upload to user home sub-directory: home/io/upload
-; FilesDir       = io             # user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
+; FilesDir       =                # user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
 ; AllowMicrodata = false          # if true then allow model run microdata
 ; UrlSaveTo      =                # file path to save oms URL, if relative then must be relative to oms root directory
 ; LogRequest     = false          # if true then log HTTP requests
@@ -316,11 +317,14 @@ Following options supported by oms:
 ; HtmlDir        = html           # front-end web UI directory, if relative then must be relative to oms root directory
 ; EtcDir         = etc            # configuration files directory, if relative then must be relative to oms root directory
 ; JobDir         =                # jobs control directory, if empty then jobs control disabled
+; DiskUsage      = false          # if true then control disk space usage, by default its enabled if job/disk.ini exists
 ; Name           =                # instance name, used for job control
 ; Languages      = en             # comma-separated list of supported languages
 ; CodePage       =                # code page to convert source file into utf-8, e.g.: windows-1252
 ; DoubleFormat   = %.15g          # format to convert float or double value to string, e.g. %.15g
-; Admin          = false          # if true then allow global administrative routes: /admin-all/
+; AdminAll       = false          # if true then allow global administrative routes: /admin-all/
+; NoAdmin        = false          # if true then disable local administrative routes: /admin/
+; NoShutdown     = false          # if true then disable shutdown route: /shutdown/
 
 [OpenM]
 ;
