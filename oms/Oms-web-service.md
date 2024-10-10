@@ -248,7 +248,6 @@ Following options supported by oms:
 -oms.AllowDownload:  if true then allow download from user home/io/download directory
 -oms.AllowUpload:    if true then allow upload to user home/io/upload directory
 -oms.FilesDir:       user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
--oms.DiskUsage:      if true then control disk space usage, by default its enabled if job/disk.ini exists
 -oms.AllowMicrodata: if true then allow model run microdata
 -oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
 -oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
@@ -317,7 +316,6 @@ Following options supported by oms:
 ; HtmlDir        = html           # front-end web UI directory, if relative then must be relative to oms root directory
 ; EtcDir         = etc            # configuration files directory, if relative then must be relative to oms root directory
 ; JobDir         =                # jobs control directory, if empty then jobs control disabled
-; DiskUsage      = false          # if true then control disk space usage, by default its enabled if job/disk.ini exists
 ; Name           =                # instance name, used for job control
 ; Languages      = en             # comma-separated list of supported languages
 ; CodePage       =                # code page to convert source file into utf-8, e.g.: windows-1252
@@ -428,6 +426,7 @@ Following directory structure expected:
 ./        -> oms "root" directory, by default it is current directory
     html/    -> web-UI directory with HTML, js, css, images...
     etc/     -> config files directory, contain template(s) to run models
+          disk.ini  -> (optional) disk usage control settings to set storage quotas
     log/     -> recommended log files directory
     models/
           bin/  -> default model.exe and model.sqlite directory
@@ -438,7 +437,6 @@ Following directory structure expected:
               io/upload    -> user directory to upload files
     job/  -> model run jobs control directory
           job.ini   -> (optional) job control settings to restrict storage size
-          disk.ini  -> (optional) disk usage control settings to set storage quotas
           active/   -> active model run state files
           history/  -> model run history files
           past/     -> (optional) shadow copy of history folder, invisible to the end user
