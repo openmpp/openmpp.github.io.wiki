@@ -21,13 +21,16 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [GET model definition metadata](Oms-API-GET-model)
     GET /api/model/:model
+    GET /api/model/:model/pack
 
 #### [GET model metadata including text (description and notes)](Oms-API-GET-model-text)
     GET /api/model/:model/text
     GET /api/model/:model/text/lang/:lang
+    GET /api/model/:model/pack/text
+    GET /api/model/:model/pack/text/lang/:lang
 
 #### [GET model metadata including text in all languages](Oms-API-GET-model-text-all)
-    GET /api/model/:model/text/all
+    GET /api/model/:model/text-all
 
 
 ### GET Model Extras
@@ -78,7 +81,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/text/lang/:lang
 
 #### [GET model run including text in all languages](Oms-API-GET-run-text-all)
-    GET /api/model/:model/run/:run/text/all
+    GET /api/model/:model/run/:run/text-all
 
 
 ### GET Model Workset metadata: set of input parameters
@@ -102,7 +105,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/workset/:set/text/lang/:lang
 
 #### [GET workset including text in all languages](Oms-API-GET-workset-text-all)
-    GET /api/model/:model/workset/:set/text/all
+    GET /api/model/:model/workset/:set/text-all
 
 
 ### Read Parameters, Output Tables or Microdata values
@@ -131,11 +134,29 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [Read output table calculated values from model run (enum id's)](Oms-API-Read-Run-Output-table-calculated-value-Ids)
     POST /api/model/:model/run/:run/table/calc-id
 
+#### [Read output table values and compare model runs](Oms-API-Read-Run-Output-table-compare-runs)
+    POST /api/model/:model/run/:run/table/compare
+
+#### [Read output table values and compare model runs (enun id's)](Oms-API-Read-Run-Output-table-compare-runs-Ids)
+    POST /api/model/:model/run/:run/table/compare-id
+
 #### [Read microdata values from model run](Oms-API-Read-Run-Microdata-value)
     POST /api/model/:model/run/:run/microdata/value
 
 #### [Read microdata values from model run (enum id's)](Oms-API-Read-Run-Microdata-value-Ids)
     POST /api/model/:model/run/:run/microdata/value-id
+
+#### [Read aggregated microdata from model run](Oms-API-Read-Run-Microdata-aggregated)
+    POST /api/model/:model/run/:run/microdata/calc
+
+#### [Read aggregated microdata from model run (enum id's)](Oms-API-Read-Run-Microdata-aggregated-Ids)
+    POST /api/model/:model/run/:run/microdata/calc-id
+
+#### [Read  microdata run comparison](Oms-API-Read-Run-Microdata-compare-runs)
+    POST /api/model/:model/run/:run/microdata/compare
+
+#### [Read  microdata run comparison (enum id's)](Oms-API-Read-Run-Microdata-compare-runs-Ids)
+    POST /api/model/:model/run/:run/microdata/compare-id
 
 
 ### GET Parameters, Output Tables or Microdata values
@@ -160,6 +181,11 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/table/:name/calc/:calc/start/:start
     GET /api/model/:model/run/:run/table/:name/calc/:calc/start/:start/count/:count
 
+#### [GET output table values and compare model runs](Oms-API-GET-Run-Output-Table-compare-runs)
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/start/:start
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/start/:start/count/:count
+
 #### [GET output table accumulator(s) from model run](Oms-API-GET-Run-Output-Table-accumulators)
     GET /api/model/:model/run/:run/table/:name/acc
     GET /api/model/:model/run/:run/table/:name/acc/start/:start
@@ -174,6 +200,16 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/microdata/:name/value
     GET /api/model/:model/run/:run/microdata/:name/value/start/:start
     GET /api/model/:model/run/:run/microdata/:name/value/start/:start/count/:count
+
+#### [GET aggregated microdata from model run](Oms-API-GET-Run-Microdata-aggregated)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/start/:start
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/start/:start/count/:count
+
+#### [GET microdata run comparison](Oms-API-GET-Run-Microdata-compare)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/start/:start
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/start/:start/count/:count
 
 
 ### GET Parameters, Output Tables or Microdata values as CSV
@@ -210,6 +246,14 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/run/:run/table/:name/calc/:calc/csv-id
     GET /api/model/:model/run/:run/table/:name/calc/:calc/csv-id-bom
 
+#### [GET csv model runs comparison table expressions](Oms-API-GET-Run-Output-Table-csv-compare-runs)
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv-bom
+
+#### [GET csv model runs comparison table expressions (enum id's)](Oms-API-GET-Run-Output-Table-csv-compare-runs-Ids)
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv-id
+    GET /api/model/:model/run/:run/table/:name/compare/:compare/variant/:variant/csv-id-bom
+
 #### [GET csv output table accumulators from model run](Oms-API-GET-Run-Output-Table-csv-accumulators)
     GET /api/model/:model/run/:run/table/:name/acc/csv
     GET /api/model/:model/run/:run/table/:name/acc/csv-bom
@@ -233,6 +277,22 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [GET csv microdata values from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-value-Ids)
     GET /api/model/:model/run/:run/microdata/:name/csv-id
     GET /api/model/:model/run/:run/microdata/:name/csv-id-bom
+
+#### [GET csv aggregated microdata from model run](Oms-API-GET-Run-Microdata-csv-aggregated)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/csv
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/csv-bom
+
+#### [GET csv aggregated microdata from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-aggregated-Ids)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/csv-id
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/calc/:calc/csv-id-bom
+
+#### [GET csv microdata run comparison](Oms-API-GET-Run-Microdata-csv-compare)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/csv
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/csv-bom
+
+#### [GET csv microdata run comparison (enum id's)](Oms-API-GET-Run-Microdata-csv-compare-Ids)
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/csv-id
+    GET /api/model/:model/run/:run/microdata/:name/group-by/:group-by/compare/:compare/variant/:variant/csv-id-bom
 
 
 ### GET Modeling Task metadata and task run history
@@ -270,7 +330,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/model/:model/task/:task/text/lang/:lang
 
 #### [GET modeling task text in all languages](Oms-API-GET-task-text-all)
-    GET /api/model/:model/task/:task/text/all
+    GET /api/model/:model/task/:task/text-all
 
 
 ### Update Model Profile: set of key-value options
@@ -305,6 +365,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [DELETE workset](Oms-API-DELETE-workset)
     DELETE /api/model/:model/workset/:set
 
+#### [POST delete multiple worksets](Oms-API-POST-delete-multiple-worksets)
+    POST /api/model/:model/delete-worksets
+
 #### [DELETE parameter from workset](Oms-API-DELETE-workset-parameter)
     DELETE /api/model/:model/workset/:set/parameter/:name
 
@@ -337,7 +400,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE model run](Oms-API-DELETE-run)
     DELETE /api/model/:model/run/:run
-    DELETE /api/model/:model/unlink/run/:run
+
+#### [POST delete model runs](Oms-API-POST-delete-runs)
+    POST /api/model/:model/delete-runs
 
 #### [PATCH update run parameter(s) value notes](Oms-API-PATCH-update-run-parameter-value-notes)
     PATCH /api/model/:model/run/:run/parameter-text
@@ -377,7 +442,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/download/log/model/:model
 
 #### [GET all download log files](Oms-API-GET-download-log-all)
-    GET /api/download/log/all
+    GET /api/download/log-all
 
 #### [GET download files tree](Oms-API-GET-download-file-tree)
     GET /api/download/file-tree/:folder
@@ -393,9 +458,11 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE download files](Oms-API-DELETE-download-files)
     DELETE /api/download/delete/:folder
-
-#### [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
     DELETE /api/download/start/delete/:folder
+
+#### [DELETE all download files](Oms-API-DELETE-all-download-files)
+    DELETE /api/download/delete-all
+    DELETE /api/download/start/delete-all
 
 
 ### Upload model runs or worksets
@@ -407,7 +474,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     GET /api/upload/log/model/:model
 
 #### [GET all upload log files](Oms-API-GET-upload-log-all)
-    GET /api/upload/log/all
+    GET /api/upload/log-all
 
 #### [GET upload files tree](Oms-API-GET-upload-file-tree)
     GET /api/upload/file-tree/:folder
@@ -422,12 +489,38 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE upload files](Oms-API-DELETE-upload-files)
     DELETE /api/upload/delete/:folder
-
-#### [DELETE upload files asynchronously](Oms-API-DELETE-upload-files-asynchronous)
     DELETE /api/upload/start/delete/:folder
 
+#### [DELETE all upload files](Oms-API-DELETE-all-upload-files)
+    DELETE /api/upload/delete-all
+    DELETE /api/upload/start/delete-all
 
-### User: manage user settings and data
+
+### Download and upload user files
+
+#### [GET user files tree](Oms-API-GET-user-files-tree)
+    GET /api/files/file-tree/:ext/path/:path
+    GET /api/files/file-tree/:ext/path/
+    GET /api/files/file-tree/:ext/path
+    GET /api/files/file-tree/:ext/path?path=....
+
+#### [POST upload to user files](Oms-API-POST-upload-to-user-files)
+    POST /api/files/file/:path
+    POST /api/files/file?path=....
+
+#### [PUT create user files folder](Oms-API-PUT-create-user-files-folder)
+    PUT /api/files/folder/:path
+    PUT /api/files/folder?path=...
+
+#### [DELETE file or folder from user files](Oms-API-DELETE-from-user-files)
+    DELETE /api/files/delete/:path
+    DELETE /api/files/delete?path=....
+
+#### [DELETE all user files](Oms-API-DELETE-all-user-files)
+    DELETE /api/files/delete-all
+
+
+### User: manage user settings
 
 #### [GET user views for the model](Oms-API-GET-user-view)
     GET /api/user/view/model/:model
@@ -441,11 +534,17 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 ### Model run jobs and service state
 	
-#### [GET web-service configuration](Oms-API-GET-service-config)
+#### [GET service configuration](Oms-API-GET-service-config)
     GET /api/service/config
 
-#### [GET web-service state](Oms-API-GET-service-state)
+#### [GET job service state](Oms-API-GET-service-state)
     GET /api/service/state
+
+#### [GET disk usage state](Oms-API-GET-disk-use)
+    GET /api/service/disk-use
+
+#### [POST refresh disk space usage info](Oms-API-POST-service-refresh-disk-use)
+    POST /api/service/disk-use/refersh
 
 #### [GET state of active model run job](Oms-API-GET-job-active-state)
     GET /api/service/job/active/:job
@@ -461,9 +560,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [DELETE state of model run job from history](Oms-API-DELETE-job-history-state)
     DELETE /api/service/job/delete/history/:job
-
-#### [GET archive state](Oms-API-GET-archive-state)
-    GET /api/archive/state
+    DELETE /api/service/job/delete/history-all/:success
 
 
 ### Administrative: manage web-service state
@@ -474,11 +571,28 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
     POST /api/admin/all-models/close
 
-#### [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
-    PUT /api/admin/shutdown
+#### [POST a request to close model database](Oms-API-POST-close-model-database)
+    POST /api/admin/model/:model/close
+
+#### [POST a request to open database file](Oms-API-POST-open-database-file)
+    POST /api/admin/db-file-open/:path
+
+#### [POST a request to cleanup database file](Oms-API-POST-cleanup-database-file)
+    POST /api/admin/db-cleanup/:path
+    POST /api/admin/db-cleanup/:path/name/:name
+    POST /api/admin/db-cleanup/:path/name/:name/digest/:digest
+
+#### [GET the list of database cleanup logs](Oms-API-GET-list-of-database-cleanup-logs)
+    GET /api/admin/db-cleanup/log-all
+
+#### [GET database cleanup log file](Oms-API-GET-database-cleanup-log)
+    GET /api/admin/db-cleanup/log/:name
 
 #### [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
     POST /api/admin/jobs-pause/:pause
 
 #### [POST a request to pause all queues of model runs](Oms-API-POST-jobs-all-pause)
     POST /api/admin-all/jobs-pause/:pause
+
+#### [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
+    PUT /shutdown

@@ -20,7 +20,7 @@ This topic describes microdata output from a model developer perspective.
 * [Worked example 3](#worked-example-3) Database output in a time-based model
 * [Worked example 4](#worked-example-4) Database output in a complex case-based model
 * [Microdata output modes](#microdata-output-modes) Text mode and database mode
-* [Enabling microdata output](#enabling-microdata-output) 
+* [Microdata output control](#microdata-output-control) Enabling microdata and microdata attributes
 * [Run-time settings](#run-time-settings) Run-time settings
 * [Build-time settings](#build-time-settings) Build-time settings
 * [Writing microdata from model code](#writing-microdata-from-model-code)
@@ -541,6 +541,10 @@ key|age|union_status|parity_status
 
 The microdata output contains a snapshot of the attributes at each integer age.
 
+The technique of hooking `write_microdata` to a self-scheduling or a trigger attribute will not output microdata if the current event causes the entity to exit the simulation. 
+That's because once the entity has exited the simulation no further events occur in it, 
+including the internal self-scheduling event to which `write_microdata` is hooked. 
+
 [[back to topic contents]](#topic-contents)
 
 ### Worked example 2c
@@ -986,7 +990,11 @@ It also illustrates how microdata differences from a marginal change to a single
 
 ### Microdata output modes
 
-*Under construction*
+Two distinct modes are supported:
+[Database mode](#database-mode)  
+and 
+[Text mode](#text-mode).  
+
 
 #### Database mode
 - Targeted primarily for use of a production model, to drill down to underlying microdata or to compare two runs at a microdata level. 
@@ -1035,7 +1043,19 @@ ModelName.Entity.2022_12_31_22_33_44_981.07.microdata.csv
 
 [[back to topic contents]](#topic-contents)
 
-### Enabling microdata output
+### Microdata output control
+
+This subtopic is divided into the following sections:
+
+#### Microdata output control sections
+* [Enabling microdata and controlling warnings](#enabling-microdata-and-controlling-warnings) 
+* [Weight-enabled models](#weight-enabled-models) 
+* [Internal attributes](#internal-attributes)
+* [Attributes with many enumerators](#attributes-with-many-enumerators)
+
+[[back to topic contents]](#topic-contents)
+
+#### Enabling microdata and controlling warnings
 
 A model is capable of writing microdata if and only if model code contains the following statement:
 
@@ -1055,6 +1075,11 @@ If this is not a concern, for example if the model generates entities synthetica
 options microdata_output_warning = off;
 ``` 
 
+[[back to microdata output control sections]](#microdata-output-control-sections)  
+[[back to topic contents]](#topic-contents)
+
+#### Weight-enabled models
+
 A weight-enabled model which is also microdata-enabled will write the following message to the log when run
 
 ```
@@ -1062,6 +1087,11 @@ Note : model is weight-enabled and microdata-enabled, include entity_weight in M
 ```
 
 as a reminder that the attribute `entity_weight` needs to be included in microdata output for downstream weighted tabulation.
+
+[[back to microdata output control sections]](#microdata-output-control-sections)  
+[[back to topic contents]](#topic-contents)
+
+#### Internal attributes
 
 Some internal entity attributes are created by the OpenM++ compiler.
 For example, the compiler creates an identity attribute to implement the filter of an entity table.
@@ -1072,6 +1102,53 @@ They can be made visible, including as microdata, using the following statement:
 options all_attributes_visible = on;
 ```
 
+[[back to microdata output control sections]](#microdata-output-control-sections)  
+[[back to topic contents]](#topic-contents)
+
+#### Attributes with many enumerators
+
+Attributes whose type is an enumeration with a large number of enumerators may not be eligible as microdata.
+For example, 
+the following code fragment declares the `Person` attribute `id_tracker` with type `ID_LIST` which has `5,000,001` possible values (enumerators):
+```cpp
+
+range ID_LIST{0, 5000000};
+
+actor Person
+{ 
+    ID_LIST id_tracker; //EN Unique identifier of each actor
+};
+```
+
+If microdata output is enabled, the OpenM++ compiler will emit a warning like
+
+```
+PersonCore.mpp(254): warning - attribute 'id_tracker' has 5000001 enumerators making it ineligible as microdata - consider using int.
+```
+
+and the attribute `id_tracker` will not be available as microdata at runtime.
+
+However, if `id_tracker` is instead declared to be of type `int` instead of type `ID_LIST`,
+no warning will be issued and `id_tracker`,
+with the same integer values assigned in model code,
+will be available as microdata at runtime.
+
+The maximum number of enumerators for an attribute (of type enumerator) to be eligible as microdata is `1,000`,
+but can be raised or lowered using the option `microdata_max_enumerators`. 
+For example,
+
+```cpp
+options microdata_max_enumerators = 500;
+```
+
+will restrict microdata attributes of enumeration type to those with 500 or fewer enumerators. 
+The threshold only applies to attributes declared with enumeration types like `range`.
+It does not apply to attributes declared with non-enumeration types such as `int`, `counter`, `big_counter`, etc.
+
+Attributes with large numbers of enumerators can cause performance degradation or instability in the microdata viewer and the microdata tabulator
+due to the large number of cells being manipulated and displayed.
+
+[[back to microdata output control sections]](#microdata-output-control-sections)  
 [[back to topic contents]](#topic-contents)
 
 ### Run-time settings
@@ -1130,6 +1207,9 @@ Microdata can be written by calling the built-in entity function `write_microdat
 
 If a model is not enabled for microdata, calls to `write_microdata` have no effect.
 
+*Modgen-specific:* The Modgen build of a cross-compatible model inserts a do-nothing version of `write_microdata()` into the Modgen-generated C++ code.
+This allows use of `write_microdata` in model code without producing C++ build errors in the Modgen build of a x-compatible model.
+
 [[back to topic contents]](#topic-contents)
 
 ### The microdata key
@@ -1137,15 +1217,36 @@ If a model is not enabled for microdata, calls to `write_microdata` have no effe
 A key is a unique identifier used to match entities or microdata records across runs.
 It is a 64-bit value of C++ type `uint64_t`.
 
-The *key for an entity* is returned by the entity member function `get_entity_key`.
+The *key for an entity* is returned by the entity member function `get_entity_key()`.
 If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the built-in attribute `entity_id`.
 The entity key is described further
 [here](local-random-streams#entity-key).
 
-The *key for a microdata output record* is produced by the entity member function `get_microdata_key`
-If this function is not defined in model code, the OpenM++ compiler will provide a definition which returns the value of the function `get_entity_key`.
+The *key for a microdata output record* is produced by the entity member function `get_microdata_key()`. 
+If this function is not defined in model code, the OpenM++ compiler will provide a definition which computes and returns the following value:
 
-This design allows sharing an entity key for microdata and for
+```cpp
+10000 * get_entity_key() + om_microdata_counter
+```
+
+where `om_microdata_counter` is an internally-maintained counter of output microdata records for each individual entity. 
+This formula produces unique microdata keys because it combines the unique `entity_id` with an entity-specific counter of microdata records output for that entity. 
+Uniqueness is guaranteed provided that fewer than 10,000 microdata records are output for a single entity.
+
+For example, if microdata is output at each event using the `microdata_write_on_event` option, 
+the default microdata key would be 
+
+`entity_id` | Event  | `get_microdata_key()`
+------------|--------|            ---:
+42          | first  | 420001
+42          | second | 420002
+101         | first  | 1010001
+101         | second | 1010001
+
+The OpenM++ compiler generates C++ code to create and maintain `om_microdata_counter` 
+only if the `get_microdata_key()` function has not been defined for that kind of entity in model code.
+
+Note that the entity key from `get_entity_key()` can be used both to calculate the result of `get_microdata_key()` and to support 
 [local random streams](local-random-streams)
 in model architectures which use both.
 
@@ -1162,27 +1263,39 @@ A model run-time error will occur if uniqueness of the microdata key is violated
  The line `Error at microdata: 2100, 100, 3` indicates that the record `{2100, 100,3}` violated key uniqueness.  The first value is the non-unique `key` value, which is `2100` in this example.
 The following values are the other attributes of the microdata record with the non-unique `key`
 
-The default implementation of `get_entity_key` returns `entity_id` which is guaranteed to be unique for every entity in a run, but that key may not be suitable for matching microdata output records between two runs.
-In particular, it would not be suitable as a unique key for microdata output records if multiple multiple records are written for an entity, for example if `microdata_write_on_event` is `on`.
-
-The case-based model in [Example 4](#worked-example-4) requires a custom implementation of `get_microdata_key` to correctly match `Person` microdata results between two runs, because in that model the number of secondary entities in a case can vary between two runs.
-The time-based model in [Example 3](#worked-example-3) can use the standard implementation of `get_microdata_key` because there are no additions to the starting population of `Host` entities created at the beginning of a run,
+The case-based model in [Example 4](#worked-example-4) supplies a custom implementation of `get_microdata_key()` to correctly match `Person` microdata results between two runs, because in that model the number of secondary entities in a case can vary between two runs.
+The time-based model in [Example 3](#worked-example-3) uses the standard implementation of `get_microdata_key()` because there are no additions to the starting population of `Host` entities created at the beginning of a run,
 and runs of equal size are being compared.
 
-The following hypothetical definition of `get_microdata_key()` uses the helper function `xz_crc64` to combine the starting value of `entity_id` and `report_time` to create the microdata key.
+The following hypothetical definition of `get_microdata_key()` uses the helper function `xz_crc64` to combine the value of `get_entity_key()` and `report_time` to create the microdata key.
 `xz_crc64` creates a 64-bit key using the `crc-64` open source checksum (hash) algorithm, and can use one value or combine multiple values together using successive calls.
 
 ```cpp
 uint64_t Host::get_microdata_key()
 {
-	uint64_t key64 = 0;
-	key64 = xz_crc64((uint8_t*)&entity_id, sizeof(entity_id), key64);
-	key64 = xz_crc64((uint8_t*)&report_time, sizeof(report_time), key64);
-	return key64;
+    uint64_t key64 = 0;
+    auto entity_key = get_entity_key();
+    key64 = xz_crc64((uint8_t*)&entity_key, sizeof(entity_key), key64);
+    key64 = xz_crc64((uint8_t*)&report_time, sizeof(report_time), key64);
+    return key64;
 }
 ```
 
-This definition would be appropriate for a model which outputs a microdata record for each entity at each `report_time`.
+This definition might be used in a model which outputs a microdata record for each entity at each `report_time`, 
+if the number of entities might vary from one run to another due to parameter differences (e.g. fertility).
+
+For a model based on a microdata input file where each input record has a unique personal identification number `person_id`, 
+and in which only a single microdata record is output for each `Person`, 
+a suitable definition might look like:
+
+```cpp
+uint64_t Person::get_microdata_key()
+{
+    uint64_t key64;
+    key64 = person_id;
+    return key64;
+}
+```
 
 [[back to topic contents]](#topic-contents)
 

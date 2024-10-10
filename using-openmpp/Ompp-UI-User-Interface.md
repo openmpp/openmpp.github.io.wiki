@@ -7,6 +7,9 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Create new scenario or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [Run the Model](Ompp-UI-Run-the-Model)
+* [Compare model run results](Ompp-UI-Run-Compare)
+* [Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
+* [Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background)
@@ -61,7 +64,7 @@ A scenario is best thought of as a *subset* of parameters and their values.  Tho
 
 A partial scenario cannot be run.  It must first be paired with a base run or a complete scenario to supply values for parameters which are absent from the partial scenario.  That pairing results in a run specification.
 
-A scenario does not become a run when a run specification uses it or when a run is submitted.  Scenarios are independent of runs.  For example, the same scenario could be combined with two different base runs to produce two new runs, each with its own run name.
+A scenario does not become a run when a run specification uses it or when a run is submitted.  Scenarios are independent of runs. For example, the same scenario could be combined with two different base runs to produce two new runs, each with its own run name.
 
 A scenario has a name given when it was created.
 
@@ -83,7 +86,7 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 
 ### Screenshot: Ad hoc measures
 
-![OpenM++ UI: ad hoc measures](./images/ompp_ui/omppUI_adhoc_measures_2023_08_03.png "OpenM++ UI: ad hoc measures")
+![OpenM++ UI: ad hoc measures](./images/ompp_ui/omppUI_ad_hoc_values_2023_11_03.png "OpenM++ UI: ad hoc measures")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Model runs

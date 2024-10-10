@@ -1,23 +1,50 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **External Names**
 
-This topic describes how to specify names used externally of dimensions and enumerations which become column names or codes in `csv` files produced by `dbcopy`.
-These include parameter dimensions, table dimensions, table expressions, and enumerators of classifications.
+This topic describes how to specify the names exposed to external software
+for parameter and table dimensions, table expressions, and enumerations of classifications.
+These names are used in `csv` files produced by `dbcopy` and in downloads from the OpenM++ UI.
 
 #### Related topics
 * [Model Code](model-code)
 
 #### Topic contents
 * [Default name](#default-name)
-* [Explicit name](#explicit-names)
+* [Explicit name](#explicit-name)
+* [Identifying missing explicit names](#identifying-missing-explicit-names)
 * [Heuristic name](#heuristic-name)
 * [Name restrictions](#name-restrictions)
 * [All generated names](#all-generated-names)
 
 ### Default name
 
-Each dimension of a parameter or table, each expression of a table, and each enumerator of a classification has an associated *external name*.
-The OpenM++ compiler provides a default name for each *external name*.
-For example the 1-dimensional table
+Each dimension of a parameter or table, each expression of a table,
+and each enumerator of a classification has an associated *external name*.
+The OpenM++ compiler provides a *default name* for each *external name*.
+The *default name* can be overridden by an *explicit name* or a *heuristic name*.
+
+The default name for a parameter dimension has the form `ParameterName.DimN`,
+where `N` is `{0,1,...,rank-1}`,
+and `rank` is the number of parameter dimensions.
+
+The default name for a table dimension has the form `TableName.DimN`,
+where `N` is `{0,1,...,rank-1}`,
+and `rank` is the number of classificatory dimensions in the table,
+i.e. the number of dimensions not counting the expression 'dimension'.
+Because `rank` excludes the expression dimension of a table,
+the expression dimension is skipped over in the numbering of a table dimension default name.  
+**Note:** The default name of a table dimension may differ from what's used to identify a dimension in `//LABEL` and `/*NOTE` documentation comments.
+For compatibility with Modgen models,
+documentation comments count the expression dimension of the table in the numbering scheme.
+For more on labels and notes, see 
+[symbol labels](Model-Documentation#symbol-labels).
+
+The default name for a table expression has the form `TableName.ExprN`,
+where N is `{0,1,...,expressions-1}`,
+and `expressions` is the number of expressions in the table.
+
+The default name of an enumerator of a classification is the same as the enumerator name in model code.
+
+Here's an example of the default names for a 1-dimensional table:
 
 ```cpp
 table Person T02_TotalPopulationByYear  //EN Life table
@@ -31,8 +58,11 @@ table Person T02_TotalPopulationByYear  //EN Life table
 };
 ```
 
-has a single dimension with *default name* `Dim0` and two measures with default names `Expr0` and `Expr1`.
-These names are used to identify individual cells in the table.  If a run with this table is exported in `.csv` format, an extract of the file `T02_totalPopulationByYear.csv` might look like:
+This table has a single classificatory dimension with *default name* `Dim0`
+and two expressions with default names `Expr0` and `Expr1`.
+These names identify individual cells in the table.
+If a run with this table is exported in `.csv` format,
+an extract of the file `T02_totalPopulationByYear.csv` might look like this:
 
 expr_name|Dim0|expr_value
 ---------|----|----------
@@ -47,14 +77,12 @@ Expr1|1|5000
 Expr1|2|5000
 ...||
 
-Where `Dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the measure.
-The generated default names `Dim0`, `Expr0`, and `Expr1` are positional, not descriptive.  That can make downstream use of exported results difficult and error-prone.
+Where `Dim0` identifies the cell coordinates and `Expr0` and `Expr1` identify the expression.
+The generated default names `Dim0`, `Expr0`, and `Expr1` are positional, not descriptive.
+That can make downstream use of exported results difficult and error-prone.
 
-A dimension or measure name is a different kind of name from other names in model source code, for example the C++ name of an attribute of an entity.  Dimension or measure names are sometimes referred to as *short names* to make the distinction clear, since they are often deliberately shorter than C++ names to be compatible with downstream analysis packages or database systems.
-
-The default name of an enumerator of a classification is the same as the enumerator code name in model code.
-For example, for default names of the enumerators in the classification
-
+Here's an example of the default names of the enumerators of a classification, taken from the `RiskPaths` model.
+The `UNION_ORDER` classification has the following declaration:
 ```cpp
 classification UNION_ORDER  //EN Union order
 {
@@ -62,16 +90,16 @@ classification UNION_ORDER  //EN Union order
     UO_SECOND    //EN Second union 				
 };
 ```
-
-are `UO_FIRST` and `UO_SECOND`.
-
+The default names of the two enumerators are the same as the codes in the declaration: `UO_FIRST` and `UO_SECOND`.
 
 [[back to topic contents]](#topic-contents)
 
 ### Explicit name
 
-An *explicit name* can be assigned to dimension and measures in model source code using the naming operator `=>`, in which case it replaces the default name.  The following example replaces the default names `Dim0`, `Expr1`, and `Expr2` with more descriptive names:
-
+An *explicit name* can be assigned to dimension and expressions
+in model source code using the naming operator `=>`,
+in which case it replaces the default name.
+The following example replaces the default names `Dim0`, `Expr1`, and `Expr2` with more descriptive names:
 ```cpp
 table Person T02_TotalPopulationByYear //EN Life table
 {
@@ -83,8 +111,8 @@ table Person T02_TotalPopulationByYear //EN Life table
     }
 };
 ```
-
-The table dimension is now named `age` and the measures are named `pop` and `py`.  The `.csv` file would now look something like:
+The table dimension is now named `age` and the measures are named `pop` and `py`.
+The `.csv` file would now look something like:
 
 expr_name|age|expr_value
 ---------|----|----------
@@ -99,7 +127,8 @@ py|1|5000
 py|2|5000
 ...||
 
-Explicit names can also be specified using a comment-based syntax.  The following lines have the same effect as the preceding example:
+An explicit name can also be specified with a comment-based syntax using the default name.
+The following lines have the same effect as the preceding example:
 
 ```cpp
 //NAME T02_TotalPopulationByYear.Dim0 age
@@ -110,29 +139,24 @@ Explicit names can also be specified using a comment-based syntax.  The followin
 *Modgen-specific*: The naming operator `=>` is not recognized by Modgen and will produce a syntax error.  For x-compatible model code, use the `//NAME` syntax.
 
 Explicit names can be specified for dimensions of a parameter.
-For the parameter declaration
-
+For example, the parameter declaration
 ```cpp
 double  UnionDurationBaseline[UNION_ORDER][UNION_DURATION];	
 ```
-explicit names can be specified using the naming operator before the dimension
-
+can incorporate explicit names using the naming operator before a dimension:
 ```cpp
 double  UnionDurationBaseline
     Order    => [UNION_ORDER]
     Duration => [UNION_DURATION];	
 ```
-
-or using the comment-based syntax
-
+or by using the comment-based syntax:
 ```cpp
 //NAME UnionDurationBaseline.Dim0 Order
 //NAME UnionDurationBaseline.Dim1 Duration
 ```
 
-Explicit names can be specified for enumerators of a classification.
+Explicit names can be specified for an enumerator of a classification.
 For the classification declaration
-
 ```cpp
 classification UNION_ORDER  //EN Union order
 {
@@ -140,8 +164,7 @@ classification UNION_ORDER  //EN Union order
     UO_SECOND    //EN Second union 				
 };
 ```
-
-explicit names can be specified using the naming operator before the enumerator
+an explicit name can be specified using the naming operator before the enumerator:
 
 ```cpp
 classification UNION_ORDER  //EN Union order
@@ -150,9 +173,7 @@ classification UNION_ORDER  //EN Union order
     Second => UO_SECOND		//EN Second union 				
 };
 ```
-
-or using the comment-based syntax
-
+or by using the comment-based syntax
 ```cpp
 //NAME UO_FIRST First
 //NAME UO_SECOND Second
@@ -160,9 +181,68 @@ or using the comment-based syntax
 
 [[back to topic contents]](#topic-contents)
 
+### Identifying missing explicit names
+
+If a default name is being used,
+a downloaded parameter or table has column names like `Dim0` or `Dim2`,
+and table expressions like `Expr2` or `Expr5`,
+which are less than helpful for model users.
+An issue for model developers is to identify missing explicit names like these,
+and, once identified, to insert the missing explicit name in the model code.
+
+The OpenM++ compiler supports a family of options to aid that process.
+Each member of the family targets a specific kind of missing explicit name.
+When an option is set to `on`,
+the compiler will generate a warning for each missing explicit name of that kind.
+The warning includes the model code file and line where the symbol was declared.
+In an IDE like Visual Studio,
+double-clicking on the warning in the log window
+navigates immediately to that model source code location in the IDE editor.
+
+By default these options are `off`.
+Multiple options can be turned `on` at the same time.
+
+The following example identifies all dimensions and expressions of published tables in `RiskPaths`
+which lack an explicit name.  
+Inserting the following line in `ompp_framework.ompp`
+```cpp
+options missing_name_warning_published_table = on;
+```
+causes the compiler to emit warnings like:
+```
+1>../code/Tables.mpp(40): warning : missing explicit name for dimension 0 of published table 'T02_TotalPopulationByYear'
+1>../code/Tables.mpp(42): warning : missing explicit name for expression 0 of published table 'T02_TotalPopulationByYear'
+1>../code/Tables.mpp(43): warning : missing explicit name for expression 1 of published table 'T02_TotalPopulationByYear'
+```
+
+Double-clicking one of these warnings navigates directly to the model code line of the dimension or expression.
+
+The following table lists the available options to emit warnings for missing explicit names,
+grouped by category.
+The Scope column shows what produces a warning for the given option.
+
+Option                            | Scope
+----------------------------------|------
+**All** | 
+&nbsp;&nbsp;missing_name_warning_classification | classification level (enumerator)
+&nbsp;&nbsp;missing_name_warning_parameter | dimension
+&nbsp;&nbsp;missing_name_warning_table | dimension, expression
+**Published only** | 
+&nbsp;&nbsp;missing_name_warning_published_classification | as above, but only for published symbols
+&nbsp;&nbsp;missing_name_warning_published_parameter | as above, but only for published symbols
+&nbsp;&nbsp;missing_name_warning_published_table | as above, but only for published symbols
+
+[[back to topic contents]](#topic-contents)
+
 ### Heuristic name
 
-A *heuristic name* is a name which replaces a default name with a name generated by the OpenM++ compiler.  A heuristic name is generated based on contextual information about the dimension or measure, if no explicit name was provided in model code.
+A *heuristic name* is a name which replaces a default name with a name generated by the OpenM++ compiler.
+A heuristic name is generated based on contextual information about the dimension or expression,
+if no explicit name was provided in model code.
+Explicit names are generally preferable to heuristic names.
+Heuristic names can provide an immediate improvement in the usability
+of downloaded parameters and tables,
+replacing default names like `Dim2` or `Expr5` with something better.
 
 Heuristic names are not generated by default.  To generate heuristic names, include the following statement in model source code:
 
@@ -226,16 +306,28 @@ This option has effect only if the option `use_heuristic_short_names` is `on`.
 
 ### Name restrictions
 
-Dimension and measure names in exported files facilitate direct use in downstream analysis.  For example, a `.csv` could be opened in Excel and used as a pivot table, or imported into R or SAS, with meaningful column names.  There are many ways to do downstream analysis, each with its own name restrictions.  OpenM++ uses the following restrictions to dimension and measure names to reduce potential problems in downstream analysis:
+Dimension and measure names in exported files facilitate direct use in downstream analysis.
+For example, a `.csv` could be opened in Excel and used as a pivot table,
+or imported into R or SAS, with meaningful column names.
+A wide variety of applications can be used to do downstream analysis,
+each with its own name restrictions.
+OpenM++ imposes the following restrictions to explicit names to reduce potential problems in downstream analysis:
 
 A name  
-* has a maximum length of `short_name_max_length` characters
+* has a maximum length in characters given by the option `short_name_max_length`(default 32)
 * has characters in uppercase A-Z, lowercase a-z, digits 0-9, and the _ character
-* is unique within the dimensions or measures of the parameter or table
+* is unique within the dimensions or expressions of the parameter or table
 
-If a name does not meet these restrictions, the OpenM++ compiler will emit a warning and 'mangle' the name to meet the restrictions, e.g. by replacing forbidden characters by _, by truncating the name, or by appending a trailing numeric suffix to disambiguate identical names.
+If a name does not meet these restrictions,
+the OpenM++ compiler will emit a warning and 'mangle' the name to meet the restrictions,
+e.g. by replacing forbidden characters by _,
+by truncating the name,
+or by appending a trailing numeric suffix to disambiguate identical names.
 
-If Default values for a parameter are provided using a `.csv` file, any names in the file must correspond to names in the model source code, possibly 'mangled' to meet naming requirements.
+If `Default` values for a parameter are provided using a `.csv` file,
+any name used in the file must correspond to the corresponding *external name* in the model.
+The same applies to uploads of parameter data in `.csv` files,
+or to parameters supplied programmatically using an external script.
 
 [[back to topic contents]](#topic-contents)
 

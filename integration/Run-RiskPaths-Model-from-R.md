@@ -6,13 +6,15 @@ There are two different R APIs which we can use for openM++ models:
 * `oms` JSON web-service API: preferable choice to run models on computational clusters and in cloud.
 
 Below is an example how to do advanced parameters analysis and run RiskPaths model on desktop using openMpp R package.
-There is an identical example how to [run RiskPaths on cloud computational grid](Run-RiskPaths-Model-from-R-in-cloud) using of `oms` JSON web-service.
+There is an identical example to:
+* [run RiskPaths model in cloud](Run-RiskPaths-Model-from-R-in-cloud)
+* [run RiskPaths model in cloud from local PC Rstudio](Run-RiskPaths-Model-from-local-PC-R-in-cloud)
 
 OpenM++ provides R package `openMpp` to simplify access to openM++ database for R developers. To find out more about openMpp R package please check:
 * [openMpp package documentation](https://openmpp.org/r/html/00Index.html)
 * [installation ReadMe and source code](https://github.com/openmpp/R)
 
-As it is today openMpp package tested only with R up to version 3.6.3 and R version 4 has not been tested yet.
+There is also an excelent R package created by Matthew T. Warkentin available at: [mattwarkentin.github.io/openmpp](https://mattwarkentin.github.io/openmpp).
 
 Following R example is running "RiskPaths" model to analyze childlessness by varying two parameters:
 * Age baseline for first union formation

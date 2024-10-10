@@ -36,7 +36,50 @@
 * [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
+* [UI: Use ini-files or CSV parameter files](Ompp-UI-Use-Model-Ini-or-Csv-Files)
+* [UI: Compare model run results](Ompp-UI-Run-Compare)
+* [UI: Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
+* [UI: Filter run results by value](Ompp-UI-Filter-by-value)
+* [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
+
+#### Model Development Topics
+
+* [Authored Model Documentation](authored-model-documentation)
+* [Built-in Attributes](built-in-attributes)
+* [Censor Event Time](Censor-Event-Time)
+* [Create Import Set](Create-Import-Set)
+* [Derived Tables](Derived-Tables)
+* [Entity Attributes in C++](Entity-Attributes-in-Cpp)
+* [Entity Function Hooks](Entity-Function-Hooks)
+* [Entity Member Packing](Entity-Member-Packing)
+* [Entity Tables](Entity-Tables)
+* [Enumerations](Enumerations)
+* [Events](Events)
+* [Event Trace](Event-Trace)
+* [External Names](External-Names)
+* [Generated Model Documentation](Generated-Model-Documentation)
+* [Illustrative Model `Align1`](Illustrative-Model-Align1)
+* [Lifecycle Attributes](Lifecycle-Attributes)
+* [Local Random Streams](Local-Random-Streams)
+* [Memory Use](Memory-Use)
+* [Microdata Output](Microdata-Output)
+* [Model Code](Model-Code)
+* [Model Documentation](Model-Documentation)
+* [Model Languages](Model-Languages)
+* [Model Localization](Model-Localization)
+* [Model Metrics Report](Model-Metrics-Report)
+* [Model Resource Use](Model-Resource-Use)
+* [Model Symbols](Model-Symbols)
+* [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content)
+* [Population Size and Scaling](Population-Size-and-Scaling)
+* [Symbol Labels and Notes](Symbol-Labels-and-Notes)
+* [Tables](Tables)
+* [Test Models](Test-Models)
+* [Time-like and Event-like Attributes](Time-Like-and-Event-like-Attributes)
+* [Use Modules](Use-Modules)
+* [Weighted Tabulation](Weighted-Tabulation)
+* [File-based Parameter Values](File-based-Parameter-Values)
 
 #### OpenM++ web-service: API and cloud setup
 
@@ -49,13 +92,14 @@
 
 * [Use R to save output table into CSV file](Use-R-to-save-table-into-csv)
 * [Use R to save output table into Excel](Use-R-to-save-table-into-Excel)
+* [Run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
+* [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
+* [Run RiskPaths model in cloud from local PC](Run-RiskPaths-Model-from-local-PC-R-in-cloud)
+* [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
+* [Run model from R: simple loop over model parameter](Run-Model-from-R)
+* [Run RiskPaths model from R: advanced parameters scaling](Run-RiskPaths-Model-from-R)
 * [Run model from Python: simple loop over model parameter](Run-Model-from-Python)
 * [Run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
-* [Run model from R: simple loop over model parameter](Run-Model-from-R)
-* [Run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
-* [Run RiskPaths model from R: advanced parameters scaling](Run-RiskPaths-Model-from-R)
-* [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
-* [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
 
 #### Docker
 
@@ -133,8 +177,14 @@
 * [Read output table values from model run (enum id's)](Oms-API-Read-Run-Output-table-value-Ids)
 * [Read output table calculated values from model run](Oms-API-Read-Run-Output-table-calculated-value)
 * [Read output table calculated values from model run (enum id's)](Oms-API-Read-Run-Output-table-calculated-value-Ids)
+* [Read output table values and compare model runs](Oms-API-Read-Run-Output-table-compare-runs)
+* [Read output table values and compare model runs (enun id's)](Oms-API-Read-Run-Output-table-compare-runs-Ids)
 * [Read microdata values from model run](Oms-API-Read-Run-Microdata-value)
 * [Read microdata values from model run (enum id's)](Oms-API-Read-Run-Microdata-value-Ids)
+* [Read aggregated microdata from model run](Oms-API-Read-Run-Microdata-aggregated)
+* [Read aggregated microdata from model run (enum id's)](Oms-API-Read-Run-Microdata-aggregated-Ids)
+* [Read  microdata run comparison](Oms-API-Read-Run-Microdata-compare-runs)
+* [Read  microdata run comparison (enum id's)](Oms-API-Read-Run-Microdata-compare-runs-Ids)
 
 **GET Parameters, Output Tables or Microdata values**
 
@@ -142,9 +192,12 @@
 * [GET parameter values from model run](Oms-API-GET-Run-Parameter-value)
 * [GET output table expression(s) from model run](Oms-API-GET-Run-Output-Table-expressions)
 * [GET output table calculated expression(s) from model run](Oms-API-GET-Run-Output-Table-calculated-expressions)
+* [GET output table values and compare model runs](Oms-API-GET-Run-Output-Table-compare-runs)
 * [GET output table accumulator(s) from model run](Oms-API-GET-Run-Output-Table-accumulators)
 * [GET output table all accumulators from model run](Oms-API-GET-Run-Output-Table-all-accumulators)
 * [GET microdata values from model run](Oms-API-GET-Run-Microdata-value)
+* [GET aggregated microdata from model run](Oms-API-GET-Run-Microdata-aggregated)
+* [GET microdata run comparison](Oms-API-GET-Run-Microdata-compare)
 
 **GET Parameters, Output Tables or Microdata as CSV**
 
@@ -160,8 +213,14 @@
 * [GET csv output table all accumulators from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-all-accumulators-Ids)
 * [GET csv calculated table expressions from model run](Oms-API-GET-Run-Output-Table-csv-calculated-expressions)
 * [GET csv calculated table expressions from model run (enum id's)](Oms-API-GET-Run-Output-Table-csv-calculated-expressions-Ids)
+* [GET csv model runs comparison table expressions](Oms-API-GET-Run-Output-Table-csv-compare-runs)
+* [GET csv model runs comparison table expressions (enum id's)](Oms-API-GET-Run-Output-Table-csv-compare-runs-Ids)
 * [GET csv microdata values from model run](Oms-API-GET-Run-Microdata-csv-value)
 * [GET csv microdata values from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-value-Ids)
+* [GET csv aggregated microdata from model run](Oms-API-GET-Run-Microdata-csv-aggregated)
+* [GET csv aggregated microdata from model run (enum id's)](Oms-API-GET-Run-Microdata-csv-aggregated-Ids)
+* [GET csv microdata run comparison](Oms-API-GET-Run-Microdata-csv-compare)
+* [GET csv microdata run comparison (enum id's)](Oms-API-GET-Run-Microdata-csv-compare-Ids)
 
 **GET Modeling Task metadata and task run history**
 
@@ -191,6 +250,7 @@
 * [PUT create or replace workset](Oms-API-PUT-replace-workset)
 * [PATCH create or merge workset](Oms-API-PATCH-merge-workset)
 * [DELETE workset](Oms-API-DELETE-workset)
+* [POST delete multiple worksets](Oms-API-POST-delete-multiple-worksets)
 * [DELETE parameter from workset](Oms-API-DELETE-workset-parameter)
 * [PATCH update workset parameter values](Oms-API-PATCH-update-workset-parameter-value)
 * [PATCH update workset parameter values (enum id's)](Oms-API-PATCH-update-workset-parameter-value-Ids)
@@ -204,6 +264,7 @@
 	
 * [PATCH update model run text (description and notes)](Oms-API-PATCH-update-run-text)
 * [DELETE model run](Oms-API-DELETE-run)
+* [POST delete model runs](Oms-API-POST-delete-runs)
 * [PATCH update run parameter(s) value notes](Oms-API-PATCH-update-run-parameter-value-notes)
 
 **Update Modeling Tasks**
@@ -228,7 +289,7 @@
 * [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
 * [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
 * [DELETE download files](Oms-API-DELETE-download-files)
-* [DELETE download files asynchronously](Oms-API-DELETE-download-files-asynchronous)
+* [DELETE all download files](Oms-API-DELETE-all-download-files)
 
 **Upload model runs or worksets (input scenarios)**
 
@@ -239,29 +300,43 @@
 * [POST initiate model run upload](Oms-API-POST-upload-model-run-initiate)
 * [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
 * [DELETE upload files](Oms-API-DELETE-upload-files)
-* [DELETE upload files asynchronously](Oms-API-DELETE-upload-files-asynchronous)
+* [DELETE all upload files](Oms-API-DELETE-all-upload-files)
 
-**User: manage user settings and data**
+**Download and upload user files**
+
+* [GET user files tree](Oms-API-GET-user-files-tree)
+* [POST upload to user files](Oms-API-POST-upload-to-user-files)
+* [PUT create user files folder](Oms-API-PUT-create-user-files-folder)
+* [DELETE file or folder from user files](Oms-API-DELETE-from-user-files)
+* [DELETE all user files](Oms-API-DELETE-all-user-files)
+
+**User: manage user settings**
 
 * [GET user views for the model](Oms-API-GET-user-view)
 * [PUT user views for the model](Oms-API-PUT-user-view)
 * [DELETE user views for the model](Oms-API-DELETE-user-view)
 
 **Model run jobs and service state**
-	
-* [GET web-service configuration](Oms-API-GET-service-config)
-* [GET web-service state](Oms-API-GET-service-state)
+
+* [GET service configuration](Oms-API-GET-service-config)
+* [GET job service state](Oms-API-GET-service-state)
+* [GET disk usage state](Oms-API-GET-disk-use)
+* [POST refresh disk space usage info](Oms-API-POST-service-refresh-disk-use)
 * [GET state of active model run job](Oms-API-GET-job-active-state)
 * [GET state of model run job from queue](Oms-API-GET-job-queue-state)
 * [GET state of model run job from history](Oms-API-GET-job-history-state)
 * [PUT model run job into other queue position](Oms-API-PUT-job-queue-position)
 * [DELETE state of model run job from history](Oms-API-DELETE-job-history-state)
-* [GET archive state](Oms-API-GET-archive-state)
 
 **Administrative: manage web-service state**
 
 * [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 * [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
-* [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
+* [POST a request to close model database](Oms-API-POST-close-model-database)
+* [POST a request to open database file](Oms-API-POST-open-database-file)
+* [POST a request to cleanup database file](Oms-API-POST-cleanup-database-file)
+* [GET the list of database cleanup log(s)](Oms-API-GET-list-of-database-cleanup-logs)
+* [GET database cleanup log file(s)](Oms-API-GET-database-cleanup-log)
 * [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
 * [POST a request to pause all model runs queue](Oms-API-POST-jobs-all-pause)
+* [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)

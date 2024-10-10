@@ -1,25 +1,29 @@
 DELETE state of model run job from history.
 
-This method delete a history record of model run job.
+There are 2 method to delete a history records of model run job:
+- delete a single job history record by specific model run submission time stamp
+- delete all history records of successfuly completed jobs or history of not successful jobs
+
 It does NOT delete actual model run data, output tables and run parameters are NOT deleted from database.
 Only history record of model run job is deleted.
 
-It is a convenient method for deleting a history of failed model runs.
-
-*This is a beta version and may change in the future.*
-
-**Method:**
+**Methods:**
 ```
 DELETE /api/service/job/delete/history/:job
+
+DELETE /api/service/job/delete/history-all/:success
 ```
 
 **Arguments:**
 ```
 :job - (required) model run submission time stamp
+:success - (required) `true` of `false` boolean flag, use `true` to delete history successfuly completed jobs
 ```
 
-**Call example:**
-```
+**Call examples:**
+
+Delete a history record of job `2022_09_13_23_20_50_995`:
+````
 curl -v -X DELETE http://localhost:4040/api/service/job/delete/history/2022_09_13_23_20_50_995
 
 *   Trying 127.0.0.1:4040...
@@ -34,7 +38,22 @@ curl -v -X DELETE http://localhost:4040/api/service/job/delete/history/2022_09_1
 < Content-Location: /api/service/job/delete/history/2022_09_13_23_20_50_995
 < Date: Wed, 14 Sep 2022 03:24:17 GMT
 < Content-Length: 0
-<
-* Connection #0 to host localhost left intact
+````
+
+Delete all history records of successfuly completed jobs:
+````
+curl -v -X DELETE http://localhost:4040/api/service/job/delete/history-all/true
+
+*   Trying [::1]:4040...
+* Connected to localhost (::1) port 4040
+> DELETE /api/service/job/delete/history-all/true HTTP/1.1
+> Host: localhost:4040
+> User-Agent: curl/8.4.0
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< Content-Location: /api/service/job/delete/history-all-success/1
+< Date: Mon, 06 May 2024 18:46:02 GMT
+< Content-Length: 0
 ````
 

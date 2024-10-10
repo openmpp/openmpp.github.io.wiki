@@ -32,17 +32,20 @@ Following options are supported by omc command line:
 * `-Omc.UseDir`        use/dir/with/ompp/files
 * `-Omc.ParamDir`      input/dir/to/find/parameter/files/for/scenario, it can be list of directories
 * `-Omc.FixedDir`      input/dir/to/find/fixed/parameter/files/
-* `-Omc.CodePage`      code page for converting source files, e.g. windows-1252
-* `-Omc.SqlDir`        sql/script/dir to create model SQLite database
+* `-Omc.SqlDir`        input sql/script/dir to create model SQLite database
 * `-Omc.SqliteDir`     output directory to create model SQLite database
 * `-Omc.SqlPublishTo`  create sql scripts to publish in `SQLite,MySQL,PostgreSQL,MSSQL,Oracle,DB2`, default: `SQLite`
-* `-OpenM.IniFile`     some/optional/omc.ini
-* `-Omc.TraceScanning` detailed tracing from scanner
-* `-Omc.TraceParsing`  detailed tracing from parser
+* `-Omc.CodePage`      code page for converting source files, e.g. windows-1252
 * `-Omc.MessageLanguage`    language to display output messages, default: user environment settings
-* `-Omc.MessageFnc`     localized message functions, default: `LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit`
-* `-Omc.SqlDir`         sql/script/dir to create SQLite database
-* `-Omc.SqlPublishTo`   create sql scripts to publish in `SQLite,MySQL,PostgreSQL,MSSQL,Oracle,DB2`, default: `SQLite`
+* `-Omc.MessageFnc`    localized message functions, default: `LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit`
+* `-Omc.ModelDoc`      generate human-readable model documentation (User Edition), default: false
+* `-Omc.InDocDir`      input/dir/to/find/authored/model/documentation/files/
+* `-Omc.OutDocDir`     output directory to create model documentation files, e.g.: `ompp/bin/doc`
+* `-Omc.NoLineDirectives` suppress #line directives in generated C++, default: false
+* `-Omc.NoMetadata`    suppress production of model metadata (model cannot be run), default: false
+* `-Omc.TraceScanning` detailed tracing from scanner, default: false
+* `-Omc.TraceParsing`  detailed tracing from parser, default: false
+* `-OpenM.IniFile`     some/optional/omc.ini
 
 Or you can use short form of command line arguments:
 * `-m` short form of `-Omc.ModelName`
@@ -52,6 +55,7 @@ Or you can use short form of command line arguments:
 * `-u` short form of `-Omc.UseDir`
 * `-p` short form of `-Omc.ParamDir`
 * `-f` short form of `-Omc.FixedDir`
+* `-d` short form of `-Omc.InDocDir`
 * `-ini` short form of `-OpenM.IniFile`
 
 Each option has a unique key string associated with it, i.e.: `Omc.InputDir`.
@@ -107,6 +111,15 @@ Example of omc ini-file:
 ; ModelName = NewCaseBased
 
 ;
+; name of default set of input parameters (a.k.a. base scenario data)
+; it can be multiple names separated by comma or semicolon
+;
+; default = Default
+;
+; ScenarioName = Default
+; ScenarioName = Default,Other,Test
+
+;
 ; input directory to get source .ompp or .mpp files to compile
 ; default = current directory
 ;
@@ -123,15 +136,6 @@ Example of omc ini-file:
 ; default = directory/of/omc.exe/../use/
 ;
 ; UseDir = ../../use
-
-;
-; name of default set of input parameters (a.k.a. base scenario data)
-; it can be multiple names separated by comma or semicolon
-;
-; default = Default
-;
-; ScenarioName = Default
-; ScenarioName = Default,Other,Test
 
 ;
 ; parameter directory to get source .dat or .csv files to publish a scenario
@@ -186,6 +190,41 @@ Example of omc ini-file:
 ; default: LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit
 ;
 ; MessageFnc = LT,logMsg,logFormatted,WriteLogEntry,WarningMsg,ModelExit
+
+; suppress #line directives in generated cpp files
+; default: false
+;
+; NoLineDirectives = false
+
+; dsuppress production of model metadata (model cannot be run)
+; default: false
+;
+; NoMetadata = false
+
+; detailed tracing from scanner
+; default: false
+;
+; TraceScanning = false
+
+; detailed tracing from parser
+; default: false
+;
+; TraceParsing = false
+
+; if true then generate model documentation
+; default: false
+;
+; ModelDoc = false
+
+; input directory to find authored model documentation files
+; default: ../doc
+;
+; InDocDir = ../doc
+
+; output directory to create model documentation files
+; default: $(TARGET_DIR)/doc
+;
+; OutDocDir = ompp/bin/doc
 
 ;
 ; Common openM++ run options supported by omc

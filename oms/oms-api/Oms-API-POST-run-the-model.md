@@ -73,6 +73,21 @@ or to [PUT stop model run](Oms-API-PUT-stop-model-run).
 Model console output redirected to log file: `models/log/modelName.RunStamp.console.log`,
 for example: `modelOne.2019_01_29_21_02_14_452.console.log`.
 
+**INI file path**
+
+You can use `OpenM.IniFile` model run option to specify path to model run ini-file. By default ini file has a name: `ModelName.ini` and it is located in the same directory where model executable is.
+
+If you wnat to use ini files from your server [User Files Directory](https://github.com/openmpp/openmpp.github.io/wiki/Oms-web-service-API#download-and-upload-user-files) then please start your ini file path with `OM_USER_FILES` prefix. For example:
+````
+{
+  "ModelName":       "modelOne",
+  "ModelDigest":     "_201208171604590148_",
+  "Opts": {
+    "OpenM.IniFile": "OM_USER_FILES/my.ini"
+  }
+}
+````
+
 
 **Example 1:**
 
@@ -85,6 +100,7 @@ Run modelOne.exe with 2 sub-values (sub-value is similar to Modgen "sub-sample")
   }
 }
 ```
+**Important:** `Opts` values must be a "quoted string". In above JSON number of sub-values is `"2"` and not `2`.
 ```
 curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/run -d @run_modelOne.json
 

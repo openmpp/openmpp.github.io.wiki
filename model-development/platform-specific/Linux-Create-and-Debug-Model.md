@@ -67,9 +67,9 @@ Above command will create two input sets of parameters:
 
 **Please notice:** additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
 
-To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#how-to-use-csv-or-tsv-files-for-input-parameters-values)
+To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](File-based-Parameter-Values)
 
-### Use AddressSanitizer to catch memory violation bugs ### 
+### Use AddressSanitizer to catch memory violation bugs
 
 There is an excellent [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer) tool which allow to catch most of memory violation bugs.
 For example:
@@ -119,7 +119,7 @@ cd ompp-linux/bin
 ./RiskPathsD -Parameter.SimulationCases 1234
 ```
 
-### Debug your Model using Visual Studio Code ### 
+### Debug your Model using Visual Studio Code
 
 **Prerequisites:**
 * install [Visual Studio Code](https://code.visualstudio.com/download)
@@ -182,19 +182,19 @@ Create build task for your model using menu: Terminal -> Configure Tasks...
         {
             "label": "start-ui-RiskPaths",
             "type": "shell",
-            "command": "../start-ompp-ui-linux.sh",
+            "command": "../start-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
             "label": "start-ui-RiskPaths-release",
             "type": "shell",
-            "command": "RELEASE=1 ../start-ompp-ui-linux.sh",
+            "command": "RELEASE=1 ../start-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
             "label": "stop-ui-RiskPaths",
             "type": "shell",
-            "command": "../stop-ompp-ui-linux.sh",
+            "command": "../stop-model-ui-linux.sh",
             "problemMatcher": []
         },
         {
@@ -227,6 +227,7 @@ Create build task for your model using menu: Terminal -> Configure Tasks...
     ]
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/tasks.json`
 
 Some models may require special settings in order to run, for example, you may need to increase `ulimit` resources for OncSimX model:
 ```js
@@ -273,6 +274,7 @@ Create model debug configuration using menu: Debug -> Add Configuration...:
     ]
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/launch.json`
 
 In order to debug *.mpp and *.ompp files as c++ go to menu File -> Preferences -> Settings -> Text Editor -> Files -> Associations -> click on "Edit in settings.json" and add into `settings.json`:
 ```json
@@ -283,6 +285,7 @@ In order to debug *.mpp and *.ompp files as c++ go to menu File -> Preferences -
     }
 }
 ```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/settings.json
 
 Build your model using Terminal -> Run Build Task...
 
@@ -299,7 +302,43 @@ To inspect model parameters add Watch variable:
 
 ![View RiskPaths model parameters in VSCode](./images/vscode/vs_code_linux_debug_parameter_value_2020_08_12.png "View RiskPaths model parameters in VSCode")
 
-### Model run options ### 
+### View Doxygen comments on hover your Model code in Visual Studio Code
+
+It is a convenient to see Doxygen comments in your model code when you hover:
+
+![View Doxygen conments on hover in VSCode](./images/vscode/vscode_doxygen_hover_2023_10_05.png "View Doxygen conments on hover in VSCode")
+
+If such functionality does not work for you then it maybe a result of missing include path in your c++ model settings. To fix it find a missing (red underscored) include, in example below it is `#include "omc/omSimulation.h"` and select `Quick Fix` -> `Edit includePath settings`:
+
+![VSCode quick fix: Edit includePath settings](./images/vscode/vscode_include_fix_2023_10_05.png "VSCode quick fix: Edit includePath settings")
+
+It should open Microsoft C/C++ extension settings page. Add `"${workspaceFolder}/../../include/**"` to your Include Path list. It is also a good idea to set C++ standard as `c++17`:
+
+![VSCode: add openM++ include path](./images/vscode/vscode_include_cpp_settings_2023_10_05.png "VSCode: add openM++ include path")
+
+That can be done by adding `.vscode/c_cpp_properties.json` to your model folder, but such JSON maybe specific to the particular version of VSCode:
+```json
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/../../include/**"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}
+```
+You also can find file above at `~/openmpp_debian_20210304/models/RiskPaths/.vscode-linux/c_cpp_properties.json`
+
+### Model run options
 
 As described at [Linux Quick Start for Model Users](Linux-Quick-Start-User) you can run the model with different options.
 For example, you can calculate 8 sub-values (a.k.a. sub-samples, members, replicas), use 4 threads and simulate 8000 cases:

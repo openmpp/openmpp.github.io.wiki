@@ -85,6 +85,11 @@ This section describes how to use a model once built.
 * [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
+* [UI: Use ini-files or CSV parameter files](Ompp-UI-Use-Model-Ini-or-Csv-Files)
+* [UI: Compare model run results](Ompp-UI-Run-Compare)
+* [UI: Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
+* [UI: Filter run results by value](Ompp-UI-Filter-by-value)
+* [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 *Modgen-specific* information:
@@ -116,13 +121,14 @@ The [Model API](#model-api) is used in these environments to create scenarios, r
 
 * [Use R to save output table into CSV file](Use-R-to-save-table-into-csv)
 * [Use R to save output table into Excel](Use-R-to-save-table-into-Excel)
+* [Run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
+* [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
+* [Run RiskPaths model in cloud from local PC](Run-RiskPaths-Model-from-local-PC-R-in-cloud)
+* [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
+* [Run model from R: simple loop over model parameter](Run-Model-from-R)
+* [Run RiskPaths model from R: advanced parameters scaling](Run-RiskPaths-Model-from-R)
 * [Run model from Python: simple loop over model parameter](Run-Model-from-Python)
 * [Run RiskPaths model from Python: advanced parameters scaling](Run-RiskPaths-Model-from-Python)
-* [Run model from R: simple loop over model parameter](Run-Model-from-R)
-* [Run model from R: simple loop in cloud](Run-Model-from-R-in-cloud)
-* [Run RiskPaths model from R: advanced parameters scaling](Run-RiskPaths-Model-from-R)
-* [Run RiskPaths model from R: advanced run in cloud](Run-RiskPaths-Model-from-R-in-cloud)
-* [Run model from R and save results in CSV file](Run-RiskPaths-Model-from-R-in-cloud)
 * [OpenMpp R package documentation&#8599;](https://openmpp.org/r/html/00Index.html)
 
 [[back to contents]](#contents)

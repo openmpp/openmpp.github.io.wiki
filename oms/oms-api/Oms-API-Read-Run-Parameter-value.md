@@ -94,7 +94,7 @@ Keep in mind: dimension enums are always ordered by id's, not by code and result
 
 Order by specified by one-based column(s) index(es) in result. In case of parameters columns are:
 ```
-  SELECT sub_id, dim0, dim1, ..., value FROM parameterTable ORDER BY 1, 2,...
+  SELECT sub_id, dim0, dim1, ..., param_value FROM parameterTable ORDER BY 1, 2,...
 ```
 Columns always contain enum id's, not enum codes and therefore result ordered by id's
 
@@ -195,26 +195,29 @@ Result:
 
 **Example 4:**
 
+There are 3 filters applied to `ageSex` parameter:
+- age group dimension: `dim0 IN ["20-30", "40+"]`
+- AND sex dimension: `dim1 = "F"`
+- AND parameter values: `param_value < 0.5`
+
 JSON body:
 ```
 {
-  "Name": "isOldAge",
+  "Name": "ageSex",
   "Offset": 0,
-  "Size": 0,
-  "IsSubId": true,
-  "SubId": 2,
+  "Size": 100,
   "Filter": [{
       "Name": "dim0",
       "Op": "IN",
       "Values": ["20-30", "40+"]
-    }
-  ],
-  "OrderBy": [{
-      "IndexOne": 2,
-      "IsDesc": true
     }, {
-      "IndexOne": 3,
-      "IsDesc": true
+      "Name": "dim1",
+      "Op": "=",
+      "Values": ["F"]
+    }, {
+      "Name": "param_value",
+      "Op": "<",
+      "Values": ["0.5"]
     }
   ]
 }
@@ -224,9 +227,8 @@ Result:
 ```
 {
 "Page":[
-{"Dims":["40+"],"IsNull":false,"Value":true,"SubId":2}
-,{"Dims":["20-30"],"IsNull":false,"Value":false,"SubId":2}
+  {"Dims":["20-30","F"],"IsNull":false,"Value":0.4,"SubId":0}
 ],
-"Layout":{"Offset":0,"Size":2,"IsLastPage":true,"IsFullPage":false}
+"Layout":{"Offset":0,"Size":1,"IsLastPage":true,"IsFullPage":false}
 }
 ```

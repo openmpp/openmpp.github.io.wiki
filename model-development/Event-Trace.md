@@ -12,6 +12,7 @@ This topic describes a model developer feature which reports the evolution of in
 * [Worked example 1](#worked-example-1) Using filters
 * [Worked example 2](#worked-example-2) Tracing attributes
 * [Worked example 3](#worked-example-3) Tracing links and multilinks
+* [Worked example 4](#worked-example-4) Tracing table increments
 * [General information](#general-information) General information
 * [Event trace columns](#event-trace-columns) The seven columns of event trace output
 * [Event trace messages](#event-trace-messages) The different kinds of messages in event trace output
@@ -41,9 +42,11 @@ to facilitate use in external applications.
 The quick start is followed by several worked examples with illustrative inputs and outputs using the `RiskPaths` and `Alpha2` models:  
 [Worked example 1](#worked-example-1) which illustrates tracing events,  
 [Worked example 2](#worked-example-2) which illustrates tracing attributes,  
-and [Worked example 3](#worked-example-3) which illustrates tracing links and multilinks.
+[Worked example 3](#worked-example-3) which illustrates tracing links and multilinks.
+and [Worked example 4](#worked-example-4) which illustrates tracing table increments.
 
-Please note that the output of the quick start and worked examples shown in this topic may differ slightly due to OpenM++ version differences.
+Please note that the output of the quick start and worked examples shown in this topic 
+may differ slightly due to OpenM++ version differences.
 
 The worked examples are followed by [general information](#general-information) about event trace.  
 
@@ -1053,6 +1056,136 @@ Had entity 2 or 3 added links to other entities during the simulation, the set o
 [[back to worked example 3]](#worked-example-3)  
 [[back to topic contents]](#topic-contents)
 
+### Worked example 4
+
+This worked example illustrates Event Trace options which show `RiskPaths`
+pushing table increments to accumulators for the entity table `T06_BirthsByUnion`.
+Generally, model developers don't need to probe the low-level mechanics of entity tabulation in OpenM++,
+but it can sometimes be useful.  
+Here's the declaration of that table:
+```cpp
+table Person T06_BirthsByUnion  //EN Pregnancies by union status & order
+[trigger_entrances(parity_status, PS_PREGNANT)]
+{
+   {
+      unit    //EN Number of pregnancies
+   }
+   * union_status+  //EN Union Status at pregnancy
+};
+```
+With a 5,000 case run,
+that table looks like this:  
+
+Union Status at pregnancy | Number of pregnancies
+----------|----------------------
+Never in union | 1,285
+First union < 3 years | 2,986
+First Union > 3 years | 293
+After first union | 11
+Second union | 57
+After second union | 1
+All | 4,633
+
+When analyzing table increments,
+it's generally best to restrict the table to a single entity of interest,
+because otherwise the output may be too voluminous to be useful.
+
+Here's what that table looks like in a run with only 1 case:
+
+Union Status at pregnancy | Number of pregnancies
+----------|----------------------
+Never in union | 0
+First union < 3 years | 1
+First Union > 3 years | 0
+After first union | 0
+Second union | 0
+After second union | 0
+All | 1
+
+The table shows that the one `Person` in the run had a single pregnancy
+which occurred in the first 3 years of the first union.
+The marginal total over all `union_status` categories is necessarily also 1.
+
+The following run settings trace events,
+increments to this table,
+and changes to the two attributes `parity_status` and `union_status` used in the table declaration:
+
+```ini
+[OpenM]
+TraceToFile = true
+
+[Parameter]
+SimulationCases = 1
+
+[EventTrace]
+ReportStyle = readable
+NameColumnWidth = 25
+MaximumLines = 20000
+ShowEnterSimulation = yes
+ShowExitSimulation = yes
+ShowAttributes = yes
+SelectedAttributes = parity_status, union_status
+ShowEvents = yes
+ShowTableIncrements = yes
+SelectedTables = T06_BirthsByUnion
+```
+
+With these settings,
+the trace output looks like this:
+```
+         Time   Entity        Age       Id Trace               Value Name                          Remarks
+     0.000000   Person   0.000000        1 ENTER                                              
+     0.000000   Person   0.000000        1     attr                0   parity_status               initial
+     0.000000   Person   0.000000        1     attr                0   union_status                initial
+    24.260999   Person  24.260999        1   EVENT                   Union1FormationEvent     
+    24.260999   Person  24.260999        1     attr                1   union_status                was 0
+    26.537813   Person  26.537813        1   EVENT                   FirstPregEvent           
+    26.537813   Person  26.537813        1     attr                1   parity_status               was 0
+    27.260999   Person  27.260999        1   EVENT                   UnionPeriod2Event        
+    27.260999   Person  27.260999        1   INCREMENT             1   T06_BirthsByUnion.acc0      cell=[1] accumulator=1
+    27.260999   Person  27.260999        1   INCREMENT             1   T06_BirthsByUnion.acc0      cell=[6] accumulator=1
+    27.260999   Person  27.260999        1     attr                2   union_status                was 1
+   100.000000   Person 100.000000        1   EVENT                   DeathEvent               
+   100.000000   Person 100.000000        1 EXIT                                               
+```
+
+The trace output is coherent with the table shown above:
+The `Person` experienced a `FirstPregEvent` at age `26.537813`,
+when `union_status` was at its second level `First union < 3 years` (which has integer value 1).
+
+The event trace shows two `INCREMENT` lines.
+The first pushes an increment with value 1 to cell `[1]` of the table,
+which is correct (index `[1]` is the second cell, corresponding to `First union < 3 years`).
+The second pushes the same increment to cell `[6]` of the table.
+That's correct because `[6]` is the margin index for the table dimension.
+An increment is always pushed to the body and to all margin dimensions,
+and to all crossings of margin dimensions.
+For example, if a table has two dimensions and both have a margin,
+an increment will be pushed to 4 cells:
+one for the table body, one for each margin, and one for the crossed margins.
+
+The `INCREMENT` lines above are correct, but their timing in the `Person` timeline may be puzzling.
+That's because by design a table increment is pushed to an accumulator ‘lazily’.
+The push happens only when an upcoming attribute change would invalidate the pending increment.
+Pushes can also happen when the entity exits the simulation.
+So, an increment may appear in the timeline later than might be expected.
+You can see that in action in the event trace output above when an upcoming change
+to `union_status` at time `27.260999` causes the pending increment
+to be pushed immediately before `union_status` changes.
+That increment was originally created when the table filter flashed `true` at time `26.537813`
+when the pregnancy occurred.
+
+Table increments are 'lazy' to ensure that changes in multiple classificatory dimensions
+and/or filter settle down before being treated as a single finalized and coherent table increment.
+
+For `INCREMENT` rows, the Value column is the value of the increment being pushed to an accumulator (always 1 in this example because ‘unit’).
+There are two increments shown, one is for the body of the table, the other for the margin.
+Each cell of a table has an accumulator (more than one if table expressions use multiple accumulators).
+The cell indices of the increment/accumulator are shown in the Remarks column, as is the value of the accumulator after the increment (from all cases so far in the sub).
+The two accumulators shown in the trace output are both 1 because the run had no other cases.
+
+[[back to topic contents]](#topic-contents)
+
 ### General information
 
 A model built with event trace capability can be run repeatedly with different trace options with no need to rebuild.
@@ -1157,17 +1290,18 @@ Multilink - initial       | `multi`   |             | multilink name | A list of
 Multilink - add           | `multi++` | The `entity_id` of the added entity | multilink name |  A list of all entities in the multilink.
 Multilink - remove        | `multi--` | The `entity_id` of the removed entity | multilink name | A list of all entities in the multilink.
 Entity added to list of selected entities| `selected++` | The `entity_id` of the added entity | link or multilink name |
-
+Table increment pushed to accumulator | `INCREMENT` | The value of the increment | table name and accumulator # | The table cell indices of the accumulator to which the increment was pushed, and the updated value of the accumulator.
 [[back to topic contents]](#topic-contents)
 
 ### Event trace options
 
-Event trace options fall into four broad categories which are described in the following sections.
+Event trace options fall into five broad categories which are described in the following sections.
 
 * [Format](#event-trace-options---format) `ReportStyle`, `MaximumLines`, `NameColumnWidth`  
 * [Filters](#event-trace-options---filters) Block/pass messages based on entity characteristics  
 * [Events](#event-trace-options---events) Block/pass messages on events and entity life cycle  
 * [Attributes](#event-trace-options---attributes) Block/pass messages on attribute changes
+* [Increments](#event-trace-options---table-increments) Block/pass messages on push table increment to accumulator
 
 For reference, here is an extract of a model run `.ini` file with all event trace options:
 
@@ -1216,9 +1350,14 @@ For reference, here is an extract of a model run `.ini` file with all event trac
 ; attributes
 ;
 ; ShowAttributes = no                 ; default: no
-; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty no attributes
+; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty all attributes
 ; MinimumAttribute = 1                ; double value, default: -inf
 ; MaximumAttribute = 1                ; double value, default: +inf
+;
+; table increments
+;
+; ShowTableIncrements = no            ; default: no
+; SelectedTables = t1,t2,t3           ; comma separated list of table names, if empty all tables
 ```
 
 [[back to topic contents]](#topic-contents)
@@ -1391,6 +1530,24 @@ The value of an attribute of type classification or partition is `{0,1,2,...}`.
 For examples, see  
 [Worked example 2](#worked-example-2) Tracing attributes  
 [Worked example 3](#worked-example-3) Tracing links and multilinks  
+
+[[back to event trace options]](#event-trace-options)  
+[[back to topic contents]](#topic-contents)
+
+#### Event trace options - table increments
+
+Table increment options pass or block messages related to pushing table increments to accumulators.
+An entity produces a table increment message whenever it pushes a completed increment to an accumulator. 
+
+Option                         | Type | Default | Description
+-------------------------------|------|---------|------------
+ShowTableIncrements            | yes/no | no | Pass/block push increment message
+SelectedTables                 | comma separated list | empty | Block table increment message if table not in this list (unless list is empty).
+
+If `SelectedTables` is not specified, _all_ push increment messages are passed.
+
+For an example, see
+[Worked example 4](#worked-example-4).  
 
 [[back to event trace options]](#event-trace-options)  
 [[back to topic contents]](#topic-contents)

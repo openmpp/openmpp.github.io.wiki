@@ -90,7 +90,7 @@ IN_AUTO - automatically choose most suitable: = or != or IN or BETWEEN
 
 Order by specified by one-based column(s) index(es) in result. In case of parameters columns are:
 ```
-  SELECT sub_id, dim0, dim1, ..., value FROM parameterTable ORDER BY 1, 2,...
+  SELECT sub_id, dim0, dim1, ..., param_value FROM parameterTable ORDER BY 1, 2,...
 ```
 Columns always contain enum id's, not enum codes and therefore result ordered by id's
 

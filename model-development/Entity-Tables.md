@@ -8,7 +8,7 @@ This topic is under construction and consists mostly of stub subtopics.
 
 #### Topic contents
 * [Introduction and concepts](#introduction-and-concepts)
-* [Flash tables](#flash-tables)
+* [Snapshot tables](#snapshot-tables)
 * [Duration tables](#duration-tables)
 * [Increments](#increments)
 * [Accumulators](#accumulators)
@@ -24,6 +24,24 @@ The only complete subtopic is
 [Increment Validity](#increment-validity).
 
 [[back to topic contents]](#topic-contents)
+
+
+### Run-level results
+
+Entity tables are computed for each sub, 
+and run-level results computed from the sub-level results.
+Several methods are available to compute run-level results 
+through the `measures_method` option, as follows:
+
+`measures_method` | Description of run result
+------------------|-------------
+`average`           | Measures are averaged across subs.<br>ex #1: measure `count` run: `AVG(count)`<br>ex #2: measure `income` run: `AVG(income)`<br>ex #3:  measure: `income/count` run: `AVG(income/count)`
+`aggregate`         | accumulators are averaged over subs, then the measure calculated using those.<br>ex #1:  measure: `count` run: `AVG(count)`<br>ex #2:  measure: `income` run: `AVG(income)`<br>ex #3:  measure: `income/count` run: `AVG(income)/(AVG(count)`
+`assemble`          | accumulators are summed over subs, and the measure computed using those<br>ex #1:  measure: `count` run: `SUM(count)`<br>ex #2:  measure: `income` run: `SUM(income)`<br>ex #2:  measure: `income/count` run: `SUM(income)/SUM(count)`
+
+In these examples, `income` and `count` are sums which vary over subs, 
+and the run result shows the operations performed on those subs to produce the run result.
+
 
 ### Increments
 
@@ -120,7 +138,7 @@ It can hold an exact value like `123` or `0.5` or an approximation to a Real num
 
 A floating point number can also hold one of three special non-numeric values: `+inf`, `-inf`, or `NaN` (indeterminate).
 
-Non-numeric values arise naturally from arithmetic operators or function calls, e.g.
+Non-numeric values arise naturally from arithmetic operations or function calls, e.g.
 
  Expression  | Result
 -------------|---------
@@ -132,17 +150,18 @@ Non-numeric values arise naturally from arithmetic operators or function calls, 
 `sqrt(-1.0)` | `NaN`
 `exp(710.0)` | `+inf`
 
-Note: The C++ specification guarantees that overflow occurs if the argument is greater than 709.8. 
+Note: The C++ specification for `std::exp` guarantees a result of +inf if the argument is greater than `709.8`. 
 
-Numeric values can sometimes result from floating point operators or function calls using non-numeric values, e.g.
+Numeric values can sometimes result from floating point operations or function calls with non-numeric arguments, e.g.
 
- Expression  | Result
--------------|---------
-`1.0 / +inf` | `0.0`
-`atan(+inf)` | `pi/2`
-`exp(-inf)`  | `0.0`
+ Expression   | Result
+--------------|---------
+`1.0 / +inf`  | `0.0`
+`atan(+inf)`  | `pi/2`
+`exp(-inf)`   | `0.0`
+`exp(log(0.0))` | `0.0`
 
-Logical comparison operators work with non-numeric values, e.g.
+Logical comparison operators can have non-numeric arguments, e.g.
 
  Expression    | Result
 ---------------|---------
@@ -152,9 +171,15 @@ Logical comparison operators work with non-numeric values, e.g.
 `NaN` == `NaN` | `false`
 `NaN` != `NaN` | `false`
 
-Note: The C++ specification states that all operators with NaN return NaN, including _all_ comparison operators.
+Note: The C++ specification states that all operators with NaN return NaN, including _all_ comparison operators,
+notably the `==` operator in the preceding table.
+The C++ library contains functions to determine non-numeric values:
+`std::isnan` determines if a floating point number is NaN,
+`std::isinf` if it is +inf or -inf,
+and
+`std::isfinite()` if it is finite, i.e. a garden variety floating point value.
 
-Operations involving non-numeric values typically result in non-numeric values, e.g.
+Arithmetic operations involving +inf or -inf typically result in non-numeric values, e.g.
 
  Expression   | Result
 --------------|---------
@@ -162,8 +187,9 @@ Operations involving non-numeric values typically result in non-numeric values, 
 `+inf - 1.0`  | `+inf`
 `+inf + +inf` | `+inf`
 `sqrt(+inf)`  | `+inf`
+`inf / inf`   | `NaN`
 
-This is always the case for `NaN`, which propagates in all operations and functions, e.g.
+This is notably the case for `NaN`, which propagates in arithmetic operations and mathematical functions, e.g.
 
  Expression   | Result
 --------------|---------
@@ -178,6 +204,8 @@ Expression    | Result
 `+inf - +inf` | `NaN`
 `+inf / +inf` | `NaN`
 `+inf / 0.0`  | `NaN`
+
+A general rule of thumb is that non-numeric floating point values propagate to results in arithmetic operations and mathematical functions.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)
@@ -202,9 +230,13 @@ As attributes change value during a run,
 are _pushed_ to
 [accumulators](#accumulators)
 of the current cell of the table.
-An accumulator might be a running count of increments, the running sum of increments, the current maximum value, or a collection of all pushed values. 
-When a run completes, statistics are _extracted_ from the table accumulators for each cell to compute final values for that table cell.
-For example, the median `P50` for an attribute in a table cell is extracted from the accumulator underlying `P50`,
+An accumulator might be a running count of increments, the running sum of increments,
+the current maximum value,
+or a collection of all pushed values. 
+When a run completes,
+statistics are _extracted_ from the table accumulators for each cell to compute final values for that table cell.
+For example,
+the median `P50` for an attribute in a table cell is extracted from the accumulator underlying `P50`,
 which is a collection of all increments pushed to the cell during the run.
 The `P50` statistic is computed by sorting that collection and finding the middle value
 (or the average of the two middle values if the number of increments in the collection is even).
@@ -214,18 +246,29 @@ The `P50` statistic is computed by sorting that collection and finding the middl
 
 #### Invalid table increments
 
-A non-numeric increment can cause an accumulator to become fixed at a non-numeric value.
+Some accumulators handle increments of +inf or -inf in an expected and natural way, e.g.
+an increment of +inf to a `maximum` accumulator,
+or an increment of +inf or -inf to a `P50` accumulator.
+
+However, a non-numeric increment can cause an accumulator to become pegged to a non-numeric value.
+This is particularly true for a NaN increment.
+
 Specifically,
 
-1. Pushing an increment with value `+inf` or `-inf` to the accumulator for `sum` or `gini` nullifies the effect of any previous or subsequent increment. 
+1. Pushing an increment with value `+inf` or `-inf` to a `sum` or `gini` accumulator nullifies the effect of any previous or subsequent increment. 
 2. Pushing an increment with value `NaN` to _any_ accumulator nullifies the effect of any previous or subsequent increments. 
 
-In other words, an increment of one single entity, perhaps the result of a rarely occurring corner condition in model code, can cause an entire table cell to become empty.
-OpenM++ considers that to be an error in table design or model logic, halts the run, and writes a log message like
+In other words,
+*an increment of one single entity, perhaps the result of a rarely occurring corner condition in model code,
+can cause an entire table cell to become empty*.
+OpenM++ treats that as an error in table design or model logic,
+halts the run,
+and writes a log message like
 
 `Simulation error: Invalid increment -inf in table 'IncrementTestTable' using attribute 'my_dbl' on or after event 'MortalityEvent' in entity_id 208 in simulation member 0 with combined seed 1637697257 when current time is 88.06346668067070`
 
-This error occurred in the `Alpha2` model modified to deliberately produce an increment error in the following table:
+This particular error message manifested in a version of the `Alpha2` model
+which was modified to deliberately produce an increment error in the table
 
 ```cpp
 table Person IncrementTestTable
@@ -237,7 +280,7 @@ table Person IncrementTestTable
 };
 ```
 
-The root cause of an invalid increment usually occurs in a different event than the one responsible for pushing the increment.
+The root cause of an invalid increment often occurs in a different event than the one responsible for pushing the increment.
 In the error message above, the invalid increment was detected when the entity was exiting the simulation after the `MortalityEvent`.
 The attribute `my_dbl` likely assumed a non-numeric value earlier in the simulation causing the invalid increment later.
 
@@ -245,13 +288,13 @@ The root cause of an invalid increment can be probed using
 [Event Trace](Event-Trace)
 to examine the evolution of the specific attribute in the specific entity given in the runtime error message.
 
-To enable event trace in the model, the following statement needs to be added to model code:
+To enable event trace in the model, the following statement must be added to model code:
 
 ```cpp
 options event_trace = on;
 ```
 
-and the model executable invoked with the argument `-OpenM.IniAnyKey`.
+and the model executable must be invoked with the argument `-OpenM.IniAnyKey`.
 
 The following `EventTrace` settings (in an `ini` file) output all events and all changes in `my_dbl` in entity 208:
 
@@ -302,8 +345,9 @@ This produces the following trace file output:
     88.063467   Person  88.063467      208 EXIT                                          
 ```
 
-This output shows that the `my_dbl` attribute first assumed the non-numeric value `-inf` during the `HappinessReversalEvent` at an early age,
-before the entity became in scope of the table filter.
+This trace output shows that the `my_dbl` attribute first assumed the non-numeric value `-inf`
+during the `HappinessReversalEvent` at an early age,
+before the entity was in scope of the table filter.
 
 Here's the model code responsible for the invalid increment error later in the simulation:
 
@@ -323,27 +367,29 @@ void Person::update_funny_numbers(void)
 ```
 
 If necessary, a Debug version of the model can be built and run with a conditional break point added to the first line of code in the event identified by Event Trace.
-In this example, the break point would be set to the first line of `HappinessReversalEvent`,
+In this example, the break point could be set to the first line of `HappinessReversalEvent`,
 with condition `entity_id == 208`.
-Here's the model source code of that event.
+
+Here's the model source code of the event which was the root cause of the invalid increment.
 
 ```cpp
 void Person::HappinessReversalEvent()
 {
-	happy = !happy;
-	if ( !happy && playing ) {
-		// stop playing if unhappy
-		playing = FALSE;
-	}
+    happy = !happy;
+    if ( !happy && playing ) {
+        // stop playing if unhappy
+        playing = FALSE;
+    }
     if (happy && my_first_happy_time == TIME_INFINITE) {
         my_first_happy_time = time;
     }
-	hook_HappinessReversalEvent();
+    hook_HappinessReversalEvent();
 }
 ```
 
 When the break point is hit,
-execution can be stepped line by line in the debugger until the code responsible for setting `my_dbl` to a non-numeric value is found.
+execution can be stepped line by line in the debugger
+until the code responsible for setting `my_dbl` to a non-numeric value is found.
 
 [[back to increment validity]](#increment-validity)  
 [[back to topic contents]](#topic-contents)

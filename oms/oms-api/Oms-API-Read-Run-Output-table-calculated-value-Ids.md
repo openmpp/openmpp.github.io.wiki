@@ -14,6 +14,40 @@ JSON body POSTed to specify output table name, page size, row count, filters and
 It is expected to be JSON representation of [db.ReadCalculteTableLayout structure from Go library](https://pkg.go.dev/github.com/openmpp/go/ompp/db#ReadCalculteTableLayout).
 See also: [db.ReadLayout structure from Go library](https://pkg.go.dev/github.com/openmpp/go/ompp/db#ReadLayout).
 
+```
+// ReadCalculteTableLayout describe table read layout and additional measures to calculte.
+type ReadCalculteTableLayout struct {
+	ReadLayout                         // output table name, run id, page size, where filters and order by
+	Calculation []CalculateTableLayout // additional measures to calculate
+}
+
+// CalculateLayout describes calculation to output table values.
+type CalculateTableLayout struct {
+	CalculateLayout      // expression to calculate and layout
+	IsAggr          bool // if true then select output table accumulator else expression
+}
+
+// CalculateLayout describes calculation to parameters or output table values.
+type CalculateLayout struct {
+	Calculate string // expression to calculate, ex.: Expr0[base] - Expr0[variant]
+	CalcId    int    // calculated expression id, calc_id column in csv,     ex.: 0, 12000, 24000
+	Name      string // calculated expression name, calc_name column in csv, ex.: Expr0, AVG_Expr0, RATIO_Expro0
+}
+
+// ReadLayout describes source and size of data page to read input parameter, output table values or microdata.
+//
+// Row filters combined by AND and allow to select dimension or attribute items,
+// it can be enum codes or enum id's, ex.: dim0 = 'CA' AND dim1 IN (2010, 2011, 2012)
+type ReadLayout struct {
+	Name           string           // parameter name, output table name or entity microdata name
+	FromId         int              // run id or set id to select input parameter, output table values or microdata from
+	ReadPageLayout                  // read page first row offset, size and last page flag
+	Filter         []FilterColumn   // dimension or attribute filters, final WHERE does join all filters by AND
+	FilterById     []FilterIdColumn // dimension or attribute filters by enum ids, final WHERE does join filters by AND
+	OrderBy        []OrderByColumn  // order by columnns, if empty then dimension id ascending order is used
+}
+```
+
 **Method:**
 ```
 POST /api/model/:model/run/:run/table/calc-id
@@ -51,11 +85,13 @@ Example 1. Calculate two values using `modelOne` output table `salarySex`:
     {
       "Calculate": "expr1 / expr2",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2",
       "IsAggr": false
     },
     {
       "Calculate": "OM_SE(acc1)",
       "CalcId":    301,
+      "Name":      "Se_of_acc1",
       "IsAggr": true
     }
   ]
@@ -64,31 +100,41 @@ Example 1. Calculate two values using `modelOne` output table `salarySex`:
 Calcultion can be done over output table expressions if `IsAggr: false` or over accumulators if `IsAggr: true`.
 You cannot mix expressions and accumultors in the same calculation, it is mutually exclusive.
 Following aggregation functions avaliable for accumulators:
-* `OM_AVG  ` mean of accumulators sub-values
-* `OM_SUM  ` sum of accumulators sub-values
-* `OM_COUNT` count of accumulators sub-values (excluding NULL's)
-* `OM_MAX  ` maximum of accumulators sub-values
-* `OM_MIN  ` minimum of accumulators sub-values
-* `OM_VAR  ` variance of accumulators sub-values
-* `OM_SD   ` standard deviation of accumulators sub-values
-* `OM_SE   ` standard error of accumulators sub-values
-* `OM_CV   ` coefficient of variation of accumulators sub-values
+* `OM_AVG     ` mean of accumulators sub-values
+* `OM_SUM     ` sum of accumulators sub-values
+* `OM_COUNT   ` count of accumulators sub-values (excluding NULL's)
+* `OM_COUNT_IF` count values matching condition
+* `OM_MAX     ` maximum of accumulators sub-values
+* `OM_MIN     ` minimum of accumulators sub-values
+* `OM_VAR     ` variance of accumulators sub-values
+* `OM_SD      ` standard deviation of accumulators sub-values
+* `OM_SE      ` standard error of accumulators sub-values
+* `OM_CV      ` coefficient of variation of accumulators sub-values
+
+It is also possible to use parameter(s) in calculation, parameter must be a scalar of float or integer type.
+For example: `OM_COUNT_IF(acc1 > param.High)`, where `param.High` is a value of scalar parameter `High` in that model run.
 
 For more details please see: [Model Output Expressions](https://github.com/openmpp/openmpp.github.io/wiki/Model-Output-Expressions)
 
-Example 2. Same calculation as above, read only first 100 rows: `Offset: 0, Size: 100` and also apply WHERE filters and ORDER BY:
+Example 2:
+* ratio of expressions: `expr1 / expr2`, adjusted by using parameter `StartingSeed` values
+* standard error of `acc1` accumulator sub-values, adjusted by using parameter `StartingSeed` values
+* read only first 100 rows: `Offset: 0, Size: 100`
+* apply WHERE filters and ORDER BY
 ```
 {
   "Name": "salarySex",
   "Calculation": [
     {
-      "Calculate": "expr1 / expr2",
+      "Calculate": "expr1 / expr2 + param.StartingSeed / 100",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2_adjusted",
       "IsAggr": false
     },
     {
-      "Calculate": "OM_SE(acc1)",
+      "Calculate": "OM_SE(acc1 - param.StartingSeed) + param.StartingSeed",
       "CalcId":    301,
+      "Name":      "Se_of_acc1_adjusted",
       "IsAggr": true
     }
   ],
@@ -142,7 +188,6 @@ IN_AUTO - automatically choose most suitable: = or != or IN or BETWEEN
 ```
 
 Order by specified by one-based column(s) index(es) in result. Columns always contain enum id's, not enum codes and therefore result ordered by id's
-Order by specified by one-based column(s) index(es) in result. Columns always contain enum id's, not enum codes and therefore result ordered by id's.
 First two columns are `run_id, calc_id`:
 ```
   SELECT run_id, CalcId AS calc_id, dim0, dim1, ..., calc_value FROM .... ORDER BY 1, 2,...
@@ -158,11 +203,13 @@ JSON body:
     {
       "Calculate": "expr1 / expr2",
       "CalcId":    201,
+      "Name":      "Expr1_div_expr2",
       "IsAggr": false
     },
     {
       "Calculate": "OM_AVG(acc1)",
       "CalcId":    301,
+      "Name":      "Se_of_acc1",
       "IsAggr": true
     }
   ]
@@ -176,12 +223,12 @@ Result:
 > User-Agent: curl/8.0.1
 > Accept: */*
 > Content-Type: application/json
-> Content-Length: 227
+> Content-Length: 296
 >
 < HTTP/1.1 200 OK
 < Content-Type: application/json
-< Date: Wed, 26 Jul 2023 05:05:30 GMT
-< Content-Length: 1461
+< Date: Thu, 26 Oct 2023 02:52:01 GMT
+< Content-Length: 1489
 <
 {
     "Page": [{
@@ -193,49 +240,49 @@ Result:
         }, {
             "DimIds": [100, 1],
             "IsNull": false,
-            "Value": 0.016666666666666666,
+            "Value": 0.01639344262295082,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [100, 800],
             "IsNull": false,
-            "Value": 800,
+            "Value": 0.9987515605493134,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [200, 0],
             "IsNull": false,
-            "Value": 0.019379844961240313,
+            "Value": 0.019011406844106467,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [200, 1],
             "IsNull": false,
-            "Value": 0.03225806451612903,
+            "Value": 0.03125,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [200, 800],
             "IsNull": false,
-            "Value": 400.5,
+            "Value": 0.9975093399750934,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [300, 0],
             "IsNull": false,
-            "Value": 0.03759398496240601,
+            "Value": 0.036231884057971016,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [300, 1],
             "IsNull": false,
-            "Value": 0.046875,
+            "Value": 0.04477611940298507,
             "CalcId": 201,
             "RunId": 201
         }, {
             "DimIds": [300, 800],
             "IsNull": false,
-            "Value": 267.3333333333333,
+            "Value": 0.9962732919254659,
             "CalcId": 201,
             "RunId": 201
         }, {

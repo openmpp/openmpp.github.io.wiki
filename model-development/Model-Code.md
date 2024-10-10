@@ -5,6 +5,7 @@ This topic contains general information about the source code of an OpenM++ mode
 #### Topic contents
 * [Coding a model](#coding-a-model)
 * [Code folder and source files](#code-folder-and-source-files)
+* [Doc folder and documentation files](#doc-folder-and-documentation-files)
 * [Source file content](#source-file-content)
 * [Default scenario](#default-scenario)
 * [Model build](#model-build)
@@ -86,7 +87,9 @@ the many C++ tutorials available on the web.
 
 Many of the named symbols declared in the OpenM++ code of a model are transformed by OpenM++ into identically named C++ symbols for use in the C++ code of the model.  The `alive` attribute of the `Person` entity in the previous example is such a symbol.  These C++ symbols can usually be used transparently in C++ model code even though they may be implemented as more complex C++ objects 'under the hood'.  So, when `alive` is assigned the value `false` in the example, the C++ symbol `alive` will silently implement side-effects to update any tables, derived attributes, or events which depend on the change in its value.  Incidentally, these wrapped objects have no memory overhead (the `alive` attribute consumes a single byte of memory) and little computational overhead.
 
-There are some situations where the objects which implement entity attributes can produce unexpected C++ compiler error messages in C++ model code.  For more on this issue and how to address it, see [Entity attributes in C++](entity-attributes-in-c++).
+There are some situations where the objects which implement entity attributes can produce unexpected C++ compiler error messages in C++ model code.
+For more on this issue and how to address it, see 
+[Entity Attributes in C++](Entity-Attributes-in-Cpp).
 
 #### Model functions in OpenM++ and C++ 
 
@@ -115,15 +118,35 @@ The following model-specific source files must be present:
 * `custom.h` C++ header file containing model-specific declarations.
 * `custom_early.h` C++ header file containing model-specific declarations early in header file inclusion order.
 
-The following model source file is present, by convention:
+The following model source files are present, by convention:
 
 * `ompp_framework.ompp` Model-specific source file containing `use` statements which specify the names of framework source code modules to be incorporated when the model is built. Framework source code modules are supplied with OpenM++ and are located in the `OM_ROOT/use` folder.  For more information, see [OpenM++ Framework Library](topic-placeholder).
+* `ompp_options.ompp` Model-specific source file containing `options` statements which specify commonly modified model options, such as Model Documentation options.
 
 Some source files in the OpenM++ model code folder have fixed names and fixed content.  Typically a model developer copies them to the model `code` folder from an example model in the OpenM++ distribution, for example from `OM_ROOT/models/NewCaseBased/code` or `OM_ROOT/models/NewTimeBased/code`.  They are:
 
 * `case_based.h` Model-independent declaration of a structure present in case-based models, included in `custom.h`.
 * *Modgen-specific*: `modgen_case_based.mpp` Model-independent implementation of the simulation core of a case-based Modgen model.
 * *Modgen-specific*: `modgen_time_based.mpp` Model-independent implementation of the simulation core of a time-based Modgen model.
+
+[[back to topic contents]](#topic-contents)
+
+### Doc folder and documentation files
+
+The human language documentation of an OpenM++ model can be embedded in the model source code in Label and Note comments or in files in a single model documentation folder, e.g. `RiskPaths/doc` for the `RiskPaths` model. 
+Each model documentation file has a name and extension which determine its language and role when model documentation is built, for example:
+
+* `NOTE.SymbolName.EN.md` Markdown file documenting the model symbol `SymbolName` in English.
+* `NOTE.SymbolName.FR.md` Markdown file documenting the model symbol `SymbolName` in French.
+* `LABEL.SymbolName.EN.txt` Text file containing the label of the model symbol `SymbolName` in English.
+* `LABEL.SymbolName.FR.txt` Text file containing the label of the model symbol `SymbolName` in French.
+* `Home.EN.md` Markdown file containing the Home topic of the Authored Model Documentation in English.
+* `Home.FR.md` Markdown file containing the Home topic of the Authored Model Documentation in French.
+* `TopicName.EN.md` Markdown file containing the autonomous authored topic `TopicName` in English.
+* `TopicName.FR.md` Markdown file containing the autonomous authored topic `TopicName` in English.
+* `*.pdf` Auxiliary downloadable PDF documentation file
+
+See [Model Documentation](Model-Documentation) for more about model documentation.
 
 [[back to topic contents]](#topic-contents)
 
@@ -227,20 +250,17 @@ parameters
  Tools > Options > Text Editor > C/C++ > View  
  and modify the settings in 'Inactive Code' as desired.
   
- C++ code in model code files will not be considered valid by a C++ compiler or IDE if a required master header file is missing.  That's because C++ requires that a symbol be declared before being used in code.  That requirement can be met by including the master header file at the top of the model code file, as follows:
+C++ code in model code files will not be considered valid by a C++ compiler or IDE if a required master header file is missing.
+That's because C++ requires that a symbol be declared before being used in code.
+That requirement can be met by including the optional include file
+`omc/optional_IDE_helper.h`
+at the top of the model code file, as follows:
 
 ```cpp
-#include "omc/omSimulation.h" // For C++ compiler or IDE
+#include "omc/optional_IDE_helper.h" // help an IDE editor recognize model symbols
 ```
 
-*Modgen-specific*: In cross-compatible models one may want to disable this `#include` when compiling in the Modgen environment, to avoid passing erroneous declarations to the IDE in the Modgen project and getting spurious error messages referring to OpenM++ constructs.  Here's how:
-
-```cpp
-#if defined(OPENM)
-#include "omc/omSimulation.h" // For C++ compiler or IDE
-#endif
-```
-This works because the manifest constant `OPENM` is always defined in the OpenM++ build environment, and is not defined in the Modgen build environment.
+*Modgen-specific*: The optional helper include file `omc/optional_IDE_helper.h` is x-compatible and will not interfere with a Modgen build.
 
 [[back to topic contents]](#topic-contents)
 

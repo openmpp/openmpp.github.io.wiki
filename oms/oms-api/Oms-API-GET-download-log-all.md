@@ -43,12 +43,12 @@ As result `oms` service does create:
 
 **Method:**
 ```
-GET /api/download/log/all
+GET /api/download/log-all
 ```
 
 **Call example from browser:**
 ```
-http://localhost:4040/api/download/log/all
+http://localhost:4040/api/download/log-all
 ```
 
 **Return example:**

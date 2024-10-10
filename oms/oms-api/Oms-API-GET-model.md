@@ -3,6 +3,7 @@ Get model definition: language-neutral part of model metadata.
 **Methods:**
 ```
 GET /api/model/:model
+GET /api/model/:model/pack
 ```
 
 **Arguments:**
@@ -15,6 +16,55 @@ Model can be identified by digest or by model name. It is recommended to use dig
 ```
 http://localhost:4040/api/model/modelOne
 http://localhost:4040/api/model/649f17f26d67c37b78dde94f79772445
+http://localhost:4040/api/model/RiskPaths/pack
+```
+
+The `/pack/` version of the method produce more compact output results.
+For example range types are retrurned as `[min, max]` enum id's only:
+```
+  {
+      "ModelId": 101,
+      "TypeId": 103,
+      "TypeHid": 101,
+      "Name": "LIFE",
+      "Digest": "90bc3191bed66b07d1c7b9f88c42584c",
+      "DicId": 3,
+      "TotalEnumId": 101,
+      "IsRange": true,
+      "MinEnumId": 0,
+      "MaxEnumId": 100,
+      "Enum": null
+  },
+```
+And a regular method (without `/pack/`) return a full list of enum type values:
+```
+  {
+      "ModelId": 101,
+      "TypeId": 103,
+      "TypeHid": 101,
+      "Name": "LIFE",
+      "Digest": "90bc3191bed66b07d1c7b9f88c42584c",
+      "DicId": 3,
+      "TotalEnumId": 101,
+      "IsRange": true,
+      "MinEnumId": 0,
+      "MaxEnumId": 100,
+      "Enum": [{
+          "ModelId": 101,
+          "TypeId": 103,
+          "EnumId": 0,
+          "Name": "0"
+        },
+    ................
+    ................
+        {
+          "ModelId": 101,
+          "TypeId": 103,
+          "EnumId": 100,
+          "Name": "100"
+        }
+      ]
+  }
 ```
 
 **Return example:**

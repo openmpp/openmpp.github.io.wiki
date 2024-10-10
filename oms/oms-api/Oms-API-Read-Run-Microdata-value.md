@@ -120,11 +120,6 @@ JSON body:
 
 Result:
 ```
-< HTTP/1.1 200 OK
-< Content-Type: application/json
-< Date: Fri, 13 Jan 2023 22:25:27 GMT
-< Content-Length: 1299
-<
 {
     "Page": [{
             "Key": 8,
@@ -165,12 +160,18 @@ Result:
 
 **Example 2:**
 
+There are five filters applied to `Person` microdata rows:
+- attribute `AgeGroup IN ["20-30", "40+"]`
+- AND attribute `Sex = ["F"]`
+- AND attribute `Pension > 44000`
+- AND attribute `Pension < 77000`
+
 JSON body:
 ```
 {
   "Name": "Person",
-  "Offset": 0,
-  "Size": 3,
+  "Offset": 16,
+  "Size": 8,
   "Filter": [{
       "Name": "AgeGroup",
       "Op": "IN",
@@ -179,6 +180,18 @@ JSON body:
       "Name": "Sex",
       "Op": "=",
       "Values": ["F"]
+    }, {
+      "Name": "IsOldAge",
+      "Op": "!=",
+      "Values": ["false"]
+    }, {
+      "Name": "Pension",
+      "Op": ">",
+      "Values": ["44000"]
+    }, {
+      "Name": "Pension",
+      "Op": "<",
+      "Values": ["77000"]
     }
   ],
   "OrderBy": [{
@@ -193,112 +206,262 @@ JSON body:
 
 Result:
 ```
-< HTTP/1.1 200 OK
-< Content-Type: application/json
-< Date: Fri, 13 Jan 2023 22:49:06 GMT
-< Content-Length: 1000
-<
 {
-    "Page": [{
-            "Key": 844424930131977,
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "83"
-                }, {
-                    "IsNull": false,
-                    "Value": "40+"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": "23000"
-                }, {
-                    "IsNull": false,
-                    "Value": "0"
-                }, {
-                    "IsNull": false,
-                    "Value": "L"
-                }, {
-                    "IsNull": false,
-                    "Value": "Part"
-                }, {
-                    "IsNull": false,
-                    "Value": "true"
-                }, {
-                    "IsNull": false,
-                    "Value": "23000"
-                }
-            ]
+  "Page": [{
+      "Key": 2056,
+      "Attr": [{
+          "IsNull": false,
+          "Value": 97
         }, {
-            "Key": 562949953421322,
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "83"
-                }, {
-                    "IsNull": false,
-                    "Value": "40+"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": "23000"
-                }, {
-                    "IsNull": false,
-                    "Value": "0"
-                }, {
-                    "IsNull": false,
-                    "Value": "L"
-                }, {
-                    "IsNull": false,
-                    "Value": "Part"
-                }, {
-                    "IsNull": false,
-                    "Value": "true"
-                }, {
-                    "IsNull": false,
-                    "Value": "23000"
-                }
-            ]
+          "IsNull": false,
+          "Value": "40+"
         }, {
-            "Key": 281474976710667,
-            "Attr": [{
-                    "IsNull": false,
-                    "Value": "83"
-                }, {
-                    "IsNull": false,
-                    "Value": "40+"
-                }, {
-                    "IsNull": false,
-                    "Value": "F"
-                }, {
-                    "IsNull": false,
-                    "Value": "23000"
-                }, {
-                    "IsNull": false,
-                    "Value": "0"
-                }, {
-                    "IsNull": false,
-                    "Value": "L"
-                }, {
-                    "IsNull": false,
-                    "Value": "Part"
-                }, {
-                    "IsNull": false,
-                    "Value": "true"
-                }, {
-                    "IsNull": false,
-                    "Value": "23000"
-                }
-            ]
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 46290.3
+        }, {
+          "IsNull": false,
+          "Value": 0
+        }, {
+          "IsNull": false,
+          "Value": "L"
+        }, {
+          "IsNull": false,
+          "Value": "Part"
+        }, {
+          "IsNull": false,
+          "Value": true
+        }, {
+          "IsNull": false,
+          "Value": 44086
         }
-    ],
-    "Layout": {
-        "Offset": 0,
-        "Size": 3,
-        "IsFullPage":false,
-        "IsLastPage": false
+      ]
+    }, {
+      "Key": 281474976712711,
+      "Attr": [{
+          "IsNull": false,
+          "Value": 97
+        }, {
+          "IsNull": false,
+          "Value": "40+"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 46290.3
+        }, {
+          "IsNull": false,
+          "Value": 0
+        }, {
+          "IsNull": false,
+          "Value": "L"
+        }, {
+          "IsNull": false,
+          "Value": "Part"
+        }, {
+          "IsNull": false,
+          "Value": true
+        }, {
+          "IsNull": false,
+          "Value": 44086
+        }
+      ]
+    }, {
+      "Key": 562949953423366,
+      "Attr": [{
+          "IsNull": false,
+          "Value": 97
+        }, {
+          "IsNull": false,
+          "Value": "40+"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 46290.3
+        }, {
+          "IsNull": false,
+          "Value": 0
+        }, {
+          "IsNull": false,
+          "Value": "L"
+        }, {
+          "IsNull": false,
+          "Value": "Part"
+        }, {
+          "IsNull": false,
+          "Value": true
+        }, {
+          "IsNull": false,
+          "Value": 44086
+        }
+      ]
+    }, {
+      "Key": 844424930134021,
+      "Attr": [{
+          "IsNull": false,
+          "Value": 97
+        }, {
+          "IsNull": false,
+          "Value": "40+"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 46290.3
+        }, {
+          "IsNull": false,
+          "Value": 0
+        }, {
+          "IsNull": false,
+          "Value": "L"
+        }, {
+          "IsNull": false,
+          "Value": "Part"
+        }, {
+          "IsNull": false,
+          "Value": true
+        }, {
+          "IsNull": false,
+          "Value": 44086
+        }
+      ]
+    }, {
+      "Key": 6146,
+      "Attr": [{
+          "IsNull": false,
+          "Value": 87
+        }, {
+          "IsNull": false,
+          "Value": "40+"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 46296.6
+        }, {
+          "IsNull": false,
+          "Value": 0
+        }, {
+          "IsNull": false,
+          "Value": "L"
+        }, {
+          "IsNull": false,
+          "Value": "Part"
+        }, {
+          "IsNull": false,
+          "Value": true
+        }, {
+          "IsNull": false,
+          "Value": 44092
+        }
+      ]
+    }, {
+      "Key": 281474976716801,
+      "Attr": [{
+          "IsNull": false,
+          "Value": 87
+        }, {
+          "IsNull": false,
+          "Value": "40+"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 46296.6
+        }, {
+          "IsNull": false,
+          "Value": 0
+        }, {
+          "IsNull": false,
+          "Value": "L"
+        }, {
+          "IsNull": false,
+          "Value": "Part"
+        }, {
+          "IsNull": false,
+          "Value": true
+        }, {
+          "IsNull": false,
+          "Value": 44092
+        }
+      ]
+    }, {
+      "Key": 562949953427456,
+      "Attr": [{
+          "IsNull": false,
+          "Value": 87
+        }, {
+          "IsNull": false,
+          "Value": "40+"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 46296.6
+        }, {
+          "IsNull": false,
+          "Value": 0
+        }, {
+          "IsNull": false,
+          "Value": "L"
+        }, {
+          "IsNull": false,
+          "Value": "Part"
+        }, {
+          "IsNull": false,
+          "Value": true
+        }, {
+          "IsNull": false,
+          "Value": 44092
+        }
+      ]
+    }, {
+      "Key": 844424930138111,
+      "Attr": [{
+          "IsNull": false,
+          "Value": 87
+        }, {
+          "IsNull": false,
+          "Value": "40+"
+        }, {
+          "IsNull": false,
+          "Value": "F"
+        }, {
+          "IsNull": false,
+          "Value": 46296.6
+        }, {
+          "IsNull": false,
+          "Value": 0
+        }, {
+          "IsNull": false,
+          "Value": "L"
+        }, {
+          "IsNull": false,
+          "Value": "Part"
+        }, {
+          "IsNull": false,
+          "Value": true
+        }, {
+          "IsNull": false,
+          "Value": 44092
+        }
+      ]
     }
+  ],
+  "Layout": {
+    "Offset": 16,
+    "Size": 8,
+    "IsLastPage": false,
+    "IsFullPage": false
+  }
 }
 ```

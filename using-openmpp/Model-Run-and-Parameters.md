@@ -7,7 +7,7 @@ Model run (execution of the model) consists of the following steps:
 * reading model input parameters
 * simulation of sub-values
 * writing output sub-values to output tables in database
-* aggregating sub-values using [Output Expressios](Model-Output-Expressions)
+* aggregating sub-values using [Output Expressions](Model-Output-Expressions)
 
 Results of model run stored in database within unique integer "run_id" and include all model parameters, options and output result tables.
 **You always can find full set of model input and output by run id.**
@@ -42,7 +42,7 @@ Parameters sub-values are not required, it is a user choice to run the model and
 For example, if user wants to describe statistical uncertanty of parameter `SalaryByYearByProvince`
 then csv file with 16 sub-values can be supplied to run the model:
 ```
-model.exe -OpenM.SubValues16 SubFrom.SalaryByYearByProvince csv -OpenM.ParamDir C:\MyCsv\
+model.exe -OpenM.SubValues 16 SubFrom.SalaryByYearByProvince csv -OpenM.ParamDir C:\MyCsv\
 ```
 
 **Note:** To simplify diagram below we do omit sub-values from the picture.
@@ -56,7 +56,7 @@ Model search for input parameter values in following order:
 * use parameter value specified as command line argument
 * use parameter value specified inside of ini-file `[Parameter]` section
 * use parameter value from profile_option table
-* read parameter.csv file from "OpenM.ParamDir" directory
+* read parameter.csv or .tsv file from "OpenM.ParamDir" directory
 * import parameter value from other model parameter or other model output table
 * use parameter value set of input parameters in database: workset
 * use same value as in previous model run: values from "base" run
@@ -96,7 +96,7 @@ It is convenient to select all unchanged parameters from previous model run ("ba
 In order to do that user can:
 * specify "base" model run to re-use parameters values
 * create input set of parameters as "based on previous model run" and include only updated parameters in that input set
-Model will use parameters values from command line, csv files, etc. (as described above) and:
+Model will use parameters values from command line, .csv or .tsv files, etc. (as described above) and:
 * if input set (workset) specified then select all parameters which do exist in that workset
 * if "base" model run specified then select the rest parameters values from that previous model run
 * if there is no "base" run then select model parameters from model default workset
@@ -189,16 +189,15 @@ profile_name  option_key             option_value
 MyProfile     Parameter.RandomSeed   4095
 ```
 
-### How model finds input parameters: Csv file
+### How model finds input parameters: Csv or Tsv file
 
-It is also possible to supply some (or even all) model parameters as csv-file(s). For example:
+It is also possible to supply some (or even all) model parameters as csv or tsv file(s). For example:
 ```
 model.exe -OpenM.ParamDir C:\my_csv
 ```
 
-If directory `C:\my_csv\` exist and contains `parameterName.csv` file model will use it parameter values.
-Parameter directory can be specified as command-line argument or as ini-file entry (it is not recommended to use `profile_option`
-table for `OpenM.ParamDir` option).
+If directory `C:\my_csv\` exist and contains `ParameterName.csv` or `ParameterName.tsv` file model will use it parameter values.
+Parameter directory can be specified as command-line argument or as ini-file entry.
 
 On picture above model run as:
 ```
@@ -217,22 +216,36 @@ sub_id,dim0,param_value
 ```
 
 Together with csv files you can also supply parameter value note file(s) to describe scenario data values in each model language.
-Parameter value note files must be located in the same csv directory are named as: `parameterName.LANG-CODE.md`.
+Parameter value note files must be located in the same csv directory are named as: `ParameterName.LANG-CODE.md`.
 For example, `C:\my_csv\Sex.EN.md` is an English notes for `Sex` parameter values:
 ```
 Sex parameter values in this scenario contain indicators of increased gender-specific hazards.
 ```
 
-It is also possible to have enum id's in csv files instead of codes, for example `C:\my_csv\Sex.csv` can be:
+It is also possible to use TSV (tab separated values) files instead of CSV files, for example Sex.tsv parameter values:
+```
+sub_id	dim0	param_value
+0	F	true
+0	M	false
+```
+
+Or even have enum id's in CSV or TSV files instead of codes, for example `C:\my_csv\Sex.id.csv` can be:
 ```
 sub_id,dim0,param_value
 0,     0,   true
 0,     1,   false
 ```
-To use such csv files you need to run the model with `OpenM.IdCsv true` argument:
+Model will automatically detect file format by extension:
+- ParameterName.csv: CSV file with enum codes in dimension columns
+- ParameterName.tsv: TSV file with enum codes in dimension columns
+- ParameterName.id.csv: CSV file with enum id's in dimension columns
+- ParameterName.id.tsv: TSV file with enum id's in dimension columns
+
+You can use `OpenM.IdCsv true` model run option if your CSV or TSV files do not have .id.csv extension:
 ```
 model.exe -OpenM.SetId 20 OpenM.IdCsv true
 ```
+In that case model will assume parameter.csv file contains enum id's instead of enum codes.
 
 Format of parameter.csv is based on RFC 4180 with some simplification:
 * space-only lines silently ignored
@@ -244,7 +257,8 @@ If parameter is boolean then following values expected (not case sensitive):
 * "true" or "t" or "1"
 * "false" or "f" or "0"
 
-**Important:** Header line must include all dimension names, in ascending order, without spaces, e.g.: `sub_id,dim0,dim1,dim2,dim3,param_value`.
+**Important:** Header line must include all dimension names, in ascending order, without spaces, e.g.: `sub_id,dim0,dim1,param_value`,
+or, in case of TSV file: `sub_id 	dim0	dim1	param_value` header fields should be separated by TAB.
 
 Parameter.csv file must contain all values, e.g. if parameter has 123456 values then csv must have all 123456 lines + header.
 Sorting order of lines are not important.

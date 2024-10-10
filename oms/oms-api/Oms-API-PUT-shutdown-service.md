@@ -7,19 +7,19 @@ It is expected to close connection and does not return any response, as result c
 
 **Method:**
 ```
-PUT /api/admin/shutdown
+PUT /shutdown
 ```
 
 **Example:**
 ```
-curl -v -X PUT http://localhost:4040/api/admin/shutdown
+curl -v -X PUT http://localhost:4040/shutdown
 
 *   Trying ::1...
 * TCP_NODELAY set
 *   Trying 127.0.0.1...
 * TCP_NODELAY set
 * Connected to localhost (127.0.0.1) port 4040 (#0)
-> PUT /api/admin/shutdown HTTP/1.1
+> PUT /shutdown HTTP/1.1
 > Host: localhost:4040
 > User-Agent: curl/7.55.1
 > Accept: */*

@@ -157,24 +157,6 @@ curl -v http://localhost:4040/api/model/modelOne/task/taskOne/text/lang=fr_CA
 Modelling task consists of multiple input data sets (a.k.a. worksets or scenarios in Modgen).
 Task can be used to run the model in batch mode.
 
-#### :profile - set of key-value options
-
-Method examples:
-```
-GET /api/model/:model/profile/:profile
-POST /api/model/:model/profile/:profile/key/:key/value/:value
-```
-
-Call examples:
-```
-http://localhost:4040/api/model/modelOne/profile/modelOne
-curl -v -X POST http://localhost:4040/api/model/modelOne/profile/m1/key/Parameter.StartingSeed/value/4095
-```
-
-Profile is a set of key-value options and it used to run the model.
-Each profile uniquely identified by profile name.
-Each profile can include multiple key-value options.
-
 ### Results of web-service methods
 
 #### Run status
@@ -220,9 +202,8 @@ oms -l localhost:4044 -oms.LogRequest -OpenM.LogToConsole false -OpenM.LogToFile
 * typical settings for model user in cloud:
   * allow user home directory with downloads and uploads
   * use model run jobs to manage back-end computational servers resources
-  * enable automatic user data cleanup: archive old model runs and input scenarios into text files and remove it from database
 ```bash
-oms -l localhost:4044 -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.JobDir job -oms.ArchiveDays 60
+oms -l localhost:4044 -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.JobDir job
 ```
 It is recommended to use `oms.ini` file to avoid long command lines, especially for cloud environment where you may want to combine log options and user options from two examples above.
 
@@ -238,6 +219,7 @@ OM_CFG_LOGOUT_URL=/login?logout=true
 OM_CFG_DEFAULT_RUN_TMPL=run.Win32.Debug.template.txt
 OM_CFG_INI_ALLOW=true
 OM_CFG_INI_ANY_KEY=true
+OM_CFG_TYPE_MAX_LEN=366
 ```
 OpenM++ UI is using above variables as follow:
 * `OM_CFG_LOGIN_URL` : display user login button linked to the URL
@@ -245,6 +227,7 @@ OpenM++ UI is using above variables as follow:
 * `OM_CFG_DEFAULT_RUN_TMPL` : use this template to run the model, e.g.: to debug from IDE
 * `OM_CFG_INI_ALLOW` : allow user to run the model with ini-file, e.g.: `RiskPaths.ini`
 * `OM_CFG_INI_ANY_KEY` : allow to use model development options from ini-file
+* `OM_CFG_TYPE_MAX_LEN` : type size limit, if dimension type exceed this size then UI would not show parameter or output table with that dimension
 
 *Note: Model ini-files and model development options described at: [Model Run Options and ini file](Model-Run-Options-and-ini-file.md).*
 
@@ -259,10 +242,12 @@ Following options supported by oms:
 -oms.ApiOnly:        if true then API only web-service, no web UI
 -oms.RootDir:        oms root directory, default: current directory
 -oms.ModelDir:       models directory, if relative then must be relative to oms root directory, default: models/bin
--oms.ModelLogDir:    models log directory, if relative then must be relative to oms root directory: default: "models/log
+-oms.ModelLogDir:    models log directory, if relative then must be relative to oms root directory: default: models/log
+-oms.ModelDocDir:    models documentation directory, if relative then must be relative to oms root directory: default: models/doc
 -oms.HomeDir:        user personal home directory, if relative then must be relative to oms root directory
 -oms.AllowDownload:  if true then allow download from user home/io/download directory
 -oms.AllowUpload:    if true then allow upload to user home/io/upload directory
+-oms.FilesDir:       user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
 -oms.AllowMicrodata: if true then allow model run microdata
 -oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
 -oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
@@ -272,9 +257,9 @@ Following options supported by oms:
 -oms.Languages:      comma-separated list of supported languages, default: en
 -oms.CodePage:       code page to convert source file into utf-8, e.g.: windows-1252
 -oms.DoubleFormat:   format to convert float or double value to string, default: %.15g
--oms.ArchiveDays:    if > 0 then number of days to keep model runs, input sets, downloads moving it into archive directory, default: 0
--oms.ArchiveDir:     archive directory, if relative then must be relative to oms root directory, default: home/io/download
--oms.Admin           if true then allow global administrative routes: /admin-all/
+-oms.AdminAll        if true then allow global administrative routes: /admin-all/
+-oms.NoAdmin         if true then disable local administrative routes: /admin/
+-oms.NoShutdown      if true then disable shutdown route: /shutdown/
 
 -OpenM.LogToConsole:     if true then log to standard output (default true)
 -v:                      if true then log to standard output (short of OpenM.LogToConsole)
@@ -319,9 +304,11 @@ Following options supported by oms:
 ; RootDir        =                # oms "root" directory, expected to have log subfolder
 ; ModelDir       = models/bin     # models executable and model.sqlite directory, if relative then must be relative to oms root directory
 ; ModelLogDir    = models/log     # models log directory, if relative then must be relative to oms root directory
+; ModelDocDir    = models/doc     # models documentation directory, default: models/doc, if relative then must be relative to oms root directory
 ; HomeDir        = models/home    # user personal home directory, if relative then must be relative to oms root directory
 ; AllowDownload  = false          # if true then allow download from user home sub-directory: home/io/download
 ; AllowUpload    = false          # if true then allow upload to user home sub-directory: home/io/upload
+; FilesDir       =                # user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
 ; AllowMicrodata = false          # if true then allow model run microdata
 ; UrlSaveTo      =                # file path to save oms URL, if relative then must be relative to oms root directory
 ; LogRequest     = false          # if true then log HTTP requests
@@ -330,12 +317,12 @@ Following options supported by oms:
 ; EtcDir         = etc            # configuration files directory, if relative then must be relative to oms root directory
 ; JobDir         =                # jobs control directory, if empty then jobs control disabled
 ; Name           =                # instance name, used for job control
-; ArchiveDays    = 0              # if > 0 then number of days to keep model runs, input sets, downloads moving it into archive directory
-; ArchiveDir     =                # archive directory, if relative then must be relative to oms root directory
 ; Languages      = en             # comma-separated list of supported languages
 ; CodePage       =                # code page to convert source file into utf-8, e.g.: windows-1252
 ; DoubleFormat   = %.15g          # format to convert float or double value to string, e.g. %.15g
-; Admin          = false          # if true then allow global administrative routes: /admin-all/
+; AdminAll       = false          # if true then allow global administrative routes: /admin-all/
+; NoAdmin        = false          # if true then disable local administrative routes: /admin/
+; NoShutdown     = false          # if true then disable shutdown route: /shutdown/
 
 [OpenM]
 ;
@@ -364,41 +351,6 @@ Following options supported by oms:
 ;   = false if "stamped" log file enabled
 ;   = true  if log file enabled and "stamped" log file disabled
 
-;#
-; ArchiveKeepRun, ArchiveKeepSet options:
-;   - allow to exclude some model runs or input sets (scenarios) from archiving.
-;   - those options can be specified only through ini-file, not as command line arguments of oms.exe
-
-; ArchiveKeepRun option(s) allow to keep model run(s) in database and prevent it from being archived.
-; First (base) model run never archived.
-;
-; Model can be specified by name or by unique model digest
-;   if model name used and there are multiple models with the same name then result undefined
-; Model run can be specified by name, run stamp or unique run digest
-;   if run specified by name or run stamp and there multiple runs with the same name (or stam) then result is undefined
-; KEEP-ALL-RUNS means keep all model runs, do not archive
-;
-; For each model you can specify multiple runs to keep as a list of comma-separated names or run stamps or digests
-; Use "double" or 'single' quotes if run name or run stamp contains , comma inside
-;
-[ArchiveKeepRun]
-; NewCaseBased = KEEP-ALL-RUNS   # keep all model runs of NewCaseBased model
-;
-; RiskPaths = Microdata in CSV, "Microdata to database"   # RiskPaths model, do not archive runs: "Microdata in CSV" and "Microdata to database"
-; 6ea6d7fe44b76493c5d13ae6d01bdd35 = ecfbf3f5268dfcf7e346ac7586e8bfff, 9317b0f9e8eecca559298c968a634692   # same as above, using digests
-
-; ArchiveKeepSet option(s) allow to keep input set(s) in database and prevent it from being archived.
-; First input set (a.k.a Default scenario) never archived.
-;
-; Input set must be specified by name, see above section [ArchiveKeepRun] for more details.
-; KEEP-ALL-SETS means keep all model input sets (scenarios), do not archive
-;
-[ArchiveKeepSet]
-; NewCaseBased  KEEP-ALL-SETS   # keep all input set (scenarios) of NewCaseBased model
-;
-; RiskPaths = More cases, 'Ontario, Quebec, Alberta'   # RiskPaths model, do not archive scenarios: "More cases" and "Ontario, Quebec, Alberta"
-; 6ea6d7fe44b76493c5d13ae6d01bdd35 = Microdata in CSV, "Microdata to database"   # same as above, using model digest
-
 ```
 
 ### Oms directory structure: user home and jobs directories
@@ -412,6 +364,7 @@ Following directory structure expected by default:
     models/
           bin/  -> default model.exe and model.sqlite directory
           log/  -> default directory for models run log files
+          doc/  -> models documentation directory
 ```
 
 If you don't don't want web-UI or don't have `html` directory then start oms as:
@@ -421,7 +374,7 @@ oms -oms.ApiOnly
 
 You can explicitly specify oms log files location, models and models log directory, e.g.:
 ```bash
-oms -oms.ModelDir /my-models -oms.ModelLogDir /my-models-log
+oms -oms.ModelDir /my-models -oms.ModelLogDir /my-models-log -oms.ModelDocDir /my-models/doc2
 ```
 
 If you want to use log file and no console messages:
@@ -438,10 +391,12 @@ oms -OpenM.LogUseDailyStamp -OpenM.LogFilePath log/oms.log
 
 #### User home directory
 
-You can enable user home directory to store home directory for user personal settings, downloads of model model run results or upload input scenarios:
+You can enable user home directory to store home directory for user personal settings, model ini-files, downloads of model model run results or upload input scenarios:
 ```
+oms -oms.HomeDir models/home -oms.AllowDownload
 oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload
 ```
+**Important:** Please keep in mind, if you allow users to download or upload files on your server then it may create a security risk.
 
 Above command assume directory structure with `home`, `download` and `upload` sub-folders of `models`:
 ```
@@ -452,9 +407,10 @@ Above command assume directory structure with `home`, `download` and `upload` su
     models/
           bin/  -> default model.exe and model.sqlite directory
           log/  -> default directory for models run log files
+          doc/  -> models documentation directory
           home/ -> user personal home directory
-	          io/download  -> user directory for download files
-            io/upload    -> user directory to upload files
+              io/download  -> user directory for download files
+              io/upload    -> user directory to upload files
 ```
 *Note: openM++ `dbcopy` utility is required for download and upload, it must be located in the same directory where `oms` executable is.*
 
@@ -470,20 +426,24 @@ Following directory structure expected:
 ./        -> oms "root" directory, by default it is current directory
     html/    -> web-UI directory with HTML, js, css, images...
     etc/     -> config files directory, contain template(s) to run models
+          disk.ini  -> (optional) disk usage control settings to set storage quotas
     log/     -> recommended log files directory
     models/
           bin/  -> default model.exe and model.sqlite directory
           log/  -> default directory for models run log files
-	        home/ -> user personal home directory
-	            io/download  -> user directory for download files
+          doc/  -> models documentation directory
+          home/ -> user personal home directory
+              io/download  -> user directory for download files
               io/upload    -> user directory to upload files
     job/  -> model run jobs control directory
-          job.ini   -> (optional) job control settings
+          job.ini   -> (optional) job control settings to restrict storage size
           active/   -> active model run state files
           history/  -> model run history files
+          past/     -> (optional) shadow copy of history folder, invisible to the end user
           queue/    -> model run queue files
           state/    -> jobs state and computational servers state files
-               jobs.queue.paused  -> if such file exists then jobs queue is paused
+               jobs.queue.paused      -> if such file exists then jobs queue is paused
+               jobs.queue.all.paused  -> if such file exists then all jobs in all queues are paused
 ```
 
 Please visit following page to find out how to use [oms in cloud and manage model runs queue](Oms-in-cloud).

@@ -7,8 +7,8 @@ This topic describes ways a model can specify the size of the simulation populat
 
 #### Topic contents
 * [Introduction](#introduction)
-* [Population size and scaling for a case-based model](#population-size-and-scaling-for-a-case-based model)
-* [Population size and scaling for a time-based model](#population-size-and-scaling-for-a-time-based model)
+* [Population size and scaling - case-based model](#population-size-and-scaling---case-based) 
+* [Population size and scaling - time-based model](#population-size-and-scaling---time-based) 
 
 ### Introduction
 
@@ -16,11 +16,11 @@ The following concepts are used in this topic.
 
 Term                           | Explanation
 ------------------------------ | ----------
-run                            | An execution of a model.  A run can consist of one or more independent members/replicates.
+run                            | An execution of a model.  A run can consist of one or more independent subs/members/replicates.
 member/replicate/sub/subsample | Synonyms denoting each of the independent simulations which together constitute a run.
 case                           | An independent, isolated entity or small collection of related entities such as a family or clan.
-case-based model               | A model which simulates, in each replicate, a population of independent, non-interacting cases.
-time-based model               | A model which simulates, in each replicate, a population of interacting entities.
+case-based model               | A model which simulates, in each sub/replicate, a population of independent, non-interacting cases.
+time-based model               | A model which simulates, in each sub/replicate, a population of interacting entities.
 simulation population          | The population of entities in a model simulation.
 real population                | The real-world population represented by a simulation population.
 `use` module                   | A code module supplied with OpenM++ which implements underlying functionality for a model.
@@ -31,9 +31,13 @@ To support different model frameworks OpenM++ includes a library of source code 
 
 [[back to topic contents]](#topic-contents)
 
-### Population size and scaling for a case-based model
+### Population size and scaling - case-based
 
-Population size and scaling is specified for a case-based model by selecting a pair of modules from the `use` library, one which determines population size and one which determines population scaling.  For example, the following code fragment from the `ompp_framework.ompp` module for a model specifies that population size is given for the entire run (rather than for each replicate of the run), and that the results are not scaled.
+Population size and scaling is specified for a case-based model by selecting a pair of modules from the `use` library,
+one which determines population size and one which determines population scaling.
+For example, the following code fragment from the `ompp_framework.ompp` module for a model specifies
+that population size is given for the entire run (rather than for each replicate of the run),
+and that the results are not scaled to a real population.
 
 ```cpp
 use "case_based/case_based_cases_per_run_exogenous.ompp";
@@ -53,14 +57,15 @@ The following table shows the available choices to specify population scaling fo
 
 `use` module      | Description
 ----------------- | ----------
-`case_based/case_based_scaling_exogenous.ompp` | The simulated population in each member/replicate is scaled to represent the real-world population given by the input parameter `SimulatedPopulation`, which is declared in this module.
-`case_based/case_based_scaling_endogenous.ompp` |  The simulated population in each member/replicate is scaled to represent a real-world population provided by model code by a call to the global function SetPopulation().
-`case_based/case_based_scaling_none.ompp` | The simulated population in each member is scaled to the number of cases in the run.  For a run with a single member, this is equivalent to no population scaling.  For a run with more than one member, each member is scaled up by the number of members in the run.
+`case_based/case_based_scaling_exogenous.ompp` | The simulated population in each sub/member/replicate is scaled to represent the real-world population given by the input parameter `SimulatedPopulation`, which is declared in this module.  Incorporates weights if model uses [weighted tabulation](weighted-tabulation).
+`case_based/case_based_scaling_endogenous.ompp` |  The simulated population in each sub/member/replicate is scaled to represent a real-world population provided by model code by a call to the global function SetPopulation().  Incorporates weights if model uses [weighted tabulation](weighted-tabulation).
+`case_based/case_based_scaling_none.ompp` | The simulated population in each sub/member/replicate is scaled to the number of cases in the run.  For a run with a single member, this is equivalent to no population scaling.  For a run with more than one member, each member is scaled up by the number of members in the run.
 `case_based/case_based_scaling_endogenous_or_none.ompp` | Acts like `case_based_scaling_endogenous` if the parameter `DisablePopulationScaling` is `false`, or like `case_based_scaling_none` if `true`.
+`case_based/case_based_scaling_disable.ompp` | Disables population scaling. Each sub is scaled up by the number of subs, which causes overall (average) run results to become the sums of the original (unscaled) subs.
 
 [[back to topic contents]](#topic-contents)
 
-### Population size and scaling for a time-based model
+### Population size and scaling - time-based
 
 Population size and scaling is specified for a time-based model by selecting a module from the `use` library which determines both population size and scaling.  All such modules declare a parameter `StartingPopulationSize` which gices the size of the starting population.  The size of the starting population is the same for all members of a time-based model run.
 

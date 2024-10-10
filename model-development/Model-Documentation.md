@@ -1,275 +1,204 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Model Documentation**
 
-This topic describes how to incorporate documentation into model code,
-how model developers can use it in an IDE or as doxygen-generated HTML content,
-and how model users can access it.
+This is the main topic on model documentation.
 
 #### Related topics
-* [Model Code](model-code)
-* [Model Code - Hiding syntactic islands](model-code#hiding-syntactic-islands)
+* [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
+* [Generated Model Documentation](Generated-Model-Documentation): The Symbol Reference component of model documentation
+* [Model Languages](Model-Languages): The human languages supported by a model
+* [Model Symbols](Model-Symbols): Symbols in model code and in the user interface
+* [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
-* [Symbol documentation in model code](#symbol-documentation-in-model-code) How to provide human-language descriptive information in model code
-* [Model user documentation](#model-user-documentation) How model users can access model documentation
-* [Doxygen brief descriptions for model symbols](#doxygen-brief-descriptions-for-model-symbols) Generated content for model developers
-* [Model documentation produced by doxygen](#model-documentation-produced-by-doxygen) 
+* [Use cases](#use-cases) Use cases for model documentation: end users, model developers, content developers
+* [The two components of model documentation](#the-two-components-of-model-documentation) Autonomous authored and the generated Symbol Reference
+* [Building model documentation](#building-model-documentation) How to build (or not) model documentation and control its content
+* [Using model documentation](#using-model-documentation) UI access, stand-alone file, searching, printing
+* [Exploring internals using doxygen](#exploring-internals-using-doxygen) Going down the rabbit hole of OpenM++ internals
 
 ### Introduction and outline
 
-Model documentation has two different audiences: model developers and model users.
+For an immediate hands-on tour of model documentation, 
+build the `RiskPaths` model, open the model UI, and click on the 'book' icon.
+For a model or content developer perspective, 
+open the `RiskPaths` project and explore the contents of the `doc` sub-directory containing markdown content. 
+The example `RiskPaths` model documentation is configured for model and content developers.
 
-Model developers use model documentation to navigate and understand model code.
-They can access model documentation through an IDE like Visual Studio, through stand-alone developer documentation, or directly from the model source code.
+Model documentation has multiple audiences and multiple use-cases, 
+and a one-size-fits-all approach is unlikely to match all of these needs well. 
+The architecture of Model Documentation in OpenM++ is designed for flexibility and easy reconfiguration to meet one need or another, for the same model.
 
-Model users use model documentation to understand how the model works, and more specifically the meaning and proper use of a model's input parameters, output tables, and associated enumerations.
-They access model documentation through the model UI or through stand-alone user documentation.
-
-Model documentation has several possible sources:
-* Authored documents for developers
-* Authored documents for users
-* Symbol labels and notes in structured comments in model code
-* Symbol declarations and use in model code
-
-This topic focusses on the latter two of these sources.
-Examples use the `RiskPaths` model which is included in OpenM++ distributions.
-
-[[back to topic contents]](#topic-contents)
-
-### Symbol documentation in model code
-
-This subtopic describes how to specify human-readable documentation for model symbols in model code.
-It contains the following sections:
-
-* [The `languages` statement](#the-languages-statement) 
-* [Symbol labels](#symbol-labels) 
-* [Symbol notes](#symbol-notes) 
+This topic starts with a general exposition on the principal use cases for model documentation. 
+It then describes the two main components of model documentation 
+and how they are structured into topics.
+The next two subtopics describe how to build and use model documentation.
+A final stand-alone subtopic describes how `doxygen` can be used to explore model internals, 
+including components normally hidden from model developers.
 
 [[back to topic contents]](#topic-contents)
 
-#### The `languages` statement
+### Use cases
 
-Each human language supported by a model has an associated _language code_ given in the `languages` statement, for example
+Model documentation has several different audiences: 
+* [model users](#model-users)
+* [model developers](#model-developers) 
+* [content developers](#content-developers)
 
-```cpp
-languages
-{
-    EN, // English
-    FR  // Français
-};
-```
+#### Model users
 
-In this example, the model supports two languages with codes `EN` and `FR`.
-The first language listed in the `languages` statement is the _default language_ of the model, which in this example is `EN`.
+Model users need to understand the model in general, including its
+* substance
+* methods
+* intended uses
+* limitations 
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
-[[back to topic contents]](#topic-contents)  
+Users who run the model also need to understand the meaning and proper use of the 
+[model symbols](Model-Symbols) 
+exposed through the user interface, run downloads, or through external tools like R or Python.
+Those symbols consist of exposed  
+* input parameters
+* output tables
+* entity attributes in microdata
+* enumerations associated with exposed parameters, tables, and attributes.
 
-#### Symbol labels
+Typically, only a subset of model symbols are exposed to model users.
+Model users access model documentation through the model UI, 
+or perhaps through a stand-alone PDF or HTML 'User Edition' file built and provided by a model developer.
 
-A model symbol is declared in a syntactic island in model code.
-A model symbol can have a _label_ for each human language supported by the model.
-A symbol label can be provided where the symbol is declared, for example
+[[back to use cases]](#use-cases)  
+[[back to topic contents]](#topic-contents)
 
-```cpp
-actor Person 
-{
-    //EN Union counter
-    int unions = {0};	
-...
-```
+#### Model developers
 
-In this example, a label is provided for the symbol `unions` by a comment on the line immediately preceding thesymbol declaration.
-It can also be provided on the same line as the declaration in a trailing comment.
+Model developers need to understand all aspects of the model:
+* probe the model to understand or debug issues
+* understand internal relationships and dependencies among symbols and model code
+* develop new functionality coherent with existing code 
 
-A symbol label can also be provided in a `LABEL` comment in model code, for example
+Model developers access model documentation through the model UI, 
+or perhaps by directly opening a previously built HTML 'Developer Edition' file. 
+They may also access model documentation through an IDE when working with the model source code.
+Typically, model developers access all of the models symbols,
+including symbols not directly relevant to model users such as entity sets, functions, and model code modules,
+as well as parameters, tables, entity attributes, and enumerations not visible to users in the UI.
 
-```cpp
-//LABEL ( Person.unions, FR ) Compteur d’unions
-```
+[[back to use cases]](#use-cases)  
+[[back to topic contents]](#topic-contents)
 
-This example provides the label for the `unions` attribute in the `Person` entity for the human language `FR`.
+#### Content developers
 
-Sometimes a model code construct has no explicit name but can have a label.
-For example the table declaration
+Content developers use model documentation to review and author model documentation,
+focusing on
+* introducing the model to new users
+* presenting the subject matter of the model
+* reviewing the coherence and coverage of model documentation
 
-```cpp
-table Person T01_LifeExpectancy //EN Life Expectancy
-{
-    {
-        unit,           //EN Total simulated cases
-        duration(),     //EN Total duration
-        duration()/unit //EN Life expectancy decimals=3
-    }
-};
-``` 
+[[back to use cases]](#use-cases)  
+[[back to topic contents]](#topic-contents)
 
-specifies a label for each of the the three expressions in the table declaration.
+### The two components of model documentation
 
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
-[[back to topic contents]](#topic-contents)  
+Model documentation consists of two components which can work independently or synergistically: 
+1.	A configurable [Symbol Reference](generated-model-documentation) of generated cross-referenced content on parameters, tables, enumerations, etc., available in either a User Edition (default) or a Developer Edition.
+2.	Optional autonomous [authored model documentation](authored-model-documentation), organized as a collection of distinct topics, which can link to each other, to topics in the Symbol Reference, or to optional downloadable supporting files.
 
-#### Symbol notes
+Model documentation can consist of one of these two components, or both.
 
-A model symbol can have an associated descriptive _note_, which is given by a `NOTE` comment in model code.  For example
+Each component consists of a collection of topics,
+where each topic can be the target of a link from elsewhere in the model documentation.
 
-```cpp
-/*NOTE(Person.FirstPregEvent, EN)
-    The first pregnancy event. This is the main event of analysis and
-    censors all future union events.
-*/
-```
+A topic in the Symbol Reference is either a model symbol (the topic name / link target is the symbol name), 
+or one of several fixed topics used to navigate the Symbol Reference. 
+The main topic of the Symbol Reference contains some tombstone information about the model and a table of links to several navigation aid topics. 
+By default, the Symbol Reference is targeted to a model user, 
+so it documents only those symbols which are exposed in the model UI.
 
-provides a note in the human language `EN` for the event `FirstPregEvent` in the `Person` entity.
-
-The text of a note can contain formatting indicators which control how the text is rendered.
-The OpenM++ UI recognizes markdown formatting indicators in a note when it displays it in the UI.
-For an overview of basic markdown syntax with examples, please see 
-[Markdown Basic Syntax](https://www.markdownguide.org/basic-syntax/)
-
-Modgen formatting indicators in notes are described in the Modgen Developer’s Guide in section “Formatting of symbol notes” on page 217.
-By default, the OpenM++ compiler identifies and converts Modgen formatting indicators to equivalent markdown indicators when it encounters a note in model code.
-
-If a model uses markdown exclusively in notes, this conversion can be disabled using the following statement:
-
-```cpp
-options convert_modgen_note_syntax = off;
-```
-
-[[back to symbol documentation in model code]](#symbol-documentation-in-model-code)  
-[[back to topic contents]](#topic-contents)  
-
-### Model user documentation
-
-When a model is built, model labels and notes for visible symbols are published to the database, for all human language languages in the model.  Model symbols which are not visible when the model is run are not published.  This includes parameters and tables suppressed from the model at build time and associated classifications, ranges, and partitions not used by other visible symbols.  Information on attributes is published only if the model was built with microdata output enabled.
-
-Labels are used extensively in the OpenM++ UI.  Notes for parameters and tables are available in the UI by clicking the  information icon.  These notes are rendered using markdown indicators in the note.
-
-Label and note information for visible symbols can be accessed downstream using the `dbcopy` utility, or using `oms`.  This includes access to labels of enumerators of classifications and partitions.
+A topic in autonomous authored documentation is a `.md` markdown file in the model's `doc` sub-directory (the topic name / link target is the stem of the filename of the corresponding `.md` markdown file). 
+If present, the `Home` authored document becomes the main (first) topic of model documentation. 
+Other autonomous authored topics follow in lexicographic order by topic name (same order as filename).
 
 [[back to topic contents]](#topic-contents)
 
-### Doxygen brief descriptions for model symbols
+### Building model documentation
 
-This subtopic describes doxygen brief descriptions created by the OpenM++ compiler for model symbols.
-An IDE such as Visual Studio can use these doxygen labels to provide information on model symbols used in C++ model code directly from the code editor.
-Syntactic islands in model code should be hidden so that doxygen and the IDE can correctly parse the C++ portions of the model project, as described in [Model Code - Hiding syntactic islands](model-code#hiding-syntactic-islands).
+By default, model documentation is built and assembled as an intrinsic step in the model build. 
+Building model documentation for a large model can take a noticeable amount of time,
+so a model developer might want to turn it off to speed development cycles,
+and turn it back on from time to time to refresh the Developer Edition of the Symbol Reference for their own use,
+or to build a final User Edition version of model documentation for a model release.
 
-This subtopic contains the following sections:
+In Visual Studio, the Model project OpenM++ property page contains an option to turn building model documentation on or off:
 
-* [Background on doxygen](#background-on-doxygen) 
-* [RiskPaths example](#riskpaths-example) 
-* [Examples of doxygen brief descriptions](#examples-of-doxygen-brief-descriptions) 
+![Model property page in Visual Studio](./images/model_development/model_documentation_1_2023-12-13.png "Model property page in Visual Studio")
 
-[[back to topic contents]](#topic-contents)  
+In development environments using `make`, setting the `MODEL_DOC_DISABLE` variable will disable the model documentation build step.
 
-#### Background on doxygen
+The most recently built version of model documentation will continue to be available from the model UI,
+even after the model is rebuilt. 
+If model documentation is disabled in the build, 
+its content may not reflect the model code, 
+and it may differ from context-sensitive help displayed in the UI.
 
-Doxygen is a widely used tool which generates human-readable hyperlinked HTML documentation for a C++ project.
-Doxygen fully parses the project's C++ source code for symbols and symbol references, and will incorporate descriptive information provided in specially-structured comments in the C++ source code.
-Here's an example of a structured doxygen comment in the C++ source code of the OpenM++ compiler:
+[Symbol labels and notes](Symbol-Labels-and-Notes) 
+for symbols exposed to the user through the UI are always published,
+independent of build settings for model documentation. 
+The model UI uses those labels and notes to display up-to-date context-specific information on exposed parameters, tables, attributes, and for any enumerations used by those exposed symbols.
 
-```cpp
-class CodeBlock : public list<string>
-{
-public:
-...
-    /**
-     * Push block of code at the top of the list.
-     * No indentation applied (assuming zero indent at the top)
-     *
-     * @param   push_block The block of code to be inserted.
-     */
-    void push_header(const CodeBlock & push_block);
-...
-};
+Which of the two 
+[documentation components](#documentation-components) 
+are built and assembled into the final model documentation can be controlled using the following options in model code, e.g. in the model code module `code/ompp_options.ompp`:
+
+```code
+options authored_documentation = on;
+options generated_documentation = on;
 ```
 
-In this example the comment block starting with `/**` tells doxygen to parse the comment block for structured descriptive text about the C++ symbol whose declaration or definition follows in the code.
-Doxygen takes the first line of the comment block as a brief description of the symbol `push_header`.
+By default, both options are `on`, 
+and if the model has no autonomous authored content,
+model documentation will consist of only the generated Symbol Reference component.
 
-Doxygen recognizes several ways to supply information in structured comments.
-For example, the following supplies only the doxygen 'brief description' for `push_header`:
+The content of the generated Symbol Reference, including the choice of User Edition or Developer Edition, can be controlled through options in model code, as described in 
+[customizing the Symbol Reference](Generated-Model-Documentation#customizing-the-symbol-reference).
 
-```cpp
-class CodeBlock : public list<string>
-{
-public:
-...
-    /// Push block of code at the top of the list.
-    void push_header(const CodeBlock & push_block);
-...
-};
-```
+[[back to topic contents]](#topic-contents)
 
-Doxygen is so widely used that some IDEs (e.g. Visual Studio) scan a project's C++ source code for doxygen comments to improve functionality.
-For example, in the Visual Studio C++ project for the OpenM++ compiler, hovering the cursor over the symbol `push_header` in line 347 of the module `CodeGen.cpp` causes the IDE to display a pop-up which includes information extracted from the doxygen comment for `push_header` which the IDE found elsewhere in the project:
+### Using model documentation
 
-![IDE Doxygen example](./images/model_development/model_documentation_doxygen_2022-11-29.png "IDE Doxygen example")
+For each model language, the two 
+[components of model documentation](#documentation-components) 
+are built and assembled into one `.html` file for each model language. 
+The UI links to this file when a user requests model documentation by clicking the 'book' icon.
+The 'book' icon is available in several places in the UI:  
+* the landing page which lists available models
+* the title bar displayed at the top of all pages
+* the information pop-up for a symbol
 
-[[back to doxygen brief descriptions for model symbols]](#doxygen-brief-descriptions-for-model-symbols)  
-[[back to topic contents]](#topic-contents)  
+Model documentation can take a noticeable time to load in a browser 
+if the model is large and complex, and if the Developer Edition of the Symbol Reference is selected.
 
-#### RiskPaths example
+From a browser, the entire model documentation can be searched using the browser's `Find on page` command or `Ctrl-F` key combination to identify all occurrences of a word or phrase in the model documentation.
 
-The OpenM++ compiler generates C++ code which declare C++ symbols to implement model symbols declared in syntactic islands in model code.
+From a browser, the model documentation can be converted from `.html` to `.pdf` format by invoking  the browser's `Print` command or `Ctrl-P` key combination and selecting `pdf` as the target printer. 
+Model documentation is designed so that each topic starts on a new page in the resulting `.pdf` file (only tested on the Microsoft Edge browser).
 
-For example, the model code which declares the `unions` attribute of the `Person` entity in the `Unions.mpp` module in `RiskPaths` is
+The `.html` files containing the model documentation can be accessed directly in the file system used to build the model. 
+They are located in a `doc` sub-directory of the `bin` directory of the model (not to be confused with the `doc` sub-directory of the model root, which contains authored content).
+For `RiskPaths`, the files are
 
-```cpp
-actor Person 
-{
-	//EN Union counter
-	int unions = {0};	
-...
-```
+`RiskPaths/.../bin/doc/RiskPaths.doc.EN.html` (English)  
+and  
+`RiskPaths/.../bin/doc/RiskPaths.doc.FR.html` (French)
 
-The OpenM++ compiler parses this code and creates the following C++ code in `om_declarations.h` to implement the `unions` attribute:
+Label and note information for symbols exposed in the UI are always written to the model database for access by the UI, external utilities like `dbcopy`,
+the `oms` business layer,
+and (possibly) external packages written `R` or `python` using `oms`.
 
-```cpp
-class Person : public Entity<Person>
-{
-public:
-...
-    /// attribute(simple) int: Union counter
-    unions_om_type unions;
-...
-```
+[[back to topic contents]](#topic-contents)
 
-The OpenM++ compiler generated a line of C++ code to declare `unions` as well as a preceding doxygen comment containing the doxygen brief description.  The doxygen brief description = generated by the OpenM++ compiler has two parts.  The first part gives the kind of symbol (a simple attribute) and the the underlying type (`int`).  The second part after the `:` is the symbol label provided in model code, in the default language of the model (`EN` for `RiskPaths`).
+### Exploring internals using doxygen
 
-If the RiskPaths project is opened in Visual Studio and the model built, hovering the cursor over the symbol `unions` in line 148 of the module `Unions.mpp` causes the IDE to display a pop-up for that symbol:
-
-![IDE RiskPaths example](./images/model_development/model_documentation_riskpaths_ide_2022-11-29.png "IDE RiskPaths example")
-
-The first line of the popup displays C++ information for `unions`, which can contain useful information like  array shape, C++ type, and the containing class.  In this example, the first line gives the kind of entity of the `unions` attribute, namely `Person`.
-The second line of the popup displays the doxygen brief description for `unions` generated by the OpenM++ compiler.  In this example, it shows that `unions` is a simple assignable attribute of type int, with label `Union counter`.
-
-[[back to doxygen brief descriptions for model symbols]](#doxygen-brief-descriptions-for-model-symbols)  
-[[back to topic contents]](#topic-contents)  
-
-#### Examples of doxygen brief descriptions
-
-The following table shows, for each kind of model symbol, an example from `RiskPaths` and the doxygen brief description generated by the OpenM++ compiler.  The brief description will appear in a pop-up if the cursor is hovered over the symbol in the Visual Studio IDE, as illustrated above.
-
-Kind of symbol|RiskPaths symbol|Generated brief description|Remarks
---------------|------|-----------------|-------
-attribute|`age`   |`attribute(built-in) Time: age` | The type of the built-in attribute `age` is `Time`
-attribute|`parity_status` | `attribute(simple) PARITY_STATE: Parity status derived from the state parity` | `parity_status` is a simple assignable attribute of type `PARITY_STATE` (a classification)
-attribute|`integer_age` | `attribute(identity) LIFE: Current integer age` | `integer_age` is an identity attribute whose RHS is the expression `COERCE( LIFE, self_scheduling_int(age) )`
-classification|`PARITY_STATE` | `Classification {0...1}: Parity status` | The range of possible values is shown.
-classification level|`PS_PREGNANT` | `Classification PARITY_STATE(PS_PREGNANT): Pregnant` | The Visual Studio IDE also gives the integer value of the classification level.
-range|`LIFE` | `Range {0...100}: Simulated age range` | The range of possible values is shown.
-partition|`AGEINT_STATE` | `Partition {0...11}: 2.5 year age intervals` | The range of possible values is shown.
-entity function|`Union1DissolutionEvent`|`Implement the event Union1DissolutionEvent when it occurs in the Person entity (model code)`| The label of the function from model code is shown, followed by `(model code)` to indicate the provenance of the function definition.
-parameter|`ProbMort`|`Parameter double: Death probabilities`| The Visual Studio IDE also gives the shape of array parameters which for `ProbMort` is 101.
-
-[[back to doxygen brief descriptions for model symbols]](#doxygen-brief-descriptions-for-model-symbols)  
-[[back to topic contents]](#topic-contents)  
-
-### Model documentation produced by doxygen
-
-The section [Background on doxygen](#background-on-doxygen) mentioned that the doxygen application can generate hyperlinked HTML documentation for a C++ project.  After the OpenM++ compiler has run and produced the C++ code to implement a model, a complete C++ project for that model exists.  Doxygen can be run with this project as input to create hyperlinked HTML documentation of the C++ code of the model.  An example doxygen input file for `RiskPaths` is located at `OM_ROOT/models/RiskPaths.doxyfile`.  Below is a screenshot of a browser displaying the C++ documentation produced by doxygen for `RiskPaths`: 
+The wiki subtopic [Background on doxygen](Model-Symbols#background-on-doxygen) mentions that the doxygen application can generate hyperlinked HTML documentation for a C++ project.  After the OpenM++ compiler has run and produced the C++ code to implement a model, a complete C++ project for that model exists.  Doxygen can be run with this project as input to create hyperlinked HTML documentation of the C++ code of the model.  An example doxygen input file for `RiskPaths` is located at `OM_ROOT/models/RiskPaths.doxyfile`.  Below is a screenshot of a browser displaying the C++ documentation produced by doxygen for `RiskPaths`: 
 
 ![Doxygen documentation for RiskPaths](./images/model_development/model_documentation_riskpaths_doxygen_2022-11-30.png "Doxygen documentation for RiskPaths")
 

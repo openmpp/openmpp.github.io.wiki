@@ -3,8 +3,8 @@
 * Download desktop version zip archive: [openmpp_win_YYYYMMDD.zip binary files and source code](https://github.com/openmpp/main/releases/latest)
 * Extract zip archive to C:\openmpp_win_20210112\
 * Build the example RiskPaths model and run the Default scenario
-  * Open C:\openmpp_win_20210112\models\RiskPaths\RiskPaths-ompp.sln using Visual Studio 2019
-  * 'Rebuild' in Visual Studio 2019 to build the model and run the Default scenario
+  * Open C:\openmpp_win_20210112\models\RiskPaths\RiskPaths-ompp.sln using Visual Studio 2022
+  * 'Rebuild' in Visual Studio 2022 to build the model and run the Default scenario
   * (optional) Enable in project Properties -> OpenM++ -> "Run scenario after build" to examine model run results
   * (optional) Enable "Export model run results into csv files" to create CSV files containing values of model parameters and output tables
   * (optional) Enable "Open model web UI" to modify parameters, run the model and view model results
@@ -27,8 +27,8 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 ### Build on Windows
 
 Tested platforms:
-* Windows 10, 2016 (64 bit)
-* Visual Studio 2019, including Community Edition
+* Windows 10, 11
+* Visual Studio 2022, including Community Edition, Visual Studio 2019 also works, but not tested regularly
 * (optional) Microsoft MPI SDK Redistributable Package
 
 *Note: It may work on any Windows 7 and above or 2008R2 and above, 32 and 64 bits, with Visual Studio 2017. However we are not testing it on older versions of Windows or Visual Studio.*

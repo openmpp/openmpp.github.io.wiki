@@ -15,12 +15,13 @@ This topic describes how to control the display and presence of parameters and t
 
 ### Parameter groups
 
-A parameter group is a named, ordered list of input parameters and other parameter groups.
-Parameter groups can be used to organize the input parameters of a model into a hierarchical structure for display and navigation in the model UI.  A parameter or parameter group can be a component of zero, one, or more than one parameter groups.
+A parameter group is a named, ordered list of parameters and other parameter groups.
+Parameter groups can be used to organize the parameters of a model into a hierarchical structure for display and navigation in the model UI.  A parameter or parameter group can be a component of zero, one, or more than one parameter groups.
 
-In the hierarchical display of parameters in the model UI, parameters and parameter groups which are not part of any other parameter group are displayed at the root level in lexicographical order by name.
+In the hierarchical display of input parameters in the model UI, parameters and parameter groups which are not part of any other parameter group are displayed at the root level in lexicographical order by name.
 
-Parameter groups are also used to identify groups of parameters in other model code statements such as `hide` or `parameters_retain`.
+Parameter groups can also be used to identify groups of parameters in other model code statements
+such as `hide`, `parameters_retain`, or (for derived parameters) `parameters_to_tables`.
 
 The following example declares a parameter group named `PG12_SchoolOneFate` which consists of the model input parameter `Educ1Model` followed by three other parameter groups.
 
@@ -69,7 +70,14 @@ table_group TG04_Education //EN Education
 
 ### Dual UI
 
-The OpenM++ UI can present either a simplified or a detailed model interface to the user, and the user can switch between the two dynamically in the UI by tapping a button.  The simplified interface can contain fewer parameters and tables than the detailed interface and is specified in model code.  Which parameters and tables are displayed in each interface is specified in model source code using one or more `hide` or `show` statements.  A model can contain either `hide` statements or `show` statements, but not both.  If a model contains no `hide` or `show` statements, it has a single interface and the button to choose the simplified or detailed interface is absent from the UI.  If a model has both interfaces, the simplified interface is displayed by default.
+The OpenM++ UI can present either a simplified or a detailed model interface to the user,
+and the user can switch between the two dynamically in the UI by tapping a button.
+The simplified interface can contain fewer parameters and tables than the detailed interface.
+Which parameters and tables are displayed in each interface is specified in model source code using one or more `hide` or `show` statements.
+A model can contain either `hide` statements or `show` statements, but not both.
+If a model contains no `hide` or `show` statements,
+it has a single interface and the button to choose the simplified or detailed interface is absent from the UI.
+If a model has both interfaces, the simplified interface is displayed by default.
 
 The `hide` statement syntax is like:
 
@@ -81,18 +89,35 @@ The arguments to `hide` can be the names of tables, parameters, or groups.
 
 The `show` statement has the same syntax.  The `show` statement hides all parameters, tables, and groups except those listed as arguments to `show` statements.
 
-`hide` and `show` do not change which parameters or tables are present in the model.  They should not be confused with suppress or retain statements whioh remove parameters or tables from the model itself when it is built: `parameters_retain`, `parameters_suppress`, `tables_retain`, `tables_suppress`.
+`hide` and `show` do not change which parameters or tables are present in the model.
+They should not be confused with suppress or retain statements in model code
+which burn in parameters or remove tables from the model itself when it is built:
+`parameters_retain`, `parameters_suppress`, `tables_retain`, `tables_suppress`.
 
 `hide` and `show` should also not be confused with the run-time model options `Tables.Suppress` and `Tables.Retain` which specify which tables are output in a model run.
 
-*Modgen-specific*: The Modgen `hide` syntax which surrounds arguments in parentheses is also supported.  Modgen `hide` functionality is similar but not equivalent to ompp `hide` functionality.  Modgen `hide` of a table suppresses it from the model, and is similar to the ompp `tables_suppress` statement.  Modgen `hide` of a parameter does not remove it, but instructs the UI to not display it.
+*Modgen-specific*: The Modgen `hide` syntax which surrounds arguments in parentheses is also recognized,
+and treated as described in the description of `hide` above.
+Modgen `hide` functionality is similar but not equivalent to ompp `hide` functionality.
+Modgen `hide` of a table suppresses it from the model,
+and is similar to the ompp `tables_suppress` statement.
+Modgen `hide` of a parameter does not remove it,
+but instructs the UI to not display it.
 
 [[back to topic contents]](#topic-contents)
 
 ### Model trim down
 
 
-A family of four model code statements can be used to trim down a model at build time by selectively suppressing parameters using `parameters_suppress` or tables using `suppress_tables`.  Suppression of parameters or tables does not affect the simulation.  The complementary statements `parameters_retain` and `tables_retain` specify that the model is only to contain specified parameters or tables, suppressing all others.  Suppress and retain are mutually exclusive: The OpenM++ compiler will raise an error if model code contains both `parameters_suppress` and `parameters_retain` statements, or both `tables_suppress` and `tables_retain` statements.
+A family of four model code statements can be used to trim down a model at build time
+by selectively suppressing parameters using `parameters_suppress` or tables using `tables_suppress`.
+Suppression of parameters or tables does not affect the simulation.
+The complementary statements `parameters_retain` and `tables_retain`
+specify that the model is only to contain specified parameters or tables,
+suppressing all others.
+Suppress and retain are mutually exclusive:
+The OpenM++ compiler will raise an error if model code contains both `parameters_suppress` and `parameters_retain` statements,
+or both `tables_suppress` and `tables_retain` statements.
 
 Suppressed parameters are burned into the executable using values published when the model is built.  Suppressed parameters are absent from the user interface and the model database, and from metadata in the database.  Large models can benefit both in build time and start-up time by suppressing parameters, because there is no need to read suppressed parameters from the database when launching the model.  Suppressing parameters can also simplify the UI of a deployed model.
 
@@ -130,11 +155,41 @@ During model development, a model is often modified, built, and run repeatedly w
 
 ### Derived parameters as tables
 
+#### Summary
+
+A derived parameter is normally invisible in model inputs and outputs
+but can be made visible by exporting it as a derived table
+using the `parameters_to_tables` statement.
+
+The argument of `parameters_to_tables` is a comma separated list of derived parameters or groups of derived parameters.
+Model code can contain multiple occurrences of `parameters_to_tables`.
+
+The corresponding derived table  
+- has the same name as the derived parameter
+- has the same metadata as the derived parameter
+including parameter label, note, dimension labels, and dimension names
+- converts parameter values to `double`,
+with classifications, ranges, and partitions converted to `{0,1,2,...}`
+and `bool` converted to `{0,1}`, where `0` is `false` and `1` is `true`.
+- has an implicit dimension for sub/member/replicate for runs with multiple subs
+- computes, for overall run results, the average across subs (like other derived tables)
+
+A derived table created by `parameters_to_tables` acts like other derived tables and can be  
+- displayed in the UI as a multi-dimensional table
+- organized in the hierarchical display of tables in the model UI using `table_group`
+- suppressed or retained in model outputs using `tables_suppress` or `tables_retain`
+- exported in `csv` format for downstream analysis either from the UI or by using `dbcopy`
+- used in model output comparisons with [`test_models`](test-models)
+
+#### Exposition and example
+
 A derived parameter (aka model-generated parameter) is declared using the `derived` keyword.
 It is computed by model code before the simulation starts using values of other parameters.
 
 *Modgen-specific*: In Modgen, derived parameters are declared using the keyword `model_generated`.
 OpenM++ treats `model_generated` as a synonym of `derived`.
+In Modgen, derived tables are declared using the keyword `user_table`.
+OpenM++ treats `user_table` as a synonym of `derived_table`.
 
 For example, here's the declaration of the derived parameter `ImmigrantDonors` in the `OzProj` model:
 
@@ -152,9 +207,9 @@ parameters
 The computation depends on the input parameter `MicroDataInputFile` which gives the name of the file containing input microdata.
 
 Derived parameters are not editable and are not present in the hierarchical display of parameters in the model UI.
-However, the `parameters_to_tables` statement makes selected derived parameters visible in the UI by treating them as tables.
+However, `parameters_to_tables` makes selected derived parameters visible in the UI by converting them to derived tables.
 
-The following statement in `OzProj` makes the 8 derived parameters in `OzProj` visible as identically-named output tables in the model UI.
+The following statement in `OzProj` makes the 7 derived parameters in `OzProj` visible as identically-named derived tables in the model UI.
 
 ```cpp
 parameters_to_tables
@@ -168,9 +223,14 @@ parameters_to_tables
 ;
 ```
 
-Derived parameter metadata such as notes and dimension labels is propagated to the output table.
+Every parameter specifies the type of its value(s), e.g. `double`, `int`, `bool`, `REGION`, `AGE_GROUP`.
+Because the value of a table cell is always `double`,
+`parameters_to_tables` may need to convert the parameter value type to `double` in the derived table.
+The conversion follows  normal C++ type conversion rules.
+This includes converting parameter values of type `Range`, `Classification` or `Partition` to `{0,1,2,...}`,
+and parameter values of type `bool` to `{0,1}`, where `0` is `false` and `1` is `true`.
 
-Derived parameters transformed to tables can be members of a table group
+Derived parameters transformed to derived tables can be members of a table group, e.g.
 
 ```cpp
 table_group DerivedParameters //EN Derived Parameters
@@ -184,11 +244,7 @@ table_group DerivedParameters //EN Derived Parameters
     MortalityHazard
 };
 ```
-
-which means they can be organized in the hierarchical display of tables in the model UI.
-
-Derived parameters listed in `parameters_to_tables` can be exported to csv for downstream analysis.
-They will also participate in model output comparison when using `test_models`.
-
+This allows them to be organized hierarchically in the UI,
+or suppressed/retained as a group using `tables_suppress` or `tables_retain`.
 
 [[back to topic contents]](#topic-contents)

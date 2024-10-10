@@ -12,7 +12,7 @@ would pause jobs from **all** 3 web-services, not only from `localhost:4040`.
 
 **Method:**
 ```
-POST /api/admin-all/jobs-pause/:pause
+POST /admin-all/jobs-pause/:pause
 ```
 
 **Arguments:**

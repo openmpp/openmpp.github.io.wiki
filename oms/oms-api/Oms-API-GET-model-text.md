@@ -4,6 +4,84 @@ Get model metadata including text (description and notes) in current user langua
 ```
 GET /api/model/:model/text
 GET /api/model/:model/text/lang/:lang
+GET /api/model/:model/pack/text
+GET /api/model/:model/pack/text/lang/:lang
+```
+
+The `/pack/` version of the method produce more compact output results.
+For example range types are retrurned as `[min, max]` enum id's only:
+```
+  {
+      "Type": {
+        "ModelId": 101,
+        "TypeId": 103,
+        "TypeHid": 101,
+        "Name": "LIFE",
+        "Digest": "90bc3191bed66b07d1c7b9f88c42584c",
+        "DicId": 3,
+        "TotalEnumId": 101,
+        "IsRange": true,
+        "MinEnumId": 0,
+        "MaxEnumId": 100
+      },
+      "DescrNote": {
+        "LangCode": "EN",
+        "Descr": "Simulated age range",
+        "Note": ""
+      },
+      "TypeEnumTxt": []
+  },
+```
+And a regular method (without `/pack/`) return a full list of enum type values:
+```
+  {
+      "Type": {
+        "ModelId": 101,
+        "TypeId": 103,
+        "TypeHid": 101,
+        "Name": "LIFE",
+        "Digest": "90bc3191bed66b07d1c7b9f88c42584c",
+        "DicId": 3,
+        "TotalEnumId": 101,
+        "IsRange": true,
+        "MinEnumId": 0,
+        "MaxEnumId": 100
+      },
+      "DescrNote": {
+        "LangCode": "EN",
+        "Descr": "Simulated age range",
+        "Note": ""
+      },
+      "TypeEnumTxt": [{
+          "Enum": {
+            "ModelId": 101,
+            "TypeId": 103,
+            "EnumId": 0,
+            "Name": "0"
+          },
+          "DescrNote": {
+            "LangCode": "EN",
+            "Descr": "0",
+            "Note": ""
+          }
+        }, {
+    ................
+    ................
+        }, {
+          "Enum": {
+            "ModelId": 101,
+            "TypeId": 103,
+            "EnumId": 100,
+            "Name": "100"
+          },
+          "DescrNote": {
+            "LangCode": "EN",
+            "Descr": "100",
+            "Note": ""
+          }
+        }
+      ]
+  }
 ```
 
 **Arguments:**
@@ -22,6 +100,7 @@ If no such language exist then result in model default language or can be empty.
 http://localhost:4040/api/model/modelOne/text
 http://localhost:4040/api/model/modelOne/text/lang/en
 http://localhost:4040/api/model/_201208171604590148_/text/lang/en_CA
+http://localhost:4040/api/model/RiskPaths/pack/text
 ```
 
 **Return example:**
