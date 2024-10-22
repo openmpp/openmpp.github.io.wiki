@@ -426,7 +426,7 @@ Following directory structure expected:
 ./        -> oms "root" directory, by default it is current directory
     html/    -> web-UI directory with HTML, js, css, images...
     etc/     -> config files directory, contain template(s) to run models
-          disk.ini  -> (optional) disk usage control settings to set storage quotas
+             disk.ini  -> (optional) disk usage control settings to set storage quotas
     log/     -> recommended log files directory
     models/
           bin/  -> default model.exe and model.sqlite directory
