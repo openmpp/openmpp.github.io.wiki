@@ -15,41 +15,30 @@ http://localhost:4040/api/model-list
 ```
 [
   {
-    "ModelId": 101,
-    "Name": "IDMM",
-    "Digest": "0f76e04fb52de763f836c7b026c00f80",
-    "Type": 1,
-    "Version": "2.0.0.0",
-    "CreateDateTime": "2017-12-19 15:19:57.0747",
-    "DefaultLangCode": "EN"
+    "Model": {
+      "ModelId": 101,
+      "Name": "HPVMM",
+      "Digest": "0636a04c5462b376b652132196095c22",
+      "Type": 1,
+      "Version": "1.9.2.0",
+      "CreateDateTime": "2023-03-20 11:02:11.404",
+      "DefaultLangCode": "EN"
+    },
+    "Dir": "HPVMM-1.9.2.0",
+    "DbPath": "HPVMM-1.9.2.0/HPVMM.sqlite"
   },
   {
-    "ModelId": 101,
-    "Name": "NewCaseBased",
-    "Digest": "649f17f26d67c37b78dde94f79772445",
-    "Type": 0,
-    "Version": "1.0.0.0",
-    "CreateDateTime": "2017-12-19 15:21:14.0232",
-    "DefaultLangCode": "EN"
-  },
-  {
-    "ModelId": 101,
-    "Name": "NewTimeBased",
-    "Digest": "0ceaa8fbc0b762c5cb287a4910ede8f7",
-    "Type": 1,
-    "Version": "1.0.1.0",
-    "CreateDateTime": "2017-12-19 15:21:47.0408",
-    "DefaultLangCode": "EN"
-  },
-  {
-    "ModelId": 1,
-    "Name": "modelOne",
-    "Digest": "_201208171604590148_",
-    "Type": 0,
-    "Version": "1.0",
-    "CreateDateTime": "2012-08-17 16:04:59.0148",
-    "DefaultLangCode": "EN"
+    "Model": {
+      "ModelId": 101,
+      "Name": "RiskPaths",
+      "Digest": "d90e1e9a49a06d972ecf1d50e684c62b",
+      "Type": 0,
+      "Version": "3.0.0.0",
+      "CreateDateTime": "2024-02-16 20:32:48.521",
+      "DefaultLangCode": "EN"
+    },
+    "Dir": ".",
+    "DbPath": "RiskPaths.sqlite"
   }
 ]
 ```
-
