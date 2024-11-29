@@ -123,9 +123,9 @@ to find out more about ini-file structure supported by openM++.
 Example of model ini-file:
 ```ini
 
-;  Lines started with ; semicolon are just a comments
-#  Lines started with # hash are just a comments
-;# Lines started with ;# are just a comments
+; Lines started with ; semicolon are just a comments
+# Lines started with # hash are just a comments
+;# You can ignore or even remove ; comments and # comments
 
 ;#============================================================================
 ;#
@@ -645,14 +645,6 @@ Example of model ini-file:
 ;#
 ;# For example of model development option processing, see function ProcessDevelopmentOptions
 ;# in OM_ROOT/NewCaseBased/code/ompp_framework.ompp
-;
-; [LargeOutput]
-;
-; incomeByYear   = true   ;   4824 * 4 expression cells
-; incomeByLow    = true   ;  48240 * 4 expression cells
-; incomeByMiddle = true   ; 144720 * 4 expression cells
-; incomeByPeriod = true   ; 969624 * 4 expression cells
-;
 
 ;#============================================================================
 ;#
@@ -714,16 +706,20 @@ Example of model ini-file:
 ;#
 ;# Model run microdata: entity name and attributes to store at each model run
 ;#
-;# run time list of attributes can include less attributes than entity have
-;# for example, full list of Person attributes is:
-;
-; Person = age, ageGroup, sex, income, salary, salaryGroup, fullTime, isOldAge, pension
-;
-;# order of attributes is not important, it is defined by entity metadata and cannot be changed at run time
 ;
 [Microdata]
 
-; Person = ageGroup,sex,age,income,isOldAge,pension
+;# Microdata entity name and attribute names to use
+;#
+;# For example, if Person entity has attributes is:
+;    age,  sex, income, salary, fullTime, isOldAge, pension
+;# and attribute groups:
+;    ageGroup, incomeGroup
+;# then Person microdata attributes can be:
+;
+; Person = age,sex,incomeGroup
+;
+;# order of attributes is not important, it is defined by entity metadata and cannot be changed at run time
 
 ; Store all non-internal attributes of Person entity
 ;
