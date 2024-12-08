@@ -43,7 +43,7 @@ For example
 ```cpp
 parameter_group PG0_FertilityParameters  //EN Fertility parameters
 {
-	"Fertility.mpp"
+    "Fertility.mpp"
 };
 ```
 
@@ -88,7 +88,7 @@ For example
 ```cpp
 table_group TG0_AllTables //EN All tables in Tables.mpp
 {
-	"Tables.mpp"
+    "Tables.mpp"
 };
 ```
 

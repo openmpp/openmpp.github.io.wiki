@@ -54,7 +54,51 @@ Table groups are described in a wiki subtopic
 
 An attribute group is a named, ordered list of attributes of a specified kind of entity, and other attribute groups.
 
-More content to follow here.
+The following is an example of an attribute group declaration for the `RiskPaths` model:
 
+```cpp
+attribute_group Person AG02_Unions  //EN Union-related attributes
+{
+    dissolution_duration,
+    in_union,
+    union_duration,
+    union_period2_change,
+    union_status,
+    unions
+};
+```
+
+The name of a model code module, quoted, can also be an element of an attribute group.
+It will be expanded into a list of all the attributes of the specified kind declared in the module,
+in lexicographical order.
+For example, the following attribute group
+
+```cpp
+attribute_group Person AG03_Unions  //EN Union-related attributes
+{
+    "Unions.mpp"
+};
+```
+
+has exactly the same attributes, and in the same order, as the attribute group `AG02_UnionAttributes` shown earlier.
+
+Attribute groups can be used to specify attributes in an `ini` file or a command-line option, e.g.
+
+```ini
+[Microdata]
+ToCsv = yes
+ToDB = yes
+Person = CommonAttributes, union_status
+```
+
+where the attribute group `CommonAttributes` is declared in model code as
+
+```cpp
+attribute_group Person CommonAttributes  //EN Commonly-used attributes
+{
+    case_id,
+    entity_id,
+    age
+};
+```
 [[back to topic contents]](#topic-contents)
-
