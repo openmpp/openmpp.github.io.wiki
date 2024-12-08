@@ -80,7 +80,7 @@ attribute_group Person AG03_Unions  //EN Union-related attributes
 };
 ```
 
-has exactly the same attributes, and in the same order, as the attribute group `AG02_UnionAttributes` shown earlier.
+has exactly the same attributes, and in the same order, as the attribute group `AG02_UnionAttributes` shown above.
 
 Attribute groups can be used to specify attributes in an `ini` file or a command-line option, e.g.
 
