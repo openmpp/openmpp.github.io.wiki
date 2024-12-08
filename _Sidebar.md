@@ -59,6 +59,7 @@
 * [Event Trace](Event-Trace)
 * [External Names](External-Names)
 * [Generated Model Documentation](Generated-Model-Documentation)
+* [Groups](Groups)
 * [Illustrative Model `Align1`](Illustrative-Model-Align1)
 * [Lifecycle Attributes](Lifecycle-Attributes)
 * [Local Random Streams](Local-Random-Streams)
