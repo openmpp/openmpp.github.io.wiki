@@ -125,6 +125,7 @@ Example of model ini-file:
 
 ; Lines started with ; semicolon are just a comments
 # Lines started with # hash are just a comments
+;# You can ignore or even remove ; comments and # comments
 
 ;#============================================================================
 ;#
@@ -281,7 +282,8 @@ Example of model ini-file:
 ; DoubleFormat = %.15g
 
 ;# path to parameters csv file(s) directory
-;# if specified then for each parameter where exist param/dir/parameterName.csv
+;# if specified then for each parameter where exist param/dir/ParameterName.csv
+;# "csv" can be any of: .csv .tsv .id.csv .id.tsv file.
 ;# values from csv file are used to run the model
 ;
 ; ParamDir = ./csv
@@ -289,6 +291,10 @@ Example of model ini-file:
 ;# if true then parameter(s) csv file(s) contain enum id's, default: enum code
 ;# default value: false
 ;# empty value:   true
+;#
+;# if IdCsv is true or parameter csv file is one of: ParameterName.id.csv or ParameterName.id.tsv
+;# then file contains enum id's 
+;# else enum code(s).
 ;
 ; IdCsv = false
 
@@ -302,12 +308,16 @@ Example of model ini-file:
 ;
 ; IdParameterValue = false
 
+; OBSOLETE, for backward compatibility only
+;
 ;# if true then use sparse output to database, default: false
 ;# default value: false
 ;# empty value:   true
 ;
 ; SparseOutput = false
 
+; OBSOLETE, for backward compatibility only
+;
 ;# if use sparse and abs(value) <= SparseNullValue then value not stored
 ;# default = FLT_MIN
 ;
@@ -454,12 +464,13 @@ Example of model ini-file:
 ; baseSalary = db
 
 ;# where to find sub-values for "salaryFull" parameter
-;# "csv" means read all sub-values from parameter.csv file
+;# "csv" means read all sub-values from parameter csv file
+;# "csv" can be any of: .csv .tsv .id.csv .id.tsv file.
 ;# by default only one sub-value read from csv file
 ;
 ; salaryFull = csv
 
-;# sub-value for all members of "age_sex_parameters" group coming from .csv files:
+;# sub-value for all members of "age_sex_parameters" group coming from csv files:
 ;#
 ;# age_sex_parameters = csv
 ;#
@@ -634,14 +645,6 @@ Example of model ini-file:
 ;#
 ;# For example of model development option processing, see function ProcessDevelopmentOptions
 ;# in OM_ROOT/NewCaseBased/code/ompp_framework.ompp
-;
-; [LargeOutput]
-;
-; incomeByYear   = true   ;   4824 * 4 expression cells
-; incomeByLow    = true   ;  48240 * 4 expression cells
-; incomeByMiddle = true   ; 144720 * 4 expression cells
-; incomeByPeriod = true   ; 969624 * 4 expression cells
-;
 
 ;#============================================================================
 ;#
@@ -690,25 +693,33 @@ Example of model ini-file:
 ; attributes
 ;
 ; ShowAttributes = no                 ; default: no
-; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty no attributes
+; SelectedAttributes = year,alive     ; comma separated list of attribute names, if empty all attributes
 ; MinimumAttribute = 1                ; double value, default: -inf
 ; MaximumAttribute = 1                ; double value, default: +inf
 ;
+; table increments
+;
+; ShowTableIncrements = no            ; default: no
+; SelectedTables = t1,t2,t3           ; comma separated list of table names, if empty all tables
 
 ;#============================================================================
 ;#
 ;# Model run microdata: entity name and attributes to store at each model run
 ;#
-;# run time list of attributes can include less attributes than entity have
-;# for example, full list of Person attributes is:
-;
-; Person = age, ageGroup, sex, income, salary, salaryGroup, fullTime, isOldAge, pension
-;
-;# order of attributes is not important, it is defined by entity metadata and cannot be changed at run time
 ;
 [Microdata]
 
-; Person = ageGroup,sex,age,income,isOldAge,pension
+;# Microdata entity name and attribute names to use
+;#
+;# For example, if Person entity has attributes is:
+;    age,  sex, income, salary, fullTime, isOldAge, pension
+;# and attribute groups:
+;    ageGroup, incomeGroup
+;# then Person microdata attributes can be:
+;
+; Person = age,sex,incomeGroup
+;
+;# order of attributes is not important, it is defined by entity metadata and cannot be changed at run time
 
 ; Store all non-internal attributes of Person entity
 ;

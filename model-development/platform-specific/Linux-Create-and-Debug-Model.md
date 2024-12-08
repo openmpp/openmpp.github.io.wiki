@@ -67,7 +67,7 @@ Above command will create two input sets of parameters:
 
 **Please notice:** additional scenario directory can contain only CSV or TSV files and not .dat or .odat files.
 
-To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](Omc-Run-Options#how-to-use-csv-or-tsv-files-for-input-parameters-values)
+To find out more about CSV and TSV parameter files please read: [How to use CSV or TSV files for input parameters values](File-based-Parameter-Values)
 
 ### Use AddressSanitizer to catch memory violation bugs
 

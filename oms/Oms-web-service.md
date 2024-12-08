@@ -157,24 +157,6 @@ curl -v http://localhost:4040/api/model/modelOne/task/taskOne/text/lang=fr_CA
 Modelling task consists of multiple input data sets (a.k.a. worksets or scenarios in Modgen).
 Task can be used to run the model in batch mode.
 
-#### :profile - set of key-value options
-
-Method examples:
-```
-GET /api/model/:model/profile/:profile
-POST /api/model/:model/profile/:profile/key/:key/value/:value
-```
-
-Call examples:
-```
-http://localhost:4040/api/model/modelOne/profile/modelOne
-curl -v -X POST http://localhost:4040/api/model/modelOne/profile/m1/key/Parameter.StartingSeed/value/4095
-```
-
-Profile is a set of key-value options and it used to run the model.
-Each profile uniquely identified by profile name.
-Each profile can include multiple key-value options.
-
 ### Results of web-service methods
 
 #### Run status
@@ -237,6 +219,7 @@ OM_CFG_LOGOUT_URL=/login?logout=true
 OM_CFG_DEFAULT_RUN_TMPL=run.Win32.Debug.template.txt
 OM_CFG_INI_ALLOW=true
 OM_CFG_INI_ANY_KEY=true
+OM_CFG_TYPE_MAX_LEN=366
 ```
 OpenM++ UI is using above variables as follow:
 * `OM_CFG_LOGIN_URL` : display user login button linked to the URL
@@ -244,6 +227,7 @@ OpenM++ UI is using above variables as follow:
 * `OM_CFG_DEFAULT_RUN_TMPL` : use this template to run the model, e.g.: to debug from IDE
 * `OM_CFG_INI_ALLOW` : allow user to run the model with ini-file, e.g.: `RiskPaths.ini`
 * `OM_CFG_INI_ANY_KEY` : allow to use model development options from ini-file
+* `OM_CFG_TYPE_MAX_LEN` : type size limit, if dimension type exceed this size then UI would not show parameter or output table with that dimension
 
 *Note: Model ini-files and model development options described at: [Model Run Options and ini file](Model-Run-Options-and-ini-file.md).*
 
@@ -263,7 +247,7 @@ Following options supported by oms:
 -oms.HomeDir:        user personal home directory, if relative then must be relative to oms root directory
 -oms.AllowDownload:  if true then allow download from user home/io/download directory
 -oms.AllowUpload:    if true then allow upload to user home/io/upload directory
--oms.AllowFiles:     if true then allow file system access to user files directory home/io and all sub-directories, including home/io/download and home/io/upload
+-oms.FilesDir:       user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
 -oms.AllowMicrodata: if true then allow model run microdata
 -oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
 -oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
@@ -274,7 +258,7 @@ Following options supported by oms:
 -oms.CodePage:       code page to convert source file into utf-8, e.g.: windows-1252
 -oms.DoubleFormat:   format to convert float or double value to string, default: %.15g
 -oms.AdminAll        if true then allow global administrative routes: /admin-all/
--oms.NoAdmin         if true then disable loca administrative routes: /admin/
+-oms.NoAdmin         if true then disable local administrative routes: /admin/
 -oms.NoShutdown      if true then disable shutdown route: /shutdown/
 
 -OpenM.LogToConsole:     if true then log to standard output (default true)
@@ -324,7 +308,7 @@ Following options supported by oms:
 ; HomeDir        = models/home    # user personal home directory, if relative then must be relative to oms root directory
 ; AllowDownload  = false          # if true then allow download from user home sub-directory: home/io/download
 ; AllowUpload    = false          # if true then allow upload to user home sub-directory: home/io/upload
-; AllowFiles     = false          # if true then allow file system access to user files directory home/io and all sub-directories
+; FilesDir       =                # user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
 ; AllowMicrodata = false          # if true then allow model run microdata
 ; UrlSaveTo      =                # file path to save oms URL, if relative then must be relative to oms root directory
 ; LogRequest     = false          # if true then log HTTP requests
@@ -336,7 +320,9 @@ Following options supported by oms:
 ; Languages      = en             # comma-separated list of supported languages
 ; CodePage       =                # code page to convert source file into utf-8, e.g.: windows-1252
 ; DoubleFormat   = %.15g          # format to convert float or double value to string, e.g. %.15g
-; Admin          = false          # if true then allow global administrative routes: /admin-all/
+; AdminAll       = false          # if true then allow global administrative routes: /admin-all/
+; NoAdmin        = false          # if true then disable local administrative routes: /admin/
+; NoShutdown     = false          # if true then disable shutdown route: /shutdown/
 
 [OpenM]
 ;
@@ -408,10 +394,9 @@ oms -OpenM.LogUseDailyStamp -OpenM.LogFilePath log/oms.log
 You can enable user home directory to store home directory for user personal settings, model ini-files, downloads of model model run results or upload input scenarios:
 ```
 oms -oms.HomeDir models/home -oms.AllowDownload
-oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.AllowFiles
+oms -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload
 ```
-Please keep in mind, if files access allowed by `-oms.AllowFiles` then user would be able to see content of `download` and `upload` sub-directories too and download files from it.
-You can avoid it by deleting `home/io/io/download` or `home/io/io/uplodload` directories from your server.
+**Important:** Please keep in mind, if you allow users to download or upload files on your server then it may create a security risk.
 
 Above command assume directory structure with `home`, `download` and `upload` sub-folders of `models`:
 ```
@@ -441,6 +426,7 @@ Following directory structure expected:
 ./        -> oms "root" directory, by default it is current directory
     html/    -> web-UI directory with HTML, js, css, images...
     etc/     -> config files directory, contain template(s) to run models
+             disk.ini  -> (optional) disk usage control settings to set storage quotas
     log/     -> recommended log files directory
     models/
           bin/  -> default model.exe and model.sqlite directory
@@ -451,7 +437,6 @@ Following directory structure expected:
               io/upload    -> user directory to upload files
     job/  -> model run jobs control directory
           job.ini   -> (optional) job control settings to restrict storage size
-          disk.ini  -> (optional) disk usage control settings to set storage quotas
           active/   -> active model run state files
           history/  -> model run history files
           past/     -> (optional) shadow copy of history folder, invisible to the end user

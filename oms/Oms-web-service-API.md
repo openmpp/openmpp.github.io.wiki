@@ -464,6 +464,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     DELETE /api/download/delete-all
     DELETE /api/download/start/delete-all
 
+
 ### Upload model runs or worksets
 
 #### [GET upload log file](Oms-API-GET-upload-log-file)
@@ -495,7 +496,31 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     DELETE /api/upload/start/delete-all
 
 
-### User: manage user settings and data
+### Download and upload user files
+
+#### [GET user files tree](Oms-API-GET-user-files-tree)
+    GET /api/files/file-tree/:ext/path/:path
+    GET /api/files/file-tree/:ext/path/
+    GET /api/files/file-tree/:ext/path
+    GET /api/files/file-tree/:ext/path?path=....
+
+#### [POST upload to user files](Oms-API-POST-upload-to-user-files)
+    POST /api/files/file/:path
+    POST /api/files/file?path=....
+
+#### [PUT create user files folder](Oms-API-PUT-create-user-files-folder)
+    PUT /api/files/folder/:path
+    PUT /api/files/folder?path=...
+
+#### [DELETE file or folder from user files](Oms-API-DELETE-from-user-files)
+    DELETE /api/files/delete/:path
+    DELETE /api/files/delete?path=....
+
+#### [DELETE all user files](Oms-API-DELETE-all-user-files)
+    DELETE /api/files/delete-all
+
+
+### User: manage user settings
 
 #### [GET user views for the model](Oms-API-GET-user-view)
     GET /api/user/view/model/:model

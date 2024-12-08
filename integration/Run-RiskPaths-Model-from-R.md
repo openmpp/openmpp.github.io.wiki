@@ -14,7 +14,7 @@ OpenM++ provides R package `openMpp` to simplify access to openM++ database for 
 * [openMpp package documentation](https://openmpp.org/r/html/00Index.html)
 * [installation ReadMe and source code](https://github.com/openmpp/R)
 
-There is also an excelent R package created by Matthew T. Warkentin available at: [oncology-outcomes/openmpp](https://github.com/oncology-outcomes/openmpp).
+There is also an excelent R package created by Matthew T. Warkentin available at: [mattwarkentin.github.io/openmpp](https://mattwarkentin.github.io/openmpp).
 
 Following R example is running "RiskPaths" model to analyze childlessness by varying two parameters:
 * Age baseline for first union formation

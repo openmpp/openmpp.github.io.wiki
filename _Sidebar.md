@@ -36,6 +36,7 @@
 * [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
+* [UI: Use ini-files or CSV parameter files](Ompp-UI-Use-Model-Ini-or-Csv-Files)
 * [UI: Compare model run results](Ompp-UI-Run-Compare)
 * [UI: Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
 * [UI: Filter run results by value](Ompp-UI-Filter-by-value)
@@ -301,7 +302,15 @@
 * [DELETE upload files](Oms-API-DELETE-upload-files)
 * [DELETE all upload files](Oms-API-DELETE-all-upload-files)
 
-**User: manage user settings and data**
+**Download and upload user files**
+
+* [GET user files tree](Oms-API-GET-user-files-tree)
+* [POST upload to user files](Oms-API-POST-upload-to-user-files)
+* [PUT create user files folder](Oms-API-PUT-create-user-files-folder)
+* [DELETE file or folder from user files](Oms-API-DELETE-from-user-files)
+* [DELETE all user files](Oms-API-DELETE-all-user-files)
+
+**User: manage user settings**
 
 * [GET user views for the model](Oms-API-GET-user-view)
 * [PUT user views for the model](Oms-API-PUT-user-view)

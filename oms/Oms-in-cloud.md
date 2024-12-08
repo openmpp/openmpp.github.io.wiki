@@ -11,6 +11,7 @@ Following directory structure expected:
 ```
 ./        -> oms "root" directory, by default it is current directory
     html/    -> web-UI directory with HTML, js, css, images...
+             disk.ini  -> (optional) disk usage control settings to set storage quotas
     etc/     -> config files directory, contain template(s) to run models
     log/     -> recommended log files directory
     models/
@@ -22,7 +23,6 @@ Following directory structure expected:
               io/upload    -> user directory to upload files
     job/  -> model run jobs control directory
           job.ini   -> job control settings
-          disk.ini  -> (optional) disk usage control settings to set storage quotas
           active/   -> active model run state files
           history/  -> model run history files
           past/     -> (optional) shadow copy of history folder, invisible to the end user
@@ -254,6 +254,7 @@ Above assume following directory structure:
         oms    -> oms web service executable, on Windows: `oms.exe`
         dbcopy -> dbcopy utility executable, on Windows: `dbcopy.exe`
     html/    -> web-UI directory with HTML, js, css, images...
+             disk.ini  -> (optional) disk usage control settings to set storage quotas for Bob and Alice
     etc/     -> config files directory, contain template(s) to run models
     alice/   -> user Alice "root" directory
         log/     -> recommended Alice's log files directory
@@ -275,7 +276,6 @@ Above assume following directory structure:
                   io/upload    -> Bob's directory to upload files
     job/  -> model run jobs control directory, it must be shared between all users
           job.ini   -> (optional) job control settings
-          disk.ini  -> (optional) disk usage control settings to set storage quotas for Bob and Alice
           active/   -> active model run state files
           history/  -> model run history files
           past/     -> (optional) shadow copy of history folder, invisible to the end user
@@ -296,8 +296,8 @@ sudo -u oms OM_ROOT=/shared/bob   bash -c 'source ~/.bashrc; bin/oms -l localhos
 
 ### Cloud disks usage: limit storage space usage
 
-You may want to set the limits on disk space usage and enforce storage cleanup by users. It can be done through `job/disk.ini` file.
-If `job/disk.ini` exists then `oms` web-service will monitor and report disk usage by user(s) and may set a limit on storage space.
+You may want to set the limits on disk space usage and enforce storage cleanup by users. It can be done through `etc/disk.ini` file.
+If `etc/disk.ini` exists then `oms` web-service will monitor and report disk usage by user(s) and may set a limit on storage space.
 You can set a limit for individual user, group of users and grand total space limit on storage space used by all users.
 If user exceeding disk space quotas then she/he cannot run the model or upload files to cloud, only download is available.
 User can [Cleanup Disk Space through UI](Ompp-UI-Disk-Space-Cleanup).
@@ -308,7 +308,7 @@ Example of `disk.ini`:
 ;   "user" term below means oms instance
 ;   "user name" is oms instance name, for example: "localhost_4040"
 ;
-; if job/disk.ini file exists then storage usage control is active
+; if etc/disk.ini file exists then storage usage control is active
 
 [Common]
 
@@ -946,6 +946,7 @@ For that I am usually creating "user" `test`.
         dbcopy -> dbcopy utility executable
     html/    -> web-UI directory with HTML, js, css, images...
     etc/     -> config files directory, contain template(s) to run models
+             disk.ini  -> (optional) disk usage control settings to set storage quotas Bob and Alice
     log/     -> recommended log files directory
     alice/   -> user Alice "root" directory
         log/     -> recommended Alice's log files directory
@@ -967,7 +968,6 @@ For that I am usually creating "user" `test`.
                   io/upload    -> Bob's directory to upload files
     job/  -> model run jobs control directory, it must be shared between all users
           job.ini   -> (optional) job control settings
-          disk.ini  -> (optional) disk usage control settings to set storage quotas Bob and Alice
           active/   -> active model run state files
           history/  -> model run history files
           past/     -> (optional) shadow copy of history folder, invisible to the end user
