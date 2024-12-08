@@ -35,6 +35,20 @@ parameter_group PG12_SchoolOneFate  //EN Primary School
 };
 ```
 
+The name of a model code module, quoted, can also be an element of a parameter group.
+It will be expanded into a list of all the parameters declared in the module,
+in lexicographical order.
+For example
+
+```cpp
+parameter_group PG0_FertilityParameters  //EN Fertility parameters
+{
+	"Fertility.mpp"
+};
+```
+
+declares a parameter group named `PG0_FertilityParameters` containing all parameters delcared in the `Fertility.mpp` model code module.
+
 Derived parameters in a `parameter_group` are absent from the hierarchical display of parameters in the model UI.
 Derived parameters can be displayed in the UI as [described below](#derived-parameters-as-tables).
 
