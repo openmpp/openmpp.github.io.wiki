@@ -47,7 +47,7 @@ parameter_group PG0_FertilityParameters  //EN Fertility parameters
 };
 ```
 
-declares a parameter group named `PG0_FertilityParameters` containing all parameters delcared in the `Fertility.mpp` model code module.
+declares a parameter group named `PG0_FertilityParameters` containing all parameters declared in the `Fertility.mpp` model code module.
 
 Derived parameters in a `parameter_group` are absent from the hierarchical display of parameters in the model UI.
 Derived parameters can be displayed in the UI as [described below](#derived-parameters-as-tables).
@@ -79,6 +79,20 @@ table_group TG04_Education //EN Education
     TG04_Secondary
 };
 ```
+
+The name of a model code module, quoted, can also be an element of a table group.
+It will be expanded into a list of all the tables declared in the module,
+in lexicographical order.
+For example
+
+```cpp
+table_group TG0_AllTables //EN All tables in Tables.mpp
+{
+	"Tables.mpp"
+};
+```
+
+declares a table group named `TG0_AllTables` containing all tables declared in the `Tables.mpp` model code module.
 
 [[back to topic contents]](#topic-contents)
 
