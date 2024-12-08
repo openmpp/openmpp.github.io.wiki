@@ -14,7 +14,9 @@ Groups are hierarchical collections of parameters, tables and attributes declare
 ### Parameter groups
 
 A parameter group is a named, ordered list of parameters and other parameter groups.
-Parameter groups are described here.
+Parameter groups are described
+[here](Parameter-and-Table-Display-and-Content#parameter-groups)
+.
 
 [[back to topic contents]](#topic-contents)
 
