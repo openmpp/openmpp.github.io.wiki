@@ -13,8 +13,19 @@ Groups are hierarchical collections of parameters, tables and attributes declare
 
 ### Parameter groups
 
-A parameter group is a named, ordered list of parameters and other parameter groups.
-Parameter groups are described
+A parameter group is a named, ordered list of parameters and other parameter groups, e.g.
+
+```cpp
+parameter_group PG12_SchoolOneFate  //EN Primary School 
+{
+    Educ1Model,
+    PG10_SchoolOneFateBase,
+    PG11_SchoolOneFateRefined,
+    PG10_ShoolOneTracking
+};
+```
+
+Parameter groups are described in a wiki subtopic
 [here](Parameter-and-Table-Display-and-Content#parameter-groups)
 .
 
@@ -22,8 +33,20 @@ Parameter groups are described
 
 ### Table groups
 
-A table group is a named, ordered list of tables and other table groups.
-Parameter groups are described here.
+A table group is a named, ordered list of tables and other table groups, e.g.
+
+```cpp
+table_group TG04_Education //EN Education
+{
+    TG04_Preschool,
+    TG04_Primary,
+    TG04_Secondary
+};
+```
+
+Table groups are described in a wiki subtopic
+[here](Parameter-and-Table-Display-and-Content#table-groups)
+.
 
 [[back to topic contents]](#topic-contents)
 

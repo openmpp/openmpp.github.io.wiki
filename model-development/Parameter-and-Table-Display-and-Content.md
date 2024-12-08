@@ -71,7 +71,7 @@ Table groups can be used for run-time table selection using model options `Table
 
 The following example declares a table group named `TG04_Education` which consists of three other table groups.
 
-```code
+```cpp
 table_group TG04_Education //EN Education
 {
     TG04_Preschool,
