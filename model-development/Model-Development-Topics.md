@@ -32,7 +32,7 @@ This topic contains links to model development topics which have not yet been in
 * [OpenM++ Compiler](Omc-Run-Options): OpenM++ compiler arguments and options
 * [Parameter and Table Display and Content](Parameter-and-Table-Display-and-Content): Control parameter and table presence and display
 * [Population Size and Scaling](Population-Size-and-Scaling): How a model specifies population size and population scaling
-* [Screened Tables](Screened-Tables): Confidentiality protection for entity tables
+* [Screened Tables](Screened-Tables): Customized Statistical Disclosure Control for entity tables
 * [Symbol Labels and Notes](Symbol-Labels-and-Notes): Human-language labels and notes for model symbols
 * [Tables](Tables): Output tables
 * [Test Models](Test-Models): The test_models utility to build, run, and compare model results
