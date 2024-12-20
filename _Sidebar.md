@@ -335,6 +335,7 @@
 * [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 * [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
 * [POST a request to close model database](Oms-API-POST-close-model-database)
+* [POST a request to delete the model](Oms-API-POST-model-delete)
 * [POST a request to open database file](Oms-API-POST-open-database-file)
 * [POST a request to cleanup database file](Oms-API-POST-cleanup-database-file)
 * [GET the list of database cleanup log(s)](Oms-API-GET-list-of-database-cleanup-logs)
