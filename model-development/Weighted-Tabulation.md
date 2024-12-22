@@ -37,7 +37,7 @@ error : weighted tabulation is not allowed with a time-based model, use populati
 
 There may be situations where it makes sense for a time-based model to have entity weights.
 For example, a model with a non-interacting population of weighted entities might be time-based to implement dynamic calibration to exogenous control totals.
-To permit this, weighted tabulation can be explicitly allowed for a time-based model using the statement
+To override the default behaviour and allow weighted tabulation for a time-based model, use the following statement
 
 ```cpp
 options weighted_tabulation_allow_time_based = on;
