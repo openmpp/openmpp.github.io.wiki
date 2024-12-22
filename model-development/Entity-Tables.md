@@ -67,30 +67,31 @@ delta2       | The square of the difference in value between exit and entrance.
 
 ### Accumulators
 
- Keyword | Description
----------|----------------------
-unit     |
-sum      |
-minimum  |
-maximum  |
-gini     |
-P1       |
-P2       |
-P5       |
-P10      |
-P20      |
-P25      |
-P30      |
-P40      |
+ Keyword | Description | Notes
+---------|-------------|--------
+unit     |  | 
+sum      |  | 
+mean     |  | 
+minimum  |  | 
+maximum  |  | 
+gini     |  | 
+P1       |  | 
+P2       |  | 
+P5       |  | 
+P10      |  | 
+P20      |  | 
+P25      |  | 
+P30      |  | 
+P40      |  | 
 P50      | median
-P60      |
-P70      |
-P75      |
-P80      |
-P90      |
-P95      |
-P98      |
-P99      |
+P60      |  | 
+P70      |  | 
+P75      |  | 
+P80      |  | 
+P90      |  | 
+P95      |  | 
+P98      |  | 
+P99      |  | 
 
 [[back to topic contents]](#topic-contents)
 
