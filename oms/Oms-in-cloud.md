@@ -373,13 +373,13 @@ StopTimeout   = 180     ; seconds, max time to stop server or cluster
 
 Servers   = cpc-1, cpc-2, cpc-3, cpc-4  ; computational servers or clusters
 
-StartExe  = /bin/bash                  ; default executable to start server
-StopExe   = /bin/bash                  ; default executable to stop server
-ArgsBreak = -@-                        ; arguments delimiter in StartArgs or StopArgs line
-                                       ; delimiter can NOT contain ; or # chars, which are reserved for # comments
-                                       ; it can be any other delimiter of your choice, e.g.: +++
+StartExe  = /bin/bash              ; default executable to start server, if empty then server is always ready, no startup
+StopExe   = /bin/bash              ; default executable to stop server, if empty then server is always ready, no shutdown
+ArgsBreak = -@-                    ; arguments delimiter in StartArgs or StopArgs line
+                                   ; delimiter can NOT contain ; or # chars, which are reserved for # comments
+                                   ; it can be any other delimiter of your choice, e.g.: +++
 ; StartArgs = ../etc/compute-start.sh    ; default command line arguments to start server, server name will be appended
-; StopArgs  = ../etc/compute-stop.sh     ; default command line arguments to start server, server name will be appended
+; StopArgs  = ../etc/compute-stop.sh     ; default command line arguments to stop server, server name will be appended
 
 [cpc-1]
 Cpu       = 16          ; default: 1 CPU core
@@ -438,10 +438,10 @@ Oms is using `StartExe` and `StartArgs` in order to start each server. On Linux 
 ```
 On Windows you can use `cmd` or PowerShell in order to control servers. Related part of `job.ini` can look like:
 ```
-StartExe  = cmd                         ; default executable to start server
+StartExe  = cmd                         ; default executable to start server, if empty then server is always ready, no startup
+StopExe   = cmd                         ; default executable to stop server, if empty then server is always ready, no shutdown
 StartArgs = /C-@-etc\compute-start.bat  ; default command line arguments to start server, server name will be appended
-StopExe   = cmd                         ; default executable to stop server
-StopArgs  = /C-@-etc\compute-stop.bat   ; default command line arguments to start server, server name will be appended
+StopArgs  = /C-@-etc\compute-stop.bat   ; default command line arguments to stop server, server name will be appended
 
 ```
 which result in following command to start server:
@@ -556,10 +556,10 @@ StopTimeout   = 90    ; seconds, max time to stop server or cluster
 
 Servers   = dc1, dc2     ; computational servers or clusters for MPI jobs
 
-StartExe  = /bin/bash                       ; default executable to start server
-StopExe   = /bin/bash                       ; default executable to stopt server
-StartArgs = ../etc/az-start.sh-@-dm_group   ; default command line arguments to start server, server name will be appended
-StopArgs  = ../etc/az-stop.sh-@-dm_group    ; default command line arguments to start server, server name will be appended
+StartExe  = /bin/bash                     ; default executable to start server, if empty then server is always ready, no startup
+StopExe   = /bin/bash                     ; default executable to stop server, if empty then server is always ready, no shutdown
+StartArgs = ../etc/az-start.sh-@-dm_group ; default command line arguments to start server, server name will be appended
+StopArgs  = ../etc/az-stop.sh-@-dm_group  ; default command line arguments to stop server, server name will be appended
 
 ArgsBreak = -@-                    ; arguments delimiter in StartArgs or StopArgs line
                                    ; delimiter can NOT contain ; or # chars, which are reserved for # comments

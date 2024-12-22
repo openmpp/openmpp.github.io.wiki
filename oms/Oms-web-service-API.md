@@ -574,6 +574,9 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [POST a request to close model database](Oms-API-POST-close-model-database)
     POST /api/admin/model/:model/close
 
+#### [POST a request to delete the model](Oms-API-POST-model-delete)
+    POST /api/admin/model/:model/delete
+
 #### [POST a request to open database file](Oms-API-POST-open-database-file)
     POST /api/admin/db-file-open/:path
 
