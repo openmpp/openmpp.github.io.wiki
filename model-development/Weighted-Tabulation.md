@@ -35,6 +35,14 @@ If weighting is turned on in a time-based model, an error message like the follo
 error : weighted tabulation is not allowed with a time-based model, use population scaling instead.
 ```
 
+There may be situations where it makes sense for a time-based model to have entity weights.
+For example, a model with a non-interacting population of weighted entities might be time-based to implement dynamic calibration to exogenous control totals.
+To permit this, weighted tabulation can be explicitly allowed for a time-based model using the statement
+
+```cpp
+options weighted_tabulation_allow_time_based = on;
+```
+
 When weighting is turned on, each entity has a new built-in attribute named `entity_weight`, of type `double`.  Usually model code does not assign a value directly to `entity_weight`.  Instead, before entities are created for a case, model code sets the initial value of `entity_weight` for all entities in the case by calling the function `set_initial_weight`, as in the following contrived example:
 
 ```cpp
