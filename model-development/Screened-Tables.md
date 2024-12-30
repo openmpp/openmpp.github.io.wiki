@@ -61,16 +61,15 @@ table snapshot screened1 Person EarningsAt50
 The table property `screened1` specifies that it will be screened using screening method #1,
 which uses the C++ transformation function `TransformScreened1`.
 
-That means that each of the three accumulators (statistics) in each cell of `EarningsAt50`
-(it has only one cell) will be subject to modification by the developer-supplied C++ function `TransformScreened1`.
+That means that each of the three accumulators (statistics) in the single cell of `EarningsAt50`
+will be subject to modification by the developer-supplied C++ function `TransformScreened1`.
 This function is called automatically when the simulation of each sub/member/replicate completes,
-for each cell (including margin cells if any) and for each accumulator (statistic) of this table
-(and of any other tables screened using screening method #1).
+for each value in this table.
 
-The developer-supplied function `TransformScreened1` takes 8 arguments,
-whose values are supplied by the framework and which are described in more detail [below](#arguments).
+The developer-supplied function `TransformScreened1` takes 8 arguments (described [below](#arguments)),
+whose values are supplied by the framework.
 The first argument `in_value` is a value in the table before modification.
-The function returns a single value: the possibly modified value.
+The function returns the possibly modified value.
 Here's an example of the function body of `TransformScreened1`
 defined in the model code module `SM1/code/ScreeningCode.ompp`:
 
