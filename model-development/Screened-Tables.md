@@ -143,7 +143,8 @@ Extrema collections might be smaller than the specified size if there are fewer 
 
 Reducing the size of extrema collections reduces memory and processing requirements.
 
-M is set to 0 by default, to avoid the computational and memory overhead of maintaining these collections for each cell of each screened table unless needed by the screening method.
+M is set to 0 by default for all four screening methods,
+to avoid the computational and memory overhead of maintaining these collections for each cell of each screened table unless needed by the screening method.
 
 [[back to topic contents]](#topic-contents)
 
