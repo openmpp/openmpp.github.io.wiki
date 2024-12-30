@@ -44,7 +44,7 @@ and example screening code can be pasted into the body of the function `Transfor
 To activate one of the four screening methods for a given entity table,
 include exactly one of the four keywords `screened1`, `screened2`, `screened3`, or `screened4` in the table's properties,
 and supply a definition for the corresponding C++ transformation function.
-For example,
+For example, the following table is declared in `SM1/code/ScreenedTables.ompp`:
 
 ```
 table snapshot screened1 Person EarningsAt50
@@ -58,13 +58,14 @@ table snapshot screened1 Person EarningsAt50
 };
 ```
 
-specifies that the table `EarningsAt50` will be screened using screening method #1,
+The table property `screened1` specifies that this will be screened using screening method #1,
 which uses the C++ transformation function `TransformScreened1`.
 
 That means that each of the three accumulators (statistics) in each cell of `EarningsAt50`
 (which has only one cell) will be subject to modification by the developer-supplied C++ function `TransformScreened1`.
 This function is called automatically when the simulation of each sub completes,
-for each cell and for each accumulator (statistic) of each table screened using screening method #1.
+for each cell (including margins if present) and for each accumulator (statistic) of this table
+(and of any other tables screened using screening method #1).
 
 The developer-supplied function `TransformScreened1` takes 8 arguments,
 whose values are supplied by the framework and which are described in more detail below.
