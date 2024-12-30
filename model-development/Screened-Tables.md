@@ -126,17 +126,17 @@ content to follow
 
 ### Extrema collections
 
-The screening function arguments `smallest` and `largest` are collections containing the highest M and lowest M observations underlying the value being screened,
+The screening function arguments `smallest` and `largest` are collections containing the highest M and lowest M observations in the table cell containing the value being screened,
 where M is a configurable constant for each of the four screening methods.
-To set an appropriate value for M, use a corresponding option `screened_extremas[1-4]_size` in model code
-For example the following statement causes the highest 3 and lowest 3 observations to be held in each  extrema collections for method #1:
+To set an appropriate value for M, use the corresponding option `screened[1-4]_extremas_size` in model code.
+For example, the following statement causes the highest 3 and lowest 3 observations to be held in the   `smallest` and 'largest` extrema collections for method #1:
 
 ```cpp
 options screened1_extremas_size = 3;
 ```
 Reducing the size of the extrema collections reduces memory and processing requirements.
 
-M is set to 0 by default, to avoid the computational and memory overhead of maintaining these collections unless expecitily needed by the screenign method.
+M is set to 0 by default, to avoid the computational and memory overhead of maintaining these collections for each cell of each screened table unless explicitly needed by the screening method.
 
 [[back to topic contents]](#topic-contents)
 
