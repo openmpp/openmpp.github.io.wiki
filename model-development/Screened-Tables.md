@@ -62,10 +62,10 @@ This function is called automatically when the simulation of the sub completes,
 for each cell and for each accumulator (statistic) of each table to be screened using screening method #1.
 
 The developer-supplied function `TransformScreened1` takes 8 arguments,
-whose values are supplied by the framework.
-The 8 arguments are described in more detail below.
-The first argument `in_value` is the value of the statistic in the table cell before modification.
-Here's an example of the body of the function,
+whose values are supplied by the framework and which are described in more detail below.
+The first argument `in_value` is a value in the table before modification.
+The function returns a single value, the value after modification.
+Here's an example of the body of function `TransformScreened1`
 defined in the module `SM1/code/ScreeningCode.ompp`:
 
 ```cpp
@@ -93,7 +93,7 @@ double TransformScreened1(
 The C++ code in this function rounds all table values to the nearest 100.
 For simplicity, this code is not robust to negative values.
 
-The unscreened table (without `screened1` in the table declaration),
+An unscreened version of this table (without `screened1` in the table declaration),
 looks like this:
 
  value | label
