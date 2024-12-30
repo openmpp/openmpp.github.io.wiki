@@ -15,7 +15,7 @@ or to round values to avoid impressions of spurious accuracy in model outputs.
 * [Syntax and simple example](#syntax-and-simple-example) Syntax and simple example
 * [Limitations](#limitations) Limitations
 * [Extrema Collections](#extrema-collections) Extrema collections
-* [Arguments](#arguments) Arguments
+* [Arguments](#arguments) Arguments of the transformation function
 * [Examples](#examples) Examples
 
 ### Introduction
@@ -58,19 +58,19 @@ table snapshot screened1 Person EarningsAt50
 };
 ```
 
-The table property `screened1` specifies that this will be screened using screening method #1,
+The table property `screened1` specifies that it will be screened using screening method #1,
 which uses the C++ transformation function `TransformScreened1`.
 
 That means that each of the three accumulators (statistics) in each cell of `EarningsAt50`
-(which has only one cell) will be subject to modification by the developer-supplied C++ function `TransformScreened1`.
-This function is called automatically when the simulation of each sub completes,
-for each cell (including margins if present) and for each accumulator (statistic) of this table
+(it has only one cell) will be subject to modification by the developer-supplied C++ function `TransformScreened1`.
+This function is called automatically when the simulation of each sub/member/replicate completes,
+for each cell (including margin cells if any) and for each accumulator (statistic) of this table
 (and of any other tables screened using screening method #1).
 
 The developer-supplied function `TransformScreened1` takes 8 arguments,
-whose values are supplied by the framework and which are described in more detail below.
+whose values are supplied by the framework and which are described in more detail [below](#arguments).
 The first argument `in_value` is a value in the table before modification.
-The function returns a single value, the value after modification.
+The function returns a single value: the possibly modified value.
 Here's an example of the function body of `TransformScreened1`
 defined in the model code module `SM1/code/ScreeningCode.ompp`:
 
@@ -85,11 +85,11 @@ double TransformScreened1(
 
     // notional example of transformation (round to 00's)
     
-    // scale to 100's
+    // scale value down by 100x
     out_value = in_value / 100.0;
     // round to nearest integer
     out_value = std::trunc(out_value + 0.5);
-    // scale back to original units
+    // scale value up by 100x
     out_value *= 100.0;
 
     return out_value;
