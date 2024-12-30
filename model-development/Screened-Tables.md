@@ -10,7 +10,10 @@ Screened tables let model developers implement Statistical Disclosure Control po
 #### Topic contents
 * [Introduction](#introduction) Introduction
 * [Overview](#overview) Overview
-* [Syntax](#syntax) Syntax
+* [Syntax and simple example](#syntax-and-simple-example) Syntax and simple example
+* [Limitations](#limitations) Limitations
+* [Extrema Collections](#extrema-collections) Extrema collections
+* [Arguments](#arguments) Arguments
 * [Examples](#examples) Examples
 
 ### Introduction
@@ -27,14 +30,14 @@ Selected References:
 ### Overview
 
 The examples in this topic are based on the model `SM1` in the OpenM++ distribution in `OM_ROOT/models/SM1`.
-`SM1` is a sikple model which adds several attributes to the `NewCaseBased` model to provide raw material for the wiki examples.
+`SM1` is a simple model which adds several attributes to the `NewCaseBased` model to provide raw material for the examples in this topic.
 
-Most example tables in this topic can be pasted into the module `SM1/code/ScreenedTables.ompp`,
-and example screening code pasted into the body of the function `TransformScreened1` in `SM1/code/ScreeneingCode.ompp`.
+The example tables in this topic can be pasted into the module `SM1/code/ScreenedTables.ompp`,
+and example screening code can be pasted into the body of the function `TransformScreened1` in `SM1/code/ScreeneingCode.ompp`.
 
 [[back to topic contents]](#topic-contents)
 
-### Syntax
+### Syntax and simple example
 
 To activate one of the four screening methods for a given entity table,
 include exactly one of the four keywords `screened1`, `screened2`, `screened3`, or `screened4` in the table's properties.
@@ -102,7 +105,7 @@ looks like this:
 99203.9 | Average earnings
 101191 | Median earnings
 
-whereas the screened version (with `screened1` in the table declaration),
+whereas the screened version (with `screened1` in the table declaration as above),
 looks like this:
 
  value | label
@@ -111,6 +114,15 @@ looks like this:
 99200  | Average earnings
 101200 | Median earnings
 
+[[back to topic contents]](#topic-contents)
+
+### Limitations
+
+content to follow
+
+[[back to topic contents]](#topic-contents)
+
+### Extrema collections
 
 Screening information includes a pair of 'extrema' collections containing the highest and lowest observations underlying the value being screened.
 By default, these collections hold the highest 5 and lowest 5 observations.
@@ -120,8 +132,17 @@ For example the following statement causes only the highest 3 and lowest 3 obser
 ```cpp
 options screened1_extremas_size = 3;
 ```
-
 Reducing the size of the extrema collections reduces memory and processing requirements.
+
+[[back to topic contents]](#topic-contents)
+
+### Arguments
+
+content to follow
+
+[[back to topic contents]](#topic-contents)
+
+
 
 [[back to topic contents]](#topic-contents)
 
