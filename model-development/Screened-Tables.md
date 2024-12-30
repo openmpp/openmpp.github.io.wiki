@@ -145,6 +145,17 @@ Extrema collections can contain the special floating point values +inf and -inf.
 They never contain the special floating point value NaN,
 because a NaN increment is treated as a run-time model error by OpenM++.
 
+Only certain statistics are considered eligible for extrema collections.
+They are
+
+ Statistic    
+--------------
+`sum`
+`minimum`
+`maximum`
+`mean`
+
+
 Reducing the size of extrema collections reduces memory and processing requirements.
 
 M is set to 0 by default for all four screening methods,
@@ -154,7 +165,9 @@ to avoid the computational and memory overhead of maintaining these collections 
 
 ### Arguments
 
-Subtopics:
+This subtopic describes the arguments to the developer-supplied screening function.
+
+Technical reference sections in this subtopic.
 * [Screening function header](#Screening-function-header)
 * [statistic enumeration](#statistic-enumeration)
 * [increment enumeration](#increment-enumeration)
@@ -171,8 +184,8 @@ on the second invocation of the function.
 `description`  |  `EarningsAt50: accumulator 1: mean(value_out(interval(earnings)))` | A descriptive string which can be useful in debugging sessions.  Don't attempt to parse it for content.
 `statistic`    |  `mean (4)` | The enumerator for the statistic for use in function code, e.g. `omr::mean`
 `increment`    |  `value_out (7)` | The enumerator for the increment for use in function code, e.g. `omr::value_out`
-`observations` |  `2538.0000000000000` | The number of observations (increments) in the cell.  It is always unweighted, even if the table is weighted.  The value is less than the 5,000 cases in the `SM1` Default run due to mortality before age 50.
-`extrema_size` |  `3` | Identical to the value supplied in the `screened1_extremas_size` option for use in function code.  This is the maximum possible size of the extrema collections.  The actual size may be less if there are fewer observations in the cell.
+`observations` |  `2538.0000000000000` | The number of observations (increments) in the cell.  It is always unweighted, even if the table is weighted.  The value is less than the 5,000 cases in the `Default` `SM1` run due to mortality before age 50.
+`extrema_size` |  `3` | Identical to the value supplied in the `screened1_extremas_size` option, for use in function code.  This is the maximum possible size of the extrema collections.  The actual size may be less if there are fewer observations in the cell.
 `smallest`     | `{0.0000000000000000, 0.0000000000000000, 0.0000000000000000}` | The extrema collection is  one of the standard C++ container types.  See code examples elsewhere in this topic for use.  The values are all zero in this example because the distribution of earnings in `SM1` is mixed discrete-continuous, with a large subpopulation having zero earnings.
 `largest`      | `{370810.00000000000, 398272.00000000000, 484007.00000000000}` | The three highest observed earnings.
 

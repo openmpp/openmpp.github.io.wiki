@@ -107,7 +107,7 @@ Also referred to in this wiki as statistics.
 
  Keyword | Description | Notes
 ---------|-------------|--------
-unit     |  | Count of increments, weighted if table is weighted
+unit     |  | Count of increments, weighted if the table is weighted
 sum      |  | 
 minimum  |  | 
 maximum  |  | 
