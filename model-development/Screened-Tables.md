@@ -1,9 +1,11 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Screened Tables**
 
-Screened tables allow model developers to implement Statistical Disclosure Control policies at the cell level of entity tables.
+Screened tables let model developers implement Statistical Disclosure Control policies at the cell level of entity tables, or deliberately suppress statistically unreliable cells.
 
 #### Related topics
+* [Entity Tables](Entity-Tables)
 * [Model Code](model-code)
+
 
 #### Topic contents
 * [Introduction](#introduction) Introduction
@@ -15,22 +17,89 @@ Screened tables allow model developers to implement Statistical Disclosure Contr
 
 content to follow.
 
-[[back to topic contents]](#topic-contents)
-
-### Overview
-
 Selected References:
 
 * [Statistical disclosure control (Wikipedia)&#8599;](https://en.wikipedia.org/wiki/Statistical_disclosure_control)
 * [The SACRO guide to statistical output checking&#8599;](https://zenodo.org/records/10054629)
 
+[[back to topic contents]](#topic-contents)
 
+### Overview
+
+The examples in this topic are based on the model `SM1` in the OpenM++ distribution in `OM_ROOT/models/SM1`.
+`SM1` is a sikple model which adds several attributes to the `NewCaseBased` model to provide raw material for the wiki examples.
+
+Most example tables in this topic can be pasted into the module `SM1/code/ScreenedTables.ompp`,
+and example screening code pasted into the body of the function `TransformScreened1` in `SM1/code/ScreeneingCode.ompp`.
 
 [[back to topic contents]](#topic-contents)
 
 ### Syntax
 
+To activate one of the four screening methods for a given entity table,
+include exactly one of the four keywords `screened1`, `screened2`, `screened3`, or `screened4` in the table's properties.
+Table properties, ordered arbitrarily,
+follow the `table` keyword and precede the kind of entity which the table tabulates.
+For example,
+
+```
+table snapshot screened1 Person EarningsAt50
+[trigger_entrances(integer_age, 50)]
+{
+    {
+        unit,           //EN Persons
+        mean(earnings), //EN Average earnings
+        P50(earnings)   //EN Median earnings
+    }
+};
+```
+
+specifies that the table `EarningsAt50` will be screened using screening method #1.
+
+That means that each of the three accumulators (statistics) in each cell of `EarningsAt50`
+(which has only one cell) will be subject to modification by the developer-supplied C++ function `TransformScreened1`.
+This function is called automatically when the simulation of the sub completes.
+
+The developer-supplied function `TransformScreened1` takes 8 arguments,
+whose values are supplied by the framework.
+The 8 arguments are described in more detail below.
+The first argument `in_value` is the value of the statistic in the table cell before modification.
+Here's an example of the body of the function 
+
+```cpp
+double TransformScreened1(
+    const double in_value,
+...
+)
+{
+    /// transformed value, initialized to quiet NaN (shows as empty)
+    double out_value = UNDEF_VALUE;
+
+    // notional example of transformation (round to 00's)
+    
+    // scale to 100's
+    out_value = in_value / 100.0;
+    // round to nearest integer
+    out_value = std::trunc(out_value + 0.5);
+    // scale back to original units
+    out_value *= 100.0;
+
+    return out_value;
+}
+```
+
 content to follow.
+
+Screening information includes a pair of 'extrema' collections containing the highest and lowest observations underlying the value being screened.
+By default, these collections hold the highest 5 and lowest 5 observations.
+The number of observations in these collections can be changed using the 4 `screened_extremas[1-4]_size` options.
+For example the following statement causes only the highest 3 and lowest 3 observations to be held in the extrema collections for method #1:
+
+```cpp
+options screened1_extremas_size = 3;
+```
+
+Reducing the size of the extrema collections reduces memory and processing requirements.
 
 [[back to topic contents]](#topic-contents)
 

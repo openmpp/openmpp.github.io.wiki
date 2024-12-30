@@ -69,29 +69,31 @@ delta2       | The square of the difference in value between exit and entrance.
 
  Keyword | Description | Notes
 ---------|-------------|--------
-unit     |  | 
+unit     |  | Count of increments, weighted if table is weighted
 sum      |  | 
-mean     |  | 
 minimum  |  | 
 maximum  |  | 
-gini     |  | 
-P1       |  | 
+mean     |  | 
+variance |  | 
+stdev    |  | 
+Pn       |  | 
 P2       |  | 
 P5       |  | 
 P10      |  | 
 P20      |  | 
-P25      |  | 
+P25      | Q1 | 
 P30      |  | 
 P40      |  | 
-P50      | median
+P50      | Median |
 P60      |  | 
 P70      |  | 
-P75      |  | 
+P75      | Q3 | 
 P80      |  | 
 P90      |  | 
 P95      |  | 
 P98      |  | 
 P99      |  | 
+gini     |  | 
 
 [[back to topic contents]](#topic-contents)
 

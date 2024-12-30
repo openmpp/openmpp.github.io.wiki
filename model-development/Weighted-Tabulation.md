@@ -90,9 +90,9 @@ table Person DurationOfLife //EN Duration of Life
 };
 ```
 
-would emit a warning like
+would emit an error like
 ```
-warning : weighting is not supported for ordinal statistic 'P50' in table 'DurationOfLife' ...
+error : weighting is not supported for statistic 'P50' in table 'DurationOfLife', consider using untransformed ...
 ```
 
 [[back to topic contents]](#topic-contents)
