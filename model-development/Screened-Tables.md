@@ -1,6 +1,8 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Screened Tables**
 
-Screened tables let model developers implement Statistical Disclosure Control policies at the cell level of entity tables, or deliberately suppress statistically unreliable cells.
+Screened tables let model developers implement Statistical Disclosure Control policies at the cell level of entity tables.
+Screened tables can also be used to suppress statistically unreliable cells,
+or to round values to avoid impressions of spurious accuracy in model outputs.
 
 #### Related topics
 * [Entity Tables](Entity-Tables)
@@ -139,10 +141,6 @@ Reducing the size of the extrema collections reduces memory and processing requi
 ### Arguments
 
 content to follow
-
-[[back to topic contents]](#topic-contents)
-
-
 
 [[back to topic contents]](#topic-contents)
 
