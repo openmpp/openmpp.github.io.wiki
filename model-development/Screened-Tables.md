@@ -133,11 +133,13 @@ The screening function arguments `smallest` and `largest` are collections contai
 where M is a configurable constant for each of the four screening methods.
 These collections allow implementing 'dominance' rules for cell suppression, e.g. suppress a cell total if the top 3 observations in the cell account for more than 70% of the total.
 To set an appropriate value for M, use the corresponding option `screened[1-4]_extremas_size` in model code.
-For example, the following statement retains the highest 3 and lowest 3 observations in the `smallest` and 'largest` extrema collections for method #1:
+For example, the following statement retains the highest 3 and lowest 3 observations in the `smallest` and `largest` extrema collections for method #1:
 
 ```cpp
 options screened1_extremas_size = 3;
 ```
+
+Extrema collections might be smaller than the specified size if there are fewer than that many observations in the cell.
 
 Reducing the size of extrema collections reduces memory and processing requirements.
 
