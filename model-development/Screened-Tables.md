@@ -70,7 +70,7 @@ The developer-supplied function `TransformScreened1` takes 8 arguments (describe
 whose values are supplied by the framework.
 The first argument `in_value` is a value in the table before modification.
 The function returns the possibly modified value.
-Here's an example of the function body of `TransformScreened1`
+Here's an example function body of `TransformScreened1`
 defined in the model code module `SM1/code/ScreeningCode.ompp`:
 
 ```cpp
@@ -96,7 +96,7 @@ double TransformScreened1(
 ```
 
 The C++ code in this example rounds all table values to the nearest 100.
-Note that this example code does not perform as expected for negative values.
+Note that this simplified code might not perform as desired for negative values.
 
 An unscreened version of this table (without `screened1` in the table declaration),
 produces these results:
@@ -140,7 +140,85 @@ Reducing the size of the extrema collections reduces memory and processing requi
 
 ### Arguments
 
-content to follow
+```cpp
+/**
+ * Table screening transformation function #1
+ *
+ * @param   in_value     The table value subject to transformation.
+ * @param   description  A formatted string describing the table and statistic.
+ * @param   statistic    The statistic of the accumulator, e.g. sum, mean.
+ * @param   increment    The increment of the accumulator, e.g. delta, value_out.
+ * @param   observations The count of observations in the cell (# of increments).
+ * @param   extrema_size The maximum size M of the two extrema collections (configurable)
+ * @param   smallest     The extrema collection containing the smallest M observations.
+ * @param   largest      The extrema collection containing the largest M observations.
+ *
+ * @returns The transformed version of in_value.
+ */
+double TransformScreened1(
+    const double in_value,
+    const char* description,
+    const omr::stat statistic,
+    const omr::incr increment,
+    const double observations,
+    const size_t extrema_size,
+    const std::multiset<double>& smallest,
+    const std::multiset<double>& largest
+);
+```
+
+Here are all possible statistics in the enumeration `omr::stat`.
+```cpp
+namespace omr {
+    /// statistic in an entity table
+    enum class stat {
+        unit,
+        sum,
+        minimum,
+        maximum,
+        mean,
+        variance,
+        stdev,
+        P1,
+        P2,
+        P5,
+        P10,
+        P20,
+        P25,
+        P30,
+        P40,
+        P50,
+        P60,
+        P70,
+        P75,
+        P80,
+        P90,
+        P95,
+        P98,
+        P99,
+        gini,
+    };
+} // namespace omr
+```
+
+Here are all possible increments in the enumeration `omr::incr`:
+```cpp
+namespace omr {
+    /// increment in an entity table
+    enum class incr {
+        unused,
+        delta,
+        delta2,
+        nz_delta,
+        value_in,
+        value_in2,
+        nz_value_in,
+        value_out,
+        value_out2,
+        nz_value_out,
+    };
+} // namespace omr
+```
 
 [[back to topic contents]](#topic-contents)
 
