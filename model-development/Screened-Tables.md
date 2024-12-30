@@ -101,7 +101,7 @@ Note that this simplified code might not perform as desired for negative values.
 An unscreened version of this table (without `screened1` in the table declaration),
 produces these results:
 
- value | label
+ Value | Label
 ------:|-----
 2538   | Persons
 99203.9 | Average earnings
@@ -110,7 +110,7 @@ produces these results:
 whereas the screened version (with `screened1` in the table declaration as above),
 produces these results:
 
- value | label
+ Value | Label
 ------:|-----
 2500   | Persons
 99200  | Average earnings
@@ -141,6 +141,10 @@ options screened1_extremas_size = 3;
 
 Extrema collections might be smaller than the specified size if there are fewer than that many observations in the cell.
 
+Extrema collections can contain the special floating point values +inf and -inf.
+They never contain the special floating point value NaN,
+because a NaN increment is treated as a run-time model error by OpenM++.
+
 Reducing the size of extrema collections reduces memory and processing requirements.
 
 M is set to 0 by default for all four screening methods,
@@ -150,6 +154,21 @@ to avoid the computational and memory overhead of maintaining these collections 
 
 ### Arguments
 
+The following table describes the 8 arguments of a screening function.
+
+ Argument      | Example | Notes
+---------------|---------|------
+`in_value`     | | 
+`description`  | |
+`statistic`    | | 
+`increment`    | | 
+`observations` | | 
+`extrema_size` | | 
+`smallest`     | | 
+`largest`      | | 
+
+
+#### Screening function header
 ```cpp
 /**
  * Table screening transformation function #1
@@ -176,8 +195,11 @@ double TransformScreened1(
     const std::multiset<double>& largest
 );
 ```
+[[back to Arguments]](#arguments)
+[[back to topic contents]](#topic-contents)
 
-Here are all possible statistics in the enumeration `omr::stat`.
+#### statistic enumeration
+
 ```cpp
 namespace omr {
     /// statistic in an entity table
@@ -210,8 +232,11 @@ namespace omr {
     };
 } // namespace omr
 ```
+[[back to Arguments]](#arguments)
+[[back to topic contents]](#topic-contents)
 
-Here are all possible increments in the enumeration `omr::incr`:
+#### increment enumeration
+
 ```cpp
 namespace omr {
     /// increment in an entity table
@@ -229,7 +254,7 @@ namespace omr {
     };
 } // namespace omr
 ```
-
+[[back to Arguments]](#arguments)
 [[back to topic contents]](#topic-contents)
 
 ### Examples
