@@ -116,6 +116,9 @@ produces these results:
 99200  | Average earnings
 101200 | Median earnings
 
+To examine the transformation process in action,
+build the Debug version of SM1 and set breakpoints in the function `TransformScreened1` in the module `ScreeningCode.ompp`.
+
 [[back to topic contents]](#topic-contents)
 
 ### Limitations
