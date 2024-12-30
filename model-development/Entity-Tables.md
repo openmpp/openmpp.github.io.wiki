@@ -77,6 +77,8 @@ through the `measures_method` option, as follows:
 In these examples, `income` and `count` are sums which vary over subs, 
 and the run result shows the operations performed on those subs to produce the run result.
 
+[[back to topic contents]](#topic-contents)
+
 ### Increments
 
 An increment is based on the value of an attribute when an entity enters a table cell and the value when it exits the cell.

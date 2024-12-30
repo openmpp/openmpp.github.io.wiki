@@ -100,7 +100,7 @@ An unscreened version of this table (without `screened1` in the table declaratio
 looks like this:
 
  value | label
--------|-----
+------:|-----
 2538   | Persons
 99203.9 | Average earnings
 101191 | Median earnings
@@ -109,7 +109,7 @@ whereas the screened version (with `screened1` in the table declaration as above
 looks like this:
 
  value | label
--------|-----
+------:|-----
 2500   | Persons
 99200  | Average earnings
 101200 | Median earnings
