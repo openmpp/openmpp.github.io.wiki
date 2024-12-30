@@ -58,13 +58,15 @@ specifies that the table `EarningsAt50` will be screened using screening method 
 
 That means that each of the three accumulators (statistics) in each cell of `EarningsAt50`
 (which has only one cell) will be subject to modification by the developer-supplied C++ function `TransformScreened1`.
-This function is called automatically when the simulation of the sub completes.
+This function is called automatically when the simulation of the sub completes,
+for each cell and for each accumulator (statistic) of each table to be screened using screening method #1.
 
 The developer-supplied function `TransformScreened1` takes 8 arguments,
 whose values are supplied by the framework.
 The 8 arguments are described in more detail below.
 The first argument `in_value` is the value of the statistic in the table cell before modification.
-Here's an example of the body of the function 
+Here's an example of the body of the function,
+defined in the module `SM1/code/ScreeningCode.ompp`:
 
 ```cpp
 double TransformScreened1(
@@ -88,7 +90,27 @@ double TransformScreened1(
 }
 ```
 
-content to follow.
+The C++ code in this function rounds all table values to the nearest 100.
+For simplicity, this code is not robust to negative values.
+
+The unscreened table (without `screened1` in the table declaration),
+looks like this:
+
+ value | label
+-------|-----
+2538   | Persons
+99203.9 | Average earnings
+101191 | Median earnings
+
+whereas the screened version (with `screened1` in the table declaration),
+looks like this:
+
+ value | label
+-------|-----
+2500   | Persons
+99200  | Average earnings
+101200 | Median earnings
+
 
 Screening information includes a pair of 'extrema' collections containing the highest and lowest observations underlying the value being screened.
 By default, these collections hold the highest 5 and lowest 5 observations.
