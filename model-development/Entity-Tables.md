@@ -38,9 +38,9 @@ Possible values are
 Indicates that the table is to be computed ignoring weights and population scaling.
 
 * `snapshot`  
-Indicates that the table uses a filter which is `true` only instantaneously,
-that increments are values observed at those instantaneous intervals.
-See section [snapshot tables](#snapshot-tables) below.
+Indicates that the table uses a filter which is `true` only instantaneously
+and that increments are values observed at those instantaneous moments.
+See section [snapshot tables](#snapshot-tables) below for more.
 
 * `screened[1-4]`  
 Indicates that, after the simulation of a sub completes,

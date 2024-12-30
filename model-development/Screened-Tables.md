@@ -42,7 +42,8 @@ and example screening code can be pasted into the body of the function `Transfor
 ### Syntax and simple example
 
 To activate one of the four screening methods for a given entity table,
-include exactly one of the four keywords `screened1`, `screened2`, `screened3`, or `screened4` in the table's properties.
+include exactly one of the four keywords `screened1`, `screened2`, `screened3`, or `screened4` in the table's properties,
+and supply a definition for the corresponding C++ transformation function.
 For example,
 
 ```
