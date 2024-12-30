@@ -154,18 +154,27 @@ to avoid the computational and memory overhead of maintaining these collections 
 
 ### Arguments
 
+Subtopics:
+* [Screening function header](#Screening-function-header)
+* [statistic enumeration](#statistic-enumeration)
+* [increment enumeration](#increment-enumeration)
+
+
 The following table describes the 8 arguments of a screening function.
+The example column contains values pasted from a debugger session
+on a breakpoint in the function `TransformScreened1` in `SM1`,
+on the second invocation of the function.
 
  Argument      | Example | Notes
 ---------------|---------|------
-`in_value`     | | 
-`description`  | |
-`statistic`    | | 
-`increment`    | | 
-`observations` | | 
-`extrema_size` | | 
-`smallest`     | | 
-`largest`      | | 
+`in_value`     | `99203.855397951411` | 
+`description`  | `EarningsAt50: accumulator 1: mean(value_out(interval(earnings)))` |
+`statistic`    | `mean (4)` | 
+`increment`    | `value_out (7)` | 
+`observations` | `2538.0000000000000` | 
+`extrema_size` | `3` | 
+`smallest`     | `{0.0000000000000000, 0.0000000000000000, 0.0000000000000000}` | 
+`largest`      | `{370810.00000000000, 398272.00000000000, 484007.00000000000}` | 
 
 
 #### Screening function header
