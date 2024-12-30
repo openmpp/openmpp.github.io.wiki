@@ -117,7 +117,7 @@ produces these results:
 101200 | Median earnings
 
 To examine the transformation process in action,
-build the Debug version of SM1 and set breakpoints in the function `TransformScreened1` in the module `ScreeningCode.ompp`.
+build the Debug version of `SM1` and set breakpoints in the function `TransformScreened1` in the module `ScreeningCode.ompp`.
 
 [[back to topic contents]](#topic-contents)
 
@@ -131,15 +131,17 @@ content to follow
 
 The screening function arguments `smallest` and `largest` are collections containing the highest M and lowest M observations in the table cell containing the value being screened,
 where M is a configurable constant for each of the four screening methods.
+These collections allow implementing 'dominance' rules for cell suppression, e.g. suppress a cell total if the top 3 observations in the cell account for more than 70% of the total.
 To set an appropriate value for M, use the corresponding option `screened[1-4]_extremas_size` in model code.
-For example, the following statement causes the highest 3 and lowest 3 observations to be held in the   `smallest` and 'largest` extrema collections for method #1:
+For example, the following statement retains the highest 3 and lowest 3 observations in the `smallest` and 'largest` extrema collections for method #1:
 
 ```cpp
 options screened1_extremas_size = 3;
 ```
-Reducing the size of the extrema collections reduces memory and processing requirements.
 
-M is set to 0 by default, to avoid the computational and memory overhead of maintaining these collections for each cell of each screened table unless explicitly needed by the screening method.
+Reducing the size of extrema collections reduces memory and processing requirements.
+
+M is set to 0 by default, to avoid the computational and memory overhead of maintaining these collections for each cell of each screened table unless needed by the screening method.
 
 [[back to topic contents]](#topic-contents)
 
