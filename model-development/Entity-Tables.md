@@ -11,6 +11,7 @@ This topic is under construction and consists mostly of stub subtopics.
 * [Table properties](#table-properties)
 * [Snapshot tables](#snapshot-tables)
 * [Duration tables](#duration-tables)
+* [Run results](#run-results)
 * [Increments](#increments)
 * [Accumulators](#accumulators)
 * [Shorthand](#shorthand)
@@ -48,7 +49,19 @@ See [Screened Tables](Screened-Tables) for more.
 
 [[back to topic contents]](#topic-contents)
 
-### Run-level results
+### Snapshot tables
+
+under construction.
+
+[[back to topic contents]](#topic-contents)
+
+### Duration tables
+
+under construction.
+
+[[back to topic contents]](#topic-contents)
+
+### Run results
 
 Entity tables are computed for each sub, 
 and run-level results computed from the sub-level results.
@@ -63,7 +76,6 @@ through the `measures_method` option, as follows:
 
 In these examples, `income` and `count` are sums which vary over subs, 
 and the run result shows the operations performed on those subs to produce the run result.
-
 
 ### Increments
 
@@ -88,6 +100,8 @@ delta2       | The square of the difference in value between exit and entrance.
 [[back to topic contents]](#topic-contents)
 
 ### Accumulators
+
+Also referred to in this wiki as statistics.
 
  Keyword | Description | Notes
 ---------|-------------|--------
@@ -121,8 +135,7 @@ gini     |  |
 
 ### Shorthand
 
-These keywords are a more compact way of specifying commonly-used combinations of increments and accumulators.
-
+These keywords can be a more compact way of specifying commonly-used combinations of increments and accumulators.
 
  Keyword         | Equivalent 
 -----------------|----------------------
