@@ -58,19 +58,20 @@ table snapshot screened1 Person EarningsAt50
 };
 ```
 
-specifies that the table `EarningsAt50` will be screened using screening method #1.
+specifies that the table `EarningsAt50` will be screened using screening method #1,
+which uses the C++ transformation function `TransformScreened1`.
 
 That means that each of the three accumulators (statistics) in each cell of `EarningsAt50`
 (which has only one cell) will be subject to modification by the developer-supplied C++ function `TransformScreened1`.
-This function is called automatically when the simulation of the sub completes,
-for each cell and for each accumulator (statistic) of each table to be screened using screening method #1.
+This function is called automatically when the simulation of each sub completes,
+for each cell and for each accumulator (statistic) of each table screened using screening method #1.
 
 The developer-supplied function `TransformScreened1` takes 8 arguments,
 whose values are supplied by the framework and which are described in more detail below.
 The first argument `in_value` is a value in the table before modification.
 The function returns a single value, the value after modification.
-Here's an example of the body of function `TransformScreened1`
-defined in the module `SM1/code/ScreeningCode.ompp`:
+Here's an example of the function body of `TransformScreened1`
+defined in the model code module `SM1/code/ScreeningCode.ompp`:
 
 ```cpp
 double TransformScreened1(
@@ -94,11 +95,11 @@ double TransformScreened1(
 }
 ```
 
-The C++ code in this function rounds all table values to the nearest 100.
-For simplicity, this code is not robust to negative values.
+The C++ code in this example rounds all table values to the nearest 100.
+Note that this example code does not perform as expected for negative values.
 
 An unscreened version of this table (without `screened1` in the table declaration),
-looks like this:
+produces these results:
 
  value | label
 ------:|-----
@@ -107,7 +108,7 @@ looks like this:
 101191 | Median earnings
 
 whereas the screened version (with `screened1` in the table declaration as above),
-looks like this:
+produces these results:
 
  value | label
 ------:|-----
