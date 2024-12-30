@@ -126,15 +126,17 @@ content to follow
 
 ### Extrema collections
 
-Screening information includes a pair of 'extrema' collections containing the highest and lowest observations underlying the value being screened.
-By default, these collections hold the highest 5 and lowest 5 observations.
-The number of observations in these collections can be changed using the 4 `screened_extremas[1-4]_size` options.
-For example the following statement causes only the highest 3 and lowest 3 observations to be held in the extrema collections for method #1:
+The screening function arguments `smallest` and `largest` are collections containing the highest M and lowest M observations underlying the value being screened,
+where M is a configurable constant for each of the four screening methods.
+To set an appropriate value for M, use a corresponding option `screened_extremas[1-4]_size` in model code
+For example the following statement causes the highest 3 and lowest 3 observations to be held in each  extrema collections for method #1:
 
 ```cpp
 options screened1_extremas_size = 3;
 ```
 Reducing the size of the extrema collections reduces memory and processing requirements.
+
+M is set to 0 by default, to avoid the computational and memory overhead of maintaining these collections unless expecitily needed by the screenign method.
 
 [[back to topic contents]](#topic-contents)
 
