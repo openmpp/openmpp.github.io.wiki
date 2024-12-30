@@ -8,6 +8,7 @@ This topic is under construction and consists mostly of stub subtopics.
 
 #### Topic contents
 * [Introduction and concepts](#introduction-and-concepts)
+* [Table properties](#table-properties)
 * [Snapshot tables](#snapshot-tables)
 * [Duration tables](#duration-tables)
 * [Increments](#increments)
@@ -25,6 +26,27 @@ The only complete subtopic is
 
 [[back to topic contents]](#topic-contents)
 
+### Table properties
+
+Table properties, ordered arbitrarily,
+follow the `table` keyword and precede the kind of entity which the table tabulates.
+
+Possible values are 
+
+* `untransformed`  
+Indicates that the table is to be computed ignoring weights and population scaling.
+
+* `snapshot`  
+Indicates that the table uses a filter which is `true` only instantaneously,
+that increments are values observed at those instantaneous intervals.
+See section [snapshot tables](#snapshot-tables) below.
+
+* `screened[1-4]`  
+Indicates that, after the simulation of a sub completes,
+table values are to be transformed using a model developer-supplied transformation function.
+See [Screened Tables](Screened-Tables) for more.
+
+[[back to topic contents]](#topic-contents)
 
 ### Run-level results
 

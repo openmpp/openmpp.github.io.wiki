@@ -43,8 +43,6 @@ and example screening code can be pasted into the body of the function `Transfor
 
 To activate one of the four screening methods for a given entity table,
 include exactly one of the four keywords `screened1`, `screened2`, `screened3`, or `screened4` in the table's properties.
-Table properties, ordered arbitrarily,
-follow the `table` keyword and precede the kind of entity which the table tabulates.
 For example,
 
 ```
