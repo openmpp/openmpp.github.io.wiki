@@ -165,16 +165,16 @@ The example column contains values pasted from a debugger session
 on a breakpoint in the function `TransformScreened1` in `SM1`,
 on the second invocation of the function.
 
- Argument      | Example | Notes
----------------|---------|------
-`in_value`     | `99203.855397951411` | The true value in the table, which can be transformed or suppressed by code in the transformation function.
-`description`  | `EarningsAt50: accumulator 1: mean(value_out(interval(earnings)))` | A descriptive string which can be useful in debugging sessions.  Don't attempt to parse it for content.
-`statistic`    | `mean (4)` | An enumerator with the statistic, for use in function code, e.g. `omr::mean`
-`increment`    | `value_out (7)` | An enumerator with the increment, for use in function code, e.g. `omr::value_out`
-`observations` | `2538.0000000000000` | The number of observations (increments) in the cell.  It is always unweighted, even if the tale is weighted.  The value is less than the 5,000 cases in the `SM1` Default run due to mortality before age 50.
-`extrema_size` | `3` | Identical to the value supplied in the `screened1_extremas_size` option.  Supplied as an argument for access by code in the screening function.  This is the maximum possible size of the extrema collection - the actual size may be less if there are fewer observations in the cell.
-`smallest`     | `{0.0000000000000000, 0.0000000000000000, 0.0000000000000000}` | This is one of the standard C++ collection types.  See code examples elsewhere in this topic.  The values are all zero in this example because the distribution of earnings in `SM1` is mixed discrete-continuous, with a large subpopulation having zero earnings.
-`largest`      | `{370810.00000000000, 398272.00000000000, 484007.00000000000}` | The three highest observed earnings.
+ Name | Description | Example | Notes
+---------------|--|-------|------
+`in_value`     | The table value subject to transformation | `99203.855397951411` | The true value in the table, which can be transformed or suppressed by code in the transformation function.
+`description`  | A formatted string describing the table and statistic |  `EarningsAt50: accumulator 1: mean(value_out(interval(earnings)))` | A descriptive string which can be useful in debugging sessions.  Don't attempt to parse it for content.
+`statistic`    | The statistic of the accumulator, e.g. sum, mean |  `mean (4)` | The enumerator for the statistic, for use in function code, e.g. `omr::mean`
+`increment`    | The increment of the accumulator, e.g. delta, value_out |  `value_out (7)` | The enumerator for the increment, for use in function code, e.g. `omr::value_out`
+`observations` | The count of observations in the cell (# of increments) |  `2538.0000000000000` | The number of observations (increments) in the cell.  It is always unweighted, even if the table is weighted.  The value is less than the 5,000 cases in the `SM1` Default run due to mortality before age 50.
+`extrema_size` | The maximum size M of the two extrema collections (configurable) |  `3` | Identical to the value supplied in the `screened1_extremas_size` option.  Supplied for use by code in the screening function.  This is the maximum possible size of the extrema collections,  The actual size may be less if there are fewer observations in the cell.
+`smallest`     | The extrema collection containing the smallest M observations |  `{0.0000000000000000, 0.0000000000000000, 0.0000000000000000}` | The extrema collection is  one of the standard C++ container types.  See code examples elsewhere in this topic for use.  The values are all zero in this example because the distribution of earnings in `SM1` is mixed discrete-continuous, with a large subpopulation having zero earnings.
+`largest`      | The extrema collection containing the largest M observations |  `{370810.00000000000, 398272.00000000000, 484007.00000000000}` | The three highest observed earnings.
 
 
 #### Screening function header
