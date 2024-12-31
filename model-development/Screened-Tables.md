@@ -355,15 +355,21 @@ namespace omr {
 ### Examples
 
 This subtopic contains some worked examples of screened tables and screening functions.
+
+Each example shows the table declaration,
+the body of the screening function,
+and a cell-by-cell comparison of the effects of screening on the table.
+
 The examples are meant to illustrate coding approaches to different kinds of screening requirements.
-They have not all been tested carefully for validity.
+They have not been tested carefully for validity.
 
-Some of these examples use math functions from the standard C++ library which require the header file `<cmath>`, which is made available to model code through a `#include` instruction in the file `SM1/code/custom_early.h`.
+Some of these examples use standard math functions which require the header file `<cmath>`, 
+which is made available to model code through a `#include` instruction in the file `SM1/code/custom_early.h`.
 
-* [Example 1](#example-1) Differing treatment by statistic
-* [Example 2](#example-2) Fixed digits of precision
-* [Example 3](#example-4) Small cell suppression
-* [Example 4](#example-5) Dominance rule suppression
+* [Example 1](#example-1) Rounding based on the kind of statistic
+* [Example 2](#example-2) Rounding to 3 digits of precision
+* [Example 3](#example-3) Suppressing cells with few observations
+* [Example 4](#example-4) Suppressing cells dominated by a few large observations
 
 [[back to topic contents]](#topic-contents)
 
@@ -383,13 +389,13 @@ table snapshot screened1 Person ExampleTable
 [trigger_entrances(integer_age, 50)]
 {
     {
-        unit,           //EN Persons
+        unit,                   //EN Persons
         nz_value_out(earnings), //EN Persons with earnings
-        mean(earnings), //EN Average earnings
-        sum(earnings), //EN Total earnings
-        P50(earnings), //EN Median earnings
-        maximum(earnings), //EN Maximum earnings
-        gini(earnings) //EN gini of earnings
+        mean(earnings),         //EN Average earnings
+        sum(earnings),          //EN Total earnings
+        P50(earnings),          //EN Median earnings
+        maximum(earnings),      //EN Maximum earnings
+        gini(earnings)          //EN gini of earnings
     }
 };
 ```
@@ -452,6 +458,7 @@ Quantity                | Label                  | unscreened | screened
 #### Example 2
 
 This example rounds values to a fixed number of digits of precision (3).
+The table declaration is identical to example 1 immediately above.
 
 _Table declaration:_
 ```cpp
@@ -459,13 +466,13 @@ table snapshot screened1 Person StatsAt50
 [trigger_entrances(integer_age, 50)]
 {
     {
-        unit,           //EN Persons
+        unit,                   //EN Persons
         nz_value_out(earnings), //EN Persons with earnings
-        mean(earnings), //EN Average earnings
-        sum(earnings), //EN Total earnings
-        P50(earnings), //EN Median earnings
-        maximum(earnings), //EN Maximum earnings
-        gini(earnings) //EN gini of earnings
+        mean(earnings),         //EN Average earnings
+        sum(earnings),          //EN Total earnings
+        P50(earnings),          //EN Median earnings
+        maximum(earnings),      //EN Maximum earnings
+        gini(earnings)          //EN gini of earnings
     }
 };
 ```
@@ -513,8 +520,8 @@ Quantity                | Label                  | unscreened | screened
 #### Example 3
 
 This example rounds counts to 5's,
-suppresses cells with under 100 observations,
-and the table has a margin.
+suppresses cells with under 100 observations.
+The table has a classification dimension and a margin.
 
 _Table declaration:_
 ```cpp
@@ -563,7 +570,7 @@ Region  | observations | unscreened | screened
 #### Example 4
 
 This example implements a dominance rule to suppress cells which are dominated by only a few observations in a cell.
-Specifically, average earnings are suppressed if the top 3 earners accouht for 60% or more of the earnings in the cell.
+Specifically, average earnings are suppressed if the top 3 earners account for 60% or more of the earnings in the cell.
 The code for the screening function also illustrates how to specialize for a specific table.
 
 _Table declaration:_
