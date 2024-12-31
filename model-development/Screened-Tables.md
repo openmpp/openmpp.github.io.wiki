@@ -47,7 +47,7 @@ and supply a definition for the corresponding C++ transformation function.
 For example, the following table is declared in `SM1/code/ScreenedTables.ompp`:
 
 ```
-table snapshot screened1 Person EarningsAt50
+table snapshot screened1 Person ExampleTable
 [trigger_entrances(integer_age, 50)]
 {
     {
@@ -83,7 +83,6 @@ double TransformScreened1(
     double out_value = UNDEF_VALUE;
 
     // notional example of transformation (round to 100's)
-    
     out_value = 100.0 * std::round(in_value / 100.0);
 
     return out_value;
@@ -92,23 +91,14 @@ double TransformScreened1(
 
 The C++ code in this example rounds all table values to the nearest 100 (rounding towards 0).
 
-An unscreened version of this table (without `screened1` in the table declaration),
-produces these results:
+Here's a comparison of the results,
+for both screened and unscreened versions:
 
- Value | Label
-------:|-----
-2538   | Persons
-99203.9 | Average earnings
-101191 | Median earnings
-
-whereas the screened version (with `screened1` in the table declaration as above),
-produces these results:
-
- Value | Label
-------:|-----
-2500   | Persons
-99200  | Average earnings
-101200 | Median earnings
+Quantity                | Label                  | unscreened | screened
+------------------------|------------------------|-----------:|---------:
+`unit`                  | Persons                | 2538       | 2500
+`mean(earnings)`        | Average earnings       | 99203.9    | 99200
+`P50(earnings)`         | Median earnings        | 101191     | 101200
 
 To examine the transformation process in action,
 build the Debug version of `SM1` and set breakpoints in the function `TransformScreened1` in the module `ScreeningCode.ompp`.
@@ -117,7 +107,9 @@ build the Debug version of `SM1` and set breakpoints in the function `TransformS
 
 ### Limitations
 
-content to follow
+* only at sub level
+* only at cell level, no check for residual disclosure
+
 
 [[back to topic contents]](#topic-contents)
 
