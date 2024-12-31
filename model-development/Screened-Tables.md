@@ -1,13 +1,11 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Screened Tables**
 
-Screened tables let model developers implement Statistical Disclosure Control policies at the cell level of entity tables.
-Screened tables can also be used to suppress statistically unreliable cells,
-or to round values to avoid impressions of spurious accuracy in model outputs.
+Screened tables let model developers implement Statistical Disclosure Control (SDC) policies at the cell level of entity tables.
+Screened tables can also be used for output quality management, for example to suppress statistically unreliable cells or to round values to a given number of digits of precision to avoid the impression of spurious accuracy in model outputs.
 
 #### Related topics
 * [Entity Tables](Entity-Tables)
 * [Model Code](model-code)
-
 
 #### Topic contents
 * [Introduction](#introduction) Introduction
@@ -20,9 +18,7 @@ or to round values to avoid impressions of spurious accuracy in model outputs.
 
 ### Introduction
 
-content to follow.
-
-Selected References:
+Please see the following references for an overview of Statistical Disclosure COntrol:
 
 * [Statistical disclosure control (Wikipedia)&#8599;](https://en.wikipedia.org/wiki/Statistical_disclosure_control)
 * [The SACRO guide to statistical output checking&#8599;](https://zenodo.org/records/10054629)
@@ -31,11 +27,20 @@ Selected References:
 
 ### Overview
 
+Screened Tables is an optional capability that allows a model developer to examine and modify table cell values,
+based on the values themselves or their provenance.
+It is activated by using a keyword in the entity table declaration,
+and by providing a C++ function which implements screening at the cell level.
+That C++ screening function is not necessarily complex,
+and multiple arguments are supplied to ease the task.
+This wiki topic includes a suite of working example code.
+
 The examples in this topic are based on the model `SM1` in the OpenM++ distribution in `OM_ROOT/models/SM1`.
 `SM1` is a simple model which adds several attributes to the `NewCaseBased` model to provide raw material for the examples in this topic.
 
-The example tables in this topic can be pasted into the module `SM1/code/ScreenedTables.ompp`,
-and example screening code can be pasted into the body of the function `TransformScreened1` in `SM1/code/ScreeneingCode.ompp`.
+The example tables in this topic can be copy/pasted directly into the module `SM1/code/ScreenedTables.ompp`,
+and example screening code can be copy/pasted directly into the body of the function `TransformScreened1` in `SM1/code/ScreeneingCode.ompp`.
+The upper right corner of each code block in this wiki topic should display a pop-up which can be clicked to copy the entire block to the system clipboard.
 
 [[back to topic contents]](#topic-contents)
 
@@ -108,7 +113,8 @@ build the Debug version of `SM1` and set breakpoints in the function `TransformS
 
 * only at sub level
 * only at cell level, no check for residual disclosure
-
+* only at accumulator/statistic level (not at expression level)
+* applies indirectly to derived tables - derived table model code accesses screened table values.
 
 [[back to topic contents]](#topic-contents)
 
