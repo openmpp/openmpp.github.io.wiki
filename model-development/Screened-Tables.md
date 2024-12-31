@@ -168,7 +168,7 @@ using the table given earlier.
  Name          | Example | Notes
 ---------------|:-------:|------
 `in_value`     | `99203.855397951411` | The original value in the table, which can be transformed or suppressed by code in the transformation function.
-`description`  |  `EarningsAt50: accumulator 1: mean(value_out(interval(earnings)))` | A descriptive string which can be useful in debugging sessions.  Don't attempt to parse it for content.
+`description`  |  `ExampleTable: accumulator 1: mean(value_out(interval(earnings)))` | A descriptive string which can be useful in debugging sessions.  Don't attempt to parse it for content.  Instead, use the enumerator arguments described in this table.
 `statistic`    |  `mean (4)` | The enumerator for the statistic for use in function code, e.g. `omr::stat::mean`
 `increment`    |  `value_out (7)` | The enumerator for the increment for use in function code, e.g. `omr::incr::value_out`.  For the `unit` keyword (count of increments), the value is `omr::incr::unused`.
 `table`    |  `ExampleTable (0)` | The entity table name as an enumerator, e.g. `omr::etbl::ExampleTable`
