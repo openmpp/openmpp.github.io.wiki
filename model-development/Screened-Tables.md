@@ -376,7 +376,6 @@ sums are rounded to 1000000's,
 and other statistics are suppressed.
 
 _Table declaration:_
-
 ```cpp
 table snapshot screened1 Person ExampleTable
 [trigger_entrances(integer_age, 50)]
@@ -394,7 +393,6 @@ table snapshot screened1 Person ExampleTable
 ```
 
 _Screening function body:_
-
 ```cpp
 {
     /// transformed value, initialized to quiet NaN (shows as empty)
@@ -436,7 +434,6 @@ _Screening function body:_
 ```
 
 _Effects:_
-
 Quantity                | Label                  | unscreened | screened
 ------------------------|------------------------|-----------:|---------:
 `unit`                  | Persons                | 2538       | 2500
@@ -455,7 +452,6 @@ Quantity                | Label                  | unscreened | screened
 This example rounds values to a fixed number of digits of precision.
 
 _Table declaration:_
-
 ```cpp
 table snapshot screened1 Person StatsAt50
 [trigger_entrances(integer_age, 50)]
@@ -473,7 +469,6 @@ table snapshot screened1 Person StatsAt50
 ```
 
 _Screening function body:_
-
 ```cpp
 {
     // pass through non-finite values and 0.0
@@ -498,7 +493,6 @@ _Screening function body:_
     return out_value;
 }
 ```
-
 _Effects:_
 
 Quantity                | Label                  | unscreened | screened
@@ -511,7 +505,6 @@ Quantity                | Label                  | unscreened | screened
 `maximum(earnings)`     | Maximum earnings       | 484007     | 484000
 `gini(earnings)`        | gini of earnings       | 0.375879   | 0.376
 
-
 [[back to Examples]](#examples)  
 [[back to topic contents]](#topic-contents)
 
@@ -522,7 +515,6 @@ suppresses cells with under 100 observations,
 and the table has a margin.
 
 _Table declaration:_
-
 ```cpp
 table snapshot screened1 Person ExampleTable //EN High earners by region
 [trigger_entrances(integer_age, 50)]
@@ -535,7 +527,6 @@ table snapshot screened1 Person ExampleTable //EN High earners by region
 ```
 
 _Screening function body:_
-
 ```cpp
 {
     /// transformed value, initialized to quiet NaN (shows as empty)
@@ -555,7 +546,6 @@ _Screening function body:_
 ```
 
 _Effects:_
-
 Region  | Observations | unscreened | screened
 --------|-------------:|-----------:|---------:
 `0`     | 1374         | 269        | 270
@@ -564,8 +554,6 @@ Region  | Observations | unscreened | screened
 `3`     | 59           | 5          | 
 `4`     | 57           | 9          | 
 `All`   | 2538         | 507        | 505
-
-
 
 [[back to Examples]](#examples)  
 [[back to topic contents]](#topic-contents)
