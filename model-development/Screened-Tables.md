@@ -15,6 +15,8 @@ Screened tables can also be used for output quality management, for example to s
 * [Extrema Collections](#extrema-collections) Extrema collections
 * [Screening function arguments](#screening-function-arguments) Arguments of the screening transformation function(s)
 * [Examples](#examples) Examples
+* [Annex 1: SM1 Code](#Annex-1-SM1-Code)
+* [Annex 2: SM1 Parameters](#Annex-2-SM1-Parameters)
 
 ### Introduction
 
@@ -449,7 +451,7 @@ Quantity                | Label                  | unscreened | screened
 
 #### Example 2
 
-This example rounds values to a fixed number of digits of precision.
+This example rounds values to a fixed number of digits of precision (3).
 
 _Table declaration:_
 ```cpp
@@ -479,7 +481,7 @@ _Screening function body:_
     /// transformed value, initialized to quiet NaN (shows as empty)
     double out_value = UNDEF_VALUE;
 
-    // number of sigificant digits to retain
+    // number of significant digits to retain
     const static double precision = 3; 
 
     double d = std::ceil(std::log10(std::abs(in_value)));
@@ -546,7 +548,7 @@ _Screening function body:_
 ```
 
 _Effects:_
-Region  | Observations | unscreened | screened
+Region  | observations | unscreened | screened
 --------|-------------:|-----------:|---------:
 `0`     | 1374         | 269        | 270
 `1`     | 675          | 141        | 140
@@ -560,15 +562,229 @@ Region  | Observations | unscreened | screened
 
 #### Example 4
 
-This example implements a dominance rule to suppress cells whsih are dominated by only a few observations in a cell.
+This example implements a dominance rule to suppress cells which are dominated by only a few observations in a cell.
+Specifically, average earnings are suppressed if the top 3 earners accouht for 60% or more of the earnings in the cell.
+The code for the screening function also illustrates how to specialize for a specific table.
 
-Table:
+_Table declaration:_
+```cpp
+table snapshot screened1 Person ExampleTable //EN Average earnings of high earners
+[trigger_entrances(integer_age, 50) && high_earner]
+{
+    region+
+    * {
+        mean(earnings) //EN Earnings
+    }
+};
+```
 
+_Screening function body:_
+```cpp
+{
+    /// transformed value, initialized to quiet NaN (shows as empty)
+    double out_value = UNDEF_VALUE;
 
-Screening function:
+    switch (table) {
+    case omr::etbl::ExampleTable:
+    {
+        assert(extrema_size == 3); // code below requires that extrema size is 3
 
+        assert(statistic == omr::stat::mean);     // sanity check
+        assert(attribute == omr::attr::earnings); // sanity check
 
-Results:
+        double sum_top3 = 0.0;
+        for (auto& val : largest) {
+            sum_top3 += val;
+        }
+        double sum_all = in_value * observations;
+
+        if ((sum_top3 / sum_all) >= 0.60) {
+            // suppress if top 3 earners account for 60% or more of earnings in cell
+            out_value = UNDEF_VALUE;
+        }
+        else {
+            // round value to 1000's
+            out_value = 1000.0 * std::round(in_value / 1000.0);
+        }
+        break;
+    }
+    default:
+    {
+        // code to handle other screened tables would go here
+        break;
+    }
+    } // switch
+    return out_value;
+}
+```
+
+_Effects:_
+Region  | observations | unscreened | screened
+--------|-------------:|-----------:|---------:
+`0`     | 236          | 172678     | 173000
+`1`     | 127          | 168087     | 168000
+`2`     | 74           | 168747     | 169000
+`3`     | 5            | 173615     | 
+`4`     | 9            | 210466     | 210000
+`All`   | 451          | 171504     | 172000
+
+Note that the number of observations is small because the table is filtered on high earners.
 
 [[back to Examples]](#examples)  
 [[back to topic contents]](#topic-contents)
+
+#### Annex 1: SM1 Code
+
+Contents of the module `SM1/code/Income.ompp`:
+
+```cpp
+/* NOTE(Income.mpp, EN)
+    This module contains hard-coded notional income dynamics for testing screened tables.
+*/
+
+#include "omc/optional_IDE_helper.h" // help an IDE editor recognize model symbols
+
+#if 0 // Hide non-C++ syntactic island from IDE
+
+range REGION //EN Region
+{
+    0,
+    4
+};
+
+parameters
+{
+    double EarningsNonZeroProportion;
+    double EarningsScaleFactor;
+    double EarningsSigma;
+    double SE_EarningsNonZeroProportion;
+    double SE_EarningsScaleFactor;
+    double SE_EarningsSigma;
+    double HighIncomeThreshold;
+    double GuaranteedAnnualIncome;
+    double AuditThreshold;
+    cumrate RegionDistribution[REGION];
+};
+
+entity Person
+{
+    //EN Earnings
+    double earnings = { 0.0 };
+
+    //EN Self-employed earnings
+    double se_earnings = { 0.0 };
+
+    //EN All earnings
+    double all_earnings = earnings + se_earnings;
+
+    //EN Positive earnings
+    double positive_earnings = max(0.0, all_earnings);
+
+    //EN Benefit
+    double benefit = max(GuaranteedAnnualIncome, GuaranteedAnnualIncome - positive_earnings);
+
+    //EN High earner
+    bool high_earner = (all_earnings >= HighIncomeThreshold);
+
+    //EN Under audit
+    bool under_audit = (all_earnings >= AuditThreshold) || (positive_earnings != all_earnings);
+
+    //EN Region
+    REGION region;
+
+    //EN Notional model of earnings
+    void AssignEarnings(void);
+
+    //EN Assign region
+    void AssignRegion(void);
+
+    // call EarningsGrowth at each change in integer_age
+    hook AssignEarnings, trigger_changes(integer_age);
+
+    // call AssignRegion at Start
+    hook AssignRegion, Start, 1;
+};
+
+#endif // Hide non-C++ syntactic island from IDE
+
+void Person::AssignEarnings(void)
+{
+    if (integer_age == 20) {
+        // Assign starting earnings at age 20
+        if (RandUniform(10) < EarningsNonZeroProportion) {
+            double z = RandNormal(11);
+            double x = EarningsScaleFactor * std::exp(EarningsSigma * z);
+            earnings = std::round(x);
+        }
+        // else earnings have default value of 0
+
+        // Assign starting se_earnings at age 20
+        if (RandUniform(12) < SE_EarningsNonZeroProportion) {
+            // 80% have self-employed earnings
+            double z = RandNormal(13);
+            double x = SE_EarningsScaleFactor * std::exp(SE_EarningsSigma * z);
+            se_earnings = std::round(x);
+        }
+    }
+    else if (integer_age > 20) {
+        // Annual change to earnings
+        {
+            double u = RandUniform(14);
+            // rescale uniform to to [0.9, 1.1]
+            u = 0.9 + 0.2 * u;
+            double x = earnings * u;
+            x *= 1.03; // career growth with increasing age
+            earnings = std::round(x);
+        }
+        // Annual change to se_earnings
+        {
+            double u = RandUniform(15);
+            // rescale uniform to [0.9, 1.1]
+            u = 0.9 + 0.2 * u;
+            double x = se_earnings * u;
+            x *= 1.03; // career growth with increasing age
+            se_earnings = std::round(x);
+        }
+    }
+    else {
+        // No earnings before age 20
+    }
+}
+
+void Person::AssignRegion(void)
+{
+    double draw = RandUniform(3);
+    int nRegion = 0;
+    Lookup_RegionDistribution(draw, &nRegion);
+    region = (REGION)nRegion;
+}
+```
+
+[[back to topic contents]](#topic-contents)
+
+#### Annex 2: SM1 Parameters
+
+Contents of `SM1/parameters/Default/Income.ompp`:
+
+```cpp
+parameters
+{
+    double EarningsNonZeroProportion     = 0.80;
+    double EarningsScaleFactor           = 50000.0;
+    double EarningsSigma                 = 0.25;
+    double SE_EarningsNonZeroProportion  = 0.80;
+    double SE_EarningsScaleFactor        = 40000.0;
+    double SE_EarningsSigma              = 0.25;
+    double HighIncomeThreshold           = 250000.00;
+    double GuaranteedAnnualIncome        = 20000.00;
+    double AuditThreshold                = 250000.00;
+    cumrate RegionDistribution[REGION] =
+    {
+        200, 100, 50, 10, 10
+    };
+};
+```
+
+[[back to topic contents]](#topic-contents)
+
+
