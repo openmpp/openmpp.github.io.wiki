@@ -138,7 +138,7 @@ They are
 `maximum`  
 `mean`  
 
-If the statistic is ineligible the extrema collections will be empty.
+If a quantity is ineligible the associated extrema collections will be empty.
 
 Reducing the size of extrema collections reduces memory and processing requirements.
 
