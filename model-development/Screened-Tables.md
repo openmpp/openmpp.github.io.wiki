@@ -233,7 +233,7 @@ double TransformScreened1(
     const std::multiset<double>& largest
 )
 ```
-[[back to Arguments]](#arguments)  
+[[back to screening function arguments]](#screening-function-arguments)  
 [[back to topic contents]](#topic-contents)
 
 #### statistic enumeration
@@ -272,7 +272,7 @@ namespace omr {
     };
 } // namespace omr
 ```
-[[back to Arguments]](#arguments)  
+[[back to screening function arguments]](#screening-function-arguments)  
 [[back to topic contents]](#topic-contents)
 
 #### increment enumeration
@@ -296,7 +296,7 @@ namespace omr {
     };
 } // namespace omr
 ```
-[[back to Arguments]](#arguments)  
+[[back to screening function arguments]](#screening-function-arguments)  
 [[back to topic contents]](#topic-contents)
 
 #### table enumeration
@@ -314,7 +314,7 @@ namespace omr {
 } // namespace omr
 ```
 
-[[back to Arguments]](#arguments)  
+[[back to screening function arguments]](#screening-function-arguments)  
 [[back to topic contents]](#topic-contents)
 
 #### attribute enumeration
@@ -338,6 +338,7 @@ namespace omr {
         lifecycle_counter,
         lifecycle_event,
         positive_earnings,
+        region,
         se_earnings,
         time,
         under_audit,
@@ -346,7 +347,7 @@ namespace omr {
 } // namespace omr
 ```
 
-[[back to Arguments]](#arguments)  
+[[back to screening function arguments]](#screening-function-arguments)  
 [[back to topic contents]](#topic-contents)
 
 ### Examples
