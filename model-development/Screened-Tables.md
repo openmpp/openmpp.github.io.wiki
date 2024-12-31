@@ -28,19 +28,19 @@ Please see the following references for an overview of Statistical Disclosure Co
 ### Overview
 
 Screened Tables is an optional capability that allows a model developer to examine and modify table cell values,
-based on the values themselves or their provenance.
+based on the values themselves and their provenance.
 It is activated by using a keyword in the entity table declaration,
 and by providing a C++ function which implements screening at the cell level.
 That C++ screening function is not necessarily complex,
-and multiple arguments are supplied to ease the task.
-This wiki topic includes a suite of working example code.
+and multiple function arguments are supplied to ease the task.
+This wiki topic also includes a suite of working examples.
 
-The examples in this topic are based on the model `SM1` in the OpenM++ distribution in `OM_ROOT/models/SM1`.
+The examples are based on the model `SM1` in the OpenM++ distribution at `OM_ROOT/models/SM1`.
 `SM1` is a simple model which adds several attributes to the `NewCaseBased` model to provide raw material for the examples in this topic.
 
 The example table declarations in this topic can be copy/pasted directly into the module `SM1/code/ScreenedTables.ompp`,
 and the corresponding example screening code can be copy/pasted directly into the body of the function `TransformScreened1` in `SM1/code/ScreeningCode.ompp`.
-The upper right corner of each code block in this wiki topic should display a pop-up which can be clicked to copy the entire block to the system clipboard.
+The upper right corner of each code block in this wiki topic should display a browser pop-up which can be clicked to copy the entire block to the system clipboard for subsequent pasting into `SM1`, for in-depth exploration.
 
 To provide flexibility and facilitate comparison of different methods
 a model can use up to four different screening functions.
