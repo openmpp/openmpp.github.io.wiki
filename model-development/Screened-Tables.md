@@ -162,6 +162,13 @@ to avoid the computational and memory overhead of maintaining these collections 
 
 ### Screening function arguments
 
+This subtopic contains several reference sections which are listed and linked here for convenience:
+* [Screening function signature](#Screening-function-signature)
+* [statistic enumeration](#statistic-enumeration)
+* [increment enumeration](#increment-enumeration)
+* [table enumeration](#table-enumeration)
+* [attribute enumeration](#attribute-enumeration)
+
 This subtopic describes the arguments to the developer-supplied screening function(s).
 
 It is essential that the definition of the screening function(s) in model code have the correct argument types.  Otherwise the model build will fail at the C++ link stage,
@@ -173,14 +180,6 @@ error LNK2019: unresolved external symbol "double __cdecl TransformScreened1(...
 
 The correct function signature can be copied from the section [below](#Screening-function-signature),
 or from the file `OM_ROOT/include/omc/globals1.h` in the OpenM++ distribution.
-
-This subtopic contains several reference sections at the end,
-which are listed and linked here for convenience:
-* [Screening function signature](#Screening-function-signature)
-* [statistic enumeration](#statistic-enumeration)
-* [increment enumeration](#increment-enumeration)
-* [table enumeration](#table-enumeration)
-* [attribute enumeration](#attribute-enumeration)
 
 The rows of the following table describe the 8 arguments of a screening function.
 The example column contains values pasted from a debugger session
