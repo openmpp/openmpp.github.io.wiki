@@ -11,9 +11,9 @@ Screened tables can also be used for output quality management, for example to s
 * [Introduction](#introduction) Introduction
 * [Overview](#overview) Overview
 * [Syntax and simple example](#syntax-and-simple-example) Syntax and simple example
-* [Limitations](#limitations) Limitations
+* [Remarks and limitations](#remarks-and-limitations) Remarks and limitations
 * [Extrema Collections](#extrema-collections) Extrema collections
-* [Arguments](#arguments) Arguments of the transformation function
+* [Screening function arguments](#screening-function-arguments) Arguments of the screening transformation function(s)
 * [Examples](#examples) Examples
 
 ### Introduction
@@ -113,13 +113,15 @@ build the Debug version of `SM1` and set breakpoints in the function `TransformS
 
 [[back to topic contents]](#topic-contents)
 
-### Limitations
+### Remarks and limitations
 
-* only at sub level
-* only at cell level, no check for residual disclosure
-* only at accumulator/statistic level (not at expression level, but expressions are screened indirectly.
-* applies indirectly to derived tables - derived table model code accesses screened table values.
+* only at sub level, indirectly at run level
+* only at cell level (including marginal cells if present) - no checks for residual disclosure
+* only at accumulator/statistic level, indirectly at expression/measure level.
+* only for entity tables, indirectly to derived tables.
 * use the statistic `mean` to screen averages, i.e. `mean(x)` instead of `sum(x)/unit` as in older model code.
+* in use cases where model code is released but the screening algorithm is confidential, the screening function can be built separately and supplied as an object file or library to build the model.  Alternatively, an alternative module containing a 'do nothing' screening function can be distributed, if the model code is distributed with a non-confidential synthetic version of the microdata file(s).
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -158,12 +160,22 @@ to avoid the computational and memory overhead of maintaining these collections 
 
 [[back to topic contents]](#topic-contents)
 
-### Arguments
+### Screening function arguments
 
-This subtopic describes the arguments to the developer-supplied screening function.
+This subtopic describes the arguments to the developer-supplied screening function(s).
+
+It is essential that the definition of the screening function(s) in model code have the correct argument types.  Otherwise the model build will fail at the C++ link stage,
+with an error message like
+
+```
+error LNK2019: unresolved external symbol "double __cdecl TransformScreened1(...
+```
+
+The correct function signature can be copied from the section [below](#Screening-function-signature),
+or from the file `OM_ROOT/include/omc/globals1.h` in the OpenM++ distribution.
 
 Technical reference sections in this subtopic.
-* [Screening function header](#Screening-function-header)
+* [Screening function signature](#Screening-function-signature)
 * [statistic enumeration](#statistic-enumeration)
 * [increment enumeration](#increment-enumeration)
 * [table enumeration](#table-enumeration)
@@ -191,7 +203,7 @@ using the table given earlier.
 
 [[back to topic contents]](#topic-contents)
 
-#### Screening function header
+#### Screening function signature
 ```cpp
 /**
  * Table screening transformation function #1
@@ -342,12 +354,14 @@ namespace omr {
 
 This subtopic contains some worked examples of screened tables and screening functions.
 The examples are meant to illustrate coding approaches to different kinds of screening requirements.
-They have not all been tested varefully for validity.
+They have not all been tested carefully for validity.
+
+Some of these examples use math functions from the standard C++ library which require the header file `<cmath>`, which is made available to model code through a `#include` instruction in the file `SM1/code/custom_early.h`.
 
 * [Example 1](#example-1) Differing treatment by statistic
 * [Example 2](#example-2) Fixed digits of precision
-* [Example 3](#example-3) Small cell suppression
-* [Example 4](#example-4) Dominance rule suppression
+* [Example 3](#example-4) Small cell suppression
+* [Example 4](#example-5) Dominance rule suppression
 
 [[back to topic contents]](#topic-contents)
 
@@ -464,6 +478,21 @@ Results:
 #### Example 3
 
 This example rounds counts to 100's, suppresses cells with small counts, and has a margin.
+
+Table:
+
+
+Screening function:
+
+
+Results:
+
+[[back to Examples]](#examples)  
+[[back to topic contents]](#topic-contents)
+
+#### Example 4
+
+This example implements a dominance rule to suppress cells whsih are dominated by only a few observations in a cell.
 
 Table:
 
