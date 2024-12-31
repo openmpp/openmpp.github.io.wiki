@@ -18,7 +18,7 @@ Screened tables can also be used for output quality management, for example to s
 
 ### Introduction
 
-Please see the following references for an overview of Statistical Disclosure COntrol:
+Please see the following references for an overview of Statistical Disclosure Control:
 
 * [Statistical disclosure control (Wikipedia)&#8599;](https://en.wikipedia.org/wiki/Statistical_disclosure_control)
 * [The SACRO guide to statistical output checking&#8599;](https://zenodo.org/records/10054629)
@@ -38,9 +38,13 @@ This wiki topic includes a suite of working example code.
 The examples in this topic are based on the model `SM1` in the OpenM++ distribution in `OM_ROOT/models/SM1`.
 `SM1` is a simple model which adds several attributes to the `NewCaseBased` model to provide raw material for the examples in this topic.
 
-The example tables in this topic can be copy/pasted directly into the module `SM1/code/ScreenedTables.ompp`,
-and example screening code can be copy/pasted directly into the body of the function `TransformScreened1` in `SM1/code/ScreeneingCode.ompp`.
+The example table declarations in this topic can be copy/pasted directly into the module `SM1/code/ScreenedTables.ompp`,
+and the corresponding example screening code can be copy/pasted directly into the body of the function `TransformScreened1` in `SM1/code/ScreeningCode.ompp`.
 The upper right corner of each code block in this wiki topic should display a pop-up which can be clicked to copy the entire block to the system clipboard.
+
+To provide flexibility and facilitate comparison of different methods
+a model can use up to four different screening functions.
+The examples in this topic use only a single method, method #1.
 
 [[back to topic contents]](#topic-contents)
 
