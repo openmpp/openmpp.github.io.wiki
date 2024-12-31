@@ -82,21 +82,15 @@ double TransformScreened1(
     /// transformed value, initialized to quiet NaN (shows as empty)
     double out_value = UNDEF_VALUE;
 
-    // notional example of transformation (round to 00's)
+    // notional example of transformation (round to 100's)
     
-    // scale value down by 100x
-    out_value = in_value / 100.0;
-    // round to nearest integer
-    out_value = std::trunc(out_value + 0.5);
-    // scale value up by 100x
-    out_value *= 100.0;
+    out_value = 100.0 * std::round(in_value / 100.0);
 
     return out_value;
 }
 ```
 
-The C++ code in this example rounds all table values to the nearest 100.
-Note that this simplified code might not perform as desired for negative values.
+The C++ code in this example rounds all table values to the nearest 100 (rounding towards 0).
 
 An unscreened version of this table (without `screened1` in the table declaration),
 produces these results:
@@ -176,7 +170,8 @@ Technical reference sections in this subtopic.
 The rows of the following table describe the 8 arguments of a screening function.
 The example column contains values pasted from a debugger session
 on a breakpoint in the function `TransformScreened1` in `SM1`,
-on the second invocation of the function.
+on the second invocation of the function,
+using the table given earlier.
 
  Name          | Example | Notes
 ---------------|:-------:|------
@@ -282,6 +277,118 @@ namespace omr {
 
 ### Examples
 
-content to follow.
+This subtopic contains some worked examples of screened tables and screening functions.
+The examples are meant to illustrate coding approaches to different kinds of screening requirements.
+They have not all been tested varefully for validity.
 
+* [Example 1](#example-1) Different treatment for different statistics
+
+[[back to topic contents]](#topic-contents)
+
+#### Example 1
+
+This example rounds values to a fixed number of decimal digits,
+but treats different statistics differently.
+Specifically, the gini coefficient is not modified,
+counts are rounded to 100's,
+means are rounded to 1000's,
+and sums are rounded to 1000000's.
+
+Table:
+
+```cpp
+table snapshot screened1 Person StatsAt50
+[trigger_entrances(integer_age, 50)]
+{
+    {
+        unit,           //EN Persons
+        nz_value_out(earnings), //EN Persons with earnings
+        mean(earnings), //EN Average earnings
+        sum(earnings), //EN Total earnings
+        P50(earnings), //EN Median earnings
+        maximum(earnings), //EN Maximum earnings
+        gini(earnings) //EN gini of earnings
+    }
+};
+```
+
+Screening function:
+
+```cpp
+double TransformScreened1(
+    const double in_value,
+    const char* description,
+    const omr::stat statistic,
+    const omr::incr increment,
+    const double observations,
+    const size_t extrema_size,
+    const std::multiset<double>& smallest,
+    const std::multiset<double>& largest
+)
+{
+    /// transformed value, initialized to quiet NaN (shows as empty)
+    double out_value = UNDEF_VALUE;
+
+    /// the increment is from the count-like nz family
+    bool is_nz = 
+           (increment == omr::incr::nz_delta)
+        || (increment == omr::incr::nz_value_in)
+        || (increment == omr::incr::nz_value_out);
+
+    if (statistic == omr::stat::gini) {
+        // gini coefficient
+        // do not modify
+        out_value = in_value;
+    }
+    else if ((statistic == omr::stat::unit) || is_nz) {
+        // count-like value
+        // round to 100's
+        out_value = 100.0 * std::round(in_value / 100.0);
+    }
+    else if (statistic == omr::stat::mean) {
+        // average-like value
+        // round to 1000's
+        out_value = 1000.0 * std::round(in_value / 1000.0);
+    }
+    else if (statistic == omr::stat::sum) {
+        // total-like value
+        // round to 1000000's
+        out_value = 1000000.0 * std::round(in_value / 1000000.0);
+    }
+    else {
+        // suppress other things
+        out_value = UNDEF_VALUE;
+    }
+
+    return out_value;
+}
+```
+
+Output:
+
+Quantity                | Label                  | unscreened | screened
+------------------------|------------------------|-----------:|---------:
+`unit`                  | Persons                | 2538       | 2500
+`nz_value_out(earnings)`| Persons with earnings  | 2030       | 2000
+`mean(earnings)`        | Average earnings       | 99203.9    | 99000
+`sum(earnings)`         | Total earnings         | 251779000  | 252000000
+`P50(earnings)`         | Median earnings        | 101191     |
+`maximum(earnings)`     | Maximum earnings       | 484007     |
+`gini(earnings)`        | gini of earnings       | 0.375879   | 0.375879
+
+
+
+[[back to Examples]](#examples)  
+[[back to topic contents]](#topic-contents)
+
+#### Example 2
+
+This example rounds values to a fixed number of decimal digits.
+
+Table:
+
+
+Screening function:
+
+[[back to Examples]](#examples)  
 [[back to topic contents]](#topic-contents)
