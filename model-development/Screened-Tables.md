@@ -375,7 +375,7 @@ means are rounded to 1000's,
 sums are rounded to 1000000's,
 and other statistics are suppressed.
 
-Table:
+_Table declaration:_
 
 ```cpp
 table snapshot screened1 Person ExampleTable
@@ -393,21 +393,9 @@ table snapshot screened1 Person ExampleTable
 };
 ```
 
-Screening function:
+_Screening function body:_
 
 ```cpp
-double TransformScreened1(
-    const double in_value,
-    const char* description,
-    const omr::stat statistic,
-    const omr::incr increment,
-    const omr::etbl table,
-    const omr::attr attribute,
-    const double observations,
-    const size_t extrema_size,
-    const std::multiset<double>& smallest,
-    const std::multiset<double>& largest
-)
 {
     /// transformed value, initialized to quiet NaN (shows as empty)
     double out_value = UNDEF_VALUE;
@@ -447,7 +435,7 @@ double TransformScreened1(
 }
 ```
 
-Results:
+_Effects:_
 
 Quantity                | Label                  | unscreened | screened
 ------------------------|------------------------|-----------:|---------:
@@ -466,7 +454,7 @@ Quantity                | Label                  | unscreened | screened
 
 This example rounds values to a fixed number of digits of precision.
 
-Table:
+_Table declaration:_
 
 ```cpp
 table snapshot screened1 Person StatsAt50
@@ -484,21 +472,9 @@ table snapshot screened1 Person StatsAt50
 };
 ```
 
-Screening function:
+_Screening function body:_
 
 ```cpp
-double TransformScreened1(
-    const double in_value,
-    const char* description,
-    const omr::stat statistic,
-    const omr::incr increment,
-    const omr::etbl table,
-    const omr::attr attribute,
-    const double observations,
-    const size_t extrema_size,
-    const std::multiset<double>& smallest,
-    const std::multiset<double>& largest
-)
 {
     // pass through non-finite values and 0.0
     if (!std::isfinite(in_value) || in_value == 0.0) {
@@ -523,7 +499,7 @@ double TransformScreened1(
 }
 ```
 
-Results:
+_Effects:_
 
 Quantity                | Label                  | unscreened | screened
 ------------------------|------------------------|-----------:|---------:
@@ -541,15 +517,55 @@ Quantity                | Label                  | unscreened | screened
 
 #### Example 3
 
-This example rounds counts to 100's, suppresses cells with small counts, and has a margin.
+This example rounds counts to 5's,
+suppresses cells with under 100 observations,
+and the table has a margin.
 
-Table:
+_Table declaration:_
+
+```cpp
+table snapshot screened1 Person ExampleTable //EN High earners by region
+[trigger_entrances(integer_age, 50)]
+{
+    region+
+    * {
+        high_earner //EN High earners
+    }
+};
+```
+
+_Screening function body:_
+
+```cpp
+{
+    /// transformed value, initialized to quiet NaN (shows as empty)
+    double out_value = UNDEF_VALUE;
+
+    if (observations < 100) {
+        // suppress if fewer than 100 observations
+        out_value = UNDEF_VALUE;
+    }
+    else {
+        // round to 5's
+        out_value = 5.0 * std::round(in_value / 5.0);
+    }
+
+    return out_value;
+}
+```
+
+_Effects:_
+
+Region  | Observations | unscreened | screened
+--------|-------------:|-----------:|---------:
+`0`     | 1374         | 269        | 270
+`1`     | 675          | 141        | 140
+`2`     | 373          | 83         | 85
+`3`     | 59           | 5          | 
+`4`     | 57           | 9          | 
+`All`   | 2538         | 507        | 505
 
 
-Screening function:
-
-
-Results:
 
 [[back to Examples]](#examples)  
 [[back to topic contents]](#topic-contents)
