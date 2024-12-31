@@ -117,8 +117,9 @@ build the Debug version of `SM1` and set breakpoints in the function `TransformS
 
 * only at sub level
 * only at cell level, no check for residual disclosure
-* only at accumulator/statistic level (not at expression level)
+* only at accumulator/statistic level (not at expression level, but expressions are screened indirectly.
 * applies indirectly to derived tables - derived table model code accesses screened table values.
+* use the statistic `mean` to screen averages, i.e. `mean(x)` instead of `sum(x)/unit` as in older model code.
 
 [[back to topic contents]](#topic-contents)
 
