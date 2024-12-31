@@ -89,10 +89,9 @@ double TransformScreened1(
 }
 ```
 
-The C++ code in this example rounds all table values to the nearest 100 (rounding towards 0).
+The C++ code in this example rounds all table values to 100's.
 
-Here's a comparison of the results,
-for both screened and unscreened versions:
+Here's a comparison of the table values for both unscreened and screened versions of the table:
 
 Quantity                | Label                  | unscreened | screened
 ------------------------|------------------------|-----------:|---------:
@@ -134,13 +133,12 @@ because a NaN increment is treated as a run-time model error by OpenM++.
 Only certain statistics are considered eligible for extrema collections.
 They are
 
- Statistic    
---------------
-`sum`
-`minimum`
-`maximum`
-`mean`
+`sum`  
+`minimum`  
+`maximum`  
+`mean`  
 
+If the statistic is ineligible the extrema collections will be empty.
 
 Reducing the size of extrema collections reduces memory and processing requirements.
 
