@@ -197,8 +197,8 @@ using the table given earlier.
 `attribute`    |  `earnings (4)` | The attribute name as an enumerator, e.g. `omr::attr::earnings`.  If the attribute name is not visible, e.g. `duration()`, the enumerator is `omr::attr::om_none`.
 `observations` |  `2538.0000000000000` | The number of observations (increments) in the cell.  It is always unweighted, even if the table is weighted.  The value is less than the 5,000 cases in the `Default` `SM1` run due to mortality before age 50.
 `extrema_size` |  `3` | Identical to the value supplied in the `screened[1-4]_extremas_size` option, for use in function code.  This is the maximum possible size of the extrema collections.  The actual size may be less if there are fewer observations in the cell.
-`smallest`     | `{0.0000000000000000, 0.0000000000000000, 0.0000000000000000}` | The extrema collection is  one of the standard C++ container types, specifically `std::multiset<double>`.  See code examples elsewhere in this topic for use.  The values are all zero in this example because the distribution of earnings in `SM1` is mixed discrete-continuous, with a large subpopulation having zero earnings.
-`largest`      | `{370810.00000000000, 398272.00000000000, 484007.00000000000}` | The three highest observed earnings.
+`smallest`     | `{0.0000000000000000, 0.0000000000000000, 0.0000000000000000}` | The three smallest observed earnings, in increasing order.  The extrema collection is  one of the standard C++ container types, specifically `std::multiset<double>`.  See code examples elsewhere in this topic for use.  The values are all zero in this example because the distribution of earnings in `SM1` is mixed discrete-continuous, with a large subpopulation having zero earnings.
+`largest`      | `{370810.00000000000, 398272.00000000000, 484007.00000000000}` | The three largest observed earnings, in increasing order.
 
 [[back to topic contents]](#topic-contents)
 
@@ -378,7 +378,7 @@ and other statistics are suppressed.
 Table:
 
 ```cpp
-table snapshot screened1 Person StatsAt50
+table snapshot screened1 Person ExampleTable
 [trigger_entrances(integer_age, 50)]
 {
     {
@@ -401,6 +401,8 @@ double TransformScreened1(
     const char* description,
     const omr::stat statistic,
     const omr::incr increment,
+    const omr::etbl table,
+    const omr::attr attribute,
     const double observations,
     const size_t extrema_size,
     const std::multiset<double>& smallest,
@@ -466,11 +468,73 @@ This example rounds values to a fixed number of digits of precision.
 
 Table:
 
+```cpp
+table snapshot screened1 Person StatsAt50
+[trigger_entrances(integer_age, 50)]
+{
+    {
+        unit,           //EN Persons
+        nz_value_out(earnings), //EN Persons with earnings
+        mean(earnings), //EN Average earnings
+        sum(earnings), //EN Total earnings
+        P50(earnings), //EN Median earnings
+        maximum(earnings), //EN Maximum earnings
+        gini(earnings) //EN gini of earnings
+    }
+};
+```
 
 Screening function:
 
+```cpp
+double TransformScreened1(
+    const double in_value,
+    const char* description,
+    const omr::stat statistic,
+    const omr::incr increment,
+    const omr::etbl table,
+    const omr::attr attribute,
+    const double observations,
+    const size_t extrema_size,
+    const std::multiset<double>& smallest,
+    const std::multiset<double>& largest
+)
+{
+    // pass through non-finite values and 0.0
+    if (!std::isfinite(in_value) || in_value == 0.0) {
+        return in_value;
+    }
+
+    /// transformed value, initialized to quiet NaN (shows as empty)
+    double out_value = UNDEF_VALUE;
+
+    // number of sigificant digits to retain
+    const static double precision = 3; 
+
+    double d = std::ceil(std::log10(std::abs(in_value)));
+    /// power of 10 for scaling
+    double power = precision - std::trunc(d);
+    /// scaling needed before rounding
+    double magnitude = std::pow(10.0, power);
+
+    out_value = std::round(in_value * magnitude) / magnitude;
+
+    return out_value;
+}
+```
 
 Results:
+
+Quantity                | Label                  | unscreened | screened
+------------------------|------------------------|-----------:|---------:
+`unit`                  | Persons                | 2538       | 2540
+`nz_value_out(earnings)`| Persons with earnings  | 2030       | 2030
+`mean(earnings)`        | Average earnings       | 99203.9    | 99200
+`sum(earnings)`         | Total earnings         | 251779000  | 252000000
+`P50(earnings)`         | Median earnings        | 101191     | 101000
+`maximum(earnings)`     | Maximum earnings       | 484007     | 484000
+`gini(earnings)`        | gini of earnings       | 0.375879   | 0.376
+
 
 [[back to Examples]](#examples)  
 [[back to topic contents]](#topic-contents)
