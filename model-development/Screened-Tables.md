@@ -155,6 +155,8 @@ Technical reference sections in this subtopic.
 * [Screening function header](#Screening-function-header)
 * [statistic enumeration](#statistic-enumeration)
 * [increment enumeration](#increment-enumeration)
+* [table enumeration](#table-enumeration)
+* [attribute enumeration](#attribute-enumeration)
 
 
 The rows of the following table describe the 8 arguments of a screening function.
@@ -167,8 +169,10 @@ using the table given earlier.
 ---------------|:-------:|------
 `in_value`     | `99203.855397951411` | The original value in the table, which can be transformed or suppressed by code in the transformation function.
 `description`  |  `EarningsAt50: accumulator 1: mean(value_out(interval(earnings)))` | A descriptive string which can be useful in debugging sessions.  Don't attempt to parse it for content.
-`statistic`    |  `mean (4)` | The enumerator for the statistic for use in function code, e.g. `omr::mean`
-`increment`    |  `value_out (7)` | The enumerator for the increment for use in function code, e.g. `omr::value_out`.  For the `unit` keyword (count of increments), the value is `omr::stat::unused`.
+`statistic`    |  `mean (4)` | The enumerator for the statistic for use in function code, e.g. `omr::stat::mean`
+`increment`    |  `value_out (7)` | The enumerator for the increment for use in function code, e.g. `omr::incr::value_out`.  For the `unit` keyword (count of increments), the value is `omr::incr::unused`.
+`table`    |  `mean (4)` | The entity table name as an enumerator, e.g. `omr::etbl::ExampleTable`
+`attribute`    |  `earnings (7)` | The attribute name as an enumerator, e.g. `omr::attr::earnings`.  If the attribute name is not visible, e.g. `duration()`, the enumerator is `omr::attr::om_none`.
 `observations` |  `2538.0000000000000` | The number of observations (increments) in the cell.  It is always unweighted, even if the table is weighted.  The value is less than the 5,000 cases in the `Default` `SM1` run due to mortality before age 50.
 `extrema_size` |  `3` | Identical to the value supplied in the `screened[1-4]_extremas_size` option, for use in function code.  This is the maximum possible size of the extrema collections.  The actual size may be less if there are fewer observations in the cell.
 `smallest`     | `{0.0000000000000000, 0.0000000000000000, 0.0000000000000000}` | The extrema collection is  one of the standard C++ container types, specifically `std::multiset<double>`.  See code examples elsewhere in this topic for use.  The values are all zero in this example because the distribution of earnings in `SM1` is mixed discrete-continuous, with a large subpopulation having zero earnings.
@@ -185,6 +189,8 @@ using the table given earlier.
  * @param   description  A formatted string describing the table and statistic.
  * @param   statistic    The statistic of the accumulator, e.g. sum, mean.
  * @param   increment    The increment of the accumulator, e.g. delta, value_out.
+ * @param   table        The table of the accumulator (model-specific).
+ * @param   attribute    The attribute of the accumulator (model-specific).
  * @param   observations The count of observations in the cell (# of increments).
  * @param   extrema_size The maximum size M of the two extrema collections (configurable)
  * @param   smallest     The extrema collection containing the smallest M observations.
@@ -197,11 +203,13 @@ double TransformScreened1(
     const char* description,
     const omr::stat statistic,
     const omr::incr increment,
+    const omr::etbl table,
+    const omr::attr attribute,
     const double observations,
     const size_t extrema_size,
     const std::multiset<double>& smallest,
     const std::multiset<double>& largest
-);
+)
 ```
 [[back to Arguments]](#arguments)  
 [[back to topic contents]](#topic-contents)
@@ -262,6 +270,52 @@ namespace omr {
     };
 } // namespace omr
 ```
+[[back to Arguments]](#arguments)  
+[[back to topic contents]](#topic-contents)
+
+#### table enumeration
+
+The table enumeration is model-specific.
+Here it is for the `SM1` model:
+
+```cpp
+namespace omr {
+    /// entity table in model
+    enum class etbl {
+        ExampleTable,
+        om_none
+    };
+} // namespace omr
+```
+
+[[back to Arguments]](#arguments)  
+[[back to topic contents]](#topic-contents)
+
+#### attribute enumeration
+
+The attribute enumeration is model-specific.
+Here it is for the `SM1` model:
+
+```cpp
+namespace omr {
+    /// visible entity attribute in model
+    enum class attr {
+        age,
+        alive,
+        case_id,
+        case_seed,
+        earnings,
+        entity_id,
+        integer_age,
+        lifecycle_counter,
+        lifecycle_event,
+        se_earnings,
+        time,
+        om_none
+    };
+} // namespace omr
+```
+
 [[back to Arguments]](#arguments)  
 [[back to topic contents]](#topic-contents)
 
