@@ -281,7 +281,10 @@ This subtopic contains some worked examples of screened tables and screening fun
 The examples are meant to illustrate coding approaches to different kinds of screening requirements.
 They have not all been tested varefully for validity.
 
-* [Example 1](#example-1) Different treatment for different statistics
+* [Example 1](#example-1) Differing treatment by statistic
+* [Example 2](#example-2) Fixed digits of precision
+* [Example 3](#example-3) Small cell suppression
+* [Example 4](#example-4) Dominance rule suppression
 
 [[back to topic contents]](#topic-contents)
 
@@ -292,7 +295,8 @@ but treats different statistics differently.
 Specifically, the gini coefficient is not modified,
 counts are rounded to 100's,
 means are rounded to 1000's,
-and sums are rounded to 1000000's.
+sums are rounded to 1000000's,
+and other statistics are suppressed.
 
 Table:
 
@@ -364,7 +368,7 @@ double TransformScreened1(
 }
 ```
 
-Output:
+Results:
 
 Quantity                | Label                  | unscreened | screened
 ------------------------|------------------------|-----------:|---------:
@@ -376,19 +380,35 @@ Quantity                | Label                  | unscreened | screened
 `maximum(earnings)`     | Maximum earnings       | 484007     |
 `gini(earnings)`        | gini of earnings       | 0.375879   | 0.375879
 
-
-
 [[back to Examples]](#examples)  
 [[back to topic contents]](#topic-contents)
 
 #### Example 2
 
-This example rounds values to a fixed number of decimal digits.
+This example rounds values to a fixed number of digits of precision.
 
 Table:
 
 
 Screening function:
+
+
+Results:
+
+[[back to Examples]](#examples)  
+[[back to topic contents]](#topic-contents)
+
+#### Example 3
+
+This example rounds counts to 100's, suppresses cells with small counts, and has a margin.
+
+Table:
+
+
+Screening function:
+
+
+Results:
 
 [[back to Examples]](#examples)  
 [[back to topic contents]](#topic-contents)
