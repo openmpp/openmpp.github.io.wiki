@@ -306,6 +306,8 @@ namespace omr {
     enum class attr {
         age,
         alive,
+        all_earnings,
+        benefit,
         case_id,
         case_seed,
         earnings,
@@ -313,8 +315,10 @@ namespace omr {
         integer_age,
         lifecycle_counter,
         lifecycle_event,
+        positive_earnings,
         se_earnings,
         time,
+        under_audit,
         om_none
     };
 } // namespace omr
