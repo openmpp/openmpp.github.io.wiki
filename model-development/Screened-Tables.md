@@ -174,13 +174,13 @@ error LNK2019: unresolved external symbol "double __cdecl TransformScreened1(...
 The correct function signature can be copied from the section [below](#Screening-function-signature),
 or from the file `OM_ROOT/include/omc/globals1.h` in the OpenM++ distribution.
 
-Technical reference sections in this subtopic.
+This subtopic contains several reference sections at the end,
+which are listed and linked here for convenience:
 * [Screening function signature](#Screening-function-signature)
 * [statistic enumeration](#statistic-enumeration)
 * [increment enumeration](#increment-enumeration)
 * [table enumeration](#table-enumeration)
 * [attribute enumeration](#attribute-enumeration)
-
 
 The rows of the following table describe the 8 arguments of a screening function.
 The example column contains values pasted from a debugger session
