@@ -104,34 +104,35 @@ delta2       | The square of the difference in value between exit and entrance.
 ### Accumulators
 
 Also referred to in this wiki as statistics.
+A table is weighted if the model was built with `weighted_tabulation` enabled
+and the table is not `untransformed`.
 
  Keyword | Description | Notes
 ---------|-------------|--------
 unit     |  | Count of increments, weighted if the table is weighted
-sum      |  | 
+sum      |  | Sum of increments, weighted if the table is weighted
 minimum  |  | 
 maximum  |  | 
-mean     |  | 
-variance |  | 
-stdev    |  | 
-Pn       |  | 
-P2       |  | 
-P5       |  | 
-P10      |  | 
-P20      |  | 
-P25      | Q1 | 
-P30      |  | 
-P40      |  | 
-P50      | Median |
-P60      |  | 
-P70      |  | 
-P75      | Q3 | 
-P80      |  | 
-P90      |  | 
-P95      |  | 
-P98      |  | 
-P99      |  | 
-gini     |  | 
+mean     |  | If unweighted, a numerically stable mean is computed.  If weighted, a 'naive' estimate (quotient) is computed.
+variance |  | Unweighted tables only.  A numerically stable variance is computed.
+stdev    |  | Unweighted tables only.  Derived from a numerically stable computed variance.
+P2       |  | Unweighted tables only.
+P5       |  | "
+P10      |  | "
+P20      |  | "
+P25      | Q1 | " 
+P30      |  | "
+P40      |  | "
+P50      | Median | "
+P60      |  | "
+P70      |  | "
+P75      | Q3 | " 
+P80      |  | "
+P90      |  | "
+P95      |  | "
+P98      |  | "
+P99      |  | "
+gini     |  | "
 
 [[back to topic contents]](#topic-contents)
 
