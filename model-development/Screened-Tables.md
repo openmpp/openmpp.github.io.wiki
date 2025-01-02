@@ -122,6 +122,7 @@ build the Debug version of `SM1` and set breakpoints in the function `TransformS
 * only at accumulator/statistic level, indirectly at expression/measure level.
 * only for entity tables, indirectly to derived tables.
 * use the statistic `mean` to screen averages, i.e. `mean(x)` instead of `sum(x)/unit` as in older model code.
+* to easily deactivate screening without editing any table declarations, insert the single line `return in_value;` as the first line in the screening function.
 * in use cases where model code is released but the screening algorithm is confidential, the screening function can be built separately and supplied as an object file or library to build the model.  Alternatively, an alternative module containing a 'do nothing' screening function can be distributed, if the model code is distributed with a non-confidential synthetic version of the microdata file(s).
 
 
