@@ -184,7 +184,7 @@ error LNK2019: unresolved external symbol "double __cdecl TransformScreened1(...
 The correct function signature can be copied from the section [below](#Screening-function-signature),
 or from the file `OM_ROOT/include/omc/globals1.h` in the OpenM++ distribution.
 
-The rows of the following table describe the 8 arguments of a screening function.
+The rows of the following table describe the 10 arguments of a screening function.
 The example column contains values pasted from a debugger session
 on a breakpoint in the function `TransformScreened1` in `SM1`,
 on the second invocation of the function,
