@@ -12,7 +12,8 @@ There multiple examples how to set input parameters, run the model and get resul
 Also openM++ support following APIs:
 * [oms: openM++ web-service](Oms-web-service) which you can use from any modern environment: Python, .NET, JavaScript, etc.
 * [openMpp R package](http://openmpp.org/r/html/00Index.html)
-* [Go library and tools](https://godoc.org/github.com/openmpp/go)
+* [Get model gata: dbget&#8599;](https://godoc.org/github.com/openmpp/go/dbget)
+* [Copy, import or export model data: dbcopy&#8599;](https://godoc.org/github.com/openmpp/go/dbcopy)
 
 Quick examples below do not cover all possible options, please check links above and [Model Run: How model finds input parameters](Model-Run-and-Parameters)
 for more details.
