@@ -76,6 +76,7 @@ This section describes how to use a model once built.
 
 * [How To: Set Model Parameters and Get Results](Model-Data-Get-and-Set-Quick-Start)
 * [Model Data Import-Export: How to Use dbcopy&#8599;](https://godoc.org/github.com/openmpp/go/dbcopy)
+* [Model Data Import to CSV, TSV JSON: How to Use dbget&#8599;](https://godoc.org/github.com/openmpp/go/dbget)
 * [Model Run: How model finds input parameters](Model-Run-and-Parameters)
 * [Model Output Expressions](Model-Output-Expressions)
 * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
