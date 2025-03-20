@@ -190,9 +190,9 @@ Simulation error: attempt to assign 120 to range LIFE which has limits [0,100] w
 ```
 
 In Debug mode you can use your IDE (e.g. Visual Studio) to activate C++ exception trapping and re-run the model to stop model execution exactly where the out-of-bounds assignment occurred in model code.
-Then, you can determine the exact model code location respondible for the issue, and the values of other variables which may have led to the out-of-bounds assignment.
+Then, you can determine the exact model code location responsible for the issue, and the values of other variables which may have led to the out-of-bounds assignment.
 To do that in Visual Studio from the menu interface, do `Debug > Windows > Exception Settings`, then check the box `C++ Exceptions`.
-When the exception is hit, click in the Call Stack window to navigate to the model code which caused the exception.
+When the exception is hit, click in the `Call Stack` window to navigate to the model code which caused the exception.
 
 Alternatively, you can deliberately turn off bounds checking by 
 ```cpp
