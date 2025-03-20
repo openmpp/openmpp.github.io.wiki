@@ -282,6 +282,11 @@ TIME Person::timeDeathEvent()
 
 would be invalid if `integer_age` was less than `0` or greater than `100`.
 
+The C++ ranged-based `for` statement in conjunction with the `indices()` member function can be used 
+to avoid index errors when iterating an enumeration,
+as described
+[above](#iterating-enumerations).
+
 The option 
 
 ```
@@ -290,3 +295,14 @@ options index_errors = on;
 
 causes the OpenM++ compiler to generate code which verifies that all indices are valid during a model run.
 
+If on, this option will verify that indices of multi-dimensional parameters and indices of entity array members in model code respect the bounds of the enumerations used as dimensions. If an invalid index is encountered during a run, the run fails with a runtime error like the following:
+
+```
+Simulation error: invalid index 42 in 0-based dimension 0 of AgeBaselinePreg1 with bounds [0,11] when current time is 26.53781272839055 in entity_id 1 in or after event FirstPregEvent in simulation member 0 with combined seed 1 at module Fertility.mpp[78]
+```
+
+If `index_errors` is on, model build may take considerably longer, especially for large, complex models.
+
+*modgen-specific* Unlike Modgen, `index_errors` in OpenM++ works in both Debug and Release mode.
+
+In preliminary tests, the Release mode implementation of index_errors appeared to be very efficient, with little impact on model run time in several large models tested.
