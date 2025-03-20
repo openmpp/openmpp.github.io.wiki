@@ -11,7 +11,7 @@ This topic contains links to model development topics which have not yet been in
 * [Entity Function Hooks](Entity-Function-Hooks): Entity function hooks
 * [Entity Member Packing](Entity-Member-Packing): How to pack entity members to reduce memory use
 * [Entity Tables](Entity-Tables): Entity tables
-* [Enumerations](Enumerations): Enumerations
+* [Enumerations](Enumerations): `range`, `classification`, `partition`
 * [Events](Events): All about events (under construction)
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [External Names](external-names): How to specify the external names of dimensions, expressions, and enumerators

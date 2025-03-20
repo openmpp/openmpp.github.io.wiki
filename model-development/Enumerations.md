@@ -2,19 +2,80 @@
 
 **This topic is under construction and/or revision.**
 
-Topic summary, two sentences max.
+An enumeration is a fixed number of distinct ordered values.
+An enumeration can be a dimension of a parameter or table or the type of an attribute.
+OpenM++ supports three kinds of enumerations: 
+[`classification`](#classification-syntax-and-use),
+[`range`](#range-syntax-and-use), and 
+[`partition`)](#partition-syntax-and-use).
 
 #### Related topics
 * [Model Code](model-code)
 
 #### Topic contents
-* [Introduction and outline](#introduction-and-outline) 
+* [Introduction and outline (STUB)](#introduction-and-outline) 
+* [`classification` syntax and use (STUB)](#classification-syntax-and-use) 
+* [`range` syntax and use (STUB)](#range-syntax-and-use) 
+* [`partition` syntax and use (STUB)](#partition-syntax-and-use) 
 * [Enumerations as dimensions](#enumerations-as-dimensions)
+* [Enumerations as types (STUB)](#enumerations-as-types)
+* [Iterating enumerations](#iterating-enumerations)
 * [Enumeration index validity](#enumeration-index-validity)
 
 ### Introduction and outline
 
 Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+#### `classification` syntax and use
+
+Content to follow.
+
+Example from `RiskPaths` model:
+
+```cpp
+classification UNION_STATE   //EN Union status
+{
+   US_NEVER_IN_UNION,        //EN Never in union	
+   US_FIRST_UNION_PERIOD1,   //EN First union < 3 years
+   US_FIRST_UNION_PERIOD2,   //EN First Union > 3 years
+   US_AFTER_FIRST_UNION,     //EN After first union	
+   US_SECOND_UNION,          //EN Second union
+   US_AFTER_SECOND_UNION     //EN After second union
+};
+```
+
+[[back to topic contents]](#topic-contents)
+
+#### `range` syntax and use
+
+Content to follow.
+
+Examples from `OzProj` model:
+
+```cpp
+range FERTILE_AGE //EN Age
+{ 15, 49 };
+
+range FERTILITY_YEAR //EN Year
+{ 2012, 2026 };
+```
+
+[[back to topic contents]](#topic-contents)
+
+#### `partition` syntax and use
+
+Content to follow.
+
+Example from `RiskPaths` model:
+
+```cpp
+partition AGEINT_STATE //EN 2.5 year age intervals
+{
+   15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40
+};
+```
 
 [[back to topic contents]](#topic-contents)
 
@@ -54,6 +115,125 @@ TIME Person::timeFirstPregEvent()
 ```
 
 `AgeBaselinePreg1` is indexed by the attribute `age_status` to obtain an age-specific hazard.
+
+[[back to topic contents]](#topic-contents)
+
+#### Enumerations as types
+
+Content to follow.
+
+Example from `OzProj`:
+
+```cpp
+entity Person {
+  //EN Region
+  REGION region;
+};
+```
+
+where `REGION` is a classification declared as follows:
+
+```cpp
+classification REGION //EN Region
+{
+  //EN New South Wales
+  REG_NSW,
+
+  //EN Victoria
+  REG_VIC,
+
+  //EN Queensland
+  REG_QLD,
+
+  //EN South Australia
+  REG_SA,
+
+  //EN Western Australia
+  REG_WA,
+
+  //EN Tasmania
+  REG_TAS,
+
+  //EN Northern Territory
+  REG_NT,
+
+  //EN Australian Capital Territory
+  REG_ACT
+};
+```
+
+[[back to topic contents]](#topic-contents)
+
+#### Iterating enumerations
+
+In OpenM++, a
+[`classification`](#classification-syntax-and-use),
+[`range`](#range-syntax-and-use), or 
+[`partition`)](#partition-syntax-and-use)
+has a special member function `indices()`, which is designed to be used in a C++ “range-based for” statement. 
+Here’s an example, where `RISK_FACTOR` is a classification:
+
+```cpp
+// Verify that SimulateRiskFactor is true if the risk factor is passed to Boadicea in RA_BoadiceaUseRiskFactor.
+for (auto j : RISK_FACTOR::indices()) {
+    if (RA_BoadiceaUseRiskFactor[j] && !SimulateRiskFactor[j]) {
+        ModelExit("Risk factors passed to Boadicea in RA_BoadiceaUseRiskFactor must be simulated in SimulateRiskFactor");
+        break; // not reached
+    }
+}
+```
+
+The C++ `auto` keyword is not required, one could use `int` (or `size_t` for the illuminati).
+The `auto` keyword can simplify and generalize code.
+`auto` is a message from the coder to the C++ compiler which says: “You know what I mean, figure it out yourself”.
+
+Here’s another example, where `ONCOGENESIS_AGE_GROUP` is a partition, and `ONCOGENESIS_LAG` is a range:
+
+```cpp
+for (auto j : ONCOGENESIS_AGE_GROUP::indices()) {
+    for (auto k : ONCOGENESIS_LAG::indices()) {
+        double dValue = OncogenesisLags[j][k];
+        SetTableValue("IM_OncogenesisLags.VALUE", dValue, j, k);
+    }
+}
+```
+
+For ranges, OpenM++ also includes the member function `values()`, which iterates the values of the range rather than the indices.  Here’s an example where `YEAR` is a range:
+
+```cpp
+for (auto year : YEAR::values()) {
+    if (year == 1970) {
+        theLog->logMsg("begin peak disco decade");
+    }
+}
+```
+
+A possible OpenM++ enhancement might be a member function for ranges which iterates indices and values as a `std::pair`, allowing one to access either inside the same range-based for, something like:
+
+```cpp
+for (auto pr : YEAR::indices_values()) {
+    auto j = pr.first();
+    auto year = pr.second();
+    …
+}
+```
+
+which could be simplified even further to
+```cpp
+for (auto pr : YEAR::indices_values()) {
+    auto [j, year] = pr;
+    …
+}
+```
+
+or possibly even
+```cpp
+for (auto& [j, year] : YEAR::indices_values()) {
+    …
+}
+```
+
+[[back to topic contents]](#topic-contents)
 
 ### Enumeration index validity
 
