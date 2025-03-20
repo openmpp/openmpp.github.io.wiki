@@ -122,7 +122,7 @@ It is important that index limits be respected when indexing into an array.
 
 #### Enumerations as types
 
-An enumeration can be used in declarations.
+An enumeration can be used to declare an entity attribute, a parameter, or a C++ local variable.
 
 Here's an example of a declaration of an entity attribute from `OzProj`:
 
@@ -149,7 +149,22 @@ classification REGION //EN Region
 };
 ```
 
-An attribute can also be used to declare the type of a parameter or a local C++ variable.
+The default initial value of a variable declared with an enumeration type is the lowest allowable value of the enumeration.
+For classifications or partitions, that's always `0`.
+For ranges, that's the lower bound of the range.
+
+Values can be assigned to variables declared with an enumeration type.
+A variable of type range or partition can be assigned an integer value.
+A variable of type classification can be assigned a valid enumerator of the classification.
+A variable of type classification can also be assigned an integer value.
+
+A value can be clamped to the allowed values of an enumeration by casting, e.g.
+```
+entity Person {
+    //EN Current integer age
+    LIFE integer_age = LIFE(self_scheduling_int(age));
+};
+```
 
 A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is configurable using the option `bounds_errors`, for example
 
