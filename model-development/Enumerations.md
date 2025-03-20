@@ -116,13 +116,15 @@ TIME Person::timeFirstPregEvent()
 
 `AgeBaselinePreg1` is indexed by the attribute `age_status` to obtain an age-specific hazard.
 
+It is important that index limits be respected when indexing into an array.
+
 [[back to topic contents]](#topic-contents)
 
 #### Enumerations as types
 
-Content to follow.
+An enumeration can be used in declarations.
 
-Example from `OzProj`:
+Here's an example of a declaration of an entity attribute from `OzProj`:
 
 ```cpp
 entity Person {
@@ -130,8 +132,7 @@ entity Person {
   REGION region;
 };
 ```
-
-where `REGION` is a classification declared as follows:
+where `REGION` is the classification:
 
 ```cpp
 classification REGION //EN Region
@@ -144,23 +145,69 @@ classification REGION //EN Region
 
   //EN Queensland
   REG_QLD,
-
-  //EN South Australia
-  REG_SA,
-
-  //EN Western Australia
-  REG_WA,
-
-  //EN Tasmania
-  REG_TAS,
-
-  //EN Northern Territory
-  REG_NT,
-
-  //EN Australian Capital Territory
-  REG_ACT
+...
 };
 ```
+
+An attribute can also be used to declare the type of a parameter or a local C++ variable.
+
+A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is configurable using the option `bounds_errors`, for example
+
+```cpp
+options bounds_errors = on;
+```
+
+If `bounds_errors` is on (the default) and an out-of-bounds value is assigned, the model will exit with a run-time error describing the issue.
+For example, the following code fragment inserted into a function in `RiskPaths`
+
+```cpp
+    LIFE my_life;
+    my_life = 120;
+```
+
+where where `LIFE` is an enumeration declared in model code as
+
+```cpp
+range LIFE //EN Simulated age range
+{
+    0,100
+};
+```
+
+declares a local C++ variable `my_life` to be of type `LIFE`, 
+then attempts to assign an out-of-bounds value to it.
+If that code is executed in a model run the model will exit with a run-time error message like
+
+```
+Simulation error: attempt to assign 120 to range LIFE which has limits [0,100] when current time is -inf in simulation member 0 with combined seed 1
+```
+
+In Debug mode you can use your IDE (e.g. Visual Studio) to activate C++ exception trapping and re-run the model to stop model execution exactly where the out-of-bounds assignment occurred.
+Then, you can examine exact values in model code which led to the out-of-bounds assignment.
+To do that in Visual Studio, `Debug > Windows > Exception Settings`, then check the box `C++ Exceptions`.
+When the exception is hit, click in the Call Stack window to navigate to the model code which caused the exception.
+
+Alternatively, you can deliberately turn off bounds checking by 
+```cpp
+options bounds_errors = off;
+```
+
+Implicitly this turns on silent clamping of any assignment to a variable declared with an enumeration, ensuring that bounds are respected, with no error raised.
+
+In the above example, with `bounds_errors` off,
+the value of `my_life` after the assignment will be `100`.
+
+This silent automatic clamping works for any C++ operator which modifies the value, for example:
+
+```cpp
+    LIFE my_life;
+    my_life = 100;
+    my_life++;
+```
+
+To summarize, if you declare a variable using an enumeration type, it will never take on an out-of-bounds value.
+Declaring an index variable using an enumeration type can be an effective way to eliminate some kinds of c/c++ array indexing errors in model code.
+
 
 [[back to topic contents]](#topic-contents)
 
