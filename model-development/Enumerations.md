@@ -7,7 +7,7 @@ An enumeration can be a dimension of a parameter or table or the type of an attr
 OpenM++ supports three kinds of enumerations: 
 [`classification`](#classification-syntax-and-use),
 [`range`](#range-syntax-and-use), and 
-[`partition`)](#partition-syntax-and-use).
+[`partition`](#partition-syntax-and-use).
 
 #### Related topics
 * [Model Code](model-code)
@@ -207,6 +207,11 @@ for (auto year : YEAR::values()) {
 }
 ```
 
+[[back to topic contents]](#topic-contents)
+
+##### Possible OpenM++ extension for iterating a `range`
+
+
 A possible OpenM++ enhancement might be a member function for ranges which iterates indices and values as a `std::pair`, allowing one to access either inside the same range-based for, something like:
 
 ```cpp
@@ -225,12 +230,13 @@ for (auto pr : YEAR::indices_values()) {
 }
 ```
 
-or possibly even
+or perhaps even further to 
 ```cpp
-for (auto& [j, year] : YEAR::indices_values()) {
+for (const auto& [j, year] : YEAR::indices_values()) {
     …
 }
 ```
+The `const` keyword above prevents inadvertent modification of `j` or `year` in the body of the `for` loop.
 
 [[back to topic contents]](#topic-contents)
 
