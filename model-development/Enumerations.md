@@ -214,7 +214,7 @@ This implicitly turns on silent clamping of any assignment to a variable declare
 In the above example, with `bounds_errors` off,
 the value of `my_life` after the assignment will be `100`.
 
-This silent automatic clamping works for any C++ operator which modifies the value, for example:
+This silent automatic clamping works for any C++ operator which can modify the value, for example:
 
 ```cpp
     LIFE my_life;
