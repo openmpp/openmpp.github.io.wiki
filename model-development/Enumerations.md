@@ -302,7 +302,7 @@ and that value would be unrelated to model logic.
 For historical reasons and for generality,
 the C/C++ language and run-time allow array indices to take on any integer value.
 
-A out-of-bounds error can cause a model to crash at run-time,
+An out-of-bounds index error can cause a model to crash at run-time,
 produce spurious errors,
 or produce erroneous outputs.
 
