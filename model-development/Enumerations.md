@@ -158,7 +158,7 @@ A variable of type range or partition can be assigned an integer value.
 A variable of type classification can be assigned a valid enumerator of the classification.
 A variable of type classification can also be assigned an integer value.
 
-A value can be cast to an enumeration, e.g.
+A value can be cast to an enumeration type, e.g.
 ```
 entity Person //EN Individual
 {
