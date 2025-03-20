@@ -301,18 +301,25 @@ instructs the OpenM++ compiler to modify (aka 'mark up') a model's C++ code by i
 
 Specifically, the additional C++ code verifies that indices of multi-dimensional parameters and indices of entity array members in model code respect the bounds of the enumerations used as dimensions in their declarations.
 If such an index is out of bounds,
-the run will immediately fail with a runtime error like the following:
+the run will immediately fail with a runtime error like the following (the original single line error message has been split into multiple lines for clarity):
 
 ```
-Simulation error: invalid index 42 in 0-based dimension 0 of AgeBaselinePreg1 with bounds [0,11] when current time is 26.53781272839055 in entity_id 1 in or after event FirstPregEvent in simulation member 0 with combined seed 1 at module Fertility.mpp[78]
+Simulation error:
+invalid index 42
+in 0-based dimension 0
+of AgeBaselinePreg1 with bounds [0,11]
+when current time is 26.53781272839055
+in entity_id 1
+in or after event FirstPregEvent
+in simulation member 0
+with combined seed 1
+at module Fertility.mpp[78]
 ```
 
 Note that the error message gives the exact module and line where the error occurred,
 with additional runtime contextual information,
-including the value of the invalid index.
+in particular the invalid index value.
 
-The current implementation of `index_errors` may cause a model build to take considerably longer, 
-especially for large, complex models.
 During model build, the OpenM++ compiler will output additional log lines like
 
 ```
@@ -324,7 +331,8 @@ During model build, the OpenM++ compiler will output additional log lines like
 1>Model code markup - finish
 ```
 
-*modgen-specific* Unlike Modgen, `index_errors` in OpenM++ works in both Debug and Release mode.
+The current implementation of `index_errors` may cause a model build to take considerable elapsed time, 
+especially for large, complex models.
+However, in tests of several large models in Release mode, `index_errors` had little impact on model run time.
 
-In tests of several large models in Release mode,
-`index_errors` had little impact on model run time.
+*modgen-specific* Unlike Modgen, `index_errors` in OpenM++ works in both Debug and Release mode.
