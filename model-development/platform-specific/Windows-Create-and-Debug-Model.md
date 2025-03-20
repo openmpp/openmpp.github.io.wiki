@@ -186,11 +186,11 @@ copy C:\openmpp_win_20210112\props\ompp-asan\Model.vcxproj.filters C:\openmpp_wi
 
 Now you can run your model from Visual Studio as usually, with or without debugger.
 
-To run model.exe with AddressSanitizer from command line (outside of Visual Studio) use VS 2019 Native Tools command prompt:
+To run model.exe with AddressSanitizer from command line (outside of Visual Studio) use VS 2022 Native Tools command prompt:
 * open command line prompt
 * set 64 or 32 bit environment:
-  * "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat"
-  * "C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars32.bat"
+  * "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+  * "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars32.bat"
 * run your model.exe:
 ```dos
 cd \openmpp_win_20210112\models\MyModel\ompp\bin
