@@ -260,12 +260,22 @@ parameters
 };
 ```
 
-which is declared using the range `LIFE`:
+declared using the range `LIFE`:
 
 ```cpp
 range LIFE //EN Simulated age range
 {
     0,100
+};
+```
+
+and that the model declares the attribute `integer_age` as
+
+```cpp
+entity Person
+{
+   //EN Current integer age
+   int integer_age = self_scheduling_int(age);
 };
 ```
 
@@ -280,7 +290,7 @@ TIME Person::timeDeathEvent()
 }
 ```
 
-would have undefined effects if `integer_age` was less than `0` or greater than `100`.
+would have undefined effects if `integer_age` was greater than `100`.
 That's because the value of `ProbMort[integer_age]` could be any value for such an index, 
 and that value would be unrelated to the model logic.
 For historical reasons and for generality,
