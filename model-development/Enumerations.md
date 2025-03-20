@@ -158,14 +158,6 @@ A variable of type range or partition can be assigned an integer value.
 A variable of type classification can be assigned a valid enumerator of the classification.
 A variable of type classification can also be assigned an integer value.
 
-A value can be clamped to the allowed values of an enumeration by casting, e.g.
-```
-entity Person {
-    //EN Current integer age
-    LIFE integer_age = LIFE(self_scheduling_int(age));
-};
-```
-
 A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is configurable using the option `bounds_errors`, for example
 
 ```cpp
