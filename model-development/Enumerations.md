@@ -18,7 +18,7 @@ OpenM++ supports three kinds of enumerations:
 * [`range` syntax and use (STUB)](#range-syntax-and-use) 
 * [`partition` syntax and use (STUB)](#partition-syntax-and-use) 
 * [Enumerations as dimensions](#enumerations-as-dimensions)
-* [Enumerations as types (STUB)](#enumerations-as-types)
+* [Enumerations as types](#enumerations-as-types)
 * [Iterating enumerations](#iterating-enumerations)
 * [Enumeration index validity and the `index_errors` option](#enumeration-index-validity-and-the-index_errors-option)
 
@@ -158,6 +158,16 @@ A variable of type range or partition can be assigned an integer value.
 A variable of type classification can be assigned a valid enumerator of the classification.
 A variable of type classification can also be assigned an integer value.
 
+A value can be cast to an enumeration, e.g.
+```
+entity Person //EN Individual
+{
+    //EN Current integer age
+    LIFE integer_age = LIFE(self_scheduling_int(age));
+};
+```
+A cast is sometimes needed when working with entity attributes such as `self_scheduling_int(age)`.
+
 A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is configurable using the option `bounds_errors`, for example
 
 ```cpp
@@ -199,7 +209,7 @@ Alternatively, you can deliberately turn off bounds checking by
 options bounds_errors = off;
 ```
 
-This will implicitly turns on silent clamping of any assignment to a variable declared with an enumeration, ensuring that bounds are respected, and no error will be raised.
+This implicitly turns on silent clamping of any assignment to a variable declared with an enumeration, ensuring that bounds are respected, and no error will be raised.
 
 In the above example, with `bounds_errors` off,
 the value of `my_life` after the assignment will be `100`.
@@ -212,7 +222,7 @@ This silent automatic clamping works for any C++ operator which modifies the val
     my_life++;
 ```
 
-To summarize, if you declare a variable using an enumeration type, it will never take on an out-of-bounds value.
+To summarize, whether `bounds_errors` is on or off, a variable declared with an enumeration type will never take on an out-of-bounds value.
 Declaring an index variable using an enumeration type can be an effective way to eliminate some kinds of c/c++ array indexing errors in model code.
 
 
