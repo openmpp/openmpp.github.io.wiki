@@ -248,7 +248,7 @@ Such errors are typically not detected by the C++ compiler and often manifest on
 They can be hard to detect and resolve, 
 because they manifest outside of a program's logic, by reading or modifying unrelated locations in memory.
 
-In model code,  
+In model code, 
 an index is invalid if it falls outside the lower and upper integer limits of an enumeration dimension. 
 For example, the parameter `ProbMort`
 
