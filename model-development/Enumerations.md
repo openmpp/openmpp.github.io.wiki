@@ -302,6 +302,16 @@ and that value would be unrelated to model logic.
 For historical reasons and for generality,
 the C/C++ language and run-time allow array indices to take on any integer value.
 
+A out-of-bounds error can cause a model to crash at run-time,
+produce spurious errors,
+or produce erroneous outputs.
+
+In this contrived example the run with broken `RiskPaths` did not complete, and issued the following spurious error message:
+
+```
+Simulation error: error : Event time -inf is earlier than current time 101.0000000000000 in event DeathEvent in entity_id 20 in simulation member 0 with combined seed 656222176
+```
+
 The option 
 
 ```
