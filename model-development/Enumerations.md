@@ -165,7 +165,7 @@ For example, the following code fragment inserted into a function in `RiskPaths`
     my_life = 120;
 ```
 
-where where `LIFE` is an enumeration declared in model code as
+where where `LIFE` is declared in model code as
 
 ```cpp
 range LIFE //EN Simulated age range
@@ -182,9 +182,9 @@ If that code is executed in a model run the model will exit with a run-time erro
 Simulation error: attempt to assign 120 to range LIFE which has limits [0,100] when current time is -inf in simulation member 0 with combined seed 1
 ```
 
-In Debug mode you can use your IDE (e.g. Visual Studio) to activate C++ exception trapping and re-run the model to stop model execution exactly where the out-of-bounds assignment occurred.
-Then, you can examine exact values in model code which led to the out-of-bounds assignment.
-To do that in Visual Studio, `Debug > Windows > Exception Settings`, then check the box `C++ Exceptions`.
+In Debug mode you can use your IDE (e.g. Visual Studio) to activate C++ exception trapping and re-run the model to stop model execution exactly where the out-of-bounds assignment occurred in model code.
+Then, you can determine the exact model code location respondible for the issue, and the values of other variables which may have led to the out-of-bounds assignment.
+To do that in Visual Studio from the menu interface, do `Debug > Windows > Exception Settings`, then check the box `C++ Exceptions`.
 When the exception is hit, click in the Call Stack window to navigate to the model code which caused the exception.
 
 Alternatively, you can deliberately turn off bounds checking by 
@@ -192,7 +192,7 @@ Alternatively, you can deliberately turn off bounds checking by
 options bounds_errors = off;
 ```
 
-Implicitly this turns on silent clamping of any assignment to a variable declared with an enumeration, ensuring that bounds are respected, with no error raised.
+This will implicitly turns on silent clamping of any assignment to a variable declared with an enumeration, ensuring that bounds are respected, and no error will be raised.
 
 In the above example, with `bounds_errors` off,
 the value of `my_life` after the assignment will be `100`.
