@@ -194,7 +194,7 @@ for (auto j : ONCOGENESIS_AGE_GROUP::indices()) {
 }
 ```
 
-A key advantage to using `indices()` and range-based `for` to iterate an enumeration is that the index never goes out of bounds.
+A key advantage of using `indices()` and range-based `for` to iterate an enumeration is that the index never goes out of bounds.
 An out-of-bounds index is one of the most common c / c++ bugs.
 
 For ranges, OpenM++ also includes the member function `values()`, which iterates the values of the range rather than the indices.  Here’s an example where `YEAR` is a range:
@@ -250,7 +250,7 @@ because they manifest outside of a program's logic, by reading or modifying unre
 
 In model code, 
 an index is invalid if it falls outside the lower and upper integer limits of an enumeration dimension. 
-For example, the parameter `ProbMort`
+For example, consider a parameter `ProbMort`
 
 ```cpp
 parameters
@@ -260,7 +260,7 @@ parameters
 };
 ```
 
-is declared using the range `LIFE`:
+which is declared using the range `LIFE`:
 
 ```cpp
 range LIFE //EN Simulated age range
@@ -280,7 +280,11 @@ TIME Person::timeDeathEvent()
 }
 ```
 
-would be invalid if `integer_age` was less than `0` or greater than `100`.
+would have undefined effects if `integer_age` was less than `0` or greater than `100`.
+That's because the value of `ProbMort[integer_age]` could be any value for such an index, 
+and that value would be unrelated to the model logic.
+For historical reasons and for generality,
+the C/C++ language and run-time allow array indices to take on any integer value.
 
 The C++ ranged-based `for` statement in conjunction with the `indices()` member function can be used 
 to avoid index errors when iterating an enumeration,
