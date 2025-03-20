@@ -249,8 +249,10 @@ They can be hard to detect and resolve,
 because they manifest outside of a program's logic, by reading or modifying unrelated locations in memory.
 
 In model code, 
-an index is invalid if it falls outside the lower and upper integer limits of an enumeration dimension. 
-For example, consider a parameter `ProbMort`
+an index is invalid if it falls outside the lower or upper integer limits of an enumeration dimension. 
+
+Here's an example in a deliberately broken version of `RiskPaths`.
+Consider the parameter `ProbMort`
 
 ```cpp
 parameters
@@ -269,7 +271,7 @@ range LIFE //EN Simulated age range
 };
 ```
 
-and that the model declares the attribute `integer_age` as
+and the identity attribute `integer_age` declared as
 
 ```cpp
 entity Person
@@ -291,8 +293,8 @@ TIME Person::timeDeathEvent()
 ```
 
 would have undefined effects if `integer_age` was greater than `100`.
-That's because the value of `ProbMort[integer_age]` could be any value for such an index, 
-and that value would be unrelated to the model logic.
+That's because the value of `ProbMort[integer_age]` could be anything for such an out-of-bounds index, 
+and that value would be unrelated to model logic.
 For historical reasons and for generality,
 the C/C++ language and run-time allow array indices to take on any integer value.
 
@@ -311,24 +313,25 @@ instructs the OpenM++ compiler to modify (aka 'mark up') a model's C++ code by i
 
 Specifically, the additional C++ code verifies that indices of multi-dimensional parameters and indices of entity array members in model code respect the bounds of the enumerations used as dimensions in their declarations.
 If such an index is out of bounds,
-the run will immediately fail with a runtime error like the following (the original single line error message has been split into multiple lines for clarity):
+the run will immediately fail with a runtime error like the following (the original single line error message has been split into multiple lines here for clarity):
 
 ```
 Simulation error:
-invalid index 42
-in 0-based dimension 0
-of AgeBaselinePreg1 with bounds [0,11]
-when current time is 26.53781272839055
-in entity_id 1
-in or after event FirstPregEvent
-in simulation member 0
-with combined seed 1
-at module Fertility.mpp[78]
+invalid index 101 
+in 0-based dimension 0 of ProbMort 
+with bounds [0,100] 
+when current time is 101.0000000000000 
+in entity_id 20 
+in or after event om_ss_event 
+in simulation member 0 
+with combined seed 656222176 
+at module Mortality.mpp[62]
 ```
-
-Note that the error message gives the exact module and line where the error occurred,
-with additional runtime contextual information,
-in particular the invalid index value.
+Note that the invalid index value is given at the beginning of the message and the exact module and line at the end.
+The error message includes additional runtime contextual information which can be useful to understand or debug the issue.
+Incidentally, the built-in event `om_ss_event` in the message above maintains the value of `self_scheduling_int(age)`,
+and the error occurred when the time function of `DeathEvent` was called by the simulation framework in response to the consequent change in the identity attribute `integer_age`.
+The model code location `Mortality.mpp[62]` is the same line shown in the code fragment above.
 
 If `index_errors` is on, the OpenM++ compiler will output additional log lines during model build like
 
