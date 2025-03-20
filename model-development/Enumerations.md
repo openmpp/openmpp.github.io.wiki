@@ -211,7 +211,6 @@ for (auto year : YEAR::values()) {
 
 ##### Possible OpenM++ extension for iterating a `range`
 
-
 A possible OpenM++ enhancement might be a member function for ranges which iterates indices and values as a `std::pair`, allowing one to access either inside the same range-based for, something like:
 
 ```cpp
@@ -237,6 +236,8 @@ for (const auto& [j, year] : YEAR::indices_values()) {
 }
 ```
 The `const` keyword above prevents inadvertent modification of `j` or `year` in the body of the `for` loop.
+
+Note that this sub-section describes a possible OpenM++ enhancement which has not been implemented.
 
 [[back to topic contents]](#topic-contents)
 
