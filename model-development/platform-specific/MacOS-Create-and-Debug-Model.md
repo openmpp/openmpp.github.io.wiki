@@ -326,7 +326,7 @@ If such functionality does not work for you then it maybe a result of missing in
 
 ![VSCode quick fix: Edit includePath settings](./images/vscode/vscode_include_fix_2023_10_05.png "VSCode quick fix: Edit includePath settings")
 
-It should open Microsoft C/C++ extension settings page. Add `"${workspaceFolder}/../../include/**"` to your Include Path list. It is also a good idea to set C++ standard as `c++17`:
+It should open Microsoft C/C++ extension settings page. Add `"${workspaceFolder}/../../include/**"` to your Include Path list. It is also a good idea to set C++ standard as `c++20`:
 
 ![VSCode: add openM++ include path](./images/vscode/vscode_include_cpp_settings_2023_10_05.png "VSCode: add openM++ include path")
 
@@ -346,7 +346,7 @@ That can be done by adding `.vscode/c_cpp_properties.json` to your model folder,
             ],
             "compilerPath": "/usr/bin/clang",
             "cStandard": "c17",
-            "cppStandard": "c++17",
+            "cppStandard": "c++20",
             "intelliSenseMode": "macos-clang-x64"
         }
     ],

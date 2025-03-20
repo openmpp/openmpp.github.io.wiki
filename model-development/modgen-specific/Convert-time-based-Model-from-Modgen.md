@@ -37,7 +37,7 @@ Delete NewTimeBased *.mpp modules and copy your model substantive *.mpp files in
 For complex models with long maintenance history it may be not always easy to understand what *.mpp files are "substantive" and you may need to repeat this step multiple times. 
 
 It is also rare, but possible for some *.mpp modules to contain special quirky code in order to overcome issues in old version of Modgen or c++. 
-Please inspect your code and adjust it, if necessary, to comply with c++17 standard.
+Please inspect your code and adjust it, if necessary, to comply with c++20 standard.
 
 ![Replace NewTimeBased modules with your model modules](./images/convert_to_ompp_idmm/to_ompp_4_IDMM_copy_mpp_2020_04_07.png "Replace NewTimeBased modules with your model modules")
 

@@ -7,9 +7,9 @@
 
 * check your g++ --version:
 ```bash
-g++ (Debian 8.3.0-6) 8.3.0
-g++ (Ubuntu 9.3.0-10ubuntu2) 9.3.0
-g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5)
+g++ (Debian 12.2.0-14) 12.2.0
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-2)
 ```
 
 **Optional:**
@@ -312,7 +312,7 @@ If such functionality does not work for you then it maybe a result of missing in
 
 ![VSCode quick fix: Edit includePath settings](./images/vscode/vscode_include_fix_2023_10_05.png "VSCode quick fix: Edit includePath settings")
 
-It should open Microsoft C/C++ extension settings page. Add `"${workspaceFolder}/../../include/**"` to your Include Path list. It is also a good idea to set C++ standard as `c++17`:
+It should open Microsoft C/C++ extension settings page. Add `"${workspaceFolder}/../../include/**"` to your Include Path list. It is also a good idea to set C++ standard as `c++20`:
 
 ![VSCode: add openM++ include path](./images/vscode/vscode_include_cpp_settings_2023_10_05.png "VSCode: add openM++ include path")
 
@@ -329,7 +329,7 @@ That can be done by adding `.vscode/c_cpp_properties.json` to your model folder,
             "defines": [],
             "compilerPath": "/usr/bin/gcc",
             "cStandard": "c17",
-            "cppStandard": "c++17",
+            "cppStandard": "c++20",
             "intelliSenseMode": "linux-gcc-x64"
         }
     ],

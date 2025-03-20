@@ -2,14 +2,14 @@
 
 Your development and runtime environment must meet following:
 * OS: 64 or 32 bits version of:
-  * Linux (tested): Debian stable (12) 11 and 10, MX Linux 23, 21 and 19, Ubuntu 22.04, RedHat 9+, (Ubuntu 20.04 and RedHat 8 may also work but not tested regualry)
+  * Linux (tested): Debian stable (12), MX Linux 23, Ubuntu 24.04, 22.04, RedHat 9+
   * Windows (tested): 11, 10, may work on 7
   * tested on MacOS latest, may work starting from Catalina 10.15 and Big Sur 11.1+, including new Apple Arm64 CPU (a.k.a. M1)
 
 *Note: It does work on most of latest Linux'es, any Windows 7+ or 2008R2+, 32 and 64 bits. We just not testing it regularly on every possible Windows / Linux version.*
 
-* Support of c++17:
-  * g++ >= 8.3+
+* Support of c++20:
+  * g++ >= 11.4+
   * Visual Studio 2022, including Community Edition, Visual Studio 2019 also works, but not tested regularly
   * Xcode 11.2+
 * (optional) if want to build omc (openM++ compiler) from sources:
@@ -21,17 +21,17 @@ Your development and runtime environment must meet following:
 
 Optional development tools:
 * R 3.5+
-* Go 1.19+, on Windows required MinGw for g++ compiler
+* Go 1.21+, on Windows required MinGw for g++ compiler
 * node.js LTS version
 
-### Check c++17 capabilities
+### Check c++20 capabilities
 
 **Linux:** To check g++ version type: `g++ --version`, expected output:
 ```
-g++ (Debian 8.3.0-6) 8.3.0                 # Debian 10 and MX Linux 19
-g++ (Debian 10.2.1-6) 10.2.1 20210110      # Debian 11 and MX Linux 21
-g++ (Ubuntu 9.3.0-17ubuntu1~20.04) 9.3.0   # Ubuntu 20.04
-g++ (GCC) 8.3.1 20191121 (Red Hat 8.3.1-5) # RedHat 8, Rocky Linux, AlmaLinux
+g++ (Debian 12.2.0-14) 12.2.0
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-2)
 ```
 *Note: Above output does not include all possible Linux versions and may be outdated, openM++ supports latest Linux distributions.*
 
@@ -41,48 +41,46 @@ Apple clang version 11.0.0 (clang-1100.0.33.12)
 ```
 **MacOS:** install command line developer tools, if not installed already by Xcode: `xcode-select --install`
 
-**Windows:** Make sure you have Visual Studio 2022 or 2019 installed with latest update (VS 2017 is not supported but may work).
+**Windows:** Make sure you have Visual Studio 2022 installed with latest update (VS 2019 is not supported but may work).
 
 If you are using different c++ vendor, i.e. Intel c++ then compile and run following test:
 ```cpp
 #include <iostream>
-#include <map>
-#include <string>
-#include <iostream>
+#include <source_location>
+#include <string_view>
 
 using namespace std;
 
-int main(int argc, char** argv)
+void log(const string_view msg, const source_location loc = source_location::current())
 {
-    const map<string, string> capitals {
-        { "Poland", "Warsaw"},
-        { "France", "Paris"},
-        { "UK", "London"},
-        { "Germany", "Berlin"}
-    };
+    clog << "file: "
+              << loc.file_name() << '('
+              << loc.line() << ':'
+              << loc.column() << ") "
+              << loc.function_name() << ": "
+              << msg << '\n';
+}
 
-    // print Country: Capital
-    for (const auto & [k,v] : capitals)
-    {
-        cout << k << ": " << v << "\n";
-    }
-    return 0;
+template<typename T>
+void fun(T x)
+{
+    log(x); // line 20
+}
+
+int main(int, char*[])
+{
+    log("Hello world!"); // line 25
+    fun("Hello C++20!");
 }
 ```
 
-Save above code as `h17.cpp`, compile and run it:
+Save above code as `h20.cpp`, compile and run it:
 ```
-g++ -std=c++17 -o h17 h17.cpp
-./h17
+g++ -Wall -std=c++20 -pthread -o h20 h20.cpp
+./h20
 ```
 
-Expected output:
-```
-France: Paris
-Germany: Berlin
-Poland: Warsaw
-UK: London
-```
+Expected output may vary depending on your compiler version.
 
 ### Bison and Flex
 
@@ -92,44 +90,6 @@ To check bison and flex version type following commands:
 ```
 bison --version
 flex --version
-```
-
-Expected output:
-```
-bison (GNU Bison) 3.3.2  # Debian 10 and MX Linux 19
-bison (GNU Bison) 3.5.1  # Ubuntu 20.04
-bison (GNU Bison) 3.7.5  # Debian 11 and MX Linux 21
-bison (GNU Bison) 3.0.4  # RedHat 8: this version is too OLD
-flex 2.6.4
-```
-
-**RedHat 8**
-
-You need a newer version of bison if you want to rebuild openM++ compiler (omc).
-One way of doing it is to rebuild bison from sources:
-```
-curl -o bison-src.tar.gz https://ftp.gnu.org/gnu/bison/bison-3.7.5.tar.gz
-tar -xzf bison-src.tar.gz
-cd bison-3.7.5
-./configure --prefix=${HOME}/bison
-make
-make install
-```
-In order to use a newer version of bison export it to your environment:
-```bash
-export PATH=${HOME}/bison/bin:${PATH}
-export LDFLAGS="-L${HOME}/bison/lib ${LDFLAGS}"
-```
-To verify result do `bison --version`, expected output:
-```
-bison (GNU Bison) 3.7.5
-```
-*Potential issue*: If `make` fail with error about missing `makeinfo` then you may need to install it from official RedaHat PowerTools repository:
-```
-dnf install dnf-plugins-core
-dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-dnf config-manager --set-enabled powertools
-dnf install texinfo
 ```
 
 **Windows:**
