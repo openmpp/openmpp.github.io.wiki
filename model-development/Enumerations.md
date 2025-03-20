@@ -248,10 +248,14 @@ Such errors are typically not detected by the C++ compiler and often manifest on
 They can be hard to detect and resolve, 
 because they manifest outside of a program's logic, by reading or modifying unrelated locations in memory.
 
-In model code, 
-an index is invalid if it falls outside the lower or upper integer limits of an enumeration dimension. 
+In model code, an index is invalid if it falls outside the lower or upper integer limits of an enumeration dimension. 
 
-Here's an example in a deliberately broken version of `RiskPaths`.
+Note that the C++ ranged-based `for` statement in conjunction with the `indices()` member function can be used 
+to avoid index errors when iterating an enumeration,
+as described
+[above](#iterating-enumerations).
+
+Here's an example of an invalid index in a deliberately broken version of `RiskPaths`.
 Consider the parameter `ProbMort`
 
 ```cpp
@@ -297,11 +301,6 @@ That's because the value of `ProbMort[integer_age]` could be anything for such a
 and that value would be unrelated to model logic.
 For historical reasons and for generality,
 the C/C++ language and run-time allow array indices to take on any integer value.
-
-Note that the C++ ranged-based `for` statement in conjunction with the `indices()` member function can be used 
-to avoid index errors when iterating an enumeration,
-as described
-[above](#iterating-enumerations).
 
 The option 
 
