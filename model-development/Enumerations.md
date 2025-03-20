@@ -150,8 +150,8 @@ classification REGION //EN Region
 ```
 
 The default initial value of a variable declared with an enumeration type is the lowest allowable value of the enumeration.
-For classifications or partitions, that's always `0`.
-For ranges, that's the lower bound of the range.
+For a classification or partition, that's always `0`.
+For a range, that's the lower bound of the range.
 
 Values can be assigned to variables declared with an enumeration type.
 A variable of type range or partition can be assigned an integer value.
