@@ -297,16 +297,34 @@ The option
 options index_errors = on;
 ```
 
-causes the OpenM++ compiler to generate code which verifies that all indices are valid during a model run.
+instructs the OpenM++ compiler to modify (aka 'mark up') a model's C++ code by inserting additional C++ code to verify indices of parameters and entity array members.
 
-If on, this option will verify that indices of multi-dimensional parameters and indices of entity array members in model code respect the bounds of the enumerations used as dimensions. If an invalid index is encountered during a run, the run fails with a runtime error like the following:
+Specifically, the additional C++ code verifies that indices of multi-dimensional parameters and indices of entity array members in model code respect the bounds of the enumerations used as dimensions in their declarations.
+If such an index is out of bounds,
+the run will immediately fail with a runtime error like the following:
 
 ```
 Simulation error: invalid index 42 in 0-based dimension 0 of AgeBaselinePreg1 with bounds [0,11] when current time is 26.53781272839055 in entity_id 1 in or after event FirstPregEvent in simulation member 0 with combined seed 1 at module Fertility.mpp[78]
 ```
 
-If `index_errors` is on, model build may take considerably longer, especially for large, complex models.
+Note that the error message gives the exact module and line where the error occurred,
+with additional runtime contextual information,
+including the value of the invalid index.
+
+The current implementation of `index_errors` may cause a model build to take considerably longer, 
+especially for large, complex models.
+During model build, the OpenM++ compiler will output additional log lines like
+
+```
+1>Model code markup - start
+1> Marking up src/om_developer.cpp
+1>   Pattern 1 of 178
+1>   Pattern 100 of 178
+1>   Pattern 178 of 178
+1>Model code markup - finish
+```
 
 *modgen-specific* Unlike Modgen, `index_errors` in OpenM++ works in both Debug and Release mode.
 
-In preliminary tests, the Release mode implementation of index_errors appeared to be very efficient, with little impact on model run time in several large models tested.
+In tests of several large models in Release mode,
+`index_errors` had little impact on model run time.
