@@ -169,8 +169,8 @@ classification REGION //EN Region
 In OpenM++, a
 [`classification`](#classification-syntax-and-use),
 [`range`](#range-syntax-and-use), or 
-[`partition`)](#partition-syntax-and-use)
-has a special member function `indices()`, which is designed to be used in a C++ “range-based for” statement. 
+[`partition`](#partition-syntax-and-use)
+has a special member function `indices()`, which is designed to be used in a C++ range-based `for` statement. 
 Here’s an example, where `RISK_FACTOR` is a classification:
 
 ```cpp
@@ -183,10 +183,6 @@ for (auto j : RISK_FACTOR::indices()) {
 }
 ```
 
-The C++ `auto` keyword is not required, one could use `int` (or `size_t` for the illuminati).
-The `auto` keyword can simplify and generalize code.
-`auto` is a message from the coder to the C++ compiler which says: “You know what I mean, figure it out yourself”.
-
 Here’s another example, where `ONCOGENESIS_AGE_GROUP` is a partition, and `ONCOGENESIS_LAG` is a range:
 
 ```cpp
@@ -197,6 +193,9 @@ for (auto j : ONCOGENESIS_AGE_GROUP::indices()) {
     }
 }
 ```
+
+A key advantage to using `indices()` and range-based `for` to iterate an enumeration is that the index never goes out of bounds.
+An out-of-bounds index is one of the most common c / c++ bugs.
 
 For ranges, OpenM++ also includes the member function `values()`, which iterates the values of the range rather than the indices.  Here’s an example where `YEAR` is a range:
 
@@ -218,7 +217,7 @@ for (auto pr : YEAR::indices_values()) {
 }
 ```
 
-which could be simplified even further to
+which could be simplified further to
 ```cpp
 for (auto pr : YEAR::indices_values()) {
     auto [j, year] = pr;
