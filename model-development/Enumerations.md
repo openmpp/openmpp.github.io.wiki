@@ -209,7 +209,7 @@ Alternatively, you can deliberately turn off bounds checking by
 options bounds_errors = off;
 ```
 
-This implicitly turns on silent clamping of any assignment to a variable declared with an enumeration, ensuring that bounds are respected, and no error will be raised.
+This implicitly turns on silent clamping of any assignment to a variable declared with an enumeration, ensuring that bounds are respected, with no issued error.
 
 In the above example, with `bounds_errors` off,
 the value of `my_life` after the assignment will be `100`.
@@ -423,4 +423,4 @@ especially for large, complex models.
 In tests of several large models in Release mode,
 `index_errors` had little impact on model run time.
 
-*modgen-specific* Unlike Modgen, `index_errors` in OpenM++ works in both Debug and Release mode.
+*modgen-specific:* Unlike Modgen, `index_errors` in OpenM++ works in both Debug and Release mode.
