@@ -320,7 +320,7 @@ Note that the error message gives the exact module and line where the error occu
 with additional runtime contextual information,
 in particular the invalid index value.
 
-During model build, the OpenM++ compiler will output additional log lines like
+If `index_errors` is on, the OpenM++ compiler will output additional log lines during model build like
 
 ```
 1>Model code markup - start
@@ -331,8 +331,10 @@ During model build, the OpenM++ compiler will output additional log lines like
 1>Model code markup - finish
 ```
 
-The current implementation of `index_errors` may cause a model build to take considerable elapsed time, 
+The current implementation of `index_errors` may cause model build to take considerably longer,
 especially for large, complex models.
-However, in tests of several large models in Release mode, `index_errors` had little impact on model run time.
+
+In tests of several large models in Release mode,
+`index_errors` had little impact on model run time.
 
 *modgen-specific* Unlike Modgen, `index_errors` in OpenM++ works in both Debug and Release mode.
