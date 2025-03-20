@@ -20,7 +20,7 @@ OpenM++ supports three kinds of enumerations:
 * [Enumerations as dimensions](#enumerations-as-dimensions)
 * [Enumerations as types (STUB)](#enumerations-as-types)
 * [Iterating enumerations](#iterating-enumerations)
-* [Enumeration index validity](#enumeration-index-validity)
+* [Enumeration index validity and the `index_errors` option](#enumeration-index-validity-and-the-index_errors-option)
 
 ### Introduction and outline
 
@@ -241,7 +241,7 @@ Note that this sub-section describes a possible OpenM++ enhancement which has no
 
 [[back to topic contents]](#topic-contents)
 
-### Enumeration index validity
+### Enumeration index validity and the `index_errors` option
 
 Index errors are a common source of errors in C++ programs. 
 Such errors are typically not detected by the C++ compiler and often manifest only indirectly when the program is executed. 
@@ -286,7 +286,7 @@ and that value would be unrelated to the model logic.
 For historical reasons and for generality,
 the C/C++ language and run-time allow array indices to take on any integer value.
 
-The C++ ranged-based `for` statement in conjunction with the `indices()` member function can be used 
+Note that the C++ ranged-based `for` statement in conjunction with the `indices()` member function can be used 
 to avoid index errors when iterating an enumeration,
 as described
 [above](#iterating-enumerations).
