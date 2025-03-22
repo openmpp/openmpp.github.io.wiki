@@ -5,18 +5,18 @@
 An enumeration is a fixed number of distinct ordered values.
 An enumeration can be a dimension of a parameter or table or the type of an attribute.
 OpenM++ supports three kinds of enumerations: 
-[`classification`](#classification-syntax-and-use),
-[`range`](#range-syntax-and-use), and 
-[`partition`](#partition-syntax-and-use).
+[`classification`](#classification-enumerations),
+[`range`](#range-syntax-enumerations), and 
+[`partition`](#partition-enumerations).
 
 #### Related topics
 * [Model Code](model-code)
 
 #### Topic contents
 * [Introduction and outline (STUB)](#introduction-and-outline) 
-* [`classification` syntax and use (STUB)](#classification-syntax-and-use) 
-* [`range` syntax and use (STUB)](#range-syntax-and-use) 
-* [`partition` syntax and use (STUB)](#partition-syntax-and-use) 
+* [`classification` enumerations](#classification-enumerations) 
+* [`range` enumerations](#range-enumerations) 
+* [`partition` enumerations](#partition-enumerations) 
 * [Enumerations as dimensions](#enumerations-as-dimensions)
 * [Enumerations as types](#enumerations-as-types)
 * [Enumeration types and the `bounds_errors` option](#enumeration-types-and-the-bounds_errors-option)
@@ -29,7 +29,7 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-#### `classification` syntax and use
+#### `classification` enumerations
 
 Content to follow.
 
@@ -64,7 +64,7 @@ An exception can be thrown if [`bounds_errors`](#enumeration-types-and-the-bound
 
 [[back to topic contents]](#topic-contents)
 
-#### `range` syntax and use
+#### `range` enumerations
 
 Content to follow.
 
@@ -98,11 +98,11 @@ An exception can be thrown if [`bounds_errors`]((#enumeration-types-and-the-boun
 
 [[back to topic contents]](#topic-contents)
 
-#### `partition` syntax and use
+#### `partition` enumerations
 
 Content to follow.
 
-Example from `RiskPaths` model:
+Example (from `RiskPaths` model):
 
 ```cpp
 partition AGEINT_STATE //EN 2.5 year age intervals
