@@ -19,6 +19,7 @@ OpenM++ supports three kinds of enumerations:
 * [`partition` syntax and use (STUB)](#partition-syntax-and-use) 
 * [Enumerations as dimensions](#enumerations-as-dimensions)
 * [Enumerations as types](#enumerations-as-types)
+* [Enumeration types and the `bounds_errors` option](#enumeration-types-and-the-bounds_errors-option)
 * [Iterating enumerations](#iterating-enumerations)
 * [Enumeration index validity and the `index_errors` option](#enumeration-index-validity-and-the-index_errors-option)
 
@@ -159,16 +160,30 @@ A variable of type classification can be assigned a valid enumerator of the clas
 A variable of type classification can also be assigned an integer value.
 
 A value can be cast to an enumeration type, e.g.
-```
+```cpp
 entity Person //EN Individual
 {
     //EN Current integer age
     LIFE integer_age = LIFE(self_scheduling_int(age));
 };
 ```
-A cast is sometimes needed when working with entity attributes such as `self_scheduling_int(age)`.
+A cast is sometimes needed when working with entity attributes such as `self_scheduling_int(age)` in the example above.
 
-A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is configurable using the option `bounds_errors`, for example
+[[back to topic contents]](#topic-contents)
+
+#### Enumeration types and the `bounds_errors` option
+
+A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is given by the `bounds_errors` option.
+This option affects the behaviour of variables with an enumeration type throughout a model.
+Neither setting of `bounds_errors` is better than the other.
+
+If `on`, an out-of-bounds assignment produces a run-time error which includes information designed to aid debugging.
+In this view, assignment of an out-of-bounds value is considered to be a bug in model logic.
+
+If `off`, an out-of-bounds assignment silently clamps assignments to allowed values.
+In this view, clamping of an out-of-bounds value to allowed values is considered to be a language feature.
+
+##### Example with `bounds_errors` on:
 
 ```cpp
 options bounds_errors = on;
@@ -204,6 +219,8 @@ Then, you can determine the exact model code location responsible for the issue,
 To do that in Visual Studio from the menu interface, do `Debug > Windows > Exception Settings`, then check the box `C++ Exceptions`.
 When the exception is hit, click in the `Call Stack` window to navigate to the model code which caused the exception.
 
+##### Example with `bounds_errors` off
+
 Alternatively, you can deliberately turn off bounds checking by 
 ```cpp
 options bounds_errors = off;
@@ -221,6 +238,18 @@ This silent automatic clamping works for any C++ operator which can modify the v
     my_life = 100;
     my_life++;
 ```
+
+With `bounds_errors` off, the following code 
+
+```cpp
+entity Person //EN Individual
+{
+    //EN Current integer age
+    LIFE integer_age = LIFE(self_scheduling_int(age));
+};
+```
+
+works as intended to clamp the integer value of `self_scheduling_int(age)` to the range enumeration `LIFE` without producing a run-time error.
 
 To summarize, whether `bounds_errors` is on or off, a variable declared with an enumeration type will never take on an out-of-bounds value.
 Declaring an index variable using an enumeration type can be an effective way to eliminate some kinds of c/c++ array indexing errors in model code.
