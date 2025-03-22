@@ -31,9 +31,9 @@ Content to follow.
 
 #### `classification` enumerations
 
-Content to follow.
-
-Example (from `RiskPaths` model):
+A `classification` enumeration consists of an ordered set of enumerators, whose names must be globally unique.
+A `classification` is declared in a syntactic island in model code.
+Here's an example from the `RiskPaths` model:
 
 ```cpp
 classification UNION_STATE   //EN Union status
@@ -47,6 +47,9 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
+A `classification` enumeration has the following static members which can be used in C++ model code.
+These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
+
 **Data and function members of a classification:**
 
 Member   | Example | Result | Description
@@ -56,9 +59,6 @@ Member   | Example | Result | Description
 `size`   | `UNION_STATE::size` | `6` |  Number of enumerators in classification
 `indices()` | `UNION_STATE::indices()` | `0..5` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
 
-All data and function members of a classification can be freely used in C++ code.
-They cannot be used in syntactic islands at this time, because the OpenM++ compiler does not currently support the C++ `::` scope operator.
-
 The C++ assignment operators `++` and `--` and casting are supported for variables of type classification.
 An exception can be thrown if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
@@ -66,7 +66,10 @@ An exception can be thrown if [`bounds_errors`](#enumeration-types-and-the-bound
 
 #### `range` enumerations
 
-Content to follow.
+A `range` enumeration consists of an ordered set of all integers between a minimum and maximum value.
+Negative values are allowed.
+A `range` is declared in a syntactic island in model code.
+Here's an example:
 
 Example:
 
@@ -75,7 +78,10 @@ range YEAR //EN Year
 { 2025, 2034 };
 ```
 
-**Members of a range:**
+A `range` enumeration has the following static members which can be used in C++ model code.
+These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
+
+**Data and function Members of a range:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
@@ -89,8 +95,6 @@ Member   | Example | Result | Description
 `within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range.  No exception is thrown.
 `clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  Clamps a value to the range limits. No exception is thrown.
 
-All data and function members of a range can be freely used in C++ code.
-They cannot be used in syntactic islands at this time, because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
 All C++ arithmetic and logical assignment operators and casting are supported for variables of type range.
 An exception can be thrown if [`bounds_errors`]((#enumeration-types-and-the-bounds_errors-option)) is `on`.
