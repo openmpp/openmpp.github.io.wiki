@@ -53,11 +53,11 @@ Member   | Example | Result | Description
  :--     | :--     | :--    | :--
 `min`    | `UNION_STATE::min`  | `0` |  Minimum integer value of classification (always `0`)
 `max`    | `UNION_STATE::max`  | `5` |  Maximum integer value of classification
-`size`   | `UNION_STATE::size` | `4` |  Number of enumerators in classification
-`indices()` | `UNION_STATE::indices()` | `0...4` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
+`size`   | `UNION_STATE::size` | `6` |  Number of enumerators in classification
+`indices()` | `UNION_STATE::indices()` | `0...5` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
 
 The C++ assignment operators `++` and `--` and casting are supported for variables of type classification.
-An exception can be thrown if [`bounds_errors`]((#enumeration-types-and-the-bounds_errors-option)) is `on`.
+An exception can be thrown if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
 [[back to topic contents]](#topic-contents)
 
