@@ -47,7 +47,7 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
-** Members of a `classification` **
+**Members of a classification**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
