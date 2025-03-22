@@ -70,6 +70,19 @@ Member   | Example | Result | Description
 `size`   | `UNION_STATE::size` | `6` |  Number of enumerators in classification
 `indices()` | `UNION_STATE::indices()` | `0..5` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
 
+The following Modgen-style C++ macros are supported for a `classification` enumeration.
+Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
+A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience. 
+
+**Modgen-style macros which work for a classification:**
+
+Modgen-style macro | Equivalent
+ :--     | :-- 
+`MIN(UNION_STATE)`    | `UNION_STATE::min`
+`MAX(UNION_STATE)`    | `UNION_STATE::max`
+`SIZE(UNION_STATE)`   | `UNION_STATE::size`
+
+
 [[back to topic contents]](#topic-contents)
 
 #### `range` enumerations
@@ -79,21 +92,19 @@ Negative values are allowed.
 A `range` is declared in a syntactic island in model code.
 Here's an example:
 
-Example:
-
 ```cpp
 range YEAR //EN Year
 { 2025, 2034 };
 ```
 
 A variable with a `range` type can be assigned an integer value,
-and can be modified using any of the C++ integer modifying operators such as `++`, `--`, `+=`, etc.
+and can be modified using any of the C++ integer-modifying operators such as `++`, `--`, `+=`, etc.
 An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
 A `range` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
-**Data and function Members of a range:**
+**Data and function members of a range:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
