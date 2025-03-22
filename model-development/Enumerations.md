@@ -47,6 +47,13 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
+Member   | Example | Result | Description
+ :--     | :--     | :--    | :--
+`min`    | `UNION_STATE::min` | `0` |  Minimum integer value of classification (always `0`)
+`max`    | `UNION_STATE::max` | `5` |  Maximum integer value of classification
+`size`   | `UNION_STATE::max` | `4` |  Number of enumerators in classification
+`indices()` | `UNION_STATE::indices()` | `0...4` | ascending iterator of valid indices, see [Iterating enumerations](#iterating-enumerations) below
+
 [[back to topic contents]](#topic-contents)
 
 #### `range` syntax and use
