@@ -178,7 +178,7 @@ This option affects the behaviour of variables with an enumeration type througho
 Neither setting of `bounds_errors` is necessarily better than the other.
 This is your choice as model designer.
 
-The default value of `bounds_error`, somewhat arbitrarily, is `on`.
+The default value of `bounds_errors`, somewhat arbitrarily, is `on`.
 
 If [`bounds_errors` is `on`](#example-with-bounds_errors-on),
 an out-of-bounds assignment produces a run-time error which includes information designed to aid debugging.
