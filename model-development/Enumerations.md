@@ -175,8 +175,10 @@ A cast is sometimes needed when working with entity attributes such as `self_sch
 
 A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is given by the `bounds_errors` option.
 This option affects the behaviour of variables with an enumeration type throughout a model.
-Neither setting of `bounds_errors` should be considered better than the other.
+Neither setting of `bounds_errors` is necessarily better than the other.
 This is your choice as model designer.
+
+The default value of `bounds_error`, somewhat arbitrarily, is `on`.
 
 If [`bounds_errors` is `on`](#example-with-bounds_errors-on),
 an out-of-bounds assignment produces a run-time error which includes information designed to aid debugging.
