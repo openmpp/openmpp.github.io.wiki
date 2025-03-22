@@ -301,6 +301,12 @@ for (const auto& [j, year] : YEAR::indices_values()) {
 ```
 The `const` keyword above prevents inadvertent modification of `j` or `year` in the body of the `for` loop.
 
+Note that the above code fragment is standard C++.
+This potential enhancement is not a language enhancement to OpenM++, and has nothing to do with the OpenM++ compiler (omc).
+It would add optional functionality to range enumeration objects.
+Technically and specifically, range enumeration objects are implemented in the `Range` template which is declared in the header file `OM_ROOT/include/omc/Range.h`,
+a file which is included indirectly in the C++ step of building an OpenM++ model.
+
 Note that this sub-section describes a possible OpenM++ enhancement which has not been implemented.
 
 [[back to topic contents]](#topic-contents)
