@@ -186,6 +186,9 @@ If [`bounds_errors` is `off`](#example-with-bounds_errors-off),
 an out-of-bounds assignment silently clamps assignments to allowed values.
 In this view, clamping of an out-of-bounds value to allowed values is considered to be a language feature.
 
+Whether `bounds_errors` is on or off, a variable declared with an enumeration type will never take on an out-of-bounds value.
+Declaring an index variable using an enumeration type can be an effective way to eliminate some kinds of c/c++ array indexing errors in model code.
+
 ##### Example with `bounds_errors` on:
 
 ```cpp
@@ -222,6 +225,9 @@ Then, you can determine the exact model code location responsible for the issue,
 To do that in Visual Studio from the menu interface, do `Debug > Windows > Exception Settings`, then check the box `C++ Exceptions`.
 When the exception is hit, click in the `Call Stack` window to navigate to the model code which caused the exception.
 
+[[back to Enumeration types and the `bounds_errors` option]](#enumeration-types-and-the-bounds_errors-option)
+[[back to topic contents]](#topic-contents)
+
 ##### Example with `bounds_errors` off
 
 Alternatively, you can deliberately turn off bounds checking by 
@@ -254,10 +260,7 @@ entity Person //EN Individual
 
 works as intended to clamp the integer value of `self_scheduling_int(age)` to the range enumeration `LIFE` without producing a run-time error.
 
-To summarize, whether `bounds_errors` is on or off, a variable declared with an enumeration type will never take on an out-of-bounds value.
-Declaring an index variable using an enumeration type can be an effective way to eliminate some kinds of c/c++ array indexing errors in model code.
-
-
+[[back to Enumeration types and the `bounds_errors` option]](#enumeration-types-and-the-bounds_errors-option)
 [[back to topic contents]](#topic-contents)
 
 #### Iterating enumerations
