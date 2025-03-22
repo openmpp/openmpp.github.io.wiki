@@ -184,7 +184,7 @@ In this view, assignment of an out-of-bounds value is considered to be a bug in 
 
 If [`bounds_errors` is `off`](#example-with-bounds_errors-off),
 an out-of-bounds assignment silently clamps assignments to allowed values.
-In this view, clamping of an out-of-bounds value to allowed values is considered to be a language feature.
+In this view, clamping an out-of-bounds value to allowed values is considered to be a language feature.
 
 Whether `bounds_errors` is on or off, a variable declared with an enumeration type can never have an out-of-bounds value.
 An out-of-bounds assignment will either produce a run-time error or will be silently clamped to allowed values.
