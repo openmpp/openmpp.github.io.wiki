@@ -56,7 +56,8 @@ Member   | Example | Result | Description
 `size`   | `UNION_STATE::size` | `4` |  Number of enumerators in classification
 `indices()` | `UNION_STATE::indices()` | `0...4` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
 
-The C++ assignment operators `++` and `--` are supported for variables of type classification.
+The C++ assignment operators `++` and `--` and casting are supported for variables of type classification.
+An exception can be thrown if [`bounds_errors`]((#enumeration-types-and-the-bounds_errors-option)) is `on`.
 
 [[back to topic contents]](#topic-contents)
 
@@ -85,7 +86,9 @@ Member   | Example | Result | Description
 `within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range.  No exception is thrown.
 `clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  Clamps a value to the range limits. No exception is thrown.
 
-All C++ arithmetic and logical assignment operators are supported for variables of type range.
+All C++ arithmetic and logical assignment operators and casting are supported for variables of type range.
+An exception can be thrown if [`bounds_errors`]((#enumeration-types-and-the-bounds_errors-option)) is `on`.
+
 
 [[back to topic contents]](#topic-contents)
 
