@@ -77,11 +77,11 @@ Member   | Example | Result | Description
  :--     | :--     | :--    | :--
 `min`    | `YEAR::min`  | `2025` |  Minimum integer value of range
 `max`    | `YEAR::max`  | `2034` |  Maximum integer value of range
-`size`   | `YEAR::size` | `11` |  Number of distinct values in range
-`indices()` | `YEAR::indices()` | `0...10` | Ascending iterator of all indices, see [Iterating enumerations](#iterating-enumerations)
+`size`   | `YEAR::size` | `10` |  Number of distinct values in range
+`indices()` | `YEAR::indices()` | `0...9` | Ascending iterator of all indices, see [Iterating enumerations](#iterating-enumerations)
 `values()` | `YEAR::values()` | `2025...2034` | Ascending iterator of all values, see  [Iterating enumerations](#iterating-enumerations)
-`to_index(x)`   | `YEAR::to_index(2026)` | `1` |  Convert a value to the corresponding index
-`to_value(x)`   | `YEAR::to_value(2)` | `2027` |  Convert an index to the corresponding value
+`to_index(x)`   | `YEAR::to_index(2027)` | `2` |  Convert a value to the corresponding index
+`to_value(x)`   | `YEAR::to_value(3)` | `2028` |  Convert an index to the corresponding value
 `within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range
 `clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  clamps a value to the range limits. No exception is thrown.
 
