@@ -80,10 +80,10 @@ Member   | Example | Result | Description
 `size`   | `YEAR::size` | `10` |  Number of distinct values in range
 `indices()` | `YEAR::indices()` | `0...9` | Ascending iterator of all indices, see [Iterating enumerations](#iterating-enumerations)
 `values()` | `YEAR::values()` | `2025...2034` | Ascending iterator of all values, see  [Iterating enumerations](#iterating-enumerations)
-`to_index(x)`   | `YEAR::to_index(2027)` | `2` |  Convert a value to the corresponding index
-`to_value(x)`   | `YEAR::to_value(3)` | `2028` |  Convert an index to the corresponding value
-`within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range
-`clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  clamps a value to the range limits. No exception is thrown.
+`to_index(x)`   | `YEAR::to_index(2027)` | `2` |  Convert a value to the corresponding index.  No exception is thrown.  Result is clamped to valid indices.
+`to_value(x)`   | `YEAR::to_value(3)` | `2028` |  Convert an index to the corresponding value.  No exception is thrown.  Result is NOT clamped.
+`within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range.  No exception is thrown.
+`clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  Clamps a value to the range limits. No exception is thrown.
 
 All C++ arithmetic and logical assignment operators are supported for variables of type range.
 
