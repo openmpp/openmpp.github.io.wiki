@@ -47,7 +47,8 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
-**Members of a `classification` **
+** Members of a `classification` **
+
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
 `min`    | `UNION_STATE::min`  | `0` |  Minimum integer value of classification (always `0`)
