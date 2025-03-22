@@ -263,7 +263,7 @@ entity Person //EN Individual
 works as intended to clamp the integer value of `self_scheduling_int(age)` to the range enumeration `LIFE` without producing a run-time error.
 
 With `bounds_errors` off, declaring an index variable using an enumeration type should be used with caution, 
-because it might inadvertently cause multiple assignment in faulty model code.
+because it might inadvertently cause multiple assignment or endless loops in faulty model code.
 
 [[back to Enumeration types and the `bounds_errors` option]](#enumeration-types-and-the-bounds_errors-option)
 [[back to topic contents]](#topic-contents)
