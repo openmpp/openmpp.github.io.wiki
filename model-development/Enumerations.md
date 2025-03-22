@@ -47,14 +47,17 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
-**Members of a classification:**
+**Data and function members of a classification:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
 `min`    | `UNION_STATE::min`  | `0` |  Minimum integer value of classification (always `0`)
 `max`    | `UNION_STATE::max`  | `5` |  Maximum integer value of classification
 `size`   | `UNION_STATE::size` | `6` |  Number of enumerators in classification
-`indices()` | `UNION_STATE::indices()` | `0...5` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
+`indices()` | `UNION_STATE::indices()` | `0..5` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
+
+All data and function members of a classification can be freely used in C++ code.
+They cannot be used in syntactic islands at this time, because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
 The C++ assignment operators `++` and `--` and casting are supported for variables of type classification.
 An exception can be thrown if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
@@ -79,12 +82,15 @@ Member   | Example | Result | Description
 `min`    | `YEAR::min`  | `2025` |  Minimum integer value of range
 `max`    | `YEAR::max`  | `2034` |  Maximum integer value of range
 `size`   | `YEAR::size` | `10` |  Number of distinct values in range
-`indices()` | `YEAR::indices()` | `0...9` | Ascending iterator of all indices, see [Iterating enumerations](#iterating-enumerations)
-`values()` | `YEAR::values()` | `2025...2034` | Ascending iterator of all values, see  [Iterating enumerations](#iterating-enumerations)
+`indices()` | `YEAR::indices()` | `0..9` | Ascending iterator of all indices, see [Iterating enumerations](#iterating-enumerations)
+`values()` | `YEAR::values()` | `2025..2034` | Ascending iterator of all values, see  [Iterating enumerations](#iterating-enumerations)
 `to_index(x)`   | `YEAR::to_index(2027)` | `2` |  Convert a value to the corresponding index.  No exception is thrown.  Result is clamped to valid indices.
 `to_value(x)`   | `YEAR::to_value(3)` | `2028` |  Convert an index to the corresponding value.  No exception is thrown.  Result is NOT clamped.
 `within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range.  No exception is thrown.
 `clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  Clamps a value to the range limits. No exception is thrown.
+
+All data and function members of a range can be freely used in C++ code.
+They cannot be used in syntactic islands at this time, because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
 All C++ arithmetic and logical assignment operators and casting are supported for variables of type range.
 An exception can be thrown if [`bounds_errors`]((#enumeration-types-and-the-bounds_errors-option)) is `on`.
