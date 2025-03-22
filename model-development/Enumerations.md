@@ -195,7 +195,7 @@ An out-of-bounds assignment will either produce a run-time error or will be sile
 ##### Example with `bounds_errors` on:
 
 ```cpp
-options bounds_errors = on;
+options bounds_errors = on; // out-of-bounds assignment to an enumeration is an error
 ```
 
 If `bounds_errors` is on (the default) and an out-of-bounds value is assigned, the model will exit with a run-time error describing the issue.
@@ -237,7 +237,7 @@ With `bounds_errors` on, declaring an index variable using an enumeration type c
 
 Alternatively, you can deliberately turn off bounds checking by 
 ```cpp
-options bounds_errors = off;
+options bounds_errors = off; // assignment to an enumeration is clamped to allowed values
 ```
 
 This implicitly turns on silent clamping of any assignment to a variable declared with an enumeration, ensuring that bounds are respected, with no issued error.
