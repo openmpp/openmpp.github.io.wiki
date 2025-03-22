@@ -47,7 +47,7 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
-The value of a variable with a `classification` type is one of the declared enumerators of the `classification`
+The value of a variable with a `classification` type is one of the declared enumerators of the `classification`.
 The default value is the first enumerator in the `classification`.
 The enumerators of a `classification` can be used by name in model code
 (technically, the enumerators are a C++ `enum`).
@@ -87,7 +87,7 @@ range YEAR //EN Year
 ```
 
 A variable with a `range` type can be assigned an integer value,
-and can be modified using any of the C++ integer modifying operators such as `++`, `--`, '+=`, etc.
+and can be modified using any of the C++ integer modifying operators such as `++`, `--`, `+=`, etc.
 An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
 A `range` enumeration has the following static members which can be used in C++ model code.
