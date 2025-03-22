@@ -179,6 +179,7 @@ Neither setting of `bounds_errors` is necessarily better than the other.
 This is your choice as model designer.
 
 The default value of `bounds_errors`, somewhat arbitrarily, is `on`.
+Even if `on`, because of its potentially broad effects on model code, it's probably a good idea to make the choice of `bounds_errors` explicit in model code by including it in an `options` statement, e.g. in `ompp_options.ompp`.
 
 If [`bounds_errors` is `on`](#example-with-bounds_errors-on),
 an out-of-bounds assignment produces a run-time error which includes information designed to aid debugging.
