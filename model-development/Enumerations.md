@@ -46,7 +46,8 @@ classification UNION_STATE   //EN Union status
    US_AFTER_SECOND_UNION     //EN After second union
 };
 ```
-**Members of a `classification**
+
+**Members of a `classification` **
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
 `min`    | `UNION_STATE::min`  | `0` |  Minimum integer value of classification (always `0`)
