@@ -33,7 +33,7 @@ Content to follow.
 
 Content to follow.
 
-Example from `RiskPaths` model:
+Example (from `RiskPaths` model):
 
 ```cpp
 classification UNION_STATE   //EN Union status
@@ -54,9 +54,9 @@ Member   | Example | Result | Description
 `min`    | `UNION_STATE::min`  | `0` |  Minimum integer value of classification (always `0`)
 `max`    | `UNION_STATE::max`  | `5` |  Maximum integer value of classification
 `size`   | `UNION_STATE::size` | `4` |  Number of enumerators in classification
-`indices()` | `UNION_STATE::indices()` | `0...4` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations) below
+`indices()` | `UNION_STATE::indices()` | `0...4` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
 
-The C++ increment operator `++` and decrement operator `--` are supported for variables of type classification.
+The C++ assignment operators `++` and `--` are supported for variables of type classification.
 
 [[back to topic contents]](#topic-contents)
 
@@ -64,15 +64,28 @@ The C++ increment operator `++` and decrement operator `--` are supported for va
 
 Content to follow.
 
-Examples from `OzProj` model:
+Example:
 
 ```cpp
-range FERTILE_AGE //EN Age
-{ 15, 49 };
-
-range FERTILITY_YEAR //EN Year
-{ 2012, 2026 };
+range YEAR //EN Year
+{ 2025, 2034 };
 ```
+
+**Members of a range:**
+
+Member   | Example | Result | Description
+ :--     | :--     | :--    | :--
+`min`    | `YEAR::min`  | `2025` |  Minimum integer value of range
+`max`    | `YEAR::max`  | `2034` |  Maximum integer value of range
+`size`   | `YEAR::size` | `11` |  Number of distinct values in range
+`indices()` | `YEAR::indices()` | `0...10` | Ascending iterator of all indices, see [Iterating enumerations](#iterating-enumerations)
+`values()` | `YEAR::values()` | `2025...2034` | Ascending iterator of all values, see  [Iterating enumerations](#iterating-enumerations)
+`to_index(x)`   | `YEAR::to_index(2026)` | `1` |  Convert a value to the corresponding index
+`to_value(x)`   | `YEAR::to_value(2)` | `2027` |  Convert an index to the corresponding value
+`within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range
+`clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  clamps a value to the range limits. No exception is thrown.
+
+All C++ arithmetic and logical assignment operators are supported for variables of type range.
 
 [[back to topic contents]](#topic-contents)
 
