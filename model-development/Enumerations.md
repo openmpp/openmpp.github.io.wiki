@@ -47,14 +47,16 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
-**Members of a classification**
+**Members of a classification:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
 `min`    | `UNION_STATE::min`  | `0` |  Minimum integer value of classification (always `0`)
 `max`    | `UNION_STATE::max`  | `5` |  Maximum integer value of classification
 `size`   | `UNION_STATE::size` | `4` |  Number of enumerators in classification
-`indices()` | `UNION_STATE::indices()` | `0...4` | Ascending iterator of valid indices, see [Iterating enumerations](#iterating-enumerations) below
+`indices()` | `UNION_STATE::indices()` | `0...4` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations) below
+
+The C++ increment operator `++` and decrement operator `--` are supported for variables of type classification.
 
 [[back to topic contents]](#topic-contents)
 
