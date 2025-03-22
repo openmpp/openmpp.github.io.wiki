@@ -47,6 +47,17 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
+The value of a variable with a `classification` type is one of the declared enumerators of the `classification`
+The default value is the first enumerator in the `classification`.
+The enumerators of a `classification` can be used by name in model code
+(technically, the enumerators are a C++ `enum`).
+Each enumerator has a corresponding integer value, which is `0` for the first enumerator and increases by 1 for each subsequent enumerator.
+
+A variable with a `classification` type can be assigned a value using one of its enumerators.
+The value can also be assigned using an integer, but this makes model code less clear. 
+The value can be modified using the C++ operators `++` and `--`.
+An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
+
 A `classification` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
@@ -58,9 +69,6 @@ Member   | Example | Result | Description
 `max`    | `UNION_STATE::max`  | `5` |  Maximum integer value of classification
 `size`   | `UNION_STATE::size` | `6` |  Number of enumerators in classification
 `indices()` | `UNION_STATE::indices()` | `0..5` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
-
-The C++ assignment operators `++` and `--` and casting are supported for variables of type classification.
-An exception can be thrown if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
 [[back to topic contents]](#topic-contents)
 
@@ -77,6 +85,10 @@ Example:
 range YEAR //EN Year
 { 2025, 2034 };
 ```
+
+A variable with a `range` type can be assigned an integer value,
+and can be modified using any of the C++ integer modifying operators such as `++`, `--`, '+=`, etc.
+An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
 A `range` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
@@ -96,8 +108,6 @@ Member   | Example | Result | Description
 `clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  Clamps a value to the range limits. No exception is thrown.
 
 
-All C++ arithmetic and logical assignment operators and casting are supported for variables of type range.
-An exception can be thrown if [`bounds_errors`]((#enumeration-types-and-the-bounds_errors-option)) is `on`.
 
 
 [[back to topic contents]](#topic-contents)
