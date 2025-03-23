@@ -97,7 +97,7 @@ use_heuristic_short_names | `off` | [External Names > Heuristic name](external-n
 verify_attribute_modification | `on` | Run-time checks that attributes are not modified directly or indirectly in event time functions
 verify_timelike_attribute_access | `on` | [Time-like and Event-like Attributes> Disabling protection](time-like-and-event-like-attributes#disabling-protection)<br>Run-time checks on prohibited time-like attribute access
 verify_valid_table_increment | `on` | [Entity Tables > Disabling table increment errors](entity-tables#disabling-table-increment-errors)<br>Run-time checks for invalid table increments
-weighted_tabulation | `off` | [Weighted Tabulation](Weighted-Tabulation)
+weighted_tabulation | `off` |  [Weighted Tabulation > Syntax and Use](Weighted-Tabulation#syntax-and-use)
 weighted_tabulation_allow_time_based | `off` | [Weighted Tabulation > Syntax and Use](Weighted-Tabulation#syntax-and-use)
 
 
