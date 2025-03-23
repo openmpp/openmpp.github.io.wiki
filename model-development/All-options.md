@@ -95,7 +95,7 @@ time_infinite_is_32767 | `off` |
 time_undef_is_minus_one | `off` | 
 use_heuristic_short_names | `off` | [External Names > Heuristic name](external-names#heuristic-name)
 verify_attribute_modification | `on` | Run-time checks that attributes are not modified directly or indirectly in event time functions
-verify_timelike_attribute_access | `on` | [Time-like and Event-like Attributes> Disabling protection](time-like-and-event-like-attributes#disabling-protection)
+verify_timelike_attribute_access | `on` | [Time-like and Event-like Attributes> Disabling protection](time-like-and-event-like-attributes#disabling-protection)<br>Run-time checks on prohibited time-like attribute access
 verify_valid_table_increment | `on` | 
 weighted_tabulation | `off` | 
 weighted_tabulation_allow_time_based | `off` | 
