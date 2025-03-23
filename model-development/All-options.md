@@ -54,7 +54,7 @@ missing_name_warning_published_classification | `off` |  [External Names > Ident
 missing_name_warning_published_parameter | `off` |  [External Names > Identifying missing explicit names](external-names#identifying-missing-explicit-names)
 missing_name_warning_published_table | `off` |  [External Names > Identifying missing explicit names](external-names#identifying-missing-explicit-names)
 missing_name_warning_table | `off` |  [External Names > Identifying missing explicit names](external-names#identifying-missing-explicit-names)
-missing_note_warning_published_attribute | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation]
+missing_note_warning_published_attribute | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
 missing_note_warning_published_parameter | `off` | 
 missing_note_warning_published_table | `off` | 
 missing_translated_label_warning_any | `off` | 
