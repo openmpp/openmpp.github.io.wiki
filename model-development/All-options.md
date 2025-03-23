@@ -93,7 +93,7 @@ symref_topic_tables | `on` |  [Generated Model Documentation > Customizing the S
 symref_unpublished_symbols | `on` |  [Generated Model Documentation > Customizing the Symbol Reference](generated-model-documentation#customizing-the-symbol-reference)
 time_infinite_is_32767 | `off` | 
 time_undef_is_minus_one | `off` | 
-use_heuristic_short_names | `off` | 
+use_heuristic_short_names | `off` | [External Names > Heuristic name](external-names#heuristic-name)
 verify_attribute_modification | `on` | 
 verify_timelike_attribute_access | `on` | 
 verify_valid_table_increment | `on` | 
