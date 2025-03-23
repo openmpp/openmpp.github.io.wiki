@@ -72,11 +72,11 @@ Member   | Example | Result | Description
 
 The following Modgen-style C++ macros are supported for a `classification` enumeration.
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
-A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience. 
+A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display the values at run-time when hovering over the code.
 
 **Modgen-style macros which work for a classification:**
 
-Modgen-style macro | Equivalent
+Modgen-style macro | C++ equivalent
  :--     | :-- 
 `MIN(UNION_STATE)`    | `UNION_STATE::min`
 `MAX(UNION_STATE)`    | `UNION_STATE::max`
@@ -119,11 +119,11 @@ Member   | Example | Result | Description
 
 The following Modgen-style C++ macros are supported for a `range` enumeration.
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
-A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience. 
+A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display the values at run-time when hovering over the code
 
-**Modgen-style macros which work for a classification:**
+**Modgen-style macros which work for a range:**
 
-Modgen-style macro | Equivalent
+Modgen-style macro | C++ equivalent
  :--     | :-- 
 `MIN(YEAR)`    | `YEAR::min`
 `MAX(YEAR)`    | `YEAR::max`
@@ -131,12 +131,18 @@ Modgen-style macro | Equivalent
 `RANGE_POS(YEAR, x)`   | `YEAR::to_index(x)`
 `WITHIN(YEAR, x)`   | `YEAR::within(x)`
 
-
 [[back to topic contents]](#topic-contents)
 
 #### `partition` enumerations
 
-Content to follow.
+A `partition` enumeration represents a map from a continuous real number to a complete, non-overlapping, ordered set of intervals within which each real number falls.
+The lower limit of the first interval is -inf and the upper limit of the last interval is +inf.
+The boundaries between the intervals in a `partition` are given by a set of fixed cut-points.
+The number of intervals is, necessarily, one more than the number of cut-points.
+Each interval in a `partition` has an associated integer which is `0` for the first interval and which increases by 1 for each subsequent interval in the `partition`.
+
+A `partition` is declared in a syntactic island in model code.
+Here's an example:
 
 Example (from `RiskPaths` model):
 
@@ -146,6 +152,8 @@ partition AGEINT_STATE //EN 2.5 year age intervals
    15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40
 };
 ```
+
+*modgen-specific:* Modgen does not support parameters or attributes (AKA 'states') of type partition.
 
 [[back to topic contents]](#topic-contents)
 
