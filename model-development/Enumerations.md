@@ -4,7 +4,7 @@ An enumeration is a fixed, finite sequence of sequential integer values.
 An enumeration can be a dimension of a parameter, a dimension of a table, the type of an attribute, or the type of a local variable.
 OpenM++ supports three kinds of enumerations: 
 [`classification`](#classification-enumeration),
-[`range`](#range-syntax-enumeration), and 
+[`range`](#range-enumeration), and 
 [`partition`](#partition-enumeration).
 
 #### Related topics
@@ -25,7 +25,7 @@ OpenM++ supports three kinds of enumerations:
 
 This topic first describes the three kinds of enumerations in OpenM++: 
 * [`classification`](#classification-enumeration) enumerations for categorical values,
-* [`range`](#range-syntax-enumeration) enumerations for sequential integer values like integer age or year, and
+* [`range`](#range-enumeration) enumerations for sequential integer values like integer age or year, and
 * [`partition`](#partition-enumeration) enumerations for continuous values split into a set of intervals.
 
 This is followed by a pair of subtopics on how enumerations are used:
