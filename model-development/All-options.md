@@ -38,8 +38,8 @@ microdata_max_enumerators | 1000 | [Microdata Output > Attributes with many enum
 microdata_output | `off` | [Microdata Output > Enabling microdata and controlling warnings](microdata-output#enabling-microdata-and-controlling-warnings) 
 microdata_output_warning | `on` | [Microdata Output > Enabling microdata and controlling warnings](microdata-output#enabling-microdata-and-controlling-warnings) 
 microdata_write_on_enter | `off` | [Microdata Output > Build-time settings](microdata-output#build-time-settings)
-microdata_write_on_event | `off` | 
-microdata_write_on_exit | `off` | 
+microdata_write_on_event | `off` | [Microdata Output > Build-time settings](microdata-output#build-time-settings)
+microdata_write_on_exit | `off` | [Microdata Output > Build-time settings](microdata-output#build-time-settings)
 missing_label_warning_attribute | `off` | 
 missing_label_warning_enumeration | `off` | 
 missing_label_warning_parameter | `off` | 
