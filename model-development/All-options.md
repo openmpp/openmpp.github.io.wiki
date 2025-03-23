@@ -34,7 +34,7 @@ event_trace_warning | `on` | [Event Trace > General information](event-trace#gen
 generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
 memory_popsize_parameter  | 
-microdata_max_enumerators | 1000 | 
+microdata_max_enumerators | 1000 | [Microdata Output > Attributes with many enumerators](microdata-output#attributes-with-many-enumerators)
 microdata_output | `off` | 
 microdata_output_warning | `on` | 
 microdata_write_on_enter | `off` | 
