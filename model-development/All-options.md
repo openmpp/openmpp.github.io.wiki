@@ -31,7 +31,7 @@ enable_heuristic_names_for_enumerators | `on` | [External Names > Heuristic name
 entity_member_packing | `off` | [Entity Member Packing](entity-member-packing)
 event_trace | `off` | [Event Trace](event-trace)
 event_trace_warning | `on` | [Event Trace > General information](event-trace#general-information)
-generated_documentation | `on` | 
+generated_documentation | `on` | [Model Documentation > Building model documentation](model-documentation#building-model-documentation);<br>[Generated Model Documentation > Introduction and outline]
 index_errors | `off` | 
 memory_popsize_parameter  | 
 microdata_max_enumerators | 1000 | 
