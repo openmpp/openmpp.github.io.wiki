@@ -29,7 +29,7 @@ checkpoints | `on` |
 convert_modgen_note_syntax | `on` | [Symbol Labels and Notes > Symbol notes: Modgen formatting indicators](symbol-labels-and-notes#symbol-notes-modgen-formatting-indicators)
 enable_heuristic_names_for_enumerators | `on` | [External Names > Heuristic name](external-names#heuristic-name)
 entity_member_packing | `off` | [Entity Member Packing](entity-member-packing)
-event_trace | `off` | 
+event_trace | `off` | [Event Trace](event-trace)
 event_trace_warning | `on` | 
 generated_documentation | `on` | 
 index_errors | `off` | 
