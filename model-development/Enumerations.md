@@ -31,22 +31,16 @@ Content to follow.
 
 ### `classification` enumeration
 
+A `classification` enumeration consists of an ordered set of enumerators, whose names are globally unique.
+
 This subtopic contains the following sections.
 
-* [`classification` enumeration - introduction](#classification-enumeration---introduction) 
 * [`classification` enumeration - example](#classification-enumeration---example) 
 * [`classification` enumeration - value](#classification-enumeration---value) 
 * [`classification` enumeration - assignment](#classification-enumeration---assignment) 
 * [`classification` enumeration - members](#classification-enumeration---members) 
 * [`classification` enumeration - macros](#classification-enumeration---macros) 
 
-[[back to topic contents]](#topic-contents)
-
-#### `classification` enumeration - introduction
-
-A `classification` enumeration consists of an ordered set of enumerators, whose names must be globally unique.
-
-[[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
 
 #### `classification` enumeration - example
@@ -111,7 +105,7 @@ The following Modgen-style C++ macros are supported for a `classification` enume
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
 A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display values when hovering over model code.
 
-Modgen-style macro | C++ equivalent
+Modgen-style macro | member equivalent
  :--     | :-- 
 `MIN(UNION_STATE)`    | `UNION_STATE::min`
 `MAX(UNION_STATE)`    | `UNION_STATE::max`
@@ -124,6 +118,19 @@ Modgen-style macro | C++ equivalent
 
 A `range` enumeration consists of an ordered set of all integers between a minimum and maximum value.
 Negative values are allowed.
+
+This subtopic contains the following sections.
+
+* [`range` enumeration - example](#range-enumeration---example) 
+* [`range` enumeration - value](#range-enumeration---value) 
+* [`range` enumeration - assignment](#range-enumeration---assignment) 
+* [`range` enumeration - members](#range-enumeration---members) 
+* [`range` enumeration - macros](#range-enumeration---macros) 
+
+[[back to topic contents]](#topic-contents)
+
+#### `range` enumeration - example
+
 A `range` is declared in a syntactic island in model code.
 Here's an example:
 
@@ -132,14 +139,29 @@ range YEAR //EN Year
 { 2025, 2034 };
 ```
 
+[[back to `range` enumeration]](#range-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+#### `range` enumeration - value
+
+The value of a variable with a `range` type is an integer between the declared minimum and maximum values, inclusively.
+
+[[back to `range` enumeration]](#range-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+#### `range` enumeration - assignment
+
 A variable with a `range` type can be assigned an integer value,
 and can be modified using any of the C++ integer-modifying operators such as `++`, `--`, `+=`, etc.
 An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
+[[back to `range` enumeration]](#range-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+#### `range` enumeration - members
+
 A `range` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
-
-**Data and function members of a range enumeration:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
@@ -153,13 +175,16 @@ Member   | Example | Result | Description
 `within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range.  No exception is thrown.
 `clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  Clamps a value to the range limits. No exception is thrown.
 
+[[back to `range` enumeration]](#range-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+#### `range` enumeration - macros
+
 The following Modgen-style C++ macros are supported for a `range` enumeration.
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
 A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display values when hovering over model code.
 
-**Modgen-style macros which work for a range:**
-
-Modgen-style macro | C++ equivalent
+Modgen-style macro | member equivalent
  :--     | :-- 
 `MIN(YEAR)`    | `YEAR::min`
 `MAX(YEAR)`    | `YEAR::max`
