@@ -11,7 +11,7 @@ OpenM++ supports three kinds of enumerations:
 * [Model Code](model-code)
 
 #### Topic contents
-* [Introduction and outline (STUB)](#introduction-and-outline) 
+* [Introduction and outline](#introduction-and-outline) 
 * [`classification` enumeration](#classification-enumeration) 
 * [`range` enumeration](#range-enumeration) 
 * [`partition` enumeration](#partition-enumeration) 
@@ -23,12 +23,21 @@ OpenM++ supports three kinds of enumerations:
 
 ### Introduction and outline
 
-This topic describes the three kinds of enumerations in OpenM++: 
-[`classification`](#classification-enumerations),
-[`range`](#range-syntax-enumerations), and 
-[`partition`](#partition-enumerations).
+This topic first describes the three kinds of enumerations in OpenM++: 
+* [`classification`](#classification-enumerations) enumerations for categorical values,
+* [`range`](#range-syntax-enumerations) enumerations for sequential integer values like integer age or year, and
+* [`partition`](#partition-enumerations) enumerations for continuous values split into a set of intervals.
 
+This is followed by a pair of subtopics on how enumerations are used:
+* as [dimensions](#enumerations-as-dimensions), and
+* as [types](#enumerations-as-types).
 
+Because an enumeration consists of a fixed set of specific values,
+the question arises on [how to handle out-of-bounds values](#enumerations-and-the-bounds_errors-option).
+
+A subtopic is devoted on how to easily and safely [iterate enumerations](#iterating-enumerations) in model code.
+
+Finally, an option is described which [identifies invalid enumeration indices](#enumeration-index-validity-and-the-index_errors-option) of multi-dimensional parameters or entity attribute arrays in model code at runtime.
 
 [[back to topic contents]](#topic-contents)
 
@@ -455,7 +464,7 @@ When the exception is hit, click in the `Call Stack` window to navigate to the m
 
 With `bounds_errors` on, declaring an index variable using an enumeration type can help identify some kinds of c/c++ array indexing errors in model code.
 
-[[back to Enumeration types and the `bounds_errors` option]](#enumerations-and-the-bounds_errors-option)  
+[[back to Enumerations and the `bounds_errors` option]](#enumerations-and-the-bounds_errors-option)  
 [[back to topic contents]](#topic-contents)
 
 #### Example with `bounds_errors` off
@@ -493,7 +502,7 @@ works as intended to clamp the integer value of `self_scheduling_int(age)` to th
 With `bounds_errors` off, declaring an index variable using an enumeration type should be used with caution, 
 because it might inadvertently cause multiple assignment or endless loops in faulty model code.
 
-[[back to Enumeration types and the `bounds_errors` option]](#enumerations-and-the-bounds_errors-option)  
+[[back to Enumerations and the `bounds_errors` option]](#enumerations-and-the-bounds_errors-option)  
 [[back to topic contents]](#topic-contents)
 
 ### Iterating enumerations
