@@ -30,7 +30,7 @@ convert_modgen_note_syntax | `on` | [Symbol Labels and Notes > Symbol notes: Mod
 enable_heuristic_names_for_enumerators | `on` | [External Names > Heuristic name](external-names#heuristic-name)
 entity_member_packing | `off` | [Entity Member Packing](entity-member-packing)
 event_trace | `off` | [Event Trace](event-trace)
-event_trace_warning | `on` | 
+event_trace_warning | `on` | [Event Trace > General information](event-trace#general-information)
 generated_documentation | `on` | 
 index_errors | `off` | 
 memory_popsize_parameter  | 
