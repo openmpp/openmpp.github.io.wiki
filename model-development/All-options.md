@@ -14,4 +14,92 @@ Topic summary, two sentences max.
 
 Content to follow.
 
+Option | Default | Description
+  :--  | :--     | :--
+all_attributes_visible | `off` | 
+allow_clairvoyance | `off` | 
+allow_time_travel | `off` | 
+alternate_attribute_dependency_implementation | `off` | 
+ascii_infinity | `off` | 
+authored_documentation | `on` | 
+bounds_errors | `on` | 
+case_checksum | `off` | 
+censor_event_time | `off` | 
+checkpoints | `on` | 
+convert_modgen_note_syntax | `on` | 
+enable_heuristic_names_for_enumerators | `on` | 
+entity_member_packing | `off` | 
+event_trace | `off` | 
+event_trace_warning | `on` | 
+generated_documentation | `on` | 
+index_errors | `off` | 
+memory_popsize_parameter  | 
+microdata_max_enumerators | 1000 | 
+microdata_output | `off` | 
+microdata_output_warning | `on` | 
+microdata_write_on_enter | `off` | 
+microdata_write_on_event | `off` | 
+microdata_write_on_exit | `off` | 
+missing_label_warning_attribute | `off` | 
+missing_label_warning_enumeration | `off` | 
+missing_label_warning_parameter | `off` | 
+missing_label_warning_published_attribute | `off` | 
+missing_label_warning_published_enumeration | `off` | 
+missing_label_warning_published_parameter | `off` | 
+missing_label_warning_published_table | `off` | 
+missing_label_warning_table | `off` | 
+missing_name_warning_classification | `off` | 
+missing_name_warning_parameter | `off` | 
+missing_name_warning_published_classification | `off` | 
+missing_name_warning_published_parameter | `off` | 
+missing_name_warning_published_table | `off` | 
+missing_name_warning_table | `off` | 
+missing_note_warning_published_attribute | `off` | 
+missing_note_warning_published_parameter | `off` | 
+missing_note_warning_published_table | `off` | 
+missing_translated_label_warning_any | `off` | 
+missing_translated_label_warning_published_any | `off` | 
+missing_translated_note_warning_any | `off` | 
+missing_translated_note_warning_published_any | `off` | 
+resource_use | `off` | 
+screened1_extremas_size | 0 | 
+screened2_extremas_size | 0 | 
+screened3_extremas_size | 0 | 
+screened4_extremas_size | 0 | 
+short_name_max_length | 32 | 
+symref_attributes_alphabetic | `on` | 
+symref_developer_edition | `off` | 
+symref_enumerations_alphabetic | `on` | 
+symref_main_topic | `on` | 
+symref_model_symbol | `on` | 
+symref_parameter_hierarchy | `on` | 
+symref_parameter_major_groups | `on` | 
+symref_parameters_alphabetic | `on` | 
+symref_table_hierarchy | `on` | 
+symref_table_major_groups | `on` | 
+symref_tables_alphabetic | `on` | 
+symref_topic_attributes | `on` | 
+symref_topic_attributes_internal | `on` | 
+symref_topic_entity_sets | `on` | 
+symref_topic_enumerations | `on` | 
+symref_topic_modules | `on` | 
+symref_topic_modules_symbols_declared | `on` | 
+symref_topic_modules_use | `off` | 
+symref_topic_note_heading | `on` | 
+symref_topic_notes | `on` | 
+symref_topic_notes_early | `on` | 
+symref_topic_parameters | `on` | 
+symref_topic_tables | `on` | 
+symref_unpublished_symbols | `on` | 
+time_infinite_is_32767 | `off` | 
+time_undef_is_minus_one | `off` | 
+use_heuristic_short_names | `off` | 
+verify_attribute_modification | `on` | 
+verify_timelike_attribute_access | `on` | 
+verify_valid_table_increment | `on` | 
+weighted_tabulation | `off` | 
+weighted_tabulation_allow_time_based | `off` | 
+
+
 [[back to topic contents]](#topic-contents)
+
