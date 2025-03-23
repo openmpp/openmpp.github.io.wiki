@@ -23,7 +23,7 @@ alternate_attribute_dependency_implementation | `off` |
 ascii_infinity | `off` | 
 authored_documentation | `on` | [Model Documentation > Building model documentation](model-documentation#building-model-documentation);<br>[Authored Model Documentation > Introduction and outline](authored-model-documentation#introduction-and-outline)
 bounds_errors | `on` | [Enumerations > Enumerations and the `bounds_errors` option](enumerations#enumerations-and-the-bounds_errors-option)
-case_checksum | `off` | 
+case_checksum | `off` | [Test Models > Example 7](test-models#example-7-using-event-trace-output)
 censor_event_time | `off` | 
 checkpoints | `on` | 
 convert_modgen_note_syntax | `on` | 
