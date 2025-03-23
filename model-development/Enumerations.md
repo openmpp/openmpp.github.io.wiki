@@ -1,9 +1,7 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Enumerations**
 
-**This topic is under construction and/or revision.**
-
-An enumeration is a fixed number of distinct ordered values.
-An enumeration can be a dimension of a parameter or table or the type of an attribute.
+An enumeration is a fixed, finite sequence of sequential integer values.
+An enumeration can be a dimension of a parameter, a dimension of a table, the type of an attribute, or the type of a local variable.
 OpenM++ supports three kinds of enumerations: 
 [`classification`](#classification-enumerations),
 [`range`](#range-syntax-enumerations), and 
@@ -19,13 +17,18 @@ OpenM++ supports three kinds of enumerations:
 * [`partition` enumeration](#partition-enumeration) 
 * [Enumerations as dimensions](#enumerations-as-dimensions)
 * [Enumerations as types](#enumerations-as-types)
-* [Enumeration types and the `bounds_errors` option](#enumeration-types-and-the-bounds_errors-option)
+* [Enumerations and the `bounds_errors` option](#enumerations-and-the-bounds_errors-option)
 * [Iterating enumerations](#iterating-enumerations)
 * [Enumeration index validity and the `index_errors` option](#enumeration-index-validity-and-the-index_errors-option)
 
 ### Introduction and outline
 
-Content to follow.
+This topic describes the three kinds of enumerations in OpenM++: 
+[`classification`](#classification-enumerations),
+[`range`](#range-syntax-enumerations), and 
+[`partition`](#partition-enumerations).
+
+
 
 [[back to topic contents]](#topic-contents)
 
@@ -79,7 +82,7 @@ Each enumerator has a corresponding integer value which is `0` for the first enu
 A variable with a `classification` type can be assigned a value using one of its enumerators.
 The value can also be assigned using an integer, but this makes model code less clear. 
 The value can be modified using the C++ operators `++` and `--`.
-An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
+An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
 
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
@@ -155,7 +158,7 @@ The value of a variable with a `range` type is an integer between the declared m
 
 A variable with a `range` type can be assigned an integer value,
 and can be modified using any of the C++ integer-modifying operators such as `++`, `--`, `+=`, etc.
-An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
+An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
 
 [[back to `range` enumeration]](#range-enumeration)  
 [[back to topic contents]](#topic-contents)
@@ -248,7 +251,7 @@ Each interval has a corresponding integer value which is `0` for the first inter
 A variable with a `partition` type can be assigned the integer value of one of its intervals.
 The integer interval of any real number `x` can be determined using the `partition` member function  `value_to_interval(x)`, e.g. `AGEINT_STATE::value_to_interval(36.0)`.
 The value can be modified using several of the C++ integer-modifying operators, specifically `++`, `--`, `+=`, and `-=`.
-An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
+An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
 
 The following table lists derived attributes which use a `partition` in their declaration, denoted `P`.
 
@@ -393,7 +396,7 @@ A cast is sometimes needed when working with entity attributes such as `self_sch
 
 [[back to topic contents]](#topic-contents)
 
-### Enumeration types and the `bounds_errors` option
+### Enumerations and the `bounds_errors` option
 
 A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is given by the `bounds_errors` option.
 This option affects the behaviour of variables with an enumeration type throughout a model.
@@ -452,7 +455,7 @@ When the exception is hit, click in the `Call Stack` window to navigate to the m
 
 With `bounds_errors` on, declaring an index variable using an enumeration type can help identify some kinds of c/c++ array indexing errors in model code.
 
-[[back to Enumeration types and the `bounds_errors` option]](#enumeration-types-and-the-bounds_errors-option)  
+[[back to Enumeration types and the `bounds_errors` option]](#enumerations-and-the-bounds_errors-option)  
 [[back to topic contents]](#topic-contents)
 
 #### Example with `bounds_errors` off
@@ -490,7 +493,7 @@ works as intended to clamp the integer value of `self_scheduling_int(age)` to th
 With `bounds_errors` off, declaring an index variable using an enumeration type should be used with caution, 
 because it might inadvertently cause multiple assignment or endless loops in faulty model code.
 
-[[back to Enumeration types and the `bounds_errors` option]](#enumeration-types-and-the-bounds_errors-option)  
+[[back to Enumeration types and the `bounds_errors` option]](#enumerations-and-the-bounds_errors-option)  
 [[back to topic contents]](#topic-contents)
 
 ### Iterating enumerations
