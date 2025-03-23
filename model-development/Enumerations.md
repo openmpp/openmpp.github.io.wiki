@@ -14,9 +14,9 @@ OpenM++ supports three kinds of enumerations:
 
 #### Topic contents
 * [Introduction and outline (STUB)](#introduction-and-outline) 
-* [`classification` enumerations](#classification-enumerations) 
-* [`range` enumerations](#range-enumerations) 
-* [`partition` enumerations](#partition-enumerations) 
+* [`classification` enumeration](#classification-enumeration) 
+* [`range` enumeration](#range-enumeration) 
+* [`partition` enumeration](#partition-enumeration) 
 * [Enumerations as dimensions](#enumerations-as-dimensions)
 * [Enumerations as types](#enumerations-as-types)
 * [Enumeration types and the `bounds_errors` option](#enumeration-types-and-the-bounds_errors-option)
@@ -29,9 +29,28 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-### `classification` enumerations
+### `classification` enumeration
+
+This subtopic contains the following sections.
+
+* [`classification` enumeration - introduction](#`classification` enumeration - introduction) 
+* [`classification` enumeration - declaration](#`classification` enumeration - declaration) 
+* [`classification` enumeration - value](#`classification` enumeration - value) 
+* [`classification` enumeration - assignment](#`classification` enumeration - assignment) 
+* [`classification` enumeration - members](#`classification` enumeration - members) 
+* [`classification` enumeration - macros](#`classification` enumeration - macros) 
+
+[[back to topic contents]](#topic-contents)
+
+####`classification` enumeration - introduction
 
 A `classification` enumeration consists of an ordered set of enumerators, whose names must be globally unique.
+
+[[back to `classification` enumeration]](#classification-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+####`classification` enumeration - declaration
+
 A `classification` is declared in a syntactic island in model code.
 Here's an example from the `RiskPaths` model:
 
@@ -47,21 +66,34 @@ classification UNION_STATE   //EN Union status
 };
 ```
 
+[[back to `classification` enumeration]](#classification-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+####`classification` enumeration - value
+
 The value of a variable with a `classification` type is one of the declared enumerators of the `classification`.
 The default value is the first enumerator in the `classification`.
 The enumerators of a `classification` can be used by name in model code
 (technically, the enumerators are a C++ `enum`).
 Each enumerator has a corresponding integer value, which is `0` for the first enumerator and increases by 1 for each subsequent enumerator.
 
+[[back to `classification` enumeration]](#classification-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+####`classification` enumeration - assignment
+
 A variable with a `classification` type can be assigned a value using one of its enumerators.
 The value can also be assigned using an integer, but this makes model code less clear. 
 The value can be modified using the C++ operators `++` and `--`.
 An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
+[[back to `classification` enumeration]](#classification-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+####`classification` enumeration - members
+
 A `classification` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
-
-**Data and function members of a classification enumeration:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
@@ -70,11 +102,14 @@ Member   | Example | Result | Description
 `size`   | `UNION_STATE::size` | `6` |  Number of enumerators in classification
 `indices()` | `UNION_STATE::indices()` | `0..5` | Ascending iterator of all valid indices, see [Iterating enumerations](#iterating-enumerations)
 
+[[back to `classification` enumeration]](#classification-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+####`classification` enumeration - macros
+
 The following Modgen-style C++ macros are supported for a `classification` enumeration.
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
 A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display values when hovering over model code.
-
-**Modgen-style macros which work for a classification:**
 
 Modgen-style macro | C++ equivalent
  :--     | :-- 
@@ -82,9 +117,10 @@ Modgen-style macro | C++ equivalent
 `MAX(UNION_STATE)`    | `UNION_STATE::max`
 `SIZE(UNION_STATE)`   | `UNION_STATE::size`
 
+[[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
 
-### `range` enumerations
+### `range` enumeration
 
 A `range` enumeration consists of an ordered set of all integers between a minimum and maximum value.
 Negative values are allowed.
@@ -133,7 +169,7 @@ Modgen-style macro | C++ equivalent
 
 [[back to topic contents]](#topic-contents)
 
-### `partition` enumerations
+### `partition` enumeration
 
 A `partition` enumeration represents a map from a continuous real number to a complete, non-overlapping, finite ordered set of intervals within which the real number falls.
 The lower limit of the first interval is -inf and the upper limit of the last interval is +inf.
