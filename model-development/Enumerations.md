@@ -205,6 +205,7 @@ A `partition` enumeration represents a map from a continuous real number to a co
 The lower limit of the first interval is -inf and the upper limit of the last interval is +inf.
 The boundaries between the intervals in a `partition` are given by a set of fixed real cut-points.
 The number of intervals is, necessarily, one more than the number of cut-points.
+An interval includes its lower cut-point but does not include its upper cut-point, except for the final interval whose upper cut-point is +inf.
 
 This subtopic contains the following sections.
 
@@ -262,13 +263,13 @@ The Example and Result columns use the [example](#partition-enumeration---exampl
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
-`min`    | `AGEINT_STATE::min`  | `2025` |  Minimum integer value of range
-`max`    | `AGEINT_STATE::max`  | `2034` |  Maximum integer value of range
-`size`   | `AGEINT_STATE::size` | `10` |  Number of distinct values in range
-`indices()` | `AGEINT_STATE::indices()` | `0..9` | Ascending iterator of all indices, see [Iterating enumerations](#iterating-enumerations)
-`lower_bounds()`   | `AGEINT_STATE::lower_bounds()` | `10` |  `std::array` of lower bounds of all intervals
-`upper_bounds()`   | `AGEINT_STATE::upper_bounds()` | `10` |  `std::array` of upper bounds of all intervals
-`value_to_interval(x)`   | `AGEINT_STATE::value_to_interval(36)` | `10` |  returns the interval of the real argument
+`min`    | `AGEINT_STATE::min`  | `0` |  The minimum integer value of the `partition`.  Always `0`.
+`max`    | `AGEINT_STATE::max`  | `11` |  The maximum integer value of the `partition`.  Always one less than the number of intervals.
+`size`   | `AGEINT_STATE::size` | `12` |  The number of intervals in the `partition`.
+`indices()` | `AGEINT_STATE::indices()` | `0..11` | Ascending iterator of all indices in the `partition`, see [Iterating enumerations](#iterating-enumerations)
+`lower_bounds()`   | `AGEINT_STATE::lower_bounds()` | `-inf,15,...40` |  `std::array` of lower bounds of all intervals in the `partition`.  The lower bound of the first interval is always -inf.
+`upper_bounds()`   | `AGEINT_STATE::upper_bounds()` | `15,17.5,...,+inf` |  `std::array` of upper bounds of all intervals in the partition. The upper bound of the last interval is alway +inf.
+`value_to_interval(x)`   | `AGEINT_STATE::value_to_interval(36)` | `9` |  Returns the integer interval containing the real value `x`
 
 [[back to `partition` enumeration]](#partition-enumeration)  
 [[back to topic contents]](#topic-contents)
