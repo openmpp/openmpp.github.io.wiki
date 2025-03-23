@@ -27,7 +27,7 @@ case_checksum | `off` | [Test Models > Example 7](test-models#example-7-using-ev
 censor_event_time | `off` | [Censor Event Time](censor-event-time)
 checkpoints | `on` | 
 convert_modgen_note_syntax | `on` | [Symbol Labels and Notes > Symbol notes: Modgen formatting indicators](symbol-labels-and-notes#symbol-notes-modgen-formatting-indicators)
-enable_heuristic_names_for_enumerators | `on` | 
+enable_heuristic_names_for_enumerators | `on` | [External Names > Heuristic name](external-names#heuristic-name)
 entity_member_packing | `off` | 
 event_trace | `off` | 
 event_trace_warning | `on` | 
