@@ -63,9 +63,9 @@ missing_translated_note_warning_any | `off` | [Symbol Labels and Notes > Identif
 missing_translated_note_warning_published_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
 resource_use | `off` | [Model Resource Use > Syntax and Use](model-resource-use#syntax-and-use)
 screened1_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
-screened2_extremas_size | 0 | 
-screened3_extremas_size | 0 | 
-screened4_extremas_size | 0 | 
+screened2_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
+screened3_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
+screened4_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
 short_name_max_length | 32 | 
 symref_attributes_alphabetic | `on` | 
 symref_developer_edition | `off` | 
