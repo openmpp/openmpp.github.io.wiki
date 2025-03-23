@@ -33,23 +33,23 @@ Content to follow.
 
 This subtopic contains the following sections.
 
-* [`classification` enumeration: introduction](#classification-enumeration-introduction) 
-* [`classification` enumeration: declaration](#classification-enumeration-declaration) 
-* [`classification` enumeration: value](#classification-enumeration-value) 
-* [`classification` enumeration: assignment](#classification-enumeration-assignment) 
-* [`classification` enumeration: members](#classification-enumeration-members) 
-* [`classification` enumeration: macros](#classification-enumeration-macros) 
+* [`classification` enumeration - introduction](#classification-enumeration---introduction) 
+* [`classification` enumeration - declaration](#classification-enumeration---declaration) 
+* [`classification` enumeration - value](#classification-enumeration---value) 
+* [`classification` enumeration - assignment](#classification-enumeration---assignment) 
+* [`classification` enumeration - members](#classification-enumeration---members) 
+* [`classification` enumeration - macros](#classification-enumeration---macros) 
 
 [[back to topic contents]](#topic-contents)
 
-#### `classification` enumeration: introduction
+#### `classification` enumeration - introduction
 
 A `classification` enumeration consists of an ordered set of enumerators, whose names must be globally unique.
 
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
 
-#### `classification` enumeration: declaration
+#### `classification` enumeration - declaration
 
 A `classification` is declared in a syntactic island in model code.
 Here's an example from the `RiskPaths` model:
@@ -69,7 +69,7 @@ classification UNION_STATE   //EN Union status
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
 
-#### `classification` enumeration: value
+#### `classification` enumeration - value
 
 The value of a variable with a `classification` type is one of the declared enumerators of the `classification`.
 The default value is the first enumerator in the `classification`.
@@ -80,7 +80,7 @@ Each enumerator has a corresponding integer value, which is `0` for the first en
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
 
-#### `classification` enumeration: assignment
+#### `classification` enumeration - assignment
 
 A variable with a `classification` type can be assigned a value using one of its enumerators.
 The value can also be assigned using an integer, but this makes model code less clear. 
@@ -90,7 +90,7 @@ An exception can be thrown on assignment or modification if [`bounds_errors`](#e
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
 
-#### `classification` enumeration: members
+#### `classification` enumeration - members
 
 A `classification` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
@@ -105,7 +105,7 @@ Member   | Example | Result | Description
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
 
-#### `classification` enumeration: macros
+#### `classification` enumeration - macros
 
 The following Modgen-style C++ macros are supported for a `classification` enumeration.
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
