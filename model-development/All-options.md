@@ -55,12 +55,12 @@ missing_name_warning_published_parameter | `off` |  [External Names > Identifyin
 missing_name_warning_published_table | `off` |  [External Names > Identifying missing explicit names](external-names#identifying-missing-explicit-names)
 missing_name_warning_table | `off` |  [External Names > Identifying missing explicit names](external-names#identifying-missing-explicit-names)
 missing_note_warning_published_attribute | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
-missing_note_warning_published_parameter | `off` | 
-missing_note_warning_published_table | `off` | 
-missing_translated_label_warning_any | `off` | 
-missing_translated_label_warning_published_any | `off` | 
-missing_translated_note_warning_any | `off` | 
-missing_translated_note_warning_published_any | `off` | 
+missing_note_warning_published_parameter | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_note_warning_published_table | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_translated_label_warning_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_translated_label_warning_published_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_translated_note_warning_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_translated_note_warning_published_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
 resource_use | `off` | 
 screened1_extremas_size | 0 | 
 screened2_extremas_size | 0 | 
