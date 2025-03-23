@@ -201,7 +201,7 @@ Modgen-style macro | member equivalent
 
 ### `partition` enumeration
 
-A `partition` enumeration represents a map from a continuous real number to a complete, non-overlapping, finite ordered set of intervals within which the real number falls.
+A `partition` enumeration represents a map from a continuous real number to a complete, non-overlapping, finite ordered set of intervals spanning all real numbers from -inf to +inf.
 The lower limit of the first interval is -inf and the upper limit of the last interval is +inf.
 The boundaries between the intervals in a `partition` are given by a set of fixed real cut-points.
 The number of intervals is, necessarily, one more than the number of cut-points.
