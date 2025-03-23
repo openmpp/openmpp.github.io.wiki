@@ -36,7 +36,7 @@ index_errors | `off` | [Enumerations > Enumeration index validity and the `index
 memory_popsize_parameter  | 
 microdata_max_enumerators | 1000 | [Microdata Output > Attributes with many enumerators](microdata-output#attributes-with-many-enumerators)
 microdata_output | `off` | [Microdata Output > Enabling microdata and controlling warnings](microdata-output#enabling-microdata-and-controlling-warnings) 
-microdata_output_warning | `on` | 
+microdata_output_warning | `on` | [Microdata Output > Enabling microdata and controlling warnings](microdata-output#enabling-microdata-and-controlling-warnings) 
 microdata_write_on_enter | `off` | 
 microdata_write_on_event | `off` | 
 microdata_write_on_exit | `off` | 
