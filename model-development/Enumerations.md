@@ -260,8 +260,6 @@ Derived attribute | Description
 `self_scheduling_split(duration(...), P)` | Similar to above, but for `duration()` and its variants.
 `self_scheduling_split(active_spell_duration(...)`, P)` | Similar to above, but for `active_spell_duration(...)`.
 
-*modgen-specific:* Modgen does not support parameters or attributes (AKA 'states') of type partition.
-
 [[back to `partition` enumeration]](#partition-enumeration)  
 [[back to topic contents]](#topic-contents)
 
@@ -390,6 +388,8 @@ entity Person //EN Individual
 };
 ```
 A cast is sometimes needed when working with entity attributes such as `self_scheduling_int(age)` in the example above.
+
+*modgen-specific:* Modgen does not support parameters or attributes of type partition.
 
 [[back to topic contents]](#topic-contents)
 
