@@ -89,6 +89,8 @@ An exception can be thrown on assignment or modification if [`bounds_errors`](#e
 A `classification` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
+The Example and Result columns use the [example](#classification-enumeration---example) above.
+
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
 `min`    | `UNION_STATE::min`  | `0` |  Minimum integer value of classification (always `0`)
@@ -163,6 +165,8 @@ An exception can be thrown on assignment or modification if [`bounds_errors`](#e
 A `range` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
+The Example and Result columns use the [example](#range-enumeration---example) above.
+
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
 `min`    | `YEAR::min`  | `2025` |  Minimum integer value of range
@@ -201,7 +205,6 @@ A `partition` enumeration represents a map from a continuous real number to a co
 The lower limit of the first interval is -inf and the upper limit of the last interval is +inf.
 The boundaries between the intervals in a `partition` are given by a set of fixed real cut-points.
 The number of intervals is, necessarily, one more than the number of cut-points.
-Each interval in a `partition` has an associated integer which is `0` for the first interval and which increases by 1 for each subsequent interval in the `partition`.
 
 This subtopic contains the following sections.
 
@@ -245,6 +248,8 @@ A variable with a `partition` type can be assigned the integer value of one of i
 The value can be modified using several of the C++ integer-modifying operators, specifically `++`, `--`, `+=`, and `-=`.
 An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
+*modgen-specific:* Modgen does not support parameters or attributes (AKA 'states') of type partition.
+
 [[back to `partition` enumeration]](#partition-enumeration)  
 [[back to topic contents]](#topic-contents)
 
@@ -252,6 +257,8 @@ An exception can be thrown on assignment or modification if [`bounds_errors`](#e
 
 A `partition` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
+
+The Example and Result columns use the [example](#partition-enumeration---example) above.
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
@@ -272,9 +279,6 @@ The following Modgen-style C++ macros are supported for a `partition` enumeratio
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
 A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display values when hovering over model code.
 
-[[back to `partition` enumeration]](#partition-enumeration)  
-[[back to topic contents]](#topic-contents)
-
 Modgen-style macro | C++ equivalent
  :--     | :-- 
 `MIN(AGEINT_STATE)`    | `AGEINT_STATE::min`
@@ -283,8 +287,7 @@ Modgen-style macro | C++ equivalent
 `POINTS(AGEINT_STATE)`   | `AGEINT_STATE::upper_bounds()`
 `SPLIT(x, AGEINT_STATE)`   | `AGEINT_STATE::value_to_interval(x)`
 
-*modgen-specific:* Modgen does not support parameters or attributes (AKA 'states') of type partition.
-
+[[back to `partition` enumeration]](#partition-enumeration)  
 [[back to topic contents]](#topic-contents)
 
 ### Enumerations as dimensions
