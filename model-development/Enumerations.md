@@ -34,7 +34,7 @@ Content to follow.
 This subtopic contains the following sections.
 
 * [`classification` enumeration - introduction](#classification-enumeration---introduction) 
-* [`classification` enumeration - declaration](#classification-enumeration---declaration) 
+* [`classification` enumeration - example](#classification-enumeration---example) 
 * [`classification` enumeration - value](#classification-enumeration---value) 
 * [`classification` enumeration - assignment](#classification-enumeration---assignment) 
 * [`classification` enumeration - members](#classification-enumeration---members) 
@@ -49,7 +49,7 @@ A `classification` enumeration consists of an ordered set of enumerators, whose 
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
 
-#### `classification` enumeration - declaration
+#### `classification` enumeration - example
 
 A `classification` is declared in a syntactic island in model code.
 Here's an example from the `RiskPaths` model:
