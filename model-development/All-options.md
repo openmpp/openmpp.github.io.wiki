@@ -41,14 +41,14 @@ microdata_write_on_enter | `off` | [Microdata Output > Build-time settings](micr
 microdata_write_on_event | `off` | [Microdata Output > Build-time settings](microdata-output#build-time-settings)
 microdata_write_on_exit | `off` | [Microdata Output > Build-time settings](microdata-output#build-time-settings)
 missing_label_warning_attribute | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
-missing_label_warning_enumeration | `off` | 
-missing_label_warning_parameter | `off` | 
-missing_label_warning_published_attribute | `off` | 
-missing_label_warning_published_enumeration | `off` | 
-missing_label_warning_published_parameter | `off` | 
-missing_label_warning_published_table | `off` | 
-missing_label_warning_table | `off` | 
-missing_name_warning_classification | `off` | 
+missing_label_warning_enumeration | `off` |  [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_label_warning_parameter | `off` |  [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_label_warning_published_attribute | `off` |  [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_label_warning_published_enumeration | `off` |  [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_label_warning_published_parameter | `off` |  [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_label_warning_published_table | `off` |  [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_label_warning_table | `off` |  [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+missing_name_warning_classification | `off` | [External Names > Identifying missing explicit names](external-names#identifying-missing-explicit-names)
 missing_name_warning_parameter | `off` | 
 missing_name_warning_published_classification | `off` | 
 missing_name_warning_published_parameter | `off` | 
