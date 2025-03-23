@@ -16,7 +16,7 @@ Content to follow.
 
 Option | Default | Topics / Description
   :--  | :--     | :--
-all_attributes_visible | `off` | [Event Trace > General information](event-trace#general-information);<br>[Microdata Output > Internal attributes](microdata-output#internal-attributes)
+all_attributes_visible | `off` | 1.[Event Trace > General information](event-trace#general-information)<br>2.[Microdata Output > Internal attributes](microdata-output#internal-attributes)
 allow_clairvoyance | `off` | 
 allow_time_travel | `off` | 
 alternate_attribute_dependency_implementation | `off` | 
@@ -31,7 +31,7 @@ enable_heuristic_names_for_enumerators | `on` | [External Names > Heuristic name
 entity_member_packing | `off` | [Entity Member Packing](entity-member-packing)
 event_trace | `off` | [Event Trace](event-trace)
 event_trace_warning | `on` | [Event Trace > General information](event-trace#general-information)
-generated_documentation | `on` | [Model Documentation > Building model documentation](model-documentation#building-model-documentation);<br>[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
+generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | 
 memory_popsize_parameter  | 
 microdata_max_enumerators | 1000 | 
