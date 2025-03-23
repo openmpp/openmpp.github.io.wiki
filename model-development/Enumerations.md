@@ -246,7 +246,7 @@ Each interval has a corresponding integer value which is `0` for the first inter
 #### `partition` enumeration - assignment
 
 A variable with a `partition` type can be assigned the integer value of one of its intervals.
-The integer interval of any real number `x` can be determined using the function member `value_to_interval(x)`, e.g. `AGEINT_STATE::value_to_interval(36.0)`.
+The integer interval of any real number `x` can be determined using the `partition` member function  `value_to_interval(x)`, e.g. `AGEINT_STATE::value_to_interval(36.0)`.
 The value can be modified using several of the C++ integer-modifying operators, specifically `++`, `--`, `+=`, and `-=`.
 An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
@@ -255,7 +255,7 @@ The following table lists derived attributes which use a `partition`, denoted `P
 Derived attribute | Description
 :--               | :--  
 `split(x, P)` | The interval in `P` containing the current value of the attribute `x`
-`self_scheduling_split(age, P)` | The interval in `P` containing the current `age`.  If the next event would cross the next cut-point of `P`, time is advanced by an internal event to hit the cut-point first.
+`self_scheduling_split(age, P)` | The interval in `P` containing the current `age`.  If the next event would cause `age` to cross the next cut-point of `P`, time is advanced by an internal event so that `age` hits  the cut-point first.
 `self_scheduling_split(time, P)` | Similar to above, but for `time`
 `self_scheduling_split(duration(...), P)` | Similar to above, but for `duration()` and its variants.
 `self_scheduling_split(active_spell_duration(...)`, P)` | Similar to above, but for `active_spell_duration(...)`.
