@@ -16,7 +16,7 @@ Content to follow.
 
 Option | Default | Description
   :--  | :--     | :--
-all_attributes_visible | `off` | 
+all_attributes_visible | `off` | [Event Trace > General information](event-trace#general-information)
 allow_clairvoyance | `off` | 
 allow_time_travel | `off` | 
 alternate_attribute_dependency_implementation | `off` | 
