@@ -14,14 +14,14 @@ Topic summary, two sentences max.
 
 Content to follow.
 
-Option | Default | Description
+Option | Default | Topics / Description
   :--  | :--     | :--
 all_attributes_visible | `off` | [Event Trace > General information](event-trace#general-information)<br>[Microdata Output > Internal attributes](microdata-output#internal-attributes)
 allow_clairvoyance | `off` | 
 allow_time_travel | `off` | 
 alternate_attribute_dependency_implementation | `off` | 
 ascii_infinity | `off` | 
-authored_documentation | `on` | 
+authored_documentation | `on` | [Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>[Authored Model Documentation > Introduction and outline](authored-model-documentation#introduction-and-outline)
 bounds_errors | `on` | 
 case_checksum | `off` | 
 censor_event_time | `off` | 
