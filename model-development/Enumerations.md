@@ -250,7 +250,7 @@ The integer interval of any real number `x` can be determined using the `partiti
 The value can be modified using several of the C++ integer-modifying operators, specifically `++`, `--`, `+=`, and `-=`.
 An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
-The following table lists derived attributes which use a `partition`, denoted `P`.
+The following table lists derived attributes which use a `partition` in their declaration, denoted `P`.
 
 Derived attribute | Description
 :--               | :--  
