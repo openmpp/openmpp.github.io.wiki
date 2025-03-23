@@ -67,7 +67,7 @@ screened2_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-t
 screened3_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
 screened4_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
 short_name_max_length | 32 | [External Names > Heuristic name](external-names#heuristic-name)
-symref_attributes_alphabetic | `on` | 
+symref_attributes_alphabetic | `on` | [Generated Model Documentation > Customizing the Symbol Reference](generated-model-documentation#customizing-the-symbol-reference)
 symref_developer_edition | `off` | 
 symref_enumerations_alphabetic | `on` | 
 symref_main_topic | `on` | 
