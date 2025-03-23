@@ -35,7 +35,7 @@ generated_documentation | `on` | 1.[Model Documentation > Building model documen
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
 memory_popsize_parameter  | 
 microdata_max_enumerators | 1000 | [Microdata Output > Attributes with many enumerators](microdata-output#attributes-with-many-enumerators)
-microdata_output | `off` | 
+microdata_output | `off` | [Microdata Output > Enabling microdata and controlling warnings](microdata-output#enabling-microdata-and-controlling-warnings) 
 microdata_output_warning | `on` | 
 microdata_write_on_enter | `off` | 
 microdata_write_on_event | `off` | 
