@@ -69,7 +69,7 @@ The value of a variable with a `classification` type is one of the declared enum
 The default value is the first enumerator in the `classification`.
 The enumerators of a `classification` can be used by name in model code
 (technically, the enumerators are a C++ `enum`).
-Each enumerator has a corresponding integer value, which is `0` for the first enumerator and increases by 1 for each subsequent enumerator.
+Each enumerator has a corresponding integer value which is `0` for the first enumerator and increases by 1 for each subsequent enumerator.
 
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
@@ -192,6 +192,7 @@ Modgen-style macro | member equivalent
 `RANGE_POS(YEAR, x)`   | `YEAR::to_index(x)`
 `WITHIN(YEAR, x)`   | `YEAR::within(x)`
 
+[[back to `range` enumeration]](#range-enumeration)  
 [[back to topic contents]](#topic-contents)
 
 ### `partition` enumeration
@@ -201,6 +202,18 @@ The lower limit of the first interval is -inf and the upper limit of the last in
 The boundaries between the intervals in a `partition` are given by a set of fixed real cut-points.
 The number of intervals is, necessarily, one more than the number of cut-points.
 Each interval in a `partition` has an associated integer which is `0` for the first interval and which increases by 1 for each subsequent interval in the `partition`.
+
+This subtopic contains the following sections.
+
+* [`partition` enumeration - example](#partition-enumeration---example) 
+* [`partition` enumeration - value](#partition-enumeration---value) 
+* [`partition` enumeration - assignment](#partition-enumeration---assignment) 
+* [`partition` enumeration - members](#partition-enumeration---members) 
+* [`partition` enumeration - macros](#partition-enumeration---macros) 
+
+[[back to topic contents]](#topic-contents)
+
+#### `partition` enumeration - example
 
 A `partition` is declared in a syntactic island in model code which lists its cut-points.
 Here's an example from the `RiskPaths` model:
@@ -213,16 +226,32 @@ partition AGEINT_STATE //EN 2.5 year age intervals
 ```
 
 This partition is specified by 11 cut-points.
-It consists of 12 intervals which are numbered 0,1,...11.
+It consists of 12 intervals numbered 0,1,...,11.
+
+[[back to `partition` enumeration]](#partition-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+#### `partition` enumeration - value
+
+A variable with a `partition` type is an integer signifying one of the intervals in the `partition`.  The default value is the first interval in the `partition`, which is always `0`.
+Each interval has a corresponding integer value which is `0` for the first interval and increases by 1 for each subsequent interval.
+
+[[back to `partition` enumeration]](#partition-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+#### `partition` enumeration - assignment
 
 A variable with a `partition` type can be assigned the integer value of one of its intervals either directly, by calling a run-time function, or derived attribute.
 The value can be modified using several of the C++ integer-modifying operators, specifically `++`, `--`, `+=`, and `-=`.
 An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
 
+[[back to `partition` enumeration]](#partition-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+#### `partition` enumeration - members
+
 A `partition` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
-
-**Data and function members of a partition enumeration:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
@@ -234,11 +263,17 @@ Member   | Example | Result | Description
 `upper_bounds()`   | `AGEINT_STATE::upper_bounds()` | `10` |  `std::array` of upper bounds of all intervals
 `value_to_interval(x)`   | `AGEINT_STATE::value_to_interval(36)` | `10` |  returns the interval of the real argument
 
+[[back to `partition` enumeration]](#partition-enumeration)  
+[[back to topic contents]](#topic-contents)
+
+#### `partition` enumeration - macros
+
 The following Modgen-style C++ macros are supported for a `partition` enumeration.
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
 A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display values when hovering over model code.
 
-**Modgen-style macros which work for a partition:**
+[[back to `partition` enumeration]](#partition-enumeration)  
+[[back to topic contents]](#topic-contents)
 
 Modgen-style macro | C++ equivalent
  :--     | :-- 
