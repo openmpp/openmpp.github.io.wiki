@@ -40,7 +40,7 @@ microdata_output_warning | `on` | [Microdata Output > Enabling microdata and con
 microdata_write_on_enter | `off` | [Microdata Output > Build-time settings](microdata-output#build-time-settings)
 microdata_write_on_event | `off` | [Microdata Output > Build-time settings](microdata-output#build-time-settings)
 microdata_write_on_exit | `off` | [Microdata Output > Build-time settings](microdata-output#build-time-settings)
-missing_label_warning_attribute | `off` | 
+missing_label_warning_attribute | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
 missing_label_warning_enumeration | `off` | 
 missing_label_warning_parameter | `off` | 
 missing_label_warning_published_attribute | `off` | 
