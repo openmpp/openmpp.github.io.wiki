@@ -33,12 +33,12 @@ Content to follow.
 
 This subtopic contains the following sections.
 
-* [`classification` enumeration - introduction](#`classification` enumeration - introduction) 
-* [`classification` enumeration - declaration](#`classification` enumeration - declaration) 
-* [`classification` enumeration - value](#`classification` enumeration - value) 
-* [`classification` enumeration - assignment](#`classification` enumeration - assignment) 
-* [`classification` enumeration - members](#`classification` enumeration - members) 
-* [`classification` enumeration - macros](#`classification` enumeration - macros) 
+* [`classification` enumeration - introduction](#classification-enumeration-introduction) 
+* [`classification` enumeration - declaration](#classification-enumeration-declaration) 
+* [`classification` enumeration - value](#classification-enumeration-value) 
+* [`classification` enumeration - assignment](#classification-enumeration-assignment) 
+* [`classification` enumeration - members](#classification-enumeration-members) 
+* [`classification` enumeration - macros](#classification-enumeration-macros) 
 
 [[back to topic contents]](#topic-contents)
 
