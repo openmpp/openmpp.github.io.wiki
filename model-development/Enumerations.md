@@ -61,7 +61,7 @@ An exception can be thrown on assignment or modification if [`bounds_errors`](#e
 A `classification` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
-**Data and function members of a classification:**
+**Data and function members of a classification enumeration:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
@@ -72,7 +72,7 @@ Member   | Example | Result | Description
 
 The following Modgen-style C++ macros are supported for a `classification` enumeration.
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
-A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display the values at run-time when hovering over the code.
+A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display values when hovering over model code.
 
 **Modgen-style macros which work for a classification:**
 
@@ -103,7 +103,7 @@ An exception can be thrown on assignment or modification if [`bounds_errors`](#e
 A `range` enumeration has the following static members which can be used in C++ model code.
 These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
 
-**Data and function members of a range:**
+**Data and function members of a range enumeration:**
 
 Member   | Example | Result | Description
  :--     | :--     | :--    | :--
@@ -119,7 +119,7 @@ Member   | Example | Result | Description
 
 The following Modgen-style C++ macros are supported for a `range` enumeration.
 Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
-A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display the values at run-time when hovering over the code
+A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display values when hovering over model code.
 
 **Modgen-style macros which work for a range:**
 
@@ -135,16 +135,14 @@ Modgen-style macro | C++ equivalent
 
 #### `partition` enumerations
 
-A `partition` enumeration represents a map from a continuous real number to a complete, non-overlapping, ordered set of intervals within which each real number falls.
+A `partition` enumeration represents a map from a continuous real number to a complete, non-overlapping, ordered set of intervals within which the real number falls.
 The lower limit of the first interval is -inf and the upper limit of the last interval is +inf.
-The boundaries between the intervals in a `partition` are given by a set of fixed cut-points.
+The boundaries between the intervals in a `partition` are given by a set of fixed real cut-points.
 The number of intervals is, necessarily, one more than the number of cut-points.
 Each interval in a `partition` has an associated integer which is `0` for the first interval and which increases by 1 for each subsequent interval in the `partition`.
 
-A `partition` is declared in a syntactic island in model code.
-Here's an example:
-
-Example (from `RiskPaths` model):
+A `partition` is declared in a syntactic island in model code which lists its cut-points.
+Here's an example from the `RiskPaths` model:
 
 ```cpp
 partition AGEINT_STATE //EN 2.5 year age intervals
@@ -152,6 +150,42 @@ partition AGEINT_STATE //EN 2.5 year age intervals
    15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40
 };
 ```
+
+This partition is specified by 11 cut-points.
+It consists of 12 intervals which are numbered 0,1,...11.
+
+A variable with a `partition` type can be assigned the integer value of one of its intervals either directly, by calling a run-time function, or derived attribute.
+The value can be modified using several of the C++ integer-modifying operators, specifically `++`, `--`, `+=`, and `-=`.
+An exception can be thrown on assignment or modification if [`bounds_errors`](#enumeration-types-and-the-bounds_errors-option) is `on`.
+
+A `partition` enumeration has the following static members which can be used in C++ model code.
+These static members cannot be used in syntactic islands at this time because the OpenM++ compiler does not currently support the C++ `::` scope operator.
+
+**Data and function members of a partition enumeration:**
+
+Member   | Example | Result | Description
+ :--     | :--     | :--    | :--
+`min`    | `AGEINT_STATE::min`  | `2025` |  Minimum integer value of range
+`max`    | `AGEINT_STATE::max`  | `2034` |  Maximum integer value of range
+`size`   | `AGEINT_STATE::size` | `10` |  Number of distinct values in range
+`indices()` | `AGEINT_STATE::indices()` | `0..9` | Ascending iterator of all indices, see [Iterating enumerations](#iterating-enumerations)
+`lower_bounds()`   | `AGEINT_STATE::lower_bounds()` | `10` |  `std::array` of lower bounds of all intervals
+`upper_bounds()`   | `AGEINT_STATE::upper_bounds()` | `10` |  `std::array` of upper bounds of all intervals
+`value_to_interval(x)`   | `AGEINT_STATE::value_to_interval(36)` | `10` |  returns the interval of the real argument
+
+The following Modgen-style C++ macros are supported for a `partition` enumeration.
+Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
+A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience, e.g. display values when hovering over model code.
+
+**Modgen-style macros which work for a partition:**
+
+Modgen-style macro | C++ equivalent
+ :--     | :-- 
+`MIN(AGEINT_STATE)`    | `AGEINT_STATE::min`
+`MAX(AGEINT_STATE)`    | `AGEINT_STATE::max`
+`SIZE(AGEINT_STATE)`   | `AGEINT_STATE::size`
+`POINTS(AGEINT_STATE)`   | `AGEINT_STATE::upper_bounds()`
+`SPLIT(x, AGEINT_STATE)`   | `AGEINT_STATE::value_to_interval(x)`
 
 *modgen-specific:* Modgen does not support parameters or attributes (AKA 'states') of type partition.
 
