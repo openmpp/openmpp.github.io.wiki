@@ -207,6 +207,7 @@ Modgen-style macro | member equivalent
 `SIZE(YEAR)`   | `YEAR::size`
 `RANGE_POS(YEAR, x)`   | `YEAR::to_index(x)`
 `WITHIN(YEAR, x)`   | `YEAR::within(x)`
+`COERCE(YEAR, x)`   | `YEAR::clamp(x)`
 
 [[back to `range` enumeration]](#range-enumeration)  
 [[back to topic contents]](#topic-contents)
