@@ -82,7 +82,6 @@ Modgen-style macro | Equivalent
 `MAX(UNION_STATE)`    | `UNION_STATE::max`
 `SIZE(UNION_STATE)`   | `UNION_STATE::size`
 
-
 [[back to topic contents]](#topic-contents)
 
 #### `range` enumerations
@@ -118,7 +117,19 @@ Member   | Example | Result | Description
 `within(x)`     | `YEAR::within(2024)` | `false` |  Determine if a value is within the range.  No exception is thrown.
 `clamp(x)`     | `YEAR::clamp(2099)` | `2034` |  Clamps a value to the range limits. No exception is thrown.
 
+The following Modgen-style C++ macros are supported for a `range` enumeration.
+Generally, it is preferable to avoid the use of C++ macros when possible by using the data or function members in the table above.
+A notable benefit is an improved ability of your IDE to understand model code and improve your coding experience. 
 
+**Modgen-style macros which work for a classification:**
+
+Modgen-style macro | Equivalent
+ :--     | :-- 
+`MIN(YEAR)`    | `YEAR::min`
+`MAX(YEAR)`    | `YEAR::max`
+`SIZE(YEAR)`   | `YEAR::size`
+`RANGE_POS(YEAR, x)`   | `YEAR::to_index(x)`
+`WITHIN(YEAR, x)`   | `YEAR::within(x)`
 
 
 [[back to topic contents]](#topic-contents)
