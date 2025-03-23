@@ -29,7 +29,7 @@ Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
-#### `classification` enumerations
+### `classification` enumerations
 
 A `classification` enumeration consists of an ordered set of enumerators, whose names must be globally unique.
 A `classification` is declared in a syntactic island in model code.
@@ -84,7 +84,7 @@ Modgen-style macro | C++ equivalent
 
 [[back to topic contents]](#topic-contents)
 
-#### `range` enumerations
+### `range` enumerations
 
 A `range` enumeration consists of an ordered set of all integers between a minimum and maximum value.
 Negative values are allowed.
@@ -133,9 +133,9 @@ Modgen-style macro | C++ equivalent
 
 [[back to topic contents]](#topic-contents)
 
-#### `partition` enumerations
+### `partition` enumerations
 
-A `partition` enumeration represents a map from a continuous real number to a complete, non-overlapping, ordered set of intervals within which the real number falls.
+A `partition` enumeration represents a map from a continuous real number to a complete, non-overlapping, finite ordered set of intervals within which the real number falls.
 The lower limit of the first interval is -inf and the upper limit of the last interval is +inf.
 The boundaries between the intervals in a `partition` are given by a set of fixed real cut-points.
 The number of intervals is, necessarily, one more than the number of cut-points.
@@ -191,7 +191,7 @@ Modgen-style macro | C++ equivalent
 
 [[back to topic contents]](#topic-contents)
 
-#### Enumerations as dimensions
+### Enumerations as dimensions
 
 Each dimension of a multi-dimensional parameter, 
 derived table or entity array is declared using an enumeration. 
@@ -232,7 +232,7 @@ It is important that index limits be respected when indexing into an array.
 
 [[back to topic contents]](#topic-contents)
 
-#### Enumerations as types
+### Enumerations as types
 
 An enumeration can be used to declare an entity attribute, a parameter, or a C++ local variable.
 
@@ -282,7 +282,7 @@ A cast is sometimes needed when working with entity attributes such as `self_sch
 
 [[back to topic contents]](#topic-contents)
 
-#### Enumeration types and the `bounds_errors` option
+### Enumeration types and the `bounds_errors` option
 
 A model's run-time behaviour when an out-of-bounds value is assigned to a variable declared as an enumeration is given by the `bounds_errors` option.
 This option affects the behaviour of variables with an enumeration type throughout a model.
@@ -303,7 +303,7 @@ In this view, clamping an out-of-bounds value to allowed values is considered to
 Whether `bounds_errors` is on or off, a variable declared with an enumeration type can never have an out-of-bounds value.
 An out-of-bounds assignment will either produce a run-time error or will be silently clamped to allowed values.
 
-##### Example with `bounds_errors` on:
+#### Example with `bounds_errors` on:
 
 ```cpp
 options bounds_errors = on; // out-of-bounds assignment to an enumeration is an error
@@ -344,7 +344,7 @@ With `bounds_errors` on, declaring an index variable using an enumeration type c
 [[back to Enumeration types and the `bounds_errors` option]](#enumeration-types-and-the-bounds_errors-option)  
 [[back to topic contents]](#topic-contents)
 
-##### Example with `bounds_errors` off
+#### Example with `bounds_errors` off
 
 Alternatively, you can deliberately turn off bounds checking by 
 ```cpp
@@ -382,7 +382,7 @@ because it might inadvertently cause multiple assignment or endless loops in fau
 [[back to Enumeration types and the `bounds_errors` option]](#enumeration-types-and-the-bounds_errors-option)  
 [[back to topic contents]](#topic-contents)
 
-#### Iterating enumerations
+### Iterating enumerations
 
 In OpenM++, a
 [`classification`](#classification-syntax-and-use),
@@ -427,7 +427,7 @@ for (auto year : YEAR::values()) {
 
 [[back to topic contents]](#topic-contents)
 
-##### Possible OpenM++ extension for iterating a `range`
+#### Possible OpenM++ extension for iterating a `range`
 
 A possible OpenM++ enhancement might be a member function for ranges which iterates indices and values as a `std::pair`, allowing one to access either inside the same range-based for, something like:
 
