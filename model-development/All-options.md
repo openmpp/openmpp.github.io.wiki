@@ -107,6 +107,3 @@ verify_valid_table_increment | `on` | [Entity Tables > Disabling table increment
 weighted_tabulation | `off` |  [Weighted Tabulation > Syntax and Use](Weighted-Tabulation#syntax-and-use)
 weighted_tabulation_allow_time_based | `off` | [Weighted Tabulation > Syntax and Use](Weighted-Tabulation#syntax-and-use)
 
-
-[[back to topic contents]](#topic-contents)
-
