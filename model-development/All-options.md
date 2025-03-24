@@ -1,8 +1,5 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **All options**
 
-This topic lists all options in lexicographic order,
-with links to wiki topics and/or descriptions.
-
 The `options` statement is a top-level syntactic island keyword.
 Options are given as key-value pairs.
 Here's an example:
@@ -10,6 +7,11 @@ Here's an example:
 ```cpp
 options bounds_errors = on;
 ```
+
+The following table lists options in lexicographic order.
+The Topics / Description column gives a link to a wiki subtopic (or sometimes two) which refers explicitly to the option.
+Additional context about the option can often be found by navigating to the topic contents section of the containing wiki topic.
+If there's no link in the column, the option is not currently documented in the wiki.
 
 Option | Default | Topics / Description
   :--  | :--     | :--
@@ -32,7 +34,7 @@ fp_consistency | | A Modgen option which is recognized but ignored.
 generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
 local_random_streams  | `off` |  [Local Random Streams > Activation](local-random-streams#activation) 
-measures_method | | 
+measures_method | | 1.[Tables > Run-level results](tables#run-level-results)<br>2.[Entity Tables > Run results](entity-tables#run-results)
 memory_MB_constant_per_instance  | 
 memory_MB_constant_per_sub  | 
 memory_MB_popsize_coefficient  | 
