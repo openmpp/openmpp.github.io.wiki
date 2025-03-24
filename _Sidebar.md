@@ -45,7 +45,7 @@
 
 #### Model Development Topics
 
-* [All-options](All-options)
+* [All options](All-options)
 * [Authored Model Documentation](authored-model-documentation)
 * [Built-in Attributes](built-in-attributes)
 * [Censor Event Time](Censor-Event-Time)

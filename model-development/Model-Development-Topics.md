@@ -2,7 +2,7 @@
 
 This topic contains links to model development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
 
-* [All-options](All-options): List of all `options` statements
+* [All options](All-options): List of all `options` statements
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
 * [Built-in Attributes](built-in-attributes): Entity attributes like `time` and `age` created by the compiler
 * [Censor Event Time](censor-event-time): How to activate and use the censor_event_time optimization option 
