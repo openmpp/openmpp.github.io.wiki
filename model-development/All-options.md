@@ -20,7 +20,7 @@ enable_heuristic_names_for_enumerators | `on` | [External Names > Heuristic name
 entity_member_packing | `off` | [Entity Member Packing](entity-member-packing)
 event_trace | `off` | [Event Trace](event-trace)
 event_trace_warning | `on` | [Event Trace > General information](event-trace#general-information)
-fp_consistency | | 
+fp_consistency | | A Modgen option which is recognized but ignored.
 generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
 local_random_streams  | 
@@ -57,7 +57,7 @@ missing_translated_label_warning_any | `off` | [Symbol Labels and Notes > Identi
 missing_translated_label_warning_published_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
 missing_translated_note_warning_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
 missing_translated_note_warning_published_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
-packing_level | | 
+packing_level | | A Modgen option which is recognized but ignored.
 resource_use | `off` | [Model Resource Use > Syntax and Use](model-resource-use#syntax-and-use)
 screened1_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
 screened2_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
@@ -88,8 +88,8 @@ symref_topic_notes_early | `on` |  [Generated Model Documentation > Customizing 
 symref_topic_parameters | `on` |  [Generated Model Documentation > Customizing the Symbol Reference](generated-model-documentation#customizing-the-symbol-reference)
 symref_topic_tables | `on` |  [Generated Model Documentation > Customizing the Symbol Reference](generated-model-documentation#customizing-the-symbol-reference)
 symref_unpublished_symbols | `on` |  [Generated Model Documentation > Customizing the Symbol Reference](generated-model-documentation#customizing-the-symbol-reference)
-time_infinite_is_32767 | `off` | 
-time_undef_is_minus_one | `off` | 
+time_infinite_is_32767 | `off` | For extreme Modgen compatibility, changes `TIME_INFINITE` from floating point infinity to `32767`.
+time_undef_is_minus_one | `off` | For extreme Modgen compatibility, changes `TIME_UNDEF` from floating point soft NaN to `-1`.
 use_heuristic_short_names | `off` | [External Names > Heuristic name](external-names#heuristic-name)
 verify_attribute_modification | `on` | Run-time checks that attributes are not modified directly or indirectly in event time functions
 verify_timelike_attribute_access | `on` | [Time-like and Event-like Attributes> Disabling protection](time-like-and-event-like-attributes#disabling-protection)<br>Run-time checks on prohibited time-like attribute access
