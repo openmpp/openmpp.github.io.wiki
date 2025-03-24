@@ -19,21 +19,28 @@ Option | Default | Topics / Description
 all_attributes_visible | `off` | 1.[Event Trace > General information](event-trace#general-information)<br>2.[Microdata Output > Internal attributes](microdata-output#internal-attributes)
 allow_clairvoyance | `off` | Run-time check on access attempt to an entity in the local future of the current entity.
 allow_time_travel | `off` | Run-time check if time of this event is in the local past of the entity within which the event occurs.
-alternate_attribute_dependency_implementation | `off` | 
+alternate_attribute_dependency_implementation | `off` | I guess that's what it says it is.
 ascii_infinity | `off` | Use `inf` instead of the UTF symbol for infinity when formatting partition intervals
 authored_documentation | `on` | [Model Documentation > Building model documentation](model-documentation#building-model-documentation);<br>[Authored Model Documentation > Introduction and outline](authored-model-documentation#introduction-and-outline)
 bounds_errors | `on` | [Enumerations > Enumerations and the `bounds_errors` option](enumerations#enumerations-and-the-bounds_errors-option)
 case_checksum | `off` | [Test Models > Example 7](test-models#example-7-using-event-trace-output)
 censor_event_time | `off` | [Censor Event Time](censor-event-time)
-checkpoints | `on` | Control whether `omc` inserts `CHECKPOINT` macros in generated code, which can provide useful diagnostic information to help debug runtime model crashes.
+checkpoints | `on` | Control whether `omc` inserts `CHECKPOINT` macros in generated code, which can provide useful diagnostic information to help debug model crashes.
 convert_modgen_note_syntax | `on` | [Symbol Labels and Notes > Symbol notes: Modgen formatting indicators](symbol-labels-and-notes#symbol-notes-modgen-formatting-indicators)
 enable_heuristic_names_for_enumerators | `on` | [External Names > Heuristic name](external-names#heuristic-name)
 entity_member_packing | `off` | [Entity Member Packing](entity-member-packing)
 event_trace | `off` | [Event Trace](event-trace)
 event_trace_warning | `on` | [Event Trace > General information](event-trace#general-information)
+fp_consistency | | 
 generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
+local_random_streams  | 
+measures_method | 
+memory_MB_constant_per_instance  | 
+memory_MB_constant_per_sub  | 
+memory_MB_popsize_coefficient  | 
 memory_popsize_parameter  | 
+memory_safety_factor  | 
 microdata_max_enumerators | 1000 | [Microdata Output > Attributes with many enumerators](microdata-output#attributes-with-many-enumerators)
 microdata_output | `off` | [Microdata Output > Enabling microdata and controlling warnings](microdata-output#enabling-microdata-and-controlling-warnings) 
 microdata_output_warning | `on` | [Microdata Output > Enabling microdata and controlling warnings](microdata-output#enabling-microdata-and-controlling-warnings) 
@@ -61,6 +68,7 @@ missing_translated_label_warning_any | `off` | [Symbol Labels and Notes > Identi
 missing_translated_label_warning_published_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
 missing_translated_note_warning_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
 missing_translated_note_warning_published_any | `off` | [Symbol Labels and Notes > Identifying missing symbol documentation](symbol-labels-and-notes#identifying-missing-symbol-documentation)
+packing_level | | 
 resource_use | `off` | [Model Resource Use > Syntax and Use](model-resource-use#syntax-and-use)
 screened1_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
 screened2_extremas_size | 0 | [Screened Tables > Extrema Collections](screened-tables#extrema-collections)
