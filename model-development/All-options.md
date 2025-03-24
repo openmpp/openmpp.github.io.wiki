@@ -31,7 +31,7 @@ event_trace_warning | `on` | [Event Trace > General information](event-trace#gen
 fp_consistency | | A Modgen option which is recognized but ignored.
 generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
-local_random_streams  | [Local Random Streams > Activation](local-random-streams#activation) 
+local_random_streams  | `off` |  [Local Random Streams > Activation](local-random-streams#activation) 
 measures_method | | 
 memory_MB_constant_per_instance  | 
 memory_MB_constant_per_sub  | 
