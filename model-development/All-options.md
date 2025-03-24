@@ -20,12 +20,12 @@ all_attributes_visible | `off` | 1.[Event Trace > General information](event-tra
 allow_clairvoyance | `off` | Run-time check on access attempt to an entity in the local future of the current entity.
 allow_time_travel | `off` | Run-time check if time of this event is in the local past of the entity within which the event occurs.
 alternate_attribute_dependency_implementation | `off` | 
-ascii_infinity | `off` | Use `inf` instead of the UTF symbol for infinity in formatted partition intervals
+ascii_infinity | `off` | Use `inf` instead of the UTF symbol for infinity when formatting partition intervals
 authored_documentation | `on` | [Model Documentation > Building model documentation](model-documentation#building-model-documentation);<br>[Authored Model Documentation > Introduction and outline](authored-model-documentation#introduction-and-outline)
 bounds_errors | `on` | [Enumerations > Enumerations and the `bounds_errors` option](enumerations#enumerations-and-the-bounds_errors-option)
 case_checksum | `off` | [Test Models > Example 7](test-models#example-7-using-event-trace-output)
 censor_event_time | `off` | [Censor Event Time](censor-event-time)
-checkpoints | `on` | 
+checkpoints | `on` | Control whether `omc` inserts `CHECKPOINT` macros in generated code, which can provide useful diagnostic information to help debug runtime model crashes.
 convert_modgen_note_syntax | `on` | [Symbol Labels and Notes > Symbol notes: Modgen formatting indicators](symbol-labels-and-notes#symbol-notes-modgen-formatting-indicators)
 enable_heuristic_names_for_enumerators | `on` | [External Names > Heuristic name](external-names#heuristic-name)
 entity_member_packing | `off` | [Entity Member Packing](entity-member-packing)
