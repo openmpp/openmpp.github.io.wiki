@@ -18,8 +18,8 @@ Option | Default | Topics / Description
 all_attributes_visible | `off` | 1.[Event Trace > General information](event-trace#general-information)<br>2.[Microdata Output > Internal attributes](microdata-output#internal-attributes)
 allow_clairvoyance | `off` | Run-time check on access attempt to an entity in the local future of the current entity.
 allow_time_travel | `off` | Run-time check if time of this event is in the local past of the entity within which the event occurs.
-alternate_attribute_dependency_implementation | `off` | I guess that's what it says it is.
-ascii_infinity | `off` | Use `inf` instead of the UTF symbol for infinity when formatting partition intervals
+alternate_attribute_dependency_implementation | `off` | I guess that's what it says it is.  See release notes for v1.15.5 2023-10-10
+ascii_infinity | `off` | Use `inf` instead of the UTF symbol for infinity when formatting partition intervals.  See Release Notes for v1.15.3 2023-06-14
 authored_documentation | `on` | [Model Documentation > Building model documentation](model-documentation#building-model-documentation);<br>[Authored Model Documentation > Introduction and outline](authored-model-documentation#introduction-and-outline)
 bounds_errors | `on` | [Enumerations > Enumerations and the `bounds_errors` option](enumerations#enumerations-and-the-bounds_errors-option)
 case_checksum | `off` | [Test Models > Example 7](test-models#example-7-using-event-trace-output)

@@ -46,7 +46,7 @@ By default, gathering and reporting of runtime information is disabled.  To acti
 ```cpp
 options resource_use = on;
 ```
-in the source code of a model.  A natural place to insert this statement is the module `ompp_framework.ompp`.
+in the source code of a model.  A natural place to insert this statement is the module `ompp_options.ompp`.
 
 The resource use report is produced only for sub/replicate/member 0.
 It is written to the run log when the sub completes.
