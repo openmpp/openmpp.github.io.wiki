@@ -3,6 +3,14 @@
 This topic lists all options in lexicographic order,
 with links to wiki topics and/or descriptions.
 
+The `options` statement is a top-level syntactic island keyword.
+Options are given as key-value pairs.
+Here's an example:
+
+```cpp
+options bounds_errors = on;
+```
+
 Option | Default | Topics / Description
   :--  | :--     | :--
 all_attributes_visible | `off` | 1.[Event Trace > General information](event-trace#general-information)<br>2.[Microdata Output > Internal attributes](microdata-output#internal-attributes)
@@ -23,8 +31,8 @@ event_trace_warning | `on` | [Event Trace > General information](event-trace#gen
 fp_consistency | | A Modgen option which is recognized but ignored.
 generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
-local_random_streams  | 
-measures_method | 
+local_random_streams  | [Local Random Streams > Activation](local-random-streams#activation) 
+measures_method | | 
 memory_MB_constant_per_instance  | 
 memory_MB_constant_per_sub  | 
 memory_MB_popsize_coefficient  | 
