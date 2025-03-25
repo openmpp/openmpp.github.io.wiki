@@ -82,6 +82,11 @@ classification UNION_STATE   //EN Union status
 * The enumerators of a `classification` can be used by name in model code
 (technically, the enumerators are a C++ `enum`).
 * Each enumerator has a corresponding integer value which is `0` for the first enumerator and increases by 1 for each subsequent enumerator.
+* Each enumerator of a `classification` has an external name which is used in outputs.
+For more, see [External Names](external-names).
+If [Heuristic names](#heuristic-name) are activated for a model using the option `use_heuristic_short_names` ,
+it can make sense to selectively disable them for classification enumerators using the option `enable_heuristic_names_for_enumerators`.
+That forces the external name of enumerators to be the enumerator given in the declaration, e.g. `US_SECOND_UNION`.
 
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
