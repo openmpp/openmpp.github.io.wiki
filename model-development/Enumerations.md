@@ -77,11 +77,11 @@ classification UNION_STATE   //EN Union status
 
 #### `classification` enumeration - value
 
-The value of a variable with a `classification` type is one of the declared enumerators of the `classification`.
-The default value is the first enumerator in the `classification`.
-The enumerators of a `classification` can be used by name in model code
+* The value of a variable with a `classification` type is one of the declared enumerators of the `classification`.
+* The default value is the first enumerator in the `classification`.
+* The enumerators of a `classification` can be used by name in model code
 (technically, the enumerators are a C++ `enum`).
-Each enumerator has a corresponding integer value which is `0` for the first enumerator and increases by 1 for each subsequent enumerator.
+* Each enumerator has a corresponding integer value which is `0` for the first enumerator and increases by 1 for each subsequent enumerator.
 
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
