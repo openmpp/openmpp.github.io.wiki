@@ -333,7 +333,7 @@ Modgen-style macro | C++ equivalent
 ### Enumerations as dimensions
 
 Each dimension of a multi-dimensional parameter, 
-derived table or entity array is declared using an enumeration. 
+derived table or entity array attribute is declared using an enumeration. 
 In `RiskPaths`, for example,
 
 ```cpp
