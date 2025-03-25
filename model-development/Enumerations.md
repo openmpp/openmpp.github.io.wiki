@@ -275,12 +275,12 @@ This can help deal with compatibility issues with external applications which ar
 
 #### `partition` enumeration - assignment
 
-A variable with a `partition` type can be assigned the integer value of one of its intervals.
-The integer interval of any real number `x` can be determined using the `partition` member function  `value_to_interval(x)`, e.g. `AGEINT_STATE::value_to_interval(36.0)`.
-The value can be modified using several of the C++ integer-modifying operators, specifically `++`, `--`, `+=`, and `-=`.
-An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
+* A variable with a `partition` type can be assigned the integer value of one of its intervals.
+* The integer interval of any real number `x` can be determined using the `partition` member function  `value_to_interval(x)`, e.g. `AGEINT_STATE::value_to_interval(36.0)`.
+* The value can be modified using several of the C++ integer-modifying operators, specifically `++`, `--`, `+=`, and `-=`.
+* An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
 
-The following table lists derived attributes which use a `partition` in their declaration, denoted `P`.
+The following table lists [derived attributes](derived-attributes) which use a `partition` in their declaration, denoted `P`.
 
 Derived attribute | Description
 :--               | :--  
