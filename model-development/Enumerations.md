@@ -88,10 +88,10 @@ classification UNION_STATE   //EN Union status
 
 #### `classification` enumeration - assignment
 
-A variable with a `classification` type can be assigned a value using one of its enumerators.
-The value can also be assigned using an integer, but this makes model code less clear. 
-The value can be modified using the C++ operators `++` and `--`.
-An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
+* A variable with a `classification` type can be assigned a value using one of its enumerators.
+* The value can also be assigned using an integer, but this makes model code less clear. 
+* The value can be modified using the C++ operators `++` and `--`.
+* An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
 
 [[back to `classification` enumeration]](#classification-enumeration)  
 [[back to topic contents]](#topic-contents)
@@ -158,16 +158,19 @@ range YEAR //EN Year
 
 #### `range` enumeration - value
 
-The value of a variable with a `range` type is an integer between the declared minimum and maximum values, inclusively.
+* The value of a variable with a `range` type is an integer between the declared minimum and maximum values, inclusively.
+* A `range` can potentially have a large number of possible values.
+An entity attribute of enumeration type with many possible values might not be eligible as microdata.
+For more, see [Microdata Output > Attributes with many enumerators](microdata-output#attributes-with-many-enumerators).
 
 [[back to `range` enumeration]](#range-enumeration)  
 [[back to topic contents]](#topic-contents)
 
 #### `range` enumeration - assignment
 
-A variable with a `range` type can be assigned an integer value,
-and can be modified using any of the C++ integer-modifying operators such as `++`, `--`, `+=`, etc.
-An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
+* A variable with a `range` type can be assigned an integer value.
+* The value can be modified using any of the C++ integer-modifying operators such as `++`, `--`, `+=`, etc.
+* An exception can be thrown on assignment or modification if [`bounds_errors`](#enumerations-and-the-bounds_errors-option) is `on`.
 
 [[back to `range` enumeration]](#range-enumeration)  
 [[back to topic contents]](#topic-contents)
