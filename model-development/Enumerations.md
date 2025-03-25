@@ -268,8 +268,7 @@ It consists of 12 intervals numbered 0,1,...,11.
 The labels for the first and last intervals use the UTF symbol for infinity, &#8734;.
 The UTF symbol for infinity can be replaced with the string `inf` in the generated label by setting the option `ascii_infinity` to `on`.
 This can help deal with compatibility issues with external applications which are not compliant with the UTF-8 standard.
-
-* Each interval of a `partition` has an [external name](external-names) used in outputs, which identical to the generate label.
+* Each interval of a `partition` has an [external name](external-names) used in outputs, which is identical to the generated label.
 
 [[back to `partition` enumeration]](#partition-enumeration)  
 [[back to topic contents]](#topic-contents)
