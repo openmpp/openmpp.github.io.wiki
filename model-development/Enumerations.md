@@ -159,6 +159,8 @@ range YEAR //EN Year
 #### `range` enumeration - value
 
 * The value of a variable with a `range` type is an integer between the declared minimum and maximum values, inclusively.
+* Care should be taken to distinguish the value of a `range`, e.g. `2027` from the corresponding 0-based index, e.g. `2`.
+Member functions to convert between a `range` value and a `range` index are listed [below](#range-enumeration---members).
 * A `range` can potentially have a large number of possible values.
 An entity attribute of enumeration type with many possible values might not be eligible as microdata.
 For more, see [Microdata Output > Attributes with many enumerators](microdata-output#attributes-with-many-enumerators).
