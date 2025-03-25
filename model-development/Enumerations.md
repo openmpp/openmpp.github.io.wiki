@@ -83,7 +83,7 @@ classification UNION_STATE   //EN Union status
 (technically, the enumerators are a C++ `enum`).
 * Each enumerator has a corresponding integer value which is `0` for the first enumerator and increases by 1 for each subsequent enumerator.
 * Each enumerator of a `classification` has an [external name](external-names) which is used in outputs.
-If [Heuristic names](external-names#heuristic-name) are activated for a model
+If [heuristic names](external-names#heuristic-name) are activated for a model
 they can be selectively disabled for classification enumerators by setting the option `enable_heuristic_names_for_enumerators` to `off`.
 That makes the external name of all enumerators be the enumerator given in the declaration of the `classification`, e.g. `US_SECOND_UNION`,
 rather than a heuristic name based on the label of the enumerator in the default language of the model.
@@ -261,8 +261,14 @@ It consists of 12 intervals numbered 0,1,...,11.
 
 #### `partition` enumeration - value
 
-A variable with a `partition` type is an integer signifying one of the intervals in the `partition`.  The default value is the first interval in the `partition`, which is always `0`.
-Each interval has a corresponding integer value which is `0` for the first interval and increases by 1 for each subsequent interval.
+* A variable with a `partition` type is an integer denoting one of the intervals in the `partition`.
+* The default value is the first interval in the `partition`, which is always `0`.
+* Each interval has a corresponding integer value which is `0` for the first interval and increases by 1 for each subsequent interval.
+* Each interval has a corresponding generated label showing its upper and lower bounds, e.g. `[17.5,20)`.
+The labels for the first and last intervals use the UTF symbol for infinity, which is &inf;.
+The UTF symbol for infinity can be replaced with the string `inf` by setting the option `ascii_infinity` to `on`.
+
+* Each interval of a `partition` has an [external name](external-names) used in outputs, which identical to the generate label.
 
 [[back to `partition` enumeration]](#partition-enumeration)  
 [[back to topic contents]](#topic-contents)
