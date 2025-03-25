@@ -265,7 +265,7 @@ It consists of 12 intervals numbered 0,1,...,11.
 * The default value is the first interval in the `partition`, which is always `0`.
 * Each interval has a corresponding integer value which is `0` for the first interval and increases by 1 for each subsequent interval.
 * Each interval has a corresponding generated label showing its upper and lower bounds, e.g. `[17.5,20)`.
-The labels for the first and last intervals use the UTF symbol for infinity, which is &#8734;.
+The labels for the first and last intervals use the UTF symbol for infinity, e.g. `[-&#8734;,15)`.
 The UTF symbol for infinity can be replaced with the string `inf` in the generated label by setting the option `ascii_infinity` to `on`.
 
 * Each interval of a `partition` has an [external name](external-names) used in outputs, which identical to the generate label.
