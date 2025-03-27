@@ -161,10 +161,10 @@ options memory_MB_popsize_coefficient = 0.002531;
 options memory_safety_factor = 1.10;
 ```
 
-These option settings were tested using, Run #4 with popsize at `250000`,
-a typical starting population size for `GMM`.
+These option settings were tested using Run #4 with a startiong population size of `250000`,
+which is a typical starting population size for a run of `GMM`.
 
-GMM Run #4 150k Log:
+GMM Run #4 250k Log:
 
 ```
 to follow
