@@ -107,6 +107,10 @@ GMM Run #2 100k Log:
 ...
 ```
 
+Clearly, for this run of `GMM`, the predicted memory use of `245` MB was very different from the actual peak memory use of `637` MB.
+A manual calculation is called for.
+
+
 GMM Run #3 110k Log:
 
 ```
@@ -115,16 +119,16 @@ GMM Run #3 110k Log:
 
 Calculations:
 
-Run #4 population size was `110000` compared to `100000` for Run #3.
+Run #3 population size was `110000` compared to `100000` for Run #2.
 The peak memory use reported in the line `Process peak memory usage:` in the run logs was
-`637.01 MB` for Run #3 and `662.32 MB` for Run #4.
+`637.01 MB` for Run #2 and `662.32 MB` for Run #3.
 So, an additional `10000` in population size required an additional  `25.31` MB of memory.
 Combining these numbers gives a marginal quotient of `0.002531` MB of additional memory per unit increase in population size.
 
 So, a manual calculation of the variable component
 
 ```
-options memory_MB_popsize_coefficient = 0.002531
+options memory_MB_popsize_coefficient = 0.002531;
 ```
 
 The constant portion of memory use can be computed using that coefficient.
@@ -153,8 +157,19 @@ This completes the manual calculation of the required settings for predicting me
 options memory_popsize_parameter = StartingPopulationSize;
 options memory_MB_constant_per_instance = 0;
 options memory_MB_constant_per_sub = 384;
-options memory_MB_popsize_coefficient = 0.002531
+options memory_MB_popsize_coefficient = 0.002531;
 options memory_safety_factor = 1.10;
 ```
+
+These option settings were tested using, Run #4 with popsize at `250000`,
+a typical starting population size for `GMM`.
+
+GMM Run #4 150k Log:
+
+```
+to follow
+```
+
+
 
 [[back to topic contents]](#topic-contents)
