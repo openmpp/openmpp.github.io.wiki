@@ -24,7 +24,7 @@ Content to follow.
 
 ### Manual calculation
 
-Content to follow.
+Under construction.
 
 
 Worked example:
@@ -123,29 +123,36 @@ Run #3 population size was `110000` compared to `100000` for Run #2.
 The peak memory use reported in the line `Process peak memory usage:` in the run logs was
 `637.01 MB` for Run #2 and `662.32 MB` for Run #3.
 So, an additional `10000` in population size required an additional  `25.31` MB of memory.
-Combining these numbers gives a marginal quotient of `0.002531` MB of additional memory per unit increase in population size.
+Combining these numbers gives a marginal requirement of `0.002531` MB of memory per unit of population size.
 
-So, a manual calculation of the variable component
+That produces the manual calculation of the variable component:
 
 ```
 options memory_MB_popsize_coefficient = 0.002531;
 ```
 
-The constant portion of memory use can be computed using that coefficient.
-Form the coefficient calculated above, the variable coefficient of memory use for Run #1 is  
+The constant portion of memory use can be computed using that coefficient, assuming linearity.
+Using the marginal coefficient calculated above, the variable component of memory use for Run #2 is  
 `0.002531 * 100000 = 253.10 MB`.  
 
-The constant portion of memory use is thus  
+The constant portion of memory use is the difference between peak memory use and variable memory use:
+ 
 `637.01 - 253.10 = 383.91 MB`.
 
- Assuming that all the constant portion of memory use is associated with each `sub` and that the memory use at the instance level can be ignored, gives:  
+This is a mixture of per instance and per sub memory use.
+
+If we assume there are no economies from sharing a portion of the fixed memory among simultaneously executing subs.
+That is a conservative assumption for predicting memory requirements.
+As it turns out, each sub in a `GMM` multi-sub runs in its own process,
+so there is no useful distinction between per instance and per sub memory use.
+Putting all of the fixed memory use to per sub use gives:
  
  ```
 options memory_MB_constant_per_instance = 0;
 options memory_MB_constant_per_sub = 384;
 ```
 
-This completes the manual calculation of the required settings for predicting memory use of `GMM` runs like this one:
+Putting it all together, here is the model code fragment containing all the option settings for predicting memory requirements for `GMM` runs like Run #2:
 
 ```
 // The following memory prediction options statements
@@ -161,15 +168,21 @@ options memory_MB_popsize_coefficient = 0.002531;
 options memory_safety_factor = 1.10;
 ```
 
-These option settings were tested using Run #4 with a startiong population size of `250000`,
+These option settings were tested using Run #4 with a starting population size of `250000`,
 which is a typical starting population size for a run of `GMM`.
 
 GMM Run #4 250k Log:
 
 ```
-to follow
+...
+2025-03-27 10:31:13.071 member=0 Predicted memory required = 1118 MB per parallel sub and 0 MB per instance
+...
+2025-03-27 14:17:02.819 Process peak memory usage: 1005.64 MB
+...
 ```
 
+The predicted memory requirements worked well.
+Particularly well considering that the estimated requirements were deliberately increased by 10% by the option `memory_safety_factor`.
 
 
 [[back to topic contents]](#topic-contents)
