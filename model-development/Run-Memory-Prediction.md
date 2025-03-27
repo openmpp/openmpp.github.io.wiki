@@ -14,6 +14,22 @@ Topic summary, two sentences max.
 
 Content to follow.
 
+[[back to topic contents]](#topic-contents)
+
+### Assisted calculation
+
+Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+### Manual calculation
+
+Content to follow.
+
+
+Worked example:
+
+
 GMM Run #1 10k ompp_options.ompp:
 
 ```cpp
@@ -93,9 +109,52 @@ GMM Run #2 100k Log:
 
 GMM Run #3 110k Log:
 
+```
+2025-03-24 15:27:01.431 Process peak memory usage: 662.32 MB
+```
 
+Calculations:
 
+Run #4 population size was `110000` compared to `100000` for Run #3.
+The peak memory use reported in the line `Process peak memory usage:` in the run logs was
+`637.01 MB` for Run #3 and `662.32 MB` for Run #4.
+So, an additional `10000` in population size required an additional  `25.31` MB of memory.
+Combining these numbers gives a marginal quotient of `0.002531` MB of additional memory per unit increase in population size.
 
+So, a manual calculation of the variable component
 
+```
+options memory_MB_popsize_coefficient = 0.002531
+```
+
+The constant portion of memory use can be computed using that coefficient.
+Form the coefficient calculated above, the variable coefficient of memory use for Run #1 is  
+`0.002531 * 100000 = 253.10 MB`.  
+
+The constant portion of memory use is thus  
+`637.01 - 253.10 = 383.91 MB`.
+
+ Assuming that all the constant portion of memory use is associated with each `sub` and that the memory use at the instance level can be ignored, gives:  
+ 
+ ```
+options memory_MB_constant_per_instance = 0;
+options memory_MB_constant_per_sub = 384;
+```
+
+This completes the manual calculation of the required settings for predicting memory use of `GMM` runs like this one:
+
+```
+// The following memory prediction options statements
+//   for GMM were estimated manually on 2025-03-24
+//   using as popsize the parameter StartingPopulationSize.
+//   A pair of runs were used in the estimation,
+//   the first with a population size of 100000 and the second with 110000.
+
+options memory_popsize_parameter = StartingPopulationSize;
+options memory_MB_constant_per_instance = 0;
+options memory_MB_constant_per_sub = 384;
+options memory_MB_popsize_coefficient = 0.002531
+options memory_safety_factor = 1.10;
+```
 
 [[back to topic contents]](#topic-contents)
