@@ -119,7 +119,7 @@ GMM Run #3 110k Log:
 
 Calculations:
 
-Run #3 population size was `110000` compared to `100000` for Run #2.
+Run #3 population size was `110,000` compared to `100,000` for Run #2.
 The peak memory use reported in the line `Process peak memory usage:` in the run logs was
 `637.01 MB` for Run #2 and `662.32 MB` for Run #3.
 So, an additional `10000` in population size required an additional  `25.31` MB of memory.
@@ -141,11 +141,16 @@ The constant portion of memory use is the difference between peak memory use and
 
 This is a mixture of per instance and per sub memory use.
 
-For simplicity, one can assume no economies are gained from sharing a portion of the constant memory requirements among simultaneously executing subs.
-That is a conservative assumption for predicting memory requirements.
-As it turns out, each sub in a `GMM` multi-sub needs to run in its own process, for technical reasons,
-so there is no practical distinction between per instance and per sub memory use for `GMM`,
-So, the option settings for constant memory use are:
+The per instance and per sub portions of constant memory use could be distinguished using additional probing runs with and without multiple subs in an instance.
+In this example, that might be a Run #2b with two subs in a single instance, each of size `100,000`.
+
+In practice for most model designs, the per instance portion can be rolled into the per sub portion with only minor effects.
+Moreover, that is a conservative assumption for predicting maximum memory requirements.
+
+As it turns out, each sub in a `GMM` multi-sub needs to run in its own distinct process anyway, for technical reasons,
+so there is no practical distinction between per instance and per sub memory use for `GMM`.
+
+So, the option settings for `GMM` constant memory are:
  
  ```
 options memory_MB_constant_per_instance = 0;
