@@ -131,7 +131,7 @@ That produces the manual calculation of the variable component:
 options memory_MB_popsize_coefficient = 0.002531;
 ```
 
-The constant portion of memory use can be computed using that coefficient, assuming linearity.
+The constant portion of memory use can be computed using that coefficient assuming linearity.
 Using the marginal coefficient calculated above, the variable component of memory use for Run #2 is  
 `0.002531 * 100000 = 253.10 MB`.  
 
@@ -141,18 +141,20 @@ The constant portion of memory use is the difference between peak memory use and
 
 This is a mixture of per instance and per sub memory use.
 
-If we assume there are no economies from sharing a portion of the fixed memory among simultaneously executing subs.
+For simplicity, one can assume no economies are gained from sharing a portion of the constant memory requirements among simultaneously executing subs.
 That is a conservative assumption for predicting memory requirements.
-As it turns out, each sub in a `GMM` multi-sub runs in its own process,
-so there is no useful distinction between per instance and per sub memory use.
-Putting all of the fixed memory use to per sub use gives:
+As it turns out, each sub in a `GMM` multi-sub needs to run in its own process, for technical reasons,
+so there is no practical distinction between per instance and per sub memory use for `GMM`,
+So, the option settings for constant memory use are:
  
  ```
 options memory_MB_constant_per_instance = 0;
 options memory_MB_constant_per_sub = 384;
 ```
 
-Putting it all together, here is the model code fragment containing all the option settings for predicting memory requirements for `GMM` runs like Run #2:
+Putting it all together,
+here is the model code fragment containing all the option settings
+for predicting memory requirements for `GMM` runs like Run #2:
 
 ```
 // The following memory prediction options statements
@@ -168,8 +170,9 @@ options memory_MB_popsize_coefficient = 0.002531;
 options memory_safety_factor = 1.10;
 ```
 
-These option settings were tested using Run #4 with a starting population size of `250000`,
-which is a typical starting population size for a run of `GMM`.
+These option settings were tested with Run #4 with these option settings and a starting population size of `250,000`,
+which is a typical starting population size for a run of `GMM`.  
+Here's an extract of the run log:
 
 GMM Run #4 250k Log:
 
@@ -181,8 +184,10 @@ GMM Run #4 250k Log:
 ...
 ```
 
-The predicted memory requirements worked well.
-Particularly well considering that the estimated requirements were deliberately increased by 10% by the option `memory_safety_factor`.
+The predicted memory requirements worked well, for a run with over 2x the population of those used to manually compute the option values for memory prediction.
+
+The predicted memory requirements are deliberately higher than actual peak memory use
+because the option `memory_safety_factor` increased the estimated memory use by `10%`.
 
 
 [[back to topic contents]](#topic-contents)
