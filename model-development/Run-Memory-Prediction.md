@@ -46,7 +46,7 @@ options memory_popsize_parameter = StartingPopulationSize;
 options memory_MB_constant_per_instance = 0;        // was 1
 options memory_MB_constant_per_sub = 4;        // was 5
 options memory_MB_popsize_coefficient = 0.002142; // was 0.002000
-options memory_safety_factor = 1.10;
+options memory_adjustment_factor = 1.10;
 ```
 
 GMM Run #1 10k log:
@@ -76,7 +76,7 @@ GMM Run #1 10k log:
 2025-03-24 00:41:28.446       options memory_MB_constant_per_instance = 0;        // was 0
 2025-03-24 00:41:28.448       options memory_MB_constant_per_sub      = 6;        // was 4
 2025-03-24 00:41:28.449       options memory_MB_popsize_coefficient   = 0.002169; // was 0.002142
-2025-03-24 00:41:28.451       options memory_safety_factor            = 1.10;
+2025-03-24 00:41:28.451       options memory_adjustment_factor        = 1.10;
 ```
 
 GMM Run #2 100k ompp_options.ompp:
@@ -95,7 +95,7 @@ options memory_popsize_parameter = StartingPopulationSize;
 options memory_MB_constant_per_instance = 0;        // was 0
 options memory_MB_constant_per_sub = 6;        // was 4
 options memory_MB_popsize_coefficient = 0.002169; // was 0.002142
-options memory_safety_factor = 1.10;
+options memory_adjustment_factor = 1.10;
 ```
 
 GMM Run #2 100k Log:
@@ -172,7 +172,7 @@ options memory_popsize_parameter = StartingPopulationSize;
 options memory_MB_constant_per_instance = 0;
 options memory_MB_constant_per_sub = 384;
 options memory_MB_popsize_coefficient = 0.002531;
-options memory_safety_factor = 1.10;
+options memory_adjustment_factor = 1.10;
 ```
 
 These option settings were tested with Run #4 with these option settings and a starting population size of `250,000`,
@@ -192,7 +192,7 @@ GMM Run #4 250k Log:
 The predicted memory requirements worked well, for a run with over 2x the population of those used to manually compute the option values for memory prediction.
 
 The predicted memory requirements are deliberately higher than actual peak memory use
-because the option `memory_safety_factor` increased the estimated memory use by `10%`.
+because the option `memory_adjustment_factor` increased the estimated memory use by `10%`.
 
 
 [[back to topic contents]](#topic-contents)
