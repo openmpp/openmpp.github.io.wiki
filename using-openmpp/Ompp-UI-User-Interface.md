@@ -81,7 +81,7 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 
 ### Screenshot: Heat map
 
-![OpenM++ UI: heat map](./images/ompp_ui/omppUI_pivot_heat_map_2020_04_10.png "OpenM++ UI: heat map")
+![OpenM++ UI: heat map](./images/ompp_ui/omppUI_heatmap_cv_3_2025_03_29.png "OpenM++ UI: heat map")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Ad hoc measures
