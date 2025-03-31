@@ -26,14 +26,14 @@ This subtopic describes a series of experiments probing memory stress in a compl
 The model stores and calculates a significant amount of data for each member of the population.
 
 Both  platforms were virtual machines (VM).  
-The memory in the Linux rows was varied by configuring the VM before boot.
+The memory in the Linux experiments was varied by configuring the VM before boot.
 All runs in the following table were identical, with a starting population of ~900k.
 Run memory requirements increase as the run progresses.
 
 Test # | Platform | Memory | Run status | Elapsed time | Notes
  :--   | :--      | :--      | :--          | :--          | :--
-1 | Windows | 8 GB | Success | 1d 3h 38m | Some anomalies at end of run, probably due to long elapsed time with open files on the virtual file system.
-2 | Linux |  4 GB | Crash | - | Model crash during creation of starting population.
+1 | Windows | 8 GB | Success | 1d 3h 38m | Some anomalies at end of run, probably from exceeding OS-imposed maximum time for an open idle file.
+2 | Linux |  4 GB | Crash | - | Model crash during creation of the starting population.
 3 | Linux | 8 GB | Crash | 50m | Model crash after progressive slowdown (~50m at 51% complete).
 4 | Linux | 12 GB | Crash | 55m | Model crash after progressive slowdown (~55m at 97% complete).
 5 | Linux | 16 GB | Success | 29m | 
@@ -41,18 +41,19 @@ Test # | Platform | Memory | Run status | Elapsed time | Notes
 
 Model crash is the ultimate in memory stress, but progressive slowdown is also a sign.
 As the amount of free memory decreases, it becomes more difficult for memory allocation algorithms to find a free chunk of memory of a given size.
-The population is continually increasing during the run, so increasingly critical memory stress can occur progressively as simulation time advances when memory limits are approached.
+The population is continually increasing during the run,
+so increasingly critical memory stress can occur progressively as simulation time advances and physical memory limits are approached.
 
 In test #3 (8 GB), a point of no return was reached at 51%, after a progressive then a pronounced slowdown.  
 In test #4 (12 GB), the point of return was reached at 97%, after a progressive then a pronounced slowdown.  
 Test #5 (16 GB) and test #6 (20 GB) have nearly identical elapsed times,
-showing that 16 GB is sufficient to avoid memory stress.  
+showing that 16 GB is sufficient to avoid memory stress (on Liux, probably on Windows, too).
 
 The total amount of memory used by a model are similar in Windows and Linux versions.
 However, the symptoms of memory stress clearly differ depending on the OS and its configuration.
-The very different behaviour between test #1 and test #3 (both 8 GB but #1 was Windows and #3 was Linux) probably reflects the different ways they handle application memory requests which exceed available physical memory.
-The Window platform, swaps physical memory to disk, with no apparent limit, and succeeds at very high long run times.
-The Linux platform, tries to meet the progressively increasing memory demand somehow, slows down, then eventually kills the task.
+The very different behaviour between test #1 and test #3 (both 8 GB but #1 Windows and #3 Linux) probably reflects the different ways the OS's handle application memory requests which exceed physical memory.
+The Window platform swaps physical memory to disk, with no apparent limit, and succeeds eventually with very long run times (disk is hugely slower than physical memory)
+The Linux platform tries to meet the progressively increasing memory demand somehow, slows down, then eventually kills the task which is "demanding too much".
 
 [[back to topic contents]](#topic-contents)
 
