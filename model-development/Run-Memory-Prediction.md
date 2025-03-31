@@ -9,6 +9,8 @@ Topic summary, two sentences max.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
+* [Assisted Calculation](#assisted-calculation) 
+* [Manual Calculation](#manual-calculation) 
 
 ### Introduction and outline
 
