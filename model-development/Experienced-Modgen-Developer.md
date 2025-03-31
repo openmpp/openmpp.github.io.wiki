@@ -117,7 +117,7 @@ table_group TG0_AllTables //EN All tables in Tables.mpp
 ```
 Group declarations can contain multiple module names and mixtures of module names, other groups, and symbols.
 A module name in double quotes is expanded into a list of all symbols of that kind declared in the module.
-The declared symbols in a module are expanded into the group in lexicographic order.
+The declared symbols in a module are expanded, in lexicographical order, into the group, exactly as if they had been typed in manually.
 The content of such groups will automatically track the current declarations of parameters and tables in modules.
 Moreover, if you re-organize the symbols or modules in your model,
 for example to put validation tables into a distinctly-named module.
