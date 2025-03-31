@@ -16,6 +16,7 @@ This topic contains links to model development topics which have not yet been in
 * [Enumerations](Enumerations): `classification`, `range`, `partition`
 * [Events](Events): All about events (under construction)
 * [Event Trace](Event-Trace): Probe a model run at the micro level
+* [Experienced Modgen Developer](experienced-modgen-developer): A potpourri for experienced Modgen developers transitioning to OpenM++
 * [External Names](external-names): How to specify the external names of dimensions, expressions, and enumerators
 * [Generated Model Documentation](Generated-Model-Documentation): The Symbol Reference component of model documentation
 * [Groups](Groups): Parameter, table, and attribute groups
