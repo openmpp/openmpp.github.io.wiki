@@ -95,19 +95,22 @@ More to follow.
 
 Values for these options can be produced with a probing run,
 possibly with just a small population,
-with the option `resource_use` turned `on`,
-and specifying the name of a model parameter whose value scales with memory use:
+turning the option `resource_use` on 
+and specifying in the option `memory_popsize_parameter` the name of a model parameter whose value scales with memory use:
 
 ```
 options resource_use = on; // collect and report resource use information at run-time.
 options memory_popsize_parameter = MicroDataSize;
 ```
 
-With these option settings,
-the model will gather memory information during the run,
-and output in the model log,
-towards the beginning of the resource report, a summary table and proposed generated option statements.
-Here's an example extracted from a run log:
+With these options,
+the model will gather memory information during the probing run,
+perform some secondary calculations in addition to the normal tables produced by
+[Model Resource Use](Model-Resource-Use).
+
+Towards the beginning of the resource report in the model log,
+you'll find a section `Resource Use Prediction` containing a summary table and proposed generated option statements for run memory prediction for subsequent runs.
+Here's an example extract from a run log:
 
 ```
 2025-03-31 01:10:49.954    *****************************
@@ -136,7 +139,30 @@ Here's an example extracted from a run log:
 2025-03-31 01:10:49.985       options memory_adjustment_factor        = 1.34;
 ```
 
-More to follow.
+The date-time stamp can be trimmed off the beginning of generated model code lines and the result pasted into model code, e.g. in the `options_ompp.ompp`.
+After the probing run, be sure to comment out the line which activated resource use:
+
+After the probing run is done,
+an extract from model code might look like this:
+
+```cpp
+//
+// model resource options
+// 
+
+//options resource_use = on; // collect and report resource use information at run-time.
+
+// The following memory prediction options statements
+//   for PASSAGES were generated on 2025-03-28 06:43:02.778
+//   using as popsize the parameter MicroDataSize = 101824
+options memory_popsize_parameter = MicroDataSize;
+options memory_MB_constant_per_instance = 3;        // was 3
+options memory_MB_constant_per_sub      = 0;        // was 0
+options memory_MB_popsize_coefficient   = 0.023445; // was 0.023872
+options memory_adjustment_factor        = 1.34;
+```
+
+
 
 [[back to topic contents]](#topic-contents)
 
