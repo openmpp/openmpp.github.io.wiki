@@ -9,7 +9,7 @@ This topic contains a grab bag of subtopics of possible interest to model develo
 * [The End of Start](#the-end-of-start) 
 * [Simplified iteration of range, classification, partition](#simplified-iteration-of-range-classification-partition)
 * [Parameter and table groups can be populated by module names](#parameter-and-table-groups-can-be-populated-by-module-names)
-* [`hook` to self-scheduling or trigger attribute](#hook-to-self---scheduling-or-trigger-attribute)
+* [`hook` to self-scheduling or trigger attribute](#hook-to-self-scheduling-or-trigger-attribute)
 
 ### The End of Start
 
