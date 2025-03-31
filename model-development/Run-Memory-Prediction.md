@@ -22,13 +22,13 @@ Content to follow.
 
 ### Motivating example
 
-This subtopic describes a series of experiments probing memory stress in a complex time-based model
-requiring significant memory for each member of the population.
+This subtopic describes a series of experiments probing memory stress in a complex time-based model.
+The model stores and calculates a significant amount of data for each member of the population.
 
-All runs in the following table were identical, with a starting population of ~900k.
-Both  platforms were virtual machines (VM).
-
+Both  platforms were virtual machines (VM).  
 The memory in the Linux rows was varied by configuring the VM before boot.
+All runs in the following table were identical, with a starting population of ~900k.
+Run memory requirements increase as the run progresses.
 
 Test # | Platform | Memory | Run status | Elapsed time | Notes
  :--   | :--      | :--      | :--          | :--          | :--
@@ -48,8 +48,11 @@ In test #4 (12 GB), the point of return was reached at 97%, after a progressive 
 Test #5 (16 GB) and test #6 (20 GB) have nearly identical elapsed times,
 showing that 16 GB is sufficient to avoid memory stress.  
 
-The total amount of memory used by a model run will be similar in Windows and Linux versions.
-However, the symptoms of memory stress may differ depending on the OS and in its configuration, especially WRT paging of memory to disk.
+The total amount of memory used by a model are similar in Windows and Linux versions.
+However, the symptoms of memory stress clearly differ depending on the OS and its configuration.
+The very different behaviour between test #1 and test #3 (both 8 GB but #1 was Windows and #3 was Linux) probably reflects the different ways they handle application memory requests which exceed available physical memory.
+The Window platform, swaps physical memory to disk, with no apparent limit, and succeeds at very high long run times.
+The Linux platform, tries to meet the progressively increasing memory demand somehow, slows down, then eventually kills the task.
 
 [[back to topic contents]](#topic-contents)
 
