@@ -109,7 +109,7 @@ perform some secondary calculations in addition to the normal tables produced by
 [Model Resource Use](Model-Resource-Use).
 
 Towards the beginning of the resource report in the model log,
-you'll find a section `Resource Use Prediction` containing a summary table and proposed generated option statements for run memory prediction for subsequent runs.
+you'll find a section `Resource Use Prediction` containing a summary table and proposed generated option statements to use for run memory prediction for subsequent runs.
 Here's an example extract from a run log:
 
 ```
@@ -139,11 +139,11 @@ Here's an example extract from a run log:
 2025-03-31 01:10:49.985       options memory_adjustment_factor        = 1.34;
 ```
 
-The date-time stamp can be trimmed off the beginning of generated model code lines and the result pasted into model code, e.g. in the `options_ompp.ompp`.
+The date-time stamp can be trimmed off the beginning of generated model code lines and the result pasted into model code, e.g. in `options_ompp.ompp`.
 After the probing run, be sure to comment out the line which activated resource use:
 
-After the probing run is done,
-an extract from model code might look like this:
+After the probing run is done and the new code statements pasted,
+an extract from `ompp_options.ompp` might look like this:
 
 ```cpp
 //
