@@ -23,28 +23,30 @@ Content to follow.
 ### Motivating example
 
 This subtopic describes a series of experiments probing memory stress in a complex time-based model
-with significant memory required for each member of the population.
+requiring significant memory for each member of the population.
 
 All runs in the following table were identical, with a starting population of ~900k.
 Both  platforms were virtual machines (VM).
 
-The amount of memory in the Linux examples was varied by configuring the VM before launching it.
+The memory in the Linux rows was varied by configuring the VM before boot.
 
-Platform (VM) | Memory | Run status | Elapsed time | Notes
- :--      | :--      | :--          | :--          | :--
-Windows | 8 GB | Success | 1d 3h 38m | Some anomalies at end of run, probably due to long elapsed time with open files on the virtual file system.
-Linux |  4 GB | Crash | - | Model crash during creation of starting population.
-Linux | 8 GB | Crash | 50m | Model crash after progressive slowdown (~50m at 51% complete).
-Linux | 12 GB | Crash | 55m | Model crash after progressive slowdown (~55m at 97% complete).
-Linux | 16 GB | Success | 29m | Success.
-Linux | 20 GB | Success | 30m | Success.
+Test # | Platform | Memory | Run status | Elapsed time | Notes
+ :--   | :--      | :--      | :--          | :--          | :--
+1 | Windows | 8 GB | Success | 1d 3h 38m | Some anomalies at end of run, probably due to long elapsed time with open files on the virtual file system.
+2 | Linux |  4 GB | Crash | - | Model crash during creation of starting population.
+3 | Linux | 8 GB | Crash | 50m | Model crash after progressive slowdown (~50m at 51% complete).
+4 | Linux | 12 GB | Crash | 55m | Model crash after progressive slowdown (~55m at 97% complete).
+5 | Linux | 16 GB | Success | 29m | 
+6 | Linux | 20 GB | Success | 30m | 
 
 Model crash is the ultimate in memory stress, but progressive slowdown is also a sign.
 As the amount of free memory decreases, it becomes more difficult for memory allocation algorithms to find a free chunk of memory of a given size.
 The population is continually increasing during the run, so increasingly critical memory stress can occur progressively as simulation time advances when memory limits are approached.
 
-In the 8 GB test, a point of no return was reached at 51%, after a progressive then a pronounced slowdown.
-In the 12 GB test, the point of return was reached at 97%, after a progressive then a pronounced slowdown.
+In test #3 (8 GB), a point of no return was reached at 51%, after a progressive then a pronounced slowdown.  
+In test #4 (12 GB), the point of return was reached at 97%, after a progressive then a pronounced slowdown.  
+Test #5 (16 GB) and test #6 (20 GB) have nearly identical elapsed times,
+showing that 16 GB is sufficient to avoid memory stress.  
 
 The total amount of memory used by a model run will be similar in Windows and Linux versions.
 However, the symptoms of memory stress may differ depending on the OS and in its configuration, especially WRT paging of memory to disk.
