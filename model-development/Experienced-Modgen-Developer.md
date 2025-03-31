@@ -139,7 +139,7 @@ For more on groups, please see this [wiki topic](Groups).
 ### `hook` to self-scheduling or trigger attribute
 
 Self-scheduling and trigger [derived attributes](Derived-Attributes) can be very convenient in model code.
-For example, `self_scheduling_int(year)` implicitly creates a hidden event which implements an annual calendar clock which updates the attribute.
+For example, `self_scheduling_int(time)` implicitly creates a hidden event which implements an annual calendar clock which updates the attribute.
 
 OpenmM++ takes self-scheduling and trigger attributes to another level by allowing hooks to them.
 
