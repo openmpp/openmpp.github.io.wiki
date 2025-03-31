@@ -93,7 +93,50 @@ More to follow.
 
 ### Assisted calculation
 
-Content to follow.
+Values for these options can be produced with a probing run,
+possibly with just a small population,
+with the option `resource_use` turned `on`,
+and specifying the name of a model parameter whose value scales with memory use:
+
+```
+options resource_use = on; // collect and report resource use information at run-time.
+options memory_popsize_parameter = MicroDataSize;
+```
+
+With these option settings,
+the model will gather memory information during the run,
+and output in the model log,
+towards the beginning of the resource report, a summary table and proposed generated option statements.
+Here's an example extracted from a run log:
+
+```
+2025-03-31 01:10:49.954    *****************************
+2025-03-31 01:10:49.955    *  Resource Use Prediction  *
+2025-03-31 01:10:49.957    *****************************
+2025-03-31 01:10:49.958
+2025-03-31 01:10:49.959      +--------------------------------+
+2025-03-31 01:10:49.960      | Resource Use by Persistence    |
+2025-03-31 01:10:49.962      +------------------------+-------+
+2025-03-31 01:10:49.964      | Persistence            |    MB |
+2025-03-31 01:10:49.966      +------------------------+-------+
+2025-03-31 01:10:49.967      | Constant per instance  |     3 |
+2025-03-31 01:10:49.969      | Constant per sub       |     0 |
+2025-03-31 01:10:49.970      | Variable by popsize    |  2387 |
+2025-03-31 01:10:49.972      +------------------------+-------+
+2025-03-31 01:10:49.973      | Total                  |  2390 |
+2025-03-31 01:10:49.973      +------------------------+-------+
+2025-03-31 01:10:49.975
+2025-03-31 01:10:49.976       // The following memory prediction options statements
+2025-03-31 01:10:49.977       //   for PASSAGES were generated on 2025-03-31 01:09:49.852
+2025-03-31 01:10:49.977       //   using as popsize the parameter MicroDataSize = 101824
+2025-03-31 01:10:49.978       options memory_popsize_parameter = MicroDataSize;
+2025-03-31 01:10:49.979       options memory_MB_constant_per_instance = 3;        // was 3
+2025-03-31 01:10:49.981       options memory_MB_constant_per_sub      = 0;        // was 0
+2025-03-31 01:10:49.983       options memory_MB_popsize_coefficient   = 0.023445; // was 0.023445
+2025-03-31 01:10:49.985       options memory_adjustment_factor        = 1.34;
+```
+
+More to follow.
 
 [[back to topic contents]](#topic-contents)
 
