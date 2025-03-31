@@ -9,12 +9,54 @@ Topic summary, two sentences max.
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
+* [Motivating example](#motivating-example) 
 * [Assisted Calculation](#assisted-calculation) 
 * [Manual Calculation](#manual-calculation) 
 
 ### Introduction and outline
 
 Content to follow.
+
+[[back to topic contents]](#topic-contents)
+
+
+### Motivating example
+
+Here are results for the 900k run with different amounts of memory in the Linux VM:
+
+Platform | Elapsed time | Notes
+ :--      | :--          | :--
+Windows VM 8 GB | 1d 3h 38m | 
+Linux VM 4 GB | - | Model crash during creation of start population
+Linux VM 8 GB | - | Model crash after progressive slowdown (~50m at 51% complete)
+Linux VM 12 GB | - | Model crash after progressive slowdown (~55m at 97% complete)
+Linux VM 16 GB | 29m | Success
+Linux VM 20 GB | 30m | Success
+
+Model crash is the ultimate in memory stress, but progressive slowdown is also a sign.
+As the amount of free memory decreases, it becomes more difficult for memory allocation algorithms to find a free chunk of memory of a given size.
+The population is continually increasing during the run, so increasingly critical memory stress can occur progressively as simulation time advances when memory limits are approached.
+
+In the 8 GB test, a point of no return was reached at 51%, after a progressive then a pronounced slowdown.
+In the 12 GB test, the point of return was reached at 97%, after a progressive then a pronounced slowdown.
+
+The total amount of memory used by a model run will be similar in Windows and Linux versions.
+However, the symptoms of memory stress may differ depending on the OS and in its configuration, especially WRT paging of memory to disk.
+
+Based on these results and the information about your tower, it looks likely that the memory requirements of a 900k run puts your tower into a memory stressed state with a very big performance hit, without causing the run to crash.  There are technical reasons behind this behaviour (virtual memory paging to/from disk, memory fragmentation).
+
+It looks like you need a machine with 16 GB or more of physical memory to complete a 900k run without memory stress or crashing.
+
+If memory requirements of the model increase due to code changes, a 900k run might require more than 16 GB.
+
+The kind of information in the table (how much memory is needed for a given population size) is also useful to do runs with multiple replicates (aka subs).  You can gain parallelism and significant performance gains by using multiple threads, provided that each replicate has sufficient memory.
+
+So a machine with (say) 32 GB of memory can safely run two 900k threads in parallel, which halves execution time in a run with multiple replicates.
+
+Runs with smaller populations can benefit from even higher parallelism, e.g. 4 threads gives 4x run speed.
+That’s assuming the machine has sufficient CPU cores, which is probably the case for machines with lots of physical memory.
+
+Ompp runs can gain even higher parallelism by running in parallel on multiple machines, using a tech called MPI and a backend grid of servers.
 
 [[back to topic contents]](#topic-contents)
 
