@@ -7,7 +7,7 @@ This topic contains a grab bag of subtopics of possible interest to model develo
 
 #### Topic contents
 * [The End of Start](#the-end-of-start) 
-* [Simplified iteration of range, classification, partition](simplified-iteration-of-range-classification-partition)
+* [Simplified iteration of range, classification, partition](#simplified-iteration-of-range-classification-partition)
 
 ### The End of Start
 
