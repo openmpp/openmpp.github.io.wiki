@@ -1,7 +1,9 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Entity Function Hooks**
 
 This topic describes the `hook` statement in model source code.
-It is used to chain the execution of one entity function to another entity function.
+It is used to chain the execution of one entity function to another entity function,
+or to a self-scheduling or trigger
+[derived attribute](Derived-Attributes).
 
 #### Related topics
 * [Model Code](model-code)
@@ -18,6 +20,7 @@ Content to follow.
 Content sketch:
 * Increase modularity
 * Reduce model code 'busy work'
+* leverage self-scheduling and trigger attributes.
 
 [[back to topic contents]](#topic-contents)
 
@@ -28,7 +31,10 @@ A `hook` statement is specified within an entity declaration, and has the form
     hook downstream_function, upstream_function, order;
 ```
 
-The integer argument `order` is optional and is implicitly `0` if not specified.
+The integer `order` is optional and is implicitly `0` if not specified.
+
+The `upstream_function` can be either an entity member function or a self-scheduling or trigger 
+[derived attribute](Derived-Attributes).
 
 In the following example, the downstream function `StartCity` is called by the upstream function `Start'.
 
