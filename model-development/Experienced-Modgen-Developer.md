@@ -102,12 +102,12 @@ for (auto pr : YEAR::indices_values()) {
 ### Parameter and table groups can be populated by module names
 
 In Modgen models, parameter and table groups often duplicate the organization of modules.
-Creating and maintaining these groups can be tedious, clutter model code.
-It can also be error-prone, because it's easy to forget to include a newly-added parameter or table into its group.
-There's a better way to do that in OpenM++.
+Creating and maintaining these groups can be tedious and clutter model code.
+It can also be error-prone, because it's easy to forget to include a newly added parameter or table into its group.
+There's a better way to do this in OpenM++.
 
 You can specify that all declarations in a module become elements of a named group.
-For example, the following code fragment in `RiskPaths` specifies that all tables declared in the Tables.mpp module are elements of the table group `TG0_AllTables`:
+For example, the following code fragment in `RiskPaths` specifies that all tables declared in the `Tables.mpp` module are elements of the table group `TG0_AllTables`:
 
 ```c++
 table_group TG0_AllTables //EN All tables in Tables.mpp
@@ -115,7 +115,8 @@ table_group TG0_AllTables //EN All tables in Tables.mpp
     "Tables.mpp"
 };
 ```
-The enhancement supports multiple modules and mixtures of modules, other groups, and symbols (of the appropriate type).  A module name (quoted, as in the example) is expanded into a list of symbols (of the appropriate type) declared in the module, in lexicographic order.
+Group declarations can contain multiple module names and mixtures of module names, other groups, and symbols (of the appropriate type).  A module name (quoted, as in the example) is expanded into a list of symbols (of the appropriate type) declared in the module.
+The declared symbols in a module are expanded into the group in lexicographic order.
 The content of such groups will automatically track the current declarations of parameters and tables in modules.
 Moreover, if you re-organize the modules in your model, for example to split production tables from validation tables,
 you can create groups using those new modules.
