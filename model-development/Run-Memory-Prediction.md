@@ -27,10 +27,18 @@ Content to follow.
 ### Manual calculation
 
 Under construction.
+Worked example
 
+This subtopic contains the following sections.
 
-Worked example:
+* [Manual calculation - Run 1](#manual-calculation---run-1) 
+* [Manual calculation - Run 2](#manual-calculation---run-2) 
+* [Manual calculation - Run 3](#manual-calculation---run-3) 
+* [Manual calculation - Run 4](#manual-calculation---run-4) 
 
+[[back to topic contents]](#topic-contents)
+
+#### Manual calculation - Run 1
 
 GMM Run #1 10k ompp_options.ompp:
 
@@ -81,6 +89,11 @@ GMM Run #1 10k log:
 2025-03-24 00:41:28.451       options memory_adjustment_factor        = 1.10;
 ```
 
+[[back to manual calculation](#manual-calculation)  
+[[back to topic contents]](#topic-contents)
+
+#### Manual calculation - Run 2
+
 GMM Run #2 100k ompp_options.ompp:
 
 ```
@@ -112,6 +125,10 @@ GMM Run #2 100k Log:
 Clearly, for this run of `GMM`, the predicted memory use of `245` MB was very different from the actual peak memory use of `637` MB.
 A manual calculation is called for.
 
+[[back to manual calculation](#manual-calculation)  
+[[back to topic contents]](#topic-contents)
+
+#### Manual calculation - Run 3
 
 GMM Run #3 110k Log:
 
@@ -181,6 +198,11 @@ These option settings were tested with Run #4 with these option settings and a s
 which is a typical starting population size for a run of `GMM`.  
 Here's an extract of the run log:
 
+[[back to manual calculation](#manual-calculation)  
+[[back to topic contents]](#topic-contents)
+
+#### Manual calculation - Run 4
+
 GMM Run #4 250k Log:
 
 ```
@@ -196,5 +218,6 @@ The predicted memory requirements worked well, for a run with over 2x the popula
 The predicted memory requirements are deliberately higher than actual peak memory use
 because the option `memory_adjustment_factor` increased the estimated memory use by `10%`.
 
-
+[[back to manual calculation](#manual-calculation)  
 [[back to topic contents]](#topic-contents)
+
