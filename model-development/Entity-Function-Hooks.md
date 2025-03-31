@@ -33,8 +33,10 @@ A `hook` statement is specified within an entity declaration, and has the form
 
 The integer `order` is optional and is implicitly `0` if not specified.
 
-The `upstream_function` can be either an entity member function or a self-scheduling or trigger 
-[derived attribute](Derived-Attributes).
+The `upstream_function` can also be a self-scheduling or trigger 
+[derived attribute](Derived-Attributes),
+in which case `downstream_function` is called immediately after the attribute changes value.
+
 
 In the following example, the downstream function `StartCity` is called by the upstream function `Start'.
 
