@@ -24,14 +24,14 @@ Content to follow.
 
 Here are results for the 900k run with different amounts of memory in the Linux VM:
 
-Platform | Memory | Run status | Elapsed time | Notes
+Platform (VM) | Memory | Run status | Elapsed time | Notes
  :--      | :--      | :--          | :--          | :--
-Windows VM | 8 GB | Success | 1d 3h 38m | Some anomalies at end of run, probably due to long elapsed time with open files on the virtual file system.
-Linux VM |  4 GB | Crash | - | Model crash during creation of starting population.
-Linux VM | 8 GB | Crash | 50m | Model crash after progressive slowdown (~50m at 51% complete).
-Linux VM | 12 GB | Crash | 55m | Model crash after progressive slowdown (~55m at 97% complete).
-Linux VM | 16 GB | Success | 29m | Success.
-Linux VM | 20 GB | Success | 30m | Success.
+Windows | 8 GB | Success | 1d 3h 38m | Some anomalies at end of run, probably due to long elapsed time with open files on the virtual file system.
+Linux |  4 GB | Crash | - | Model crash during creation of starting population.
+Linux | 8 GB | Crash | 50m | Model crash after progressive slowdown (~50m at 51% complete).
+Linux | 12 GB | Crash | 55m | Model crash after progressive slowdown (~55m at 97% complete).
+Linux | 16 GB | Success | 29m | Success.
+Linux | 20 GB | Success | 30m | Success.
 
 Model crash is the ultimate in memory stress, but progressive slowdown is also a sign.
 As the amount of free memory decreases, it becomes more difficult for memory allocation algorithms to find a free chunk of memory of a given size.
