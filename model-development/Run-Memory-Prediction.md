@@ -139,8 +139,8 @@ Here's an example extract from a run log:
 2025-03-31 01:10:49.985       options memory_adjustment_factor        = 1.34;
 ```
 
-The date-time stamp can be trimmed off the beginning of generated model code lines and the result pasted into model code, e.g. in `options_ompp.ompp`.
-After the probing run, be sure to comment out the line which activated resource use:
+Trim the date-time stamp off the beginning of generated model code lines paste them into model code, e.g. in `options_ompp.ompp`.
+After the probing run, be sure to comment out the line which activated resource use.
 
 After the probing run is done and the new code statements pasted,
 an extract from `ompp_options.ompp` might look like this:
