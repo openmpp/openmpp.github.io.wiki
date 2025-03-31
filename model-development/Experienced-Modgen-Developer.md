@@ -121,15 +121,14 @@ table_group TG0_AllTables //EN All tables in Tables.mpp
 The double quotes around the module name are required.
 
 Group declarations can contain multiple module names and mixtures of module names, other groups, and symbols.
-A module name is expanded into a list of the symbols declared in the module.
-The symbols declared in the module are expanded in lexicographical order into the group,
+A module name is expanded into a list of the symbols declared in the module in lexicographical order,
 exactly as if they had been typed in manually.
-The content of such groups will automatically track the current declarations of parameters and tables in the modules of your model.
+The elements of groups containing module names will automatically track the current declarations of parameters and tables in the modules of your model.
 For example, if you re-organize the table declarations in your model
-to place validation tables in new distinctly-named modules to split them from release tables,
+to move validation tables to new distinctly-named modules to split them from release tables,
 you can create a group for them by using the new module name.
 At the same time, when you move the declaration of a validation table to the new module,
-it will be automatically removed from the 'home' group of tables, if that was declared using the module syntax.
+it will automatically be removed from the release group of tables, if the module syntax is used.
 
 
 For more on groups, please see this [wiki topic](Groups).
