@@ -22,13 +22,17 @@ Content to follow.
 
 ### Motivating example
 
-This subtopic describes a series of experiments probing memory stress in a complex time-based model.
+This subtopic describes a series of experiments probing memory stress in a complex time-based model (c. 2023).
 The model stores and calculates a significant amount of data for each member of the population.
+Data requirement increase as time progresses in a run.
+As a time-based model, data requirements vary with the size of the starting population.
+
+The model runs fine with a small starting population size.
+However, anomalies occur when the size of the starting population is large.
 
 Both  platforms were virtual machines (VM).  
 The memory in the Linux experiments was varied by configuring the VM before boot.
 All runs in the following table were identical, with a starting population of ~900k.
-Run memory requirements increase as the run progresses.
 
 Test # | Platform | Memory | Run status | Elapsed time | Notes
  :--   | :--      | :--      | :--          | :--          | :--
@@ -54,6 +58,14 @@ However, the symptoms of memory stress clearly differ depending on the OS and it
 The very different behaviour between test #1 and test #3 (both 8 GB but #1 Windows and #3 Linux) probably reflects the different ways the OS's handle application memory requests which exceed physical memory.
 The Window platform swaps physical memory to disk, with no apparent limit, and succeeds eventually with very long run times (disk is hugely slower than physical memory)
 The Linux platform tries to meet the progressively increasing memory demand somehow, slows down, then eventually kills the task which is "demanding too much".
+
+The direct conclusion from these tests is that a run of this model with 900k starting population needs to run on a machine with 16 GB or more of available physical memory, whether on Windows or on Linux.
+
+A more general conclusion is that one needs to predict, before launching a model run on a given platform/server/grid,
+how much memory it will need.
+For this model, that requires predicting memory required as a function of starting population size,
+which can vary from one run to another.
+
 
 [[back to topic contents]](#topic-contents)
 
