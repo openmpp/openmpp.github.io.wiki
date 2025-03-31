@@ -124,10 +124,13 @@ Group declarations can contain multiple module names and mixtures of module name
 A module name is expanded into a list of the symbols declared in the module.
 The symbols declared in the module are expanded in lexicographical order into the group,
 exactly as if they had been typed in manually.
-The content of such groups will automatically track the current declarations of parameters and tables in modules.
-For example, if you re-organize the symbols or modules in your model,
-to put validation tables into a distinctly named module,
-you can create a group for those tables just by using the new module name.
+The content of such groups will automatically track the current declarations of parameters and tables in the modules of your model.
+For example, if you re-organize the table declarations in your model
+to place validation tables in new distinctly-named modules to split them from release tables,
+you can create a group for them by using the new module name.
+At the same time, when you move the declaration of a validation table to the new module,
+it will be automatically removed from the 'home' group of tables, if that was declared using the module syntax.
+
 
 For more on groups, please see this [wiki topic](Groups).
 
