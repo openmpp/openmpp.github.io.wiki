@@ -115,11 +115,12 @@ table_group TG0_AllTables //EN All tables in Tables.mpp
     "Tables.mpp"
 };
 ```
-Group declarations can contain multiple module names and mixtures of module names, other groups, and symbols (of the appropriate type).  A module name (quoted, as in the example) is expanded into a list of symbols (of the appropriate type) declared in the module.
+Group declarations can contain multiple module names and mixtures of module names, other groups, and symbols (of the appropriate type).  A module name (quoted, as in the example) is expanded into a list of symbols declared in the module.
 The declared symbols in a module are expanded into the group in lexicographic order.
 The content of such groups will automatically track the current declarations of parameters and tables in modules.
-Moreover, if you re-organize the modules in your model, for example to split production tables from validation tables,
-you can create groups using those new modules.
+Moreover, if you re-organize the symbols or modules in your model,
+for example to put validation tables into a distinctly-named module.
+you can create a group for those using the new module name.
 
 For more on groups, please see this [wiki topic](Groups).
 
