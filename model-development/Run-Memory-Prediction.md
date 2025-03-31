@@ -10,8 +10,9 @@ Topic summary, two sentences max.
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 * [Motivating example](#motivating-example) 
-* [Assisted Calculation](#assisted-calculation) 
-* [Manual Calculation](#manual-calculation) 
+* [Method](#method) 
+* [Assisted calculation](#assisted-calculation) 
+* [Manual calculation](#manual-calculation) 
 
 ### Introduction and outline
 
@@ -66,6 +67,27 @@ how much memory it will need.
 For this model, that requires predicting memory required as a function of starting population size,
 which can vary from one run to another.
 
+
+[[back to topic contents]](#topic-contents)
+
+### Method
+
+To predict memory use of a run, the calculation needs to be performed outside of the model, before it launches.
+
+This is done by providing, through a set of options in model code,
+qualitative and and quantitative information to perform the estimation.
+
+Here's an example:
+
+```code
+options memory_popsize_parameter = MicroDataSize;
+options memory_MB_constant_per_instance = 3;
+options memory_MB_constant_per_sub      = 0;
+options memory_MB_popsize_coefficient   = 0.023445;
+options memory_adjustment_factor        = 1.34;
+```
+
+More to follow.
 
 [[back to topic contents]](#topic-contents)
 
