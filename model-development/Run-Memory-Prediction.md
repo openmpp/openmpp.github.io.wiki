@@ -77,6 +77,10 @@ To predict memory use of a run, the calculation needs to be performed outside of
 This is done by providing, through a set of options in model code,
 qualitative and and quantitative information to perform the estimation.
 
+When the model is built this information is published as model metadata.
+That makes the information available outside of a model run,
+to estimate run memory requirements before a run is launched.
+
 Here's an example:
 
 ```code
@@ -139,7 +143,7 @@ Here's an example extract from a run log:
 2025-03-31 01:10:49.985       options memory_adjustment_factor        = 1.34;
 ```
 
-Trim the date-time stamp off the beginning of generated model code lines paste them into model code, e.g. in `options_ompp.ompp`.
+Trim the date-time stamp off the beginning of the generated model code lines then paste them into model code, e.g. in `options_ompp.ompp`.
 After the probing run, be sure to comment out the line which activated resource use.
 
 After the probing run is done and the new code statements pasted,
