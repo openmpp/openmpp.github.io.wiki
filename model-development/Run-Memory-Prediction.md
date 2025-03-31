@@ -22,7 +22,13 @@ Content to follow.
 
 ### Motivating example
 
-Here are results for the 900k run with different amounts of memory in the Linux VM:
+This subtopic describes a series of experiments probing memory stress in a complex time-based model
+with significant memory required for each member of the population.
+
+All runs in the following table were identical, with a starting population of ~900k.
+Both  platforms were virtual machines (VM).
+
+The amount of memory in the Linux examples was varied by configuring the VM before launching it.
 
 Platform (VM) | Memory | Run status | Elapsed time | Notes
  :--      | :--      | :--          | :--          | :--
@@ -42,21 +48,6 @@ In the 12 GB test, the point of return was reached at 97%, after a progressive t
 
 The total amount of memory used by a model run will be similar in Windows and Linux versions.
 However, the symptoms of memory stress may differ depending on the OS and in its configuration, especially WRT paging of memory to disk.
-
-Based on these results and the information about your tower, it looks likely that the memory requirements of a 900k run puts your tower into a memory stressed state with a very big performance hit, without causing the run to crash.  There are technical reasons behind this behaviour (virtual memory paging to/from disk, memory fragmentation).
-
-It looks like you need a machine with 16 GB or more of physical memory to complete a 900k run without memory stress or crashing.
-
-If memory requirements of the model increase due to code changes, a 900k run might require more than 16 GB.
-
-The kind of information in the table (how much memory is needed for a given population size) is also useful to do runs with multiple replicates (aka subs).  You can gain parallelism and significant performance gains by using multiple threads, provided that each replicate has sufficient memory.
-
-So a machine with (say) 32 GB of memory can safely run two 900k threads in parallel, which halves execution time in a run with multiple replicates.
-
-Runs with smaller populations can benefit from even higher parallelism, e.g. 4 threads gives 4x run speed.
-That’s assuming the machine has sufficient CPU cores, which is probably the case for machines with lots of physical memory.
-
-Ompp runs can gain even higher parallelism by running in parallel on multiple machines, using a tech called MPI and a backend grid of servers.
 
 [[back to topic contents]](#topic-contents)
 
