@@ -103,8 +103,8 @@ for (auto pr : YEAR::indices_values()) {
 
 In Modgen models, parameter and table groups often duplicate the organization of modules.
 Creating and maintaining these groups can be tedious and clutter model code.
-It can also be error-prone, because it's easy to forget to include a newly added parameter or table into its group.
-If that happens, the forgotten parameter or table becomes a top-level 'orphan' symbol in the UI.
+It can also be error-prone, because it's easy to forget to include a newly added parameter or table into its group,
+with the forgotten symbol becoming a top-level 'orphan' symbol in the UI.
 There's a better way to do this in OpenM++.
 
 You can specify that all declarations in a module become elements of a named group.
