@@ -33,6 +33,7 @@ event_trace_warning | `on` | [Event Trace > General information](event-trace#gen
 fp_consistency | | A Modgen option which is recognized but ignored.
 generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
+lifecycle_attributes | | [Lifecycle Attributes](lifecycle_attributes)
 local_random_streams  | `off` |  [Local Random Streams > Activation](local-random-streams#activation) 
 measures_method | | 1.[Tables > Run-level results](tables#run-level-results)<br>2.[Entity Tables > Run results](entity-tables#run-results)
 memory_adjustment_factor  |  | [Run Memory Prediction](Run-Memory-Prediction)
