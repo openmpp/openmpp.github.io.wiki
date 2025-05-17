@@ -27,7 +27,7 @@ modelOne.sqlite
 `modelOne.message.ini` is translated messages for `modelOne.exe`
 
 Message.ini file **must be UTF-8 encoded** and it contain model translated messages:
-```ini
+```
 ;
 ; modelOne localized messages
 ;
@@ -66,23 +66,32 @@ modelOne.exe -OpenM.MessageLanguage es-EC
 ```
 
 To find translated message model does lookup in:
-* `modelName.message.ini`
+* `path/to/model.exe/modelName.message.ini`
+* `path/to/model.exe/common.message.ini`
+* `$OM_ROOT/common.message.ini`
+* `$OM_ROOT/etc/common.message.ini`
 * database table `model_word`
 * database table `lang_word`
 Search done in order of user preferred languages.
 
-For example, if `modelOne.message.ini` is same as above and database table `model_word` contains entry:
+For example, if `modelOne.message.ini` is same as above, `common.message.ini` is:
+````
+[fr]
+All: %d = Toute : %d
+````
+and database table `model_word` contains entry:
 ```
 fr-CA  Done.  Fini.
 ```
 Then model messages in French Canadian environment can be similar to: 
 ```
-2014-03-17 17:14:24.0023 Model: modelOne
-2014-03-17 17:14:24.0070 Exécution 101
+2014-03-17 17:14:24.023 Model: modelOne
+2014-03-17 17:14:24.070 Exécution 101
+2014-03-17 17:14:24.123 Toute : 456
 ....
-2014-03-17 17:14:24.0179 Fini.
+2014-03-17 17:14:24.179 Fini.
 ```
-As you can see for current user language `fr-CA` model found two messages translated in "generic `fr`" French: "Exécution" and "Fini",
+As you can see for current user language `fr-CA` model found 3 messages translated in "generic `fr`" French: "Exécution", "Toute" and "Fini",
 however "Model" still untranslated. To fix this you can update `modelOne.message.ini` by adding:
 ```ini
 [fr-CA]
@@ -90,8 +99,9 @@ Model = Modèle
 ```
 Then result would look like:
 ```
-2014-03-17 17:14:24.0023 Modèle: modelOne
-2014-03-17 17:14:24.0070 Exécution 101
+2014-03-17 17:14:24.023 Modèle: modelOne
+2014-03-17 17:14:24.070 Exécution 101
+2014-03-17 17:14:24.123 Toute : 456
 ....
 2014-03-17 17:14:24.0179 Fini.
 ```
