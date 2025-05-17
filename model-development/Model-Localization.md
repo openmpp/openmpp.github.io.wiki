@@ -72,9 +72,9 @@ To find translated message model does lookup in:
 * `$OM_ROOT/etc/common.message.ini`
 * database table `model_word`
 * database table `lang_word`
-Search done in above order and in the order of user preferred languages.
-That means first translation found is used.
-For example if there is translation of word `Success` exist in `modelName.message.ini`, in `common.message.ini` and in `lang_word` database table then `modelName.message.ini` translation iis used.
+
+Search done in above order and in the order of user preferred languages, first translation found is used.
+For example if there is translation of word `Success` exist in `modelName.message.ini`, in `common.message.ini` and in `lang_word` database table then `modelName.message.ini` translation is used.
 
 For example, if `modelOne.message.ini` is same as above, `common.message.ini` is:
 ````
