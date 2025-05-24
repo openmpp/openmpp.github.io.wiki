@@ -31,6 +31,7 @@ entity_member_packing | `off` | [Entity Member Packing](entity-member-packing)
 event_trace | `off` | [Event Trace](event-trace)
 event_trace_warning | `on` | [Event Trace > General information](event-trace#general-information)
 fp_consistency | | A Modgen option which is recognized but ignored.
+fp_exceptions | `off` | Raise runtime exception on floating point division by zero or overflow.
 generated_documentation | `on` | 1.[Model Documentation > Building model documentation](model-documentation#building-model-documentation)<br>2.[Generated Model Documentation > Introduction and outline](generated-model-documentation#introduction-and-outline)
 index_errors | `off` | [Enumerations > Enumeration index validity and the `index_errors` option](enumerations#enumeration-index-validity-and-the-index_errors-option)
 lifecycle_attributes | | [Lifecycle Attributes](lifecycle-attributes)
