@@ -336,7 +336,7 @@ for the numerous benefits that affords, including
 * Makes them easy to find and edit in Visual Studio (sorted alphabetically and by language in Solution Explorer).
 * Conveniently isolated from code in individual files for translation, and for translation tracking using the `.md` file modification time.
 * Edits to NOTE text do not trigger model build.
-* C-style comments /* ... */ do not nest, which can throw a wrench into things when commenting large code blocks using /* ... */ which contain a /*NOTE ... */.
+* C-style comments `/* ... */` do not nest, which can throw a wrench into things when commenting large code blocks using `/* ... */` which contain a `/*NOTE ... */`.
 * Visual Studio has a button you can click to preview how an individual `.md` markdown NOTE will render without building the model documentation.
 * Access to markdown notation, which is more capable and simpler than Modgen NOTE format.
 
