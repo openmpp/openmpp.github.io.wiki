@@ -117,37 +117,37 @@ you'll find a section `Resource Use Prediction` containing a summary table and p
 Here's an example extract from a run log:
 
 ```
-2025-03-31 01:10:49.954    *****************************
-2025-03-31 01:10:49.955    *  Resource Use Prediction  *
-2025-03-31 01:10:49.957    *****************************
-2025-03-31 01:10:49.958
-2025-03-31 01:10:49.959      +--------------------------------+
-2025-03-31 01:10:49.960      | Resource Use by Persistence    |
-2025-03-31 01:10:49.962      +------------------------+-------+
-2025-03-31 01:10:49.964      | Persistence            |    MB |
-2025-03-31 01:10:49.966      +------------------------+-------+
-2025-03-31 01:10:49.967      | Constant per instance  |     3 |
-2025-03-31 01:10:49.969      | Constant per sub       |     0 |
-2025-03-31 01:10:49.970      | Variable by popsize    |  2387 |
-2025-03-31 01:10:49.972      +------------------------+-------+
-2025-03-31 01:10:49.973      | Total                  |  2390 |
-2025-03-31 01:10:49.973      +------------------------+-------+
-2025-03-31 01:10:49.975
-2025-03-31 01:10:49.976       // The following memory prediction options statements
-2025-03-31 01:10:49.977       //   for PASSAGES were generated on 2025-03-31 01:09:49.852
-2025-03-31 01:10:49.977       //   using as popsize the parameter MicroDataSize = 101824
-2025-03-31 01:10:49.978       options memory_popsize_parameter = MicroDataSize;
-2025-03-31 01:10:49.979       options memory_MB_constant_per_instance = 3;        // was 3
-2025-03-31 01:10:49.981       options memory_MB_constant_per_sub      = 0;        // was 0
-2025-03-31 01:10:49.983       options memory_MB_popsize_coefficient   = 0.023445; // was 0.023445
-2025-03-31 01:10:49.985       options memory_adjustment_factor        = 1.34;
+2025-03-31 19:30:28.081    *****************************
+2025-03-31 19:30:28.083    *  Resource Use Prediction  *
+2025-03-31 19:30:28.084    *****************************
+2025-03-31 19:30:28.085
+2025-03-31 19:30:28.086      +--------------------------------+
+2025-03-31 19:30:28.087      | Resource Use by Persistence    |
+2025-03-31 19:30:28.088      +------------------------+-------+
+2025-03-31 19:30:28.090      | Persistence            |    MB |
+2025-03-31 19:30:28.091      +------------------------+-------+
+2025-03-31 19:30:28.091      | Constant per instance  |     3 |
+2025-03-31 19:30:28.092      | Constant per sub       |     0 |
+2025-03-31 19:30:28.093      | Variable by popsize    |  2387 |
+2025-03-31 19:30:28.094      +------------------------+-------+
+2025-03-31 19:30:28.095      | Total                  |  2390 |
+2025-03-31 19:30:28.096      +------------------------+-------+
+2025-03-31 19:30:28.097
+2025-03-31 19:30:28.099       // The following memory prediction options statements
+2025-03-31 19:30:28.101       //   for PASSAGES were generated on 2025-03-31 19:29:26.949
+2025-03-31 19:30:28.102       //   using as popsize the parameter MicroDataSize = 101824
+2025-03-31 19:30:28.103       options memory_popsize_parameter = MicroDataSize;
+2025-03-31 19:30:28.104       options memory_MB_constant_per_instance = 3;        // was 3
+2025-03-31 19:30:28.105       options memory_MB_constant_per_sub      = 0;        // was 0
+2025-03-31 19:30:28.106       options memory_MB_popsize_coefficient   = 0.023445; // was 0.023445
+2025-03-31 19:30:28.106       options memory_adjustment_factor        = 1.34;
 ```
 
 Trim the date-time stamp off the beginning of the generated model code lines then paste them into model code, e.g. in `options_ompp.ompp`.
 After the probing run, be sure to comment out the line which activated resource use.
 
 After the probing run is done and the new code statements pasted,
-an extract from `ompp_options.ompp` might look like this:
+an extract from `ompp_options.ompp` would look like this:
 
 ```cpp
 //
@@ -157,12 +157,12 @@ an extract from `ompp_options.ompp` might look like this:
 //options resource_use = on; // collect and report resource use information at run-time.
 
 // The following memory prediction options statements
-//   for PASSAGES were generated on 2025-03-28 06:43:02.778
+//   for PASSAGES were generated on 2025-03-31 19:29:26.949
 //   using as popsize the parameter MicroDataSize = 101824
 options memory_popsize_parameter = MicroDataSize;
 options memory_MB_constant_per_instance = 3;        // was 3
 options memory_MB_constant_per_sub      = 0;        // was 0
-options memory_MB_popsize_coefficient   = 0.023445; // was 0.023872
+options memory_MB_popsize_coefficient   = 0.023445; // was 0.023445
 options memory_adjustment_factor        = 1.34;
 ```
 

@@ -61,6 +61,7 @@
 * [Event Trace](Event-Trace)
 * [Experienced Modgen Developer](experienced-modgen-developer)
 * [External Names](External-Names)
+* [Floating Point Exceptions](Floating-Point-Exceptions)
 * [Generated Model Documentation](Generated-Model-Documentation)
 * [Groups](Groups)
 * [Illustrative Model `Align1`](Illustrative-Model-Align1)

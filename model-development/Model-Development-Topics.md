@@ -18,6 +18,7 @@ This topic contains links to model development topics which have not yet been in
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Experienced Modgen Developer](experienced-modgen-developer): A potpourri for experienced Modgen developers transitioning to OpenM++
 * [External Names](external-names): How to specify the external names of dimensions, expressions, and enumerators
+* [Floating Point Exceptions](Floating-Point-Exceptions): How to activate hardware floating point exceptions to identify model bugs.
 * [Generated Model Documentation](Generated-Model-Documentation): The Symbol Reference component of model documentation
 * [Groups](Groups): Parameter, table, and attribute groups
 * [Illustrative Model `Align1`](Illustrative-Model-Align1): An experimental model which manipulates the event queue to align with external counts
