@@ -89,7 +89,7 @@ options fp_exceptions_warning = off; // If off, disable runtime floating point e
 
 [[back to topic contents]](#topic-contents)
 
-### Release model examples
+### Release mode examples
 
 [[back to topic contents]](#topic-contents)
 
