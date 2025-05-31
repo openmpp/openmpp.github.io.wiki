@@ -100,11 +100,23 @@ The call stack is visible in the lower pane.
 
 ### Release mode examples
 
+The same modified version of RiskPaths used in the
+[Debug mode example](#debug-mode-example)
+above was built in Release mode and run in several environments to illustrate what happens when the model faults due to the hardware division by zero exception.
+The model run log file and (sometimes) additional crash information provided by the run environment is shown for each.
+
+ Example  | OS | Environment | Notes
+----------|----|-------------|-----
+[Release mode example 1](#release-mode-example-1) | Windows | OpenM++ UI | Shows the exception return code after the final log entry.  The run status of the job in the UI is shown as `failed`.
+[Release mode example 2](#release-mode-example-2) | Windows | Command window | Does not indicate that the program crashed.
+[Release mode example 3](#release-mode-example-3) | Windows | Visual Studio | Shows the return code after the final log entry.
+[Release mode example 4](#release-mode-example-4) | Linux   | shell | Shows a human-readable version of the return code after the final log entry.
+
 [[back to topic contents]](#topic-contents)
 
+#### Release mode example 1
+Windows, OpenM++ UI:
 
-
-OpenM++ UI (Windows):
 ```
 2025-05-31 14:58:20.418[RiskPaths_extra.2025_05_31_14_58_20_325.console.log]
 2025-05-31 14:58:20.389 RiskPaths_extra
@@ -130,10 +142,12 @@ OpenM++ UI (Windows):
 2025-05-31 14:58:20.414 Welcome to the RiskPaths model!
 exit status 0xc000008e
 ```
-Run status in UI shows "failed".
 
-Windows command window
-CMD or PS (powershell):
+[[back to Release mode examples]](#release-mode-examples)  
+[[back to topic contents]](#topic-contents)
+
+#### Release mode example 2
+Windows, command window:
 
 ```
 C:\Development\X\ompp\models\RiskPaths_extra\ompp\bin>RiskPaths_extra
@@ -159,7 +173,12 @@ C:\Development\X\ompp\models\RiskPaths_extra\ompp\bin>RiskPaths_extra
 2025-05-30 22:13:22.722 Welcome to the RiskPaths model!
 ```
 
-Visual Studio (Windows):
+[[back to Release mode examples]](#release-mode-examples)  
+[[back to topic contents]](#topic-contents)
+
+#### Release mode example 3
+Windows, Visual Studio:
+
 ```
 2025-05-30 22:18:13.902 RiskPaths_extra
 2025-05-30 22:18:13.910 Model version  : 3.0.0.0
@@ -186,8 +205,11 @@ Visual Studio (Windows):
 Press any key to close this window . . .
 ```
 
-Linux (gcc):
-shell
+[[back to Release mode examples]](#release-mode-examples)  
+[[back to topic contents]](#topic-contents)
+
+#### Release mode example 4
+Linux, shell:
 
 ```
 $ ./RiskPaths_extra
@@ -213,3 +235,6 @@ $ ./RiskPaths_extra
 2025-05-30 22:10:54.039 Welcome to the RiskPaths model!
 Floating point exception
 ```
+
+[[back to Release mode examples]](#release-mode-examples)  
+[[back to topic contents]](#topic-contents)
