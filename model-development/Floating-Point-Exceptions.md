@@ -8,13 +8,14 @@ This topic describes how to activate hardware floating point exceptions to ident
 * [Non-numeric values in OpenM++](entity-tables#non-numeric-values-in-openm) 
 
 #### Topic contents
-* [Introduction and outline](#introduction-and-outline) 
+* [Introduction](#introduction) 
+* [Activation](#activation) 
 
-### Introduction and outline
+### Introduction
 
 The C++ standard treats the result of a floating-point operation which has no numeric result, like division by zero, using special
-[non-numeric floating-point values](entity-tables#non-numeric-floating-point-values):
- `+inf`, `-inf`, `NaN` (“not a number”).
+[non-numeric floating-point values](entity-tables#non-numeric-floating-point-values) such as
+ `+inf`, `-inf`, and `NaN` (“not a number”).
 OpenM++ follows the C++ standard,
 and
 [actively uses non-numeric values](entity-tables#non-numeric-values-in-openm)
@@ -22,10 +23,10 @@ in several contexts.
 
 C++ model code can also produce non-numeric values.
 Sometimes this is intended,
-for example to populate a cell of a derived table with a non-numeric value when the cell value is undefined by model design logic and create an empty cell with no numeric value.
+for example to populate a cell of a derived table with a non-numeric value when the cell value is undefined by the model design and so create an empty cell with no numeric value.
 Other times a non-numeric result is not intended, and C++ model code produces a non-numeric value due to a model logic error.
-The C++ standard does not consider that to be a runtime error, and execution flow will continue uninterrupted, using the non-numeric result.
-That can hide the model logic error, by eliminating obvious symptoms when the model is run, and in model outputs.
+The C++ standard does not consider that to be a runtime error, and execution flow will continue uninterrupted, using the non-numeric result of the operation.
+That can hide the model logic error, by eliminating obvious symptoms when the model is run and in model outputs.
 In an experiment with a large complex model, multiple model logic errors were hidden very effectively in exactly this way.
 
 Floating point hardware can be configured to deviate from normal C++ standard behaviour,
@@ -41,9 +42,49 @@ Atypically for OpenM++, `fp_exceptions=on` uses platform-specific and hardware-s
 As a result it is not supported in all environments.
 Generally, it is used to probe for model logic errors during model development and testing,
 and turned off for production versions of models.
-By default, `fp_exceptions=on` causes the model to write a warning message to the log, to make clear that hardware floating point exceptions are activated, and the model might crash as a result.
+By default, `fp_exceptions=on` causes the model to write a warning message to the log every time it is run, to make clear that hardware floating point exceptions are activated, and that the model might crash as a result.
 
 [[back to topic contents]](#topic-contents)
+
+### Activation
+
+`fp_exceptions=on` is implemented for Windows (msvc) and Linux (gcc).
+It is not currently implemented for clang (MacOS), on either of the two Mac hardware architectures.
+
+The `fp_exceptions` option if `off` by default.
+To activate floating point exceptions insert the following statement in model code, for example in the file `MODEL/code/ompp_options.ompp`.
+
+```cpp
+options fp_exceptions = on; // If on, raise runtime floating point exception on division by zero or overflow
+```
+
+When `fp_exceptions=on`, the model will emit a warning to the run log on every run.
+
+On Windows (msvc) and Linux (gcc), it writes the message
+
+```
+Warning : model will fault on division by zero with fp_exceptions = on
+```
+
+On MacOS (clang), it writes the message
+
+```
+Warning : option fp_exceptions not supported for clang (MacOS)
+```
+
+This warning message can be disabled by another option:
+
+```cpp
+options fp_exceptions_warning = off; // If off, disable runtime floating point exception warning
+```
+
+
+[[back to topic contents]](#topic-contents)
+
+
+
+
+
 
 ```
 Warning : model will fault on division by zero with fp_exceptions = on
