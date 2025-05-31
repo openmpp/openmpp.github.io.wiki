@@ -10,6 +10,8 @@ This topic describes how to activate hardware floating point exceptions to ident
 #### Topic contents
 * [Introduction](#introduction) 
 * [Activation](#activation) 
+* [Debug mode example](#debug-mode-example) 
+* [Release mode examples](release-mode-examples) 
 
 ### Introduction
 
@@ -48,7 +50,7 @@ By default, `fp_exceptions=on` causes the model to write a warning message to th
 
 ### Activation
 
-`fp_exceptions=on` is supported for Windows (msvc) and Linux (gcc).
+`fp_exceptions` is supported for Windows (msvc) and Linux (gcc).
 It is not currently supported for clang (MacOS).
 
 The `fp_exceptions` option is `off` by default.
@@ -81,18 +83,17 @@ options fp_exceptions_warning = off; // If off, disable runtime floating point e
 
 [[back to topic contents]](#topic-contents)
 
+### Debug mode example
+
+![Example debug session](./images/model_development/floating-point-exceptions_1_2025-05-30.png "Example debug session")
+
+[[back to topic contents]](#topic-contents)
+
+### Release model examples
+
+[[back to topic contents]](#topic-contents)
 
 
-
-
-
-```
-Warning : model will fault on division by zero with fp_exceptions = on
-```
-
-```
-C:\Development\X\ompp\models\RiskPaths_extra\ompp\bin\RiskPaths_extra.exe (process 64420) exited with code -1073741682 (0xc000008e).
-```
 
 OpenM++ UI (Windows):
 ```
@@ -122,7 +123,9 @@ exit status 0xc000008e
 ```
 Run status in UI shows "failed".
 
-Windows (cmd or ps):
+Windows command window
+CMD or PS (powershell):
+
 ```
 C:\Development\X\ompp\models\RiskPaths_extra\ompp\bin>RiskPaths_extra
 2025-05-30 22:13:22.677 RiskPaths_extra
@@ -170,13 +173,13 @@ Visual Studio (Windows):
 2025-05-30 22:18:13.942 member=0 Simulation progress=0% cases=0
 2025-05-30 22:18:13.944 Welcome to the RiskPaths model!
 
-C:\Development\X\ompp\models\RiskPaths_extra\ompp\bin\RiskPaths_extra.exe (process 26972) exited with code -1073741682 (0xc000008e).
+...\RiskPaths_extra.exe (process 26972) exited with code -1073741682 (0xc000008e).
 Press any key to close this window . . .
 ```
 
-
-
 Linux (gcc):
+shell
+
 ```
 $ ./RiskPaths_extra
 2025-05-30 22:10:53.941 RiskPaths_extra
@@ -201,9 +204,3 @@ $ ./RiskPaths_extra
 2025-05-30 22:10:54.039 Welcome to the RiskPaths model!
 Floating point exception
 ```
-
-
-
-
-![Example debug session](./images/model_development/floating-point-exceptions_1_2025-05-30.png "Example debug session")
-
