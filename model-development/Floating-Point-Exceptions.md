@@ -107,10 +107,10 @@ The model run log file and (sometimes) additional crash information provided by 
 
  Example  | OS | Environment | Notes
 ----------|----|-------------|-----
-[Example&nbsp;1](#release-mode-example-1) | Windows | OpenM++ UI | Shows the exception return code after the final log entry.  The run status of the job in the UI is shown as `failed`.
-[Example 2](#release-mode-example-2) | Windows | Command window | Does not indicate that the program crashed.
-[Example 3](#release-mode-example-3) | Windows | Visual Studio | Shows the return code after the final log entry.
-[Example 4](#release-mode-example-4) | Linux   | shell | Shows a human-readable version of the return code after the final log entry.
+[Example&nbsp;1](#release-mode-example-1) | Windows | OpenM++&nbsp;UI | Shows the exception return code after the final log entry.  The run status of the job in the UI is shown as `failed`.
+[Example&nbsp;2](#release-mode-example-2) | Windows | Command&nbsp;window | Does not indicate that the program crashed.
+[Example&nbsp;3](#release-mode-example-3) | Windows | Visual&nbsp;Studio | Shows the return code after the final log entry.
+[Example&nbsp;4](#release-mode-example-4) | Linux   | Command&nbsp;shell | Shows a human-readable version of the return code after the final log entry.
 
 [[back to topic contents]](#topic-contents)
 
@@ -209,7 +209,7 @@ Press any key to close this window . . .
 [[back to topic contents]](#topic-contents)
 
 #### Release mode example 4
-Linux, shell:
+Linux, command shell:
 
 ```
 $ ./RiskPaths_extra
