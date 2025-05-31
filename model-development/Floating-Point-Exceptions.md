@@ -105,7 +105,7 @@ Normal debugging functionality is available, e.g. examining variables by mouse h
 The same modified version of RiskPaths used in the
 [Debug mode example](#debug-mode-example)
 was built in Release mode and run in several environments to illustrate what happens when the model faults when the hardware division by zero exception is raised.
-The model run log file and (sometimes) additional crash information provided by the run environment is shown for each.
+The model run log file and (sometimes) additional crash information provided by the run environment is shown for each example.
 
  Example  | OS | Environment | Notes
 ----------|----|-------------|-----
