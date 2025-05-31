@@ -86,11 +86,13 @@ options fp_exceptions_warning = off; // If off, disable runtime floating point e
 ### Debug mode example
 
 This example uses a modified version of RiskPaths which deliberately divides by zero in a model event.
-Model code also activates floating point exceptions using `fp_exceptions`.  
+Model code also activates floating point exceptions using `fp_exceptions`.
+
 The model was built in Debug mode and then run inside Visual Studio using `Debug > Run` (`F5`).  
-Model execution halted when the division by zero occurred.  
-The screenshot below shows execution suspended at the line of model code responsible for the division by zero, with a pop-up box describing the exception.  Note that the pop-up has translated the Windows-specific hexadecimal exception code `0xC000008E` into a human readable version 'Floating point division by zero". The "parameters" in the pop-up contain no obviously useful information.  
-The call stack is visible in the pane immediately below. 
+Model execution halted when the division by zero occurred, prdoucing the screenshot below.
+
+The screenshot shows execution suspended at the line of model code responsible for the division by zero, with a pop-up box describing the exception.  Note that the pop-up has translated the Windows-specific hexadecimal exception code `0xC000008E` into the human-readable `Floating point division by zero`. The "parameters" in the pop-up contain no obviously useful information.  
+The call stack is visible in the lower pane.
 
 ![Example debug session](./images/model_development/floating-point-exceptions_1_2025-05-30.png "Example debug session")
 
