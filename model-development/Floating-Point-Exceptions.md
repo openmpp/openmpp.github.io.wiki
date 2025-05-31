@@ -91,7 +91,7 @@ Model code activates floating point exceptions using `fp_exceptions`.
 The model was built in Debug mode and then run inside Visual Studio using `Debug > Run` (`F5`).  
 Model execution halted when the division by zero occurred, producing the screenshot below.
 
-The screenshot shows execution suspended at the line of model code responsible for the division by zero, with a pop-up box describing the exception.  The pop-up has translated the Windows-specific hexadecimal exception code `0xC000008E` into the human-readable `Floating point division by zero`. The "parameters" in the pop-up contain no obviously useful information.
+The screenshot shows execution suspended at the line of model code responsible for the division by zero, with a pop-up `Exception unhandled` which describes the exception.  The pop-up has translated the Windows-specific hexadecimal exception code `0xC000008E` into the human-readable `Floating point division by zero`. The "parameters" in the pop-up contain no obviously useful information.
 The call stack is visible in the lower pane.
 
 ![Example debug session](./images/model_development/floating-point-exceptions_1_2025-05-30.png "Example debug session")
