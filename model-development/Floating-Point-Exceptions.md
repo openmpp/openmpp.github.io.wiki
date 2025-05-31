@@ -93,7 +93,8 @@ Model execution halted when the division by zero occurred, producing the screens
 
 The screenshot shows execution suspended at the line of model code responsible for the division by zero, with a pop-up `Exception unhandled` which describes the exception.  The pop-up has translated the Windows-specific hexadecimal exception code `0xC000008E` into the human-readable `Floating point division by zero`. The "parameters" in the pop-up contain no obviously useful information.
 The call stack is visible in the lower pane.
-Normal debugging functionality is available - examining variables by mouse hover or using the Watch window, setting code execution to a previous line and stepping through lines before the fault, setting breakpoints, etc.
+
+Normal debugging functionality is available, e.g. examining variables by mouse hover or using the Watch windows, setting code execution to a previous line and stepping execution line-by-line before the fault, setting and hitting breakpoints, etc.
 
 ![Example debug session](./images/model_development/floating-point-exceptions_1_2025-05-30.png "Example debug session")
 
