@@ -1,18 +1,38 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Floating Point Exceptions**
 
-This topic is under construction, just a stub.
-
-How to activate hardware floating point exceptions to identify model bugs.
+This topic describes how to activate hardware floating point exceptions to identify model bugs using the `fp_exceptions` option.
 
 #### Related topics
 * [Model Code](model-code)
+* [Non-numeric floating point values](entity-tables#non-numeric-floating-point-values) 
+* [Non-numeric values in OpenM++](entity-tables#non-numeric-values-in-openm) 
 
 #### Topic contents
 * [Introduction and outline](#introduction-and-outline) 
 
 ### Introduction and outline
 
-Content to follow.
+The C++ standard handles floating-point operations which lead to infinite or undefined results by using special
+[non-numeric floating-point values](entity-tables#non-numeric-floating-point-values):
+ `+inf`, `-inf`, `NaN` (“not a number”).
+OpenM++ follows the C++ standard,
+and
+[actively uses non-numeric values]entity-tables#(non-numeric-values-in-openm)
+in several contexts.
+
+C++ model code also has the potential to produce non-numeric values.
+Sometimes this is intended,
+for example to populate a cell of a derived table with a non-numeric value when the cell value is undefined by model logic, i.e. an empty cell with no value.
+Other times it is not intentional, and C++ model code produces a non-numeric value due to a model logic error.
+The C++ standard does not consider that to be a runtime error, and execution flow will continue uninterrupted, with a non-numeric value.
+That has the effect of hiding the model bug.
+In an experiment with a large complex model, multiple model logic errors were hidden in exactly this way.
+
+Floating point hardware can be configured to not follow normal C++ standard behaviour,
+and instead treat a mathematical operation which produces a non-numeric value as a runtime error by "raising a floating point exception".
+A floating point exception is normally a fatal condition which causes the running program to immediately crash (aka "fault").
+If the program is running in Debug mode in an IDE like Visual Studio, floating point exceptions can be "trapped" and execution halted without the program exit, preserving the complete state of execution when the excpetion was raised.
+That can reveal the exact model code location responsible for the floating point exception, revealing the underlying logic error in model code.
 
 [[back to topic contents]](#topic-contents)
 
