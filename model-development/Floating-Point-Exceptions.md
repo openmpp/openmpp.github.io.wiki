@@ -38,27 +38,27 @@ That reveals the exact model code location responsible for the invalid mathemati
 The `fp_exceptions` option deliberately activates floating point hardware exceptions to reveal hidden model logic errors.
 It should be used with caution, because it breaks standard C++ behaviour and deliberately causes your model to crash at runtime when a floating point exception is raised.
 
-Atypically for OpenM++, `fp_exceptions=on` uses platform-specific and hardware-specific code.
+Atypically for OpenM++, `fp_exceptions = on` uses platform-specific and hardware-specific code.
 As a result it is not supported in all environments.
 Generally, it is used to probe for model logic errors during model development and testing,
 and turned off for production versions of models.
-By default, `fp_exceptions=on` causes the model to write a warning message to the log every time it is run, to make clear that hardware floating point exceptions are activated, and that the model might crash as a result.
+By default, `fp_exceptions=on` causes the model to write a warning message to the log every time it is run, to make clear that hardware floating point exceptions are activated and that the model might crash as a result.
 
 [[back to topic contents]](#topic-contents)
 
 ### Activation
 
-`fp_exceptions=on` is implemented for Windows (msvc) and Linux (gcc).
-It is not currently implemented for clang (MacOS), on either of the two Mac hardware architectures.
+`fp_exceptions=on` is supported for Windows (msvc) and Linux (gcc).
+It is not currently supported for clang (MacOS).
 
-The `fp_exceptions` option if `off` by default.
+The `fp_exceptions` option is `off` by default.
 To activate floating point exceptions insert the following statement in model code, for example in the file `MODEL/code/ompp_options.ompp`.
 
 ```cpp
 options fp_exceptions = on; // If on, raise runtime floating point exception on division by zero or overflow
 ```
 
-When `fp_exceptions=on`, the model will emit a warning to the run log on every run.
+When `fp_exceptions = on`, the model will emit a warning to the run log on every run.
 
 On Windows (msvc) and Linux (gcc), it writes the message
 
@@ -72,12 +72,12 @@ On MacOS (clang), it writes the message
 Warning : option fp_exceptions not supported for clang (MacOS)
 ```
 
-This warning message can be disabled by another option:
+These runtime warning messages can be disabled using the `fp_exceptions_warning` option,
+whose default value is `on`:
 
 ```cpp
 options fp_exceptions_warning = off; // If off, disable runtime floating point exception warning
 ```
-
 
 [[back to topic contents]](#topic-contents)
 
