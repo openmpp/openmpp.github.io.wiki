@@ -15,3 +15,14 @@ How to activate hardware floating point exceptions to identify model bugs.
 Content to follow.
 
 [[back to topic contents]](#topic-contents)
+
+```
+Warning : model will fault on division by zero with fp_exceptions = on
+```
+
+```
+C:\Development\X\ompp\models\RiskPaths_extra\ompp\bin\RiskPaths_extra.exe (process 64420) exited with code -1073741682 (0xc000008e).
+```
+
+![Example debug session](./images/model_development/floating-point-exceptions-2025-05-30.png "Example debug session")
+
