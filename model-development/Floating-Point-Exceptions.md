@@ -109,8 +109,8 @@ The model run log file and (sometimes) additional crash information provided by 
 ----------|----|-------------|-----
 [Example&nbsp;1](#release-mode-example-1) | Windows | OpenM++&nbsp;UI | Shows the exception return code after the final log entry.  The run status of the job in the UI is shown as `failed`. The job status can be retrieved by scripts using `oms`.
 [Example&nbsp;2](#release-mode-example-2) | Windows | Command&nbsp;window | No indication that the program crashed.  Return status is retrievable by scripts.
-[Example&nbsp;3](#release-mode-example-3) | Windows | Visual&nbsp;Studio | Shows the return code in the execution command windows after the final log entry.
-[Example&nbsp;4](#release-mode-example-4) | Linux   | Command&nbsp;shell | Shows a human-readable version of the return code after the final log entry. Return status is retrievable by scripts.
+[Example&nbsp;3](#release-mode-example-3) | Windows | Visual&nbsp;Studio | Shows the return code in the execution command window after the final log entry.
+[Example&nbsp;4](#release-mode-example-4) | Linux   | Command&nbsp;shell | Shows a human-readable version of the return status after the final log entry. Return status is retrievable by scripts.
 
 [[back to topic contents]](#topic-contents)
 
