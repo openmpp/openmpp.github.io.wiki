@@ -22,25 +22,26 @@ in several contexts.
 
 C++ model code can also produce non-numeric values.
 Sometimes this is intended,
-for example to populate a cell of a derived table with a non-numeric value when the cell value is undefined by model design logic to create an empty cell with no numeric value.
+for example to populate a cell of a derived table with a non-numeric value when the cell value is undefined by model design logic and create an empty cell with no numeric value.
 Other times a non-numeric result is not intended, and C++ model code produces a non-numeric value due to a model logic error.
 The C++ standard does not consider that to be a runtime error, and execution flow will continue uninterrupted, using the non-numeric result.
-That can have the effect of hiding the model logic error.
+That can hide the model logic error, by eliminating obvious symptoms when the model is run, and in model outputs.
 In an experiment with a large complex model, multiple model logic errors were hidden very effectively in exactly this way.
 
 Floating point hardware can be configured to deviate from normal C++ standard behaviour,
 and instead treat a mathematical operation which produces a non-numeric value as a runtime error by "raising a floating point exception".
 A floating point exception is normally a fatal condition which causes the running program to immediately crash (aka "fault").
 If the program is running in Debug mode in an IDE like Visual Studio, floating point exceptions can instead be "trapped" and execution halted without program exit, which preserves the complete state of execution (function calls, values of variables) when the floating point exception was raised.
-That reveals the exact model code location responsible for the invalid mathematical operation, as well as the values relevant variables, and function calls, to understand the underlying previously hidden logic error in model code.
+That reveals the exact model code location responsible for the invalid mathematical operation, as well as the values of relevant variables and function calls, to help understand the underlying logic error in model code.
 
-The `fp_exceptions` option deliberately activates floating point exceptions to reveal hidden model logic errors.
-It should be used with caution, because it breaks standard C++ behaviour, and deliberately causes your model to crash at runtime when a floating point excpetion is raised.
+The `fp_exceptions` option deliberately activates floating point hardware exceptions to reveal hidden model logic errors.
+It should be used with caution, because it breaks standard C++ behaviour and deliberately causes your model to crash at runtime when a floating point exception is raised.
 
 Atypically for OpenM++, `fp_exceptions=on` uses platform-specific and hardware-specific code.
-As a result it is not supported on all environments.
+As a result it is not supported in all environments.
 Generally, it is used to probe for model logic errors during model development and testing,
 and turned off for production versions of models.
+By default, `fp_exceptions=on` causes the model to write a warning message to the log, to make clear that hardware floating point exceptions are activated, and the model might crash as a result.
 
 [[back to topic contents]](#topic-contents)
 
