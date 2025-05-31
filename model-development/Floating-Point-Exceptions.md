@@ -10,6 +10,7 @@ This topic describes how to activate hardware floating point exceptions to ident
 #### Topic contents
 * [Introduction](#introduction) 
 * [Activation](#activation) 
+* [Use](#use) 
 * [Debug mode example](#debug-mode-example) 
 * [Release mode examples](#release-mode-examples) 
 
@@ -80,6 +81,12 @@ whose default value is `on`:
 ```cpp
 options fp_exceptions_warning = off; // If off, disable runtime floating point exception warning
 ```
+
+[[back to topic contents]](#topic-contents)
+
+### Use
+
+Content to follow.
 
 [[back to topic contents]](#topic-contents)
 
