@@ -94,6 +94,33 @@ Warning : model will fault on division by zero with fp_exceptions = on
 C:\Development\X\ompp\models\RiskPaths_extra\ompp\bin\RiskPaths_extra.exe (process 64420) exited with code -1073741682 (0xc000008e).
 ```
 
+OpenM++ UI (Windows):
+```
+2025-05-31 14:58:20.418[RiskPaths_extra.2025_05_31_14_58_20_325.console.log]
+2025-05-31 14:58:20.389 RiskPaths_extra
+2025-05-31 14:58:20.396 Model version  : 3.0.0.0
+2025-05-31 14:58:20.396 Model created  : 2025-05-31 09:21:45.966
+2025-05-31 14:58:20.396 Model digest   : 652f1e74e727a20fc803ce928a75b3bc
+2025-05-31 14:58:20.396 OpenM++ version: Development version (build from source code)
+2025-05-31 14:58:20.396 OpenM++ build  : Windows 64 bit Release 
+2025-05-31 14:58:20.396 OM_ROOT=C:/Development/X/ompp
+2025-05-31 14:58:20.396 OM_RiskPaths_extra=C:\Development\X\ompp\models\RiskPaths_extra
+2025-05-31 14:58:20.396 Model build    : Windows 64 bit Release 
+2025-05-31 14:58:20.396 Prepare fixed and missing parameters
+2025-05-31 14:58:20.396 Run: 2025_05_31_14_58_20_325
+2025-05-31 14:58:20.412 Run: 103 RiskPaths_extra_Default_2025_05_31_14_58_09_483
+2025-05-31 14:58:20.412 Warning : model can expose microdata at run-time with output_microdata = on
+2025-05-31 14:58:20.412 Warning : model will fault on division by zero with fp_exceptions = on
+2025-05-31 14:58:20.412 Get scenario parameters for process
+2025-05-31 14:58:20.414 member=0 Bind scenario parameters
+2025-05-31 14:58:20.414 member=0 Predicted memory required = 0 MB per parallel sub and 0 MB per instance
+2025-05-31 14:58:20.414 member=0 Compute derived parameters
+2025-05-31 14:58:20.414 member=0 Prepare for simulation
+2025-05-31 14:58:20.414 member=0 Simulation progress=0% cases=0
+2025-05-31 14:58:20.414 Welcome to the RiskPaths model!
+exit status 0xc000008e
+```
+Run status in UI shows "failed".
 
 Windows (cmd or ps):
 ```
@@ -120,7 +147,7 @@ C:\Development\X\ompp\models\RiskPaths_extra\ompp\bin>RiskPaths_extra
 2025-05-30 22:13:22.722 Welcome to the RiskPaths model!
 ```
 
-Visual Studio:
+Visual Studio (Windows):
 ```
 2025-05-30 22:18:13.902 RiskPaths_extra
 2025-05-30 22:18:13.910 Model version  : 3.0.0.0
