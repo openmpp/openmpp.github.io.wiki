@@ -98,7 +98,7 @@ The option has little to no computational overhead and will pro-actively identif
 If an exception is thrown in Release mode, consider executing the run in Debug mode from the IDE (in Visual Studio `Debug > Run (F5)`) to localize and understand the cause in model code.  Configure the IDE to launch the model with an appropriate command arguments to reproduce the original run.
 If model code is modified iteratively in minimal 'atomic' changes during model development, there may be few lines of model code to examine since the previous iteration, and a logical examination of the incremental code may suffice to identify the cause.
 
-If a floating point exception is thrown in a Release version of a model and it is not computationally feasible to do the same run in Debug mode, and 
+If a floating point exception is thrown in a Release version of a model and it is not computationally feasible to do the same run in Debug mode, and
 
 
 
