@@ -21,7 +21,7 @@ This topic contains links to model development topics.  The list is organized al
 * [Floating Point Exceptions](Floating-Point-Exceptions): How to activate hardware floating point exceptions to identify model bugs
 * [Generated Model Documentation](Generated-Model-Documentation): The Symbol Reference component of model documentation
 * [Groups](Groups): Parameter, table, and attribute groups
-* [Highlight](Highlight-hook-to-self-scheduling-or-trigger-attribute): hook to self-scheduling or trigger attribute
+* [Highlight](Highlight---hook-to-self-scheduling-or-trigger-attribute): hook to self-scheduling or trigger attribute
 * [Illustrative Model `Align1`](Illustrative-Model-Align1): An experimental model which manipulates the event queue to align with external counts
 * [Lifecycle Attributes](Lifecycle-Attributes): Built-in entity attributes to probe events
 * [Local Random Streams](Local-Random-Streams): Random number generator streams for individual entities
