@@ -93,19 +93,24 @@ options fp_exceptions_warning = off; // If off, disable runtime floating point e
 
 If the model deliberately divides by zero in a few places, consider instead protecting those intentional uses by defensive code which tests the denominator explicitly, so that you can use `fp_exceptions` to identify unintentional uses elsewhere in model code.  Turning `fp_exceptions` on and running in Debug mode is a straightforward way to find such intentional uses.
 
-For models which do not deliberately divide by zero, consider leaving `fp_exceptions` on in `MODEL/ompp_options.ompp` for routine model development.
-The option has little to no computational overhead and will proactively identify model logic issues as they arise, in both Debug mode and in Release mode.
+A floating point division by zero exception is thrown only if a non-zero number is divided by zero.
+Zero divided by zero does not throw an exception. It silently returns `NaN` and execution continues.
 
-If an exception is thrown in Release mode, consider executing the run in Debug mode from the IDE (in Visual Studio `Debug > Run (F5)`) to localize and understand the cause in model code.  Configure the IDE to launch the model with command arguments to reproduce the Release run which faulted.
+For models which do not deliberately divide by zero, consider leaving `fp_exceptions` on in `MODEL/ompp_options.ompp` for routine model development.
+The option has little to no computational overhead and will proactively identify model logic issues as they arise during development, in both Debug mode and in Release mode.
+
+If an exception is thrown in Release mode, consider executing the same run in Debug mode from the IDE (in Visual Studio `Debug > Run (F5)`) to localize and understand the cause in model code.  Configure the IDE to launch the model with command arguments which reproduce the Release run which faulted.
 
 If model code is modified iteratively in minimal 'atomic' changes during model development (recommended), there may be few lines of model code modified since the previous iteration, and a logical examination of the incremental code changes may suffice to identify the cause (use git or visual indications in the IDE of modified code).
 
-If a floating point exception is thrown in a Release version of a model and it is computationally infeasible to reproduce the same run in the IDE in Debug mode, and if an examination of model code changes is unfruitful, identifying the code responsible for the fault is more difficult.  Here are some notes and suggestions:
+If a floating point exception is thrown in a Release version of a model and it is computationally infeasible to reproduce the same run in the IDE in Debug mode, and if an examination of model code changes proves unfruitful, identifying the code responsible for the fault is more difficult.  Here are some notes and suggestions for that situation:
 
-* A crash causes the program to exit immediately.  That can truncate output files.  Low level code buffers output for efficiency, which can mean that the final lines of an output file may be missing.  OpenM++ takes special measures to help assure that the no lines are missing from the model run log.
-* asdf
+* A crash causes the program to exit immediately.  That can truncate output files.  Internally, output files are normally buffered for efficiency.  That can mean that the final lines of an output file (such as a microdata `.csv` outut file) may be missing.  OpenM++ takes special measures to help assure that no lines are missing from the model run log if the model crashes.  Consider inserting log output statements in suspected mode code, or direct output to the console using `cout`, iterating progressively to isolate the responsible code by a binary search of model code.
+* Consider reverting model code changes progressively until a reversion is found which does not crash.  The model code responsible for the crash is probably somewhere in the revision after that one.  Next, progressively revert portions of that revision until the exception no longer occurs.  The responsible model is likely there.
+* Include functionality parameter switches in the model, even if they don't make substantive sense.  Turning them off progressively might help determine the faulty code.
+* If the run is too large to produce the anomaly in Debug mode, consider performing multiple smaller runs with different random seeds to produce sufficient variation to trigger the fault in one of them. Then, repeat that smaller run in Debug mode in the IDE to determine the precise location.  For example, if the fault occurs in time-based model with a population of 1M, construct (perhaps with a helper script) 20 runs each with a population of 50K and different random seeds.  Run those 50 in Release mode for speed, and look for one which faults.
 
-
+This situation is best avoided if possible.  Iterative model development with minimal 'atomic' code changes, and testing at each iteration using a small test model run can be effective.  The `test_models` utility was designed to facilitate such iterative development and testing.  Each iteration of model development, perhaps only 10-20 lines of added or modified code, can be built, run, and compared against the previous iteration, by issuing a one-line command. 
 
 
 
