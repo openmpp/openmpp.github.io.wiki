@@ -8,7 +8,7 @@ This topic describes how to activate hardware floating point exceptions to ident
 * [Non-numeric values in OpenM++](entity-tables#non-numeric-values-in-openm) 
 
 #### Topic contents
-* [Introduction](#introduction) Non-numeric values, exceptions, motivation
+* [Introduction](#introduction) Non-numeric values, exceptions, purpose, limitations
 * [Activation](#activation) Syntax
 * [Use](#use) Approaches to identifying model logic errors using floating point exceptions
 * [Debug mode example](#debug-mode-example) Illustration with screenshot of trapped exception
@@ -45,11 +45,11 @@ The `fp_exceptions` option deliberately activates floating point hardware except
 It should be used with caution, because it breaks standard C++ behaviour and deliberately causes your model to crash at runtime when a floating point exception is raised.
 It is intended to help model developers identify model logic errors during model development and testing.
 So, by default, `fp_exceptions = on` causes the model to write a warning message to the run log every time the model is run, to make clear that hardware floating point exceptions are activated and that the model might crash as a result.
-This warning message is configurable and van be disabled.
+This warning message is configurable and can be disabled.
 
-OpenM++ is cross-platform, so deliberately avoids adding platform-specific and hardware-specific functionality.
+OpenM++ is cross-platform, so it deliberately avoids adding platform-specific and hardware-specific functionality.
 The `fp_exceptions` option is an exception to this principle because of its utility to identify model logic errors.
-Necessarily, the internal implementation of `fp_exceptions` requires platform-specific and hardware-specific code, and is not supported in all environments.
+Of necessity, the internal implementation of `fp_exceptions` differs by platform and hardware, and it is not supported in all environments, in particular MacOS.
 
 [[back to topic contents]](#topic-contents)
 
