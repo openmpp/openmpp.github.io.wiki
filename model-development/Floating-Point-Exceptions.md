@@ -10,9 +10,9 @@ This topic describes how to activate hardware floating point exceptions to ident
 #### Topic contents
 * [Introduction](#introduction) Non-numeric values, exceptions, motivation
 * [Activation](#activation) Syntax
-* [Use](#use) Approaches to identifying model logic errors by enabling floating point exceptions
+* [Use](#use) Approaches to identifying model logic errors using floating point exceptions
 * [Debug mode example](#debug-mode-example) Illustration with screenshot of trapped exception
-* [Release mode examples](#release-mode-examples) Sample outputs without exception trapping
+* [Release mode examples](#release-mode-examples) Model logs with no exception trapping
 
 ### Introduction
 
