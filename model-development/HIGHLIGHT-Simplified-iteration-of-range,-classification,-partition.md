@@ -4,7 +4,7 @@ OpenM++ implements enhancements which can simplify model code which iterates ran
 
 The enhancement is not Modgen-compatible, so was of limited interest at the time.  But it’s of greater interest now, with Modgen in the rear-view mirror.
 
-It is not currently documented in the wiki but should be, in a dedicated topic on enumerations (ranges, classifications, partitions).  There was no wiki back then, and documentation of ompp-exclusive features was typically communicated via email.
+This is described in the subtopic [Iterating enumerations](Enumerations#iterating-enumerations).
 
 Here’s a sketch and some examples:
 
