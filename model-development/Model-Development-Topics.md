@@ -1,9 +1,9 @@
 [Home](home) > **Model Development Topics**
 
-This topic contains links to model development topics, in two lists
+This topic contains links to model development topics, in two lists:
 [Highlight Topics](Highlight-Topics)
 followed by
-[Reference Topics](Reference Topics).
+[Reference Topics](Reference-Topics).
 The lists are organized alphabetically.
 
 ### Highlight topics
