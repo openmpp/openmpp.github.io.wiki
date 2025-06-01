@@ -8,11 +8,11 @@ This topic describes how to activate hardware floating point exceptions to ident
 * [Non-numeric values in OpenM++](entity-tables#non-numeric-values-in-openm) 
 
 #### Topic contents
-* [Introduction](#introduction) 
-* [Activation](#activation) 
-* [Use](#use) 
-* [Debug mode example](#debug-mode-example) 
-* [Release mode examples](#release-mode-examples) 
+* [Introduction](#introduction) Non-numeric values, exceptions, motivation
+* [Activation](#activation) Syntax
+* [Use](#use) Approaches to identifying model logic errors by enabling floating point exceptions
+* [Debug mode example](#debug-mode-example) Illustration with screenshot of trapped exception
+* [Release mode examples](#release-mode-examples) Sample outputs without exception trapping
 
 ### Introduction
 
