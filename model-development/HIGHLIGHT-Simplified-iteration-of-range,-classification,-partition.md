@@ -4,8 +4,7 @@ OpenM++ implements enhancements which can simplify model code which iterates ran
 
 The enhancement is not Modgen-compatible, so was of limited interest at the time.  But it’s of greater interest now, with Modgen in the rear-view mirror.
 
-This is described in the subtopic [Iterating enumerations](Enumerations#iterating-enumerations).
-
+The wiki reference subtopic is [Iterating enumerations](Enumerations#iterating-enumerations).
 Here’s a sketch and some examples:
 
 In OpenM++, any range, classification, or partition has a special member function `indices()`, which is designed to be used in a C++ “range-based for” statement.  Here’s an example from GMM, where `RISK_FACTOR` is a classification:
