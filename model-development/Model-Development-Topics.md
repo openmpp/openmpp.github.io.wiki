@@ -1,8 +1,8 @@
 [Home](home) > **Model Development Topics**
 
-This topic contains links to model development topics, in two lists:  
-[Highlight Topics](Highlight-Topics) in reverse chronological order, and  
-[Reference Topics](Reference-Topics) in lexicographic order.
+This topic contains links to all model development topics, in two lists:  
+[Highlight Topics](#Highlight-Topics) in reverse chronological order, and  
+[Reference Topics](#Reference-Topics) in lexicographic order.
 
 ### Highlight topics
 
