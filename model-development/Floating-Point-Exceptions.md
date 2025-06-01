@@ -37,15 +37,19 @@ and instead treat a mathematical operation which produces a non-numeric value as
 A floating point exception is normally a fatal condition which causes the running program to immediately crash (aka "fault").
 If the program is running in Debug mode in an IDE like Visual Studio, floating point exceptions can instead be "trapped" and execution halted without program exit, which preserves the complete state of execution (function calls, values of variables) when the floating point exception was raised.
 That reveals the exact model code location responsible for the invalid mathematical operation, as well as the values of relevant variables and function calls, to help understand the underlying logic error in model code.
+See
+[Debug mode example](#debug-mode-example)
+for an example.
 
 The `fp_exceptions` option deliberately activates floating point hardware exceptions to reveal hidden model logic errors.
 It should be used with caution, because it breaks standard C++ behaviour and deliberately causes your model to crash at runtime when a floating point exception is raised.
+It is intended to help model developers identify model logic errors during model development and testing.
+So, by default, `fp_exceptions = on` causes the model to write a warning message to the run log every time the model is run, to make clear that hardware floating point exceptions are activated and that the model might crash as a result.
+This warning message is configurable and van be disabled.
 
-Atypically for OpenM++, `fp_exceptions = on` uses platform-specific and hardware-specific code.
-As a result it is not supported in all environments.
-Generally, it is used to probe for model logic errors during model development and testing,
-and turned off for production versions of models.
-By default, `fp_exceptions=on` causes the model to write a warning message to the log every time it is run, to make clear that hardware floating point exceptions are activated and that the model might crash as a result.
+OpenM++ is cross-platform, so deliberately avoids adding platform-specific and hardware-specific functionality.
+The `fp_exceptions` option is an exception to this principle because of its utility to identify model logic errors.
+Necessarily, the internal implementation of `fp_exceptions` requires platform-specific and hardware-specific code, and is not supported in all environments.
 
 [[back to topic contents]](#topic-contents)
 
