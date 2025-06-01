@@ -8,6 +8,7 @@ This topic contains links to all model development topics, in two lists:
 
 * [Highlight](HIGHLIGHT-hook-to-self-scheduling-or-trigger-attribute): hook to self-scheduling or trigger attribute
 * [Highlight](HIGHLIGHT-The-End-of-Start): The End of Start
+* [Highlight](HIGHLIGHT-Enumeration-index-validity-and-the-index_errors-option): Enumeration index validity and the index_errors option
 
 ### Reference Topics
 
