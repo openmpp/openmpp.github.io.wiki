@@ -91,7 +91,18 @@ options fp_exceptions_warning = off; // If off, disable runtime floating point e
 
 ### Use
 
-Content to follow.
+If the model deliberately divides by zero in a few places, consider protecting those intentional uses instead by testing explicitly for the condition, so that you can use `fp_exceptions` to identify unintentional uses elsewhere in model code.  Turning `fp_exceptions` on and running in Debug mode will find such uses.
+
+For models which do not deliberately divide by zero, consider leaving `fp_exceptions` on in `MODEL/ompp_options.ompp` for routine model development.
+The option has little to no computational overhead and will pro-actively identify model logic issues as they arise, in both Debug mode and in Release mode.
+If an exception is thrown in Release mode, consider executing the run in Debug mode from the IDE (in Visual Studio `Debug > Run (F5)`) to localize and understand the cause in model code.  Configure the IDE to launch the model with an appropriate command arguments to reproduce the original run.
+If model code is modified iteratively in minimal 'atomic' changes during model development, there may be few lines of model code to examine since the previous iteration, and a logical examination of the incremental code may suffice to identify the cause.
+
+If a floating point exception is thrown in a Release version of a model and it is not computationally feasible to do the same run in Debug mode, and 
+
+
+
+
 
 [[back to topic contents]](#topic-contents)
 
