@@ -69,7 +69,7 @@ To find translated message model does lookup in:
 * `path/to/model.exe/modelName.message.ini`
 * `path/to/model.exe/common.message.ini`
 * `$OM_ROOT/common.message.ini`
-* `$OM_ROOT/etc/common.message.ini`
+* `$OM_ROOT/models/common.message.ini`
 * database table `model_word`
 * database table `lang_word`
 
