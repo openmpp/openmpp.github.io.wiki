@@ -1,6 +1,6 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Highlight Topic**
 
-OpenM++ implements enhancements which can simplify model code which iterates ranges, classifications, or partitions.  As the title of this post suggests, this was implemented some time ago, when ranges, classifications, and partitions were originally implemented in OpenM++ circa 2015.
+OpenM++ implements enhancements which can simplify model code which iterates ranges, classifications, or partitions. This was implemented some time ago, when ranges, classifications, and partitions were originally implemented in OpenM++ circa 2015.
 
 The enhancement is not Modgen-compatible, so was of limited interest at the time.  But it’s of greater interest now, with Modgen in the rear-view mirror.
 
@@ -17,7 +17,7 @@ for (auto j : RISK_FACTOR::indices()) {
     }
 }
 ```
-The `auto` keyword is not required, one could use `int` (or `size_t` for the illuminati).  I tend to use `auto` wherever it works, for code simplicity and generality.  `auto` is a message from the coder to the C++ compiler which says: “You know what I mean, figure it out yourself”.
+The `auto` keyword is not required, one could use `int` (or `size_t` for the illuminati).  It can make sense to use `auto` wherever it works, for code simplicity and generality.  `auto` is a message from the coder to the C++ compiler which says: “You know what I mean, figure it out yourself”.
 
 Here’s another example, where `ONCOGENESIS_AGE_GROUP` is a partition, and `ONCOGENESIS_LAG` is a range:
 
@@ -37,7 +37,7 @@ for (auto year : YEAR::values()) {
     }
 }
 ```
-A possible enhancement might be a member function for ranges which iterates indices and values as a `std::pair`, allowing one to access either inside the same range-based for, something like:
+A possible OpenM++ enhancement might be a member function for ranges which iterates indices and values as a `std::pair`, allowing one to access either inside the same range-based for, something like:
 ```cpp
 for (auto pr : YEAR::indices_values()) {
     auto j = pr.first();

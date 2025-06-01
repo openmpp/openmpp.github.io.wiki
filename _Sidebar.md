@@ -45,6 +45,12 @@
 
 #### Model Development Topics
 
+* [Highlight](HIGHLIGHT-hook-to-self-scheduling-or-trigger-attribute): hook to self-scheduling or trigger attribute
+* [Highlight](HIGHLIGHT-The-End-of-Start): The End of Start
+* [Highlight](HIGHLIGHT-Enumeration-index-validity-and-the-index_errors-option): Enumeration index validity and the `index_errors` option
+* [Highlight](HIGHLIGHT-Simplified-iteration-of-range,-classification,-partition): Simplified iteration of range, classification, partition
+* [Highlight](HIGHLIGHT-Parameter,-table,-and-attribute-groups-can-be-populated-by-module-declarations): Parameter, table, and attribute groups can be populated by module declarations
+
 * [All options](All-options)
 * [Authored Model Documentation](authored-model-documentation)
 * [Built-in Attributes](built-in-attributes)
