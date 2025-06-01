@@ -1,6 +1,17 @@
 [Home](home) > **Model Development Topics**
 
-This topic contains links to model development topics which have not yet been incorporated into a comprehensive hierarchy of documentation.  The list is organized alphabetically.
+This topic contains links to all model development topics, in two lists:  
+[Highlight Topics](#Highlight-Topics) in reverse chronological order, and  
+[Reference Topics](#Reference-Topics) in lexicographic order.
+
+### Highlight topics
+
+* [Highlight](HIGHLIGHT-hook-to-self-scheduling-or-trigger-attribute): hook to self-scheduling or trigger attribute
+* [Highlight](HIGHLIGHT-The-End-of-Start): The End of Start
+* [Highlight](HIGHLIGHT-Enumeration-index-validity-and-the-index_errors-option): Enumeration index validity and the `index_errors` option
+* [Highlight](HIGHLIGHT-Simplified-iteration-of-range,-classification,-partition): Simplified iteration of range, classification, partition
+* [Highlight](HIGHLIGHT-Parameter,-table,-and-attribute-groups-can-be-populated-by-module-declarations): Parameter, table, and attribute groups can be populated by module declarations
+### Reference Topics
 
 * [All options](All-options): List of all `options` statements
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
@@ -18,6 +29,7 @@ This topic contains links to model development topics which have not yet been in
 * [Event Trace](Event-Trace): Probe a model run at the micro level
 * [Experienced Modgen Developer](experienced-modgen-developer): A potpourri for experienced Modgen developers transitioning to OpenM++
 * [External Names](external-names): How to specify the external names of dimensions, expressions, and enumerators
+* [Floating Point Exceptions](Floating-Point-Exceptions): How to activate hardware floating point exceptions to identify model bugs
 * [Generated Model Documentation](Generated-Model-Documentation): The Symbol Reference component of model documentation
 * [Groups](Groups): Parameter, table, and attribute groups
 * [Illustrative Model `Align1`](Illustrative-Model-Align1): An experimental model which manipulates the event queue to align with external counts

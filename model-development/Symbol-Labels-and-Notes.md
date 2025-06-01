@@ -329,6 +329,17 @@ in the model's Symbol Reference.
 The content of a note can be provided in one of two ways: through a `/*NOTE` comment in model code, 
 or through a `.md` markdown file in the `doc` sub-directory of the model. 
 
+We recommend that model developers migrate existing `/*NOTE` in model code to
+[`NOTE` markdown files](#symbol-notes-note-markdown-file)
+for numerous benefits, including
+
+* Makes them easy to find and edit in Visual Studio (sorted alphabetically and by language in Solution Explorer).
+* Conveniently isolated from code in individual files for translation, and for translation tracking by comparing `.md` file modification times.
+* Edits to note text do not trigger model build.
+* C-style comments `/* ... */` do not nest, which can throw a wrench into things when commenting large code blocks using `/* ... */` which contain a `/*NOTE ... */`.
+* Visual Studio has a button you can click to preview how an individual `.md` markdown note will render without building the model documentation.
+
+
 Model notes are authored using markdown, 
 with some augmentations and limitations, 
 as described in 
