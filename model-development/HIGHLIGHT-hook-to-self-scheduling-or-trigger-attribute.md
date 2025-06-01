@@ -1,7 +1,5 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Highlight Topic**
 
-**Highlight**: hook to self-scheduling or trigger attribute
-
 Self-scheduling and trigger derived attributes can be very convenient in model code.
 For example, `self_scheduling_int(time)` implicitly creates a hidden event which implements an annual calendar clock which updates the attribute.
 
