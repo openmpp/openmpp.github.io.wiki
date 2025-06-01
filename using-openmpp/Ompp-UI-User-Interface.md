@@ -77,8 +77,9 @@ Depending on the names a user chooses, a scenario might have the same name as a 
 ### Screenshots: Chart
 
 ![OpenM++ UI: columns chart](./images/ompp_ui/omppUI_chart_1_column_2025-05-12.png "OpenM++ UI: Columns chart")
-![OpenM++ UI: line chart](./images/ompp_ui/omppUI_chart_2_line_2025-05-12.png "OpenM++ UI: Line chart")
-![OpenM++ UI: rows chart](./images/ompp_ui/omppUI_chart_3_row_2025-05-12.png "OpenM++ UI: Rows chart")
+![OpenM++ UI: spline chart](./images/ompp_ui/omppUI_chart_2_spline_2025-06-01.png "OpenM++ UI: Cubic Spline chart")
+![OpenM++ UI: donut chart](./images/ompp_ui/omppUI_chart_4_donut_2025-06-01.png "OpenM++ UI: Donut chart")
+![OpenM++ UI: rows chart](./images/ompp_ui/omppUI_chart_4_row_2025-05-12.png "OpenM++ UI: Rows chart")
 [[back to topic contents]](#topic-contents)
 
 ### Screenshot: Heat map
