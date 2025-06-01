@@ -1,6 +1,8 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Highlight Topic**
 
-This enhancement allows model developers to specify that all declarations in a module are elements of a named group.  For example, the following code fragment in RiskPaths specifies that all tables declared in the `Tables.mpp` module are elements of the table group `TG0_AllTables`:
+This quality of life enhancement allows model developers to specify that all declarations in a module are elements of a named group.  
+This is much easier than listing the group members explicitly, if a hierarchy by module is what's desired.
+For example, the following code fragment in RiskPaths specifies that all tables declared in the `Tables.mpp` module are elements of the table group `TG0_AllTables`:
 
 ```c++
 table_group TG0_AllTables //EN All tables in Tables.mpp
