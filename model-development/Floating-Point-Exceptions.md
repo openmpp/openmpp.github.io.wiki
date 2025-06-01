@@ -96,11 +96,14 @@ If the model deliberately divides by zero in a few places, consider instead prot
 For models which do not deliberately divide by zero, consider leaving `fp_exceptions` on in `MODEL/ompp_options.ompp` for routine model development.
 The option has little to no computational overhead and will proactively identify model logic issues as they arise, in both Debug mode and in Release mode.
 
-If an exception is thrown in Release mode, consider executing the run in Debug mode from the IDE (in Visual Studio `Debug > Run (F5)`) to localize and understand the cause in model code.  Configure the IDE to launch the model with command arguments, and perhaps an `.ini` file to reproduce the Release run.
+If an exception is thrown in Release mode, consider executing the run in Debug mode from the IDE (in Visual Studio `Debug > Run (F5)`) to localize and understand the cause in model code.  Configure the IDE to launch the model with command arguments to reproduce the Release run which faulted.
 
-If model code is modified iteratively in minimal 'atomic' changes during model development (recommended), there may be few lines of model code modified since the previous iteration, and a logical examination of the incremental code  may suffice to identify the cause (use git or visual indications in the IDE to identify incremental code changes).
+If model code is modified iteratively in minimal 'atomic' changes during model development (recommended), there may be few lines of model code modified since the previous iteration, and a logical examination of the incremental code changes may suffice to identify the cause (use git or visual indications in the IDE of modified code).
 
-If a floating point exception is thrown in a Release version of a model and it is computationally infeasible to reproduce the same run in the IDE in Debug mode, and if large amounts of model code were modified since the last run, identifying the code responsible for the fault is more difficult.
+If a floating point exception is thrown in a Release version of a model and it is computationally infeasible to reproduce the same run in the IDE in Debug mode, and if an examination of model code changes is unfruitful, identifying the code responsible for the fault is more difficult.  Here are some notes and suggestions:
+
+* A crash causes the program to exit immediately.  That can truncate output files.  Low level code buffers output for efficiency, which can mean that the final lines of an output file may be missing.  OpenM++ takes special measures to help assure that the no lines are missing from the model run log.
+* asdf
 
 
 
