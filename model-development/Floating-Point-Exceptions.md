@@ -44,8 +44,8 @@ for an example.
 The `fp_exceptions` option deliberately activates floating point hardware exceptions to reveal hidden model logic errors.
 It should be used with caution, because it breaks standard C++ behaviour and deliberately causes your model to crash at runtime when a floating point exception is raised.
 It is intended to help model developers identify model logic errors during model development and testing.
-So `fp_exceptions = on` causes the model to write a warning message to the run log every time the model is run, to make clear that hardware floating point exceptions are activated and that the model might crash as a result.
-This warning message is configurable and can be disabled, as described in
+So, `fp_exceptions = on` causes the model to write a warning message to the run log every time the model is run, to make clear that hardware floating point exceptions are enabled and that the model might crash as a result.
+This warning message is configurable and can be disabled, as described
 [below](#activation).
 
 Because OpenM++ is cross-platform by design, it deliberately avoids adding platform-specific and hardware-specific functionality.
