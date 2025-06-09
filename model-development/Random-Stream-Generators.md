@@ -1,7 +1,5 @@
 [Home](home) > [Model Development Topics](Model-Development-Topics) > **Random Stream Generators**
 
-**This topic is under construction and/or revision.**
-
 Describes the available random number generators and how to select one.
 
 #### Related topics
@@ -13,13 +11,15 @@ Describes the available random number generators and how to select one.
 
 ### Introduction
 
-OpenM++ includes four drop-in choices of random number generator (RNG) which can be used by models with no changes to substantive model code.
+OpenM++ includes four drop-in choices of random number generator (RNG) which can be used by models with no need to change substantive model code.
 
 One of these choices (`lcg200`) is identical to the Linear Congruential Generator (LCG) family used in Modgen, but includes 200 optimal generators rather than Modgen’s 41 generators. These 200 generators have the best statistical properties in the family of ~500M similar generators, and all are superior to the 41 Modgen RNG’s. There are known issues with some members of the `lcg41` family, so it’s probably best to use the `lcg200` family if x-compatibility is not required.
 
-The Modgen RNG family (`lcg41`) is retained so that a model built with OpenM++ produces identical results to the same model built with Modgen. The `lcg41` and `lcg200` generators are very fast and very memory efficient.
+The Modgen RNG family (`lcg41`) is retained so that a model built with OpenM++ can produce identical results to the same model built with Modgen. The `lcg41` and `lcg200` generators are very fast and very memory efficient.
 
-Another of the choices is the Mersenne Twister (`mt19937`). This modern RNG has very good properties, but is slow and memory intensive. Yet another is the `ranlux48` generator, which has good properties and is faster than `mt19937`. These generators are noticeably slow and memory intensive compared to `lcg41` or `lcg200`. They can be useful to verify that the `lcg41` and `lcg200` generators are performing reasonably well for a given model. Incidentally, the `use` source code modules which implement `mt19937` and `ranlux48` can be copied and adapted by changing several lines of C++ code to implement any of the many
+Another choice is the Mersenne Twister (`mt19937`). This modern RNG has very good properties, but is slow and memory intensive. Yet another is the `ranlux48` generator, which has good properties and is faster and less memory intensive than `mt19937`. Both these generators are noticeably slowed compared to `lcg41` or `lcg200`. They can be useful to probe that the `lcg41` and `lcg200` generators are performing reasonably well for a given model.
+
+The `use` source code modules which implement `mt19937` and `ranlux48` can be copied and adapted mechanically by changing several lines of C++ code to implement other of the many
 [RNG families in the C++ standard library](https://en.cppreference.com/w/cpp/numeric/random.html).
  
 [[back to topic contents]](#topic-contents)
