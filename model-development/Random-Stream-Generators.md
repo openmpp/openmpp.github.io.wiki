@@ -8,6 +8,7 @@ Describes the available random number generators and how to select one.
 #### Topic contents
 * [Introduction](#introduction) 
 * [Details](#details) 
+* [Historical background](#historical-background) 
 
 ### Introduction
 
@@ -62,9 +63,12 @@ The second option reserves `200` RNG’s to generate case seeds and `200` RNG’
 
 Other RNG’s are not supported for case seed generation at this time.
 
-The ~85 generators used in Modgen came from a journal article published in the early 1980’s. I don’t recall how the authors picked those ~85. The article evaluated the randomness properties of the ~85 generators using various criteria. Some were good and some were not so good. Also included was the very widely-used generator with multiplier `16807` which has known defects. Modgen needed a large set of independent generators, and all (or most) of the generators in the article were taken (if memory serves).
+[[back to topic contents]](#topic-contents)
+
+### Historical background
+
+The ~85 generators used in Modgen came from a journal article published in the early 1980’s. I don’t recall how the authors picked those ~85. The article evaluated the randomness properties of the ~85 generators using various criteria. Some were good and some were not so good. Also included was the very widely-used generator with multiplier `16807` which has known defects. Modgen used most, maybe all, of the generators in the article.  A special probe model was designed and run to 'reverse engineer' the Modgen generators and their order for OpenM++, because the Modgen source code was not available.
 
 The `400` generators in `random_lcg200.ompp` and `case_based_lcg200.ompp` come from a 1986 SIAM article “An Exhaustive Analysis of Multiplicative Congruential Random Number Generators with Modulus 2^31 – 1”. The authors did an exhaustive search of all possible RNG’s in the family (over 500M) and identified those with very good lattice properties in  {2,3,4,5,6} dimensions. Actually, a mathematical property of this family of generators means that the authors only had to search half of the possible generators, since each generator has a *dual* generator with identical statistical properties which produces the identical random sequence but in reverse order. Entertainingly (to the authors, perhaps), they only published half of the optimal generators, and teasingly described in a table footnote how to find the other half from the first half. But, there is no known efficient way to compute a discrete logarithm (if there was, much of modern cryptography would fail), so an exhaustive search was required. So I wrote a little C++ program to do that, which enumerated the ~2 billion candidate primitive roots to find the twin of each of the 205 generators in the table published in the article.
-
 
 [[back to topic contents]](#topic-contents)
