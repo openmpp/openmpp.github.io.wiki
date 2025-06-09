@@ -71,7 +71,7 @@ The ~85 generators used in Modgen came from a journal article published in the e
 
 The `400` generators in `random_lcg200.ompp` and `case_based_lcg200.ompp` come from a 1986 SIAM article “An Exhaustive Analysis of Multiplicative Congruential Random Number Generators with Modulus 2^31 – 1”. The authors did an exhaustive search of all possible RNG’s in the family (over 500M) and identified those with very good lattice properties in  {2,3,4,5,6} dimensions. Actually, a mathematical property of this family of generators means that the authors only had to search half of the possible generators, since each generator has a *dual* generator with identical statistical properties which produces the identical random sequence but in reverse order. Entertainingly (to the authors, perhaps), they only published half of the optimal generators, and teasingly described in a table footnote how to find the other half from the first half. But, there is no known efficient way to compute a discrete logarithm (if there was, much of modern cryptography would fail), so an exhaustive search was required. So I wrote a little C++ program to do that, which enumerated the ~2 billion candidate primitive roots to find the twin of each of the 205 generators in the table published in the article.
 
-The article appendix which contained the multipliers contained a typographical error, which was corrected.
-For more, including the C++ code to find the complementary generators using the primitive roots, see comments in `use/random/randopm_lcg200.ompp`.
+I found a typographical error in the article appendix which listed the best multipliers, which I corrected in the two `lcg200` `use` modules.
+For more, including the C++ code to find the complementary generators using the primitive roots, see comments in the module `use/random/random_lcg200.ompp`.
 
 [[back to topic contents]](#topic-contents)
