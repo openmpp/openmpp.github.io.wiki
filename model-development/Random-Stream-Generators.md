@@ -7,7 +7,8 @@ Describes the available random number generators and how to select one.
 
 #### Topic contents
 * [Introduction](#introduction) 
-* [Details](#details) 
+* [Stream generators](#stream-generators) 
+* [Case seed generators](#case-seed-generators) 
 * [Historical background](#historical-background) 
 
 ### Introduction
@@ -25,7 +26,7 @@ The `use` source code modules which implement `mt19937` and `ranlux48` can be co
  
 [[back to topic contents]](#topic-contents)
 
-### Details
+### Stream generators
 
 Each of the random number generators is implemented in a shared `use` model code module, specified conventionally in a model source file named `ompp_framework.ompp`. Here’s a line from that file for a case-based model:
 
@@ -44,6 +45,10 @@ or
 ```cpp
 use "random/random_lcg200.ompp";
 ```
+ 
+[[back to topic contents]](#topic-contents)
+
+### Case seed generators
 
 Case-based models (but not time-based models) use RNG’s not only in model code which calls `RandUniform`, `RandNormal`, etc., but also to generate the starting seed of each case. To ensure independence of simulation members (aka subsample, replicate), a distinct RNG is used for each simulation member to generate the starting seeds for each case. Modgen reserves `41` RNG’s for this purpose, so that each simulation member has its own RNG to generate case seeds and its own RNG to implement the random number streams in each simulation member. OpenM++ follows the same approach.
 
