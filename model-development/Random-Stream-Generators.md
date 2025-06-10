@@ -74,7 +74,7 @@ or
 use "case_based/case_based_lcg200.ompp";
 ```
 
-The second option reserves `200` RNG’s to generate case seeds and `200` RNG’s to implement the random number streams using `random/random_lcg200.ompp`.
+The module `case_based/case_based_lcg200.ompp` uses `200` RNG’s in the same family but distinct from the `200` RNG’s in `random/random_lcg200.ompp`.
 
 Other RNG’s are not supported for case seed generation at this time.
 
