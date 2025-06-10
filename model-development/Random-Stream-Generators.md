@@ -31,7 +31,7 @@ This modern RNG has very good properties, but is slow and memory intensive.
 Is faster and less memory intensive than `mt19937`
 Can be useful to probe that the `lcg41` and `lcg200` generators are performing reasonably well for a given model.
 
-The `use` source code modules which implement `mt19937` and `ranlux48` can be copied and adapted mechanically by changing several lines of C++ code to implement other of the many
+The `use` source code modules which implement `mt19937` and `ranlux48` can be copied and adapted mechanically by changing several lines of C++ code to implement other
 [RNG families in the C++ standard library](https://en.cppreference.com/w/cpp/numeric/random.html).
  
 [[back to topic contents]](#topic-contents)
@@ -82,9 +82,10 @@ Other RNG’s are not supported for case seed generation at this time.
 
 ### Historical background
 
-The ~85 generators used in Modgen came from a journal article published in the early 1980’s. I don’t recall how the authors picked those ~85. The article evaluated the randomness properties of the ~85 generators using various criteria. Some were good and some were not so good. Also included was the very widely-used generator with multiplier `16807` which has known defects. Modgen used most, maybe all, of the generators in the article, including not-so-good ones, because it needed that many.  A special probe model was designed and run to 'reverse engineer' the Modgen generators and their order to implement the equivalent in OpenM++, because the Modgen source code was not available.
+The ~85 generators used in Modgen came from a journal article published in the early 1980’s.
+The article evaluated the randomness properties of the ~85 generators using several criteria. Some were good and some were not so good. Also included was the very widely-used generator with multiplier `16807` which has known defects. Modgen used most, maybe all, of the generators in the article, including the not-so-good ones, because it needed many independent generators.  A single purpose probe model was designed and run to 'reverse engineer' the Modgen generators and their order to implement the equivalent in OpenM++, because the Modgen source code was not available.
 
 The `400` generators in `random_lcg200.ompp` and `case_based_lcg200.ompp` come from a 1986 SIAM article “An Exhaustive Analysis of Multiplicative Congruential Random Number Generators with Modulus 2^31 – 1”. The authors did an exhaustive search of all possible RNG’s in the family (over 500M) and identified those with good lattice properties in  {2,3,4,5,6} dimensions. 
-For more infomration, including the C++ code to find the complementary generators using the primitive roots, see comments in the module `use/random/random_lcg200.ompp`.
+For more information, including the C++ code to find the complementary generators using the primitive roots, see comments in the module `use/random/random_lcg200.ompp`.
 
 [[back to topic contents]](#topic-contents)
