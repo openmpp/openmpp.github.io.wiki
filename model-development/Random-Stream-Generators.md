@@ -26,7 +26,7 @@ The `lcg200` generators are very fast and very memory efficient.
 This modern RNG has very good properties, but is slow and memory intensive.
 Can be useful to probe that the `lcg41` and `lcg200` generators are performing reasonably well for a given model.
 
-* `ranlux48` An implementation of the Mersenne Twister RNG.  
+* `ranlux48` An implementation of a popular 'subtract with carry' RNG.  
 This RNG has good randomness properties.  It is faster and less memory intensive than `mt19937`,
 but slower than `lcg41` and `lcg200`.
 Can be useful to probe that the `lcg41` and `lcg200` generators are performing reasonably well for a given model.
