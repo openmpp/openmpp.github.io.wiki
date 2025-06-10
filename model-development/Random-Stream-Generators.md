@@ -38,22 +38,22 @@ The `use` source code modules which implement `mt19937` and `ranlux48` can be co
 
 ### Stream generators
 
-Each of the random number generators is implemented in a shared `use` model code module, specified conventionally in a model source file named `ompp_framework.ompp`. Here’s a line from that file for a case-based model:
+Each of the random number generators is implemented in a shared `use` model code module, specified conventionally in a model source file named `ompp_framework.ompp`. Here’s a line from that file for a x-compatible model which replicates Modgen outputs:
 
 ```cpp
 use "random/random_lcg41.ompp";
 ```
 
-This line instructs omc to read that file and compile it to become part of the model. To specify a different RNG family, change the name of the file to one of the code modules in the `OM_ROOT/use/random` folder, e.g.
+This line instructs the Openm++ compiler `omc` to read that file and compile it to become part of the model. To specify a different RNG family, change the name of the file to one of the code modules in the `OM_ROOT/use/random` folder, e.g.
 
 ```cpp
-use "random/random_mt19937.ompp";
+use "random/random_lcg200.ompp";
 ```
 
 or
 
 ```cpp
-use "random/random_lcg200.ompp";
+use "random/random_mt19937.ompp";
 ```
  
 [[back to topic contents]](#topic-contents)
