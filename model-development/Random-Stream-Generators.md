@@ -13,7 +13,12 @@ Describes the available random number generators and how to select one.
 
 ### Introduction
 
-OpenM++ includes four drop-in choices of random number generator (RNG) which can be used by models with no need to change substantive model code.
+OpenM++ includes several drop-in choices of random number generator (RNG) which can be used by models with no changes to substantive model code.
+
+* `lcg41` Identical to the Linear Congruential Generator (LCG) family used in Modgen  
+A model built with `lcg41` can produce identical results to the same model built with Modgen. The `lcg41` generators are very fast and very memory efficient.
+
+* `lcg2001` The same mathematical family as `lcg41`, but more distinct generators and better random properties.
 
 One of these choices (`lcg200`) is identical to the Linear Congruential Generator (LCG) family used in Modgen, but includes 200 optimal generators rather than Modgen’s 41 generators. These 200 generators have the best statistical properties in the family of ~500M similar generators, and all are superior to the 41 Modgen RNG’s. There are known issues with some members of the `lcg41` family, so it’s probably best to use the `lcg200` family if x-compatibility is not required.
 
