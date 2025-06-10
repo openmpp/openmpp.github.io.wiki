@@ -27,8 +27,8 @@ This modern RNG has very good properties, but is slow and memory intensive.
 Can be useful to probe that the `lcg41` and `lcg200` generators are performing reasonably well for a given model.
 
 * `ranlux48` An implementation of the Mersenne Twister RNG.  
-This modern RNG has very good properties, but is slow and memory intensive.
-Is faster and less memory intensive than `mt19937`
+This RNG has good randomness properties.  It is faster and less memory intensive than `mt19937`,
+but slower than `lcg41` and `lcg200`.
 Can be useful to probe that the `lcg41` and `lcg200` generators are performing reasonably well for a given model.
 
 The `use` source code modules which implement `mt19937` and `ranlux48` can be copied and adapted mechanically by changing several lines of C++ code to implement other
