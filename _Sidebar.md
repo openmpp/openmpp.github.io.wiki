@@ -51,6 +51,7 @@
 * [Highlight](HIGHLIGHT-Simplified-iteration-of-range,-classification,-partition): Simplified iteration of range, classification, partition
 * [Highlight](HIGHLIGHT-Parameter,-table,-and-attribute-groups-can-be-populated-by-module-declarations): Parameter, table, and attribute groups can be populated by module declarations
 
+* [All Models](All-models)
 * [All options](All-options)
 * [Authored Model Documentation](authored-model-documentation)
 * [Built-in Attributes](built-in-attributes)

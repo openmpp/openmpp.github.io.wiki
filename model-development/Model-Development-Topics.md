@@ -14,6 +14,7 @@ This topic contains links to all model development topics, in two lists:
 
 ### Reference Topics
 
+* [All Models](All-models): List of all models distributed with OpenM++
 * [All options](All-options): List of all `options` statements
 * [Authored Model Documentation](authored-model-documentation): The autonomous authored component of model documentation 
 * [Built-in Attributes](built-in-attributes): Entity attributes like `time` and `age` created by the compiler
