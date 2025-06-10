@@ -4,9 +4,11 @@ This topic lists all models distributed with OpenM++ as well as models used for 
 
 **Under construction**
 
+As of OpenM++ Release 1.17.10.
+
 Model | Distribution | Topics / Description
   :--  | :--     | :--
-`Align1` | code | An experimental model which manipulates the event queue to align with external counts<br>[Illustrative Model `Align1`](Illustrative-Model-Align1)
+`Align1` | source | An experimental model which manipulates the event queue to align with external counts<br>[Illustrative Model `Align1`](Illustrative-Model-Align1)
 `Alpha1` | | 
 `Alpha2` | | 
 `CellMM` | | 
@@ -14,7 +16,7 @@ Model | Distribution | Topics / Description
 `DependencyProbe1` | | 
 `DependencyProbe2` | | 
 `GiniProbe` | | 
-`IDMM` | | 
+`IDMM` | source+executable | 
 `IDMM_extra` | | 
 `IDMM_extra_lcg200` | | 
 `IDMM_extra_mt19937` | | 
@@ -22,22 +24,23 @@ Model | Distribution | Topics / Description
 `IDMM_localrng` | | 
 `IDMM_order` | | 
 `microDemProj` | | 
-`NewCaseBased` | | 
-`NewCaseBased_bilingual` | | 
+`modelOne` | source+executable | 
+`NewCaseBased` | source+executable | 
+`NewCaseBased_bilingual` | source+executable | 
 `NewCaseBased_weighted` | | 
-`NewTimeBased` | | 
-`NewTimeBased_bilingual` | | 
+`NewTimeBased` | source+executable | 
+`NewTimeBased_bilingual` | source+executable | 
 `OzProj_extra` | | 
 `OzProjGenX` | | 
 `OzProjX` | | 
 `PA1` | | 
-`RiskPaths` | | 
-`RiskPaths_csv` | | 
+`RiskPaths` | source+executable | 
+`RiskPaths_csv` | source | 
 `RiskPaths_extra` | | 
-`SM1` | | 
+`SM1` | source+executable | 
 `TableProbe1` | | 
 `TableProbe2` | | 
-`TestEx` | | 
+`TestEx` | internal | 
 `THIM` | | 
 `THIM_extra` | | 
 `TypeProbe1` | | 
