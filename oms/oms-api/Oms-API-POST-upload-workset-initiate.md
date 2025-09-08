@@ -47,6 +47,7 @@ If workset `.zip` created by `dbcopy` utility or as result of UI download then i
 ```
 POST /api/upload/model/:model/workset
 POST /api/upload/model/:model/workset/:set
+POST /api/upload/model/:model/workset/lang/:lang
 ```
 
 **Arguments:**
@@ -62,6 +63,13 @@ which is more human readable than digest, but if there are multiple models with 
 Workset is uniquely identified by name (inside the model).
 Different models can have worksets with same name, i.e. each model can have workset with name "Default".
 This argument is and can ommited if workset `.zip` archive contain `.json` file with workset metadata, which must include name.
+````
+:lang - (optional) language code for dbcopy log messages
+````
+If optional `lang` argument specified then it is used for `dbcopy` log messages, for example:
+````
+dbcopy -m RiskPaths -OpenM.MessageLanguage fr-CA ....
+````
 
 **Multi-part form body**
 

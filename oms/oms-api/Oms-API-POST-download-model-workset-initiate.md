@@ -14,6 +14,7 @@ As result of this call `oms` service will create:
 **Method:**
 ```
 POST /api/download/model/:model/workset/:set
+POST /api/download/model/:model/workset/:set/lang/:lang
 ```
 
 **Arguments:**
@@ -25,6 +26,13 @@ Model can be identified by digest or by model name. It is recommended to use dig
 :set - (required) workset name
 ```
 Workset is uniquely identified by name (inside the model). Different models can have worksets with same name, i.e. each model can have workset with name "Default".
+````
+:lang - (optional) language code for dbcopy log messages
+````
+If optional `lang` argument specified then it is used for `dbcopy` log messages, for example:
+````
+dbcopy -m RiskPaths -OpenM.MessageLanguage fr-CA ....
+````
 
 **Form body**
 

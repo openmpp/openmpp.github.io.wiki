@@ -6,6 +6,7 @@ POST /api/admin/db-cleanup/:path
 POST /api/admin/db-cleanup?path=dir/sub-dir/model.sqlite
 POST /api/admin/db-cleanup/:path/name/:name
 POST /api/admin/db-cleanup/:path/name/:name/digest/:digest
+POST /api/admin/db-cleanup/:path/lang/:lang
 ```
 
 **Arguments:**
@@ -13,11 +14,17 @@ POST /api/admin/db-cleanup/:path/name/:name/digest/:digest
 :path   - (required) path to model database file
 :name   - (optional) model name
 :digest - (optional) model digest
+:lang   - (optional) language code for dbcopy log messages
 ```
 Path must be relative to `models/bin` folder.
 If there any sub-folders in the path then `/` slashes must be replaced with `*` stars.
 
 Path, model name and model digest are passed as an arguments to the database cleanup script, for example: [Linux script to cleanup database file](https://github.com/openmpp/go/blob/master/etc/db-cleanup_linux.sh).
+
+If optional `lang` argument specified then it is used for `dbcopy` log messages, for example:
+````
+dbcopy -m RiskPaths -OpenM.MessageLanguage fr-CA
+````
 
 **Call examples:**
 

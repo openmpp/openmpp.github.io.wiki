@@ -449,12 +449,15 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [POST initiate model download](Oms-API-POST-download-model-initiate)
     POST /api/download/model/:model
+    POST /api/download/model/:model/lang/:lang
 
 #### [POST initiate model run download](Oms-API-POST-download-model-run-initiate)
     POST /api/download/model/:model/run/:run
+    POST /api/download/model/:model/run/:run/lang/:lang
 
 #### [POST initiate model workset download](Oms-API-POST-download-model-workset-initiate)
     POST /api/download/model/:model/workset/:set
+    POST /api/download/model/:model/workset/:set/lang/:lang
 
 #### [DELETE download files](Oms-API-DELETE-download-files)
     DELETE /api/download/delete/:folder
@@ -482,10 +485,12 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [POST initiate model run upload](Oms-API-POST-upload-model-run-initiate)
     POST /api/upload/model/:model/run
     POST /api/upload/model/:model/run/:run
+    POST /api/upload/model/:model/run/lang/:lang
 
 #### [POST initiate workset upload](Oms-API-POST-upload-workset-initiate)
     POST /api/upload/model/:model/workset
     POST /api/upload/model/:model/workset/:set
+    POST /api/upload/model/:model/workset/lang/:lang
 
 #### [DELETE upload files](Oms-API-DELETE-upload-files)
     DELETE /api/upload/delete/:folder
@@ -584,6 +589,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     POST /api/admin/db-cleanup/:path
     POST /api/admin/db-cleanup/:path/name/:name
     POST /api/admin/db-cleanup/:path/name/:name/digest/:digest
+    POST /api/admin/db-cleanup/:path/lang/:lang
 
 #### [GET the list of database cleanup logs](Oms-API-GET-list-of-database-cleanup-logs)
     GET /api/admin/db-cleanup/log-all

@@ -12,6 +12,7 @@ As result of this call `oms` service will create:
 **Method:**
 ```
 POST /api/download/model/:model/run/:run
+POST /api/download/model/:model/run/:run/lang/:lang
 ```
 
 **Arguments:**
@@ -28,6 +29,13 @@ Run stamp, if not explicitly specified as model run option,
 automatically generated as timestamp string, ex.: 2016_08_17_21_07_55_123.
 It is also possible to use name, which is more human readable than digest,
 but if there are multiple runs with same name in database than result is undefined.
+````
+:lang - (optional) language code for dbcopy log messages
+````
+If optional `lang` argument specified then it is used for `dbcopy` log messages, for example:
+````
+dbcopy -m RiskPaths -OpenM.MessageLanguage fr-CA ....
+````
 
 **Form body**
 
