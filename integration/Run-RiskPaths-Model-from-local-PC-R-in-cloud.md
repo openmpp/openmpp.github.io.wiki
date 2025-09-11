@@ -24,19 +24,15 @@ Please keep in mind, scaling above result in 64 runs of RiskPaths model, to redu
 **Prerequisite**
 Following environmemnt variables are required:
 ```
-OM_CLOUD_URL=https://your-user.cloud.org
-OM_CLOUD_USER=your-login-name
-OM_CLOUD_PWD=your-secret-password
+OM_CLOUD_GATE2 - login URL, e.g.: https://gate.openmpp.org
+OM_CLOUD_URL   - cloud URL, e.g.: https://model.openmpp.org
+OM_CLOUD_USER  - user name, e.g.: demo
 ```
 If there are no any other options avaliable then you can store above values in `.Renviron` file in your `HOME` directory.
 On Windows HOME directory is: "C:\Users\User Name Here\Documents".
 **Important Security Warning:** `.Renviron` file is NOT a safe place to strore login information. Contact your IT security team for better solution.
 
-![Create .Renviron file.](./images/integration/R_cloud_renviron_file_2023-11-03.png "Create .Renviron file")
-
-![Verify cloud login settings.](./images/integration/R_cloud_check_env_2023-11-03.png "Verify cloud login settings")
-
-**Important**: Clear console and clear history after checking your login name and password.
+![Create .Renviron file.](./images/integration/R_cloud_renviron_file_2025-09-11.png "Create .Renviron file")
 
 ### R script
 
@@ -53,11 +49,10 @@ On Windows HOME directory is: "C:\Users\User Name Here\Documents".
 # 1.
 # Cloud user account:
 #   Following environmemnt variables are required:
-#     OM_CLOUD_URL  - cloud URL, e.g.:       https://model.openmpp.org
-#     OM_CLOUD_USER - user login name, e.g.: demo
-#     OM_CLOUD_PWD  - login password, e.g.:  my-secret-password
+#   OM_CLOUD_GATE2 - login URL, e.g.: https://gate.openmpp.org
+#   OM_CLOUD_URL   - cloud URL, e.g.: https://model.openmpp.org
+#   OM_CLOUD_USER  - user name, e.g.: demo
 #
-# You can use .Renviron file to define it if there are no any other options avaliable.
 # !!! Security warning: 
 #     .Renviron file is not the safe place to store passwords
 #
@@ -76,9 +71,11 @@ On Windows HOME directory is: "C:\Users\User Name Here\Documents".
 # If jsonlite or httr is not installed then do:
 #   install.packages("jsonlite")
 #   install.packages("httr")
+#   install.packages("askpass")
 #
 library("jsonlite")
 library("httr")
+library("askpass")
 
 # Include openM++ helper functions from your $HOME directory
 #
