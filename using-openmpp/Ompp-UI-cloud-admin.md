@@ -15,10 +15,10 @@ Use of `-oms.AdminAll` option would allow IT admin to see:
 - resources usage (storage space, CPU cores, memory)
 - active model runs
 - model runs queue
-- model runshistory from shadow `job/past/` directory
+- model runs history from shadow `job/past/` directory
 - pause or resume all model runs queues
 - delete model run request from any users queue
-- view model run job state: content of JSON files from `job/active`, `job/queue`, `job/past/yyyy_mm` directorires
+- view model run job state: content of JSON files from `job/active`, `job/queue`, `job/past/yyyy_mm` directories
 - view model run logs
 
 To open "global admin" UI select "Admin Status" in main UI menu.
