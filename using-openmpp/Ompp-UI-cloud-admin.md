@@ -1,11 +1,11 @@
 [Home](home) > **Cloud administrator UI**
 
-This topic shows functionality of the OpenM++ UI through annotated screenshots.
-The UI can also be explored by hovering over elements to display short descriptions.
+This topic shows functionality of the OpenM++ UI through annotated screenshots. The UI can also be explored by hovering over elements to display short descriptions.
 
-There is a special UI which allows IT administartors view shared resources status, users activity and model runs.
-It is only possible if openM++ configured to run on shared resources.
-For example in cloud where there is a front-end server(s), shared storage and back-end computational cluster of servers to run the models.
+There is a special UI page where cloud administrator can view shared resources status, users activity and model runs.
+
+It is useful if openM++ configured to run on shared resources, e.g. in cloud, where there is a front-end server(s), shared storage and back-end computational cluster of servers to run the models.
+
 In that case some instance(s) of `oms` web-service can be granted "global admin" privileges, e.g.:
 ```
 oms -l localhost:4040 -oms.Name admin_4040 -oms.JobDir job -oms.AdminAll
