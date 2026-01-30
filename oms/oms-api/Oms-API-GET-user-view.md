@@ -2,8 +2,6 @@ Get persistent views for the model from user home directory on the server.
 
 This method only avaliable if server configured to save a user data in home directory.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 GET /api/user/view/model/:model

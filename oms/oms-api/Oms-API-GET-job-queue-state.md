@@ -3,8 +3,6 @@ GET state of model run job from queue.
 This method allow get model run job request from the queue, results include:
 * model run request options, for example: run name, number of sub-values (sub-samples);
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 GET /api/service/job/queue/:job

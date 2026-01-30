@@ -600,8 +600,35 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 #### [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
     POST /api/admin/jobs-pause/:pause
 
-#### [POST a request to pause all queues of model runs](Oms-API-POST-jobs-all-pause)
-    POST /api/admin-all/jobs-pause/:pause
-
 #### [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
     PUT /shutdown
+
+
+### Global Administrator: manage all web-services
+
+#### [POST a request to pause all queues of model runs](Oms-API-POST-all-jobs-pause)
+    POST /api/admin-all/jobs-pause/:pause
+
+#### [GET all jobs state and resources usage](Oms-API-GET-all-jobs-state)
+    GET /api/admin-all/state
+
+#### [GET any active job state](Oms-API-GET-any-active-job-state)
+    GET /api/admin-all/job/active/user/:user/stamp/:stamp/state
+
+#### [GET any active job log file](Oms-API-GET-any-active-job-log)
+    GET /api/admin-all/job/active/user/:user/stamp/:stamp/log
+
+#### [GET any queue job state](Oms-API-GET-any-queue-job-state)
+    GET /api/admin-all/job/queue/user/:user/stamp/:stamp/state
+
+#### [PUT remove any job from the queue](Oms-API-PUT-any-queue-job-stop)
+    PUT /api/admin-all/run/stop/queue/user/:user/stamp/:stamp
+
+#### [GET past jobs files tree](Oms-API-GET-past-file-tree)
+    GET /api/admin-all/job/past/file-tree
+
+#### [GET past job state](Oms-API-GET-past-job-state)
+    GET /api/admin-all/job/past/folder/:path/user/:user/stamp/:stamp/state
+
+#### [GET past job log file](Oms-API-GET-past-job-log)
+    GET /api/admin-all/job/past/folder/:path/user/:user/stamp/:stamp/log

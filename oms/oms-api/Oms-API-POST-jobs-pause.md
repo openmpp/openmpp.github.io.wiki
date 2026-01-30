@@ -1,7 +1,5 @@
 POST a request to pause or to resume model runs queue processing.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 POST /api/admin/jobs-pause/:pause

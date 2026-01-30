@@ -5,8 +5,6 @@ This method allow get a history of model run job, results include:
 * model run status (success or error) and sub-values progress information;
 * model run log content.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 GET /api/service/job/history/:job

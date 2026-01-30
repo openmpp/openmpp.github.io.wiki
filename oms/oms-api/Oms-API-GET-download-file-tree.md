@@ -2,8 +2,6 @@ GET download files tree from download directory on the server.
 
 This method only avaliable if server configured to create downloads for user.
 
-*This is a beta version and may change in the future.*
-
 Download can be initiated through UI or by direct API call:
 * [POST initiate model download](Oms-API-POST-download-model-initiate)
 * [POST initiate model run download](Oms-API-POST-download-model-run-initiate)

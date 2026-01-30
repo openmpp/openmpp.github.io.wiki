@@ -31,6 +31,9 @@
 * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
 * [OpenM++ Compiler (omc) Run Options](Omc-Run-Options)
 * [OpenM++ ini-file format](Ini-File-Format)
+
+### OpenM++ user interface
+
 * [UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [UI: openM++ user interface](Ompp-UI-User-Interface)
 * [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
@@ -41,6 +44,7 @@
 * [UI: Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
 * [UI: Filter run results by value](Ompp-UI-Filter-by-value)
 * [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
+* [Cloud administrator UI](Ompp-UI-cloud-admin)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 #### Model Development Topics
@@ -354,5 +358,17 @@
 * [GET the list of database cleanup log(s)](Oms-API-GET-list-of-database-cleanup-logs)
 * [GET database cleanup log file(s)](Oms-API-GET-database-cleanup-log)
 * [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
-* [POST a request to pause all model runs queue](Oms-API-POST-jobs-all-pause)
+* [POST a request to pause all queues of model runs](Oms-API-POST-all-jobs-pause)
 * [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
+
+**Global Administrator: manage all web-services**
+
+* [POST a request to pause all queues of model runs](Oms-API-POST-all-jobs-pause)
+* [GET all jobs state and resources usage](Oms-API-GET-all-jobs-state)
+* [GET any active job state](Oms-API-GET-any-active-job-state)
+* [GET any active job log file](Oms-API-GET-any-active-job-log)
+* [GET any queue job state](Oms-API-GET-any-queue-job-state)
+* [PUT remove any job from the queue](Oms-API-PUT-any-queue-job-stop)
+* [GET past jobs files tree](Oms-API-GET-past-file-tree)
+* [GET past job state](Oms-API-GET-past-job-state)
+* [GET past job log file](Oms-API-GET-past-job-log)

@@ -30,7 +30,6 @@ http://localhost:4040/api/model/_201208171604590148_/task/taskOne/run-status/run
 ```
 
 **Return example:**
-*This is a beta version and may change in the future.*
 ```
 {
   "TaskRunId": 101,

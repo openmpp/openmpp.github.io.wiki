@@ -2,8 +2,6 @@ GET files tree from user files directory on the server.
 
 If user files access enabled in server configuration then user can upload or download files, create or delete folders in user files directory.
 
-*This is a beta version and may change in the future.*
-
 This method retruns files and folders tree under user files server directory.
 
 **Method:**

@@ -1,14 +1,16 @@
 POST a request to pause or to resume model runs queue processing for all oms instances
 
 This method is pausing or resuming jobs queue processing for  **all** `oms` web-service instances.
+It is available only if `oms` started with "global admin" privileges, for example:
+```
+oms -l localhost:4040 -oms.JobDir job -oms.AdminAll
+```
 
 For example if there are 3 web-services: `localhost:5050`, `localhost:4040`, `localhost:3030` are sharing the same job queue then:
 ```
 curl -v -X POST http://localhost:4040/api/admin-all/jobs-pause/TRUE
 ```
 would pause jobs from **all** 3 web-services, not only from `localhost:4040`.
-
-*This is a beta version and may change in the future.*
 
 **Method:**
 ```

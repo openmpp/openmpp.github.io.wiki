@@ -5,8 +5,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 Model run must be completed (successfully or with error) before you can modify run text description or notes.
 If model run still in progress then error returned.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 PATCH /api/run/text

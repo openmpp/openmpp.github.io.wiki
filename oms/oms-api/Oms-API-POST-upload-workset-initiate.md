@@ -2,8 +2,6 @@ POST model workset upload request: upload workset zip file on server and start c
 
 This method only avaliable if server configured to create uploads for user.
 
-*This is a beta version and may change in the future.*
-
 Workset is a set of model input parameters (a.k.a. "scenario" input). Workset can be used to run the model.
 
 As result of workset upload `oms` service does:

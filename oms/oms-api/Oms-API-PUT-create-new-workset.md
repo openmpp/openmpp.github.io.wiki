@@ -25,8 +25,6 @@ If workset with the same name already exist then method return an error.
 
 If workset name not specified or empty then new workset created with unique name.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 PUT /api/workset-create

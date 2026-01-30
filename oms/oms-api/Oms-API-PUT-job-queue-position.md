@@ -6,8 +6,6 @@ Only MPI cluster jobs queue can be re-ordered, using this on localhost queue doe
 
 User can re-order only his own queue, other users queues are not affected. It is also impossible to move the job in front of other users job: if other user submitted model run before then it will be processed first.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 PUT /api/service/job/move/:pos/:job

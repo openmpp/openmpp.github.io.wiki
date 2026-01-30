@@ -2,8 +2,6 @@ POST model workset download request: server will prepare model workset data for 
 
 This method only avaliable if server configured to create downloads for user.
 
-*This is a beta version and may change in the future.*
-
 Workset is a set of model input parameters (a.k.a. "scenario" input). Workset can be used to run the model.
 
 As result of this call `oms` service will create:

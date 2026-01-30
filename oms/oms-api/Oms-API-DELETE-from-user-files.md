@@ -2,8 +2,6 @@ DELETE file or folder from user files directory on the server.
 
 If user files access enabled in server configuration then user can upload or download files, create or delete folders in user files directory.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 DELETE /api/files/delete/:path

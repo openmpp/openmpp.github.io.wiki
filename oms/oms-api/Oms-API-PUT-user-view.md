@@ -4,8 +4,6 @@ This method only avaliable if server configured to save a user data in home dire
 
 It does update existing or save new JSON file with persistent model views in user home directory on the server.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 PUT /api/user/view/model/:model

@@ -24,8 +24,6 @@ Model can be identified by digest or by model name. It is recommended to use dig
 
 Workset is uniquely identified by name (inside the model). Different models can have worksets with same name, i.e. each model can have workset with name "Default".
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 PATCH /api/workset-merge

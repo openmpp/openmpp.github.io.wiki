@@ -2,8 +2,6 @@ POST model run download request: server will prepare model run data for download
 
 This method only avaliable if server configured to create downloads for user.
 
-*This is a beta version and may change in the future.*
-
 As result of this call `oms` service will create:
 * download archive, for example: `RiskPaths.run.102.zip`
 * model run `.csv` files for parameters and output tables in `RiskPaths.run.102` folder

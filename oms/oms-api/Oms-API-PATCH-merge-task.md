@@ -19,8 +19,6 @@ If task name not specified or empty then new task created with unique name.
 
 Task input worksets must already exist in database: all workset names must exist in workset_lst table.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 PATCH /api/task

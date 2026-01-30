@@ -81,6 +81,9 @@ This section describes how to use a model once built.
 * [Model Output Expressions](Model-Output-Expressions)
 * [Model Run Options and ini-file](Model-Run-Options-and-ini-file)
 * [OpenM++ ini-file format](Ini-File-Format)
+
+### OpenM++ user interface
+
 * [UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [UI: openM++ user interface](Ompp-UI-User-Interface)
 * [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
@@ -91,6 +94,7 @@ This section describes how to use a model once built.
 * [UI: Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
 * [UI: Filter run results by value](Ompp-UI-Filter-by-value)
 * [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
+* [Cloud administrator UI](Ompp-UI-cloud-admin)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
 *Modgen-specific* information:

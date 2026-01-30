@@ -1,7 +1,5 @@
 Start new model run.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 POST /api/run

@@ -28,7 +28,6 @@ http://localhost:4040/api/model/modelOne/run/2019_01_17_19_59_52_998/status/list
 ```
 
 **Return example:**
-*This is a beta version and may change in the future.*
 ```
 [
   {

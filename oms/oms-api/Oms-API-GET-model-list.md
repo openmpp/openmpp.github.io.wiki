@@ -11,7 +11,6 @@ http://localhost:4040/api/model-list
 ```
 
 **Return example:**
-*This is a beta version and may change in the future.*
 ```
 [
   {

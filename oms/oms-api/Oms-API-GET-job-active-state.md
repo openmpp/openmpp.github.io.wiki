@@ -5,8 +5,6 @@ This method allow get state of model run job which is running now, results inclu
 * model run progress and sub-values progress information;
 * model run log content.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 GET /api/service/job/active/:job

@@ -3,8 +3,6 @@ On start oms web-service scan models directory tree (by default it `models/bin` 
 * close model.sqlite file(s) by [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
 * refresh list of models by [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 POST /api/admin/all-models/refresh

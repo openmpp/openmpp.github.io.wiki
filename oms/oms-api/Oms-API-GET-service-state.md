@@ -2,8 +2,6 @@ GET web-service state.
 
 This method return job service state: model runs queue, active runs and run history.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 GET /api/service/state

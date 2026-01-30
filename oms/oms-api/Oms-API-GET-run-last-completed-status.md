@@ -19,7 +19,6 @@ http://localhost:4040/api/model/_201208171604590148_/run/status/last-completed
 ```
 
 **Return example:**
-*This is a beta version and may change in the future.*
 ```
 {
   "ModelName": "modelOne",

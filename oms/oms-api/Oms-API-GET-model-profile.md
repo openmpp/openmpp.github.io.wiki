@@ -21,7 +21,6 @@ http://localhost:4040/api/model/modelOne/profile/modelOne
 ```
 
 **Return example:**
-*This is a beta version and may change in the future.*
 ```
 {
   "Name": "modelOne",

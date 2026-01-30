@@ -3,8 +3,6 @@ Get status of model run and view model console output.
 This method allow get current model run and model stdout and stderr.
 It can be used to monitor modeling progress or it can be invoke later to see final model run status and console output.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 GET /api/run/log/model/:model/stamp/:stamp

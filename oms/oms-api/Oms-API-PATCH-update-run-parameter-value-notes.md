@@ -47,8 +47,6 @@ For example:
 If parameter value notes already exist for such parameter `Name` and `LngCode` then it will be replaced with new `Note` value.
 If there is no such parameter note then new value will be inserted.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 PATCH /api/model/:model/run/:run/parameter-text

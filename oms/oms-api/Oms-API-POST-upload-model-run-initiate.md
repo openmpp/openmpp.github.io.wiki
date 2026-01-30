@@ -2,8 +2,6 @@ POST model run upload request: upload model run zip file on server and start cop
 
 This method only avaliable if server configured to create uploads for user.
 
-*This is a beta version and may change in the future.*
-
 As result of model run upload `oms` service does:
 * upload archive, for example: `RiskPaths.run.New-Run.zip`
 * extract `.csv` files with all run parameters and output tables into `RiskPaths.run.New-Run` folder

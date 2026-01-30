@@ -3,8 +3,6 @@ PUT a request to shutdown web-service.
 This method shutdown web-service.
 It is expected to close connection and does not return any response, as result client (ex.: browser AJAX) would return an error.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 PUT /shutdown

@@ -2,8 +2,6 @@ POST upload file to user files directory on the server.
 
 If user files access enabled in server configuration then user can upload or download files, create or delete folders in user files directory.
 
-*This is a beta version and may change in the future.*
-
 User can upload any file into user files directory or sub-directories. If this is a `.zip` archive then it will be automatically unpacked.
 
 **Method:**

@@ -7,9 +7,12 @@ This topic shows functionality of the OpenM++ UI through annotated screenshots. 
 * [Create new scenario or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [Run the Model](Ompp-UI-Run-the-Model)
+* [Use ini-files or CSV parameter files](Ompp-UI-Use-Model-Ini-or-Csv-Files)
 * [Compare model run results](Ompp-UI-Run-Compare)
 * [Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
+* [Filter run results by value](Ompp-UI-Filter-by-value)
 * [Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
+* [Cloud administrator UI](Ompp-UI-cloud-admin)
 
 #### Topic contents
 * [Introduction and Background](#introduction-and-background)

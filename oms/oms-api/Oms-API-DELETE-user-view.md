@@ -5,8 +5,6 @@ This method only avaliable if server configured to save a user data in home dire
 It does delete persistent user views JSON file from user home directory on the server.
 If such file does not exist then method does nothing and return success.
 
-*This is a beta version and may change in the future.*
-
 **Method:**
 ```
 DELETE /api/user/view/model/:model
