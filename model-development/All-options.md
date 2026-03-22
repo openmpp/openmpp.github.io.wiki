@@ -18,6 +18,7 @@ Option | Default | Topics / Description
 all_attributes_visible | `off` | 1.[Event Trace > General information](event-trace#general-information)<br>2.[Microdata Output > Internal attributes](microdata-output#internal-attributes)
 allow_clairvoyance | `off` | Run-time check on access attempt to an entity in the local future of the current entity.
 allow_time_travel | `off` | Run-time check if time of this event is in the local past of the entity within which the event occurs.
+allow_unlimited_subs | `off` | Run-time check if number of subs exceeds maximum supported by case seed generator implementation.
 alternate_attribute_dependency_implementation | `off` | I guess that's what it says it is.  See release notes for v1.15.5 2023-10-10
 ascii_infinity | `off` | [Enumerations > `partition` enumeration - value](enumerations#partition-enumeration---value)<br>Use `inf` instead of the UTF symbol for infinity when formatting partition intervals.
 authored_documentation | `on` | [Model Documentation > Building model documentation](model-documentation#building-model-documentation);<br>[Authored Model Documentation > Introduction and outline](authored-model-documentation#introduction-and-outline)
