@@ -17,7 +17,7 @@ Because all necessary software will be installed in container your host system w
 
 It is possible to run openM++ models:
 * from shell terminal command line as described below
-* using openM++ UI on your local computer: [UI: openM++ user interface](Ompp-UI-User-Interface)
+* using openM++ UI on your local computer: [Start openM++ UI](Ompp-UI-Start_User-Interface)
 * from Visual Studio Code model debug session
 
 ### Run openM++ models from shell
