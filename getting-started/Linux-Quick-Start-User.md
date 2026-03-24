@@ -12,10 +12,15 @@ You need to use cluster version of openM++ to run the model on multiple computer
 OpenM++ is using [MPI](http://www.open-mpi.org/) to run the models on multiple computers. 
 Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more details.
 
-You can use Docker containers to avoid installation of multiple additional components in your host computer.
+Also you can use Docker containers to avoid installation of multiple additional components in your host computer.
 Because all necessary software will be installed in container your host system will be clean.
 
-### Run on Linux computer
+It is possible to run openM++ models:
+* from shell terminal command line as described below
+* using openM++ UI on your local computer: [UI: openM++ user interface](Ompp-UI-User-Interface)
+* from Visual Studio Code model debug session
+
+### Run openM++ models from shell
 
 * download and unpack openM++, i.e.:
 ```
