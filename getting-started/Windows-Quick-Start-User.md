@@ -15,6 +15,11 @@ Please check [Model Run: How to Run the Model](Model-Run-HowTo) page for more de
 You can use Docker containers to avoid installation of multiple additional components in your host computer.
 Because all necessary software will be installed in container your host system will be clean.
 
+It is possible to run openM++ models:
+* from terminal command line as described below
+* using openM++ UI on your local computer: [UI: openM++ user interface](Ompp-UI-User-Interface)
+* from Visual Studio model debug session: [Windows: Quick Start for Model Developers](Windows-Quick-Start-Developer)
+
 ### Prerequisites
 
 You may need to install Microsoft Visual C++ redistributable runtime, unless it is already installed as a part of some other software package:
@@ -23,7 +28,7 @@ You may need to install Microsoft Visual C++ redistributable runtime, unless it 
 
 If it is not present then please follow Microsoft instructions about: [Visual C++ Redistributable](https://docs.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist).
 
-### Run on Windows computer
+### Run openM++ models from terminal command line
 
 * download and unzip [Windows desktop binaries openmpp_win_YYYYMMDD.zip](https://github.com/openmpp/main/releases/latest) into C:\SomeDir\
 
