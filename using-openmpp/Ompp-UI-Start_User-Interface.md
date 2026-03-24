@@ -4,7 +4,7 @@ Open++ user interface (ompp-ui) is a lightweight web UI which is:
 * scalable: can be run on single end-user desktop and in cluster environment
 * cloud ready: can be deployed in private or public cloud (Amazon AWS, Microsoft Azure, Google Cloud, etc.)
 * portable: work on Windows, Linux and MacOS, 32 and 64 bit versions
-* open source: it is open source product
+* open source: it is open an source product
 
 ### Start openM++ UI
 
@@ -13,7 +13,7 @@ By default ompp-ui does not require any installation, to run it do one of the fo
 * on Linux double click on `bin/ompp_ui.sh`
 * on MacOS double click on `bin/ompp_ui.command`
 
-Any of above script is relatively simple, all it does is starting oms web-service:
+Any of above script is relatively simple, all it does is starting **`oms`** web-service:
 ```
 cd ~/openmpp_mac_20200704
 bin/oms
@@ -23,9 +23,30 @@ bin/oms
 2020-06-19 16:07:57.930 To start open in your browser: localhost:4040
 2020-06-19 16:07:57.931 To finish press Ctrl+C
 ```
-and open your browser at `http://localhost:4040`
 
-**Linux:** Not every distribution do run executable by double click, if this action does not work then do it from command line:
+As result of above scripts you will see openM++ UI in browser at: `http://localhost:4040`
+
+#### Open parameter, output table or microdata by direct URL ####
+After **`oms`** service started you may also open any model parameter, output table or entity microdata by typing an URL in browser:
+````
+http://localhost:4040/?model=modelOne&run=FirstRun&parameter=ageSex
+http://localhost:4040/?model=modelOne&run=FirstRun&table=salarySex
+http://localhost:4040/?model=modelOne&run=Microdata%20in%20database&entity=Person
+http://localhost:4040/?model=modelOne&set=Default&parameter=ageSex
+````
+URL parameters above:
+````
+model=modelOne   - model name or model digest
+run=FirstRun     - model run name or run digest
+set=Default      - input scenario name
+parameter=ageSex - parameter name
+table=salarySex  - output table name
+entity=Person    - microdata entity name
+````
+
+#### Start openM++ UI on Linux
+
+Not every distribution do run executable by double click, if this action does not work then do it from command line:
 ```
 cd openmpp_debian_20200704
 ./bin/ompp_ui.sh
