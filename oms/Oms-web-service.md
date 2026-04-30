@@ -277,11 +277,11 @@ Following options supported by oms:
 
 *There are many common options, e.g.: `-OpenM.LogToFile` which can be used with any openM++ executable: models, compiler, dbcopy and oms.*
 
-#### Example of advanced oms.ini
+#### Example of oms.ini
 
 ```
-; This is a comment
-# This is also a comment
+; This is a comment because it is started with ;
+# This is also a comment because it is started with #
 
 ; Ini file can be supplied to oms.exe as command line option "-ini" or "-OpenM.IniFile"
 ; "-ini" is a short form of "-OpenM.IniFile", command lines below are equal:
@@ -426,7 +426,7 @@ You can restrict run `oms` web-service API to read-only mode:
 ```bash
 oms -oms.HomeDir models/home -oms.AllowMicrodata -oms.Readonly
 ```
-For example, it can be useful if you are running openM++ in cloud to show the models, but do not want users to edit the data, to upload or delete anything or run the models.
+For example, it can be useful if you are running openM++ in cloud to show the models, but do not want users to edit the data, to upload or delete anything or to run the models.
 
 #### Model run jobs directory structure
 

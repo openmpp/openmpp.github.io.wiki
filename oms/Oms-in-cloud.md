@@ -296,9 +296,9 @@ sudo -u oms OM_ROOT=/shared/bob   bash -c 'source ~/.bashrc; bin/oms -l localhos
 
 ### Cloud: read-only user and IT admin user
 
-There are two special `oms` run modes which are very useful in cloud:
+There are two special `oms` run options, which can be useful in cloud:
 
-* read-only `oms` instance, for example to show the models but do not allow users to change the data, delete or upload anything or to run the models:
+* read-only `oms` instance to show the models but do not allow users to change the data, delete or upload anything or to run the models:
 ````bash
 bin/oms -ini oms.ini -oms.RootDir demo -oms.Name demo -oms.Readonly
 ````
