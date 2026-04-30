@@ -294,6 +294,20 @@ sudo -u oms OM_ROOT=/shared/alice bash -c 'source ~/.bashrc; bin/oms -l localhos
 sudo -u oms OM_ROOT=/shared/bob   bash -c 'source ~/.bashrc; bin/oms -l localhost:4060 -oms.RootDir bob   -oms.Name bob   -ini oms.ini &'
 ```
 
+### Cloud: read-only user and IT admin user
+
+There are two special `oms` run modes which are very useful in cloud:
+
+* read-only `oms` instance, for example to show the models but do not allow users to change the data, delete or upload anything or to run the models:
+````bash
+bin/oms -ini oms.ini -oms.RootDir demo -oms.Name demo -oms.Readonly
+````
+* admin `oms` instance where IT admin can see all active users, history of model runs and resources usage (CPU and disk space):
+````bash
+bin/oms  -ini oms.ini -oms.RootDir admin -oms.Name admin -oms.AdminAll
+````
+See the screenshot: [Cloud administrator UI](Ompp-UI-cloud-admin)
+
 ### Cloud disks usage: limit storage space usage
 
 You may want to set the limits on disk space usage and enforce storage cleanup by users. It can be done through `etc/disk.ini` file.

@@ -201,9 +201,10 @@ oms -l localhost:4044 -oms.LogRequest -OpenM.LogToConsole false -OpenM.LogToFile
 ```
 * typical settings for model user in cloud:
   * allow user home directory with downloads and uploads
+  * allow use see models microdata
   * use model run jobs to manage back-end computational servers resources
 ```bash
-oms -l localhost:4044 -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.JobDir job
+oms -l localhost:4044 -oms.HomeDir models/home -oms.AllowDownload -oms.AllowUpload -oms.AllowMicrodata -oms.JobDir job
 ```
 It is recommended to use `oms.ini` file to avoid long command lines, especially for cloud environment where you may want to combine log options and user options from two examples above.
 
@@ -212,7 +213,7 @@ It is recommended to use `oms.ini` file to avoid long command lines, especially 
 Clients of oms web-service can retrieve configuration by calling [GET web-service configuration](Oms-API-GET-service-config) or simply by open http://localhost:4040/api/service/config in the browser.
 Response to that call may also contain client environment variables which names started from `OM_CFG_` prefix *(`oms` web-service does not use any of `OM_CFG_` environment variables, it only passes it to clients)*.
 
-For example openM++ UI uses following server variables:
+For example openM++ UI may use following server variables:
 ```bash
 OM_CFG_LOGIN_URL=/public/login_required.html
 OM_CFG_LOGOUT_URL=/login?logout=true
@@ -235,31 +236,33 @@ OpenM++ UI is using above variables as follow:
 
 Following options supported by oms:
 ```
--oms.Listen:         address to listen, default: localhost:4040
--l:                  address to listen (short form of -oms.Listen)
--OpenM.IniFile:      path to ini-file
--ini ini-file:       path to ini-file (short of OpenM.IniFile)
--oms.ApiOnly:        if true then API only web-service, no web UI
--oms.RootDir:        oms root directory, default: current directory
--oms.ModelDir:       models directory, if relative then must be relative to oms root directory, default: models/bin
--oms.ModelLogDir:    models log directory, if relative then must be relative to oms root directory: default: models/log
--oms.ModelDocDir:    models documentation directory, if relative then must be relative to oms root directory: default: models/doc
--oms.HomeDir:        user personal home directory, if relative then must be relative to oms root directory
--oms.AllowDownload:  if true then allow download from user home/io/download directory
--oms.AllowUpload:    if true then allow upload to user home/io/upload directory
--oms.FilesDir:       user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
--oms.AllowMicrodata: if true then allow model run microdata
--oms.HtmlDi:         front-end UI directory, if relative then must be relative to oms root directory, default: html
--oms.EtcDir:         configuration files directory, if relative then must be relative to oms root directory, default: etc
--oms.JobDir:         model run jobs directory, if relative then must be relative to oms root directory
--oms.Name:           oms instance name, used model run by jobs, automatically generated if empty
--oms.UrlSaveTo:      file path to save oms URL in form of: http://localhost:4040, if relative then must be relative to oms root directory
--oms.Languages:      comma-separated list of supported languages, default: en
--oms.CodePage:       code page to convert source file into utf-8, e.g.: windows-1252
--oms.DoubleFormat:   format to convert float or double value to string, default: %.15g
--oms.AdminAll        if true then allow global administrative routes: /admin-all/
--oms.NoAdmin         if true then disable local administrative routes: /admin/
--oms.NoShutdown      if true then disable shutdown route: /shutdown/
+-oms.Listen:             address to listen, default: localhost:4040
+-l:                      address to listen (short form)
+-oms.Name:               oms instance name, if empty then derived from address to listen
+-oms.UrlSaveTo:          file path to save oms URL in form of: http:localhost:4040, if relative then must be relative to oms root directory
+-oms.PidSaveTo:          file path to save oms processs ID, if relative then must be relative to oms root directory
+-oms.RootDir:            oms root directory, expected to contain log subfolder
+-oms.ModelDir:           models executable and model.sqlite directory, if relative then must be relative to oms root directory
+-oms.ModelLogDir:        models log directory, if relative then must be relative to oms root directory
+-oms.ModelDocDir:        models documentation directory, if relative then must be relative to oms root directory
+-oms.EtcDir:             configuration files directory, if relative then must be relative to oms root directory
+-oms.HtmlDir:            front-end UI directory, if relative then must be relative to oms root directory
+-oms.JobDir:             job control directory, if relative then must be relative to oms root directory
+-oms.HomeDir:            user personal home directory, if relative then must be relative to oms root directory
+-oms.AllowDownload:      if true then allow download from user home sub-directory: home/io/download
+-oms.AllowUpload:        if true then allow upload to user home sub-directory: home/io/upload
+-oms.FilesDir:           user files directory, if relative then must be relative to oms root directory, if user home exists then: home/io
+-oms.AllowMicrodata:     if true then allow model run microdata
+-oms.LogRequest:         if true then log http request
+-oms.ApiOnly:            if true then API only web-service, no web UI
+-oms.Readonly:           if true then only read API enabled, no update, download, upload, model run or admin API allowed
+-oms.AdminAll:           if true then allow global administrative routes: /admin-all/
+-oms.NoAdmin:            if true then disable administrative routes: /admin/ and /admin-all/
+-oms.NoShutdown:         if true then disable shutdown route: /shutdown/
+-oms.Languages:          comma-separated list of supported languages
+-OpenM.MessageLanguage:  oms prefered output messages language, e.g. fr-CA
+-oms.CodePage:           code page for converting source files, e.g. windows-1252
+-oms.DoubleFormat:       format to convert float or double value to string, e.g. %.15g
 
 -OpenM.LogToConsole:     if true then log to standard output (default true)
 -v:                      if true then log to standard output (short of OpenM.LogToConsole)
@@ -274,7 +277,7 @@ Following options supported by oms:
 
 *There are many common options, e.g.: `-OpenM.LogToFile` which can be used with any openM++ executable: models, compiler, dbcopy and oms.*
 
-#### Example of oms.ini
+#### Example of advanced oms.ini
 
 ```
 ; This is a comment
@@ -311,6 +314,7 @@ Following options supported by oms:
 ; FilesDir       =                # user files directory, if relative then must be relative to oms root directory, if home directory specified then it is: home/io
 ; AllowMicrodata = false          # if true then allow model run microdata
 ; UrlSaveTo      =                # file path to save oms URL, if relative then must be relative to oms root directory
+; PidSaveTo      =                # file path to save oms process Id, if relative then must be relative to oms root directory
 ; LogRequest     = false          # if true then log HTTP requests
 ; ApiOnly        = false          # if true then API only web-service, no web UI
 ; HtmlDir        = html           # front-end web UI directory, if relative then must be relative to oms root directory
@@ -320,11 +324,14 @@ Following options supported by oms:
 ; Languages      = en             # comma-separated list of supported languages
 ; CodePage       =                # code page to convert source file into utf-8, e.g.: windows-1252
 ; DoubleFormat   = %.15g          # format to convert float or double value to string, e.g. %.15g
+; Readonly       = false          # if true then only read API enabled, no update, upload, model run or admin API allowed, download partially disabled
 ; AdminAll       = false          # if true then allow global administrative routes: /admin-all/
-; NoAdmin        = false          # if true then disable local administrative routes: /admin/
+; NoAdmin        = false          # if true then disable administrative routes: /admin/ and /admin-all/
 ; NoShutdown     = false          # if true then disable shutdown route: /shutdown/
 
 [OpenM]
+;
+; MessageLanguage =        # prefered oms messages language, e.g. fr-CA, default: user OS language
 ;
 ; LogToConsole = true      # if true then log to standard output
 ; LogToFile = false        # if true then log to file
@@ -350,7 +357,6 @@ Following options supported by oms:
 ;   = false if log file disabled (default)
 ;   = false if "stamped" log file enabled
 ;   = true  if log file enabled and "stamped" log file disabled
-
 ```
 
 ### Oms directory structure: user home and jobs directories
@@ -413,6 +419,14 @@ Above command assume directory structure with `home`, `download` and `upload` su
               io/upload    -> user directory to upload files
 ```
 *Note: openM++ `dbcopy` utility is required for download and upload, it must be located in the same directory where `oms` executable is.*
+
+#### Using `oms` in read-only mode
+
+You can restrict run `oms` web-service API to read-only mode:
+```bash
+oms -oms.HomeDir models/home -oms.AllowMicrodata -oms.Readonly
+```
+For example, it can be useful if you are running openM++ in cloud to show the models, but do not want users to edit the data, to upload or delete anything or run the models.
 
 #### Model run jobs directory structure
 
