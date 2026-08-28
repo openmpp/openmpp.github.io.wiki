@@ -426,7 +426,9 @@ You can restrict run `oms` web-service API to read-only mode:
 ```bash
 oms -oms.HomeDir models/home -oms.AllowMicrodata -oms.Readonly
 ```
-For example, it can be useful if you are running openM++ in cloud to show the models, but do not want users to edit the data, to upload or delete anything or to run the models.
+It is useful if you are running openM++ in cloud to show the models, but do not want users to edit the data, to upload or delete anything or to run the models.
+Read-only `oms` can also serve as a Models Library shared storage space from which users can copy model(s) into their own workspace.
+Please see [oms in cloud](Oms-in-cloud) for configuration details and UI description at [Copy Model from the Library](Ompp-UI-Copy-Model).
 
 #### Model run jobs directory structure
 
@@ -460,4 +462,6 @@ Following directory structure expected:
                jobs.queue.all.paused  -> if such file exists then all jobs in all queues are paused
 ```
 
-Please visit following page to find out how to use [oms in cloud and manage model runs queue](Oms-in-cloud).
+Please visit following pages to find out more about:
+* [Oms: Cloud and model runs queue](Oms-in-cloud)
+* [Oms: Cloud and cluster setup](Oms-in-cloud-setup)

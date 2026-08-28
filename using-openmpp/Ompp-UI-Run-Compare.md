@@ -1,6 +1,4 @@
-[Home](home) > **UI: Compare model run results**
-
-[OpenM++ UI](Ompp-UI-User-Interface) > **Compare model run results**
+[Home](home) > [OpenM++ UI](Ompp-UI-User-Interface) > **Compare model run results**
 
 This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.

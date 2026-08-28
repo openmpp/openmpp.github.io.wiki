@@ -1,6 +1,4 @@
-[Home](home) > **UI: Copy Model from the Library**
-
-[OpenM++ UI](Ompp-UI-User-Interface) > **Copy Model from the Library**
+[Home](home) > [OpenM++ UI](Ompp-UI-User-Interface) > **Copy Model from the Library**
 
 This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.

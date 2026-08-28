@@ -1,6 +1,4 @@
-[Home](home) > **UI: Run the Model**
-
-[OpenM++ UI](Ompp-UI-User-Interface) > **Run the Model**
+[Home](home) > [OpenM++ UI](Ompp-UI-User-Interface) > **Run the Model**
 
 This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.

@@ -116,6 +116,7 @@ It is also possible to create workspace for model users in cloud using `oms` web
 * [Oms: openM++ web-service API](Oms-web-service-API)
 * [Oms: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
 * [Oms: Cloud and model runs queue](Oms-in-cloud)
+* [Oms: Cloud and cluster setup](Oms-in-cloud-setup)
 * [Documentation and source code: Go library and tools&#8599;](https://godoc.org/github.com/openmpp/go)
 
 [[back to contents]](#contents)

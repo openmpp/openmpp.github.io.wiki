@@ -107,6 +107,7 @@
 * [Oms: openM++ web-service API](Oms-web-service-API)
 * [Oms: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
 * [Oms: Cloud and model runs queue](Oms-in-cloud)
+* [Oms: Cloud and cluster setup](Oms-in-cloud-setup)
 
 #### Using OpenM++ from Python and R
 

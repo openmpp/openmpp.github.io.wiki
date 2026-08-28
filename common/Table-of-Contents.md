@@ -46,6 +46,7 @@
     * [Oms: openM++ web-service API](Oms-web-service-API)
     * [Oms: How to prepare model input parameters](Use-Oms-to-prepare-model-input)
     * [Oms: Cloud and model runs queue](Oms-in-cloud)
+    * [Oms: Cloud and cluster setup](Oms-in-cloud-setup)
     * [Documentation and source code: Go library and tools&#8599;](https://godoc.org/github.com/openmpp/go)
 * [Model scripting](Home#model-scripting)
     * [Use R to save output table into CSV file](Use-R-to-save-table-into-csv)
