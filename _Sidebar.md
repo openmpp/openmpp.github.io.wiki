@@ -36,7 +36,7 @@
 
 * [UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [UI: openM++ user interface](Ompp-UI-User-Interface)
-* [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [UI: Create new or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
 * [UI: Use ini-files or CSV parameter files](Ompp-UI-Use-Model-Ini-or-Csv-Files)
@@ -44,6 +44,7 @@
 * [UI: Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
 * [UI: Filter run results by value](Ompp-UI-Filter-by-value)
 * [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
+* [UI: Copy Model from the Library](Ompp-UI-Copy-Model)
 * [Cloud administrator UI](Ompp-UI-cloud-admin)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 
@@ -347,7 +348,7 @@
 * [PUT model run job into other queue position](Oms-API-PUT-job-queue-position)
 * [DELETE state of model run job from history](Oms-API-DELETE-job-history-state)
 
-**Administrative: manage web-service state**
+**Administrative: manage models and web-service state**
 
 * [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
 * [POST a request to close models catalog](Oms-API-POST-close-models-catalog)
@@ -360,6 +361,9 @@
 * [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
 * [POST a request to pause all queues of model runs](Oms-API-POST-all-jobs-pause)
 * [PUT a request to shutdown web-service](Oms-API-PUT-shutdown-service)
+* [POST a request to copy model from the library](Oms-API-POST-copy-model)
+* [GET the list of copy model logs](Oms-API-GET-list-of-copy-model-logs)
+* [GET copy model log file](Oms-API-GET-copy-model-log)
 
 **Global Administrator: manage all web-services**
 

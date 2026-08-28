@@ -16,7 +16,9 @@ http://localhost:4040/api/service/state
 ```
 {
   "IsJobControl": true,
+  "IsAdminAll": false,
   "IsQueuePaused": false,
+  "IsAllQueuePaused": false,
   "JobUpdateDateTime": "2022-09-13 19:51:57.436",
   "MpiRes": {
     "Cpu": 8,

@@ -1,4 +1,5 @@
-[Home](home) > **Disk space usage and cleanup**
+[Home](home) > **UI: Disk space usage and cleanup**
+[OpenM++ UI](Ompp-UI-User-Interface) > **Disk space usage and cleanup**
 
 This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.

@@ -1,4 +1,6 @@
-User can reduce database file size by invoking database cleanup script.
+POST a request to start database cleanup
+
+User can reduce database file size by invoking database cleanup script, for example: [Linux script to cleanup database file](https://github.com/openmpp/go/blob/master/etc/db-cleanup_linux.sh).
 
 **Method:**
 ```
@@ -19,7 +21,7 @@ POST /api/admin/db-cleanup/:path/lang/:lang
 Path must be relative to `models/bin` folder.
 If there any sub-folders in the path then `/` slashes must be replaced with `*` stars.
 
-Path, model name and model digest are passed as an arguments to the database cleanup script, for example: [Linux script to cleanup database file](https://github.com/openmpp/go/blob/master/etc/db-cleanup_linux.sh).
+Path, model name and model digest are passed as an arguments to the database cleanup script.
 
 If optional `lang` argument specified then it is used for `dbcopy` log messages, for example:
 ````

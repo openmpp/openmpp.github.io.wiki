@@ -1,4 +1,5 @@
-[Home](home) > **Create new scenario or edit existing scenario**
+[Home](home) > **UI: Create new scenario or edit existing scenario**
+[OpenM++ UI](Ompp-UI-User-Interface) > **Create new or edit existing scenario**
 
 This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.

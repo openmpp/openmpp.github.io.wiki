@@ -86,7 +86,7 @@ This section describes how to use a model once built.
 
 * [UI: How to start user interface](Ompp-UI-Start_User-Interface)
 * [UI: openM++ user interface](Ompp-UI-User-Interface)
-* [UI: Create new or edit scenario](Ompp-UI-Create-New-or-Edit-Scenario)
+* [UI: Create new or edit existing scenario](Ompp-UI-Create-New-or-Edit-Scenario)
 * [UI: Upload input scenario or parameters](Ompp-UI-Upload-Parameter-or-Scenario)
 * [UI: Run the Model](Ompp-UI-Run-the-Model)
 * [UI: Use ini-files or CSV parameter files](Ompp-UI-Use-Model-Ini-or-Csv-Files)
@@ -94,6 +94,7 @@ This section describes how to use a model once built.
 * [UI: Aggregate and Compare Microdata](Ompp-UI-Microdata-Aggregate-and-Compare)
 * [UI: Filter run results by value](Ompp-UI-Filter-by-value)
 * [UI: Disk space usage and cleanup](Ompp-UI-Disk-Space-Cleanup)
+* [UI: Copy Model from the Library](Ompp-UI-Copy-Model)
 * [Cloud administrator UI](Ompp-UI-cloud-admin)
 * [UI Localization: Translation of openM++](Ompp-UI-Localization)
 

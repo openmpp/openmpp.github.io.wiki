@@ -568,7 +568,7 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
     DELETE /api/service/job/delete/history-all/:success
 
 
-### Administrative: manage web-service state
+### Administrative: manage models and web-service state
 
 #### [POST a request to refresh models catalog](Oms-API-POST-refresh-models-catalog)
     POST /api/admin/all-models/refresh
@@ -596,6 +596,18 @@ See more details at: [Arguments of web-service methods](Oms-web-service#argument
 
 #### [GET database cleanup log file](Oms-API-GET-database-cleanup-log)
     GET /api/admin/db-cleanup/log/:name
+
+#### [POST a request to copy model from the library](Oms-API-POST-copy-model)
+    POST /api/admin/copy-model
+    POST /api/admin/copy-model/lang/:lang
+    POST /api/admin/copy-model/:path
+    POST /api/admin/copy-model/:path/lang/:lang
+
+#### [GET the list of copy model logs](Oms-API-GET-list-of-copy-model-logs)
+    GET /api/admin/copy-model/log-all
+
+#### [GET copy model log file](Oms-API-GET-copy-model-log)
+    GET /api/admin/copy-model/log/:name
 
 #### [POST a request to pause model run queue](Oms-API-POST-jobs-pause)
     POST /api/admin/jobs-pause/:pause

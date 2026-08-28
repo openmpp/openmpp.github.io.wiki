@@ -16,28 +16,53 @@ http://localhost:4040/api/model-list
   {
     "Model": {
       "ModelId": 101,
-      "Name": "HPVMM",
-      "Digest": "0636a04c5462b376b652132196095c22",
-      "Type": 1,
-      "Version": "1.9.2.0",
-      "CreateDateTime": "2023-03-20 11:02:11.404",
+      "Name": "NewCaseBased",
+      "Digest": "be31709dbf963f5328800ece46e4954f",
+      "Type": 0,
+      "Version": "1.0.0.0",
+      "CreateDateTime": "2026-03-25 17:56:32.539",
       "DefaultLangCode": "EN"
     },
-    "Dir": "HPVMM-1.9.2.0",
-    "DbPath": "HPVMM-1.9.2.0/HPVMM.sqlite"
+    "Dir": ".",
+    "DbPath": "NewCaseBased.sqlite",
+    "IsIni": true,
+    "Extra": {
+      "ModelDoc": [
+        {
+          "LangCode": "EN",
+          "Link": "NewCaseBased.doc.EN.html"
+        }
+      ]
+    },
+    "PubLst": "",
+    "DocDir": ""
   },
   {
     "Model": {
       "ModelId": 101,
       "Name": "RiskPaths",
-      "Digest": "d90e1e9a49a06d972ecf1d50e684c62b",
+      "Digest": "d976aa2fb999f097468bb2ea098c4daf",
       "Type": 0,
       "Version": "3.0.0.0",
-      "CreateDateTime": "2024-02-16 20:32:48.521",
+      "CreateDateTime": "2026-06-18 23:47:40.646",
       "DefaultLangCode": "EN"
     },
-    "Dir": ".",
-    "DbPath": "RiskPaths.sqlite"
+    "Dir": "RiskPaths-3.0.0.0",
+    "DbPath": "RiskPaths-3.0.0.0/RiskPaths.sqlite",
+    "IsIni": true,
+    "Extra": {
+      "ModelDoc": [
+        {
+          "LangCode": "EN",
+          "Link": "RiskPaths-3.0.0.0/RiskPaths.doc.EN.html"
+        },
+        {
+          "LangCode": "FR",
+          "Link": "RiskPaths-3.0.0.0/RiskPaths.doc.FR.html"
+        }
+      ]
+    },
+    "PubLst": "RiskPaths-3.0.0.0/RiskPaths.publish.lst",
+    "DocDir": "RiskPaths-3.0.0.0"
   }
-]
 ```

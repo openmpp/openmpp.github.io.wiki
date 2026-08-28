@@ -1,4 +1,5 @@
-[Home](home) > **Aggregate and Compare Microdata**
+[Home](home) > **UI: Aggregate and Compare Microdata**
+[OpenM++ UI](Ompp-UI-User-Interface) > **Aggregate and Compare Microdata**
 
 This topic shows functionality of the OpenM++ UI through annotated screenshots.
 The UI can also be explored by hovering over elements to display short descriptions.

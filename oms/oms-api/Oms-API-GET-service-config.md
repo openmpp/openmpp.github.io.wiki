@@ -10,7 +10,7 @@ GET /api/service/config
 
 **Call examples:**
 ```
-http://localhost:4040/api/service/config
+http://localhost:4048/api/service/config
 ```
 
 **Example:**
@@ -30,6 +30,7 @@ http://localhost:4040/api/service/config
   "IsDiskUse": true,
   "IsDiskCleanup": true,
   "IsAdminAll": true,
+  "IsReadonly": false,
   "IsQueuePaused": true,
   "IsAllQueuePaused": true,
   "JobUpdateDateTime": "2026-01-29 16:09:37.706",
@@ -100,6 +101,11 @@ http://localhost:4040/api/service/config
     "ModelLogDir": "models\\log",
     "IsLogDirEnabled": true,
     "LastTimeStamp": "2026_01_29_16_03_56_663"
+  },
+  "ModelLib": {
+    "Url": "http://localhost:4048",
+    "IsCopy": true,
+    "IsLocal": false
   },
   "RunCatalog": {
     "RunTemplates": [
