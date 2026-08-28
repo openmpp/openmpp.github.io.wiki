@@ -422,12 +422,12 @@ Above command assume directory structure with `home`, `download` and `upload` su
 
 #### Using `oms` in read-only mode
 
-You can restrict run `oms` web-service API to read-only mode:
+You can restrict `oms` web-service API to read-only mode:
 ```bash
 oms -oms.HomeDir models/home -oms.AllowMicrodata -oms.Readonly
 ```
-It is useful if you are running openM++ in cloud to show the models, but do not want users to edit the data, to upload or delete anything or to run the models.
-Read-only `oms` can also serve as a Models Library shared storage space from which users can copy model(s) into their own workspace.
+It is useful if you are running openM++ in cloud to show the models, but do not want users to edit the data, upload or delete anything or run the models.
+Read-only `oms` can also serve as a Models Library shared storage space from where users can copy model(s) into their own workspace.
 Please see [oms in cloud](Oms-in-cloud) for configuration details and UI description at [Copy Model from the Library](Ompp-UI-Copy-Model).
 
 #### Model run jobs directory structure
