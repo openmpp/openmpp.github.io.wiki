@@ -314,15 +314,18 @@ bin/oms -l localhost:4048 -ini oms.ini -oms.RootDir model-lib -oms.Name model-li
 Read-only `oms` can also serve as Models Library shared storage space from which users can copy model(s) into their own workspace.
 See UI screenshota and description at [Copy Model from the Library](Ompp-UI-Copy-Model).
 
-#### Cloud disks usage and Models library
+#### Cloud disks usage
 
-You may want to set the limits on disk space usage and enforce storage cleanup by users. It can be done through `etc/disk.ini` file.
+You may want to set the limits on disk space usage and enforce storage cleanup by users. It can be done through `etc/disk.ini` file (see example below).
+
 If `etc/disk.ini` exists then `oms` web-service will monitor and report disk usage by user(s) and may set a limit on storage space.
 You can set a limit for individual user, group of users and grand total space limit on storage space used by all users.
 If user exceeding disk space quotas then she/he cannot run the model or upload files to cloud, only download is available.
 User can [Cleanup Disk Space through UI](Ompp-UI-Disk-Space-Cleanup).
 
-`[ModelLib]` section of `disk.ini` describing Models Library configuration.
+#### Models library
+
+Models Library configuration defined in `[ModelLib]` section of `disk.ini`.
 
 **IMPORTANT: `SrcRoot` directory must be in a SHARED location and accessible for reading by all `oms` users who can copy models from the library.**
 
@@ -331,7 +334,7 @@ Actual model files copy done by `CopyCmd` script, which you can find in `etc` di
 ../etc/model-copy.sh models/bin/RiskPaths-3.0.0.0/RiskPaths.publish.lst ../model-lib /openmpp/alice RiskPaths-3.0.0.0
 ````
 where arguments of `CopyCmd` script are:
-* models/bin/RiskPaths-3.0.0.0/RiskPaths.publish.lst : ` path to model publish list file (see below), if relative then must be relative to `SrcRoot` directory
+* `models/bin/RiskPaths-3.0.0.0/RiskPaths.publish.lst : ` path to model publish list file (see below), if relative then must be relative to `SrcRoot` directory
 * `../model-lib      : ` Models Library path, if relative then must be relative to OM_ROOT
 * `/openmpp/alice    : ` destination user workspace directory, if relative then must be relative to OM_ROOT
 * `RiskPaths-3.0.0.0 : ` model name or name-version
