@@ -351,12 +351,12 @@ $DOC_DIR/RiskPaths.doc.FR.html
 $LOG_DIR/RiskPaths.2026_06_18_23_47_59_243.log
 ````
 Last line in example above added into the `RiskPaths.publish.lst` file after first (Default) model run completed.
-It is done by manually typing that line using text editor.
+It is done by manually typing it in text editor.
 Following environment variables are used:
-` OM_ROOT`                       (optional) openM++ root path
-` BIN_DIR`  default: models/bin  sub-folder where model.exe and model.sqlite resides
-` DOC_DIR`  default: models/doc  models documentation sub-folder
-` LOG_DIR`  default: models/log  models log sub-folder
+* ` $OM_ROOT`                       (optional) openM++ root path
+* ` $BIN_DIR`  default: `models/bin` sub-folder where model.exe and model.sqlite resides
+* ` $DOC_DIR`  default: `models/doc`  models documentation sub-folder
+* ` $LOG_DIR`  default: `models/log`  models log sub-folder
 
 Example of `disk.ini`:
 ```
