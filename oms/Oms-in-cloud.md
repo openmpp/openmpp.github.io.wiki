@@ -352,6 +352,7 @@ $LOG_DIR/RiskPaths.2026_06_18_23_47_59_243.log
 ````
 Last line in example above added into the `RiskPaths.publish.lst` file after first (Default) model run completed.
 It is done by manually typing it in text editor.
+
 Following environment variables are used:
 * ` $OM_ROOT`                       (optional) openM++ root path
 * ` $BIN_DIR`  default: `models/bin` sub-folder where model.exe and model.sqlite resides
