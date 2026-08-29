@@ -324,7 +324,7 @@ User can [Cleanup Disk Space through UI](Ompp-UI-Disk-Space-Cleanup).
 
 #### Models library
 
-Models Library configuration defined in `[ModelLib]` section of `disk.ini`.
+Models Library configuration defined in `[ModelLib]` section of `etc/disk.ini`.
 
 **IMPORTANT: `SrcRoot` directory must be in a SHARED location and accessible for reading by all `oms` users who can copy models from the library.**
 
