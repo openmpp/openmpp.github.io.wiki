@@ -7,7 +7,7 @@ Before reading this page please start at: [Oms: Cloud and model runs queue](Oms-
 
 #### Google cloud: front-end server and and auto scale of multiple back-end servers
 
-There is a small front-end server with 4 cores and 4 back-end servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each.
+In example below we are using a small front-end server with 4 cores and 4 back-end servers: cpc-1, cpc-2, cpc-3, cpc-4 with 16 cores each.
 You are using public cloud and want to pay only for actual usage of back end servers:
 * server(s) must be started automatically when user (Alice or Bob) want to run the model;
 * server(s) must stop after model run completed to reduce cloud cost
@@ -190,7 +190,7 @@ echo "Stop OK: $srv_name"
 
 #### Azure cloud: front-end server and and auto scale of multiple back-end servers
 
-There is a small front-end server with 4 cores and 2 back-end servers: dc1, dc2 with 4 cores each.
+In example below we are using small front-end server with 4 cores and 2 back-end servers: dc1, dc2 with 4 cores each.
 You are using public cloud and want to pay only for actual usage of back end servers:
 * server(s) must be started automatically when user (Alice or Bob) want to run the model;
 * server(s) must stop after model run completed to reduce cloud cost
