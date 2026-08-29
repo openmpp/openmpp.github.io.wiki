@@ -297,6 +297,22 @@ sudo -u oms OM_ROOT=/shared/alice bash -c 'source ~/.bashrc; bin/oms -l localhos
 sudo -u oms OM_ROOT=/shared/bob   bash -c 'source ~/.bashrc; bin/oms -l localhost:4060 -oms.RootDir bob   -oms.Name bob   -ini oms.ini &'
 ```
 
+#### Cloud: IT admin user (global admin user)
+
+Global admin special run option `-oms.AdminAll` allows IT admin to see all active users, history of model runs and resources usage (CPU and disk space):
+````bash
+bin/oms  -l localhost:4080 -ini oms.ini -oms.RootDir admin -oms.Name admin -oms.AdminAll
+````
+See the screenshot: [Cloud administrator UI](Ompp-UI-cloud-admin)
+
+#### Cloud: read-only user (Models Library)
+
+Read-only `oms` instance allow to view the models but do not allow users to change the data, delete or upload anything or to run the models. It is also can also used as Models Library shared storage space from where users can copy model(s) into their own workspace:
+````bash
+bin/oms -l localhost:4048 -ini oms.ini -oms.RootDir model-lib -oms.Name model-lib -oms.Readonly
+````
+See UI screenshots at [Copy Model from the Library](Ompp-UI-Copy-Model).
+
 #### Cloud: IT admin user and read-only user
 
 There are two special `oms` run options, which can be useful in cloud:
@@ -312,7 +328,7 @@ See the screenshot: [Cloud administrator UI](Ompp-UI-cloud-admin)
 bin/oms -l localhost:4048 -ini oms.ini -oms.RootDir model-lib -oms.Name model-lib -oms.Readonly
 ````
 Read-only `oms` can also serve as Models Library shared storage space from which users can copy model(s) into their own workspace.
-See UI screenshota and description at [Copy Model from the Library](Ompp-UI-Copy-Model).
+See UI screenshot at [Copy Model from the Library](Ompp-UI-Copy-Model).
 
 #### Cloud disks usage
 
