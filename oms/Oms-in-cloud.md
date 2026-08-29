@@ -313,23 +313,6 @@ bin/oms -l localhost:4048 -ini oms.ini -oms.RootDir model-lib -oms.Name model-li
 ````
 See UI screenshots at [Copy Model from the Library](Ompp-UI-Copy-Model).
 
-#### Cloud: IT admin user and read-only user
-
-There are two special `oms` run options, which can be useful in cloud:
-
-* admin `oms` instance where IT admin can see all active users, history of model runs and resources usage (CPU and disk space):
-````bash
-bin/oms  -l localhost:4080 -ini oms.ini -oms.RootDir admin -oms.Name admin -oms.AdminAll
-````
-See the screenshot: [Cloud administrator UI](Ompp-UI-cloud-admin)
-
-* read-only `oms` instance to show the models but do not allow users to change the data, delete or upload anything or to run the models:
-````bash
-bin/oms -l localhost:4048 -ini oms.ini -oms.RootDir model-lib -oms.Name model-lib -oms.Readonly
-````
-Read-only `oms` can also serve as Models Library shared storage space from which users can copy model(s) into their own workspace.
-See UI screenshot at [Copy Model from the Library](Ompp-UI-Copy-Model).
-
 #### Cloud disks usage
 
 You may want to set the limits on disk space usage and enforce storage cleanup by users. It can be done through `etc/disk.ini` file (see example below).
