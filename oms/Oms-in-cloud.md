@@ -307,7 +307,7 @@ See the screenshot: [Cloud administrator UI](Ompp-UI-cloud-admin)
 
 #### Cloud: read-only user (Models Library)
 
-Read-only `oms` instance allow to view the models but do not allow users to change the data, delete or upload anything or to run the models. It is also can also used as Models Library shared storage space from where users can copy model(s) into their own workspace:
+Read-only `oms` instance allow to view the models but do not allow users to change the data, delete or upload anything or to run the models. It also can be used as Models Library shared storage from where users can copy model(s) into their own workspace:
 ````bash
 bin/oms -l localhost:4048 -ini oms.ini -oms.RootDir model-lib -oms.Name model-lib -oms.Readonly
 ````
