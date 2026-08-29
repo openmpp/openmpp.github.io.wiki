@@ -334,11 +334,11 @@ Actual model files copy done by `CopyCmd` script, which you can find in `etc` di
 ````
 where arguments of `CopyCmd` script are:
 * `models/bin/RiskPaths-3.0.0.0/RiskPaths.publish.lst : ` path to model publish list file (see below), if relative then must be relative to `SrcRoot` directory
-* `../model-lib      : ` Models Library path, if relative then must be relative to OM_ROOT
-* `/openmpp/alice    : ` destination user workspace directory, if relative then must be relative to OM_ROOT
+* `../model-lib      : ` Models Library path, if relative then must be relative to $OM_ROOT
+* `/openmpp/alice    : ` destination user workspace directory, if relative then must be relative to $OM_ROOT
 * `RiskPaths-3.0.0.0 : ` model name or name-version
 
-Model publish list file can be created by `omc` model compiler and contains list of the files to be copied from library into user workspace directory.
+Model publish list file created by `omc` model compiler or just in text editor. It contains list of the files to be copied from Models Library directory into user workspace directory.
 For example:
 ````
 $BIN_DIR/RiskPaths.exe
