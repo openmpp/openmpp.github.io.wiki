@@ -594,7 +594,7 @@ Bob and Alice are your model users, they should not have OS login, user `oms` wi
 I would also recommend to create:
 * at least one `test` "user" for your own tests, to verify system status and test and run the models when you publish it.
 * global administarator `admin` "user" to view your cluster status in [cloud administrator UI](Ompp-UI-cloud-admin)
-* Models Library `model-lib` "user" to provide shared read-only storage from which users can copy models using [Models Library UI](Ompp-UI-Copy-Model)
+* Models Library `model-lib` "user" to provide shared read-only storage from where users can copy models [Models Library UI](Ompp-UI-Copy-Model)
 
 ```
 /mirror/data/
