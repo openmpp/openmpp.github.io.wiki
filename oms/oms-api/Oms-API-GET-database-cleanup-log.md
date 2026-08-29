@@ -59,11 +59,11 @@ http://localhost:4040/api/admin/db-cleanup/log/db-cleanup.2026_07_29_11_11_05_55
 
 **Example 2:**
 
-Database cleanup failed, log file renamed from `db-cleanup.....console.txt` into `db-cleanup.....console.txt`.
-Response file name not the same as request file name and error flag set: `IsError: true`.
+Database cleanup failed, log file renamed from `db-cleanup.....console.txt` into `db-cleanup.....error.txt`.
+Response log file name not the same as request log file name and error flag set: `IsError: true`.
 
 ```
-http://localhost:4040/api/admin/db-cleanup/log/db-cleanup.2026_08_04_22_03_54_747.modelOne.sqlite.error.txt
+http://localhost:4040/api/admin/db-cleanup/log/db-cleanup.2026_08_04_22_03_54_747.modelOne.sqlite.console.txt
 ```
 
 ```
