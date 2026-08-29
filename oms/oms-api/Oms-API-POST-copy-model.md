@@ -132,6 +132,9 @@ As a result copy model script `CopyCmd = ../etc/model-copy.sh` would start as:
 ````
 ../etc/model-copy.sh models/bin/RiskPaths-3.0.0.0/RiskPaths.publish.lst ../lib /mirror/alice RiskPaths-3.0.0.0
 ```` 
+You can find model copy scripts in openM++ release `etc` folder or on GitHub:
+* [Linux model copy script](https://github.com/openmpp/go/blob/master/etc/model-copy.sh)
+* [Windows model copy script](https://github.com/openmpp/go/blob/master/etc/model-copy.bat)
 
 **Example:**
 ````
@@ -155,7 +158,7 @@ curl -v -X POST -H "Content-Type: application/json" http://localhost:4040/api/ad
   "IsError":false,
   "ErrorMsg":""
 }
-```
+````
 
 **Check model copy result**
 
