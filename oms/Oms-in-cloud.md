@@ -348,10 +348,11 @@ $BIN_DIR/RiskPaths.extra.json
 $DOC_DIR/chap1-eng.pdf
 $DOC_DIR/RiskPaths.doc.EN.html
 $DOC_DIR/RiskPaths.doc.FR.html
+
 $LOG_DIR/RiskPaths.2026_06_18_23_47_59_243.log
+other/dir/extra.data.file
 ````
-Last line in example above added into the `RiskPaths.publish.lst` file after first (Default) model run completed.
-It is done by manually typing it in text editor.
+Last two lines in example above added into the `RiskPaths.publish.lst` file manually by typing it in text editor.
 
 Following environment variables are used:
 * ` $OM_ROOT`                       (optional) openM++ root path
